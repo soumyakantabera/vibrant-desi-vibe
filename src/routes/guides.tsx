@@ -93,7 +93,7 @@ function Page() {
                   <Link
                     key={g.to}
                     to={g.to}
-                    className={`group flex h-full min-w-0 flex-col rounded-2xl border border-border border-t-4 bg-white p-4 transition hover:shadow-lg ${tone(i).top}`}
+                    className={`group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition hover:shadow-lg ${tone(i).soft} ${tone(i).border}`}
                   >
                     <h3 className="font-display text-lg font-extrabold leading-tight text-ink">
                       {g.title}

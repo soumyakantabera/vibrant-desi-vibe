@@ -23,15 +23,15 @@ const LOGOS: Record<string, { slug: string; name: string }[]> = {
   ],
 };
 
-/** Learn With Smile is the one solid tile; every other brand is a white card
- *  with a coloured top rule, so the eye lands on us first. */
+/** Learn With Smile is the one solid tile; every other brand is a softly
+ *  tinted card, so the eye lands on us first. */
 const TONE: Record<(typeof MARKET_COMPARE)[number]["tone"], string> = {
   us: "compare-card bg-brand shadow-[0_18px_36px_-24px_rgba(4,129,91,.8)]",
-  indigo: "compare-card border border-border border-t-4 border-t-tile-blue bg-white",
-  coral: "compare-card border border-border border-t-4 border-t-tile-red bg-white",
-  sun: "compare-card border border-border border-t-4 border-t-tile-teal bg-white",
-  ink: "compare-card border border-border border-t-4 border-t-tile-violet bg-white",
-  play: "compare-card border border-border border-t-4 border-t-tile-saffron bg-white",
+  indigo: "compare-card border border-indigo-pop/30 bg-slate-soft",
+  coral: "compare-card border border-coral/40 bg-terra-soft",
+  sun: "compare-card border border-teal/30 bg-teal-soft",
+  ink: "compare-card border border-plum/30 bg-plum-soft",
+  play: "compare-card border border-sunshine/40 bg-amber-soft",
 };
 
 /**

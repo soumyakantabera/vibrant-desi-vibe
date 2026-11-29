@@ -181,7 +181,7 @@ function BlogPostPage() {
                   key={other.slug}
                   to="/blog/$slug"
                   params={{ slug: other.slug }}
-                  className={`card-soft flex flex-col border-t-4 hover:shadow-md transition ${tagStyle(other.tag).tone.top}`}
+                  className={`flex flex-col rounded-2xl border p-5 hover:shadow-md transition ${tagStyle(other.tag).tone.soft} ${tagStyle(other.tag).tone.border}`}
                 >
                   <span
                     className={`pill inline-flex w-fit items-center gap-1.5 ${tagStyle(other.tag).tone.soft} ${tagStyle(other.tag).tone.text} ${tagStyle(other.tag).tone.border}`}

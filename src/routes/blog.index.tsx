@@ -135,7 +135,7 @@ function Page() {
             {rest.map((p) => (
               <article
                 key={p.slug}
-                className={`card-soft flex flex-col border-t-4 ${tagStyle(p.tag).tone.top}`}
+                className={`flex flex-col rounded-2xl border p-4 ${tagStyle(p.tag).tone.soft} ${tagStyle(p.tag).tone.border}`}
               >
                 {/* The whole card links to the article. This is the bug the blog
                     had: the titles were unlinked <h3> elements, so none of the
