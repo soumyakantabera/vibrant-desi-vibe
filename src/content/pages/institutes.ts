@@ -56,7 +56,7 @@ export const body: ArticleBody = [
       ],
       [
         "British Council English Online",
-        "₹8,900–₹10,350 / 15–22.5 hrs",
+        "₹4,750 (12 live hrs) to ₹10,350 (15 hrs)",
         "Adults who want a CEFR classroom or a brand badge.",
         "Sold by CEFR module.",
       ],

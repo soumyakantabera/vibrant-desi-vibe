@@ -1,5 +1,5 @@
 /** Visible + schema date for the institute comparison. Public 2026 bands. */
-export const COMPARE_REVISED = "2026-09-22";
+export const COMPARE_REVISED = "2026-11-29";
 
 const MONTHS = [
   "January",
@@ -82,7 +82,7 @@ export const MARKET_COMPARE: readonly MarketRow[] = [
   },
   {
     name: "British Council Online",
-    fee: "₹8,900–₹10,350 / 15–22.5 hrs",
+    fee: "₹4,750 (12 live hrs) to ₹10,350 (15 hrs)",
     extra: "CEFR classroom / badge",
     batch: "Often 8–12",
     session: "Sold by CEFR module",

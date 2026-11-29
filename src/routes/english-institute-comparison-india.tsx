@@ -63,7 +63,7 @@ const ROWS = [
     icon: "trophy" as const,
     tag: "Exam & CEFR",
     title: "British Council",
-    fee: "₹8,900–₹10,350 / 15–22.5 hrs",
+    fee: "₹4,750 (12 live hrs) to ₹10,350 (15 hrs)",
     body: "CEFR groups, often 8–12. Strong classroom if you want that syllabus. When a form needs IELTS, sit it with IDP, the IELTS provider in India. We train the speaking you need for work and interviews.",
   },
   {

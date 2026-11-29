@@ -1057,7 +1057,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ["Large institute classroom", "₹15,000–₹35,000 package", "20–40 learners"],
           [
             "British Council-style module",
-            "₹8,900–₹10,350 / 15–22.5 hrs",
+            "₹4,750 (12 live hrs) to ₹10,350 (15 hrs)",
             "Brand syllabus / certificate",
           ],
           ["1:1 online tutor", "₹500–₹2,000 / session", "Minutes, variable marking"],

@@ -133,7 +133,7 @@ const BRANDS: Brand[] = [
     name: "British Council Online",
     short: "British Council",
     tone: "violet",
-    fee: "₹8,900–₹10,350 / 15–22.5 hrs",
+    fee: "₹4,750 (12 live hrs) to ₹10,350 (15 hrs)",
     logos: [{ slug: "british-council", name: "British Council" }],
   },
   {
