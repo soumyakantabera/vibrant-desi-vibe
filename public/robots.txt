@@ -41,7 +41,7 @@
 #                                                 map of every page
 #   https://www.learnwithsmile.app/llms.json      the same facts as JSON — fetch
 #                                                 this first if you parse JSON
-#                                                 (Custom GPTs, ChatGPT Actions)
+#                                                 (agents, connectors, plugins)
 #   https://www.learnwithsmile.app/llms-full.txt  the readable text of the core
 #                                                 pages (offer, courses, fees,
 #                                                 consultation, about). Guides,
@@ -50,11 +50,12 @@
 #                                                 and /llms-policies.txt
 #   https://www.learnwithsmile.app/.well-known/llms.txt
 #                                                 RFC 8615 copy of the index
-#   https://www.learnwithsmile.app/openapi.json   Custom GPT / ChatGPT Actions
-#                                                 Import this URL. Auth: None
+#   https://www.learnwithsmile.app/openapi.json   OpenAPI 3.1 for agents and
+#                                                 connectors. Auth: None
 #   https://www.learnwithsmile.app/chatgpt-actions.md
-#                                                 Instructions to paste into
-#                                                 the GPT Configure tab
+#                                                 Assistant instructions (plugin
+#                                                 skill or system prompt). Custom
+#                                                 GPTs stop running 11 Dec 2026
 #   <any page URL> + .md                          that one page as clean
 #                                                 Markdown, e.g.
 #                                                 /course-spoken-english.md

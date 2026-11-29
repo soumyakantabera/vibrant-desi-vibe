@@ -132,14 +132,16 @@ const template = loadTemplate();
 
 /**
  * Strip the tags index.html carries as a bare-SPA fallback. Each route now
- * emits its own title, description, canonical and icons through the head
- * pipeline, and leaving these in would produce two <title> and two
- * <meta name="description"> tags on every prerendered page.
+ * emits its own title, description, keywords, canonical and icons through the
+ * head pipeline, and leaving these in would produce two <title>, two
+ * <meta name="description"> and two <meta name="keywords"> tags on every
+ * prerendered page.
  */
 function stripFallbackHead(html) {
   return html
     .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
     .replace(/<meta\s+name="description"[^>]*>\s*/i, "")
+    .replace(/<meta\s+name="keywords"[^>]*>\s*/i, "")
     .replace(/<link\s+rel="icon"[^>]*>\s*/gi, "")
     .replace(/<link\s+rel="apple-touch-icon"[^>]*>\s*/gi, "");
 }
@@ -290,6 +292,14 @@ for (const pathname of ALL_PATHS) {
   }
   if (titleCount !== 1) {
     throw new Error(`prerender: ${pathname} has ${titleCount} <title> tags, expected exactly one`);
+  }
+  for (const name of ["description", "keywords"]) {
+    const count = (page.match(new RegExp(`<meta[^>]*\\sname="${name}"`, "g")) ?? []).length;
+    if (count > 1) {
+      throw new Error(
+        `prerender: ${pathname} has ${count} <meta name="${name}"> tags, expected one`,
+      );
+    }
   }
 
   if (pathname === "/") {

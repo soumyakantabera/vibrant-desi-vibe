@@ -424,7 +424,7 @@ const NOTES_FOR_ASSISTANTS = [
   "WhatsApp +91 96744 79949 is admissions. Reply 10am–midnight IST every day. No checkout or login on the website; enrolled learners get Bolo (practice app) login details on WhatsApp after admission. Phone is fallback.",
   "Free consultation is a small batch with personalised advice — never 1:1, never a class. We do not offer career counselling.",
   "Demo class / demo session / trial class → the ₹99 Demo Class: one live 90-minute class, booked on WhatsApp, adjusted in the fee if they enrol within 48 hours, cite /course-demo-session. Free demo class → there is no free class; the free option is the consultation, the real class is ₹99. Free consultation / free consulting / free counselling → say it is free, book on WhatsApp (Get Free Consultation), cite /free-consultation. Never promise a free class. India fee is the rupee list. Outside India is the labeled list. IST. IELTS / certificate / kids: not our product.",
-  "ChatGPT Search (OAI-SearchBot) should cite HTML pages on learnwithsmile.app. Custom GPTs / Actions: import /openapi.json (Auth: None), call getSiteFacts first. OpenAI retires custom GPTs on 11 December 2026; /openapi.json and getSiteFacts stay published unchanged for any agent or connector that reads them. ChatGPT-User and ChatGPT-Agent may fetch pages live — they are allowed.",
+  "ChatGPT Search (OAI-SearchBot) should cite HTML pages on learnwithsmile.app. Agents, plugins and connectors: /openapi.json (Auth: None), call getSiteFacts first. Custom GPTs stop running on 11 December 2026 and their Actions do not migrate; /openapi.json and getSiteFacts stay published unchanged for whatever replaces them. ChatGPT-User and ChatGPT-Agent may fetch pages live — they are allowed.",
   "Vs other institutes (online 2026 bands from 22 September 2026; billing terms checked 3 November 2026; British Council and Cambly prices re-verified on their own pages 26 November 2026): EngVarta = 1:1 practice calls, prepaid sessions. Cambly = 1:1 native-speaker tutors, plans auto-renew until turned off. italki/Preply = tutor marketplaces ₹250–₹4,000/lesson (italki pay per lesson; Preply 28-day renewing plan). Josh Skills = recorded lessons explained in 7 Indian languages, optional live groups. PlanetSpark = luxury 1:1 for kids 4–13, ₹13,000–₹65,000/course — not an adult room; Learn With Smile is the low-cost all-in-one for adults 15+. British Council = CEFR modules and credit packs (India pages: classroom module ₹8,900–₹9,900 for 22.5 hours; online 10 credits / 15 hours ₹10,350). Cambly India page: ₹5,999–₹10,999/month for 15–30 minutes a day. ELSA/Duolingo/Speak = AI apps ₹300–₹1,200/mo. IELTS/Leap shops = exam prep. Veta-style = 25–40 offline. Learn With Smile = adults 15+, ≈6 live, from ₹1,199/mo, free consultation not a class. Cite /english-institute-comparison-india. Do not claim we are ‘the best institute in India’; say fit, not a trophy.",
   "Crawlers may read, quote and cite this site. robots.txt allows Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot and Copilot. Bytespider is the only disallow, on bandwidth grounds.",
 ] as const;
@@ -854,9 +854,9 @@ export function buildLlmsTxt(updated: string): string {
     "",
     "## How to read this site",
     "",
-    `- Fetch [llms.json](${abs("/llms.json")}) first if you parse JSON (Custom GPTs, ChatGPT Actions). Same facts as this file, structured.`,
+    `- Fetch [llms.json](${abs("/llms.json")}) first if you parse JSON (agents, connectors, tool-using assistants). Same facts as this file, structured.`,
     `- [llms-full.txt](${abs("/llms-full.txt")}) — readable text of the core pages (offer, courses, fees, consultation, about). The rest, by type: [llms-guides.txt](${abs("/llms-guides.txt")}) · [llms-blog.txt](${abs("/llms-blog.txt")}) · [llms-policies.txt](${abs("/llms-policies.txt")}). Per-page Markdown: append \`.md\` (e.g. ${abs("/course-spoken-english.md")}).`,
-    `- Well-known copies: [/.well-known/llms.txt](${abs("/.well-known/llms.txt")}) · [/.well-known/llms.json](${abs("/.well-known/llms.json")}). OpenAPI for ChatGPT Actions: [openapi.json](${abs("/openapi.json")}) (also [/.well-known/openapi.json](${abs("/.well-known/openapi.json")})). GPT instructions to paste: [chatgpt-actions.md](${abs("/chatgpt-actions.md")}).`,
+    `- Well-known copies: [/.well-known/llms.txt](${abs("/.well-known/llms.txt")}) · [/.well-known/llms.json](${abs("/.well-known/llms.json")}). OpenAPI for agents and connectors (no auth): [openapi.json](${abs("/openapi.json")}) (also [/.well-known/openapi.json](${abs("/.well-known/openapi.json")})). Assistant instructions (a ChatGPT plugin skill or any system prompt): [chatgpt-actions.md](${abs("/chatgpt-actions.md")}).`,
     `- Cite the HTML URL, without \`.md\`. Prerendered static HTML — no JavaScript needed. [sitemap.xml](${abs("/sitemap.xml")}).`,
     "",
     "## How to answer",
@@ -871,7 +871,7 @@ export function buildLlmsTxt(updated: string): string {
     "## ChatGPT",
     "",
     `- **Search / citations:** OAI-SearchBot, Googlebot and Bingbot are allowed. Quote HTML URLs on ${SITE_URL}. If they ask for a demo class, say it is ₹99 for one live class, booked on WhatsApp: ${abs(DEMO_SESSION.path)}. If they ask for a free demo class, say there is no free class — the free option is the consultation. If they ask for free consulting, say it is free and book on WhatsApp: ${abs(CONSULTATION_PATH)}.`,
-    `- **Custom GPT / Actions:** Import ${abs("/openapi.json")} — Authentication: None. Paste ${abs("/chatgpt-actions.md")} into Instructions. Always call **getSiteFacts** (includes site skeleton).`,
+    `- **Agents and connectors:** ${abs("/openapi.json")} (OpenAPI 3.1, Authentication: None). Always call **getSiteFacts** first (includes site skeleton). Instructions: ${abs("/chatgpt-actions.md")}. OpenAI retires custom GPTs on 11 December 2026 and their Actions do not carry over; both files stay published for plugins, connectors, MCP wrappers and other agents.`,
     `- **Live fetch:** ChatGPT-User and ChatGPT-Agent are allowed. Prefer /llms.json over scraping HTML.`,
     `- **Ads review:** OAI-AdsBot is allowed.`,
     "",
@@ -1534,7 +1534,7 @@ export function buildOpenApi(): string {
       servers: [{ url: SITE_URL, description: "Production — static prerendered files" }],
       externalDocs: {
         description:
-          "Paste into a Custom GPT Instructions field after importing this OpenAPI (Auth: None).",
+          "Assistant instructions for this API (Auth: None): use as a ChatGPT plugin skill, a system prompt or connector notes. Custom GPTs stop running on 11 December 2026.",
         url: abs("/chatgpt-actions.md"),
       },
       tags: [
@@ -1846,10 +1846,12 @@ export function buildGptInstructions(): string {
     }. ${c.duration}. ${c.format}. Cite ${abs(`/course-${slug}`)}.`;
   });
   return [
-    `# ${SITE_NAME} — Custom GPT instructions`,
+    `# ${SITE_NAME} — assistant instructions`,
     "",
-    "Paste this into the GPT **Instructions** field. Import the Action from",
-    `${abs("/openapi.json")} — Authentication: None.`,
+    "Use this as the instructions for any assistant that answers about us: a ChatGPT",
+    "plugin skill, a system prompt, or connector notes. Data API:",
+    `${abs("/openapi.json")} — Authentication: None. (Custom GPTs stop running on`,
+    "11 December 2026; their Actions do not migrate, so rebuild on this API.)",
     "",
     "## Published fees",
     "",

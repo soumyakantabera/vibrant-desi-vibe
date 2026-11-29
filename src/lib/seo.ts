@@ -219,7 +219,7 @@ const CORE_KEYWORDS = [
   "small batch english classes online",
   "english speaking course for beginners india",
   "affordable spoken english classes india",
-  "english classes under 1000 rupees",
+  "spoken english classes under 1200 per month",
   "spoken english classes kolkata online",
 ];
 
@@ -777,9 +777,9 @@ export const EVERY_PAGE_KEYWORDS = uniqueKeywords(
 const RAW_PAGES: Record<string, PageSeo> = {
   "/": {
     path: "/",
-    title: "Online English Classes India: Live + Daily Practice, ₹1,199",
+    title: "Online Spoken English Classes India | Live from ₹1,199/mo",
     description:
-      "Live English classes (about 6 per batch), daily exercises, a video library and a weekly teacher review. From ₹1,199/month incl. taxes.",
+      "Live online spoken English classes for adults: about 6 per batch, same teacher, daily practice and a weekly review. From ₹1,199/month incl. taxes.",
     shortTitle: "Home",
     keywords: [
       ...CORE_KEYWORDS,
@@ -790,13 +790,12 @@ const RAW_PAGES: Record<string, PageSeo> = {
       ...PACKAGE_KEYWORDS,
       "best online spoken english classes in india",
       "english class fees per month in india",
-      "career counselling online india",
       "live english class with real teacher",
     ],
     ogImage: "/og/default.jpg",
     priority: 1.0,
     changefreq: "weekly",
-    dateModified: "2026-11-04",
+    dateModified: "2026-11-29",
     summary:
       "Homepage. The complete package: live classes (up to 2 a week, about 6 learners), the Bolo practice app (daily grammar, vocabulary, reading and speaking with a streak, video lessons including tips and tricks to start speaking, and a weekly teacher review of reading and speaking), with the same teacher. Spoken English for Indian adults 15+ from ₹1,199/month, 7 years, 500+ learners, batches of about 6. Inclusive of taxes.",
     faqs: [
