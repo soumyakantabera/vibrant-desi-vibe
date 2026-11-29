@@ -5,7 +5,6 @@ import { Layout } from "@/components/Layout";
 import { ArticleBody, ArticleToc, ShortAnswer } from "@/components/ArticleBody";
 import { CourseFitCheck } from "@/components/CourseFitCheck";
 import { fitSlugsFromCoursePaths } from "@/lib/course-fit";
-import { tagStyle } from "@/lib/tones";
 import { FaqSection } from "@/components/FaqSection";
 import { SmartImage } from "@/components/SmartImage";
 import { WaButton } from "@/components/ui-bits";
@@ -73,11 +72,9 @@ function BlogPostPage() {
             </ol>
           </nav>
 
-          <span
-            className={`pill mt-5 inline-flex items-center gap-1.5 border-transparent ${tagStyle(post.tag).tone.solid}`}
-          >
-            <Icon name={tagStyle(post.tag).icon} size={14} /> {post.tag}
-          </span>
+          <p className="mt-5 text-sm font-display font-semibold uppercase tracking-wide text-sunshine">
+            {post.tag}
+          </p>
           <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{post.title}</h1>
           <p className="mt-4 text-lg text-white/95">{post.description}</p>
 
@@ -153,12 +150,10 @@ function BlogPostPage() {
                   <Link
                     key={path}
                     to={path}
-                    className="card-soft flex flex-col hover:shadow-md transition"
+                    className="group flex flex-col rounded-lg border border-border bg-white p-5 transition hover:border-brand/40"
                   >
-                    <span className="pill bg-brand-soft text-brand-deep border-brand/20 w-fit">
-                      {course.price}
-                    </span>
-                    <h3 className="mt-3 font-display font-bold text-ink text-lg">{course.title}</h3>
+                    <span className="text-sm font-semibold text-brand-deep">{course.price}</span>
+                    <h3 className="mt-1 font-display font-bold text-ink text-lg">{course.title}</h3>
                     <p className="mt-1 text-sm text-ink/85 flex-1">{course.duration}</p>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-brand font-display font-bold text-sm">
                       See the syllabus <Icon name="arrow-right" size={14} />
@@ -181,14 +176,14 @@ function BlogPostPage() {
                   key={other.slug}
                   to="/blog/$slug"
                   params={{ slug: other.slug }}
-                  className={`card-soft flex flex-col border-t-4 hover:shadow-md transition ${tagStyle(other.tag).tone.top}`}
+                  className="group flex flex-col rounded-lg border border-border bg-white p-5 transition hover:border-brand/40"
                 >
-                  <span
-                    className={`pill inline-flex w-fit items-center gap-1.5 ${tagStyle(other.tag).tone.soft} ${tagStyle(other.tag).tone.text} ${tagStyle(other.tag).tone.border}`}
-                  >
-                    <Icon name={tagStyle(other.tag).icon} size={13} /> {other.tag}
+                  <span className="text-xs font-display font-semibold uppercase tracking-wide text-brand-deep">
+                    {other.tag}
                   </span>
-                  <h3 className="mt-3 font-display font-bold text-ink text-base">{other.title}</h3>
+                  <h3 className="mt-2 font-display font-bold text-ink text-base group-hover:text-brand-deep">
+                    {other.title}
+                  </h3>
                   <p className="mt-2 text-sm text-ink/85 flex-1">{other.excerpt}</p>
                 </Link>
               ))}
@@ -206,7 +201,6 @@ function BlogPostPage() {
         faqs={post.faqs ?? []}
         title="Questions this article answers"
         waMessage={waMessage}
-        bolo
       />
     </Layout>
   );

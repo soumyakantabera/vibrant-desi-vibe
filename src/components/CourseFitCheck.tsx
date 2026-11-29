@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 
-import { Icon } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
 import { CHAT_CTA, TEACHER_PROMISE } from "@/lib/whatsapp";
 import {
@@ -25,14 +24,14 @@ export function CourseFitCheck({ slugs }: { slugs?: FitCourseSlug[] }) {
     <section
       id="course-fit-check"
       aria-labelledby="course-fit-check-title"
-      className="mt-12 rounded-3xl border border-brand/25 bg-white p-5 shadow-sm md:p-7"
+      className="mt-12 border-t border-border pt-10"
     >
-      <p className="eyebrow">
-        <Icon name="clipboard" size={14} /> Before you join
+      <p className="text-sm font-display font-semibold uppercase tracking-wide text-brand-deep">
+        Before you join
       </p>
       <h2
         id="course-fit-check-title"
-        className="mt-2 font-display text-2xl font-extrabold text-ink md:text-3xl"
+        className="mt-1 font-display text-2xl font-bold leading-snug text-ink md:text-[1.75rem]"
       >
         Is this right for you?
       </h2>
@@ -40,20 +39,20 @@ export function CourseFitCheck({ slugs }: { slugs?: FitCourseSlug[] }) {
         Here is what each course takes, so you can decide before you message us.
       </p>
 
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-border">
+      <div className="mt-6 overflow-x-auto rounded-lg border border-border bg-white">
         <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             Course, who it is for, length and total fee, inclusive of taxes
           </caption>
-          <thead className="bg-brand-soft text-brand-deep max-sm:sr-only">
+          <thead className="bg-paper text-ink max-sm:sr-only">
             <tr>
-              <th scope="col" className="px-4 py-3 font-display font-bold">
+              <th scope="col" className="px-4 py-2.5 font-display font-semibold">
                 Course
               </th>
-              <th scope="col" className="px-4 py-3 font-display font-bold">
+              <th scope="col" className="px-4 py-2.5 font-display font-semibold">
                 Right for you if
               </th>
-              <th scope="col" className="px-4 py-3 font-display font-bold whitespace-nowrap">
+              <th scope="col" className="px-4 py-2.5 font-display font-semibold whitespace-nowrap">
                 Length · total
               </th>
             </tr>
@@ -85,37 +84,27 @@ export function CourseFitCheck({ slugs }: { slugs?: FitCourseSlug[] }) {
         Inclusive of taxes, paid monthly. About 6 per batch.
       </p>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl bg-paper p-4">
-          <h3 className="flex items-center gap-2 font-display font-bold text-ink">
-            <Icon name="clock" size={18} /> What it takes
-          </h3>
-          <ul className="mt-2 space-y-2 text-sm text-ink/90">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div>
+          <h3 className="font-display font-bold text-ink">What it takes</h3>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink/90 marker:text-brand">
             {FIT_DEMANDS.map((d) => (
-              <li key={d} className="flex gap-2">
-                <Icon name="check" size={16} className="mt-0.5 shrink-0 text-brand" />
-                <span>{d}</span>
-              </li>
+              <li key={d}>{d}</li>
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl bg-paper p-4">
-          <h3 className="flex items-center gap-2 font-display font-bold text-ink">
-            <Icon name="ban" size={18} /> Not for
-          </h3>
-          <ul className="mt-2 space-y-2 text-sm text-ink/90">
+        <div>
+          <h3 className="font-display font-bold text-ink">Not for</h3>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink/90 marker:text-coral">
             {FIT_NOT_FOR.map((d) => (
-              <li key={d} className="flex gap-2">
-                <Icon name="x-circle" size={16} className="mt-0.5 shrink-0 text-coral" />
-                <span>{d}</span>
-              </li>
+              <li key={d}>{d}</li>
             ))}
           </ul>
         </div>
       </div>
 
-      <div className="mt-8 rounded-2xl bg-brand-soft/50 p-5">
-        <h3 className="font-display text-xl font-extrabold text-ink">Sounds like you?</h3>
+      <div className="mt-8 rounded-lg border border-border bg-paper p-5">
+        <h3 className="font-display text-lg font-bold text-ink">Sounds like you?</h3>
         <p className="mt-2 text-sm text-ink/85">{TEACHER_PROMISE}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <WaButton message={FIT_WA_MESSAGE} goal="fit_check_whatsapp" size="lg">

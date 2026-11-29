@@ -2135,3 +2135,17 @@ main h1 {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------- article links ---
+   Links inside blog and guide text: brand green, underlined, like any
+   ordinary article. */
+.article-link {
+  color: var(--brand-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.article-link:hover {
+  text-decoration-thickness: 2px;
+}

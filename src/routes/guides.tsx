@@ -4,7 +4,6 @@ import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { PaymentTrust } from "@/components/PaymentTrust";
-import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
 import { GUIDE_CARDS, GUIDE_GROUPS } from "@/lib/guides";
@@ -66,9 +65,9 @@ function Page() {
               <li className="text-sunshine font-semibold">Guides</li>
             </ol>
           </nav>
-          <span className="eyebrow eyebrow-white mt-5">
-            <Icon name="book" size={14} /> Guides
-          </span>
+          <p className="mt-5 text-sm font-display font-semibold uppercase tracking-wide text-sunshine">
+            Guides
+          </p>
           <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
             English class guides — <span className="text-sunshine">fees, fit, cities</span>
           </h1>
@@ -94,17 +93,14 @@ function Page() {
                   <Link
                     key={g.to}
                     to={g.to}
-                    className="group flex h-full min-w-0 flex-col rounded-2xl border border-border bg-white p-4 transition hover:-translate-y-1 hover:shadow-lg"
+                    className="group flex h-full min-w-0 flex-col rounded-lg border border-border bg-white p-5 transition hover:border-brand/40"
                   >
-                    <span className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand-deep">
-                      <Icon name={g.icon} size={18} />
-                    </span>
-                    <h3 className="font-display text-lg font-extrabold leading-tight text-ink">
+                    <h3 className="font-display text-lg font-bold leading-snug text-ink group-hover:text-brand-deep">
                       {g.title}
                     </h3>
                     <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">{g.sub}</p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-display font-bold text-brand-deep">
-                      Read guide <Icon name="arrow-right" size={14} />
+                    <span className="mt-3 text-sm font-display font-semibold text-brand-deep underline underline-offset-2">
+                      Read guide
                     </span>
                   </Link>
                 ))}
