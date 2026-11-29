@@ -609,21 +609,6 @@ section > .container-x {
   color: #14200a !important;
 }
 
-/* Comparison cards sit inside .bg-cream, whose `p` rule would paint dark type
-   onto dark fills (British Council was unreadable). Lock contrast here. */
-.compare-card[data-ink="0"],
-.compare-card[data-ink="0"] p,
-.compare-card[data-ink="0"] strong {
-  color: var(--ink) !important;
-  -webkit-text-fill-color: var(--ink) !important;
-}
-.compare-card[data-ink="1"],
-.compare-card[data-ink="1"] p,
-.compare-card[data-ink="1"] strong {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-
 /* Consultation proof cards are soft tinted tiles: children inherit the card's
    own deep text colour wherever the band sits. */
 .consult-card p,

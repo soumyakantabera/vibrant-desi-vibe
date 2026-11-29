@@ -23,70 +23,111 @@ const LOGOS: Record<string, { slug: string; name: string }[]> = {
   ],
 };
 
-/** Learn With Smile is the one solid tile; every other brand is a softly
- *  tinted card, so the eye lands on us first. */
-const TONE: Record<(typeof MARKET_COMPARE)[number]["tone"], string> = {
-  us: "compare-card bg-brand shadow-[0_18px_36px_-24px_rgba(4,129,91,.8)]",
-  indigo: "compare-card border border-indigo-pop/30 bg-slate-soft",
-  coral: "compare-card border border-coral/40 bg-terra-soft",
-  sun: "compare-card border border-teal/30 bg-teal-soft",
-  ink: "compare-card border border-plum/30 bg-plum-soft",
-  play: "compare-card border border-sunshine/40 bg-amber-soft",
-};
+/** Column label shown above each cell when a row stacks on a phone. */
+const STACK_LABEL =
+  "max-sm:before:block max-sm:before:text-[11px] max-sm:before:font-display max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink/60 max-sm:before:content-[attr(data-label)]";
 
 /**
- * Dated 2026 online fee + format strip. Same numbers as the institutes guide.
+ * Dated 2026 online fee + format comparison, as one table. Same numbers as
+ * the institutes guide. Our row is tinted green; every other row is equal.
+ * Below 640px each row stacks into a card with its column names shown.
  */
 export function CompareDiff() {
   return (
-    <aside
-      className="mt-10 rounded-3xl border border-border bg-paper p-5 md:p-6"
-      data-compare="2026-online"
-    >
+    <aside className="mt-10" data-compare="2026-online">
       <p className="text-xs font-display font-extrabold uppercase tracking-[0.14em] text-ink/55">
         Online institutes, 2026 · <time dateTime={COMPARE_REVISED}>{COMPARE_BLURB}</time>
       </p>
-      <h2 className="section-title mt-2 font-display font-extrabold text-ink">
+      <h2 className="mt-2 font-display text-2xl font-extrabold leading-snug text-ink md:text-[1.75rem]">
         Us vs PlanetSpark, EngVarta, Cambly and the rest
       </h2>
-      <p className="mt-2 text-sm text-ink/80 leading-relaxed">
+      <p className="mt-2 text-ink/90 leading-relaxed">
         PlanetSpark is live 1:1 for <strong>kids 4–13</strong> (₹13,000–₹65,000/course, a free demo
         class). We are live small-batch for <strong>adults 15+</strong> from ₹1,199/month. Full
         table:{" "}
-        <Link to="/english-institute-comparison-india" className="font-semibold underline">
+        <Link to="/english-institute-comparison-india" className="article-link">
           compare institutes, 2026
         </Link>
         .
       </p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {MARKET_COMPARE.map((row) => (
-          <div
-            key={row.name}
-            className={`rounded-2xl p-4 ${TONE[row.tone]}`}
-            data-ink={row.us ? "1" : "0"}
-          >
-            <p className="text-xs font-display font-extrabold uppercase tracking-[0.12em] opacity-80">
-              {row.us ? "Us · adults 15+" : "Online"}
-            </p>
-            {row.us ? (
-              <span className="mt-2 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
-                <img src={lwsIcon} alt="" aria-hidden width={28} height={28} className="h-7 w-7" />
-              </span>
-            ) : LOGOS[row.name] ? (
-              <span className="mt-2 flex min-h-9 flex-wrap items-center gap-2">
-                {LOGOS[row.name].map((l) => (
-                  <ProviderMark key={l.slug} slug={l.slug} name={l.name} />
-                ))}
-              </span>
-            ) : null}
-            <p className="mt-1 font-display text-base font-extrabold leading-snug">{row.name}</p>
-            <p className="mt-2 text-sm font-semibold">{row.fee}</p>
-            <p className="mt-1 text-xs leading-relaxed opacity-95">{row.extra}</p>
-            <p className="mt-2 text-xs leading-relaxed">
-              {row.batch}. {row.session}
-            </p>
-          </div>
-        ))}
+      <div
+        data-swipe=""
+        className="mt-5 overflow-x-auto rounded-2xl border border-brand/30 bg-white shadow-sm"
+      >
+        <table className="w-full border-collapse text-left text-sm">
+          <caption className="sr-only">
+            Online English providers in 2026: fee, format and what you get
+          </caption>
+          <thead className="bg-brand text-white max-sm:sr-only">
+            <tr>
+              {["Provider", "Fee", "Format", "What you get"].map((h) => (
+                <th
+                  key={h}
+                  scope="col"
+                  className="px-4 py-3 font-display font-bold whitespace-nowrap"
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="max-sm:block">
+            {MARKET_COMPARE.map((row) => (
+              <tr
+                key={row.name}
+                className={`border-t border-border align-top max-sm:block max-sm:py-3 max-sm:first:border-t-0 ${
+                  row.us ? "bg-brand-soft" : "even:bg-paper"
+                }`}
+              >
+                <th
+                  scope="row"
+                  className="px-4 py-3 font-display font-bold text-ink max-sm:block max-sm:py-1"
+                >
+                  <span className="flex flex-wrap items-center gap-2">
+                    {row.us ? (
+                      <img
+                        src={lwsIcon}
+                        alt=""
+                        aria-hidden
+                        width={24}
+                        height={24}
+                        className="h-6 w-6 rounded-md"
+                      />
+                    ) : (
+                      LOGOS[row.name]?.map((l) => (
+                        <ProviderMark key={l.slug} slug={l.slug} name={l.name} />
+                      ))
+                    )}
+                  </span>
+                  <span className={`mt-1 block ${row.us ? "text-brand-deep" : ""}`}>
+                    {row.name}
+                    {row.us && (
+                      <span className="ml-1 text-xs font-semibold">(us · adults 15+)</span>
+                    )}
+                  </span>
+                </th>
+                <td
+                  data-label="Fee"
+                  className={`px-4 py-3 font-semibold text-ink max-sm:block max-sm:py-1 ${STACK_LABEL}`}
+                >
+                  {row.fee}
+                </td>
+                <td
+                  data-label="Format"
+                  className={`px-4 py-3 text-ink/90 max-sm:block max-sm:py-1 ${STACK_LABEL}`}
+                >
+                  {row.batch}
+                </td>
+                <td
+                  data-label="What you get"
+                  className={`px-4 py-3 text-ink/90 max-sm:block max-sm:py-1 ${STACK_LABEL}`}
+                >
+                  {/[.!?]$/.test(row.extra) ? row.extra : `${row.extra}.`} {row.session}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <TrademarkNotice className="mt-3" />
     </aside>
