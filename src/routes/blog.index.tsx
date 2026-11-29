@@ -112,7 +112,7 @@ function Page() {
                   <Link
                     to="/blog/$slug"
                     params={{ slug: p.slug }}
-                    className={`card-soft group flex h-full items-start gap-3 border-l-4 hover:shadow-md transition ${tagStyle(p.tag).tone.bar}`}
+                    className={`group flex h-full items-start gap-3 rounded-2xl border p-5 hover:shadow-md transition ${tagStyle(p.tag).tone.soft} ${tagStyle(p.tag).tone.border}`}
                   >
                     <span>
                       <span className="block font-display font-bold text-ink group-hover:text-brand transition">

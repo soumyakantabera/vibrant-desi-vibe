@@ -110,7 +110,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
       return (
         <h2
           id={headingId(block.text)}
-          className={`mt-12 mb-4 scroll-mt-24 border-l-4 pl-3 font-display text-2xl font-extrabold leading-snug text-ink md:text-[1.75rem] ${t.bar}`}
+          className="mt-12 mb-4 scroll-mt-24 font-display text-2xl font-extrabold leading-snug text-ink md:text-[1.75rem]"
         >
           {block.text}
         </h2>
@@ -208,7 +208,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
                   <tr
                     key={row.join("|")}
                     role="row"
-                    className={`border-t border-border align-top even:bg-paper max-sm:block max-sm:border-l-4 max-sm:py-3 max-sm:first:border-t-0 ${t.bar}`}
+                    className={`border-t border-border align-top even:bg-paper max-sm:block max-sm:py-3 max-sm:first:border-t-0`}
                   >
                     {row.map((cell, i) => (
                       <td
@@ -238,7 +238,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
     case "quote":
       return (
         <blockquote
-          className={`mt-6 border-l-4 rounded-r-2xl px-5 py-4 text-ink font-display font-semibold leading-relaxed ${t.bar} ${t.soft}`}
+          className={`mt-6 rounded-2xl border px-5 py-4 text-ink font-display font-semibold leading-relaxed ${t.border} ${t.soft}`}
         >
           {inline(block.text)}
         </blockquote>
@@ -282,7 +282,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
         );
       }
       return (
-        <div className={`mt-5 rounded-2xl border-l-4 px-5 py-4 ${t.bar} ${t.soft}`}>
+        <div className={`mt-5 rounded-2xl border px-5 py-4 ${t.border} ${t.soft}`}>
           {block.label && (
             <div
               className={`mb-2 text-xs uppercase tracking-wider font-display font-bold ${t.text}`}
@@ -382,10 +382,7 @@ export function ArticleToc({ items }: { items: { id: string; text: string }[] })
 /** The snippet box under the hero on posts and guides. */
 export function ShortAnswer({ text, id }: { text: string; id?: string }) {
   return (
-    <div
-      id={id}
-      className="mb-8 rounded-2xl border border-brand/25 border-l-4 border-l-brand bg-brand-soft p-5"
-    >
+    <div id={id} className="mb-8 rounded-2xl border border-brand/25 bg-brand-soft p-5">
       <p className="text-xs uppercase tracking-[0.14em] font-display font-bold text-brand-deep">
         Short answer
       </p>
