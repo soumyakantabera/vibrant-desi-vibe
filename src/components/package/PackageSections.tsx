@@ -250,8 +250,7 @@ export function PackageBand({ title }: { title?: string }) {
           <h2 className="mt-2 font-extrabold text-ink section-title">
             {title ?? (
               <>
-                Live classes, the Bolo app and the same teacher, from{" "}
-                <FeeText text="₹1,199/month" />.
+                Live classes, the Bolo app and the same teacher, from <FeeText text="₹999/month" />.
               </>
             )}
           </h2>
@@ -497,7 +496,13 @@ export function WeekStrip() {
               <h3 className="text-base font-bold md:text-lg">Your practice, day by day</h3>
               <span className="text-xs font-semibold text-ink/60">Example week</span>
             </div>
-            <div data-swipe="" className="overflow-x-auto">
+            <div
+              data-swipe=""
+              tabIndex={0}
+              role="region"
+              aria-label="Your practice, day by day (scrolls sideways)"
+              className="overflow-x-auto"
+            >
               <table className="w-full min-w-[26rem] table-fixed border-separate border-spacing-1.5 text-xs">
                 <caption className="sr-only">Which practice happens on which day</caption>
                 <thead>
@@ -904,6 +909,9 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
           ref={track}
           onScroll={measure}
           data-swipe=""
+          tabIndex={0}
+          role="region"
+          aria-label="Video lessons (scrolls sideways)"
           className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-7 sm:px-7 lg:-mx-10 lg:px-10"
         >
           {shown.length === 0 && <BoloEmpty />}
@@ -1051,6 +1059,9 @@ export function MarketCompare() {
 
         <VizIn
           data-swipe=""
+          tabIndex={0}
+          role="region"
+          aria-label="Learning options compared (scrolls sideways)"
           className="mt-5 overflow-x-auto rounded-3xl border border-border bg-white"
         >
           <table className="w-full min-w-[46rem] border-collapse text-left text-sm">

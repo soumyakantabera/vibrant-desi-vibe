@@ -31,7 +31,7 @@ export const body: ArticleBody = [
       "You can stay for the full course: 6 months for Basic, 4 for Intermediate, 3 for Interactive Speaking, 2 for Interview Preparation. You pay monthly, but the plan needs the months.",
       "You are willing to speak, and get things wrong, in front of about 5 other adults every class.",
       "You accept that nobody gets fluent in 30 days.",
-      "You can fund the whole course: Basic ₹7,194 in total, Intermediate ₹7,996, Interactive Speaking ₹4,797, Interview Preparation ₹4,998, inclusive of taxes.",
+      "You can fund the whole course: Basic ₹5,994 in total, Intermediate ₹7,996, Interactive Speaking ₹4,797, Interview Preparation ₹4,998, inclusive of taxes.",
     ],
   },
 
@@ -67,7 +67,7 @@ export const body: ArticleBody = [
     items: [
       "You pay one month at a time by UPI or card. No EMI, loan, auto-debit or annual lock-in.",
       "A month cancelled before its first class is refunded in full. See [our refund policy](/refunds) and [Before you pay](/before-you-pay-spoken-english-course).",
-      "Want to see a class first? The [₹99 Demo Class](/course-demo-session) is one live class, adjusted in your fee if you join within 48 hours.",
+      "Want to see a class first? The [₹199 Demo Class](/course-demo-session) is one live class, adjusted in your fee if you join within 48 hours.",
     ],
   },
 

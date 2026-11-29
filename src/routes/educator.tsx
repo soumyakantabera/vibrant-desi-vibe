@@ -157,7 +157,7 @@ function Page() {
             Sunanda Dey leads Learn With Smile and teaches Intermediate English. Co-educators Janvi
             B., Aryakanya H. and Sneha C. teach Interactive Speaking, Basic Spoken English, and
             Spoken English through Hindi and Bengali. Every batch keeps the same teacher. About 6 in
-            a batch, from ₹1,199/mo, inclusive of taxes.
+            a batch, from ₹999/mo, inclusive of taxes.
           </p>
         </div>
       </section>

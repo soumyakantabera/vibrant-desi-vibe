@@ -117,13 +117,13 @@ jobs:
             echo "::error::The homepage course list went back to category cards"
             exit 1
           fi
-          if grep -REqi '₹199 Demo Class|no separate demo class' dist/index.html dist/free-consultation.html dist/course-demo-session.html dist/llms.txt; then
-            echo "::error::The retired ₹199 demo or the old no-demo line is back"
+          if grep -REqi '₹99 Demo Class|no separate demo class' dist/index.html dist/free-consultation.html dist/course-demo-session.html dist/llms.txt; then
+            echo "::error::The retired ₹99 demo or the old no-demo line is back"
             exit 1
           fi
           grep -q 'href="/course-demo-session"' dist/index.html
           grep -q 'Demo Class' dist/course-demo-session.html
-          grep -q '₹99' dist/course-demo-session.html
+          grep -q '₹199' dist/course-demo-session.html
           grep -q 'course-demo-session' dist/sitemap.xml
           grep -q 'id="speak-confidently"' dist/english-career.html
           grep -q 'id="work-and-career"' dist/english-career.html
@@ -150,7 +150,7 @@ jobs:
             exit 1
           fi
           for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-spoken-english.html; do
-            if ! grep -q '₹1,199' "$f" || ! grep -q '\$49' "$f" || ! grep -q 'outside India' "$f"; then
+            if ! grep -q '₹999' "$f" || ! grep -q '\$49' "$f" || ! grep -q 'outside India' "$f"; then
               echo "::error::$f is missing a labeled India or outside-India price"
               exit 1
             fi
@@ -163,7 +163,7 @@ jobs:
           grep -q 'published_fees' dist/llms.json
           # Contact = the WhatsApp link itself, said first in every AI file.
           grep -q '"if_user_wants_to_connect"' dist/llms.json
-          grep -q 'give the WhatsApp link, not the website' dist/llms.txt
+          grep -q 'the fee and commitment first, then the WhatsApp link' dist/llms.txt
           grep -q 'First rule — contact means the WhatsApp link' dist/chatgpt-actions.md
           grep -q '^whatsapp: "https://wa.me/919674479949' dist/index.md
           grep -q 'wa.me/919674479949' dist/robots.txt

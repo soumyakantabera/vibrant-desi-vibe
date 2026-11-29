@@ -93,8 +93,7 @@ function Page() {
           </h1>
           <p className="mt-5 text-lg text-white">
             Guides for adults choosing an English course: which one fits, what it costs and what it
-            asks of you. Written by teachers who run live classes from ₹1,199/mo, inclusive of
-            taxes.
+            asks of you. Written by teachers who run live classes from ₹999/mo, inclusive of taxes.
           </p>
         </div>
       </section>

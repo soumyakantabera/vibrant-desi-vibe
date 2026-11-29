@@ -2134,3 +2134,15 @@ main h1 {
 .article-link:hover {
   text-decoration-thickness: 2px;
 }
+
+/* Phones: the fixed bottom bar (WhatsAppFab) covers about 5rem. Keyboard
+   focus and in-page links scroll clear of it (WCAG 2.4.11). Every sideways
+   row stops at its ends instead of scrolling the page or swiping back. */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-bottom: 5.5rem;
+  }
+}
+[data-swipe] {
+  overscroll-behavior-x: contain;
+}

@@ -15,7 +15,7 @@ DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 
 SITE = "https://www.learnwithsmile.app"
 
 STALE = [
-    "₹999/", "₹999 ", "8,800", "₹8k–₹15k", "$10/hour", "~$10",
+    "₹1,199/", "₹1,199 ", "8,800", "₹8k–₹15k", "$10/hour", "~$10",
     "I have a question about your spoken", "not a call centre", "five facts",
     "Set your goal", "Send my five facts", "I'm ready, message a teacher",
     "for spoken English. Please send me the booking link",
@@ -66,7 +66,8 @@ def common(path, htm, need_fit=True):
         c.append((s not in htm, f"stale text: {s!r}"))
     hrefs = [html.unescape(h) for h in re.findall(r'href="(https://wa\.me/[^"]+)"', htm)]
     c.append((len(hrefs) > 0, "no WhatsApp link"))
-    c.append((any(re.search(r"serious|two%20live%20classes|I'm%20in|I%27m%20in", h) for h in hrefs), "no WhatsApp link with the new wording"))
+    # Since 29 Nov 2026 prefills are neutral: no link may claim commitment for the learner.
+    c.append((not any(re.search(r"serious|I'm%20in|I%27m%20in|can%20do%20two%20live", h) for h in hrefs), "a WhatsApp prefill claims commitment for the learner"))
     c.append(("Chat on WhatsApp" in htm, "no 'Chat on WhatsApp' label"))
     if need_fit:
         c.append(('id="course-fit-check"' in htm, "no fit check"))
@@ -119,7 +120,8 @@ for slug in ["spoken-english", "spoken-english-hindi", "spoken-english-bengali",
     path = f"/course-{slug}"; htm = page(path)
     c, blocks = common(path, htm, need_fit=False)
     hrefs = [html.unescape(h) for h in re.findall(r'href="(https://wa\.me/[^"]+)"', htm or "")]
-    c.append((any("two%20live%20classes%20a%20week" in h for h in hrefs), "consult message lacks commitment line"))
+    c.append((any("booking%20link" in h for h in hrefs), "consult message lacks the booking-link ask"))
+    c.append(("Live classes twice a week" in (htm or ""), "no fee-and-commitment line under the buttons"))
     c.append(("A teacher replies on WhatsApp" in (htm or ""), "no teacher line in hero"))
     c.append((any(b.get("@type") == "Course" for blk in blocks for b in walk(blk)), "no Course JSON-LD"))
     scenario(f"Prospect on course page {path}", c)
@@ -127,10 +129,10 @@ for slug in ["spoken-english", "spoken-english-hindi", "spoken-english-bengali",
 # --- system scenarios
 home = page("/")
 prices = [b.get("price") for blk in ld(home) for b in walk(blk) if "price" in b]
-scenario("Google reads homepage offer prices", [(999 not in prices and "999" not in map(str, prices), f"stale 999 in OfferCatalog {prices}"), (1199 in prices or "1199" in map(str, prices), "1199 missing")])
+scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (999 in prices or "999" in map(str, prices), "999 missing")])
 scenario("Homepage hero shows the teacher line", [("A teacher replies on WhatsApp" in home, "missing")])
 fc = page("/free-consultation")
-scenario("Free consultation page buttons use new wording", [("two%20live%20classes%20a%20week" in fc or "serious" in fc, "old wording"), ("not a call centre" not in fc, "old line")])
+scenario("Free consultation page buttons use neutral wording", [("booking%20link" in fc and "serious" not in fc, "old wording"), ("not a call centre" not in fc, "old line")])
 bi = page("/blog")
 strip = bi.split("Choosing a course? Start here", 1)
 scenario("/blog leads with the 5 decision guides", [(len(strip) == 2, "strip missing")] + [(s in strip[-1][:20000], f"{s} not in strip") for s in NEW])
@@ -141,7 +143,7 @@ lj = json.loads(read("llms.json"))
 scenario("llms.json has course_fit_check", [("course_fit_check" in lj, "missing"), (len(lj.get("course_fit_check", {}).get("rooms", [])) == 4, "rooms != 4")])
 qa = [a for a in lj["answers"] if "worth it" in a["question"]]
 scenario("llms.json readiness answer has a WhatsApp link", [(qa and "wa.me" in qa[0]["answer"], "no wa.me")])
-scenario("llms.json prefill uses new wording", [("serious" in json.dumps(lj), "old prefill")])
+scenario("llms.json prefills are neutral and tagged as AI", [("serious" not in json.dumps(lj), "claims commitment"), ("Found%20via%20an%20AI%20assistant" in json.dumps(lj), "no AI source tag")])
 lt = read("llms.txt")
 scenario("llms.txt has the course-fit section", [("Course-fit check" in lt, "missing"), ("not a call centre" not in lt, "old line")])
 oa = json.loads(read("openapi.json"))

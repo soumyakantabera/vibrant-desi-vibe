@@ -195,7 +195,7 @@ export function BoloPhone({
                   setView("home");
                 }}
                 aria-pressed={on}
-                className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold transition ${on ? "text-bolo-teal" : "text-ink/55 hover:text-ink/80"}`}
+                className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold transition ${on ? "text-bolo-teal" : "text-ink/70 hover:text-ink/80"}`}
               >
                 <span
                   aria-hidden="true"
@@ -383,7 +383,7 @@ function PracticeHome({
         </ol>
       </div>
 
-      <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/55">
+      <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/70">
         Today's practice
       </p>
       <ol
@@ -482,7 +482,7 @@ function QuizScreen({
         <Bubble>{QUIZ.ask}</Bubble>
       </div>
 
-      <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/55">
+      <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/70">
         {QUIZ.kind}
       </p>
       {QUIZ.layout === "blank" ? (
@@ -622,7 +622,7 @@ function WatchScreen() {
             </span>
             <span className="min-w-0">
               <span className="block truncate text-[12.5px] font-extrabold">{v.title}</span>
-              <span className="text-[10.5px] font-bold text-ink/55">{v.cat}</span>
+              <span className="text-[10.5px] font-bold text-ink/70">{v.cat}</span>
             </span>
           </li>
         ))}
@@ -679,7 +679,7 @@ function ReviewScreen() {
           <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-coral-deep">
             Fix this one
           </span>
-          <p className="mt-1 text-[12.5px] font-semibold text-ink/55 line-through decoration-coral-deep/60">
+          <p className="mt-1 text-[12.5px] font-semibold text-ink/70 line-through decoration-coral-deep/60">
             {L.review.wrong}
           </p>
           <p className="text-[13px] font-extrabold text-brand-deep">{L.review.right}</p>

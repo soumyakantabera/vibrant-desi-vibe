@@ -35,7 +35,7 @@ const STACK_LABEL =
 export function CompareDiff() {
   return (
     <aside className="mt-10" data-compare="2026-online">
-      <p className="text-xs font-display font-extrabold uppercase tracking-[0.14em] text-ink/55">
+      <p className="text-xs font-display font-extrabold uppercase tracking-[0.14em] text-ink/70">
         Online institutes, 2026 · <time dateTime={COMPARE_REVISED}>{COMPARE_BLURB}</time>
       </p>
       <h2 className="mt-2 font-display text-2xl font-extrabold leading-snug text-ink md:text-[1.75rem]">
@@ -43,8 +43,7 @@ export function CompareDiff() {
       </h2>
       <p className="mt-2 text-ink/90 leading-relaxed">
         PlanetSpark is live 1:1 for <strong>kids 4–13</strong> (₹13,000–₹65,000/course, a free demo
-        class). We are live small-batch for <strong>adults 15+</strong> from ₹1,199/month. Full
-        table:{" "}
+        class). We are live small-batch for <strong>adults 15+</strong> from ₹999/month. Full table:{" "}
         <Link to="/english-institute-comparison-india" className="article-link">
           compare institutes, 2026
         </Link>
@@ -52,6 +51,9 @@ export function CompareDiff() {
       </p>
       <div
         data-swipe=""
+        tabIndex={0}
+        role="region"
+        aria-label="Comparison table (scrolls sideways)"
         className="mt-5 overflow-x-auto rounded-2xl border border-brand/30 bg-white shadow-sm"
       >
         <table className="w-full border-collapse text-left text-sm">

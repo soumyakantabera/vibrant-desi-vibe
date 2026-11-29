@@ -77,23 +77,30 @@ function bold(text: string, nextKey: () => number): ReactNode[] {
   return out;
 }
 
-export function WaStrip({ message }: { message: string }) {
+/**
+ * The mid-article strip (after the second section). Until 29 Nov 2026 it held
+ * two WhatsApp buttons about 450 words in, long before the reader had seen a
+ * fee, and most chats from mass-search articles started there. It now gives
+ * the fee and what the course asks, and points to the fees page and the level
+ * test; the WhatsApp buttons come after the course-fit check.
+ */
+export function FeeStrip() {
   return (
     <aside className={`mt-8 ${CALLOUT}`} data-cta-location="mid_article">
-      <p className="font-display font-extrabold leading-snug text-ink">{CONSULTATION.headline}</p>
-      <p className="mt-1 text-sm leading-relaxed text-ink/85">{CONSULTATION.punch}</p>
-      <p className="mt-1 text-xs font-semibold text-brand-deep">
-        <FeeText text={CONSULTATION.hook} />
+      <p className="font-display font-extrabold leading-snug text-ink">
+        Want a teacher to practise this with you?
+      </p>
+      <p className="mt-1 text-sm leading-relaxed text-ink/85">
+        <FeeText text="Live online classes twice a week, about 6 per batch, the same teacher for the whole course. From ₹999/month, inclusive of taxes." />
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <WaButton message={message} variant="sun" className="btn-chunky w-full">
-          {DEMO_CTA}
-        </WaButton>
-        <WaButton message={message} variant="wa" className="btn-chunky w-full">
-          {CHAT_CTA}
-        </WaButton>
+        <Link to="/english-class-fees-india" className="btn btn-sun btn-chunky w-full">
+          See courses and fees <Icon name="arrow-right" size={16} />
+        </Link>
+        <Link to="/english-speaking-level-test" className="btn btn-outline btn-chunky w-full">
+          Check your level in 1 minute
+        </Link>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-ink/75">{TEACHER_PROMISE}</p>
     </aside>
   );
 }
@@ -186,6 +193,9 @@ function BlockView({ block, section }: { block: Block; section: number }) {
         <figure className="mt-6">
           <div
             data-swipe=""
+            tabIndex={0}
+            role="region"
+            aria-label="Table (scrolls sideways)"
             className={`overflow-x-auto rounded-2xl border bg-white shadow-sm ${t.border}`}
           >
             <table role="table" className="w-full text-sm text-left border-collapse">
@@ -322,7 +332,9 @@ function BlockView({ block, section }: { block: Block; section: number }) {
               {CHAT_CTA}
             </WaButton>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-ink/75">{TEACHER_PROMISE}</p>
+          <p className="mt-3 text-xs leading-relaxed text-ink/75">
+            <FeeText text={TEACHER_PROMISE} />
+          </p>
         </aside>
       );
   }
@@ -343,7 +355,7 @@ export function ArticleBody({ body, waMessage }: { body: ArticleBodyBlocks; waMe
     <div className="max-w-none">
       {body.map((block, i) => (
         <Fragment key={i}>
-          {waMessage && insertAt === i ? <WaStrip message={waMessage} /> : null}
+          {waMessage && insertAt === i ? <FeeStrip /> : null}
           <BlockView block={block} section={sections[i]} />
         </Fragment>
       ))}

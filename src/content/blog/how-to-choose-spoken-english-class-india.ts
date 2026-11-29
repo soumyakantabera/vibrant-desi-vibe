@@ -17,7 +17,7 @@ export const body: ArticleBody = [
       "**What the free session actually is.** A class you speak in, a counsellor pitch, or counselling that names your bottleneck. If they only pitch, leave. Ours is a small-batch consultation with personalised advice: [what you get](/free-consultation).",
       "**Google reviews as patterns, not stars.** Read the 3-star comments. They name batch size, fees, and “I never spoke”. 5-star walls with no specifics are ads.",
       "**Certificate vs speaking.** Visa/university → British Council or similar. Job interview in India → they will judge you in 60 seconds, not your PDF. We do not issue a certificate; we say so.",
-      "**Price per live hour.** Divide the monthly fee by the live hours you get. Ours comes to about ₹100 an hour (₹1,199 for up to 12 hours). British Council’s India rates work out to roughly ₹440–₹690 an hour, and Cambly’s India plans about ₹1,300. Then ask how much of that time you actually speak.",
+      "**Price per live hour.** Divide the monthly fee by the live hours you get. Ours comes to about ₹83 an hour (₹999 for up to 12 hours). British Council’s India rates work out to roughly ₹400–₹690 a live hour (its cheapest, myEnglish online, is ₹4,750 for 12 live hours plus 38 hours of guided self-study), and Cambly’s India plans about ₹1,300. Then ask how much of that time you actually speak.",
       "**Months paid today.** One month, not a year. If the discount needs 6–12 months upfront, the discount is the trap. We bill one month at a time.",
       "**Loans, EMIs and auto-debit.** No EMI form, no saved card, no UPI mandate. A subscription you did not switch on keeps charging after you stop. We have none of these.",
       "**Refund rule in writing.** Ask for it on WhatsApp before you pay. Ours: a month cancelled before its first class is refunded in full, started within 2 working days. More in [Before you pay](/before-you-pay-spoken-english-course).",
@@ -41,7 +41,7 @@ export const body: ArticleBody = [
         "Cambly: accent, not a 6-month map",
       ],
       ["Parent app, games, under-14", "PlanetSpark-style 1:1. Never our adult batch."],
-      ["₹1,199/mo, about 6 learners, inclusive of taxes", "Us. 7 years, 500+ learners, 11 states."],
+      ["₹999/mo, about 6 learners, inclusive of taxes", "Us. 7 years, 500+ learners, 11 states."],
     ],
   },
 
@@ -75,7 +75,7 @@ export const body: ArticleBody = [
       ["Walk-in, 25–40 in the room", "Veta-style / city classroom"],
       ["Visa stack, IELTS add-on", "Exam shop. Fine if the form asked."],
       [
-        "Small-batch consultation, personalised advice, bottleneck named, cap printed ≈6, ₹1,199/mo inclusive of taxes",
+        "Small-batch consultation, personalised advice, bottleneck named, cap printed ≈6, ₹999/mo inclusive of taxes",
         "Us. 7 years, 500+ learners, 11 states.",
       ],
     ],
@@ -90,7 +90,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "**“Is ₹1,199 too cheap to be real?”** Inclusive of taxes, batch of around 6, up to 2 live classes a week. You are paying for a seat and a named teacher, not a mall and a certificate wall.",
+      "**“Is ₹999 too cheap to be real?”** Inclusive of taxes, batch of around 6, up to 2 live classes a week. You are paying for a seat and a named teacher, not a mall and a certificate wall.",
       "**“Can I start next week?”** Usually yes. Message for the next IST slot. Get a free consultation first: we diagnose the room before we seat you.",
       "**“Do you issue a certificate?”** No. Indian interviews hear you. Visas read an exam-board score: sit IELTS with the test board; we do not sell that paper. Market fees: [IELTS coaching fees](/ielts-coaching-fees-india).",
     ],
@@ -102,7 +102,7 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "Get a free consultation. We name the bottleneck, answer your queries, and place you in one room, or tell you to stay free. About 6 learners. From ₹1,199/mo.",
+    text: "Get a free consultation. We name the bottleneck, answer your queries, and place you in one room, or tell you to stay free. About 6 learners. From ₹999/mo.",
     course: "/free-consultation",
     label: "Get Free Consultation",
   },

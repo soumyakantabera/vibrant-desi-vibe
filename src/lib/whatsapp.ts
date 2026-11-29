@@ -3,6 +3,12 @@ export const WHATSAPP_DISPLAY = "+91 96744 79949";
 export const CALL_LINK = `tel:+${WHATSAPP_PHONE}`;
 
 /**
+ * sessionStorage key holding the AI assistant or search engine this tab
+ * arrived from. Written by <AiArrival>, read by <WaSourceTag>.
+ */
+export const ARRIVAL_KEY = "lws-ai-source";
+
+/**
  * Primary conversion labels.
  *
  * Two different actions, two different first messages:
@@ -19,31 +25,52 @@ export const DEMO_CTA = "Get Free Consultation";
 /** Same SVG on every Get Free Consultation button — never a letter or ligature. */
 export const CONSULT_ICON = "compass" as const;
 export const CHAT_CTA = "Chat on WhatsApp";
+/**
+ * First messages are neutral (29 Nov 2026). From 26 Nov they said "I'm serious"
+ * and "I can do two live classes a week" for the learner, so every one-tap
+ * chat looked committed and admissions could no longer tell a buyer from a
+ * browser. The commitment now sits in the line under the buttons
+ * (TEACHER_PROMISE), before the tap; what the learner adds in their own
+ * words is the signal.
+ */
 /** The consultation request: a free group slot, booked through a link we send. */
 export const DEMO_MSG =
-  "Hi, I'm serious about my spoken English and can do two live classes a week. Please send the free consultation booking link.";
-/**
- * The chat button. Worded as intent, not a vague question (Nov 2026): the
- * learner says they are ready, and the teacher replies with course and batch.
- */
-export const CHAT_MSG =
-  "Hi, I'm serious about my spoken English. Which course fits me, and when does the next batch start?";
+  "Hi, I'd like a free consultation for spoken English. Please send the booking link.";
+/** The chat button: a plain question. The page tag says where it came from. */
+export const CHAT_MSG = "Hi, I'd like to know about your spoken English classes.";
 
 /**
- * The line under the WhatsApp buttons: who replies, what they send, and what
- * we do not do. Shows we are serious, so the people who message are too.
+ * The line under the WhatsApp buttons: the fee and the commitment, then who
+ * replies. Render it through <FeeText> so outside-India visitors see their own
+ * list. Saying the commitment before the tap filters the chats that follow.
  */
-export const TEACHER_PROMISE = "A teacher replies on WhatsApp within 24 hours. No sales calls.";
+export const TEACHER_PROMISE =
+  "Live classes twice a week, from ₹999/month. A teacher replies on WhatsApp within 24 hours. No sales calls.";
+
+/** Claims a learner should make in their own words, never in a prefill. */
+const CLAIMS = [
+  /\s*I'm serious about (?:my [^.]*?|this)(?: and can do two live classes a week)?\./gi,
+  /\s*I can do two live classes a week\./gi,
+  /\s*I've read what the course takes and I'm in\./gi,
+];
 
 function sentence(message: string): string {
   const t = message.trim().replace(/\s+/g, " ");
   return /[.?!)]$/.test(t) ? t : `${t}.`;
 }
 
+/** Removes commitment claims from any message, wherever it was written. */
+export function neutral(message: string): string {
+  let t = sentence(message);
+  for (const re of CLAIMS) t = t.replace(re, "");
+  t = t.replace(/^Hi,\s*$/, "").trim();
+  return t || CHAT_MSG;
+}
+
 /** Page-specific consultation request, e.g. waConsult("Business English"). */
 export function waConsult(forWhat?: string): string {
   if (!forWhat?.trim()) return DEMO_MSG;
-  return `Hi, I'm serious about my ${forWhat.trim()} and can do two live classes a week. Please send the free consultation booking link.`;
+  return `Hi, I'd like a free consultation for ${forWhat.trim()}. Please send the booking link.`;
 }
 
 /**
@@ -52,39 +79,31 @@ export function waConsult(forWhat?: string): string {
  * or city) and gains the booking-link ask; anything else becomes DEMO_MSG.
  */
 export function consultRequest(message: string): string {
-  const t = sentence(message);
+  const t = neutral(message);
   if (/booking link/i.test(t)) return t;
-  if (/consultation/i.test(t)) {
-    return `${t} I can do two live classes a week. Please send the booking link.`;
-  }
+  if (/consultation/i.test(t)) return `${t} Please send the booking link.`;
   return DEMO_MSG;
 }
 
-/**
- * Chat-button messages keep the page's own words (course, city) and gain the
- * commitment line, so every first chat opens on intent. Messages that already
- * say it are left alone.
- */
+/** Chat-button messages keep the page's own words (course, city), neutrally. */
 export function chatRequest(message: string): string {
-  const t = sentence(message);
-  if (/serious|ready for|booking link|I'm in\b/i.test(t)) return t;
-  return `${t} I'm serious about this.`;
+  return neutral(message);
 }
 
 /**
- * Generic first messages carry the page they were sent from, so every chat
- * shows its source on the first line — no tracking code, no lead ID.
+ * Every first message carries the page it was sent from, so every chat shows
+ * its source on the first line — no tracking code, no lead ID. Pages without
+ * a label in the router are tagged on click by <WaSourceTag>.
  */
 export function withPageTag(message: string, pageLabel?: string): string {
   const t = sentence(message);
-  if (!pageLabel) return t;
-  if (t !== sentence(CHAT_MSG) && t !== sentence(DEMO_MSG)) return t;
+  if (!pageLabel || /\(From the /.test(t)) return t;
   return `${t} (From the ${pageLabel} page.)`;
 }
 
-/** A plain WhatsApp deep link. The message is sent as written. */
+/** A WhatsApp deep link. Commitment claims are removed; the rest is sent as written. */
 export function waLink(message: string) {
-  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(sentence(message))}`;
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(neutral(message))}`;
 }
 
 /** Identical to waLink; kept for existing imports. */

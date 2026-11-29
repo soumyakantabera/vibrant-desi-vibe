@@ -23,7 +23,7 @@ const ROWS = [
     icon: "smile" as const,
     tag: "Us",
     title: "Learn With Smile",
-    fee: "From ₹1,199/mo, tax incl.",
+    fee: "From ₹999/mo, tax incl.",
     body: "Named live teacher. About 6 in a batch. 6-month map. 500+ learners, 7 years. Kolkata, pan-India, now worldwide. Free consultation — not a class.",
   },
   {
@@ -63,7 +63,7 @@ const ROWS = [
     icon: "trophy" as const,
     tag: "Exam & CEFR",
     title: "British Council",
-    fee: "₹8,900–₹10,350 / 15–22.5 hrs",
+    fee: "₹4,750 (12 live hrs) to ₹10,350 (15 hrs)",
     body: "CEFR groups, often 8–12. Strong classroom if you want that syllabus. When a form needs IELTS, sit it with IDP, the IELTS provider in India. We train the speaking you need for work and interviews.",
   },
   {
@@ -165,7 +165,7 @@ function Page() {
           </span>
           <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
             Compare English classes in India —{" "}
-            <span className="text-sunshine">₹1,199 live vs apps and institutes</span>
+            <span className="text-sunshine">₹999 live vs apps and institutes</span>
           </h1>
           <p className="mt-5 text-lg text-white/95">
             Learn With Smile vs PlanetSpark, EngVarta, Cambly, italki, British Council. We sell the
@@ -203,7 +203,7 @@ function Page() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {ROWS.map((row) => (
               <FeatureCard key={row.title} icon={row.icon} color={row.color} title={row.title}>
-                <p className="text-xs font-bold uppercase tracking-wide text-ink/55">{row.tag}</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-ink/70">{row.tag}</p>
                 <p className="mt-1 font-display text-lg font-extrabold text-ink">{row.fee}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/80">{row.body}</p>
               </FeatureCard>
@@ -234,7 +234,7 @@ function Page() {
         <div className="container-x max-w-2xl text-center text-cream">
           <h2 className="text-cream section-title">Compare in a class.</h2>
           <p className="mt-3 text-white">
-            About 6 learners. From ₹1,199/mo, inclusive of taxes. Spoken, Interactive, Workplace and
+            About 6 learners. From ₹999/mo, inclusive of taxes. Spoken, Interactive, Workplace and
             Interview Preparation.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">

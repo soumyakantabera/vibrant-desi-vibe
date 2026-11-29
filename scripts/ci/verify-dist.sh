@@ -5,7 +5,7 @@
 #
 # Fails the deploy if the prerender silently regressed to a blank SPA shell —
 # the exact failure this pipeline exists to prevent — or if the sitemap, the
-# AI files, the fees or the WhatsApp-first contact rule went missing.
+# AI files, the fees or the fee-first contact rule went missing.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -73,14 +73,14 @@ if ! grep -q 'child-protection' dist/llms.json; then
   echo "::error::llms.json is missing child-protection"; exit 1
 fi
 if ! grep -q '"if_user_wants_to_connect"' dist/llms.json \
-   || ! grep -q 'give the WhatsApp link, not the website' dist/llms.txt; then
-  echo "::error::llms files lost the WhatsApp-first contact rule"; exit 1
+   || ! grep -q 'the fee and commitment first, then the WhatsApp link' dist/llms.txt; then
+  echo "::error::llms files lost the fee-first contact rule"; exit 1
 fi
 if ! grep -q 'g.page' dist/index.html; then
   echo "::error::index.html is missing Google Business sameAs"; exit 1
 fi
-if ! grep -q '₹1,199' dist/course-spoken-english.html; then
-  echo "::error::spoken english page missing ₹1,199"; exit 1
+if ! grep -q '₹999' dist/course-spoken-english.html; then
+  echo "::error::spoken english page missing ₹999"; exit 1
 fi
 # Both lists, labeled. Titles stay on the India price. The script
 # bundle is not a price list. Another company's "$10/hour" stays.
@@ -88,7 +88,7 @@ if grep -E '<title>[^<]*(\$49|\$79|\$99|USD)' dist/*.html; then
   echo "::error::A page title left the India rupee price"; exit 1
 fi
 for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-spoken-english.html; do
-  if ! grep -q '₹1,199' "$f" || ! grep -q '\$49' "$f" || ! grep -q 'outside India' "$f"; then
+  if ! grep -q '₹999' "$f" || ! grep -q '\$49' "$f" || ! grep -q 'outside India' "$f"; then
     echo "::error::$f is missing a labeled India or outside-India price"; exit 1
   fi
 done

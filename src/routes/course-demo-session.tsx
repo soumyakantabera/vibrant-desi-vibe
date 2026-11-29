@@ -26,7 +26,7 @@ const STEPS = [
   },
   {
     n: "2",
-    title: "Pay ₹99",
+    title: "Pay ₹199",
     body: "Inclusive of taxes. This holds your seat. We place you in a live batch within 72 hours of payment.",
   },
   {
@@ -37,7 +37,7 @@ const STEPS = [
   {
     n: "4",
     title: "Join if it fits",
-    body: "Take admission within 48 hours and the ₹99 is adjusted against your course fee.",
+    body: "Take admission within 48 hours and the ₹199 is adjusted against your course fee.",
   },
 ];
 
@@ -58,7 +58,7 @@ function DemoSessionPage() {
       goal="whatsapp_demo"
       className="w-full sm:w-auto"
     >
-      Book the {fee("₹99")} Demo Class
+      Book the {fee("₹199")} Demo Class
     </WaButton>
   );
 
@@ -85,7 +85,7 @@ function DemoSessionPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-base text-white sm:text-lg">
               {fee(
-                "Sit one real 90-minute live class with our teacher, in a batch of about 6, for ₹99. Join within 48 hours and the ₹99 is adjusted against your course fee.",
+                "Sit one real 90-minute live class with our teacher, in a batch of about 6, for ₹199. Join within 48 hours and the ₹199 is adjusted against your course fee.",
               )}
             </p>
           </div>
@@ -95,7 +95,7 @@ function DemoSessionPage() {
                 One class
               </p>
               <p className="mt-1 font-display text-3xl font-extrabold leading-none text-white sm:text-4xl">
-                {fee("₹99")}
+                {fee("₹199")}
               </p>
               <p className="mt-1 text-xs font-semibold text-white/90">
                 <MarketCopy inr="90 min · tax included" usd={`90 min · ${intlUnit()}`} />
@@ -198,7 +198,7 @@ function DemoSessionPage() {
           <h2 className="text-cream section-title">See the class. Then decide.</h2>
           <p className="mx-auto mt-3 max-w-xl text-white">
             {fee(
-              "₹99 for one 90-minute class with the teacher, adjusted in your fee if you join within 48 hours.",
+              "₹199 for one 90-minute class with the teacher, adjusted in your fee if you join within 48 hours.",
             )}
           </p>
           <div className="mt-6">{book}</div>

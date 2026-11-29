@@ -26,7 +26,7 @@ export const body: ArticleBody = [
       ["Speaking in front of others", "Never", "Every class"],
       ["Hearing others corrected", "No", "Yes, and you learn from it"],
       ["Same teacher", "Only if you rebook them", "Yes, for the whole batch"],
-      ["How you pay", "Per hour or session", "Per month. Ours: ₹1,199–₹2,499, inclusive of taxes"],
+      ["How you pay", "Per hour or session", "Per month. Ours: ₹999–₹2,499, inclusive of taxes"],
     ],
   },
 
@@ -71,7 +71,7 @@ export const body: ArticleBody = [
       [
         "cannot hold a basic conversation yet",
         "[Basic Spoken English](/course-spoken-english)",
-        "₹1,199/month · 6 months",
+        "₹999/month · 6 months",
       ],
       [
         "speak with errors and fillers",

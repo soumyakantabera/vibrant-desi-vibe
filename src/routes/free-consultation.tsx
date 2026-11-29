@@ -176,6 +176,9 @@ function Page() {
           <figure>
             <div
               data-swipe=""
+              tabIndex={0}
+              role="region"
+              aria-label="Which course fits which bottleneck (scrolls sideways)"
               className="overflow-x-auto rounded-2xl border border-border bg-white"
             >
               <table className="w-full text-sm text-left border-collapse">
@@ -275,6 +278,9 @@ function Page() {
           <figure>
             <div
               data-swipe=""
+              tabIndex={0}
+              role="region"
+              aria-label="Their free session compared with ours (scrolls sideways)"
               className="overflow-x-auto rounded-2xl border border-border bg-white"
             >
               <table className="w-full text-sm text-left border-collapse">
@@ -343,7 +349,7 @@ function Page() {
         eyebrow="Before You Book"
         title="Questions about the consultation"
         subtitle="Message anytime. We reply 10am–midnight IST every day."
-        waMessage="Hi, I'm serious about my spoken English and can do two live classes a week. Please send the free consultation booking link."
+        waMessage="Hi, I'd like a free consultation for spoken English. Please send the booking link."
       />
 
       <section

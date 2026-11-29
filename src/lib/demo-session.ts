@@ -1,5 +1,5 @@
 /**
- * The ₹99 Demo Class (back from 24 November 2026).
+ * The ₹199 Demo Class (back from 24 November 2026).
  *
  * One paid seat in a real live batch, so a learner can see the teaching
  * before enrolling. It is not a course, not a trial week and not the free
@@ -15,12 +15,12 @@ export const DEMO_SESSION = {
   path: "/course-demo-session" as const,
   title: "Demo Class",
   minutes: 90,
-  inr: 99,
-  price: "₹99",
+  inr: 199,
+  price: "₹199",
   scheduleWithinHours: 72,
   adjustWithinHours: 48,
   /** One sentence for assistants, schema and FAQs. India figure. */
-  rule: "The Demo Class is one real 90-minute live class in a batch of about 6, for ₹99 inclusive of taxes. Book it on WhatsApp. It is not refunded in cash; if you take admission within 48 hours after the class, the ₹99 is adjusted against your course fee.",
+  rule: "The Demo Class is one real 90-minute live class in a batch of about 6, for ₹199 inclusive of taxes. Book it on WhatsApp. It is not refunded in cash; if you take admission within 48 hours after the class, the ₹199 is adjusted against your course fee.",
   enrolMessage:
     "Hi, I want to book the Demo Class (one live class). Please send me the slot and payment details.",
 } as const;
@@ -33,11 +33,11 @@ export const DEMO_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How much is the Demo Class?",
-    a: "₹99, inclusive of taxes, for one class. It is not free and it is not a trial week. The free option is the consultation, which is advice, not a class.",
+    a: "₹199, inclusive of taxes, for one class. It is not free and it is not a trial week. The free option is the consultation, which is advice, not a class.",
   },
   {
-    q: "Is the ₹99 adjusted if I join a course?",
-    a: "Yes. Take admission within 48 hours after the Demo Class (in that course or any course we currently offer) and the ₹99 is adjusted against your course fee. It is not refunded in cash. The written rule is in the Demo Class section of our Terms.",
+    q: "Is the ₹199 adjusted if I join a course?",
+    a: "Yes. Take admission within 48 hours after the Demo Class (in that course or any course we currently offer) and the ₹199 is adjusted against your course fee. It is not refunded in cash. The written rule is in the Demo Class section of our Terms.",
   },
   {
     q: "How do I book it?",
@@ -45,7 +45,7 @@ export const DEMO_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Demo Class or free consultation, which should I pick?",
-    a: "Pick the free consultation if you are not sure which course fits: we name your speaking gap and put the course, fee and timing in writing. Pick the ₹99 Demo Class if you want to see the teaching yourself before you pay for a month.",
+    a: "Pick the free consultation if you are not sure which course fits: we name your speaking gap and put the course, fee and timing in writing. Pick the ₹199 Demo Class if you want to see the teaching yourself before you pay for a month.",
   },
   {
     q: "Who can take the Demo Class?",

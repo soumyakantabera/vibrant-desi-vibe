@@ -1,3 +1,4 @@
+import { FeeText } from "@/components/FeeText";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 
@@ -134,7 +135,7 @@ export function GuidePage({
                 >
                   ★ {RATING.value} · {RATING.count} {RATING.source} reviews
                 </a>{" "}
-                · {TEACHER_PROMISE}
+                · <FeeText text={TEACHER_PROMISE} />
               </p>
             </div>
           )}

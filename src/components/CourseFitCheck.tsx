@@ -1,3 +1,4 @@
+import { FeeText } from "@/components/FeeText";
 import { Link, useRouterState } from "@tanstack/react-router";
 
 import { WaButton } from "@/components/ui-bits";
@@ -95,7 +96,9 @@ export function CourseFitCheck({ slugs }: { slugs?: FitCourseSlug[] }) {
 
       <div className="mt-8 rounded-2xl border-2 border-sunshine/50 bg-amber-soft p-5 md:p-6">
         <h3 className="font-display text-xl font-extrabold text-ink">Sounds like you?</h3>
-        <p className="mt-1 text-sm text-ink/85">{TEACHER_PROMISE}</p>
+        <p className="mt-1 text-sm text-ink/85">
+          <FeeText text={TEACHER_PROMISE} />
+        </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <WaButton
             message={FIT_WA_MESSAGE}

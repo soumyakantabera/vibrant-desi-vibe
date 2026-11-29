@@ -146,7 +146,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     {
       href: "/spoken-english-for-beginners-india",
       title: "Spoken English for beginners",
-      description: "Zero to a 2-minute turn. 6 months, ₹1,199/mo, around 6 learners.",
+      description: "Zero to a 2-minute turn. 6 months, ₹999/mo, around 6 learners.",
     },
     {
       href: "/how-to-speak-english-fluently",
@@ -466,7 +466,7 @@ export function CoursePage({ data }: { data: CourseData }) {
               >
                 ★ {RATING.value} · {RATING.count} {RATING.source} reviews
               </a>{" "}
-              · {TEACHER_PROMISE}
+              · <FeeText text={TEACHER_PROMISE} />
             </p>
             <p className="mt-5 text-lg text-white max-w-2xl">{shownTagline}</p>
             {teacherNote && <p className="mt-2 text-base text-white/90">{teacherNote}</p>}

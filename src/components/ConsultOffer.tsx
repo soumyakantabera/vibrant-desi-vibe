@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { FeeText } from "@/components/FeeText";
 import { Icon } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
@@ -18,6 +18,9 @@ const PILL_CLASS = [
  * page so the offer is never a quiet footer link. Deep tone is for dark
  * sections that already sit on cream.
  */
+/** Pages that show the ₹199 Demo Class button: home, courses, fees, consultation. */
+const DEMO_PAGES = /^\/(?:$|course-|english-class-fees-india|free-consultation)/;
+
 export function ConsultOffer({
   tone = "sun",
   compact,
@@ -28,6 +31,10 @@ export function ConsultOffer({
   /** Page-specific WhatsApp message, so the lead says which page it came from. */
   message?: string;
 }) {
+  // The ₹199 Demo Class button sits on pages where the course fees are already
+  // on screen. On articles and guides (until 29 Nov 2026 it was on every page)
+  // it drew people to the cheapest option before they had seen a course.
+  const demoHere = useRouterState({ select: (st) => DEMO_PAGES.test(st.location.pathname) });
   const sun = tone === "sun";
   return (
     <section
@@ -67,7 +74,7 @@ export function ConsultOffer({
                 key={card.kicker}
                 className={`rounded-2xl p-4 md:p-5 ${PROOF_CARD_CLASS[card.tone]}`}
               >
-                <p className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.14em] opacity-90">
+                <p className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.14em]">
                   <Icon name={card.icon} size={16} /> {card.kicker}
                 </p>
                 <p className="mt-2 font-display text-xl font-extrabold text-white">{card.title}</p>
@@ -80,7 +87,7 @@ export function ConsultOffer({
           <WaButton message={message ?? DEMO_MSG} variant="sun" size="lg" goal="free_consultation">
             {DEMO_CTA}
           </WaButton>
-          <DemoButton />
+          {demoHere && <DemoButton />}
           <Link
             to="/free-consultation"
             className={sun ? "btn btn-outline btn-lg border-ink text-ink" : "btn btn-white btn-lg"}

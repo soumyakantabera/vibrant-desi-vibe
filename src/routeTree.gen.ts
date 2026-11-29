@@ -83,6 +83,8 @@ import { Route as CourseIntermediateEnglishRouteImport } from './routes/course-i
 import { Route as CourseInteractiveSpeakingRouteImport } from './routes/course-interactive-speaking'
 import { Route as CourseDemoSessionRouteImport } from './routes/course-demo-session'
 import { Route as CourseCareerCounsellingRouteImport } from './routes/course-career-counselling'
+import { Route as CourseBusinessEnglishRouteImport } from './routes/course-business-english'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ChildProtectionRouteImport } from './routes/child-protection'
 import { Route as BoloRouteImport } from './routes/bolo'
 import { Route as BestOnlineSpokenEnglishClassesIndiaRouteImport } from './routes/best-online-spoken-english-classes-india'
@@ -517,6 +519,16 @@ const CourseCareerCounsellingRoute = CourseCareerCounsellingRouteImport.update({
   path: '/course-career-counselling',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CourseBusinessEnglishRoute = CourseBusinessEnglishRouteImport.update({
+  id: '/course-business-english',
+  path: '/course-business-english',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChildProtectionRoute = ChildProtectionRouteImport.update({
   id: '/child-protection',
   path: '/child-protection',
@@ -573,6 +585,8 @@ export interface FileRoutesByFullPath {
   '/best-online-spoken-english-classes-india': typeof BestOnlineSpokenEnglishClassesIndiaRoute
   '/bolo': typeof BoloRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/contact': typeof ContactRoute
+  '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
@@ -658,6 +672,8 @@ export interface FileRoutesByTo {
   '/best-online-spoken-english-classes-india': typeof BestOnlineSpokenEnglishClassesIndiaRoute
   '/bolo': typeof BoloRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/contact': typeof ContactRoute
+  '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
@@ -744,6 +760,8 @@ export interface FileRoutesById {
   '/best-online-spoken-english-classes-india': typeof BestOnlineSpokenEnglishClassesIndiaRoute
   '/bolo': typeof BoloRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/contact': typeof ContactRoute
+  '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
@@ -831,6 +849,8 @@ export interface FileRouteTypes {
     | '/best-online-spoken-english-classes-india'
     | '/bolo'
     | '/child-protection'
+    | '/contact'
+    | '/course-business-english'
     | '/course-career-counselling'
     | '/course-demo-session'
     | '/course-interactive-speaking'
@@ -916,6 +936,8 @@ export interface FileRouteTypes {
     | '/best-online-spoken-english-classes-india'
     | '/bolo'
     | '/child-protection'
+    | '/contact'
+    | '/course-business-english'
     | '/course-career-counselling'
     | '/course-demo-session'
     | '/course-interactive-speaking'
@@ -1001,6 +1023,8 @@ export interface FileRouteTypes {
     | '/best-online-spoken-english-classes-india'
     | '/bolo'
     | '/child-protection'
+    | '/contact'
+    | '/course-business-english'
     | '/course-career-counselling'
     | '/course-demo-session'
     | '/course-interactive-speaking'
@@ -1087,6 +1111,8 @@ export interface RootRouteChildren {
   BestOnlineSpokenEnglishClassesIndiaRoute: typeof BestOnlineSpokenEnglishClassesIndiaRoute
   BoloRoute: typeof BoloRoute
   ChildProtectionRoute: typeof ChildProtectionRoute
+  ContactRoute: typeof ContactRoute
+  CourseBusinessEnglishRoute: typeof CourseBusinessEnglishRoute
   CourseCareerCounsellingRoute: typeof CourseCareerCounsellingRoute
   CourseDemoSessionRoute: typeof CourseDemoSessionRoute
   CourseInteractiveSpeakingRoute: typeof CourseInteractiveSpeakingRoute
@@ -1685,6 +1711,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CourseCareerCounsellingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/course-business-english': {
+      id: '/course-business-english'
+      path: '/course-business-english'
+      fullPath: '/course-business-english'
+      preLoaderRoute: typeof CourseBusinessEnglishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/child-protection': {
       id: '/child-protection'
       path: '/child-protection'
@@ -1760,6 +1800,8 @@ const rootRouteChildren: RootRouteChildren = {
     BestOnlineSpokenEnglishClassesIndiaRoute,
   BoloRoute: BoloRoute,
   ChildProtectionRoute: ChildProtectionRoute,
+  ContactRoute: ContactRoute,
+  CourseBusinessEnglishRoute: CourseBusinessEnglishRoute,
   CourseCareerCounsellingRoute: CourseCareerCounsellingRoute,
   CourseDemoSessionRoute: CourseDemoSessionRoute,
   CourseInteractiveSpeakingRoute: CourseInteractiveSpeakingRoute,

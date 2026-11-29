@@ -177,7 +177,7 @@ export function LevelTest({ lang = "en" }: { lang?: TestLang }) {
                     aria-hidden="true"
                     className="absolute -left-[8px] bottom-4 h-3.5 w-3.5 rotate-45 border-b-2 border-l-2 border-[#D5E7E4] bg-white"
                   />
-                  <p className="relative text-xs font-display font-bold text-ink/55">
+                  <p className="relative text-xs font-display font-bold text-ink/70">
                     {t.stepOf(s.step + 1, TOTAL_TAPS)}
                   </p>
                   <h3
@@ -280,39 +280,40 @@ function StarProgress({ s }: { s: TestState }) {
   const t = TEST_COPY[s.lang];
   return (
     <div className="px-4 pt-4 pb-3 md:px-6">
-      <ol
-        className="flex items-center gap-1.5"
+      <div
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={TOTAL_TAPS}
         aria-valuenow={s.done}
         aria-label={t.stepOf(Math.min(s.step + 1, TOTAL_TAPS), TOTAL_TAPS)}
       >
-        {Array.from({ length: TOTAL_TAPS }, (_, i) => {
-          const filled = i < QUESTION_COUNT ? s.answers[i] !== null : s.goal !== null;
-          const current = i === s.step;
-          return (
-            <li key={i} className="flex flex-1 items-center gap-1.5 last:flex-none">
-              <span
-                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 transition-colors ${
-                  filled
-                    ? "border-sunshine bg-sunshine text-ink"
-                    : current
-                      ? "border-tile-green bg-white text-tile-green"
-                      : "border-ink/15 bg-white text-ink/30"
-                }`}
-              >
-                <Icon name="star" size={16} filled={filled} />
-              </span>
-              {i < TOTAL_TAPS - 1 && (
+        <ol className="flex items-center gap-1.5">
+          {Array.from({ length: TOTAL_TAPS }, (_, i) => {
+            const filled = i < QUESTION_COUNT ? s.answers[i] !== null : s.goal !== null;
+            const current = i === s.step;
+            return (
+              <li key={i} className="flex flex-1 items-center gap-1.5 last:flex-none">
                 <span
-                  className={`h-1 flex-1 rounded-full ${filled ? "bg-sunshine" : "bg-ink/10"}`}
-                />
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 transition-colors ${
+                    filled
+                      ? "border-sunshine bg-sunshine text-ink"
+                      : current
+                        ? "border-tile-green bg-white text-tile-green"
+                        : "border-ink/15 bg-white text-ink/30"
+                  }`}
+                >
+                  <Icon name="star" size={16} filled={filled} />
+                </span>
+                {i < TOTAL_TAPS - 1 && (
+                  <span
+                    className={`h-1 flex-1 rounded-full ${filled ? "bg-sunshine" : "bg-ink/10"}`}
+                  />
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </div>
   );
 }
@@ -408,7 +409,7 @@ function Result({ s }: { s: TestState }) {
               </div>
               <span
                 className={`mt-1 block text-[11px] leading-tight font-display ${
-                  on ? `font-bold ${t2.text}` : "text-ink/55"
+                  on ? `font-bold ${t2.text}` : "text-ink/70"
                 }`}
               >
                 {t.bands[b.id].name}

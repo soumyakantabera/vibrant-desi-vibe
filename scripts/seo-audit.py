@@ -76,7 +76,7 @@ locs = [l.replace(SITE, "") or "/" for l in re.findall(r"<loc>([^<]+)</loc>", si
 titles: dict[str, list[str]] = defaultdict(list)
 descs: dict[str, list[str]] = defaultdict(list)
 FEES = {
-    "Basic Spoken English": "₹1,199",
+    "Basic Spoken English": "₹999",
     "Intermediate Spoken English": "₹1,999",
     "Interactive Speaking": "₹1,599",
     "Business English": "₹2,499",
@@ -270,7 +270,7 @@ SEM = {
     "spoken english in bengali": "/course-spoken-english-bengali",
     "intermediate spoken english": "/course-intermediate-english",
     "interactive speaking": "/course-interactive-speaking",
-    "business english": "/course-interactive-speaking",
+    "business english": "/course-business-english",
     "interview preparation": "/course-interview-preparation",
     "english class fees": "/english-class-fees-india",
     "free consultation": "/free-consultation",

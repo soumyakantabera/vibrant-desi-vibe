@@ -102,7 +102,7 @@ const BRANDS: Brand[] = [
     name: "Learn With Smile",
     short: "LWS",
     tone: "green",
-    fee: "₹1,199–₹2,499/mo, tax incl.",
+    fee: "₹999–₹2,499/mo, tax incl.",
     us: true,
   },
   {
@@ -133,7 +133,7 @@ const BRANDS: Brand[] = [
     name: "British Council Online",
     short: "British Council",
     tone: "violet",
-    fee: "₹8,900–₹10,350 / 15–22.5 hrs",
+    fee: "₹4,750 (12 live hrs) to ₹10,350 (15 hrs)",
     logos: [{ slug: "british-council", name: "British Council" }],
   },
   {
@@ -510,7 +510,12 @@ export function MarketGap() {
           </p>
         </div>
 
-        <VizIn className="phone-swipe grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <VizIn
+          className="phone-swipe grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          tabIndex={0}
+          role="region"
+          aria-label="What other providers sell (scrolls sideways)"
+        >
           {GAP_TILES.map((t, i) => (
             <article
               key={t.who}
@@ -564,6 +569,9 @@ export function MarketGap() {
 
         <VizIn
           data-swipe=""
+          tabIndex={0}
+          role="region"
+          aria-label="Where the gap is (scrolls sideways)"
           className="mt-6 overflow-x-auto rounded-3xl border border-border bg-white"
         >
           <table className="w-full min-w-[60rem] border-collapse text-left">
