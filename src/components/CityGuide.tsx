@@ -1,4 +1,6 @@
 import { GuidePage } from "@/components/GuidePage";
+import { Icon, type IconName } from "@/components/Icon";
+import { tone } from "@/lib/tones";
 import { WaButton } from "@/components/ui-bits";
 import { IMG } from "@/lib/images";
 import { cityBody, getCity } from "@/lib/cities";
@@ -40,29 +42,45 @@ export function CityGuide({ slug }: { slug: string }) {
 }
 
 /**
- * Quick facts at the top of a city page: a plain list of the four things
- * people ask first, and a WhatsApp button that asks about batches here.
+ * Welcome card at the top of a city page: a warm box, four coloured fact
+ * chips and a WhatsApp button that asks about batches for this city.
  */
 function CityFacts({ name, areas, waMessage }: { name: string; areas: string; waMessage: string }) {
-  const facts = [
-    "₹1,199/month, inclusive of taxes",
-    "About 6 learners per batch",
-    `Live online, so no ${name} commute`,
-    "Afternoon, evening and night batches (IST)",
+  const facts: [IconName, string][] = [
+    ["rupee", "₹1,199/month, incl. taxes"],
+    ["users", "≈6 learners per batch"],
+    ["globe", `Live online: no ${name} commute`],
+    ["clock", "Afternoon · evening · night IST"],
   ];
   const nearby = areas.split(", ").slice(0, 3).join(", ");
   return (
-    <div className="mb-8 rounded-lg border border-border bg-paper p-5">
-      <p className="font-display font-bold text-ink">Learning English in {name}?</p>
-      <p className="mt-1 text-ink/85">
+    <div className="mb-8 rounded-2xl border-2 border-sunshine/50 bg-amber-soft p-5 md:p-6">
+      <p className="font-display font-extrabold leading-snug text-ink">
+        Learning English in {name}?
+      </p>
+      <p className="mt-1 text-sm leading-relaxed text-ink/80">
         No classroom, no commute. Join a live batch from {nearby} or anywhere in {name}.
       </p>
-      <ul className="mt-3 grid list-disc gap-x-8 gap-y-1 pl-5 text-ink/90 marker:text-brand sm:grid-cols-2">
-        {facts.map((f) => (
-          <li key={f}>{f}</li>
-        ))}
+      <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {facts.map(([icon, label], i) => {
+          const t = tone(i);
+          return (
+            <li
+              key={label}
+              className={`flex flex-col gap-2 rounded-2xl border-2 border-b-[5px] bg-white p-3 text-sm font-display font-bold leading-snug text-ink ${t.border}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`grid h-9 w-9 place-items-center rounded-xl ${t.solid}`}
+              >
+                <Icon name={icon} size={19} />
+              </span>
+              {label}
+            </li>
+          );
+        })}
       </ul>
-      <WaButton message={waMessage} variant="wa" size="sm" className="mt-4">
+      <WaButton message={waMessage} variant="wa" className="btn-chunky mt-4 w-full">
         Ask about {name} batches on WhatsApp
       </WaButton>
     </div>

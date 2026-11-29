@@ -23,6 +23,7 @@ export function FaqSection({
   subtitle = "Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day.",
   waMessage = "Hi, I'm serious about my spoken English and can do two live classes a week. Please send the free consultation booking link.",
   className = "section bg-cream",
+  callout = false,
 }: {
   faqs: Faq[];
   eyebrow?: string;
@@ -30,6 +31,8 @@ export function FaqSection({
   subtitle?: ReactNode;
   waMessage?: string;
   className?: string;
+  /** Warm WhatsApp call-out box under the questions (guides, cities, blogs). */
+  callout?: boolean;
 }) {
   if (!faqs.length) return null;
 
@@ -60,12 +63,27 @@ export function FaqSection({
             </details>
           ))}
         </div>
-        <div className="mt-8 text-center" data-cta-location="faq">
-          <WaButton message={waMessage} variant="wa" size="lg">
-            Chat on WhatsApp
-          </WaButton>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">{TEACHER_PROMISE}</p>
-        </div>
+        {callout ? (
+          <div
+            className="mx-auto mt-10 max-w-2xl rounded-2xl border-2 border-sunshine/50 bg-amber-soft p-5 md:p-6"
+            data-cta-location="faq"
+          >
+            <p className="font-display font-extrabold leading-snug text-ink">
+              Still have a question?
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-ink/80">{TEACHER_PROMISE}</p>
+            <WaButton message={waMessage} variant="wa" size="lg" className="btn-chunky mt-4 w-full">
+              Chat on WhatsApp
+            </WaButton>
+          </div>
+        ) : (
+          <div className="mt-8 text-center" data-cta-location="faq">
+            <WaButton message={waMessage} variant="wa" size="lg">
+              Chat on WhatsApp
+            </WaButton>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">{TEACHER_PROMISE}</p>
+          </div>
+        )}
       </div>
     </section>
   );

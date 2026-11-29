@@ -4,9 +4,11 @@ import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { PaymentTrust } from "@/components/PaymentTrust";
+import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
 import { GUIDE_CARDS, GUIDE_GROUPS } from "@/lib/guides";
+import { tone } from "@/lib/tones";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { CHAT_CTA, CHAT_MSG, DEMO_CTA, DEMO_MSG } from "@/lib/whatsapp";
 
@@ -65,9 +67,7 @@ function Page() {
               <li className="text-sunshine font-semibold">Guides</li>
             </ol>
           </nav>
-          <p className="mt-5 text-sm font-display font-semibold uppercase tracking-wide text-sunshine">
-            Guides
-          </p>
+          <span className="eyebrow eyebrow-white mt-5">Guides</span>
           <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
             English class guides — <span className="text-sunshine">fees, fit, cities</span>
           </h1>
@@ -89,18 +89,18 @@ function Page() {
             <div className="container-x">
               <SectionHeader eyebrow="Guides" title={group.title} subtitle={group.blurb} />
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {cards.map((g) => (
+                {cards.map((g, i) => (
                   <Link
                     key={g.to}
                     to={g.to}
-                    className="group flex h-full min-w-0 flex-col rounded-lg border border-border bg-white p-5 transition hover:border-brand/40"
+                    className={`group flex h-full min-w-0 flex-col rounded-2xl border border-border border-t-4 bg-white p-4 transition hover:shadow-lg ${tone(i).top}`}
                   >
-                    <h3 className="font-display text-lg font-bold leading-snug text-ink group-hover:text-brand-deep">
+                    <h3 className="font-display text-lg font-extrabold leading-tight text-ink">
                       {g.title}
                     </h3>
                     <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">{g.sub}</p>
-                    <span className="mt-3 text-sm font-display font-semibold text-brand-deep underline underline-offset-2">
-                      Read guide
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-display font-bold text-brand-deep">
+                      Read guide <Icon name="arrow-right" size={14} />
                     </span>
                   </Link>
                 ))}

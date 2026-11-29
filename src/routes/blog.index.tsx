@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_URL, abs, blogPath, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
+import { Icon } from "@/components/Icon";
+import { tagStyle } from "@/lib/tones";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
 import { getPostsSorted } from "@/lib/blog";
@@ -85,9 +87,7 @@ function Page() {
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="hero-bob container-x pt-10 pb-12 md:py-24 text-cream max-w-3xl">
-          <p className="text-sm font-display font-semibold uppercase tracking-wide text-sunshine">
-            Blog
-          </p>
+          <span className="eyebrow eyebrow-white">Blog</span>
           <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
             Choose the right course, <span className="text-sunshine">then practise</span>
           </h1>
@@ -112,10 +112,10 @@ function Page() {
                   <Link
                     to="/blog/$slug"
                     params={{ slug: p.slug }}
-                    className="group block h-full rounded-lg border border-border bg-white p-5 transition hover:border-brand/40"
+                    className={`card-soft group flex h-full items-start gap-3 border-l-4 hover:shadow-md transition ${tagStyle(p.tag).tone.bar}`}
                   >
                     <span>
-                      <span className="block font-display font-bold text-ink group-hover:text-brand-deep transition">
+                      <span className="block font-display font-bold text-ink group-hover:text-brand transition">
                         {p.title}
                       </span>
                       <span className="mt-1 block text-sm text-ink/85">{p.excerpt}</span>
@@ -135,7 +135,7 @@ function Page() {
             {rest.map((p) => (
               <article
                 key={p.slug}
-                className="flex flex-col rounded-lg border border-border bg-white p-4"
+                className={`card-soft flex flex-col border-t-4 ${tagStyle(p.tag).tone.top}`}
               >
                 {/* The whole card links to the article. This is the bug the blog
                     had: the titles were unlinked <h3> elements, so none of the
@@ -148,15 +148,18 @@ function Page() {
                   <SmartImage
                     src={IMG[p.img as keyof typeof IMG] ?? IMG.blogDesk}
                     alt={p.imgAlt}
-                    className="mb-3 w-full rounded-md"
+                    className="mb-3 w-full rounded-xl"
                     ratio="4/3"
+                    imgClassName="group-hover:scale-105 transition duration-500"
                     position="center 22%"
                     sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
                   />
-                  <span className="mb-1 text-xs font-display font-semibold uppercase tracking-wide text-brand-deep">
+                  <span
+                    className={`pill inline-flex w-fit items-center gap-1.5 ${tagStyle(p.tag).tone.soft} ${tagStyle(p.tag).tone.text} ${tagStyle(p.tag).tone.border} mb-2`}
+                  >
                     {p.tag}
                   </span>
-                  <h3 className="font-display font-bold text-ink text-lg group-hover:text-brand-deep transition">
+                  <h3 className="font-display font-bold text-ink text-lg group-hover:text-brand transition">
                     {p.title}
                   </h3>
                   <p className="text-sm text-ink/85 mt-2 flex-1">{p.excerpt}</p>
@@ -164,8 +167,8 @@ function Page() {
                     <time dateTime={p.datePublished}>{formatDate(p.datePublished)}</time> ·{" "}
                     {p.readingTime} min read
                   </p>
-                  <span className="mt-3 text-brand-deep font-display font-semibold text-sm underline underline-offset-2">
-                    Read the article
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-brand font-display font-bold text-sm">
+                    Read the article <Icon name="arrow-right" size={14} />
                   </span>
                 </Link>
                 <WaButton

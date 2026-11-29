@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/Icon";
+
 /**
  * Shared colour tones, built only from the theme tokens in src/styles.css
  * (soft tints for backgrounds, the matching deep shade for text and the
@@ -80,3 +82,18 @@ export const TONES: Tone[] = [
 ];
 
 export const tone = (i: number): Tone => TONES[((i % TONES.length) + TONES.length) % TONES.length];
+
+/** Blog tag → tone + icon, so a tag looks the same on every card and page. */
+const TAGS: Record<string, { tone: number; icon: IconName }> = {
+  "Spoken English": { tone: 0, icon: "speak" },
+  "Workplace English": { tone: 2, icon: "computer" },
+  "Interview English": { tone: 4, icon: "user" },
+  Guides: { tone: 1, icon: "compass" },
+  IELTS: { tone: 3, icon: "pen" },
+  Career: { tone: 5, icon: "rocket" },
+};
+
+export function tagStyle(tag: string): { tone: Tone; icon: IconName } {
+  const t = TAGS[tag] ?? { tone: 5, icon: "book" as IconName };
+  return { tone: tone(t.tone), icon: t.icon };
+}
