@@ -1,4 +1,5 @@
 import { DemoButton } from "@/components/DemoButton";
+import { CourseLogo, courseLogoSlug } from "@/components/CourseLogo";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
@@ -408,8 +409,16 @@ export function CoursePage({ data }: { data: CourseData }) {
             >
               <Icon name="arrow-right" size={14} className="rotate-180" /> {data.category}
             </Link>
-            <div className="mt-3 flex items-start gap-2">
-              <Icon name={data.icon} size={36} className="mt-1 shrink-0 text-sunshine" />
+            <div className="mt-3 flex items-start gap-3">
+              {courseLogoSlug(feeKey) ? (
+                <CourseLogo
+                  slug={feeKey}
+                  size={44}
+                  className="mt-1 rounded-[13px] ring-2 ring-white/80"
+                />
+              ) : (
+                <Icon name={data.icon} size={36} className="mt-1 shrink-0 text-sunshine" />
+              )}
               <h1 className="text-4xl md:text-6xl font-extrabold text-cream leading-[1.05]">
                 {data.title}
               </h1>
