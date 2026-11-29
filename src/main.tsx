@@ -8,6 +8,24 @@ import { captureDeferred } from "./components/Deferred";
 import "./styles.css";
 
 /**
+ * The router's page cross-fade (`defaultViewTransition`) is skipped when a
+ * second navigation starts before the first finishes, as happens right after
+ * hydration. The browser then rejects the old transition with an AbortError
+ * ("Transition was skipped"). Nothing failed, so it is not left as an
+ * unhandled rejection in the console or in error monitoring.
+ */
+window.addEventListener("unhandledrejection", (event) => {
+  const reason: unknown = event.reason;
+  if (
+    reason instanceof Error &&
+    reason.name === "AbortError" &&
+    /Transition was skipped/i.test(reason.message)
+  ) {
+    event.preventDefault();
+  }
+});
+
+/**
  * Drop a trailing slash from the URL before the router ever reads it.
  *
  * `scripts/prerender.mjs` writes both `course-spoken-english.html` and

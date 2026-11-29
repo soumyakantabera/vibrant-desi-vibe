@@ -33,8 +33,8 @@ const BAR_BTN =
 
 export function WhatsAppFab({ message }: { message?: string }) {
   const page = usePageLabel();
-  const pathname = useRouterState({ select: (st) => st.location.pathname });
-  const feeFirst = !showsFeeFirst(pathname);
+  // Select the boolean, not the path, so the bar re-renders only when it flips.
+  const feeFirst = useRouterState({ select: (st) => !showsFeeFirst(st.location.pathname) });
   // Chat asks a question; the consultation button uses the page's own message
   // (it usually names the course or city) as a booking-link request.
   const whatsapp = waLink(withPageTag(CHAT_MSG, page));

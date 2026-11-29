@@ -84,7 +84,7 @@ function bold(text: string, nextKey: () => number): ReactNode[] {
  * the fee and what the course asks, and points to the fees page and the level
  * test; the WhatsApp buttons come after the course-fit check.
  */
-export function WaStrip() {
+export function FeeStrip() {
   return (
     <aside className={`mt-8 ${CALLOUT}`} data-cta-location="mid_article">
       <p className="font-display font-extrabold leading-snug text-ink">
@@ -195,7 +195,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
             data-swipe=""
             tabIndex={0}
             role="region"
-            aria-label="Scrollable row: swipe or use arrow keys"
+            aria-label="Table (scrolls sideways)"
             className={`overflow-x-auto rounded-2xl border bg-white shadow-sm ${t.border}`}
           >
             <table role="table" className="w-full text-sm text-left border-collapse">
@@ -355,7 +355,7 @@ export function ArticleBody({ body, waMessage }: { body: ArticleBodyBlocks; waMe
     <div className="max-w-none">
       {body.map((block, i) => (
         <Fragment key={i}>
-          {waMessage && insertAt === i ? <WaStrip /> : null}
+          {waMessage && insertAt === i ? <FeeStrip /> : null}
           <BlockView block={block} section={sections[i]} />
         </Fragment>
       ))}

@@ -53,7 +53,7 @@ export function CompareDiff() {
         data-swipe=""
         tabIndex={0}
         role="region"
-        aria-label="Scrollable row: swipe or use arrow keys"
+        aria-label="Comparison table (scrolls sideways)"
         className="mt-5 overflow-x-auto rounded-2xl border border-brand/30 bg-white shadow-sm"
       >
         <table className="w-full border-collapse text-left text-sm">

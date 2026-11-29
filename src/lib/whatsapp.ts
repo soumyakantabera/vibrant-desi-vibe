@@ -3,6 +3,12 @@ export const WHATSAPP_DISPLAY = "+91 96744 79949";
 export const CALL_LINK = `tel:+${WHATSAPP_PHONE}`;
 
 /**
+ * sessionStorage key holding the AI assistant or search engine this tab
+ * arrived from. Written by <AiArrival>, read by <WaSourceTag>.
+ */
+export const ARRIVAL_KEY = "lws-ai-source";
+
+/**
  * Primary conversion labels.
  *
  * Two different actions, two different first messages:

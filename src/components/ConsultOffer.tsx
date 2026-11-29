@@ -18,6 +18,9 @@ const PILL_CLASS = [
  * page so the offer is never a quiet footer link. Deep tone is for dark
  * sections that already sit on cream.
  */
+/** Pages that show the ₹199 Demo Class button: home, courses, fees, consultation. */
+const DEMO_PAGES = /^\/(?:$|course-|english-class-fees-india|free-consultation)/;
+
 export function ConsultOffer({
   tone = "sun",
   compact,
@@ -31,8 +34,7 @@ export function ConsultOffer({
   // The ₹199 Demo Class button sits on pages where the course fees are already
   // on screen. On articles and guides (until 29 Nov 2026 it was on every page)
   // it drew people to the cheapest option before they had seen a course.
-  const pathname = useRouterState({ select: (st) => st.location.pathname });
-  const demoHere = /^\/(?:$|course-|english-class-fees-india|free-consultation)/.test(pathname);
+  const demoHere = useRouterState({ select: (st) => DEMO_PAGES.test(st.location.pathname) });
   const sun = tone === "sun";
   return (
     <section

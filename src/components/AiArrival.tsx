@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import { BrandIcon } from "./BrandIcon";
 import { FeeText, MarketCopy } from "./FeeText";
 import { Icon } from "./Icon";
-import { BoloParrot } from "./mascots/BoloParrot";
-import { waLink } from "@/lib/whatsapp";
+import { ARRIVAL_KEY, waLink } from "@/lib/whatsapp";
 
 /**
  * Visitors who arrive from an AI assistant or Google have already asked their
@@ -50,7 +49,6 @@ const HOSTS: [RegExp, Source][] = [
   [/(^|\.)google\.[a-z.]+$/, { name: "Google", kind: "search" }],
 ];
 
-const KEY = "lws-ai-source";
 const SEEN = "lws-ai-card";
 
 function read(key: string): string | null {
@@ -86,10 +84,10 @@ export function AiArrival() {
 
   useEffect(() => {
     const fresh = detect();
-    if (fresh) write(KEY, JSON.stringify(fresh));
+    if (fresh) write(ARRIVAL_KEY, JSON.stringify(fresh));
     let stored: Source | null = null;
     try {
-      const raw = read(KEY);
+      const raw = read(ARRIVAL_KEY);
       stored = raw ? (JSON.parse(raw) as Source) : null;
     } catch {
       stored = null;
@@ -102,6 +100,9 @@ export function AiArrival() {
     // searcher reading an article, before the fee, and chat quality fell.
     // Their chats still carry "(I found you through Google.)".
     if (!fresh || read(SEEN) || s.kind !== "ai") return;
+    // Short phones (under 640px tall, e.g. iPhone SE): the bar would cover a
+    // quarter of the screen, and the bottom bar already shows the fee.
+    if (window.innerHeight < 640) return;
     const t = window.setTimeout(() => {
       write(SEEN, "1");
       setOpen(true);
@@ -109,31 +110,9 @@ export function AiArrival() {
     return () => clearTimeout(t);
   }, []);
 
-  // Add the plain "found you through …" sentence to every WhatsApp link the
-  // visitor taps, including links in prerendered blocks React has not rebuilt.
-  useEffect(() => {
-    if (!source) return;
-    const note = `(I found you through ${source.name}.)`;
-    const onClick = (e: MouseEvent) => {
-      const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
-      if (!(a instanceof HTMLAnchorElement)) return;
-      let url: URL;
-      try {
-        url = new URL(a.href);
-      } catch {
-        return;
-      }
-      if (url.hostname !== "wa.me" && url.hostname !== "api.whatsapp.com") return;
-      const text = url.searchParams.get("text") ?? "";
-      if (text.includes(note)) return;
-      // Encode by hand: URLSearchParams writes spaces as "+", which some
-      // WhatsApp clients show literally.
-      const next = encodeURIComponent(text ? `${text} ${note}` : note);
-      a.href = `${url.origin}${url.pathname}?text=${next}`;
-    };
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
-  }, [source]);
+  // The "(I found you through …)" sentence is added to WhatsApp links by
+  // <WaSourceTag>, which reads the source stored here (one click listener for
+  // the whole site instead of two).
 
   if (!source || !open) return null;
   const href = waLink(
@@ -143,10 +122,9 @@ export function AiArrival() {
     source.kind === "ai" ? `Came from ${source.name}?` : `Found us on ${source.name}?`;
   return (
     <aside
-      role="dialog"
       aria-label={`Short answer for visitors from ${source.name}`}
       data-ai-source={source.name}
-      className="ai-arrival fixed z-50 left-3 right-3 bottom-24 sm:left-auto sm:right-6 sm:bottom-28 sm:w-[23rem] rounded-[1.5rem] border-2 border-sunshine/60 bg-gradient-to-b from-amber-soft via-white to-slate-soft p-3.5 shadow-[0_20px_50px_-20px_rgba(8,70,51,.55)]"
+      className="ai-arrival fixed z-50 left-3 right-3 bottom-24 sm:left-auto sm:right-6 sm:bottom-28 sm:w-[23rem] rounded-2xl border-2 border-sunshine/60 bg-white px-3 py-2.5 shadow-[0_20px_50px_-20px_rgba(8,70,51,.55)]"
     >
       <button
         type="button"
@@ -156,32 +134,22 @@ export function AiArrival() {
       >
         <Icon name="close" size={16} />
       </button>
-      <div className="flex items-end gap-2 pr-8">
-        <BoloParrot pose="wave" size={52} perch={false} decorative className="shrink-0" />
-        <div className="relative mb-1 min-w-0 flex-1 rounded-2xl border-2 border-[#D5E7E4] bg-white px-3 py-2 shadow-sm">
-          <span
-            aria-hidden="true"
-            className="absolute -left-[7px] bottom-3 h-3 w-3 rotate-45 border-b-2 border-l-2 border-[#D5E7E4] bg-white"
-          />
-          <p className="relative font-display text-sm font-extrabold leading-snug text-ink">
-            {headline} Here is the short version.
-          </p>
-        </div>
-      </div>
-      <p className="mt-2 text-sm leading-relaxed text-ink/80">
-        Live online spoken English for adults, about 6 in a batch, same teacher, from{" "}
-        <FeeText text="₹999/month" />
-        <MarketCopy inr=" inclusive of taxes" usd="" /> — billed monthly, no auto-debit. Not sure
-        which course? Ask a person on WhatsApp.
+      {/* Compact (29 Nov 2026): modern-web-guidance asks unrequested notices to
+          cover well under 15% of the screen; the card with the mascot and a
+          paragraph covered about 36% on a phone. */}
+      <p className="pr-9 text-sm leading-snug text-ink">
+        <span className="font-display font-extrabold">{headline}</span> Live classes twice a week,
+        from <FeeText text="₹999/month" />
+        <MarketCopy inr=" incl. taxes" usd="" />.
       </p>
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn btn-wa btn-chunky mt-3 w-full justify-center"
+        className="btn btn-wa btn-sm mt-1.5 min-h-11 w-full justify-center"
         data-cta-goal="whatsapp_ai_arrival"
       >
-        <BrandIcon name="whatsapp" size={18} color="#053b1e" /> Ask on WhatsApp — it&apos;s free
+        <BrandIcon name="whatsapp" size={16} color="#053b1e" /> Ask a teacher on WhatsApp
       </a>
     </aside>
   );

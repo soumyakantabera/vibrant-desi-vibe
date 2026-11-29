@@ -176,6 +176,9 @@ function Page() {
           <figure>
             <div
               data-swipe=""
+              tabIndex={0}
+              role="region"
+              aria-label="Which course fits which bottleneck (scrolls sideways)"
               className="overflow-x-auto rounded-2xl border border-border bg-white"
             >
               <table className="w-full text-sm text-left border-collapse">
@@ -275,6 +278,9 @@ function Page() {
           <figure>
             <div
               data-swipe=""
+              tabIndex={0}
+              role="region"
+              aria-label="Their free session compared with ours (scrolls sideways)"
               className="overflow-x-auto rounded-2xl border border-border bg-white"
             >
               <table className="w-full text-sm text-left border-collapse">

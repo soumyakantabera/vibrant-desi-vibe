@@ -188,7 +188,7 @@ function Home() {
               data-swipe=""
               tabIndex={0}
               role="region"
-              aria-label="Scrollable row: swipe or use arrow keys"
+              aria-label="Key facts (scrolls sideways)"
               className="mt-5 -mx-4 sm:mx-0 px-4 sm:px-0 flex sm:flex-wrap flex-nowrap overflow-x-auto sm:overflow-visible snap-x gap-2 sm:gap-3 text-sm text-white/95 no-scrollbar"
             >
               {[

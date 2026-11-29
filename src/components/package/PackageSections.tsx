@@ -500,7 +500,7 @@ export function WeekStrip() {
               data-swipe=""
               tabIndex={0}
               role="region"
-              aria-label="Scrollable row: swipe or use arrow keys"
+              aria-label="Your practice, day by day (scrolls sideways)"
               className="overflow-x-auto"
             >
               <table className="w-full min-w-[26rem] table-fixed border-separate border-spacing-1.5 text-xs">
@@ -911,7 +911,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
           data-swipe=""
           tabIndex={0}
           role="region"
-          aria-label="Scrollable row: swipe or use arrow keys"
+          aria-label="Video lessons (scrolls sideways)"
           className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-7 sm:px-7 lg:-mx-10 lg:px-10"
         >
           {shown.length === 0 && <BoloEmpty />}
@@ -1061,7 +1061,7 @@ export function MarketCompare() {
           data-swipe=""
           tabIndex={0}
           role="region"
-          aria-label="Scrollable row: swipe or use arrow keys"
+          aria-label="Learning options compared (scrolls sideways)"
           className="mt-5 overflow-x-auto rounded-3xl border border-border bg-white"
         >
           <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
