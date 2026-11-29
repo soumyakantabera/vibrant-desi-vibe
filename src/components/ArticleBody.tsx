@@ -8,8 +8,7 @@ import { WaButton } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { CHAT_CTA, CHAT_MSG, DEMO_CTA, DEMO_MSG, TEACHER_PROMISE } from "@/lib/whatsapp";
 import { CONSULTATION } from "@/lib/consultation";
-import { headingIcon, tone } from "@/lib/tones";
-import { BoloCard, BoloSays } from "@/components/mascots/BoloCard";
+import { tone } from "@/lib/tones";
 
 /**
  * Renders an article body (see src/content/blog/blocks.ts).
@@ -19,7 +18,14 @@ import { BoloCard, BoloSays } from "@/components/mascots/BoloCard";
  * rendered markup into the article's `.md` twin, and it matches on those tags.
  * Decorative wrappers are fine; replacing a heading with a styled <div> would
  * silently drop it from the AI-readable copy of the page.
+ *
+ * Colour comes from the theme tones (src/lib/tones.ts): each section takes one
+ * tone for its heading bar, bullets, numbers, tables and boxes. No icon badges
+ * on headings and no mascot cards: it should read as a normal article.
  */
+
+/** Warm call-out box for the WhatsApp / consultation prompts. */
+const CALLOUT = "rounded-2xl border-2 border-sunshine/50 bg-amber-soft p-5 md:p-6";
 
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 const BOLD = /\*\*([^*]+)\*\*/g;
@@ -73,15 +79,13 @@ function bold(text: string, nextKey: () => number): ReactNode[] {
 
 export function WaStrip({ message }: { message: string }) {
   return (
-    <BoloCard as="aside" className="mt-8" data-cta-location="mid_article">
-      <BoloSays pose="talk" size={76}>
-        <p className="font-display font-extrabold leading-snug text-ink">{CONSULTATION.headline}</p>
-        <p className="mt-1 text-sm leading-relaxed text-ink/80">{CONSULTATION.punch}</p>
-        <p className="mt-1 text-xs font-semibold text-brand-deep">
-          <FeeText text={CONSULTATION.hook} />
-        </p>
-      </BoloSays>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+    <aside className={`mt-8 ${CALLOUT}`} data-cta-location="mid_article">
+      <p className="font-display font-extrabold leading-snug text-ink">{CONSULTATION.headline}</p>
+      <p className="mt-1 text-sm leading-relaxed text-ink/85">{CONSULTATION.punch}</p>
+      <p className="mt-1 text-xs font-semibold text-brand-deep">
+        <FeeText text={CONSULTATION.hook} />
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <WaButton message={message} variant="sun" className="btn-chunky w-full">
           {DEMO_CTA}
         </WaButton>
@@ -90,7 +94,7 @@ export function WaStrip({ message }: { message: string }) {
         </WaButton>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-ink/75">{TEACHER_PROMISE}</p>
-    </BoloCard>
+    </aside>
   );
 }
 
@@ -103,23 +107,13 @@ function BlockView({ block, section }: { block: Block; section: number }) {
   const t = tone(section);
   switch (block.t) {
     case "h2":
-      // The <h2> itself stays plain text so the .md twin is unchanged; the badge
-      // is a decorative sibling.
       return (
-        <div className="mt-12 mb-4 flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl shadow-sm md:h-11 md:w-11 ${t.solid}`}
-          >
-            <Icon name={headingIcon(block.text, section)} size={22} />
-          </span>
-          <h2
-            id={headingId(block.text)}
-            className="font-display font-extrabold text-ink scroll-mt-24 section-title"
-          >
-            {block.text}
-          </h2>
-        </div>
+        <h2
+          id={headingId(block.text)}
+          className="mt-12 mb-4 scroll-mt-24 font-display text-2xl font-extrabold leading-snug text-ink md:text-[1.75rem]"
+        >
+          {block.text}
+        </h2>
       );
 
     case "h3":
@@ -144,15 +138,9 @@ function BlockView({ block, section }: { block: Block; section: number }) {
               return (
                 <li
                   key={item}
-                  className={`flex gap-3 rounded-2xl border p-4 leading-relaxed text-ink/90 ${it.soft} ${it.border}`}
+                  className={`rounded-2xl border p-4 leading-relaxed text-ink/90 ${it.soft} ${it.border}`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${it.solid}`}
-                  >
-                    <Icon name="check" size={16} />
-                  </span>
-                  <span>{inline(item)}</span>
+                  {inline(item)}
                 </li>
               );
             })}
@@ -163,7 +151,10 @@ function BlockView({ block, section }: { block: Block; section: number }) {
         <ul className="mt-4 space-y-2">
           {block.items.map((item) => (
             <li key={item} className="flex gap-3 text-ink/90 leading-relaxed">
-              <Icon name="check" size={18} className={`shrink-0 mt-1 ${t.text}`} />
+              <span
+                aria-hidden="true"
+                className={`mt-2.5 h-2 w-2 shrink-0 rounded-full ${t.solid}`}
+              />
               <span>{inline(item)}</span>
             </li>
           ))}
@@ -217,7 +208,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
                   <tr
                     key={row.join("|")}
                     role="row"
-                    className={`border-t border-border align-top even:bg-paper max-sm:block max-sm:border-l-4 max-sm:py-3 max-sm:first:border-t-0 ${t.bar}`}
+                    className={`border-t border-border align-top even:bg-paper max-sm:block max-sm:py-3 max-sm:first:border-t-0`}
                   >
                     {row.map((cell, i) => (
                       <td
@@ -247,7 +238,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
     case "quote":
       return (
         <blockquote
-          className={`mt-6 border-l-4 rounded-r-2xl px-5 py-4 text-ink font-display font-semibold leading-relaxed ${t.bar} ${t.soft}`}
+          className={`mt-6 rounded-2xl border px-5 py-4 text-ink font-display font-semibold leading-relaxed ${t.border} ${t.soft}`}
         >
           {inline(block.text)}
         </blockquote>
@@ -291,12 +282,12 @@ function BlockView({ block, section }: { block: Block; section: number }) {
         );
       }
       return (
-        <div className={`mt-5 rounded-2xl border-l-4 px-5 py-4 ${t.bar} ${t.soft}`}>
+        <div className={`mt-5 rounded-2xl border px-5 py-4 ${t.border} ${t.soft}`}>
           {block.label && (
             <div
-              className={`mb-2 flex items-center gap-1.5 text-xs uppercase tracking-wider font-display font-bold ${t.text}`}
+              className={`mb-2 text-xs uppercase tracking-wider font-display font-bold ${t.text}`}
             >
-              <Icon name="speak" size={15} /> {block.label}
+              {block.label}
             </div>
           )}
           {block.lines.map((line) => (
@@ -310,11 +301,9 @@ function BlockView({ block, section }: { block: Block; section: number }) {
 
     case "cta":
       return (
-        <BoloCard className="mt-10" data-cta-location="blog">
-          <BoloSays pose="cheer" size={80}>
-            <p className="leading-relaxed text-ink">{inline(block.text)}</p>
-          </BoloSays>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <aside className={`mt-10 ${CALLOUT}`} data-cta-location="blog">
+          <p className="leading-relaxed text-ink">{inline(block.text)}</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {block.course === "/free-consultation" ? (
               <WaButton
                 message={DEMO_MSG}
@@ -334,7 +323,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
             </WaButton>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-ink/75">{TEACHER_PROMISE}</p>
-        </BoloCard>
+        </aside>
       );
   }
 }
@@ -365,12 +354,9 @@ export function ArticleBody({ body, waMessage }: { body: ArticleBodyBlocks; waMe
 export function ArticleToc({ items }: { items: { id: string; text: string }[] }) {
   if (items.length < 3) return null;
   return (
-    <nav
-      aria-label="On this page"
-      className="mb-10 rounded-2xl border border-border bg-gradient-to-br from-white to-paper p-5 shadow-sm"
-    >
-      <p className="flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] font-display font-bold text-ink/60">
-        <Icon name="clipboard" size={14} /> On this page
+    <nav aria-label="On this page" className="mb-10 rounded-2xl border border-border bg-paper p-5">
+      <p className="text-xs uppercase tracking-[0.14em] font-display font-bold text-ink/60">
+        On this page
       </p>
       <ol className="mt-3 space-y-1">
         {items.map((item, i) => (
@@ -396,22 +382,11 @@ export function ArticleToc({ items }: { items: { id: string; text: string }[] })
 /** The snippet box under the hero on posts and guides. */
 export function ShortAnswer({ text, id }: { text: string; id?: string }) {
   return (
-    <div
-      id={id}
-      className="mb-8 flex gap-4 rounded-2xl border border-brand/25 bg-gradient-to-br from-brand-soft to-teal-soft p-5 shadow-sm"
-    >
-      <span
-        aria-hidden="true"
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sunshine text-ink shadow-sm"
-      >
-        <Icon name="bulb" size={22} />
-      </span>
-      <div>
-        <p className="text-xs uppercase tracking-[0.14em] font-display font-bold text-brand-deep">
-          Short answer
-        </p>
-        <p className="mt-1.5 text-ink leading-relaxed font-medium">{text}</p>
-      </div>
+    <div id={id} className="mb-8 rounded-2xl border border-brand/25 bg-brand-soft p-5">
+      <p className="text-xs uppercase tracking-[0.14em] font-display font-bold text-brand-deep">
+        Short answer
+      </p>
+      <p className="mt-1.5 text-ink leading-relaxed font-medium">{text}</p>
     </div>
   );
 }

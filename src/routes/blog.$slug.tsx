@@ -76,7 +76,7 @@ function BlogPostPage() {
           <span
             className={`pill mt-5 inline-flex items-center gap-1.5 border-transparent ${tagStyle(post.tag).tone.solid}`}
           >
-            <Icon name={tagStyle(post.tag).icon} size={14} /> {post.tag}
+            {post.tag}
           </span>
           <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{post.title}</h1>
           <p className="mt-4 text-lg text-white/95">{post.description}</p>
@@ -181,12 +181,12 @@ function BlogPostPage() {
                   key={other.slug}
                   to="/blog/$slug"
                   params={{ slug: other.slug }}
-                  className={`card-soft flex flex-col border-t-4 hover:shadow-md transition ${tagStyle(other.tag).tone.top}`}
+                  className={`flex flex-col rounded-2xl border p-5 hover:shadow-md transition ${tagStyle(other.tag).tone.soft} ${tagStyle(other.tag).tone.border}`}
                 >
                   <span
                     className={`pill inline-flex w-fit items-center gap-1.5 ${tagStyle(other.tag).tone.soft} ${tagStyle(other.tag).tone.text} ${tagStyle(other.tag).tone.border}`}
                   >
-                    <Icon name={tagStyle(other.tag).icon} size={13} /> {other.tag}
+                    {other.tag}
                   </span>
                   <h3 className="mt-3 font-display font-bold text-ink text-base">{other.title}</h3>
                   <p className="mt-2 text-sm text-ink/85 flex-1">{other.excerpt}</p>
@@ -206,7 +206,7 @@ function BlogPostPage() {
         faqs={post.faqs ?? []}
         title="Questions this article answers"
         waMessage={waMessage}
-        bolo
+        callout
       />
     </Layout>
   );

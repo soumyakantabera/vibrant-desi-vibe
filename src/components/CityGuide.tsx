@@ -1,7 +1,6 @@
 import { GuidePage } from "@/components/GuidePage";
 import { Icon, type IconName } from "@/components/Icon";
 import { tone } from "@/lib/tones";
-import { BoloCard, BoloSays } from "@/components/mascots/BoloCard";
 import { WaButton } from "@/components/ui-bits";
 import { IMG } from "@/lib/images";
 import { cityBody, getCity } from "@/lib/cities";
@@ -43,9 +42,8 @@ export function CityGuide({ slug }: { slug: string }) {
 }
 
 /**
- * Bolo welcome card at the top of a city page: Bolo greets the city in a
- * speech bubble, four fact chips in the chunky Bolo style, and a WhatsApp
- * button that asks about batches for this city.
+ * Welcome card at the top of a city page: a warm box, four coloured fact
+ * chips and a WhatsApp button that asks about batches for this city.
  */
 function CityFacts({ name, areas, waMessage }: { name: string; areas: string; waMessage: string }) {
   const facts: [IconName, string][] = [
@@ -56,15 +54,13 @@ function CityFacts({ name, areas, waMessage }: { name: string; areas: string; wa
   ];
   const nearby = areas.split(", ").slice(0, 3).join(", ");
   return (
-    <BoloCard className="mb-8">
-      <BoloSays pose="wave" size={80}>
-        <p className="font-display font-extrabold leading-snug text-ink">
-          Learning English in {name}?
-        </p>
-        <p className="mt-1 text-sm leading-relaxed text-ink/80">
-          No classroom, no commute. Join a live batch from {nearby} or anywhere in {name}.
-        </p>
-      </BoloSays>
+    <div className="mb-8 rounded-2xl border-2 border-sunshine/50 bg-amber-soft p-5 md:p-6">
+      <p className="font-display font-extrabold leading-snug text-ink">
+        Learning English in {name}?
+      </p>
+      <p className="mt-1 text-sm leading-relaxed text-ink/80">
+        No classroom, no commute. Join a live batch from {nearby} or anywhere in {name}.
+      </p>
       <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {facts.map(([icon, label], i) => {
           const t = tone(i);
@@ -87,6 +83,6 @@ function CityFacts({ name, areas, waMessage }: { name: string; areas: string; wa
       <WaButton message={waMessage} variant="wa" className="btn-chunky mt-4 w-full">
         Ask about {name} batches on WhatsApp
       </WaButton>
-    </BoloCard>
+    </div>
   );
 }

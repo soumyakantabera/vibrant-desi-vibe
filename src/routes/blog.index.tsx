@@ -87,9 +87,7 @@ function Page() {
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="hero-bob container-x pt-10 pb-12 md:py-24 text-cream max-w-3xl">
-          <span className="eyebrow eyebrow-white">
-            <Icon name="book" size={14} /> Blog
-          </span>
+          <span className="eyebrow eyebrow-white">Blog</span>
           <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
             Choose the right course, <span className="text-sunshine">then practise</span>
           </h1>
@@ -114,14 +112,8 @@ function Page() {
                   <Link
                     to="/blog/$slug"
                     params={{ slug: p.slug }}
-                    className="card-soft group flex h-full items-start gap-3 hover:shadow-md transition"
+                    className={`group flex h-full items-start gap-3 rounded-2xl border p-5 hover:shadow-md transition ${tagStyle(p.tag).tone.soft} ${tagStyle(p.tag).tone.border}`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tagStyle(p.tag).tone.soft} ${tagStyle(p.tag).tone.text}`}
-                    >
-                      <Icon name={tagStyle(p.tag).icon} size={20} />
-                    </span>
                     <span>
                       <span className="block font-display font-bold text-ink group-hover:text-brand transition">
                         {p.title}
@@ -143,7 +135,7 @@ function Page() {
             {rest.map((p) => (
               <article
                 key={p.slug}
-                className={`card-soft flex flex-col border-t-4 ${tagStyle(p.tag).tone.top}`}
+                className={`flex flex-col rounded-2xl border p-4 ${tagStyle(p.tag).tone.soft} ${tagStyle(p.tag).tone.border}`}
               >
                 {/* The whole card links to the article. This is the bug the blog
                     had: the titles were unlinked <h3> elements, so none of the
@@ -165,7 +157,7 @@ function Page() {
                   <span
                     className={`pill inline-flex w-fit items-center gap-1.5 ${tagStyle(p.tag).tone.soft} ${tagStyle(p.tag).tone.text} ${tagStyle(p.tag).tone.border} mb-2`}
                   >
-                    <Icon name={tagStyle(p.tag).icon} size={13} /> {p.tag}
+                    {p.tag}
                   </span>
                   <h3 className="font-display font-bold text-ink text-lg group-hover:text-brand transition">
                     {p.title}

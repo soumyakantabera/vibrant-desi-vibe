@@ -8,6 +8,7 @@ import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
 import { GUIDE_CARDS, GUIDE_GROUPS } from "@/lib/guides";
+import { tone } from "@/lib/tones";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { CHAT_CTA, CHAT_MSG, DEMO_CTA, DEMO_MSG } from "@/lib/whatsapp";
 
@@ -66,9 +67,7 @@ function Page() {
               <li className="text-sunshine font-semibold">Guides</li>
             </ol>
           </nav>
-          <span className="eyebrow eyebrow-white mt-5">
-            <Icon name="book" size={14} /> Guides
-          </span>
+          <span className="eyebrow eyebrow-white mt-5">Guides</span>
           <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
             English class guides — <span className="text-sunshine">fees, fit, cities</span>
           </h1>
@@ -90,15 +89,12 @@ function Page() {
             <div className="container-x">
               <SectionHeader eyebrow="Guides" title={group.title} subtitle={group.blurb} />
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {cards.map((g) => (
+                {cards.map((g, i) => (
                   <Link
                     key={g.to}
                     to={g.to}
-                    className="group flex h-full min-w-0 flex-col rounded-2xl border border-border bg-white p-4 transition hover:-translate-y-1 hover:shadow-lg"
+                    className={`group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition hover:shadow-lg ${tone(i).soft} ${tone(i).border}`}
                   >
-                    <span className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand-deep">
-                      <Icon name={g.icon} size={18} />
-                    </span>
                     <h3 className="font-display text-lg font-extrabold leading-tight text-ink">
                       {g.title}
                     </h3>

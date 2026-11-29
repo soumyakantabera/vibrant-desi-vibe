@@ -108,9 +108,7 @@ export function GuidePage({
               <li className="text-sunshine font-semibold">{breadcrumb}</li>
             </ol>
           </nav>
-          <span className="eyebrow eyebrow-white mt-5">
-            <Icon name="book" size={14} /> {eyebrow}
-          </span>
+          <span className="eyebrow eyebrow-white mt-5">{eyebrow}</span>
           <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{h1}</h1>
           <p className="mt-5 text-lg text-white/95">{standfirst}</p>
           {heroCta ? (
@@ -187,7 +185,7 @@ export function GuidePage({
           title={faqTitle}
           subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day."
           waMessage={waMessage}
-          bolo
+          callout
         />
       </div>
     </Layout>

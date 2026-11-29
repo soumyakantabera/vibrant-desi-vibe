@@ -83,37 +83,6 @@ export const TONES: Tone[] = [
 
 export const tone = (i: number): Tone => TONES[((i % TONES.length) + TONES.length) % TONES.length];
 
-/** Keyword → icon for section headings. First match wins; otherwise rotate. */
-const HEADING_ICONS: [RegExp, IconName][] = [
-  [/fee|price|cost|₹|money|upi|pay/i, "rupee"],
-  [/mistake|wrong|avoid|not claim|do not/i, "ban"],
-  [/phone|call|customer/i, "phone"],
-  [/office|work|meeting|business|job|career/i, "computer"],
-  [/interview|hr\b/i, "user"],
-  [/listen/i, "headset"],
-  [/vocab|word|chunk/i, "vocab"],
-  [/grammar|tense/i, "grammar"],
-  [/plan|day|week|month|routine|timing|schedule/i, "calendar"],
-  [/level|score|test/i, "chart"],
-  [/practi[cs]e|drill|exercise/i, "mic"],
-  [/conversation|dialogue|talk|small talk/i, "messages"],
-  [/speak|fluen|clear/i, "speak"],
-  [/polite|confiden|tone/i, "smile"],
-  [/hindi|bengali|tamil|gujarati|language|medium/i, "languages"],
-  [/travel|cab|auto|direction|city|neighbour/i, "location_on"],
-  [/doctor|health|chemist/i, "heart"],
-  [/home|family/i, "home"],
-  [/shop|store|return/i, "savings"],
-  [/how|why|what|when|which/i, "bulb"],
-];
-const FALLBACK_ICONS: IconName[] = ["spark", "target", "rocket", "trophy", "star", "compass"];
-
-export function headingIcon(text: string, i: number): IconName {
-  return (
-    HEADING_ICONS.find(([re]) => re.test(text))?.[1] ?? FALLBACK_ICONS[i % FALLBACK_ICONS.length]
-  );
-}
-
 /** Blog tag → tone + icon, so a tag looks the same on every card and page. */
 const TAGS: Record<string, { tone: number; icon: IconName }> = {
   "Spoken English": { tone: 0, icon: "speak" },
