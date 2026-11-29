@@ -95,12 +95,12 @@ export const FIT_SEND = [
 ];
 
 /**
- * The first WhatsApp message: one tap, no blanks to fill. It says the learner
- * has read what the course asks and is ready, so the chat opens on commitment
- * and the teacher asks the rest.
+ * The first WhatsApp message: one tap, no blanks to fill, and no claim made
+ * for the learner. The fit check above it states what the course asks; a
+ * learner who then writes their goal and slot in their own words is the
+ * signal admissions looks for.
  */
-export const FIT_WA_MESSAGE =
-  "Hi, I've read what the course takes and I'm in. Which course and batch suit me?";
+export const FIT_WA_MESSAGE = "Hi, I'd like to know which course and batch suit me.";
 
 /**
  * Which rooms a page is about, from its path. Course and blog pages are passed

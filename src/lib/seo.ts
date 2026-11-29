@@ -17,7 +17,7 @@
  * The `keywords` arrays below are targeting notes. The first ten of a page's
  * own list are emitted as `<meta name="keywords">` (see `buildHead`); Google
  * ignores the tag and Bing treats a stuffed one as spam, so it stays short.
- * The Demo Class is back (24 November 2026): one live class for ₹99, booked on
+ * The Demo Class is back (24 November 2026): one live class for ₹199, booked on
  * WhatsApp, at /course-demo-session. It is paid, not free. "Free demo class"
  * searches still meet the free consultation too, and its copy says plainly
  * that it is advice, not a class — or the snippet over-promises.
@@ -256,7 +256,7 @@ export const INDIA_MARKET_KEYWORDS = [
  * Pushed onto every page's meta keywords, titles and SEM targeting.
  * Visible UI says "Get Free Consultation". Meta also targets free-demo and
  * free-trial searches (the free option is this consultation; the real class
- * is the ₹99 Demo Class), and counselling / consulting / consultation queries.
+ * is the ₹199 Demo Class), and counselling / consulting / consultation queries.
  */
 export const CONSULTATION_KEYWORDS = [
   "get free consultation",
@@ -576,10 +576,10 @@ export const SEMANTIC_KEYWORDS = [
   "career counselling for working professionals",
 ];
 
-/** Demo-class searches. They land on /course-demo-session (₹99, one live class). */
+/** Demo-class searches. They land on /course-demo-session (₹199, one live class). */
 export const DEMO_CLASS_KEYWORDS = [
-  "₹99 demo class spoken english",
-  "99 rupees demo class english",
+  "₹199 demo class spoken english",
+  "199 rupees demo class english",
   "paid demo class spoken english",
   "spoken english demo class 99",
   "demo session spoken english",
@@ -654,9 +654,9 @@ export const CLUSTER_INTENT = {
   demo_class: {
     intent: "transactional",
     funnel: "decide",
-    job: "They asked for a demo class. Say: the Demo Class is one real 90-minute live class for ₹99, booked on WhatsApp, adjusted in the course fee if they enrol within 48 hours. The free option is the consultation (advice, not a class).",
+    job: "They asked for a demo class. Say: the Demo Class is one real 90-minute live class for ₹199, booked on WhatsApp, adjusted in the course fee if they enrol within 48 hours. The free option is the consultation (advice, not a class).",
     land: "/course-demo-session",
-    next: "Book the ₹99 Demo Class",
+    next: "Book the ₹199 Demo Class",
     mismatch:
       "Do not call the Demo Class free. Do not promise more than one class. The free consultation is advice, not a class.",
   },
@@ -822,7 +822,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Are the daily exercises, videos and teacher review included in the fee?",
-        a: "Yes. The monthly fee covers the live classes, the Bolo practice app (daily practice, video lessons and a weekly teacher review of your reading and speaking), and the same teacher for your batch: ₹999/month for Basic Spoken English, ₹1,999 for Intermediate Spoken English, ₹1,599 for Interactive Speaking, ₹2,499 for Business English and ₹2,499 for Interview Preparation, inclusive of taxes. Bolo access runs while you are enrolled. There is no separate app or material fee.",
+        a: "Yes. The monthly fee covers the live classes, the Bolo practice app (daily practice, video lessons and a weekly teacher review of your reading and speaking), and the same teacher for your batch: ₹999/month for Basic Spoken English, ₹1,999 for Intermediate Spoken English, ₹1,599 for Interactive Speaking (where Business English is taught) and ₹2,499 for Interview Preparation, inclusive of taxes. Bolo access runs while you are enrolled. There is no separate app or material fee.",
       },
       {
         q: "Why is Learn With Smile not the cheapest option?",
@@ -842,7 +842,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Can I sit a real class before I buy a course?",
-        a: "Yes. Book the ₹99 Demo Class on WhatsApp: one real 90-minute live class in a batch of about 6, inclusive of taxes. If you take admission within 48 hours after it, the ₹99 is adjusted against your course fee. If you would rather get advice first, the free consultation costs nothing. Either way you pay one month at a time, with no auto-debit.",
+        a: "Yes. Book the ₹199 Demo Class on WhatsApp: one real 90-minute live class in a batch of about 6, inclusive of taxes. If you take admission within 48 hours after it, the ₹199 is adjusted against your course fee. If you would rather get advice first, the free consultation costs nothing. Either way you pay one month at a time, with no auto-debit.",
       },
       {
         q: "Do you teach students outside Kolkata and West Bengal?",
@@ -1109,9 +1109,9 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/free-consultation": {
     path: "/free-consultation",
-    title: "Free Spoken English Consultation (or a ₹99 Demo Class)",
+    title: "Free Spoken English Consultation (or a ₹199 Demo Class)",
     description:
-      "Free WhatsApp consultation: we find your speaking gap and recommend one live batch, fee in writing. Advice, not a class. Want a real class? ₹99 Demo Class.",
+      "Free WhatsApp consultation: we find your speaking gap and recommend one live batch, fee in writing. Advice, not a class. Want a real class? ₹199 Demo Class.",
     shortTitle: "Get Free Consultation",
     keywords: [
       ...CONSULTATION_KEYWORDS,
@@ -1129,7 +1129,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "weekly",
     dateModified: "2026-11-24",
     summary:
-      "Get Free Consultation: a free group slot, booked through a link we send on WhatsApp. Bottleneck named, course and fee in writing, then you decide. Advice, not a class: to sit in a real class, book the ₹99 Demo Class (/course-demo-session). No payment for the consultation. Replies 10am–midnight IST every day. +91 96744 79949.",
+      "Get Free Consultation: a free group slot, booked through a link we send on WhatsApp. Bottleneck named, course and fee in writing, then you decide. Advice, not a class: to sit in a real class, book the ₹199 Demo Class (/course-demo-session). No payment for the consultation. Replies 10am–midnight IST every day. +91 96744 79949.",
     faqs: CONSULTATION_FAQS,
     howTo: {
       name: CONSULTATION_HOWTO.name,
@@ -1141,10 +1141,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/course-demo-session": {
     path: DEMO_SESSION.path,
-    title: "₹99 Demo Class: One Live Spoken English Class",
+    title: "₹199 Demo Class: One Live Spoken English Class",
     description:
-      "Sit one real 90-minute live English class in a batch of about 6 for ₹99, inclusive of taxes. Book on WhatsApp. Adjusted in your fee if you join in 48 hours.",
-    shortTitle: "₹99 Demo Class",
+      "Sit one real 90-minute live English class in a batch of about 6 for ₹199, inclusive of taxes. Book on WhatsApp. Adjusted in your fee if you join in 48 hours.",
+    shortTitle: "₹199 Demo Class",
     keywords: [
       ...DEMO_CLASS_KEYWORDS,
       "demo class",
@@ -1157,17 +1157,17 @@ const RAW_PAGES: Record<string, PageSeo> = {
     priority: 0.8,
     changefreq: "weekly",
     dateModified: "2026-11-24",
-    summary: `₹99 Demo Class: ${DEMO_SESSION.rule} Book on WhatsApp +91 96744 79949 (10am–midnight IST). Not the free consultation, which is advice, not a class.`,
+    summary: `₹199 Demo Class: ${DEMO_SESSION.rule} Book on WhatsApp +91 96744 79949 (10am–midnight IST). Not the free consultation, which is advice, not a class.`,
     faqs: DEMO_FAQS,
     howTo: {
-      name: "Book the ₹99 Demo Class",
+      name: "Book the ₹199 Demo Class",
       description: "How to sit one live Learn With Smile class before you enrol.",
       totalTime: "PT90M",
       steps: [
         "Message us on WhatsApp and ask for the Demo Class. We send a slot and the payment link.",
-        "Pay ₹99, inclusive of taxes. We place you in a live batch within 72 hours of payment.",
+        "Pay ₹199, inclusive of taxes. We place you in a live batch within 72 hours of payment.",
         "Sit the 90-minute class with the teacher and a batch of about 6.",
-        "Take admission within 48 hours if it fits, and the ₹99 is adjusted against your course fee.",
+        "Take admission within 48 hours if it fits, and the ₹199 is adjusted against your course fee.",
       ],
     },
   },
@@ -1386,7 +1386,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Do you prepare Kolkata students for job interviews too?",
-        a: "Yes. Interview Preparation is a 2-month live batch, about 6 learners, ₹2,499/month inclusive of taxes: HR screens, 60-second intro, STAR, panel, salary, recorded mocks. Spoken and Interactive still practise interview English inside those rooms. Business English at ₹2,499/month covers meetings and client calls after you have the job. We do not sell IELTS as a course.",
+        a: "Yes. Interview Preparation is a 2-month live batch, about 6 learners, ₹2,499/month inclusive of taxes: HR screens, 60-second intro, STAR, panel, salary, recorded mocks. Spoken and Interactive still practise interview English inside those rooms. Business English for meetings and client calls after you have the job is taught in Interactive Speaking, ₹1,599/month. We do not sell IELTS as a course.",
       },
     ],
   },
@@ -1566,7 +1566,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "How long is the Learn With Smile Spoken English course?",
-        a: "6 months, up to 2 live classes per week, about 6 learners, ₹999 per month inclusive of taxes. Intermediate Spoken English is 4 months at ₹1,999/month. Interactive Speaking is 3 months at ₹1,599/month. Business English is 3 months at ₹2,499/month. Interview Preparation is 2 months at ₹2,499/month. We do not offer career counselling.",
+        a: "6 months, up to 2 live classes per week, about 6 learners, ₹999 per month inclusive of taxes. Intermediate Spoken English is 4 months at ₹1,999/month. Interactive Speaking is 3 months at ₹1,599/month. Business English is taught in Interactive Speaking. Interview Preparation is 2 months at ₹2,499/month. We do not offer career counselling.",
       },
     ],
   },
@@ -1789,6 +1789,77 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ],
   },
 
+  "/contact": {
+    path: "/contact",
+    title: "Contact Learn With Smile | WhatsApp +91 96744 79949",
+    description:
+      "Message a teacher on WhatsApp, 10am to midnight IST every day. Email info@learnwithsmile.app. Registered office in Kolkata; classes are live online.",
+    shortTitle: "Contact",
+    keywords: [
+      "learn with smile contact number",
+      "learn with smile whatsapp",
+      "learn with smile kolkata address",
+    ],
+    ogImage: "/og/default.jpg",
+    priority: 0.6,
+    changefreq: "yearly",
+    summary:
+      "Contact: WhatsApp +91 96744 79949 (10am to midnight IST, every day), email info@learnwithsmile.app, registered office 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Classes are live online only; no walk-in classroom.",
+    dateModified: "2026-11-29",
+    faqs: [
+      {
+        q: "Do you have a centre I can visit in Kolkata?",
+        a: "The Kolkata address is our registered office. Classes are live online only, so there is no walk-in classroom. Please message on WhatsApp before you visit.",
+      },
+      {
+        q: "Will someone call me after I message?",
+        a: "No. A teacher replies on WhatsApp in writing, with the course, the fee and the next batch. We do not make sales calls.",
+      },
+    ],
+  },
+
+  "/course-business-english": {
+    path: "/course-business-english",
+    title: "Business English Course Online India | ₹1,599/mo",
+    description:
+      "Live Business English for meetings, client calls and standups: 3 months, about 6 per batch, twice a week, ₹1,599/month incl. taxes. Emails in Intermediate.",
+    shortTitle: "Business English",
+    // Commercial intent for "business english course". The Interactive
+    // Speaking course page dropped "Business English" from its title on
+    // 29 Nov 2026 so the two do not compete.
+    keywords: [
+      "business english course online india",
+      "business english classes online",
+      "business english course for working professionals",
+      "english for meetings and client calls course",
+      "corporate english course online india",
+    ],
+    ogImage: "/og/business-english.jpg",
+    priority: 0.9,
+    changefreq: "monthly",
+    summary:
+      "Business English is taught live in Interactive Speaking: meetings, client calls, standups and presentations, 3 months, ₹1,599/month inclusive of taxes, about 6 per batch, twice a week. Emails and tone are in Intermediate Spoken English, ₹1,999/month.",
+    dateModified: "2026-11-29",
+    faqs: [
+      {
+        q: "Do you have a Business English course?",
+        a: "Yes. Business English is taught in Interactive Speaking: live practice for meetings, client calls, standups and presentations, 3 months, about 6 per batch, up to two 90-minute classes a week, ₹1,599/month inclusive of taxes. For emails and tone, the room is Intermediate Spoken English, 4 months at ₹1,999/month.",
+      },
+      {
+        q: "What is the Business English course fee?",
+        a: "₹1,599/month inclusive of taxes for Interactive Speaking, billed one month at a time for 3 months (₹4,797 in total). No EMI, no loan, no auto-debit.",
+      },
+      {
+        q: "Is Business English good for working professionals with a full-time job?",
+        a: "Yes, if you can keep a fixed slot twice a week for the whole course. Batches run in the afternoon, evening and night IST. If your shifts rotate, a self-paced course or a 1:1 tutor fits better.",
+      },
+      {
+        q: "Will I get a certificate?",
+        a: "No. We do not issue certificates or sell exam scores. The course is for speaking better at work.",
+      },
+    ],
+  },
+
   "/english-for-client-calls-india": {
     path: "/english-for-client-calls-india",
     title: "Client-Call English | Names & Next Step",
@@ -1806,12 +1877,12 @@ const RAW_PAGES: Record<string, PageSeo> = {
     priority: 0.8,
     changefreq: "monthly",
     summary:
-      "Client-call English is names, numbers and the next step, not a fake accent. Business English practises that live, 3 months, ₹2,499/month, about 6 learners. Neha now takes the Mumbai client call herself.",
+      "Client-call English is names, numbers and the next step, not a fake accent. Interactive Speaking, where Business English is taught, practises that live: 3 months, ₹1,599/month, about 6 learners. Neha now takes the Mumbai client call herself.",
     dateModified: "2026-10-08",
     faqs: [
       {
         q: "How do I speak English on client calls without freezing?",
-        a: "Use a four-line update: where we are, what changed, what you will do next, what you need from them. If you do not have the answer, give a time: “I’ll confirm by 4pm IST and message you.” Business English drills this live. 3 months, ₹2,499/month, about 6 learners. If you freeze before the call starts, add Interactive Speaking.",
+        a: "Use a four-line update: where we are, what changed, what you will do next, what you need from them. If you do not have the answer, give a time: “I’ll confirm by 4pm IST and message you.” Interactive Speaking, our Business English room, drills this live: 3 months, ₹1,599/month, about 6 learners.",
       },
       {
         q: "Do I need a native accent for Indian client calls?",
@@ -1819,7 +1890,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Is Spoken English enough for client-facing work?",
-        a: "If you cannot yet hold a simple conversation, start with Spoken English for 6 months. Client-call drills on a sentence you cannot build yet will only deepen the freeze. If chat is already fine, Business English is the room.",
+        a: "If you cannot yet hold a simple conversation, start with Spoken English for 6 months. Client-call drills on a sentence you cannot build yet will only deepen the freeze. If chat is already fine, Interactive Speaking (Business English) is the room.",
       },
       {
         q: "Do I need accent training for client calls?",
@@ -2090,19 +2161,15 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ],
   },
   "interactive-speaking": {
-    title: "Interactive Speaking & Business English | ₹1,599/mo",
+    // "Business English" moved to its own landing page, /course-business-english
+    // (29 Nov 2026); this title keeps the freeze and speaking intent.
+    title: "Interactive Speaking Class | Meetings & Calls, ₹1,599/mo",
     description:
       "Stop freezing in chats, meetings and client calls: live role-plays, debates, presentations, about 6 per batch, daily Bolo practice. 3 months, ₹1,599/mo.",
     shortTitle: "Interactive Speaking",
-    keywords: [
-      ...INTERACTIVE_KEYWORDS,
-      ...WORKPLACE_KEYWORDS,
-      "business english speaking course online india",
-      "english for meetings and client calls course",
-      ...PACKAGE_KEYWORDS.slice(8),
-    ],
+    keywords: [...INTERACTIVE_KEYWORDS, ...WORKPLACE_KEYWORDS, ...PACKAGE_KEYWORDS.slice(8)],
     ogImage: "/og/interactive-speaking.jpg",
-    dateModified: "2026-11-04",
+    dateModified: "2026-11-29",
     summary:
       "Interactive Speaking: ₹1,599/month · 3 months in a live batch of about 6 learners. Debates, role-plays and storytelling, plus the speaking side of Business English: team meetings, status updates, client calls, clarifying requirements and presentations with Q&A. Includes daily exercises, the recorded video library and a weekly teacher review.",
     extraFaqs: [
@@ -2437,14 +2504,14 @@ export function boloAppLd() {
   };
 }
 
-/** The ₹99 Demo Class: one paid seat in a live batch. India price. */
+/** The ₹199 Demo Class: one paid seat in a live batch. India price. */
 export function demoServiceLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${abs(DEMO_SESSION.path)}#demo`,
     name: "Demo Class",
-    alternateName: ["₹99 Demo Class", "Spoken English demo class", "Trial English class"],
+    alternateName: ["₹199 Demo Class", "Spoken English demo class", "Trial English class"],
     serviceType: "Live spoken English class (single session)",
     description: DEMO_SESSION.rule,
     url: abs(DEMO_SESSION.path),

@@ -3,7 +3,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "Most people who want better English at work do not need to discuss balance sheets in formal vocabulary. They need to explain why a task is late, ask a client to clarify one sentence, give a two-minute update, write a follow-up that gets a reply, and speak before the meeting moves on without them. This guide covers those moments, and, if you need live practice, what our [Business English course](/course-interactive-speaking) does. Not an MBA module.",
+    text: "Most people who want better English at work do not need to discuss balance sheets in formal vocabulary. They need to explain why a task is late, ask a client to clarify one sentence, give a two-minute update, write a follow-up that gets a reply, and speak before the meeting moves on without them. This guide covers those moments, and, if you need live practice, what our [Business English course](/course-business-english) does. Not an MBA module.",
   },
   {
     t: "p",

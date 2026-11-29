@@ -466,7 +466,7 @@ export function CoursePage({ data }: { data: CourseData }) {
               >
                 ★ {RATING.value} · {RATING.count} {RATING.source} reviews
               </a>{" "}
-              · {TEACHER_PROMISE}
+              · <FeeText text={TEACHER_PROMISE} />
             </p>
             <p className="mt-5 text-lg text-white max-w-2xl">{shownTagline}</p>
             {teacherNote && <p className="mt-2 text-base text-white/90">{teacherNote}</p>}

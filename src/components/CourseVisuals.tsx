@@ -280,6 +280,9 @@ export function CoverageMap({ title, visuals }: { title: string; visuals: Course
         />
         <div
           data-swipe=""
+          tabIndex={0}
+          role="region"
+          aria-label="Scrollable row: swipe or use arrow keys"
           className="max-w-4xl mx-auto overflow-x-auto rounded-2xl border border-border bg-white"
         >
           <table className="w-full min-w-[480px] text-sm">

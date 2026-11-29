@@ -28,6 +28,7 @@ const ENGLISH = [
 
 const COMPANY = [
   { to: "/about-us", label: "About Us" },
+  { to: "/contact", label: "Contact" },
   { to: "/why-us", label: "Why Us" },
   { to: "/educator", label: "Educator" },
   { to: "/success-stories", label: "Success Stories" },

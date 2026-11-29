@@ -105,13 +105,15 @@ export function BoloSection() {
               );
             })}
           </VizIn>
+          {/* No "Try Bolo free" button on the homepage (29 Nov 2026): a free
+              demo in the middle of the page pulled people who wanted a free app,
+              not a course. The demo stays on /bolo. */}
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <TryBoloButton />
             <Link to="/bolo" className="btn btn-outline">
               See everything in Bolo <Icon name="arrow-right" size={18} />
             </Link>
             <span className="text-sm font-semibold text-ink/70">
-              Free demo, no payment · the full app comes with every course
+              The full app comes with every course
             </span>
           </div>
         </div>

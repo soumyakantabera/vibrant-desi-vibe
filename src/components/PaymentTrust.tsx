@@ -36,7 +36,7 @@ export function PaymentTrust({
     <div className={`${align === "center" ? "text-center" : ""} ${className}`.trim()}>
       <p
         className={`text-xs sm:text-[10px] uppercase tracking-[0.12em] font-display font-bold mb-2 ${
-          tone === "dark" ? "text-white/75" : "text-ink/55"
+          tone === "dark" ? "text-white/75" : "text-ink/70"
         }`}
       >
         Secured and trusted payments by

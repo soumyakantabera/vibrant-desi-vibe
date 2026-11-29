@@ -1,6 +1,7 @@
 import { SectionRise } from "@/components/SectionRise";
 import { SwipeNudge } from "@/components/SwipeNudge";
 import { AiArrival } from "@/components/AiArrival";
+import { WaSourceTag } from "@/components/WaSourceTag";
 import { OpenAnchor } from "@/components/OpenAnchor";
 import type { ReactNode } from "react";
 import { Nav } from "./Nav";
@@ -37,6 +38,7 @@ export function Layout({
       <Footer image={footerImage} />
       <WhatsAppFab message={waMessage} />
       <AiArrival />
+      <WaSourceTag />
     </div>
   );
 }

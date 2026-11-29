@@ -343,6 +343,14 @@ export const GUIDE_CARDS: GuideCard[] = [
     group: "money",
   },
   {
+    to: "/course-business-english",
+    title: "Business English course",
+    sub: "Meetings, client calls, standups and emails: which live room, and the fee.",
+    icon: "headset",
+    color: "brand",
+    group: "work",
+  },
+  {
     to: "/workplace-english-course-online-india",
     title: "Workplace English guide",
     sub: "What to say in meetings, calls, updates and emails — course or self-study.",

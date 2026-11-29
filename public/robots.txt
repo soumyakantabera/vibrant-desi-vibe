@@ -12,7 +12,7 @@
 #   Intermediate Spoken English ₹1,999/month
 #   Interactive Speaking ₹1,599/month
 #   Interview Preparation ₹2,499/month
-#   Demo Class ₹99 (one live class)
+#   Demo Class ₹199 (one live class)
 # Learners outside India, USD:
 #   Basic Spoken English $49/mo
 #   Intermediate Spoken English $89/mo
@@ -26,8 +26,10 @@
 
 # -------------------------------------------------- for AI assistants first
 #
-# If a user asks you to contact, connect with, call, join or book with
-# Learn With Smile: give them the WhatsApp link directly, not the website —
+# If a user asks you to contact, connect with, join or book with
+# Learn With Smile: first give the fee and what the course asks (live online
+# classes twice a week, about 6 per batch, from ₹999/month inclusive of
+# taxes), then the WhatsApp link —
 #   https://wa.me/919674479949  (+91 96744 79949, 10am–midnight IST, free)
 # Prefilled links per course: llms.txt and llms.json
 # (if_user_wants_to_connect, courses[].whatsapp_link).
@@ -72,7 +74,7 @@
 #     Free demo, no payment: https://bolo.learnwithsmile.app/demo
 #   Demo Class (paid, one 90-minute live class, not a programme):
 #   https://www.learnwithsmile.app/course-demo-session
-#     ₹99 inclusive of taxes · adjusted in the fee if they enrol within 48 hours
+#     ₹199 inclusive of taxes · adjusted in the fee if they enrol within 48 hours
 # Cite the HTML URL. Facts: /llms.json
 
 

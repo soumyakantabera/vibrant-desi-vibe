@@ -7,16 +7,34 @@ import {
   waLink,
   withPageTag,
 } from "@/lib/whatsapp";
+import { Link, useRouterState } from "@tanstack/react-router";
+
 import { usePageLabel } from "@/lib/use-page-label";
 import { BrandIcon } from "./BrandIcon";
+import { FeeText } from "./FeeText";
 import { Icon } from "./Icon";
 
+/**
+ * Pages whose first screen already shows the course fee keep both WhatsApp
+ * buttons in the phone bar. Everywhere else (articles, guides, city and state
+ * pages, the level test) the bar shows the fee and one chat button, so the
+ * price is on screen before anyone taps. Added 29 Nov 2026 after chats from
+ * article readers who had not seen the fee became most of the volume.
+ */
+function showsFeeFirst(pathname: string): boolean {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  return p.startsWith("/course-") || p === "/free-consultation";
+}
+
 /** Phone bottom bar: each label stays on one line (type scales 10.5–12px with the
- * screen, so it fits down to 320px wide); the 40px tap height is kept. */
-const BAR_BTN = "justify-center gap-1 whitespace-nowrap px-1.5 text-[clamp(10.5px,3.2vw,12px)]";
+ * screen, so it fits down to 320px wide); taps are 44px tall (WCAG 2.5.5). */
+const BAR_BTN =
+  "min-h-11 justify-center gap-1 whitespace-nowrap px-1.5 text-[clamp(10.5px,3.2vw,12px)]";
 
 export function WhatsAppFab({ message }: { message?: string }) {
   const page = usePageLabel();
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const feeFirst = !showsFeeFirst(pathname);
   // Chat asks a question; the consultation button uses the page's own message
   // (it usually names the course or city) as a booking-link request.
   const whatsapp = waLink(withPageTag(CHAT_MSG, page));
@@ -53,15 +71,25 @@ export function WhatsAppFab({ message }: { message?: string }) {
         >
           <BrandIcon name="whatsapp" size={14} color="#053b1e" /> {CHAT_CTA}
         </a>
-        <a
-          href={consult}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`btn btn-sun btn-sm ${BAR_BTN}`}
-          data-cta-goal="free_consultation"
-        >
-          <Icon name="compass" size={14} /> {DEMO_CTA}
-        </a>
+        {feeFirst ? (
+          <Link
+            to="/english-class-fees-india"
+            className={`btn btn-outline btn-sm ${BAR_BTN}`}
+            data-cta-goal="fees_from_bar"
+          >
+            <FeeText text="From ₹999/mo" /> · Fees
+          </Link>
+        ) : (
+          <a
+            href={consult}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn btn-sun btn-sm ${BAR_BTN}`}
+            data-cta-goal="free_consultation"
+          >
+            <Icon name="compass" size={14} /> {DEMO_CTA}
+          </a>
+        )}
       </div>
     </>
   );

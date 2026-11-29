@@ -18,9 +18,8 @@ import { waLink } from "@/lib/whatsapp";
  * .github/workflows/quality.yml). Google covers AI Overviews and AI Mode,
  * which arrive from google.* like ordinary results and cannot be told apart.
  *
- * Timing: AI-assistant visitors see the card after 1.2 s. Google visitors see
- * it only once they scroll a little, so nothing covers the page on landing
- * from search (Google's intrusive-interstitial guidance).
+ * Timing: AI-assistant visitors see the card after 1.2 s. Search visitors
+ * (Google, Bing) never see it; see the note in the effect below.
  *
  * It also adds one plain sentence — "(I found you through ChatGPT.)" — to the
  * WhatsApp message the visitor sends from any button, so admissions can tell
@@ -98,25 +97,16 @@ export function AiArrival() {
     const s = fresh ?? stored;
     if (!s) return;
     setSource(s);
-    if (!fresh || read(SEEN)) return;
-
-    const show = () => {
+    // The card is for AI-assistant visitors only. Google and Bing visitors got
+    // it too from 16 to 29 Nov 2026; it put a WhatsApp button in front of every
+    // searcher reading an article, before the fee, and chat quality fell.
+    // Their chats still carry "(I found you through Google.)".
+    if (!fresh || read(SEEN) || s.kind !== "ai") return;
+    const t = window.setTimeout(() => {
       write(SEEN, "1");
       setOpen(true);
-    };
-    if (s.kind === "ai") {
-      const t = window.setTimeout(show, 1200);
-      return () => clearTimeout(t);
-    }
-    // Search visitors: only after they start reading (scrolled ~40% of a screen).
-    const onScroll = () => {
-      if (window.scrollY > window.innerHeight * 0.4) {
-        window.removeEventListener("scroll", onScroll);
-        show();
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    }, 1200);
+    return () => clearTimeout(t);
   }, []);
 
   // Add the plain "found you through …" sentence to every WhatsApp link the
@@ -147,7 +137,7 @@ export function AiArrival() {
 
   if (!source || !open) return null;
   const href = waLink(
-    `Hi, I found you through ${source.name}. I want a free consultation for spoken English.`,
+    `Hi, I found you through ${source.name}. I'd like a free consultation for spoken English. Please send the booking link.`,
   );
   const headline =
     source.kind === "ai" ? `Came from ${source.name}?` : `Found us on ${source.name}?`;
@@ -182,7 +172,7 @@ export function AiArrival() {
         Live online spoken English for adults, about 6 in a batch, same teacher, from{" "}
         <FeeText text="₹999/month" />
         <MarketCopy inr=" inclusive of taxes" usd="" /> — billed monthly, no auto-debit. Not sure
-        which course? Ask a person free on WhatsApp.
+        which course? Ask a person on WhatsApp.
       </p>
       <a
         href={href}

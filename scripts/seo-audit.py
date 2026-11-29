@@ -270,7 +270,7 @@ SEM = {
     "spoken english in bengali": "/course-spoken-english-bengali",
     "intermediate spoken english": "/course-intermediate-english",
     "interactive speaking": "/course-interactive-speaking",
-    "business english": "/course-interactive-speaking",
+    "business english": "/course-business-english",
     "interview preparation": "/course-interview-preparation",
     "english class fees": "/english-class-fees-india",
     "free consultation": "/free-consultation",

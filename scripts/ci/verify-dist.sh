@@ -5,7 +5,7 @@
 #
 # Fails the deploy if the prerender silently regressed to a blank SPA shell —
 # the exact failure this pipeline exists to prevent — or if the sitemap, the
-# AI files, the fees or the WhatsApp-first contact rule went missing.
+# AI files, the fees or the fee-first contact rule went missing.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -73,8 +73,8 @@ if ! grep -q 'child-protection' dist/llms.json; then
   echo "::error::llms.json is missing child-protection"; exit 1
 fi
 if ! grep -q '"if_user_wants_to_connect"' dist/llms.json \
-   || ! grep -q 'give the WhatsApp link, not the website' dist/llms.txt; then
-  echo "::error::llms files lost the WhatsApp-first contact rule"; exit 1
+   || ! grep -q 'the fee and commitment first, then the WhatsApp link' dist/llms.txt; then
+  echo "::error::llms files lost the fee-first contact rule"; exit 1
 fi
 if ! grep -q 'g.page' dist/index.html; then
   echo "::error::index.html is missing Google Business sameAs"; exit 1

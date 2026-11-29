@@ -510,7 +510,12 @@ export function MarketGap() {
           </p>
         </div>
 
-        <VizIn className="phone-swipe grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <VizIn
+          className="phone-swipe grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          tabIndex={0}
+          role="region"
+          aria-label="Scrollable row: swipe or use arrow keys"
+        >
           {GAP_TILES.map((t, i) => (
             <article
               key={t.who}
@@ -564,6 +569,9 @@ export function MarketGap() {
 
         <VizIn
           data-swipe=""
+          tabIndex={0}
+          role="region"
+          aria-label="Scrollable row: swipe or use arrow keys"
           className="mt-6 overflow-x-auto rounded-3xl border border-border bg-white"
         >
           <table className="w-full min-w-[60rem] border-collapse text-left">

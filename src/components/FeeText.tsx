@@ -20,7 +20,7 @@ function tokens(): { inr: string; usd: string }[] {
     { inr: "₹1,599", usd: INTL_FEE["interactive-speaking"].big },
     { inr: "₹999", usd: INTL_FEE["spoken-english"].big },
     // The one-off Demo Class (one class, not a monthly fee).
-    { inr: "₹99", usd: intlDemo() },
+    { inr: "₹199", usd: intlDemo() },
     { inr: "₹0", usd: intlZero() },
   ];
 }

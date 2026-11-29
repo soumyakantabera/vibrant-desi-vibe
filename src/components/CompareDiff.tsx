@@ -35,7 +35,7 @@ const STACK_LABEL =
 export function CompareDiff() {
   return (
     <aside className="mt-10" data-compare="2026-online">
-      <p className="text-xs font-display font-extrabold uppercase tracking-[0.14em] text-ink/55">
+      <p className="text-xs font-display font-extrabold uppercase tracking-[0.14em] text-ink/70">
         Online institutes, 2026 · <time dateTime={COMPARE_REVISED}>{COMPARE_BLURB}</time>
       </p>
       <h2 className="mt-2 font-display text-2xl font-extrabold leading-snug text-ink md:text-[1.75rem]">
@@ -51,6 +51,9 @@ export function CompareDiff() {
       </p>
       <div
         data-swipe=""
+        tabIndex={0}
+        role="region"
+        aria-label="Scrollable row: swipe or use arrow keys"
         className="mt-5 overflow-x-auto rounded-2xl border border-brand/30 bg-white shadow-sm"
       >
         <table className="w-full border-collapse text-left text-sm">

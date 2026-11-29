@@ -83,7 +83,7 @@ function Home() {
   useFxList();
   return (
     <Layout
-      waMessage="Hi, I'm serious about my spoken English and can do two live classes a week. Please send the free consultation booking link."
+      waMessage="Hi, I'd like a free consultation for spoken English. Please send the booking link."
       footerImage={IMG.graduation}
     >
       {/* HERO */}
@@ -158,7 +158,9 @@ function Home() {
                 {DEMO_CTA}
               </WaButton>
             </div>
-            <p className="mt-3 text-sm font-semibold text-sunshine">{TEACHER_PROMISE}</p>
+            <p className="mt-3 text-sm font-semibold text-sunshine">
+              <FeeText text={TEACHER_PROMISE} />
+            </p>
             <div className="mt-4">
               <DemoButton className="w-full sm:w-auto justify-center" />
               <p className="mt-2 text-sm text-white/95">
@@ -184,6 +186,9 @@ function Home() {
             </p>
             <div
               data-swipe=""
+              tabIndex={0}
+              role="region"
+              aria-label="Scrollable row: swipe or use arrow keys"
               className="mt-5 -mx-4 sm:mx-0 px-4 sm:px-0 flex sm:flex-wrap flex-nowrap overflow-x-auto sm:overflow-visible snap-x gap-2 sm:gap-3 text-sm text-white/95 no-scrollbar"
             >
               {[
@@ -362,7 +367,7 @@ function Home() {
             </Reveal>
             <div className="text-center mt-10">
               <WaButton
-                message="Hi, I'm serious about my spoken English and can do two live classes a week. Please send the free consultation booking link."
+                message="Hi, I'd like a free consultation for spoken English. Please send the booking link."
                 variant="sun"
                 size="lg"
               >
@@ -450,7 +455,7 @@ function Home() {
           eyebrow="Common Questions"
           title="Your Questions, Answered Plainly"
           subtitle="Fees, batch sizes, timelines and whether this actually works — answered plainly."
-          waMessage="Hi, I'm serious about my spoken English and can do two live classes a week. Please send the free consultation booking link."
+          waMessage="Hi, I'd like a free consultation for spoken English. Please send the booking link."
         />
 
         {/* GOOGLE MAPS — KOLKATA OUTLET (compact) */}

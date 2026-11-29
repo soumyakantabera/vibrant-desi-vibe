@@ -496,7 +496,13 @@ export function WeekStrip() {
               <h3 className="text-base font-bold md:text-lg">Your practice, day by day</h3>
               <span className="text-xs font-semibold text-ink/60">Example week</span>
             </div>
-            <div data-swipe="" className="overflow-x-auto">
+            <div
+              data-swipe=""
+              tabIndex={0}
+              role="region"
+              aria-label="Scrollable row: swipe or use arrow keys"
+              className="overflow-x-auto"
+            >
               <table className="w-full min-w-[26rem] table-fixed border-separate border-spacing-1.5 text-xs">
                 <caption className="sr-only">Which practice happens on which day</caption>
                 <thead>
@@ -903,6 +909,9 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
           ref={track}
           onScroll={measure}
           data-swipe=""
+          tabIndex={0}
+          role="region"
+          aria-label="Scrollable row: swipe or use arrow keys"
           className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-7 sm:px-7 lg:-mx-10 lg:px-10"
         >
           {shown.length === 0 && <BoloEmpty />}
@@ -1050,6 +1059,9 @@ export function MarketCompare() {
 
         <VizIn
           data-swipe=""
+          tabIndex={0}
+          role="region"
+          aria-label="Scrollable row: swipe or use arrow keys"
           className="mt-5 overflow-x-auto rounded-3xl border border-border bg-white"
         >
           <table className="w-full min-w-[46rem] border-collapse text-left text-sm">

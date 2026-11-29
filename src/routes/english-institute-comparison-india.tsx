@@ -203,7 +203,7 @@ function Page() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {ROWS.map((row) => (
               <FeatureCard key={row.title} icon={row.icon} color={row.color} title={row.title}>
-                <p className="text-xs font-bold uppercase tracking-wide text-ink/55">{row.tag}</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-ink/70">{row.tag}</p>
                 <p className="mt-1 font-display text-lg font-extrabold text-ink">{row.fee}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/80">{row.body}</p>
               </FeatureCard>

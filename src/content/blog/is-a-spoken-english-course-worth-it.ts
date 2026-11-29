@@ -67,7 +67,7 @@ export const body: ArticleBody = [
     items: [
       "You pay one month at a time by UPI or card. No EMI, loan, auto-debit or annual lock-in.",
       "A month cancelled before its first class is refunded in full. See [our refund policy](/refunds) and [Before you pay](/before-you-pay-spoken-english-course).",
-      "Want to see a class first? The [₹99 Demo Class](/course-demo-session) is one live class, adjusted in your fee if you join within 48 hours.",
+      "Want to see a class first? The [₹199 Demo Class](/course-demo-session) is one live class, adjusted in your fee if you join within 48 hours.",
     ],
   },
 

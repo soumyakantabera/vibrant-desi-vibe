@@ -10,9 +10,8 @@ export const REDIRECTS: Record<string, string> = {
   // The free consultation is counselling, not a class; the URL said "demo".
   // Moved October 2026.
   "/book-free-demo": "/free-consultation",
-  // Business English was folded into Interactive Speaking (meetings, calls,
-  // presentations) and Intermediate (emails, tone) in November 2026.
-  "/course-business-english": "/course-interactive-speaking",
+  // /course-business-english redirected to Interactive Speaking from 4 to
+  // 29 Nov 2026. It is a page again: the Business English landing page.
   // The Marathi-medium Basic Spoken English course was retired November 2026.
   "/course-spoken-english-marathi": "/course-spoken-english",
   ...Object.fromEntries(

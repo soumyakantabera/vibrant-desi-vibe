@@ -390,8 +390,8 @@ export function applyIntlFees(text: string, intl: boolean): string {
   if (!intl || !text) return text;
   let next = text;
   for (const [from, to] of inrToIntl()) next = next.replaceAll(from, to);
-  // The ₹99 Demo Class, never the front of a longer figure.
-  return next.replace(/₹99(?![\d,])/g, intlDemo());
+  // The ₹199 Demo Class, never the front of a longer figure.
+  return next.replace(/₹199(?![\d,])/g, intlDemo());
 }
 
 /**

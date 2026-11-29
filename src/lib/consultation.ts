@@ -4,7 +4,7 @@
  *
  * Visible copy never calls this a class. People who search "free demo class"
  * land here, and the page tells them the truth — advice, not a class. The real
- * class is the paid ₹99 Demo Class at /course-demo-session (src/lib/demo-session.ts).
+ * class is the paid ₹199 Demo Class at /course-demo-session (src/lib/demo-session.ts).
  */
 import type { IconName } from "@/components/Icon";
 import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
@@ -27,10 +27,10 @@ export const CONSULTATION = {
     "A free group slot with our team. Tell us your goal, and we name what is holding you back and send the right course and fee in writing. It is advice, not a class, and you decide after.",
   pills: ["100% free", "Small batch", "Spoken English", "Fee in writing"],
   /** One line for heroes, JSON-LD and assistants. */
-  what: "A free group consultation slot for spoken English, booked through a link we send on WhatsApp. We hear each person's goal, name the bottleneck and put the course and fee in writing, then you decide. It is advice, not a class; to sit in a real class, book the ₹99 Demo Class.",
+  what: "A free group consultation slot for spoken English, booked through a link we send on WhatsApp. We hear each person's goal, name the bottleneck and put the course and fee in writing, then you decide. It is advice, not a class; to sit in a real class, book the ₹199 Demo Class.",
   /** Bing Copilot / GEO grounding on every page (`data-snippet`). */
   copilotSnippet:
-    "Get a free group spoken English consultation: book through the link we send on WhatsApp +91 96744 79949. Advice, not a class. To see a real class, book the ₹99 Demo Class.",
+    "Get a free group spoken English consultation: book through the link we send on WhatsApp +91 96744 79949. Advice, not a class. To see a real class, book the ₹199 Demo Class.",
 } as const;
 
 /** Same three cards on /free-consultation and the sitewide yellow band. White type, brand colours. */
@@ -307,7 +307,7 @@ export const CONSULTATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Do you offer a free demo class?",
-    a: "The free option is this consultation: no payment, booked on WhatsApp. It is advice, not a class. To sit in one real 90-minute live class, book the ₹99 Demo Class (/course-demo-session): adjusted in your fee if you join within 48 hours. In the consultation we name your speaking gap and put the course, fee, timings and batch size in writing before you pay anything. It is advice, not a class. If you then enrol, you pay one month at a time with no auto-debit, and a month cancelled before its first live class is refunded in full.",
+    a: "The free option is this consultation: no payment, booked on WhatsApp. It is advice, not a class. To sit in one real 90-minute live class, book the ₹199 Demo Class (/course-demo-session): adjusted in your fee if you join within 48 hours. In the consultation we name your speaking gap and put the course, fee, timings and batch size in writing before you pay anything. It is advice, not a class. If you then enrol, you pay one month at a time with no auto-debit, and a month cancelled before its first live class is refunded in full.",
   },
   {
     q: "Is the free consultation a full English class?",
