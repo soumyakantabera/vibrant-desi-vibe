@@ -15,7 +15,7 @@ DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 
 SITE = "https://www.learnwithsmile.app"
 
 STALE = [
-    "₹999/", "₹999 ", "8,800", "₹8k–₹15k", "$10/hour", "~$10",
+    "₹1,199/", "₹1,199 ", "8,800", "₹8k–₹15k", "$10/hour", "~$10",
     "I have a question about your spoken", "not a call centre", "five facts",
     "Set your goal", "Send my five facts", "I'm ready, message a teacher",
     "for spoken English. Please send me the booking link",
@@ -127,7 +127,7 @@ for slug in ["spoken-english", "spoken-english-hindi", "spoken-english-bengali",
 # --- system scenarios
 home = page("/")
 prices = [b.get("price") for blk in ld(home) for b in walk(blk) if "price" in b]
-scenario("Google reads homepage offer prices", [(999 not in prices and "999" not in map(str, prices), f"stale 999 in OfferCatalog {prices}"), (1199 in prices or "1199" in map(str, prices), "1199 missing")])
+scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (999 in prices or "999" in map(str, prices), "999 missing")])
 scenario("Homepage hero shows the teacher line", [("A teacher replies on WhatsApp" in home, "missing")])
 fc = page("/free-consultation")
 scenario("Free consultation page buttons use new wording", [("two%20live%20classes%20a%20week" in fc or "serious" in fc, "old wording"), ("not a call centre" not in fc, "old line")])

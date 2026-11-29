@@ -372,8 +372,8 @@ function inrToIntl(): [string, string][] {
     ["₹2,499/month", INTL_FEE["interview-preparation"].display],
     ["₹1,999/month", INTL_FEE["intermediate-english"].display],
     ["₹1,599/month", INTL_FEE["interactive-speaking"].display],
-    ["₹1,199/month", INTL_FEE["spoken-english"].display],
-    ["₹1,199/mo", INTL_FEE["spoken-english"].display],
+    ["₹999/month", INTL_FEE["spoken-english"].display],
+    ["₹999/mo", INTL_FEE["spoken-english"].display],
     ["₹0", intlZero()],
   ];
 }

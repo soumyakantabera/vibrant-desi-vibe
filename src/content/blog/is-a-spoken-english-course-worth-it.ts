@@ -31,7 +31,7 @@ export const body: ArticleBody = [
       "You can stay for the full course: 6 months for Basic, 4 for Intermediate, 3 for Interactive Speaking, 2 for Interview Preparation. You pay monthly, but the plan needs the months.",
       "You are willing to speak, and get things wrong, in front of about 5 other adults every class.",
       "You accept that nobody gets fluent in 30 days.",
-      "You can fund the whole course: Basic ₹7,194 in total, Intermediate ₹7,996, Interactive Speaking ₹4,797, Interview Preparation ₹4,998, inclusive of taxes.",
+      "You can fund the whole course: Basic ₹5,994 in total, Intermediate ₹7,996, Interactive Speaking ₹4,797, Interview Preparation ₹4,998, inclusive of taxes.",
     ],
   },
 

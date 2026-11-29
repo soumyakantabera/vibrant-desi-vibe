@@ -139,7 +139,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "How much does a full course cost at Learn With Smile?",
-        a: "Inclusive of taxes and paid monthly: Basic Spoken English ₹7,194 over 6 months, Intermediate ₹7,996 over 4 months, Interactive Speaking ₹4,797 over 3 months and Interview Preparation ₹4,998 over 2 months. No EMI or auto-debit.",
+        a: "Inclusive of taxes and paid monthly: Basic Spoken English ₹5,994 over 6 months, Intermediate ₹7,996 over 4 months, Interactive Speaking ₹4,797 over 3 months and Interview Preparation ₹4,998 over 2 months. No EMI or auto-debit.",
       },
       {
         q: "Who should not join a spoken English course yet?",
@@ -176,7 +176,7 @@ const DECISION_POSTS: BlogPost[] = [
       "which english course should i take",
     ],
     shortAnswer:
-      "Can't build sentences: Basic Spoken English (₹1,199/month, 6 months). Errors and fillers: Intermediate (₹1,999/month, 4 months). Know it but freeze: Interactive Speaking (₹1,599/month, 3 months). Only interviews go wrong: Interview Preparation (₹2,499/month, 2 months).",
+      "Can't build sentences: Basic Spoken English (₹999/month, 6 months). Errors and fillers: Intermediate (₹1,999/month, 4 months). Know it but freeze: Interactive Speaking (₹1,599/month, 3 months). Only interviews go wrong: Interview Preparation (₹2,499/month, 2 months).",
     sources: [SRC.cambridgeHours],
     faqs: [
       {
@@ -351,7 +351,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a course to improve communication skills in English?",
-        a: "Learn With Smile’s Interactive Speaking (3 months, ₹1,599/month inclusive of taxes, about 6 learners, live online) practises meetings, calls, presentations and polite disagreement. If everyday English is still hard, Basic Spoken English (₹1,199/month) comes first.",
+        a: "Learn With Smile’s Interactive Speaking (3 months, ₹1,599/month inclusive of taxes, about 6 learners, live online) practises meetings, calls, presentations and polite disagreement. If everyday English is still hard, Basic Spoken English (₹999/month) comes first.",
       },
     ],
     howTo: {
@@ -452,7 +452,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a spoken English course taught in Hindi?",
-        a: "Yes. Learn With Smile’s Basic Spoken English — Hindi to English has a Hindi-speaking teacher who explains in Hindi when a concept stalls, then moves you back to English. It is 6 months, ₹1,199/month inclusive of taxes, live online in a batch of about 6 learners.",
+        a: "Yes. Learn With Smile’s Basic Spoken English — Hindi to English has a Hindi-speaking teacher who explains in Hindi when a concept stalls, then moves you back to English. It is 6 months, ₹999/month inclusive of taxes, live online in a batch of about 6 learners.",
       },
     ],
     howTo: {
@@ -631,7 +631,7 @@ const RAW_POSTS: BlogPost[] = [
     title: "Spoken English or IELTS? Which Course Fits in 2 Minutes",
     seoTitle: "Spoken English or IELTS? Pick in 2 Minutes",
     description:
-      "Spoken English ₹1,199/mo, 6 months. Workplace ₹2,499/mo. A 2-minute picker so you do not buy Band 7 coaching when you still cannot hold a call.",
+      "Spoken English ₹999/mo, 6 months. Workplace ₹2,499/mo. A 2-minute picker so you do not buy Band 7 coaching when you still cannot hold a call.",
     excerpt: "Different clocks, different fees. Buy the course that matches the bottleneck.",
     tag: "Spoken English",
     img: "ielts",
@@ -653,7 +653,7 @@ const RAW_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Should I take Spoken English or IELTS first?",
-        a: "If you cannot finish a sentence on a phone call, start with Spoken English (6 months, ₹1,199/month, about 6 learners). If a university, visa or HR form asks for a band, sit IELTS with the test board — we do not sell that paper. Most Indian job interviews hear you speak; they do not ask for an IELTS PDF.",
+        a: "If you cannot finish a sentence on a phone call, start with Spoken English (6 months, ₹999/month, about 6 learners). If a university, visa or HR form asks for a band, sit IELTS with the test board — we do not sell that paper. Most Indian job interviews hear you speak; they do not ask for an IELTS PDF.",
       },
       {
         q: "Is IELTS useful for a job in India?",

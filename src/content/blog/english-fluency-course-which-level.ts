@@ -57,8 +57,8 @@ export const body: ArticleBody = [
       [
         "Building sentences",
         "[Basic Spoken English](/course-spoken-english)",
-        "6 months · ₹1,199/month",
-        "₹7,194",
+        "6 months · ₹999/month",
+        "₹5,994",
       ],
       [
         "Accuracy and flow",
