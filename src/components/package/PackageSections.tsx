@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { CourseLogo } from "@/components/CourseLogo";
 import { Link } from "@tanstack/react-router";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
@@ -1263,11 +1262,9 @@ export function PricingGrid({ showOffer = true }: { showOffer?: boolean }) {
                   className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-black/45 via-black/20 to-transparent"
                 />
                 <div className="flex items-start justify-between gap-3">
-                  <CourseLogo
-                    slug={slug}
-                    size={48}
-                    className="rounded-[14px] shadow-[0_10px_24px_-12px_rgba(0,0,0,.55)] ring-2 ring-white"
-                  />
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white shadow-[0_10px_24px_-12px_rgba(0,0,0,.55)]">
+                    <Icon name={copy.icon} size={26} className={T[copy.tone].text} />
+                  </span>
                   <span className="rounded-full bg-white/95 px-3 py-1 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
                     {copy.tag}
                   </span>

@@ -1,5 +1,4 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { CourseLogo } from "@/components/CourseLogo";
 
 import { WaButton } from "@/components/ui-bits";
 import { CHAT_CTA, TEACHER_PROMISE } from "@/lib/whatsapp";
@@ -64,12 +63,9 @@ export function CourseFitCheck({ slugs }: { slugs?: FitCourseSlug[] }) {
                   scope="row"
                   className="px-4 py-3 font-display font-bold max-sm:block max-sm:py-1"
                 >
-                  <span className="flex items-center gap-2.5">
-                    <CourseLogo slug={r.slug} size={28} />
-                    <Link to={r.path} className="text-brand-deep hover:underline">
-                      {r.title}
-                    </Link>
-                  </span>
+                  <Link to={r.path} className="text-brand-deep hover:underline">
+                    {r.title}
+                  </Link>
                 </th>
                 <td
                   data-label="Right for you if"

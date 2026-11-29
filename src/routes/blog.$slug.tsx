@@ -1,5 +1,4 @@
 import { PackageBand } from "@/components/package/PackageSections";
-import { CourseLogo } from "@/components/CourseLogo";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 
 import { Layout } from "@/components/Layout";
@@ -156,11 +155,8 @@ function BlogPostPage() {
                     to={path}
                     className="card-soft flex flex-col hover:shadow-md transition"
                   >
-                    <span className="flex items-center justify-between gap-3">
-                      <CourseLogo slug={path.replace(/^\/course-/, "")} size={40} />
-                      <span className="pill bg-brand-soft text-brand-deep border-brand/20 w-fit">
-                        {course.price}
-                      </span>
+                    <span className="pill bg-brand-soft text-brand-deep border-brand/20 w-fit">
+                      {course.price}
                     </span>
                     <h3 className="mt-3 font-display font-bold text-ink text-lg">{course.title}</h3>
                     <p className="mt-1 text-sm text-ink/85 flex-1">{course.duration}</p>
