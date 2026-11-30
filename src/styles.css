@@ -911,6 +911,26 @@ section > .container-x {
     background: #fff;
     color: var(--brand-deep);
   }
+  /* Solid navy: a filled secondary CTA that reads as tappable beside the
+     WhatsApp green without being a second green (phone bar fee button). */
+  .btn-ink {
+    background: var(--ink);
+    box-shadow: 0 8px 22px -12px rgba(20, 33, 61, 0.65);
+  }
+  .btn-ink:hover,
+  .btn-ink:active {
+    background: #0c1630;
+  }
+  .btn-ink,
+  .btn-ink:link,
+  .btn-ink:visited,
+  .btn-ink:hover,
+  .btn-ink:active,
+  .btn-ink *,
+  .btn.btn-ink span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
   .btn-ghost-white {
     background: transparent;
     color: #fff;

@@ -74,10 +74,13 @@ export function WhatsAppFab({ message }: { message?: string }) {
         {feeFirst ? (
           <Link
             to="/english-class-fees-india"
-            className={`btn btn-outline btn-sm ${BAR_BTN}`}
+            className={`btn btn-ink btn-sm ${BAR_BTN}`}
             data-cta-goal="fees_from_bar"
           >
-            <FeeText text="From ₹999/mo" /> · Fees
+            <span>
+              <FeeText text="From ₹999/mo" /> · Fees
+            </span>
+            <Icon name="caret-right" size={12} />
           </Link>
         ) : (
           <a
