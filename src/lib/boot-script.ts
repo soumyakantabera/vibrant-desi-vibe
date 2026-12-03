@@ -17,7 +17,8 @@ import { BOT_UA, fxBootData } from "./intl-fees";
  * -----------------
  *   css    the app stylesheet has applied (detected through the `--app-css`
  *          sentinel it defines, so this is a fact rather than a guess)
- *   fonts  DM Sans. Icons are SVG (Phosphor), not a symbol font.
+ *   fonts  DM Sans (text) and Bricolage Grotesque (headings). Icons are SVG
+ *          (Phosphor), not a symbol font.
  *   media  every image marked `data-boot-hold` — the hero already in the
  *          prerendered HTML — has finished decoding
  *
@@ -294,6 +295,7 @@ const BOOT_SCRIPT_SOURCE = `(function () {
     try {
       d.fonts.load("500 1rem DM Sans");
       d.fonts.load("700 1rem DM Sans");
+      d.fonts.load("800 1rem Bricolage Grotesque");
     } catch (e) {}
   };
   var fontsReady = function () {
@@ -302,7 +304,7 @@ const BOOT_SCRIPT_SOURCE = `(function () {
     if (!d.fonts || !d.fonts.forEach || !d.fonts.load) { raise("fonts-ready"); return true; }
     try {
       ask();
-      var text = face("DM Sans");
+      var text = face("DM Sans") && face("Bricolage Grotesque");
       if (text) raise("fonts-ready");
       return !!text;
     } catch (e) { return true; }

@@ -18,10 +18,11 @@ const MithuMacaw = lazy(() =>
 );
 
 import appCss from "../styles.css?url";
-// The two faces the boot gate waits for (src/lib/boot-script.ts → ask()).
+// The faces the boot gate waits for (src/lib/boot-script.ts → ask()).
 // Preloaded so they download alongside the stylesheet instead of after it.
 import dmSans500 from "@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2?url";
 import dmSans700 from "@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2?url";
+import bricolage from "@/assets/fonts/bricolage-grotesque-latin-wght.woff2?url";
 import { withBasePath } from "@/lib/site-path";
 import { CHAT_MSG, waLink, withPageTag } from "@/lib/whatsapp";
 import { siteHead } from "@/lib/site-head";
@@ -136,6 +137,13 @@ export const Route = createRootRoute({
         {
           rel: "preload",
           href: dmSans700,
+          as: "font",
+          type: "font/woff2",
+          crossOrigin: "anonymous",
+        },
+        {
+          rel: "preload",
+          href: bricolage,
           as: "font",
           type: "font/woff2",
           crossOrigin: "anonymous",
