@@ -32,8 +32,8 @@ function chars(codes: readonly number[]): string {
  * Local-currency fee lists for learners outside India. Most lists sit near
  * the international list (Basic about 49 in the default currency) and end in
  * 9. The Gulf (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman) is priced
- * lower on purpose: about 25% below its November 2026 list since December 2026,
- * Basic about $27. Dinar and rial lists use whole numbers, so their Demo Class
+ * lower on purpose: about 40% below its November 2026 list since December 2026,
+ * Basic about $22. Dinar and rial lists use whole numbers, so their Demo Class
  * fee could not drop and stays as it was. Countries not listed here get the default list.
  *
  * Currency codes and marks are character codes, never literals, so the script
@@ -115,37 +115,37 @@ export const FX_LISTS: Record<string, FxList> = {
     fee: fx("59", "109", "99", "129"),
     demo: "7",
   },
-  // Gulf: one regional price well below the $49 default (Basic about $27).
+  // Gulf: one regional price well below the $49 default (Basic about $22).
   AE: {
     label: "United Arab Emirates",
     code: [65, 69, 68],
     mark: [65, 69, 68],
     spaced: true,
-    fee: fx("99", "169", "149", "199"),
-    demo: "11",
+    fee: fx("79", "129", "119", "159"),
+    demo: "9",
   },
   SA: {
     label: "Saudi Arabia",
     code: [83, 65, 82],
     mark: [83, 65, 82],
     spaced: true,
-    fee: fx("99", "169", "149", "199"),
-    demo: "11",
+    fee: fx("79", "129", "119", "159"),
+    demo: "9",
   },
   QA: {
     label: "Qatar",
     code: [81, 65, 82],
     mark: [81, 65, 82],
     spaced: true,
-    fee: fx("99", "169", "149", "199"),
-    demo: "11",
+    fee: fx("79", "129", "119", "159"),
+    demo: "9",
   },
   KW: {
     label: "Kuwait",
     code: [75, 87, 68],
     mark: [75, 87, 68],
     spaced: true,
-    fee: fx("8", "14", "13", "16"),
+    fee: fx("6", "11", "10", "13"),
     demo: "1",
   },
   BH: {
@@ -153,7 +153,7 @@ export const FX_LISTS: Record<string, FxList> = {
     code: [66, 72, 68],
     mark: [66, 72, 68],
     spaced: true,
-    fee: fx("10", "18", "16", "19"),
+    fee: fx("8", "14", "13", "15"),
     demo: "2",
   },
   OM: {
@@ -161,7 +161,7 @@ export const FX_LISTS: Record<string, FxList> = {
     code: [79, 77, 82],
     mark: [79, 77, 82],
     spaced: true,
-    fee: fx("10", "18", "16", "19"),
+    fee: fx("8", "14", "13", "15"),
     demo: "2",
   },
 };
