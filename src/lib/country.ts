@@ -3,8 +3,10 @@
  *
  *   1. A country link: learnwithsmile.app/gb, /us, /eu, /in … (also
  *      /gb/<any-page>). The inline boot script (src/lib/boot-script.ts) stores
- *      that country with source "url", strips the prefix from the address bar,
- *      and it stays locked on that device until another country link is opened.
+ *      that country with source "url"; it stays locked on that device until
+ *      another country link is opened. The prefix stays in the address bar and
+ *      on every link (src/router.tsx), so URLs can be copied and shared as is.
+ *      Crawlers get the prefix dropped and see the plain India URL.
  *   2. Otherwise, location: the device timezone for the first paint, then an
  *      IP lookup (CountryAuto). India, or an unknown location, keeps INR.
  *

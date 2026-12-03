@@ -120,15 +120,28 @@ const BOOT_SCRIPT_SOURCE = `(function () {
   apply();
 
   // Country link: /gb, /us, /eu, /in, or /gb/<page>. Store the country (locked:
-  // location detection will not replace it, see src/lib/country.ts) and drop
-  // the prefix before the router reads the URL, so /gb shows the home page at /.
+  // location detection will not replace it, see src/lib/country.ts). For
+  // people the prefix stays in the address bar and src/router.tsx serves the
+  // app under it, so every link on the site keeps /gb and a URL can be copied
+  // as it is. Crawlers get the prefix dropped and see the plain India URL.
   var CC = " ${COUNTRY_CODES.join(" ").toLowerCase()} ";
   var urlIso = "";
   try {
     var lp = /^[/]([A-Za-z]{2})([/].*)?$/.exec(w.location.pathname);
     if (lp && CC.indexOf(" " + lp[1].toLowerCase() + " ") >= 0) {
       urlIso = lp[1].toUpperCase();
-      w.history.replaceState(w.history.state, "", (lp[2] || "/") + w.location.search + w.location.hash);
+      var crawler = false;
+      try {
+        crawler = !!(w.navigator && w.navigator.webdriver) || ${BOT_UA}.test((w.navigator && w.navigator.userAgent) || "");
+      } catch (e3) {}
+      if (crawler) {
+        w.history.replaceState(w.history.state, "", (lp[2] || "/") + w.location.search + w.location.hash);
+      } else {
+        w.__lwsCountryBase = "/" + lp[1].toLowerCase();
+        if (lp[1] !== lp[1].toLowerCase()) {
+          w.history.replaceState(w.history.state, "", w.__lwsCountryBase + (lp[2] || "") + w.location.search + w.location.hash);
+        }
+      }
       w.localStorage.setItem("lws.country.v1", JSON.stringify({ iso2: urlIso, source: "url" }));
     }
   } catch (e) {}
