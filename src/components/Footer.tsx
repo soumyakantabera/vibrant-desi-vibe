@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
 import { SmartImage } from "./SmartImage";
 import { PaymentTrust } from "./PaymentTrust";
-import { CountrySelect } from "./CountrySelect";
+import { CountryAuto } from "./CountryAuto";
 import { CALL_LINK, CHAT_MSG, WHATSAPP_DISPLAY, waLink, withPageTag } from "@/lib/whatsapp";
 import { pageLabel } from "@/lib/use-page-label";
 import { IMG } from "@/lib/images";
@@ -154,9 +154,7 @@ export function Footer({ image }: { image?: string }) {
               </a>
             </p>
           </address>
-          <div className="pt-2">
-            <CountrySelect />
-          </div>
+          <CountryAuto />
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-white/80">
           <div className="space-y-1">

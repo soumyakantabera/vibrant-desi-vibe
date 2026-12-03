@@ -1,4 +1,4 @@
-import { TZ_TO_COUNTRY } from "./country";
+import { COUNTRY_CODES, TZ_TO_COUNTRY } from "./country";
 import { BOT_UA, fxBootData } from "./intl-fees";
 
 /**
@@ -118,6 +118,20 @@ const BOOT_SCRIPT_SOURCE = `(function () {
     root.classList.remove(n);
   };
   apply();
+
+  // Country link: /gb, /us, /in, or /gb/<page>. Store the country (locked: IP
+  // detection will not replace it, see src/lib/country.ts) and drop the prefix
+  // before the router reads the URL, so /gb shows the home page at /.
+  var CC = " ${COUNTRY_CODES.join(" ").toLowerCase()} ";
+  var urlIso = "";
+  try {
+    var lp = /^[/]([A-Za-z]{2})([/].*)?$/.exec(w.location.pathname);
+    if (lp && CC.indexOf(" " + lp[1].toLowerCase() + " ") >= 0) {
+      urlIso = lp[1].toUpperCase();
+      w.history.replaceState(w.history.state, "", (lp[2] || "/") + w.location.search + w.location.hash);
+      w.localStorage.setItem("lws.country.v1", JSON.stringify({ iso2: urlIso, source: "url" }));
+    }
+  } catch (e) {}
   if (w.MutationObserver) {
     new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ["class"] });
   }
@@ -132,6 +146,7 @@ const BOOT_SCRIPT_SOURCE = `(function () {
     bot = !!(w.navigator && w.navigator.webdriver) || ${BOT_UA}.test((w.navigator && w.navigator.userAgent) || "");
   } catch (e) {}
   var readIso = function () {
+    if (urlIso) return urlIso;
     try {
       var raw = w.localStorage.getItem("lws.country.v1");
       if (raw) {
@@ -366,7 +381,6 @@ html.js.booting.app-ready::before { opacity: 0; pointer-events: none; }
 .lws-usd { display: none !important; }
 html.lws-intl .lws-inr { display: none !important; }
 html.lws-intl .lws-usd { display: inline !important; }
-html.lws-fx:not(.lws-fx-live) .lws-usd { visibility: hidden; }
-html.lws-intl:not(.lws-market-live) select.lws-country { color: transparent; }`;
+html.lws-fx:not(.lws-fx-live) .lws-usd { visibility: hidden; }`;
 
 export const BOOT_CSS = compactCss(BOOT_CSS_SOURCE);

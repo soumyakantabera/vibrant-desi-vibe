@@ -2,6 +2,12 @@
  * Country for fee display. Detection is client-side (IP, then timezone).
  * The choice is stored in this browser only.
  *
+ * Visitors cannot pick a country on the site. The only override is a country
+ * link: learnwithsmile.app/gb, /us, /in … (also /gb/<any-page>). The inline
+ * boot script (src/lib/boot-script.ts) stores that country with source "url",
+ * strips the prefix from the address bar, and from then on detection leaves it
+ * alone on that device until another country link is opened.
+ *
  * India — and every crawler — keeps the INR prices already in the HTML.
  * Any other country, after this runs in a real browser, may show the
  * international fee. SEO, llms.txt and schema are not switched here.
@@ -34,7 +40,7 @@ export const COUNTRY_CODES = [
 
 export type CountryCode = (typeof COUNTRY_CODES)[number];
 
-export type CountrySource = "ip" | "timezone" | "manual";
+export type CountrySource = "ip" | "timezone" | "manual" | "url";
 
 export type CountryChoice = {
   iso2: CountryCode;
@@ -155,9 +161,12 @@ export function readStoredCountry(): CountryChoice | null {
     const parsed = JSON.parse(raw) as Partial<CountryChoice>;
     if (!parsed.iso2 || !isCountryCode(parsed.iso2)) return null;
     const source: CountrySource =
-      parsed.source === "manual" || parsed.source === "ip" || parsed.source === "timezone"
+      parsed.source === "url" ||
+      parsed.source === "manual" ||
+      parsed.source === "ip" ||
+      parsed.source === "timezone"
         ? parsed.source
-        : "manual";
+        : "timezone";
     return choice(parsed.iso2, source);
   } catch {
     return null;
@@ -227,9 +236,7 @@ export async function detectCountry(): Promise<CountryChoice> {
   return choice(DEFAULT_COUNTRY, "timezone");
 }
 
-export const COUNTRY_OPTIONS: { iso2: CountryCode; name: string }[] = (() => {
-  const rows = COUNTRY_CODES.map((iso2) => ({ iso2, name: countryName(iso2) }));
-  const inRow = rows.find((r) => r.iso2 === "IN");
-  const rest = rows.filter((r) => r.iso2 !== "IN").sort((a, b) => a.name.localeCompare(b.name));
-  return inRow ? [inRow, ...rest] : rest;
-})();
+/** True when the stored country came from a country link and must not be re-detected. */
+export function isLockedCountry(c: CountryChoice | null): boolean {
+  return c?.source === "url";
+}

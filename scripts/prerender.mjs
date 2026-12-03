@@ -50,6 +50,7 @@ const {
   REDIRECTS,
   MOVED_MARKDOWN,
   pageLabel,
+  COUNTRY_CODES,
 } = mod;
 
 const today = new Date().toISOString().slice(0, 10);
@@ -342,6 +343,47 @@ for (const [from, to] of [["founder", "educator"]]) {
   fs.mkdirSync(path.join(DIST, from), { recursive: true });
   fs.copyFileSync(path.join(DIST, `${to}.html`), path.join(DIST, from, "index.html"));
   console.log(`  aliased   /${from} → /${to}`);
+}
+
+// Country links for sharing (WhatsApp etc.): /gb, /us, /in … Each is a tiny
+// page carrying the home page's title, description, canonical and link-preview
+// tags, so it answers 200 with the home preview. It stores the country (locked
+// on that device, see src/lib/country.ts) and forwards to the home page. The
+// canonical is the home URL and none of these is in ALL_PATHS or the sitemap,
+// so search engines see one site. /gb/<page> is not a file: it falls through to
+// 404.html (the SPA shell), whose inline boot script does the same
+// (src/lib/boot-script.ts).
+{
+  const home = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
+  const headTags = [
+    ...(home.match(/<title[^>]*>[^<]*<\/title>/) ?? []),
+    ...(home.match(
+      /<meta[^>]*\s(?:name="(?:description|twitter:[^"]*)"|property="og:[^"]*")[^>]*>/g,
+    ) ?? []),
+    ...(home.match(/<link[^>]*\srel="(?:canonical|icon|apple-touch-icon)"[^>]*>/g) ?? []),
+  ].join("");
+  if (!headTags.includes('rel="canonical"') || !headTags.includes("og:image")) {
+    throw new Error("prerender: country links could not copy the home canonical and og:image");
+  }
+  let count = 0;
+  for (const code of COUNTRY_CODES) {
+    const slug = code.toLowerCase();
+    if (fs.existsSync(path.join(DIST, `${slug}.html`)) || fs.existsSync(path.join(DIST, slug))) {
+      throw new Error(`prerender: country link /${slug} collides with a file in dist/`);
+    }
+    const store = JSON.stringify({ iso2: code, source: "url" });
+    const stub =
+      `<!doctype html>\n<html lang="en-IN"><head><meta charset="utf-8">` +
+      `<meta name="viewport" content="width=device-width, initial-scale=1">` +
+      headTags +
+      `<script>try{localStorage.setItem("lws.country.v1",${JSON.stringify(store)})}catch(e){}` +
+      `location.replace("/"+location.search+location.hash)</script>` +
+      `<meta http-equiv="refresh" content="0; url=/">` +
+      `</head><body><p><a href="/">Learn With Smile</a></p></body></html>\n`;
+    writeFile(`${slug}.html`, stub);
+    count++;
+  }
+  console.log(`  country   ${count} links (/in, /gb, /us …) → /`);
 }
 
 // Moved and retired URLs (src/lib/redirects.ts). Pages has no 301, so each old
