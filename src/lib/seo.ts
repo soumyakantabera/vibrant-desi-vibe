@@ -32,6 +32,7 @@ import { ALL_IN_ONE, WHY_WE_WIN_FAQ } from "@/lib/positioning";
 import { FAIR_BILLING } from "@/lib/fair-fees";
 import { LEVELS, levelForCourse } from "@/lib/bolo-levels";
 import { feeCurrencies } from "@/lib/intl-fees";
+import { previewDescription, previewTitle } from "@/lib/preview-text";
 import { EXTRA_PAGES } from "@/lib/guide-pages";
 import { joinKindForPage, withJoinFaq } from "@/lib/join-faq";
 import { REGIONAL_PAGES } from "@/lib/regional-seo";
@@ -2719,6 +2720,13 @@ export function buildHead(opts: {
   const url = abs(opts.path);
   const image = abs(opts.ogImage);
   const keywords = uniqueKeywords(opts.keywords).slice(0, META_KEYWORD_LIMIT);
+  // Link previews name no fee: a preview can't tell where the link was pasted
+  // (src/lib/preview-text.ts). Search keeps the rupee title and description.
+  const ogTitle = previewTitle(opts.title);
+  const ogDescription = previewDescription(
+    opts.description,
+    "Live online spoken English classes in small batches of about 6, with daily practice.",
+  );
 
   return {
     meta: [
@@ -2742,18 +2750,18 @@ export function buildHead(opts: {
       { name: "publisher", content: SITE_NAME },
       { name: "theme-color", content: "#04815B" },
       { property: "og:site_name", content: SITE_NAME },
-      { property: "og:title", content: opts.title },
-      { property: "og:description", content: opts.description },
+      { property: "og:title", content: ogTitle },
+      { property: "og:description", content: ogDescription },
       { property: "og:type", content: opts.ogType ?? "website" },
       { property: "og:url", content: url },
       { property: "og:locale", content: lang === "en-IN" ? SITE_LOCALE : lang.replace("-", "_") },
       { property: "og:image", content: image },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: opts.title },
+      { property: "og:image:alt", content: ogTitle },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: opts.title },
-      { name: "twitter:description", content: opts.description },
+      { name: "twitter:title", content: ogTitle },
+      { name: "twitter:description", content: ogDescription },
       { name: "twitter:image", content: image },
     ],
     links: [
