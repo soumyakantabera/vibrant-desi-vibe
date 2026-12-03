@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 
-/* Self-hosted text face — DM Sans for body and display (October 2026).
+/* Self-hosted text faces — DM Sans for body text, Bricolage Grotesque for
+ * headings (December 2026; --font-display below).
  *
  * Served from our own origin (no fonts.googleapis.com connection), Latin
  * subset only, and only the weights the design uses: 400/500/600/700/800.
@@ -31,6 +32,22 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Headings: Bricolage Grotesque (Ateliertriay, SIL OFL 1.1,
+   src/assets/fonts/BRICOLAGE-OFL-LICENSE.txt), self-hosted. One variable file,
+   Latin subset, weight axis 200–800, from @fontsource-variable 5.3.0. No ₹ in
+   the face: the rupee sign falls back to the body stack, as it does today. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src:
+    url("./assets/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2-variations"),
+    url("./assets/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: "Hind";
   font-style: normal;
@@ -164,8 +181,9 @@
     "DM Sans", "DM Sans Fallback", "DM Sans Fallback Roboto", "Hind", "Hind Siliguri",
     "Noto Sans Devanagari", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
   --font-display:
-    "DM Sans", "DM Sans Fallback", "DM Sans Fallback Roboto", "Hind", "Hind Siliguri",
-    "Noto Sans Devanagari", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+    "Bricolage Grotesque", "DM Sans", "DM Sans Fallback", "DM Sans Fallback Roboto", "Hind",
+    "Hind Siliguri", "Noto Sans Devanagari", "Noto Sans Bengali", ui-sans-serif, system-ui,
+    sans-serif;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
