@@ -126,8 +126,8 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
         heading: "Cookies and browser storage",
         paragraphs: [
           "This website uses no analytics, advertising or tracking cookies, so it does not ask you to accept any. WhatsApp links on this site carry no tracking code — only a plain message that names the page you tapped from. If you arrive from an AI assistant such as ChatGPT or Copilot, that message also says so in plain words (for example “I found you through ChatGPT.”); you see it, and can edit it, before you send it.",
-          "It stores two small items in your browser: the country from a country link you opened (such as learnwithsmile.app/gb), so the page keeps showing that country’s fee, and a note that you closed the cookie notice, so it does not show again. If you arrived from an AI assistant, it also keeps that assistant’s name in this browser tab only (session storage, gone when you close the tab). Nothing is sent to us or anyone else until you send a WhatsApp message yourself. You can remove them by clearing this site’s data in your browser.",
-          "The site does not look up your country from your IP address or timezone. Every page shows the India fee unless you open a country link (such as /gb, /us or /eu); that link’s country is remembered on this device until you open another one, such as /in. It is not sent to us or to an advertising network.",
+          "It stores two small items in your browser: your country (from your location, or from a country link you opened such as learnwithsmile.app/gb), so the page shows the fee for that country, and a note that you closed the cookie notice, so it does not show again. If you arrived from an AI assistant, it also keeps that assistant’s name in this browser tab only (session storage, gone when you close the tab). Nothing is sent to us or anyone else until you send a WhatsApp message yourself. You can remove them by clearing this site’s data in your browser.",
+          "Your browser looks up a coarse country from your IP address (through a free IP-to-country service) or from your device timezone, to show the India fee or the fee for your country. A country link (such as /gb, /us or /eu) overrides that lookup and is remembered on this device until you open another one, such as /in. The country is not sent to us or to an advertising network.",
         ],
       },
       {
@@ -153,7 +153,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "We do not sell personal information",
         paragraphs: [
-          "We do not sell personal information. We do not share it for cross-context behavioural advertising. We do not use it to build advertising profiles. The country from a country link is kept in your browser only to show the fee for that country. It is not sent to an advertising network.",
+          "We do not sell personal information. We do not share it for cross-context behavioural advertising. We do not use it to build advertising profiles. Country detection in your browser is used only to show the fee that applies to you. It is not sent to an advertising network.",
         ],
       },
       {
