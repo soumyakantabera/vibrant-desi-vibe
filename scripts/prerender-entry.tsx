@@ -22,6 +22,7 @@ export { ALL_PATHS, PAGES };
 export { COURSE_SEO, SITE_URL, SITE_NAME, abs, markdownPathFor, sitemapUrls } from "../src/lib/seo";
 export { COURSES } from "../src/lib/courses";
 export { REDIRECTS, MOVED_MARKDOWN } from "../src/lib/redirects";
+export { COUNTRY_CODES } from "../src/lib/country";
 export { BLOG_POSTS, getPostsSorted } from "../src/lib/blog";
 export { pageLabel } from "../src/lib/use-page-label";
 // The AI-readable layer — llms.txt, llms.json, llms-full.txt and the per-page
