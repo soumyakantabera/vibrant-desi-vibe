@@ -1,4 +1,4 @@
-import { COUNTRY_CODES, TZ_TO_COUNTRY } from "./country";
+import { COUNTRY_CODES } from "./country";
 import { BOT_UA, fxBootData } from "./intl-fees";
 
 /**
@@ -119,9 +119,9 @@ const BOOT_SCRIPT_SOURCE = `(function () {
   };
   apply();
 
-  // Country link: /gb, /us, /in, or /gb/<page>. Store the country (locked: IP
-  // detection will not replace it, see src/lib/country.ts) and drop the prefix
-  // before the router reads the URL, so /gb shows the home page at /.
+  // Country link: /gb, /us, /eu, /in, or /gb/<page>. Store the country (the
+  // only way to leave the INR default, see src/lib/country.ts) and drop the
+  // prefix before the router reads the URL, so /gb shows the home page at /.
   var CC = " ${COUNTRY_CODES.join(" ").toLowerCase()} ";
   var urlIso = "";
   try {
@@ -140,7 +140,6 @@ const BOOT_SCRIPT_SOURCE = `(function () {
   // the body is parsed, so the first paint — including the paint under the
   // veil — shows the right one. React will try to strip classes it did not
   // render; the name stays in flags, and the observer puts it back.
-  var TZ = ${JSON.stringify(TZ_TO_COUNTRY)};
   var bot = false;
   try {
     bot = !!(w.navigator && w.navigator.webdriver) || ${BOT_UA}.test((w.navigator && w.navigator.userAgent) || "");
@@ -151,14 +150,10 @@ const BOOT_SCRIPT_SOURCE = `(function () {
       var raw = w.localStorage.getItem("lws.country.v1");
       if (raw) {
         var parsed = JSON.parse(raw);
-        var stored = parsed && parsed.iso2 ? String(parsed.iso2).toUpperCase() : "";
+        var stored = parsed && parsed.source === "url" && parsed.iso2 ? String(parsed.iso2).toUpperCase() : "";
         if (/^[A-Z]{2}$/.test(stored)) return stored;
       }
     } catch (e) {}
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      if (TZ[tz]) return TZ[tz];
-    } catch (e2) {}
     return "IN";
   };
   // Local-currency fee list. The prerendered HTML carries the default
