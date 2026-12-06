@@ -678,12 +678,6 @@ function Tracks() {
                 style={d(i * 110)}
               >
                 <div className={`${head[i]} relative overflow-hidden px-6 py-5`}>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-5 right-3 brut-num text-[4.5rem] text-white opacity-20"
-                  >
-                    {t.tag}
-                  </span>
                   <span className="relative inline-flex rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                     {t.tag}
                   </span>
