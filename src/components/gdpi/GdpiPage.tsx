@@ -1198,13 +1198,38 @@ function CountBack() {
 
 /* --------------------------------------- infographic: rounds by exam */
 
-const ROUND_COLS: { kind: ClassKind; label: string }[] = [
-  { kind: "wat", label: "WAT / essay" },
-  { kind: "gd", label: "GD / group exercise" },
-  { kind: "pi", label: "Interview" },
+const ROUND_COLS: { kind: ClassKind; label: string; short: string }[] = [
+  { kind: "wat", label: "WAT / essay", short: "WAT" },
+  { kind: "gd", label: "GD / group exercise", short: "GD" },
+  { kind: "pi", label: "Interview", short: "PI" },
 ];
 
-/** Which second round each exam runs, as a dot matrix. Data: GDPI_ROUNDS. */
+const ROUND_GROUPS = [
+  { track: "mba", label: "MBA entrance", icon: "trophy", tone: "round-group-mba" },
+  { track: "govt", label: "Government and bank jobs", icon: "shield", tone: "round-group-govt" },
+] as const;
+
+/** A filled round pill, or a dashed empty slot when the exam has no such round. */
+function RoundPill({ kind, on, delay }: { kind: ClassKind; on: boolean; delay: number }) {
+  const col = ROUND_COLS.find((c) => c.kind === kind)!;
+  const s = KIND_STYLE[kind];
+  if (!on)
+    return (
+      <span className="round-pill round-pill-off">
+        <span aria-hidden="true">{col.short}</span>
+        <span className="sr-only">{col.label}: not held</span>
+      </span>
+    );
+  return (
+    <span className={`viz-dot round-pill ${s.fill}`} style={d(delay)}>
+      <Icon name={s.icon} size={15} />
+      <span aria-hidden="true">{col.short}</span>
+      <span className="sr-only">{col.label}: yes</span>
+    </span>
+  );
+}
+
+/** Which second round each exam runs, as a colour matrix. Data: GDPI_ROUNDS. */
 function Rounds() {
   return (
     <section className="section bg-white" id="rounds">
@@ -1218,68 +1243,107 @@ function Rounds() {
           }
           sub="Most IIMs now run a written test and an interview, with no group discussion. XLRI, Symbiosis and the SBI PO still put you in a group round. The course trains all three, and gives the WAT and the interview the most time."
         />
-        <VizIn className="brut overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[34rem] text-left">
-              <caption className="sr-only">
-                Second-round format by exam, as reported for the 2026–27 cycle
-              </caption>
-              <thead>
-                <tr className="border-b border-border">
-                  <th
-                    scope="col"
-                    className="p-4 md:p-5 font-display text-xs font-extrabold uppercase tracking-wider text-ink/70"
-                  >
-                    Exam / institute
-                  </th>
-                  {ROUND_COLS.map((c) => (
-                    <th
-                      key={c.kind}
-                      scope="col"
-                      className="p-3 text-center font-display text-xs font-extrabold uppercase tracking-wider text-ink/70"
+        {/* Colour key for the phone cards; the table has coloured headers. */}
+        <ul className="mb-5 flex flex-wrap gap-2 md:hidden" aria-label="Round types">
+          {ROUND_COLS.map((c) => (
+            <li
+              key={c.kind}
+              className={`round-key ${KIND_STYLE[c.kind].fill} ${KIND_STYLE[c.kind].text}`}
+            >
+              <Icon name={KIND_STYLE[c.kind].icon} size={15} /> {c.label}
+            </li>
+          ))}
+        </ul>
+
+        {/* Tablet and desktop: a matrix. */}
+        <VizIn className="brut overflow-hidden hidden md:block">
+          <table className="w-full text-left">
+            <caption className="sr-only">
+              Second-round format by exam, as reported for the 2026–27 cycle
+            </caption>
+            <thead>
+              <tr className="round-headrow">
+                <th
+                  scope="col"
+                  className="p-4 md:p-5 font-display text-xs font-extrabold uppercase tracking-wider text-ink/70"
+                >
+                  Exam / institute
+                </th>
+                {ROUND_COLS.map((c) => (
+                  <th key={c.kind} scope="col" className="p-3 text-center">
+                    <span
+                      className={`round-head ${KIND_STYLE[c.kind].fill} ${KIND_STYLE[c.kind].text}`}
                     >
-                      {c.label}
-                    </th>
-                  ))}
+                      <Icon name={KIND_STYLE[c.kind].icon} size={14} /> {c.label}
+                    </span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {ROUND_GROUPS.map((g) => (
+              <tbody key={g.track} className={g.tone}>
+                <tr>
+                  <th scope="colgroup" colSpan={4} className="p-0">
+                    <span className="round-group">
+                      <Icon name={g.icon} size={15} /> {g.label}
+                    </span>
+                  </th>
                 </tr>
-              </thead>
-              <tbody>
-                {GDPI_ROUNDS.map((r, i) => (
-                  <tr key={r.who} className="border-b border-border/70 last:border-0">
-                    <th scope="row" className="p-4 md:p-5 align-top font-normal">
+                {GDPI_ROUNDS.filter((r) => r.track === g.track).map((r, i) => (
+                  <tr key={r.who} className="round-row">
+                    <th scope="row" className="p-4 md:px-5 align-top font-normal">
                       <span className="block font-display text-base md:text-lg font-extrabold text-ink">
                         {r.who}
                       </span>
                       <span className="mt-0.5 block text-sm text-ink/80">{r.note}</span>
-                      <span className="mt-1 inline-flex rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-ink/75">
-                        {r.when}
+                      <span className="round-when">
+                        <Icon name="calendar" size={12} /> {r.when}
                       </span>
                     </th>
-                    {ROUND_COLS.map((c, ci) => {
-                      const on = r.rounds.includes(c.kind);
-                      return (
-                        <td key={c.kind} className="p-3 text-center align-middle">
-                          {on ? (
-                            <span
-                              className={`viz-dot round-dot ${KIND_STYLE[c.kind].fill}`}
-                              style={d(i * 70 + ci * 40)}
-                            >
-                              <Icon name="check" size={16} />
-                              <span className="sr-only">Yes</span>
-                            </span>
-                          ) : (
-                            <span className="round-dot round-dot-off" aria-label="No">
-                              –
-                            </span>
-                          )}
-                        </td>
-                      );
-                    })}
+                    {ROUND_COLS.map((c, ci) => (
+                      <td key={c.kind} className="p-3 text-center align-middle">
+                        <RoundPill
+                          kind={c.kind}
+                          on={r.rounds.includes(c.kind)}
+                          delay={i * 70 + ci * 40}
+                        />
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </div>
+            ))}
+          </table>
+        </VizIn>
+
+        {/* Phones: one card per exam, no sideways scroll. */}
+        <VizIn className="grid gap-3 md:hidden">
+          {ROUND_GROUPS.map((g) => (
+            <div key={g.track} className={`grid gap-3 ${g.tone}`}>
+              <p className="round-group round-group-m">
+                <Icon name={g.icon} size={15} /> {g.label}
+              </p>
+              {GDPI_ROUNDS.filter((r) => r.track === g.track).map((r, i) => (
+                <article key={r.who} className="viz-pop brut round-card p-4" style={d(i * 70)}>
+                  <h3 className="font-display text-lg font-extrabold text-ink">{r.who}</h3>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {ROUND_COLS.map((c, ci) => (
+                      <RoundPill
+                        key={c.kind}
+                        kind={c.kind}
+                        on={r.rounds.includes(c.kind)}
+                        delay={i * 70 + ci * 40}
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-2 text-sm text-ink/80">{r.note}</p>
+                  <p className="round-when">
+                    <Icon name="calendar" size={12} /> {r.when}
+                  </p>
+                </article>
+              ))}
+            </div>
+          ))}
         </VizIn>
         <p className="mt-4 text-sm text-ink/75">
           As reported for the 2026–27 cycle, checked {GDPI_MARKET_CHECKED}. Formats change by
@@ -1292,6 +1356,18 @@ function Rounds() {
 }
 
 /* -------------------------------------------------- what you get, counted */
+
+/** Colour and icon per count, in GDPI_COUNTS order. */
+const COUNT_STYLE: { kind: ClassKind; icon: IconName }[] = [
+  { kind: "pi", icon: "video" },
+  { kind: "wat", icon: "pen" },
+  { kind: "gd", icon: "messages" },
+  { kind: "mock", icon: "speak" },
+  { kind: "private", icon: "user" },
+];
+
+/** Rounds you sit and get marked on (the hours of one-to-one are not a round). */
+const COUNT_ROUNDS = GDPI_COUNTS.slice(0, 4).reduce((n, c) => n + Number(c.n), 0);
 
 function Counts() {
   return (
@@ -1307,17 +1383,52 @@ function Counts() {
           sub="Interview programmes are sold by the number of mocks. Here is ours, for one learner, in one month."
         />
         <VizIn className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
-          {GDPI_COUNTS.map((c, i) => (
-            <div
-              key={c.t}
-              className={`viz-pop brut brut-hover p-5 ${i === 0 ? "col-span-2 md:col-span-1" : ""}`}
-              style={d(i * 90)}
-            >
-              <p className="brut-num text-5xl md:text-6xl g-text">{c.n}</p>
-              <p className="mt-2 font-display font-extrabold leading-snug text-ink">{c.t}</p>
-              <p className="mt-1 text-sm text-ink/75">{c.d}</p>
-            </div>
-          ))}
+          {GDPI_COUNTS.map((c, i) => {
+            const st = COUNT_STYLE[i] ?? COUNT_STYLE[0];
+            const s = KIND_STYLE[st.kind];
+            return (
+              <div
+                key={c.t}
+                className={`viz-pop brut-hover g-tile count-tile ${s.fill} ${
+                  i === 0 ? "col-span-2 md:col-span-1" : ""
+                }`}
+                style={d(i * 90)}
+              >
+                <span aria-hidden="true" className="count-ghost">
+                  <Icon name={st.icon} size={130} />
+                </span>
+                <span aria-hidden="true" className="count-icon">
+                  <Icon name={st.icon} size={20} />
+                </span>
+                <p className={`mt-4 brut-num text-5xl md:text-6xl ${s.text}`}>{c.n}</p>
+                <p className={`mt-2 font-display font-extrabold leading-snug ${s.text}`}>{c.t}</p>
+                <p className={`mt-1 text-sm font-medium ${s.sub}`}>{c.d}</p>
+              </div>
+            );
+          })}
+        </VizIn>
+        {/* The month as one bar: each round coloured by type. */}
+        <VizIn className="brut mt-4 md:mt-5 p-4 md:p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <p className="font-display font-extrabold text-ink">
+              <span className="brut-num text-3xl g-text">{COUNT_ROUNDS}</span> recorded, marked
+              rounds + 3 hours one-to-one
+            </p>
+            <p className="text-sm font-semibold text-ink/70">
+              In 30 days · ₹{GDPI.fee.toLocaleString("en-IN")} · no admission fee
+            </p>
+          </div>
+          <div className="count-bar mt-3" aria-hidden="true">
+            {GDPI_COUNTS.slice(0, 4).flatMap((c, i) =>
+              Array.from({ length: Number(c.n) }, (_, k) => (
+                <span
+                  key={`${i}-${k}`}
+                  className={`viz-pop ${KIND_STYLE[COUNT_STYLE[i].kind].fill}`}
+                  style={d(200 + (i * 4 + k) * 45)}
+                />
+              )),
+            )}
+          </div>
         </VizIn>
       </div>
     </section>
@@ -1328,9 +1439,31 @@ function Counts() {
 
 const MARKET_MAX = 30000;
 const pct = (v: number) => `${(v / MARKET_MAX) * 100}%`;
+/** Bars this share of the axis or wider print their price inside. */
+const INSIDE_AT = 0.25;
 
-/** Price ranges as bars on one ₹0–₹30,000 axis, with our fee as a gold line. */
+const MARKET_SPLIT = [
+  {
+    tone: "is-under",
+    kicker: "Under ₹4,999",
+    line: "An AI app, one mock, or a bank-only interview batch. One format, often one sitting.",
+  },
+  {
+    tone: "is-ours",
+    kicker: "₹4,999 · this course",
+    line: "4 mock PIs, 3 marked WATs, 5 group rounds and 3 h one-to-one. Taxes included.",
+  },
+  {
+    tone: "is-over",
+    kicker: "Over ₹4,999",
+    line: "Multi-mock MBA packages, RBI programmes and premium one-to-one, from 1.2× ours.",
+  },
+] as const;
+
+/** Price ranges on one ₹0–₹30,000 axis, with our fee as a gold line through every row. */
 function MarketCheck() {
+  const fee = GDPI.fee;
+  const rows = [...GDPI_MARKET].sort((a, b) => a.lo - b.lo);
   return (
     <div className="mt-12 md:mt-16">
       <div className="max-w-3xl">
@@ -1343,43 +1476,72 @@ function MarketCheck() {
           prices move every cycle, and several exclude GST. Ours includes taxes.
         </p>
       </div>
-      <VizIn className="brut mt-6 p-5 md:p-7">
-        <ul className="market-chart" aria-label="Price ranges for interview preparation in India">
-          {GDPI_MARKET.map((m, i) => (
-            <li key={m.k} className="market-row">
-              <div className="market-label">
-                <span className="font-display font-extrabold text-ink">{m.k}</span>
-                <span className="text-sm text-ink/70">
-                  {m.v} · {m.note}
-                </span>
-              </div>
-              <div className="market-track" aria-hidden="true">
-                <span
-                  className="viz-bar market-bar"
-                  style={{
-                    left: pct(m.lo),
-                    width: `max(0.6rem, ${pct(m.hi - m.lo)})`,
-                    ...d(i * 90),
-                  }}
-                />
-              </div>
-            </li>
-          ))}
+
+      <VizIn className="mt-6 grid gap-3 md:grid-cols-3">
+        {MARKET_SPLIT.map((m, i) => (
+          <div key={m.tone} className={`viz-pop market-split ${m.tone}`} style={d(i * 90)}>
+            <p className="font-display text-sm font-extrabold uppercase tracking-wider">
+              {m.kicker}
+            </p>
+            <p className="mt-1 text-sm font-medium leading-snug">{m.line}</p>
+          </div>
+        ))}
+      </VizIn>
+
+      <VizIn className="brut market-card mt-4 p-4 md:p-7">
+        <ul
+          className="market-chart"
+          aria-label="Price ranges for interview preparation in India"
+          style={{ "--ours": pct(fee) } as CSSProperties}
+        >
           <li className="market-row market-ours">
             <div className="market-label">
-              <span className="font-display font-extrabold text-ink">
-                GDPI Preparation (this course)
+              <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-[#6b3d00]">
+                <Icon name="star" size={14} filled /> GDPI Preparation (this course)
               </span>
-              <span className="text-sm text-ink/80">
-                ₹4,999 · inclusive of taxes · 4 mock PIs, 3 WATs, 5 group rounds, 3 h one-to-one
-              </span>
+              <span className="text-sm text-ink/80">₹4,999 · inclusive of taxes</span>
             </div>
             <div className="market-track" aria-hidden="true">
-              <span className="market-pin" style={{ left: pct(GDPI.fee) }}>
+              <span className="market-pin" style={{ left: pct(fee) }}>
                 ₹4,999
               </span>
             </div>
           </li>
+          {rows.map((m, i) => {
+            const under = m.hi < fee;
+            const inside = (m.hi - m.lo) / MARKET_MAX >= INSIDE_AT;
+            return (
+              <li key={m.k} className={`market-row ${under ? "is-under" : "is-over"}`}>
+                <div className="market-label">
+                  <span className="font-display font-extrabold text-ink">{m.k}</span>
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/75">
+                    <span className="market-chip">
+                      {under ? "Under ours" : `${(m.lo / fee).toFixed(1)}× ours +`}
+                    </span>
+                    {m.note}
+                  </span>
+                </div>
+                <div className="market-track" aria-hidden="true">
+                  <span
+                    className="viz-bar market-bar"
+                    style={{
+                      left: pct(m.lo),
+                      width: `max(0.6rem, ${pct(m.hi - m.lo)})`,
+                      ...d(i * 90),
+                    }}
+                  >
+                    {inside ? <span className="market-val is-in">{m.v}</span> : null}
+                  </span>
+                  {inside ? null : (
+                    <span className="market-val" style={{ left: `calc(${pct(m.hi)} + 0.5rem)` }}>
+                      {m.v}
+                    </span>
+                  )}
+                </div>
+                <span className="sr-only">{m.v}</span>
+              </li>
+            );
+          })}
         </ul>
         <div className="market-axis" aria-hidden="true">
           {[0, 5000, 10000, 15000, 20000, 25000, 30000].map((v) => (
@@ -1388,6 +1550,11 @@ function MarketCheck() {
             </span>
           ))}
         </div>
+        <p className="market-legend" aria-hidden="true">
+          <span className="is-under">Costs less than ours</span>
+          <span className="is-over">Costs more than ours</span>
+          <span className="is-ours">Our fee, ₹4,999</span>
+        </p>
       </VizIn>
     </div>
   );

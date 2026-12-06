@@ -3017,34 +3017,194 @@ main h1 {
   color: rgba(255, 255, 255, 0.9);
 }
 
-/* GDPI page: round matrix + market chart (layered so utilities win). */
+/* GDPI page: counts, round matrix, market chart (layered so utilities win). */
 @layer components {
-  .gdpi .round-dot {
+  /* ---- Counts: coloured tiles with a big ghost icon. */
+  .gdpi .count-tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.25rem;
+  }
+  .gdpi .count-ghost {
+    position: absolute;
+    right: -1.6rem;
+    bottom: -1.8rem;
+    z-index: -1;
+    opacity: 0.16;
+    transform: rotate(-12deg);
+    transition: transform 0.6s var(--ease-pro);
+  }
+  .gdpi .count-tile:hover .count-ghost {
+    transform: rotate(-4deg) scale(1.08);
+  }
+  .gdpi .count-icon {
     display: inline-grid;
     place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  }
+  .gdpi .g-private .count-icon,
+  .gdpi .g-mock .count-icon {
+    background: rgba(255, 255, 255, 0.45);
+  }
+  .gdpi .count-bar {
+    display: flex;
+    gap: 0.3rem;
+    height: 1.1rem;
+  }
+  .gdpi .count-bar > span {
+    flex: 1;
+    border-radius: 0.35rem;
+  }
+
+  /* ---- Rounds: colour keys, pills and grouped rows. */
+  .gdpi .round-key,
+  .gdpi .round-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     border-radius: 999px;
-    color: #fff;
-    box-shadow: 0 8px 18px -10px rgba(20, 33, 61, 0.6);
-  }
-  .gdpi .round-dot.g-private,
-  .gdpi .round-dot.g-mock {
-    color: var(--ink);
-  }
-  .gdpi .round-dot-off {
-    color: rgba(20, 33, 61, 0.3);
-    background: var(--paper, #f5f7fa);
-    box-shadow: none;
+    padding: 0.35rem 0.8rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
     font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px -12px rgba(20, 33, 61, 0.7);
+  }
+  .gdpi .round-head {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .gdpi .round-headrow {
+    background: linear-gradient(180deg, rgba(20, 33, 61, 0.035), transparent);
+  }
+  .gdpi .round-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-width: 4.4rem;
+    height: 2.3rem;
+    border-radius: 999px;
+    padding: 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 10px 20px -12px rgba(20, 33, 61, 0.8);
+  }
+  .gdpi .round-pill-off {
+    color: rgba(20, 33, 61, 0.35);
+    background: transparent;
+    border: 2px dashed rgba(20, 33, 61, 0.18);
+    box-shadow: none;
+    text-decoration: line-through;
+  }
+  .gdpi .round-group {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--g-accent);
+    background: var(--g-accent-soft);
+    border-top: 1px solid var(--g-accent-line);
+    border-bottom: 1px solid var(--g-accent-line);
+  }
+  .gdpi .round-group-m {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    justify-self: start;
+  }
+  .gdpi .round-group-mba {
+    --g-accent: #3047c9;
+    --g-accent-soft: rgba(61, 107, 242, 0.09);
+    --g-accent-line: rgba(61, 107, 242, 0.2);
+  }
+  .gdpi .round-group-govt {
+    --g-accent: #04724f;
+    --g-accent-soft: rgba(5, 150, 105, 0.09);
+    --g-accent-line: rgba(5, 150, 105, 0.22);
+  }
+  .gdpi .round-row > th {
+    box-shadow: inset 4px 0 0 var(--g-accent);
+  }
+  .gdpi .round-row + .round-row {
+    border-top: 1px solid rgba(20, 33, 61, 0.08);
+  }
+  .gdpi .round-row {
+    transition: background-color var(--dur-hover) ease;
+  }
+  .gdpi .round-row:hover {
+    background: var(--g-accent-soft);
+  }
+  .gdpi .round-card {
+    border-left: 5px solid var(--g-accent);
+  }
+  .gdpi .round-when {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--g-accent);
+    background: var(--g-accent-soft);
+  }
+
+  /* ---- Market: split cards, coloured bars, a gold line at our fee. */
+  .gdpi .market-split {
+    border-radius: 1.1rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid transparent;
+  }
+  .gdpi .market-split.is-under {
+    color: #06564a;
+    background: linear-gradient(135deg, #e3f8f3, #c9f0e6);
+    border-color: rgba(13, 148, 136, 0.25);
+  }
+  .gdpi .market-split.is-ours {
+    color: #4a2a00;
+    background: linear-gradient(135deg, #fff1c7, #ffd88a);
+    border-color: rgba(242, 164, 15, 0.45);
+    box-shadow: 0 14px 30px -18px rgba(179, 95, 0, 0.75);
+  }
+  .gdpi .market-split.is-over {
+    color: #7a2414;
+    background: linear-gradient(135deg, #ffeae4, #ffd3c7);
+    border-color: rgba(232, 115, 91, 0.3);
   }
   .gdpi .market-chart {
     display: grid;
-    gap: 1rem;
+    gap: 0.35rem;
   }
   .gdpi .market-row {
     display: grid;
     gap: 0.45rem;
+    border-radius: 0.9rem;
+    padding: 0.6rem 0.6rem;
+    transition: background-color var(--dur-hover) ease;
+  }
+  .gdpi .market-row:hover {
+    background: rgba(20, 33, 61, 0.04);
+  }
+  .gdpi .market-axis,
+  .gdpi .market-legend {
+    margin-left: 0.6rem;
+    margin-right: 0.6rem;
   }
   @media (min-width: 768px) {
     .gdpi .market-row {
@@ -3052,56 +3212,133 @@ main h1 {
       align-items: center;
       gap: 1.25rem;
     }
-    .gdpi .market-axis {
-      margin-left: 18.25rem;
+    .gdpi .market-axis,
+    .gdpi .market-legend {
+      margin-left: calc(18.25rem + 0.6rem);
+      margin-right: 0.6rem;
     }
   }
   .gdpi .market-label {
     display: grid;
+    gap: 0.2rem;
     line-height: 1.3;
+  }
+  .gdpi .market-chip {
+    border-radius: 999px;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .gdpi .is-under .market-chip {
+    color: #06564a;
+    background: #d3f4eb;
+  }
+  .gdpi .is-over .market-chip {
+    color: #8a2a16;
+    background: #ffe0d6;
   }
   .gdpi .market-track {
     position: relative;
-    height: 1.4rem;
+    height: 1.9rem;
     border-radius: 999px;
     background:
-      repeating-linear-gradient(90deg, rgba(20, 33, 61, 0.08) 0 1px, transparent 1px 16.666%),
-      rgba(20, 33, 61, 0.04);
+      repeating-linear-gradient(90deg, rgba(20, 33, 61, 0.07) 0 1px, transparent 1px 16.666%),
+      rgba(20, 33, 61, 0.035);
+  }
+  /* Our fee, drawn through every row. */
+  .gdpi .market-track::after {
+    content: "";
+    position: absolute;
+    left: var(--ours);
+    top: -0.2rem;
+    bottom: -0.2rem;
+    border-left: 2px dashed rgba(226, 146, 10, 0.85);
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .gdpi .market-track::after {
+      top: -0.85rem;
+      bottom: -0.85rem;
+    }
+    .gdpi .market-row:last-child .market-track::after {
+      bottom: -0.4rem;
+    }
+  }
+  .gdpi .market-ours .market-track::after {
+    top: 50%;
   }
   .gdpi .market-bar {
     position: absolute;
-    top: 0.2rem;
-    bottom: 0.2rem;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    display: flex;
+    align-items: center;
     border-radius: 999px;
-    background: linear-gradient(90deg, #8b97ad, #5b6b88);
     transform-origin: left center;
   }
+  .gdpi .is-under .market-bar {
+    background: linear-gradient(90deg, #2dd4bf, #0d9488);
+    box-shadow: 0 6px 14px -8px rgba(13, 148, 136, 0.9);
+  }
+  .gdpi .is-over .market-bar {
+    background: linear-gradient(90deg, #fb9a7c, #e8735b 55%, #d9485f);
+    box-shadow: 0 6px 14px -8px rgba(217, 72, 95, 0.9);
+  }
+  .gdpi .market-val {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 1;
+    border-radius: 999px;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--ink);
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(20, 33, 61, 0.08);
+    white-space: nowrap;
+  }
+  .gdpi .market-val.is-in {
+    position: static;
+    translate: none;
+    padding: 0 0.7rem;
+    color: #fff;
+    background: none;
+    box-shadow: none;
+    text-shadow: 0 1px 2px rgba(80, 20, 10, 0.35);
+  }
   .gdpi .market-ours {
-    margin-top: 0.4rem;
-    padding-top: 1rem;
-    border-top: 2px dashed rgba(242, 164, 15, 0.6);
+    background: linear-gradient(90deg, rgba(255, 216, 138, 0.35), rgba(255, 241, 199, 0.5));
+    box-shadow: inset 0 0 0 1px rgba(242, 164, 15, 0.35);
+  }
+  .gdpi .market-ours:hover {
+    background: linear-gradient(90deg, rgba(255, 216, 138, 0.5), rgba(255, 241, 199, 0.6));
   }
   .gdpi .market-ours .market-track {
-    background: rgba(242, 164, 15, 0.12);
+    background: rgba(242, 164, 15, 0.14);
   }
   .gdpi .market-pin {
     position: absolute;
     top: 50%;
+    z-index: 1;
     translate: -50% -50%;
     border-radius: 999px;
-    padding: 0.2rem 0.6rem;
+    padding: 0.25rem 0.7rem;
     font-family: var(--font-display);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 800;
     color: #2b1900;
     background: linear-gradient(135deg, #ffe08a, #f2a40f);
-    box-shadow: 0 6px 16px -6px rgba(179, 95, 0, 0.8);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 8px 18px -6px rgba(179, 95, 0, 0.8);
     white-space: nowrap;
   }
   .gdpi .market-axis {
     position: relative;
     height: 1.2rem;
-    margin-top: 0.6rem;
+    margin-top: 0.4rem;
     font-size: 0.7rem;
     font-weight: 700;
     color: rgba(20, 33, 61, 0.6);
@@ -3115,5 +3352,37 @@ main h1 {
   }
   .gdpi .market-axis > span:last-child {
     translate: -100% 0;
+  }
+  .gdpi .market-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(20, 33, 61, 0.72);
+  }
+  .gdpi .market-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .gdpi .market-legend > span::before {
+    content: "";
+    width: 1.4rem;
+    height: 0.6rem;
+    border-radius: 999px;
+  }
+  .gdpi .market-legend .is-under::before {
+    background: linear-gradient(90deg, #2dd4bf, #0d9488);
+  }
+  .gdpi .market-legend .is-over::before {
+    background: linear-gradient(90deg, #fb9a7c, #d9485f);
+  }
+  .gdpi .market-legend .is-ours::before {
+    width: 0;
+    height: 0.9rem;
+    border-radius: 0;
+    border-left: 2px dashed #e2920a;
   }
 }

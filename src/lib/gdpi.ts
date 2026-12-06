@@ -250,45 +250,58 @@ export const GDPI_COUNTS = [
  * by institute and year: the page tells learners to check their own call
  * letter. Sources: institute notices and coverage checked 6 December 2026.
  */
-export const GDPI_ROUNDS: { who: string; rounds: ClassKind[]; note: string; when: string }[] = [
+export const GDPI_ROUNDS: {
+  who: string;
+  track: "mba" | "govt";
+  rounds: ClassKind[];
+  note: string;
+  when: string;
+}[] = [
   {
     who: "Most IIMs (CAT)",
+    track: "mba",
     rounds: ["wat", "pi"],
     note: "WAT + PI; most have dropped the GD, a few run PI only",
     when: "Feb–Apr 2027, after the CAT result in early January",
   },
   {
     who: "XLRI (XAT)",
+    track: "mba",
     rounds: ["wat", "gd", "pi"],
     note: "Essay, GD in some panels, then PI",
     when: "Into March",
   },
   {
     who: "Symbiosis (SNAP)",
+    track: "mba",
     rounds: ["gd", "pi", "wat"],
     note: "Group exercise + interaction; some institutes add a WAT",
     when: "After the SNAP result (12 Jan 2027, expected)",
   },
   {
     who: "FMS, MDI and others",
+    track: "mba",
     rounds: ["wat", "gd", "pi"],
     note: "Mixes of extempore, WAT, GD and PI by school",
     when: "Feb–Apr 2027",
   },
   {
     who: "SBI PO",
+    track: "govt",
     rounds: ["gd", "pi"],
     note: "Group exercise (20 marks) + interview (30); a psychometric test goes to the panel",
     when: "Phase III, December 2026",
   },
   {
     who: "IBPS PO / RBI Grade B",
+    track: "govt",
     rounds: ["pi"],
     note: "Interview only; IBPS PO is 100 marks, 20% of the final merit",
     when: "After the Mains result",
   },
   {
     who: "UPSC, state PSC",
+    track: "govt",
     rounds: ["pi"],
     note: "Personality test built from your DAF",
     when: "After Mains",
