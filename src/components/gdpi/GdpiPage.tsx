@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import {
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -11,6 +10,7 @@ import { Layout } from "@/components/Layout";
 import { Icon, type IconName } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
 import { FaqSection } from "@/components/FaqSection";
+import { usePhone } from "@/hooks/use-phone";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { SmartImage } from "@/components/SmartImage";
 import { CountUp, VizIn } from "@/components/viz/Viz";
@@ -1756,20 +1756,6 @@ function VizCovers() {
 
 const PRICE_VIZ = { ladder: VizLadder, unit: VizUnit, gst: VizGst, covers: VizCovers } as const;
 
-/** True on phones (below md). Server render and first paint assume desktop. */
-const PHONE_QUERY = "(max-width: 767px)";
-function usePhone() {
-  return useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia(PHONE_QUERY);
-      m.addEventListener("change", cb);
-      return () => m.removeEventListener("change", cb);
-    },
-    () => window.matchMedia(PHONE_QUERY).matches,
-    () => false,
-  );
-}
-
 /**
  * One price question. Desktop: always open. Phones: an accordion whose closed
  * state still shows the top of the answer, fading out, so the card reads as a
@@ -2321,6 +2307,7 @@ export function GdpiPage() {
           title="GDPI Preparation: Questions & Answers"
           waMessage={GDPI.waMessage}
           className="section bg-white"
+          peek
         />
         <FinalCta />
       </div>
