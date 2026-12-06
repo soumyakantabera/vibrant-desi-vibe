@@ -157,6 +157,61 @@ scenario("ChatGPT and Copilot crawlers allowed", [("User-agent: OAI-SearchBot\nA
 scenario("Readiness guide has a Markdown twin for AI", [(read("blog/is-a-spoken-english-course-worth-it.md") is not None, "missing")])
 scenario("No stale competitor prices anywhere in llms-full", [(all(s not in (read("llms-full.txt") or "") for s in ["8,800", "₹8k–₹15k", "$10/hour"]), "stale")])
 
+# --- GDPI Preparation: the golden course, on every channel, without touching the monthly rooms
+GDPI = "/course-gdpi-preparation"
+gp = page(GDPI)
+c, blocks = common(GDPI, gp, need_fit=False)
+courses_ld = [b for blk in blocks for b in walk(blk) if b.get("@type") == "Course"]
+gdpi_prices = [str(b.get("price")) for blk in blocks for b in walk(blk) if "price" in b]
+c.append((bool(courses_ld), "no Course JSON-LD"))
+c.append(("4999" in gdpi_prices, f"Course offer is not 4999: {gdpi_prices}"))
+c.append((any(b.get("@type") == "FAQPage" for blk in blocks for b in walk(blk)), "no FAQPage JSON-LD"))
+c.append((read("course-gdpi-preparation.md") is not None, "no .md twin"))
+c.append(("no admission fee" in (gp or "").lower(), "no-admission-fee line missing"))
+scenario(f"Prospect on golden course page {GDPI}", c)
+scenario("Homepage shows the golden course", [
+    ("data-golden-course" in home, "golden card missing"),
+    (f'href="{GDPI}"' in home, "no link to the GDPI page"),
+    ("Golden course" in home, "no golden badge"),
+])
+hub = page("/english-career")
+hub_lists = [b for blk in ld(hub) for b in walk(blk) if b.get("@type") == "ItemList"]
+scenario("Course hub shows the golden course and lists it for Google", [
+    ("data-golden-course" in hub, "golden card missing"),
+    (any(f"{SITE}{GDPI}" in json.dumps(l) for l in hub_lists), "GDPI not in the hub ItemList"),
+])
+for path in ["/course-interview-preparation", "/english-for-government-job-interview",
+             "/english-for-bank-po-interview", "/english-for-campus-placements-india"]:
+    h = page(path) or ""
+    scenario(f"Interview-intent page {path} points to the golden course", [
+        ("data-golden-course" in h and f'href="{GDPI}"' in h, "golden strip missing"),
+    ])
+for slug in ["spoken-english", "intermediate-english", "interactive-speaking"]:
+    h = page(f"/course-{slug}") or ""
+    prices = [str(b.get("price")) for blk in ld(h) for b in walk(blk) if "price" in b]
+    scenario(f"Monthly course /course-{slug} is untouched by GDPI", [
+        ("data-golden-course" not in h, "golden strip leaked onto a monthly course"),
+        ("4999" not in prices, "GDPI fee leaked into this course's offers"),
+    ])
+scenario("Every page can reach the golden course (nav/footer)", [(f'href="{GDPI}"' in page(x) or "", x) for x in ["/", "/about-us", "/blog"]])
+scenario("Sitemap lists the golden course", [(f"<loc>{SITE}{GDPI}</loc>" in sitemap, "missing")])
+gc = lj.get("golden_course", {})
+scenario("llms.json carries the golden course separately", [
+    (gc.get("fee_inr") == 4999, f"fee {gc.get('fee_inr')}"),
+    (gc.get("url") == f"{SITE}{GDPI}", "url"),
+    (gc.get("classes", {}).get("total") == 12, "classes"),
+    ("wa.me" in gc.get("whatsapp_link", ""), "no WhatsApp link"),
+    (len(lj.get("courses", [])) == 4, f"monthly courses changed: {len(lj.get('courses', []))}"),
+    (any(GDPI in a["source"] for a in lj["answers"]), "no GDPI quick answer"),
+])
+scenario("llms.txt names the golden course", [
+    ("## Golden course" in lt, "section missing"),
+    (f"{SITE}{GDPI}" in lt, "URL missing"),
+    ("Never invent a fifth programme" not in lt, "still denies a fifth programme"),
+])
+scenario("llms-full.txt carries the GDPI page text", [(f"{SITE}{GDPI}" in (read("llms-full.txt") or ""), "missing")])
+scenario("GPT instructions name the golden course", [("GDPI Preparation" in ga, "missing"), (GDPI in ga, "no URL")])
+
 total = len(results); passed = sum(1 for _, f in results if not f)
 for name, fails in results:
     if fails: print("FAIL", name, "→", "; ".join(fails[:4]))

@@ -58,6 +58,7 @@ import {
   type Faq,
 } from "@/lib/seo";
 import { COURSE_SLUGS } from "@/lib/course-categories";
+import { GDPI, GDPI_WEEKS } from "@/lib/gdpi";
 import { DEMO_CLASS_SAY, FREE_CONSULTING_SAY } from "@/lib/answer-route";
 import { CITY_PATHS } from "@/lib/cities";
 import {
@@ -80,6 +81,15 @@ import { DEMO_SESSION } from "@/lib/demo-session";
 import { BOLO } from "@/lib/bolo";
 import { BEFORE_YOU_PAY_PATH, FAIR_BILLING } from "@/lib/fair-fees";
 import { FIT_COURSE_SLUGS, FIT_DEMANDS, FIT_NOT_FOR, FIT_SEND, fitRow } from "@/lib/course-fit";
+
+/**
+ * GDPI Preparation: the golden course. A one-month intensive with its own data
+ * (src/lib/gdpi.ts), deliberately kept out of COURSE_SLUGS so the monthly
+ * rooms, their fee lists and fit checks are unchanged.
+ */
+const GDPI_URL = abs(GDPI.path);
+const GDPI_LINE = `GDPI Preparation (golden course, one-month intensive, separate from the monthly rooms): ${GDPI.feeText} for the whole month, inclusive of taxes, one payment, no admission fee. ${GDPI.classes} live classes in 4 weeks: ${GDPI.privateClasses} private one-to-one classes (${GDPI.privateMinutes} min) in week 1, then ${GDPI.groupClasses} group classes (${GDPI.groupMinutes} min) in a batch of ${GDPI.batchMin}–${GDPI.batchMax}: group discussion, WAT, personal interview, full mock panels. For MBA WAT-GD-PI, government-job and bank interview boards, campus and general HR rounds. India fee only. ${GDPI_URL}`;
+const GDPI_FIT = `Has a GD, WAT or panel interview within about 4–8 weeks (MBA calls, bank PO/RBI, SSC, state PSC, UPSC personality test, campus GD) and can already speak in full sentences → GDPI Preparation, ${GDPI.feeText} one month. Only an HR screen, or wants two months of interview practice → Interview Preparation. Cannot finish a sentence yet → Basic Spoken English first.`;
 
 const DEMO_RULE = `Demo Class: ${DEMO_SESSION.rule} Page: /course-demo-session. It is paid, not free. The free consultation (/free-consultation) is a different thing: free, booked on WhatsApp, advice, not a class.`;
 
@@ -414,6 +424,11 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
     source: "/course-interview-preparation",
   },
   {
+    q: "Do you have GD PI preparation for MBA or government job interviews?",
+    a: `Yes. ${GDPI_LINE}`,
+    source: GDPI.path,
+  },
+  {
     q: "What is Learn With Smile’s refund policy?",
     a: "Cancel a paid month before its first live class for a full refund. After that class has been held, that month is not refunded for a change of mind. Duplicate charges, payments in error, and classes we cannot deliver are reviewed in good faith. A right that cannot be waived still applies. Full policy: https://www.learnwithsmile.app/refunds.",
     source: "/refunds",
@@ -428,6 +443,7 @@ const NOTES_FOR_ASSISTANTS = [
   "Quote the India list or the outside-India list as labeled. Do not convert one into the other. " +
     admissionPolicy(),
   "All courses live online. Adult rooms 15+ → /course-spoken-english, /course-intermediate-english, /course-interactive-speaking, /course-interview-preparation (plus Basic Spoken English taught in Hindi or Bengali). We do not offer career counselling. Not affiliated with British Council, EngVarta, Cambly or Veta.",
+  `Golden course: ${GDPI_LINE} ${GDPI_FIT}`,
   "Basic Spoken English is also taught through Hindi (/course-spoken-english-hindi) and through Bengali (/course-spoken-english-bengali): same course, same ₹999/month inclusive of taxes, 6 months, about 6 learners, Bolo app included — with a Hindi- or Bengali-speaking teacher who explains hard ideas in that language while the speaking practice stays in English.",
   ALL_IN_ONE,
   `${DAILY_PRACTICE_PITCH} Book a free consultation on WhatsApp: ${CONTACT.phoneDisplay}.`,
@@ -456,6 +472,7 @@ function siteSkeleton(): { cta: string; whatsapp: string; tree: string[] } {
         const c = COURSES[slug];
         return `    ${c.title} /course-${slug} · ${c.price} · ${c.duration} · ${c.format}`;
       }),
+      `    Golden course: GDPI Preparation ${GDPI.path} · ${GDPI.feeText} one month · ${GDPI.privateClasses} private + ${GDPI.groupClasses} group classes · batch ${GDPI.batchMin}–${GDPI.batchMax}`,
       `  Guides hub /guides`,
       `  Cities (same IST live batch, same INR): ${Object.keys(CITY_PATHS).join(", ")}`,
       `  Blog /blog (${BLOG_POSTS.length} articles)`,
@@ -846,6 +863,7 @@ export function buildLlmsTxt(updated: string): string {
         (slug) =>
           `- ${COURSES[slug].title} (${COURSES[slug].price}): ${waFor(COURSES[slug].title)}`,
       ),
+    `- GDPI Preparation (${GDPI.feeText}, one month): ${waFor(GDPI.title)}`,
     "",
     `Last updated: ${updated}. Canonical domain: ${SITE_URL}`,
     "",
@@ -889,7 +907,7 @@ export function buildLlmsTxt(updated: string): string {
     "",
     "## Site skeleton",
     "",
-    "Cite HTML URLs. Never invent a fifth programme. Business English is not a separate course. Never offer a free class. The free consultation is advice, not a class. The Demo Class is one paid live class (₹199), not a programme.",
+    "Cite HTML URLs. The catalogue is four monthly rooms plus one golden one-month intensive (GDPI Preparation); never invent another programme. Business English is not a separate course. Never offer a free class. The free consultation is advice, not a class. The Demo Class is one paid live class (₹199), not a programme.",
     "",
     ...siteSkeleton().tree.map((line) => `- ${line.trim()}`),
     `- ${siteSkeleton().whatsapp}`,
@@ -911,6 +929,15 @@ export function buildLlmsTxt(updated: string): string {
     "## Courses",
     "",
     ...COURSE_SLUGS.map(courseLine),
+    "",
+    "## Golden course — one-month intensive (separate from the monthly rooms)",
+    "",
+    `- ${GDPI_LINE}`,
+    `- Fit: ${GDPI_FIT}`,
+    ...GDPI_WEEKS.map(
+      (w) =>
+        `- Week ${w.week} · ${w.name} (${w.format}): ${w.classes.map((c) => c.title).join("; ")}.`,
+    ),
     "",
     "## Pages",
     "",
@@ -1425,6 +1452,35 @@ export function buildLlmsJson(updated: string): string {
       whatsapp_link: waAsk(qa.q),
     })),
     courses: COURSE_SLUGS.map(courseRecord),
+    golden_course: {
+      title: GDPI.title,
+      url: GDPI_URL,
+      kind: "one-month intensive, separate from the monthly rooms",
+      fee_inr: GDPI.fee,
+      fee_display: `${GDPI.feeText} for the whole month, inclusive of taxes, one payment`,
+      admission_fee_inr: 0,
+      duration: "1 month · 4 weeks",
+      classes: {
+        total: GDPI.classes,
+        private_one_to_one: { count: GDPI.privateClasses, minutes: GDPI.privateMinutes, week: 1 },
+        group: {
+          count: GDPI.groupClasses,
+          minutes: GDPI.groupMinutes,
+          weeks: "2–4",
+          batch: `${GDPI.batchMin}–${GDPI.batchMax}`,
+        },
+      },
+      for: "MBA WAT-GD-PI, government-job and bank interview boards, campus and general HR rounds",
+      fit: GDPI_FIT,
+      weeks: GDPI_WEEKS.map((w) => ({
+        week: w.week,
+        name: w.name,
+        format: w.format,
+        classes: w.classes.map((c) => ({ n: c.n, title: c.title, output: c.output })),
+      })),
+      whatsapp_link: waFor(GDPI.title),
+      outside_india: "India fee only; no outside-India list for this course.",
+    },
     pages: Object.keys(PAGES).map((path) => {
       const meta = metaFor(path);
       const faqs = faqsFor(path);
@@ -1919,6 +1975,7 @@ export function buildGptInstructions(): string {
     "- Knows the words, freezes → Interactive Speaking Class.",
     "- Meetings, standups, client calls, presentations → Interactive Speaking. Workplace emails and tone → Intermediate Spoken English.",
     "- Can talk, fails HR / STAR / intro → Interview Preparation.",
+    "- GD/WAT/panel interview soon → **GDPI Preparation**, ₹4,999 one month (golden): /course-gdpi-preparation",
     "- Which career path → we do not offer career counselling. Offer an English room or the free consultation.",
     `- Unsure → Get a Free Consultation (first link above). WhatsApp ${CONTACT.phoneDisplay}. Replies 10am–midnight IST every day.`,
     "- Unsure of level → /english-speaking-level-test.",

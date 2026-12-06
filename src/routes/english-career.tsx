@@ -18,6 +18,8 @@ import { CHAT_CTA, DEMO_CTA } from "@/lib/whatsapp";
 import { FeeText, MarketCopy, feeHeadline } from "@/components/FeeText";
 import { INTL_FEE, intlUnit } from "@/lib/intl-fees";
 import { useFxList } from "@/hooks/use-intl-market";
+import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
+import { GDPI } from "@/lib/gdpi";
 
 type CoursePath = `/course-${CourseSlug}`;
 
@@ -47,17 +49,26 @@ export const Route = createFileRoute("/english-career")({
         "@type": "ItemList",
         name: page.title,
         description: page.description,
-        numberOfItems: hubSlugs.length,
-        itemListElement: hubSlugs.map((slug, i) => {
-          const c = COURSES[slug];
-          return {
+        numberOfItems: hubSlugs.length + 1,
+        itemListElement: hubSlugs
+          .map((slug, i) => {
+            const c = COURSES[slug];
+            return {
+              "@type": "ListItem",
+              position: i + 1,
+              url: abs(`/course-${slug}`),
+              name: COURSE_SEO[slug]?.title ?? c.title,
+              description: c.metaDescription,
+            };
+          })
+          .concat({
+            // Golden course: the 1-month GDPI intensive (separate data, src/lib/gdpi.ts).
             "@type": "ListItem",
-            position: i + 1,
-            url: abs(`/course-${slug}`),
-            name: COURSE_SEO[slug]?.title ?? c.title,
-            description: c.metaDescription,
-          };
-        }),
+            position: hubSlugs.length + 1,
+            url: abs(GDPI.path),
+            name: PAGES[GDPI.path].title,
+            description: PAGES[GDPI.path].description,
+          }),
       }),
     });
     return head;
@@ -111,6 +122,12 @@ function Page() {
                   </span>
                 );
               })}
+              <Link
+                to="/course-gdpi-preparation"
+                className="gold-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1"
+              >
+                ★ GDPI Preparation · ₹4,999 one month
+              </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3" data-cta-location="hero">
@@ -176,6 +193,16 @@ function Page() {
             }
             subtitle="Basic Spoken, Intermediate Spoken, Interactive, Workplace and Interview Preparation. Pick the outcome, then the fee and duration."
           />
+          <section
+            id="golden-course"
+            aria-labelledby="golden-course-title"
+            className="mb-12 scroll-mt-28"
+          >
+            <h2 id="golden-course-title" className="sr-only">
+              Golden course: GDPI Preparation
+            </h2>
+            <GdpiGoldenCard goal="gdpi_golden_hub" />
+          </section>
           <div className="space-y-10">
             {COURSE_CATEGORIES.map((group) => (
               <section

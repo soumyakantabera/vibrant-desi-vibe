@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { DemoButton } from "@/components/DemoButton";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
@@ -343,7 +344,14 @@ function jumpTo(e: { preventDefault: () => void }, href: string) {
   window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 1500);
 }
 
-export function CoursePage({ data }: { data: CourseData }) {
+export function CoursePage({
+  data,
+  related,
+}: {
+  data: CourseData;
+  /** Optional cross-sell shown above the syllabus; only pages that pass it change. */
+  related?: ReactNode;
+}) {
   useFxList();
   const shownTagline = <FeeText text={data.tagline} />;
   const shownLive = data.liveNote != null ? <FeeText text={data.liveNote} /> : null;
@@ -615,6 +623,8 @@ export function CoursePage({ data }: { data: CourseData }) {
 
       {/* COMPLETE PACKAGE — live classes + Bolo + same teacher */}
       {isPackageSlug(feeKey) && <CourseIncluded slug={feeKey} />}
+
+      {related && <div className="container-x py-8 md:py-10">{related}</div>}
 
       {/* CURRICULUM */}
       <section className="section bg-brand-soft/40" id="syllabus">

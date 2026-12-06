@@ -1,4 +1,5 @@
 import { GuidePage } from "@/components/GuidePage";
+import { GdpiGoldenStrip } from "@/components/gdpi/GdpiGolden";
 import { IMG } from "@/lib/images";
 import { NEEDS, type NeedKey } from "@/lib/needs";
 import { STATE_BY_SLUG } from "@/lib/states";
@@ -52,6 +53,19 @@ export function NeedGuide({ need }: { need: NeedKey }) {
       waMessage={n.waMessage}
       ctaTitle="Get a free consultation"
       ctaBody="Tell us the job, exam interview or course you are preparing for. We recommend one course, with the fee in writing."
-    />
+    >
+      {GDPI_CONTEXT[need] && (
+        <div className="container-x max-w-3xl pb-10 md:pb-14">
+          <GdpiGoldenStrip context={GDPI_CONTEXT[need]} />
+        </div>
+      )}
+    </GuidePage>
   );
 }
+
+/** Guides where a GD or panel interview is the next step get the GDPI strip. */
+const GDPI_CONTEXT: Partial<Record<NeedKey, string>> = {
+  govt: "Government interview board coming up?",
+  bank: "Bank PO or RBI interview coming up?",
+  campus: "Campus GD and interview coming up?",
+};
