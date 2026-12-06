@@ -126,7 +126,7 @@ export const COVERAGE_CITIES = [
  */
 export { RATING } from "@/lib/rating";
 import { RATING } from "@/lib/rating";
-import { GDPI, GDPI_FAQS, gdpiCourseLd } from "@/lib/gdpi";
+import { GDPI, GDPI_FAQS, GDPI_PRICE_FAQS, gdpiCourseLd } from "@/lib/gdpi";
 
 /** "5.0★" — the display form used in stat tiles and stickers. */
 export const RATING_DISPLAY = `${RATING.value}★`;
@@ -801,7 +801,8 @@ const RAW_PAGES: Record<string, PageSeo> = {
     dateModified: "2026-12-06",
     summary:
       "GDPI Preparation: 1 month, ₹4,999 inclusive of taxes, no admission fee. Week 1: three private 60-minute one-to-one classes (cold mock, form-based question bank, core answers). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (GD, WAT, current affairs, PI panels, full mocks). For MBA WAT-GD-PI rounds, government interview boards and general rounds. No guaranteed seat or job.",
-    faqs: GDPI_FAQS,
+    // Price questions are answered beside the market chart, with their own charts.
+    faqs: [...GDPI_FAQS, ...GDPI_PRICE_FAQS.map(({ q, a }) => ({ q, a }))],
     breadcrumb: [
       { name: "English & Career Courses", path: "/english-career" },
       { name: "GDPI Preparation", path: GDPI.path },

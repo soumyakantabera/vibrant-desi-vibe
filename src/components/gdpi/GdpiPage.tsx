@@ -14,17 +14,21 @@ import { PaymentTrust } from "@/components/PaymentTrust";
 import { SmartImage } from "@/components/SmartImage";
 import { CountUp, VizIn } from "@/components/viz/Viz";
 import { IMG } from "@/lib/images";
-import { PAGES } from "@/lib/seo";
+import { faqAnchor } from "@/lib/anchors";
 import { CHAT_CTA, DEMO_CTA, WHATSAPP_DISPLAY, waLink } from "@/lib/whatsapp";
 import {
   CLASS_KIND,
   GDPI,
   GDPI_FEE_LINES,
   GDPI_COUNTS,
+  GDPI_FAQS,
   GDPI_FIT,
   GDPI_KIT,
   GDPI_MARKET,
   GDPI_MARKET_CHECKED,
+  GDPI_PER_HOUR,
+  GDPI_PER_ROUND,
+  GDPI_PRICE_FAQS,
   GDPI_ROUNDS,
   GDPI_SCORECARD,
   GDPI_TRACKS,
@@ -1435,136 +1439,388 @@ function Counts() {
   );
 }
 
-/* ------------------------------------------- infographic: market prices */
+/* ------------------------------------------- price guide: chart + FAQs */
 
 const MARKET_MAX = 30000;
 const pct = (v: number) => `${(v / MARKET_MAX) * 100}%`;
 /** Bars this share of the axis or wider print their price inside. */
 const INSIDE_AT = 0.25;
 
-const MARKET_SPLIT = [
+/** Short chart labels, keyed by GDPI_MARKET[].k. */
+const MARKET_SHORT: Record<string, string> = {
+  "AI mock-interview apps": "AI mock apps",
+  "A single mock PI": "One mock PI",
+  "Bank PO interview programmes": "Bank PO batches",
+  "MBA mock-count packages": "MBA mock packages",
+  "RBI Grade B interview programmes": "RBI Grade B batches",
+  "Premium and one-to-one programmes": "Premium 1:1",
+};
+
+const PRICE_GUIDES = [
   {
-    tone: "is-under",
-    kicker: "Under ₹4,999",
-    line: "An AI app, one mock, or a bank-only interview batch. One format, often one sitting.",
+    to: "/english-for-bank-po-interview",
+    label: "English for the bank PO interview",
+    icon: "shield",
   },
   {
-    tone: "is-ours",
-    kicker: "₹4,999 · this course",
-    line: "4 mock PIs, 3 marked WATs, 5 group rounds and 3 h one-to-one. Taxes included.",
+    to: "/english-for-government-job-interview",
+    label: "English for government job interviews",
+    icon: "trophy",
   },
   {
-    tone: "is-over",
-    kicker: "Over ₹4,999",
-    line: "Multi-mock MBA packages, RBI programmes and premium one-to-one, from 1.2× ours.",
+    to: "/english-for-campus-placements-india",
+    label: "English for campus placements",
+    icon: "users",
+  },
+  { to: "/english-class-fees-india", label: "English class fees in India", icon: "rupee" },
+  {
+    to: "/before-you-pay-spoken-english-course",
+    label: "Before you pay for any course",
+    icon: "check",
   },
 ] as const;
 
-/** Price ranges on one ₹0–₹30,000 axis, with our fee as a gold line through every row. */
-function MarketCheck() {
+/** One compact chart: every band on a ₹0–₹30,000 axis, our fee as a gold line. */
+function MarketChart() {
   const fee = GDPI.fee;
   const rows = [...GDPI_MARKET].sort((a, b) => a.lo - b.lo);
   return (
-    <div className="mt-12 md:mt-16">
-      <div className="max-w-3xl">
-        <span className="brut-tag">Market check · {GDPI_MARKET_CHECKED}</span>
-        <h3 className="mt-4 text-3xl md:text-4xl font-extrabold leading-tight text-ink">
-          What interview prep costs <span className="g-text">in India right now</span>
-        </h3>
-        <p className="mt-3 text-ink/85">
-          Public prices from providers&apos; own pages and comparison listings. Bands, not brands:
-          prices move every cycle, and several exclude GST. Ours includes taxes.
+    <VizIn className="brut market-card p-4 md:p-6">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <p className="font-display font-extrabold text-ink">Price bands, ₹0–₹30,000</p>
+        <p className="market-legend" aria-hidden="true">
+          <span className="is-under">Less than ours</span>
+          <span className="is-over">More than ours</span>
+          <span className="is-ours">₹4,999</span>
         </p>
       </div>
+      <ul
+        className="market-chart"
+        aria-label="Price ranges for GDPI and interview preparation in India"
+        style={{ "--ours": pct(fee) } as CSSProperties}
+      >
+        <li className="market-row market-ours">
+          <div className="market-label">
+            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-[#6b3d00]">
+              <Icon name="star" size={13} filled /> This course
+            </span>
+            <span className="text-xs font-semibold text-[#6b3d00]/80">taxes included</span>
+          </div>
+          <div className="market-track" aria-hidden="true">
+            <span className="market-pin" style={{ left: pct(fee) }}>
+              ₹4,999
+            </span>
+          </div>
+          <span className="sr-only">₹4,999 inclusive of taxes</span>
+        </li>
+        {rows.map((m, i) => {
+          const under = m.hi < fee;
+          const inside = (m.hi - m.lo) / MARKET_MAX >= INSIDE_AT;
+          const value = under ? m.v : `${m.v} · ${(m.lo / fee).toFixed(1)}×+`;
+          return (
+            <li key={m.k} className={`market-row ${under ? "is-under" : "is-over"}`}>
+              <div className="market-label">
+                <span className="font-display font-extrabold text-ink">
+                  {MARKET_SHORT[m.k] ?? m.k}
+                </span>
+                <span className="text-xs font-medium text-ink/70">
+                  {m.note}
+                  {inside ? (
+                    <span className="md:hidden font-extrabold text-[#8a2a16]"> · {value}</span>
+                  ) : null}
+                </span>
+              </div>
+              <div className="market-track" aria-hidden="true">
+                <span
+                  className="viz-bar market-bar"
+                  style={{
+                    left: pct(m.lo),
+                    width: `max(0.6rem, ${pct(m.hi - m.lo)})`,
+                    ...d(i * 90),
+                  }}
+                >
+                  {inside ? (
+                    <span className="market-val is-in hidden md:inline">{value}</span>
+                  ) : null}
+                </span>
+                {inside ? null : (
+                  <span className="market-val" style={{ left: `calc(${pct(m.hi)} + 0.45rem)` }}>
+                    {value}
+                  </span>
+                )}
+              </div>
+              <span className="sr-only">
+                {m.k}: {m.v}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="market-axis" aria-hidden="true">
+        {[0, 5000, 10000, 15000, 20000, 25000, 30000].map((v) => (
+          <span key={v} style={{ left: pct(v) }}>
+            {v === 0 ? "₹0" : `₹${v / 1000}k`}
+          </span>
+        ))}
+      </div>
+    </VizIn>
+  );
+}
 
-      <VizIn className="mt-6 grid gap-3 md:grid-cols-3">
-        {MARKET_SPLIT.map((m, i) => (
-          <div key={m.tone} className={`viz-pop market-split ${m.tone}`} style={d(i * 90)}>
-            <p className="font-display text-sm font-extrabold uppercase tracking-wider">
-              {m.kicker}
-            </p>
-            <p className="mt-1 text-sm font-medium leading-snug">{m.line}</p>
+/** Price staircase: each band's starting price, ours in gold. */
+function VizLadder() {
+  const steps = [
+    ...GDPI_MARKET.map((m) => ({ k: MARKET_SHORT[m.k] ?? m.k, lo: m.lo, ours: false })),
+    { k: "This course", lo: GDPI.fee, ours: true },
+  ].sort((a, b) => a.lo - b.lo);
+  return (
+    <div className="faq-ladder" aria-hidden="true">
+      {steps.map((s, i) => (
+        <div
+          key={s.k}
+          className={`faq-step ${s.ours ? "is-ours" : s.lo < GDPI.fee ? "is-under" : "is-over"}`}
+        >
+          <span className="faq-step-val">₹{s.lo.toLocaleString("en-IN")}</span>
+          <span
+            className="viz-col faq-step-bar"
+            style={{ height: `${18 + Math.sqrt(s.lo / MARKET_MAX) * 82}%`, ...d(i * 70) }}
+          />
+          <span className="faq-step-k">{s.k}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Per-unit price tiles, and our per-round price against one bought mock. */
+function VizUnit() {
+  const tiles = [
+    { v: GDPI.perClass, k: "per live class", fill: "g-gd", text: "text-white" },
+    { v: GDPI_PER_HOUR, k: "per live hour", fill: "g-pi", text: "text-white" },
+    { v: GDPI_PER_ROUND, k: "per marked round", fill: "g-wat", text: "text-white" },
+  ];
+  const max = 1000;
+  return (
+    <div aria-hidden="true">
+      <div className="grid grid-cols-3 gap-2">
+        {tiles.map((t, i) => (
+          <div
+            key={t.k}
+            className={`viz-pop rounded-2xl p-3 ${t.fill} ${t.text}`}
+            style={d(i * 80)}
+          >
+            <p className="brut-num text-2xl">₹{t.v}</p>
+            <p className="text-xs font-bold leading-tight">{t.k}</p>
           </div>
         ))}
-      </VizIn>
-
-      <VizIn className="brut market-card mt-4 p-4 md:p-7">
-        <ul
-          className="market-chart"
-          aria-label="Price ranges for interview preparation in India"
-          style={{ "--ours": pct(fee) } as CSSProperties}
+      </div>
+      <div className="faq-unit-track mt-3">
+        <span
+          className="viz-bar faq-unit-range"
+          style={{ left: `${(399 / max) * 100}%`, width: `${((999 - 399) / max) * 100}%` }}
         >
-          <li className="market-row market-ours">
-            <div className="market-label">
-              <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-[#6b3d00]">
-                <Icon name="star" size={14} filled /> GDPI Preparation (this course)
-              </span>
-              <span className="text-sm text-ink/80">₹4,999 · inclusive of taxes</span>
-            </div>
-            <div className="market-track" aria-hidden="true">
-              <span className="market-pin" style={{ left: pct(fee) }}>
-                ₹4,999
-              </span>
-            </div>
-          </li>
-          {rows.map((m, i) => {
-            const under = m.hi < fee;
-            const inside = (m.hi - m.lo) / MARKET_MAX >= INSIDE_AT;
-            return (
-              <li key={m.k} className={`market-row ${under ? "is-under" : "is-over"}`}>
-                <div className="market-label">
-                  <span className="font-display font-extrabold text-ink">{m.k}</span>
-                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/75">
-                    <span className="market-chip">
-                      {under ? "Under ours" : `${(m.lo / fee).toFixed(1)}× ours +`}
-                    </span>
-                    {m.note}
-                  </span>
-                </div>
-                <div className="market-track" aria-hidden="true">
-                  <span
-                    className="viz-bar market-bar"
-                    style={{
-                      left: pct(m.lo),
-                      width: `max(0.6rem, ${pct(m.hi - m.lo)})`,
-                      ...d(i * 90),
-                    }}
-                  >
-                    {inside ? <span className="market-val is-in">{m.v}</span> : null}
-                  </span>
-                  {inside ? null : (
-                    <span className="market-val" style={{ left: `calc(${pct(m.hi)} + 0.5rem)` }}>
-                      {m.v}
-                    </span>
-                  )}
-                </div>
-                <span className="sr-only">{m.v}</span>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="market-axis" aria-hidden="true">
-          {[0, 5000, 10000, 15000, 20000, 25000, 30000].map((v) => (
-            <span key={v} style={{ left: pct(v) }}>
-              {v === 0 ? "₹0" : `₹${v / 1000}k`}
-            </span>
-          ))}
+          One mock bought alone: ₹399–₹999
+        </span>
+        <span className="faq-unit-pin" style={{ left: `${(GDPI_PER_ROUND / max) * 100}%` }}>
+          ₹{GDPI_PER_ROUND}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Quoted price + 18% GST against our all-in fee. */
+function VizGst() {
+  const base = 5999;
+  const gst = Math.round(base * 0.18);
+  const max = base + gst;
+  const w = (v: number) => `${(v / max) * 100}%`;
+  return (
+    <div className="grid gap-2.5" aria-hidden="true">
+      <div>
+        <p className="text-xs font-bold text-ink/75">A ₹5,999 package, quoted before GST</p>
+        <div className="faq-gst-row">
+          <span className="viz-bar faq-gst-base" style={{ width: w(base) }}>
+            ₹5,999
+          </span>
+          <span className="viz-bar faq-gst-tax" style={{ width: w(gst), ...d(300) }}>
+            +₹{gst.toLocaleString("en-IN")}
+          </span>
         </div>
-        <p className="market-legend" aria-hidden="true">
-          <span className="is-under">Costs less than ours</span>
-          <span className="is-over">Costs more than ours</span>
-          <span className="is-ours">Our fee, ₹4,999</span>
+        <p className="mt-1 text-right text-xs font-extrabold text-[#8a2a16]">
+          ₹{max.toLocaleString("en-IN")} at checkout
         </p>
-      </VizIn>
+      </div>
+      <div>
+        <p className="text-xs font-bold text-ink/75">GDPI Preparation</p>
+        <div className="faq-gst-row">
+          <span className="viz-bar faq-gst-ours" style={{ width: w(GDPI.fee), ...d(150) }}>
+            ₹4,999 · taxes in
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const COVERS = {
+  cols: ["AI app", "One mock", "This course"],
+  rows: [
+    { k: "Human panel", v: [false, true, true] },
+    { k: "Group discussion", v: [false, false, true] },
+    { k: "WAT marked by a teacher", v: [false, false, true] },
+    { k: "Questions from your own form", v: [false, true, true] },
+  ],
+};
+
+/** What each option covers, as a small tick matrix. */
+function VizCovers() {
+  return (
+    <table className="faq-covers w-full text-left text-xs" aria-hidden="true">
+      <thead>
+        <tr>
+          <th />
+          {COVERS.cols.map((c, i) => (
+            <th key={c} className={i === 2 ? "is-ours" : undefined}>
+              {c}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {COVERS.rows.map((r, ri) => (
+          <tr key={r.k}>
+            <th scope="row">{r.k}</th>
+            {r.v.map((on, ci) => (
+              <td key={ci}>
+                <span
+                  className={`viz-dot faq-tick ${on ? (ci === 2 ? "is-ours" : "is-on") : "is-off"}`}
+                  style={d(ri * 60 + ci * 40)}
+                >
+                  <Icon name={on ? "check" : "x-circle"} size={15} />
+                </span>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const PRICE_VIZ = { ladder: VizLadder, unit: VizUnit, gst: VizGst, covers: VizCovers } as const;
+
+/**
+ * Price guide, answer-first like the guide pages: a short answer, one chart,
+ * then the price questions with a small chart each. The questions are in the
+ * page's FAQPage JSON-LD (src/lib/seo.ts), so they are visible here in full.
+ */
+function PriceGuide() {
+  return (
+    <div className="mt-14 md:mt-20" id="price-guide">
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+        <div>
+          <span className="brut-tag">Price guide · checked {GDPI_MARKET_CHECKED}</span>
+          <h3 className="mt-4 text-3xl md:text-4xl font-extrabold leading-tight text-ink">
+            What GDPI prep costs <span className="g-text">in India</span>
+          </h3>
+          <p className="mt-2 text-ink/80">
+            Public prices from providers&apos; own pages. Bands, not brands.
+          </p>
+        </div>
+        <div className="price-answer">
+          <p className="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[#8a5300]">
+            Short answer
+          </p>
+          <p className="mt-1.5 font-medium leading-relaxed text-ink">
+            From ₹99 for an AI mock app to about ₹30,000 for premium one-to-one. Multi-mock MBA
+            packages run ₹5,999–₹17,999. GDPI Preparation is ₹4,999 with taxes, for 15 marked rounds
+            and 3 hours one-to-one.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-6">
+        <MarketChart />
+      </div>
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_17rem]">
+        <div>
+          <h4 className="font-display text-xl font-extrabold text-ink">Price questions</h4>
+          <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-start">
+            {GDPI_PRICE_FAQS.map((f, i) => {
+              const Viz = PRICE_VIZ[f.viz];
+              return (
+                <details
+                  key={f.q}
+                  id={faqAnchor(f.q)}
+                  className={`price-faq group pf-${f.viz}`}
+                  open={i < 2}
+                >
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
+                    <span className="flex items-start gap-2.5">
+                      <span className="price-faq-num" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <h5 className="font-display font-extrabold leading-snug text-ink">{f.q}</h5>
+                    </span>
+                    <Icon
+                      name="caret-right"
+                      size={16}
+                      className="mt-1 shrink-0 rotate-90 text-ink/60 transition group-open:-rotate-90"
+                    />
+                  </summary>
+                  <VizIn className="mt-3">
+                    <Viz />
+                  </VizIn>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/85">{f.a}</p>
+                </details>
+              );
+            })}
+          </div>
+        </div>
+        <nav aria-label="Related guides" className="price-guides">
+          <p className="font-display text-sm font-extrabold uppercase tracking-wider text-ink/75">
+            Read the guides
+          </p>
+          <ul className="mt-3 grid gap-2">
+            {PRICE_GUIDES.map((g) => (
+              <li key={g.to}>
+                <Link to={g.to} className="price-guide-link">
+                  <span className="price-guide-icon" aria-hidden="true">
+                    <Icon name={g.icon} size={16} />
+                  </span>
+                  <span className="min-w-0 flex-1">{g.label}</span>
+                  <Icon name="arrow-right" size={14} className="shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </div>
   );
 }
 
 /* --------------------------------------------------------------- fee */
 
+const FEE_LINE_STYLE: { icon: IconName; kind: ClassKind }[] = [
+  { icon: "shield", kind: "gd" },
+  { icon: "clipboard", kind: "wat" },
+  { icon: "book", kind: "pi" },
+  { icon: "video", kind: "mock" },
+  { icon: "calendar", kind: "private" },
+];
+
+const FEE_TILES = [
+  { v: "₹0", k: "admission fee", kind: "private" },
+  { v: `₹${GDPI.perClass}`, k: "≈ per live class", kind: "gd" },
+  { v: `₹${GDPI_PER_HOUR}`, k: "≈ per live hour", kind: "pi" },
+] as const;
+
 function Fee() {
   return (
-    <section className="section bg-white" id="fee">
+    <section className="section fee-wash" id="fee">
       <div className="container-x">
         <div className="grid lg:grid-cols-[1fr_1.05fr] gap-10 items-center">
           <div>
@@ -1577,48 +1833,64 @@ function Fee() {
               }
               sub="₹4,999 covers the whole month: 3 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes."
             />
-            <div className="grid grid-cols-2 gap-4 max-w-md">
-              <div className="g-private g-tile p-5">
-                <p className="brut-num text-5xl text-ink">₹0</p>
-                <p className="mt-1 text-sm font-bold text-ink">admission fee</p>
-              </div>
-              <div className="g-gd g-tile p-5">
-                <p className="brut-num text-5xl text-white">₹{GDPI.perClass}</p>
-                <p className="mt-1 text-sm font-bold text-white">≈ per live class</p>
-              </div>
-            </div>
+            <VizIn className="grid grid-cols-3 gap-3 max-w-lg">
+              {FEE_TILES.map((t, i) => {
+                const s = KIND_STYLE[t.kind];
+                return (
+                  <div
+                    key={t.k}
+                    className={`viz-pop brut-hover g-tile count-tile ${s.fill}`}
+                    style={d(i * 90)}
+                  >
+                    <p className={`brut-num text-3xl md:text-5xl ${s.text}`}>{t.v}</p>
+                    <p className={`mt-1 text-xs md:text-sm font-bold ${s.text}`}>{t.k}</p>
+                  </div>
+                );
+              })}
+            </VizIn>
             <PaymentTrust className="mt-6" />
           </div>
           <VizIn className="brut brut-sticker-r relative mx-auto w-full max-w-md overflow-hidden">
+            <div className="fee-slip-head g-pi">
+              <p className="inline-flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider text-white">
+                <Icon name="clipboard" size={16} /> Fee slip
+              </p>
+              <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold text-white">
+                1 month · 12 classes
+              </span>
+            </div>
             <div className="relative p-6 md:p-7">
-              <div className="flex items-center justify-between">
-                <p className="font-display font-extrabold text-ink uppercase tracking-wider text-sm">
-                  Fee slip
-                </p>
-                <span className="brut-tag">1 month</span>
-              </div>
-              <ul className="mt-4 divide-y divide-dashed divide-border border-y border-border">
-                {GDPI_FEE_LINES.map((l, i) => (
-                  <li
-                    key={l.k}
-                    className="viz-pop flex items-center justify-between gap-3 py-3"
-                    style={d(i * 90)}
-                  >
-                    <span className="text-sm font-semibold text-ink">{l.k}</span>
-                    <span
-                      className={`font-display font-extrabold ${l.v === "₹0" ? "rounded-full bg-brand-soft px-2.5 py-0.5 text-brand-deep" : "text-ink"}`}
+              <ul className="divide-y divide-dashed divide-border">
+                {GDPI_FEE_LINES.map((l, i) => {
+                  const st = FEE_LINE_STYLE[i] ?? FEE_LINE_STYLE[0];
+                  const s = KIND_STYLE[st.kind];
+                  const free = l.v === "₹0";
+                  return (
+                    <li
+                      key={l.k}
+                      className="viz-pop flex items-center justify-between gap-3 py-3"
+                      style={d(i * 90)}
                     >
-                      {l.v}
-                    </span>
-                  </li>
-                ))}
+                      <span className="flex items-center gap-3">
+                        <span className={`fee-line-icon ${s.fill} ${s.text}`} aria-hidden="true">
+                          <Icon name={st.icon} size={16} />
+                        </span>
+                        <span className="text-sm font-semibold text-ink">{l.k}</span>
+                      </span>
+                      <span className={`fee-val ${free ? "is-free" : "is-paid"}`}>
+                        {free ? "Free" : l.v}
+                        {free ? <span className="sr-only"> (₹0)</span> : null}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
-              <div className="mt-4 flex items-end justify-between">
+              <div className="fee-total g-private mt-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-ink/80">Total</p>
-                  <p className="text-xs text-ink/80">inclusive of taxes</p>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-ink">Total</p>
+                  <p className="text-xs font-semibold text-ink/85">inclusive of taxes</p>
                 </div>
-                <p className="brut-num text-6xl g-text">₹4,999</p>
+                <p className="brut-num text-5xl md:text-6xl text-ink">₹4,999</p>
               </div>
               <div className="mt-5" data-cta-location="fee">
                 <WaButton
@@ -1634,7 +1906,7 @@ function Fee() {
             </div>
           </VizIn>
         </div>
-        <MarketCheck />
+        <PriceGuide />
       </div>
     </section>
   );
@@ -1642,10 +1914,12 @@ function Fee() {
 
 /* ------------------------------------------------------- take-home kit */
 
+/** Colour per kit item, by topic: GD green, WAT violet, interview blue. */
+const KIT_KIND: ClassKind[] = ["mock", "private", "pi", "gd", "wat", "mock", "pi", "private"];
+
 function Kit() {
-  const chips = ["g-private", "g-gd", "g-pi", "g-wat", "g-mock", "g-gd", "g-pi", "g-private"];
   return (
-    <section className="section bg-paper" id="kit">
+    <section className="section kit-wash" id="kit">
       <div className="container-x">
         <BoldHeader
           tag="What you walk out with"
@@ -1657,11 +1931,19 @@ function Kit() {
         />
         <VizIn as="ul" className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {GDPI_KIT.map((k, i) => {
-            const dark = !["g-private", "g-mock"].includes(chips[i]);
+            const kind = KIT_KIND[i] ?? "gd";
+            const s = KIND_STYLE[kind];
             return (
-              <li key={k.t} className="viz-pop brut brut-hover p-5 md:p-6" style={d(i * 70)}>
+              <li
+                key={k.t}
+                className={`viz-pop brut-hover kit-card tint-${kind} p-5 md:p-6`}
+                style={d(i * 70)}
+              >
+                <span aria-hidden="true" className="kit-num">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-[0_12px_24px_-12px_rgba(20,33,61,.6)] ${chips[i]} ${dark ? "text-white" : "text-ink"}`}
+                  className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-[0_12px_24px_-12px_rgba(20,33,61,.6)] ${s.fill} ${s.text}`}
                 >
                   <Icon name={k.icon} size={24} />
                 </span>
@@ -1869,7 +2151,6 @@ function FinalCta() {
 }
 
 export function GdpiPage() {
-  const faqs = PAGES[GDPI.path]?.faqs ?? [];
   return (
     <Layout waMessage={GDPI.waMessage}>
       <div className="gdpi">
@@ -1888,7 +2169,7 @@ export function GdpiPage() {
         <Syllabus />
         <Fit />
         <FaqSection
-          faqs={faqs}
+          faqs={GDPI_FAQS}
           title="GDPI Preparation: Questions & Answers"
           waMessage={GDPI.waMessage}
           className="section bg-white"

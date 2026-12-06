@@ -479,12 +479,44 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
     a: "About 4 weeks before your interview date, or as soon as your shortlist arrives. For the 2027 MBA cycle, CAT results are expected in early January with most IIM WAT-PI rounds from February to April; SNAP results are expected on 12 January. SBI PO Phase III runs from December. If your panel is sooner than 4 weeks, message us on WhatsApp before you pay and we will tell you honestly what fits.",
   },
   {
-    q: "How does ₹4,999 compare with other GDPI programmes?",
-    a: "Public prices checked in December 2026: a single mock interview costs about ₹399–₹999, MBA mock-count packages about ₹5,999–₹17,999 (some plus GST), and fully one-to-one programmes up to about ₹30,000. Ours is ₹4,999 inclusive of taxes for 16.5 live hours, 3 of them one-to-one, in a batch of 6–8.",
-  },
-  {
     q: "Can you guarantee a call, a seat or a job?",
     a: "No. We rehearse the group discussion, the written test and the interview with you. The result depends on your scores, your profile and the panel. Nobody honest can promise a seat.",
+  },
+];
+
+/** ₹4,999 ÷ 16.5 live hours, and ÷ the 15 marked rounds in GDPI_COUNTS. */
+export const GDPI_PER_HOUR = 303;
+export const GDPI_PER_ROUND = 333;
+
+/**
+ * Price questions, answered beside the market chart (each with its own small
+ * chart). They join GDPI_FAQS in the page's FAQPage JSON-LD; the FAQ list at
+ * the foot of the page shows GDPI_FAQS only, so nothing appears twice.
+ */
+export const GDPI_PRICE_FAQS: {
+  q: string;
+  a: string;
+  viz: "ladder" | "unit" | "gst" | "covers";
+}[] = [
+  {
+    viz: "ladder",
+    q: "How much does a GDPI course cost in India?",
+    a: "Public prices checked on 6 December 2026: AI mock-interview apps ₹99–₹299, a single mock PI ₹399–₹999, bank PO interview programmes ₹2,600–₹3,500, MBA mock-count packages ₹5,999–₹17,999 (some plus GST), RBI Grade B interview programmes ₹10,000–₹13,500, and premium one-to-one programmes ₹19,999–₹30,000. GDPI Preparation is ₹4,999 inclusive of taxes: below every multi-mock MBA package, above a single session.",
+  },
+  {
+    viz: "unit",
+    q: "What does ₹4,999 work out to per class, per hour and per mock round?",
+    a: "About ₹417 per live class (12 classes), ₹303 per live hour (16.5 hours) and ₹333 per marked round (4 mock interviews, 3 WATs, 5 group rounds and 3 extempores). A single mock interview bought on its own costs ₹399–₹999.",
+  },
+  {
+    viz: "gst",
+    q: "Do GDPI course prices include GST?",
+    a: "Not always. Several packages are quoted before 18% GST, so a ₹5,999 package costs ₹7,079 at checkout. ₹4,999 for GDPI Preparation already includes taxes, with no admission or registration fee on top.",
+  },
+  {
+    viz: "covers",
+    q: "Is an AI mock-interview app enough for GDPI preparation?",
+    a: "It helps you rehearse answers, but it has no human panel, no group discussion and no teacher marking your WAT. Use one between classes for extra practice; use a live course or a human mock to practise the panel itself.",
   },
 ];
 
