@@ -1504,8 +1504,6 @@ const MARKET_SHORT: Record<string, string> = {
   "Premium and one-to-one programmes": "Premium 1:1",
 };
 
-const GUIDE_FILL = ["g-gd", "g-wat", "g-mock", "g-private", "g-pi"] as const;
-
 const PRICE_GUIDES = [
   {
     to: "/english-for-bank-po-interview",
@@ -1644,23 +1642,20 @@ function VizLadder() {
 
 /** Per-unit price tiles, and our per-round price against one bought mock. */
 function VizUnit() {
+  // Calm: two pale brand tiles; the per-round price in sunshine, matching its pin below.
   const tiles = [
-    { v: GDPI.perClass, k: "per live class", fill: "g-gd", text: "text-white" },
-    { v: GDPI_PER_HOUR, k: "per live hour", fill: "g-pi", text: "text-white" },
-    { v: GDPI_PER_ROUND, k: "per marked round", fill: "g-wat", text: "text-white" },
+    { v: GDPI.perClass, k: "per live class", tone: "unit-tile" },
+    { v: GDPI_PER_HOUR, k: "per live hour", tone: "unit-tile" },
+    { v: GDPI_PER_ROUND, k: "per marked round", tone: "unit-tile is-key" },
   ];
   const max = 1000;
   return (
     <div aria-hidden="true">
       <div className="grid grid-cols-3 gap-2">
         {tiles.map((t, i) => (
-          <div
-            key={t.k}
-            className={`viz-pop rounded-2xl p-3 ${t.fill} ${t.text}`}
-            style={d(i * 80)}
-          >
-            <p className="brut-num text-2xl">₹{t.v}</p>
-            <p className="text-xs font-bold leading-tight">{t.k}</p>
+          <div key={t.k} className={`viz-pop ${t.tone}`} style={d(i * 80)}>
+            <p className="unit-num brut-num text-2xl">₹{t.v}</p>
+            <p className="unit-k text-xs font-bold leading-tight">{t.k}</p>
           </div>
         ))}
       </div>
@@ -1758,14 +1753,6 @@ function VizCovers() {
   );
 }
 
-/** Header colour per price question: the same shaded fills as the class map. */
-const PF_FILL = {
-  ladder: KIND_STYLE.private,
-  unit: KIND_STYLE.gd,
-  gst: KIND_STYLE.mock,
-  covers: KIND_STYLE.wat,
-} as const;
-
 const PRICE_VIZ = { ladder: VizLadder, unit: VizUnit, gst: VizGst, covers: VizCovers } as const;
 
 /**
@@ -1822,23 +1809,17 @@ function PriceGuide() {
               const Viz = PRICE_VIZ[f.viz];
               return (
                 <details key={f.q} id={faqAnchor(f.q)} className="price-faq group" open={i < 2}>
-                  <summary
-                    className={`price-faq-head ${PF_FILL[f.viz].fill} ${PF_FILL[f.viz].text} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25`}
-                  >
+                  <summary className="price-faq-head focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
                     <span className="flex items-start gap-2.5">
                       <span className="price-faq-num" aria-hidden="true">
                         {i + 1}
                       </span>
-                      <h5
-                        className={`font-display font-extrabold leading-snug ${PF_FILL[f.viz].text}`}
-                      >
-                        {f.q}
-                      </h5>
+                      <h5 className="font-display font-extrabold leading-snug text-ink">{f.q}</h5>
                     </span>
                     <Icon
                       name="caret-right"
                       size={16}
-                      className="mt-1 shrink-0 rotate-90 transition group-open:-rotate-90"
+                      className="mt-1 shrink-0 rotate-90 text-brand-deep transition group-open:-rotate-90"
                     />
                   </summary>
                   <div className="p-4 pt-3">
@@ -1852,19 +1833,16 @@ function PriceGuide() {
             })}
           </div>
         </div>
-        <nav aria-label="Related guides" className="price-guides g-pi g-tile">
+        <nav aria-label="Related guides" className="price-guides g-gd g-tile">
           <p className="inline-flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider text-white">
             <Icon name="book" size={16} />
             Read the guides
           </p>
           <ul className="mt-3 grid gap-2">
-            {PRICE_GUIDES.map((g, gi) => (
+            {PRICE_GUIDES.map((g) => (
               <li key={g.to}>
                 <Link to={g.to} className="price-guide-link">
-                  <span
-                    className={`price-guide-icon ${GUIDE_FILL[gi % GUIDE_FILL.length]}`}
-                    aria-hidden="true"
-                  >
+                  <span className="price-guide-icon" aria-hidden="true">
                     <Icon name={g.icon} size={16} />
                   </span>
                   <span className="min-w-0 flex-1">{g.label}</span>
