@@ -2416,6 +2416,118 @@ main h1 {
       rgba(232, 115, 91, 0.35) 100%
     );
   }
+  /* Class map on phones: each week is a swipe strip (scroll-snap). */
+  @media (max-width: 767.98px) {
+    .gdpi .week-swipe {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      /* Room for the tiles' glow so the scroller doesn't clip it to a box. */
+      margin: -1.5rem -1.25rem -2rem;
+      padding: 1.5rem 1.25rem 2.5rem;
+      scroll-padding-inline: 1.25rem;
+    }
+    .gdpi .week-swipe::-webkit-scrollbar {
+      display: none;
+    }
+    .gdpi .week-classes {
+      display: contents;
+    }
+    .gdpi .week-swipe > [data-slide],
+    .gdpi .week-classes > [data-slide] {
+      flex: 0 0 80%;
+      min-height: 13.5rem;
+      scroll-snap-align: start;
+    }
+    .gdpi .week-swipe [data-slide]:not([data-on]) {
+      scale: 0.93;
+      opacity: 0.72;
+      filter: saturate(0.85);
+    }
+    .gdpi .swipe-next {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      animation: swipe-nudge 1.6s ease-in-out infinite;
+    }
+    .gdpi .swipe-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: var(--g-glow);
+    }
+    .gdpi .swipe-hint svg {
+      animation: swipe-nudge 1.6s ease-in-out infinite;
+    }
+    .gdpi .swipe-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 999px;
+      background: rgba(20, 33, 61, 0.2);
+      transition:
+        width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        background 0.35s ease;
+    }
+    .gdpi .swipe-dot[aria-current] {
+      width: 1.6rem;
+      background: var(--g-frame);
+    }
+    /* Larger hit area without changing the dot's look. */
+    .gdpi .swipe-dot {
+      position: relative;
+    }
+    .gdpi .swipe-dot::after {
+      content: "";
+      position: absolute;
+      inset: -0.6rem -0.25rem;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 767.98px) {
+    .gdpi .week-swipe {
+      margin-inline: -1.75rem;
+      padding-inline: 1.75rem;
+      scroll-padding-inline: 1.75rem;
+    }
+    .gdpi .week-swipe > [data-slide],
+    .gdpi .week-classes > [data-slide] {
+      flex-basis: 46%;
+    }
+  }
+  @keyframes swipe-nudge {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 5px 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gdpi .swipe-next,
+    .gdpi .swipe-hint svg {
+      animation: none;
+    }
+    .gdpi .week-swipe [data-slide] {
+      transition: none;
+    }
+  }
   .gdpi .brut-band .brut {
     box-shadow:
       0 40px 80px -40px rgba(0, 0, 0, 0.7),
@@ -2462,5 +2574,17 @@ main h1 {
     .gdpi {
       --g-line: 2.5px;
     }
+  }
+}
+
+/* GDPI swipe slides: unlayered so it outranks the .viz-pop entrance
+   transition, which would otherwise drop the scale/filter easing. */
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  html.js .gdpi .week-swipe [data-slide] {
+    transition:
+      opacity 0.45s ease,
+      transform 0.6s var(--ease-pro) var(--d, 0ms),
+      scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.45s ease;
   }
 }

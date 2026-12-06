@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Layout } from "@/components/Layout";
 import { Icon, type IconName } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
@@ -349,6 +349,149 @@ function Legend() {
   );
 }
 
+type Week = (typeof GDPI_WEEKS)[number];
+
+/**
+ * One week of the map. Desktop: label tile + 3 class tiles in a grid.
+ * Mobile: one swipeable strip (scroll-snap) — the week card, then its three
+ * classes — with dots that follow the swipe. The slide in view sits at full
+ * size; its neighbours shrink back a little. CSS: .week-swipe in styles.css.
+ */
+function WeekRow({ week: w, wi }: { week: Week; wi: number }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const slides = w.classes.length + 1;
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const first = el.children[0] as HTMLElement | undefined;
+        if (!first) return;
+        const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
+        setActive(Math.max(0, Math.min(slides - 1, Math.round(el.scrollLeft / step))));
+      });
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [slides]);
+
+  const go = (i: number) => {
+    const el = track.current;
+    const target = el?.querySelectorAll<HTMLElement>("[data-slide]")[i];
+    if (!el || !target) return;
+    el.scrollTo({
+      left: target.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft),
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <div>
+      <div
+        ref={track}
+        className="week-swipe md:grid md:grid-cols-[13rem_1fr] gap-3 md:gap-4 items-stretch"
+        role="group"
+        aria-label={`Week ${w.week}: ${w.name}`}
+      >
+        <div
+          data-slide
+          data-on={active === 0 || undefined}
+          className="viz-pop g-tile g-photo relative flex min-h-[8.5rem] flex-col justify-between gap-2 overflow-hidden p-5 md:p-4"
+          style={d(wi * 140)}
+        >
+          <SmartImage src={WEEK_PHOTO[wi]} alt="" fill sizes="(min-width: 768px) 13rem, 80vw" />
+          <span aria-hidden="true" className={`absolute inset-0 veil-w${w.week}`} />
+          <div className="relative">
+            <p className="brut-num text-4xl md:text-[2.15rem] text-white whitespace-nowrap">
+              Week {w.week}
+            </p>
+            <p className="mt-1.5 font-display text-lg md:text-base font-extrabold text-white leading-tight">
+              {w.name}
+            </p>
+          </div>
+          <p className="relative text-xs font-bold uppercase tracking-wider text-white">
+            {w.format}
+          </p>
+          <span className="swipe-next md:hidden" aria-hidden="true">
+            <Icon name="arrow-right" size={16} />
+          </span>
+        </div>
+        <ol className="week-classes md:grid md:grid-cols-3 gap-3 md:gap-4">
+          {w.classes.map((c, ci) => {
+            const s = KIND_STYLE[c.kind];
+            return (
+              <li
+                key={c.n}
+                data-slide
+                data-on={active === ci + 1 || undefined}
+                className={`viz-pop g-tile brut-hover relative flex flex-col overflow-hidden p-5 ${s.fill}`}
+                style={d(wi * 140 + (ci + 1) * 80)}
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-6 -bottom-8 brut-num text-[7rem] opacity-[0.14] text-white"
+                >
+                  {String(c.n).padStart(2, "0")}
+                </span>
+                <div className="relative flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+                    <Icon name={s.icon} size={13} />
+                    {CLASS_KIND[c.kind].short}
+                  </span>
+                  <span className={`brut-num text-3xl ${s.text}`}>
+                    {String(c.n).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3
+                  className={`relative mt-3 text-lg md:text-xl font-display font-extrabold leading-snug ${s.text}`}
+                >
+                  {c.title}
+                </h3>
+                <p className={`relative mt-1 text-sm font-semibold ${s.sub}`}>{c.line}</p>
+                <p
+                  className={`relative mt-auto pt-4 text-xs font-bold uppercase tracking-wider ${s.text}`}
+                >
+                  {c.kind === "private" ? "60 min · just you" : "90 min · 6–8 learners"}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-3 md:hidden">
+        <p className="text-xs font-bold uppercase tracking-wider text-ink/70" aria-live="polite">
+          {active === 0
+            ? `Week ${w.week}`
+            : `Class ${String(w.classes[active - 1].n).padStart(2, "0")}`}
+          <span className="text-ink/50">
+            {" "}
+            · {active + 1}/{slides}
+          </span>
+        </p>
+        <div className="flex items-center gap-1.5">
+          {Array.from({ length: slides }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={i === 0 ? `Week ${w.week} overview` : `Class ${w.classes[i - 1].n}`}
+              aria-current={active === i || undefined}
+              className="swipe-dot"
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ClassMap() {
   return (
     <section className="section brut-wash" id="map">
@@ -363,73 +506,12 @@ function ClassMap() {
           sub="Every class has one job. Week 1 is yours alone; weeks 2–4 are the panel room."
         />
         <Legend />
-        <VizIn className="mt-6 space-y-4">
+        <p className="swipe-hint mt-5 md:hidden" aria-hidden="true">
+          <Icon name="arrow-right" size={14} /> Swipe each week
+        </p>
+        <VizIn className="mt-4 md:mt-6 space-y-6 md:space-y-4">
           {GDPI_WEEKS.map((w, wi) => (
-            <div
-              key={w.week}
-              className="grid md:grid-cols-[13rem_1fr] gap-3 md:gap-4 items-stretch"
-            >
-              <div
-                className="viz-pop g-tile g-photo relative flex min-h-[8.5rem] md:flex-col justify-between gap-2 overflow-hidden p-4"
-                style={d(wi * 140)}
-              >
-                <SmartImage
-                  src={WEEK_PHOTO[wi]}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 13rem, 100vw"
-                />
-                <span aria-hidden="true" className={`absolute inset-0 veil-w${w.week}`} />
-                <div className="relative">
-                  <p className="brut-num text-5xl text-white">W{w.week}</p>
-                  <p className="mt-1 font-display font-extrabold text-white leading-tight">
-                    {w.name}
-                  </p>
-                </div>
-                <p className="relative text-xs font-bold uppercase tracking-wider text-white self-end md:self-start">
-                  {w.format}
-                </p>
-              </div>
-              <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
-                {w.classes.map((c, ci) => {
-                  const s = KIND_STYLE[c.kind];
-                  return (
-                    <li
-                      key={c.n}
-                      className={`viz-pop g-tile brut-hover relative flex flex-col overflow-hidden p-5 ${s.fill}`}
-                      style={d(wi * 140 + (ci + 1) * 80)}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -right-6 -bottom-8 brut-num text-[7rem] opacity-[0.14] text-white"
-                      >
-                        {String(c.n).padStart(2, "0")}
-                      </span>
-                      <div className="relative flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
-                          <Icon name={s.icon} size={13} />
-                          {CLASS_KIND[c.kind].short}
-                        </span>
-                        <span className={`brut-num text-3xl ${s.text}`}>
-                          {String(c.n).padStart(2, "0")}
-                        </span>
-                      </div>
-                      <h3
-                        className={`relative mt-3 text-lg md:text-xl font-display font-extrabold leading-snug ${s.text}`}
-                      >
-                        {c.title}
-                      </h3>
-                      <p className={`relative mt-1 text-sm font-semibold ${s.sub}`}>{c.line}</p>
-                      <p
-                        className={`relative mt-auto pt-4 text-xs font-bold uppercase tracking-wider ${s.text}`}
-                      >
-                        {c.kind === "private" ? "60 min · just you" : "90 min · 6–8 learners"}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
+            <WeekRow key={w.week} week={w} wi={wi} />
           ))}
         </VizIn>
       </div>
