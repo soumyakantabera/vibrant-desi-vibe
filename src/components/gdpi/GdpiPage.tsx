@@ -40,12 +40,12 @@ import {
  * /course-gdpi-preparation
  *
  * The site's own theme, pushed harder: deep-teal photo hero, gradient-framed
- * cards (brand → teal → indigo), glow shadows, gradient tiles and big display
+ * cards (brand → teal → indigo), soft shadows, gradient tiles and big display
  * numerals. CSS: "GDPI: bold layer" in styles.css, scoped to .gdpi.
  *
  * One gradient per class type, used the same way in every infographic:
  *   private 1:1 = sunshine · GD = brand green · PI = indigo
- *   WAT / current affairs = violet · full mock = coral
+ *   WAT / current affairs = saffron · full mock = coral
  */
 
 const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; icon: IconName }> = {
@@ -109,7 +109,7 @@ function PassCard() {
     { k: "Live classes", v: "12 · 3 a week", dot: "bg-teal" },
     { k: "Week 1", v: "3 × private 1:1", dot: "bg-sunshine" },
     { k: "Weeks 2–4", v: "9 × group GDPI", dot: "bg-indigo-pop" },
-    { k: "Batch", v: "6–8 learners", dot: "bg-tile-violet" },
+    { k: "Batch", v: "6–8 learners", dot: "bg-coral" },
   ];
   return (
     <VizIn eager className="brut relative overflow-hidden" aria-label="Course at a glance">
@@ -340,15 +340,17 @@ function BoldHeader({
   invert?: boolean;
 }) {
   return (
-    <div className="mb-8 md:mb-12 max-w-3xl">
+    <div className="mb-8 md:mb-12 max-w-4xl">
       <span className={`brut-tag ${invert ? "brut-tag-glass" : ""}`}>{tag}</span>
       <h2
-        className={`mt-4 text-4xl md:text-[3.4rem] font-extrabold leading-[1.02] ${invert ? "text-white" : "text-ink"}`}
+        className={`mt-4 text-[2.6rem] sm:text-5xl md:text-[4.25rem] lg:text-[4.75rem] font-extrabold leading-[0.98] tracking-[-0.02em] ${invert ? "text-white" : "text-ink"}`}
       >
         {title}
       </h2>
       {sub && (
-        <p className={`mt-4 text-base md:text-lg ${invert ? "text-white/90" : "text-ink/85"}`}>
+        <p
+          className={`mt-5 max-w-3xl text-lg md:text-xl leading-relaxed ${invert ? "text-white/90" : "text-ink/85"}`}
+        >
           {sub}
         </p>
       )}
@@ -659,8 +661,8 @@ function MapObjects() {
         <defs>
           <linearGradient id="obj-g1" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#04815b" />
-            <stop offset="0.5" stopColor="#2f5bea" />
-            <stop offset="1" stopColor="#7a5af0" />
+            <stop offset="0.5" stopColor="#0b7f73" />
+            <stop offset="1" stopColor="#2f5bea" />
           </linearGradient>
           <linearGradient id="obj-g2" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#ffd166" />
@@ -752,8 +754,8 @@ function GradDefs() {
       </linearGradient>
       <linearGradient id="gd-ring" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor="#04815b" />
-        <stop offset="0.5" stopColor="#2f5bea" />
-        <stop offset="1" stopColor="#7a5af0" />
+        <stop offset="0.5" stopColor="#0b7f73" />
+        <stop offset="1" stopColor="#2f5bea" />
       </linearGradient>
     </defs>
   );
@@ -797,7 +799,7 @@ function RoundTable() {
             cy={s.y}
             r={18}
             fill={s.filled ? "url(#gd-seat)" : "#ffffff"}
-            stroke={s.filled ? "#ffffff" : "#7a5af0"}
+            stroke={s.filled ? "#ffffff" : "#04815b"}
             strokeWidth={s.filled ? 3 : 2.5}
             strokeDasharray={s.filled ? undefined : "5 4"}
           />
@@ -807,7 +809,7 @@ function RoundTable() {
             textAnchor="middle"
             fontSize="14"
             fontWeight="800"
-            fill={s.filled ? "#ffffff" : "#5f3fdc"}
+            fill={s.filled ? "#ffffff" : "#035e43"}
             fontFamily="var(--font-display)"
           >
             {s.filled ? i + 1 : "+"}
@@ -1549,10 +1551,10 @@ function MarketChart() {
       >
         <li className="market-row market-ours">
           <div className="market-label">
-            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-tile-saffron">
+            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-[#8a4a00]">
               <Icon name="star" size={13} filled /> This course
             </span>
-            <span className="text-xs font-semibold text-tile-saffron/80">taxes included</span>
+            <span className="text-xs font-semibold text-[#8a4a00]">taxes included</span>
           </div>
           <div className="market-track" aria-hidden="true">
             <span className="market-pin" style={{ left: pct(fee) }}>
@@ -1777,7 +1779,7 @@ function PriceGuide() {
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-end">
         <div>
           <span className="brut-tag">Price guide · checked {GDPI_MARKET_CHECKED}</span>
-          <h3 className="mt-4 text-3xl md:text-4xl font-extrabold leading-tight text-ink">
+          <h3 className="mt-4 text-4xl md:text-5xl font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
             What GDPI prep costs <span className="g-text">in India</span>
           </h3>
           <p className="mt-2 text-ink/80">
@@ -1812,7 +1814,9 @@ function PriceGuide() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_17rem]">
         <div>
-          <h4 className="font-display text-xl font-extrabold text-ink">Price questions</h4>
+          <h4 className="font-display text-2xl md:text-3xl font-extrabold text-ink">
+            Price questions
+          </h4>
           <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-start">
             {GDPI_PRICE_FAQS.map((f, i) => {
               const Viz = PRICE_VIZ[f.viz];
@@ -1996,7 +2000,7 @@ function Fee() {
 
 /* ------------------------------------------------------- take-home kit */
 
-/** Colour per kit item, by topic: GD green, WAT violet, interview blue. */
+/** Colour per kit item, by topic: GD green, WAT saffron, interview blue. */
 const KIT_KIND: ClassKind[] = ["mock", "private", "pi", "gd", "wat", "mock", "pi", "private"];
 
 function Kit() {
@@ -2222,7 +2226,7 @@ function FinalCta() {
       <div className="container-x grid lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
         <div>
           <span className="brut-tag brut-tag-glass">Seats are 6–8 per batch</span>
-          <h2 className="mt-4 text-4xl md:text-6xl font-extrabold text-white leading-[1]">
+          <h2 className="mt-4 text-[2.6rem] sm:text-5xl md:text-[4.25rem] lg:text-[4.75rem] font-extrabold text-white leading-[0.98] tracking-[-0.02em]">
             Rehearse the panel <span className="g-text-warm">before</span> it's real.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-white/90">
