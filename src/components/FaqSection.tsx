@@ -27,6 +27,8 @@ export function FaqSection({
   className = "section bg-cream",
   callout = false,
   peek = false,
+  cta,
+  promise = TEACHER_PROMISE,
 }: {
   faqs: Faq[];
   eyebrow?: string;
@@ -41,6 +43,10 @@ export function FaqSection({
    * with a "Read the answer" button. Desktop keeps the plain list.
    */
   peek?: boolean;
+  /** Buttons in place of the default WhatsApp chat button. */
+  cta?: ReactNode;
+  /** Line under the buttons; defaults to the site-wide teacher promise. */
+  promise?: string;
 }) {
   const phone = usePhone();
   if (!faqs.length) return null;
@@ -85,7 +91,7 @@ export function FaqSection({
               Still have a question?
             </p>
             <p className="mt-1 text-sm leading-relaxed text-ink/80">
-              <FeeText text={TEACHER_PROMISE} />
+              <FeeText text={promise} />
             </p>
             <WaButton message={waMessage} variant="wa" size="lg" className="btn-chunky mt-4 w-full">
               Chat on WhatsApp
@@ -93,11 +99,13 @@ export function FaqSection({
           </div>
         ) : (
           <div className="mt-8 text-center" data-cta-location="faq">
-            <WaButton message={waMessage} variant="wa" size="lg">
-              Chat on WhatsApp
-            </WaButton>
+            {cta ?? (
+              <WaButton message={waMessage} variant="wa" size="lg">
+                Chat on WhatsApp
+              </WaButton>
+            )}
             <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">
-              <FeeText text={TEACHER_PROMISE} />
+              <FeeText text={promise} />
             </p>
           </div>
         )}

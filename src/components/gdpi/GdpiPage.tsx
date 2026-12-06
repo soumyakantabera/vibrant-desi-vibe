@@ -16,7 +16,7 @@ import { SmartImage } from "@/components/SmartImage";
 import { CountUp, VizIn } from "@/components/viz/Viz";
 import { IMG } from "@/lib/images";
 import { faqAnchor } from "@/lib/anchors";
-import { CHAT_CTA, DEMO_CTA, WHATSAPP_DISPLAY, waLink } from "@/lib/whatsapp";
+import { DEMO_CTA, WHATSAPP_DISPLAY, waLink } from "@/lib/whatsapp";
 import {
   CLASS_KIND,
   GDPI,
@@ -182,6 +182,30 @@ function PassCard() {
   );
 }
 
+/**
+ * The page's paired buttons: ask for the full curriculum on WhatsApp, then
+ * book the free consultation. Replaces a generic "Chat on WhatsApp".
+ */
+function CurriculumCtas({ block = false }: { block?: boolean }) {
+  const w = block ? "w-full" : "";
+  return (
+    <>
+      <WaButton
+        message={GDPI.waCurriculum}
+        variant="wa"
+        size="lg"
+        className={w}
+        goal="gdpi_curriculum"
+      >
+        {GDPI.curriculumCta}
+      </WaButton>
+      <WaButton message={GDPI.waMessage} variant="sun" size="lg" className={w}>
+        {DEMO_CTA}
+      </WaButton>
+    </>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero-teal relative overflow-hidden" id="overview">
@@ -236,12 +260,7 @@ function Hero() {
             ))}
           </ul>
           <div className="mt-7 flex flex-wrap gap-3" data-cta-location="hero">
-            <WaButton message={GDPI.waSeat} variant="wa" size="lg" goal="gdpi_seat">
-              {CHAT_CTA}
-            </WaButton>
-            <WaButton message={GDPI.waMessage} variant="sun" size="lg">
-              {DEMO_CTA}
-            </WaButton>
+            <CurriculumCtas />
           </div>
           <p className="mt-3 text-sm text-white/90">
             Or WhatsApp{" "}
@@ -2355,18 +2374,7 @@ function FinalCta() {
             interview.
           </p>
           <div className="mt-4 flex flex-col gap-3">
-            <WaButton
-              message={GDPI.waSeat}
-              variant="wa"
-              size="lg"
-              className="w-full"
-              goal="gdpi_seat"
-            >
-              {CHAT_CTA}
-            </WaButton>
-            <WaButton message={GDPI.waMessage} variant="sun" size="lg" className="w-full">
-              {DEMO_CTA}
-            </WaButton>
+            <CurriculumCtas block />
           </div>
         </div>
       </div>
@@ -2376,7 +2384,10 @@ function FinalCta() {
 
 export function GdpiPage() {
   return (
-    <Layout waMessage={GDPI.waMessage}>
+    <Layout
+      waMessage={GDPI.waMessage}
+      fabChat={{ label: "Full curriculum", message: GDPI.waCurriculum, goal: "gdpi_curriculum" }}
+    >
       <div className="gdpi">
         <Hero />
         <Marquee />
@@ -2398,6 +2409,12 @@ export function GdpiPage() {
           waMessage={GDPI.waMessage}
           className="section bg-white"
           peek
+          promise={GDPI.promise}
+          cta={
+            <div className="flex flex-wrap justify-center gap-3">
+              <CurriculumCtas />
+            </div>
+          }
         />
         <FinalCta />
       </div>

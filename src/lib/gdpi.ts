@@ -25,6 +25,11 @@ export const GDPI = {
   liveHours: 16.5,
   waMessage: "Hi, I want a free consultation for the 1-month GDPI Preparation course (₹4,999).",
   waSeat: "Hi, I want to book a seat in the next GDPI Preparation batch (₹4,999, 1 month).",
+  waCurriculum:
+    "Hi, please send me the full GDPI Preparation curriculum: all 12 classes, week by week.",
+  curriculumCta: "Get the full curriculum",
+  promise:
+    "1 month, ₹4,999 inclusive of taxes. A teacher replies on WhatsApp within 24 hours. No sales calls.",
 } as const;
 
 export type ClassKind = "private" | "gd" | "pi" | "wat" | "mock";

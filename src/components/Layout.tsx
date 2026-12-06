@@ -6,7 +6,7 @@ import { OpenAnchor } from "@/components/OpenAnchor";
 import type { ReactNode } from "react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
-import { WhatsAppFab } from "./WhatsAppFab";
+import { WhatsAppFab, type FabChat } from "./WhatsAppFab";
 import { ConsultOffer } from "./ConsultOffer";
 import { CookieNote } from "./CookieNote";
 import { CONSULTATION } from "@/lib/consultation";
@@ -15,10 +15,13 @@ export function Layout({
   children,
   waMessage,
   footerImage,
+  fabChat,
 }: {
   children: ReactNode;
   waMessage?: string;
   footerImage?: string;
+  /** Replaces the phone bar's generic chat button (and keeps the consultation). */
+  fabChat?: FabChat;
 }) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -37,7 +40,7 @@ export function Layout({
       <OpenAnchor />
       <ConsultOffer message={waMessage} />
       <Footer image={footerImage} />
-      <WhatsAppFab message={waMessage} />
+      <WhatsAppFab message={waMessage} chat={fabChat} />
       <AiArrival />
       <WaSourceTag />
       <CookieNote />

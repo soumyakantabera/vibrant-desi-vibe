@@ -104,8 +104,8 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
           <Link to="/course-gdpi-preparation" className="gold-cta">
             See the 12-class map <Icon name="arrow-right" size={16} />
           </Link>
-          <WaButton message={GDPI.waMessage} variant="wa" goal={goal}>
-            Ask on WhatsApp
+          <WaButton message={GDPI.waCurriculum} variant="wa" goal={goal}>
+            {GDPI.curriculumCta}
           </WaButton>
         </div>
       </div>
