@@ -3038,6 +3038,21 @@ main h1 {
   .gdpi .count-tile:hover .count-ghost {
     transform: rotate(-4deg) scale(1.08);
   }
+  .gdpi .count-tile.g-photo .img-frame-fill {
+    z-index: -2;
+  }
+  .gdpi .veil-count {
+    background: linear-gradient(
+      to top,
+      rgba(2, 52, 40, 0.95) 0%,
+      rgba(3, 94, 67, 0.78) 55%,
+      rgba(11, 127, 115, 0.4) 100%
+    );
+  }
+  .gdpi .count-tile.g-photo .text-white,
+  .gdpi .count-tile.g-photo .text-white\/90 {
+    text-shadow: 0 1px 3px rgba(2, 30, 24, 0.5);
+  }
   .gdpi .count-icon {
     display: inline-grid;
     place-items: center;
@@ -3121,6 +3136,26 @@ main h1 {
     border-top: 1px solid var(--g-accent-line);
     border-bottom: 1px solid var(--g-accent-line);
   }
+  .gdpi .round-band {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 4.25rem;
+    padding: 0.75rem 1.25rem;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .gdpi .round-band .img-frame-fill {
+    z-index: -2;
+  }
+  .gdpi .round-band > span[class*="veil-"] {
+    z-index: -1;
+  }
   .gdpi .round-group-m {
     border: 0;
     border-radius: 999px;
@@ -3128,8 +3163,8 @@ main h1 {
     justify-self: start;
   }
   .gdpi .round-group-mba {
-    --g-accent: var(--indigo-pop);
-    --g-accent-soft: var(--slate-soft);
+    --g-accent: var(--plum);
+    --g-accent-soft: var(--plum-soft);
     --g-accent-line: rgba(61, 107, 242, 0.2);
   }
   .gdpi .round-group-govt {
@@ -3442,45 +3477,9 @@ main h1 {
       radial-gradient(45% 60% at 0% 100%, var(--amber-soft) 0%, transparent 70%),
       var(--paper, #f5f7fa);
   }
-  .gdpi .tint-private {
-    --tint: var(--amber-soft);
-    --tint-line: rgba(242, 164, 15, 0.35);
-    --tint-ink: var(--sunshine);
-  }
-  .gdpi .tint-gd {
-    --tint: var(--brand-soft);
-    --tint-line: rgba(4, 129, 91, 0.28);
-    --tint-ink: var(--brand);
-  }
-  .gdpi .tint-pi {
-    --tint: var(--slate-soft);
-    --tint-line: rgba(47, 91, 234, 0.28);
-    --tint-ink: var(--indigo-pop);
-  }
-  .gdpi .tint-wat {
-    --tint: var(--plum-soft);
-    --tint-line: rgba(122, 90, 240, 0.28);
-    --tint-ink: var(--plum);
-  }
-  .gdpi .tint-mock {
-    --tint: var(--terra-soft);
-    --tint-line: rgba(232, 115, 91, 0.32);
-    --tint-ink: var(--coral);
-  }
   .gdpi .kit-card {
     position: relative;
     overflow: hidden;
-    border-radius: 1.5rem;
-    border: 1px solid var(--tint-line);
-    background: linear-gradient(160deg, var(--tint) 0%, #fff 78%);
-    box-shadow: 0 18px 36px -26px rgba(20, 33, 61, 0.55);
-  }
-  .gdpi .kit-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 4px;
-    background: var(--tint-ink);
   }
   .gdpi .kit-num {
     position: absolute;
@@ -3490,40 +3489,29 @@ main h1 {
     font-size: 2.4rem;
     font-weight: 800;
     line-height: 1;
-    color: var(--tint-ink);
-    opacity: 0.22;
+    color: currentColor;
+    opacity: 0.28;
   }
 
   /* ---- Price guide */
   .gdpi .price-faq {
+    overflow: hidden;
     border-radius: 1.25rem;
-    padding: 1rem 1.1rem;
     background: #fff;
     border: 1px solid rgba(20, 33, 61, 0.1);
     box-shadow: 0 14px 30px -24px rgba(20, 33, 61, 0.55);
-    transition:
-      border-color var(--dur-hover) ease,
-      box-shadow var(--dur-hover) ease;
   }
-  .gdpi .price-faq:hover,
-  .gdpi .price-faq[open] {
-    border-color: var(--pf-line);
+  .gdpi .price-faq-head {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
   }
-  .gdpi .pf-ladder {
-    --pf: var(--sunshine);
-    --pf-line: rgba(242, 164, 15, 0.5);
-  }
-  .gdpi .pf-unit {
-    --pf: var(--brand);
-    --pf-line: rgba(5, 150, 105, 0.45);
-  }
-  .gdpi .pf-gst {
-    --pf: var(--coral);
-    --pf-line: rgba(232, 115, 91, 0.5);
-  }
-  .gdpi .pf-covers {
-    --pf: var(--plum);
-    --pf-line: rgba(122, 90, 240, 0.45);
+  .gdpi .price-faq-head::-webkit-details-marker {
+    display: none;
   }
   .gdpi .price-faq-num {
     display: inline-grid;
@@ -3535,15 +3523,13 @@ main h1 {
     font-family: var(--font-display);
     font-size: 0.8rem;
     font-weight: 800;
-    color: #fff;
-    background: var(--pf);
+    color: inherit;
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
   }
   .gdpi .price-guides {
     align-self: start;
-    border-radius: 1.25rem;
     padding: 1rem;
-    background: var(--slate-soft);
-    border: 1px solid rgba(61, 107, 242, 0.2);
   }
   .gdpi .price-guide-link {
     display: flex;
@@ -3563,7 +3549,7 @@ main h1 {
   }
   .gdpi .price-guide-link:hover {
     transform: translateX(3px);
-    box-shadow: inset 0 0 0 1.5px rgba(61, 107, 242, 0.55);
+    box-shadow: 0 10px 20px -12px rgba(2, 20, 60, 0.7);
   }
   .gdpi .price-guide-icon {
     display: inline-grid;
@@ -3572,8 +3558,6 @@ main h1 {
     height: 1.9rem;
     flex-shrink: 0;
     border-radius: 0.6rem;
-    color: #fff;
-    background: var(--indigo-pop);
   }
 
   /* FAQ chart: price staircase */

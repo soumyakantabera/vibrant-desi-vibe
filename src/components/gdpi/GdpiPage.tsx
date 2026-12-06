@@ -1214,9 +1214,39 @@ const ROUND_COLS: { kind: ClassKind; label: string; short: string }[] = [
 ];
 
 const ROUND_GROUPS = [
-  { track: "mba", label: "MBA entrance", icon: "trophy", tone: "round-group-mba" },
-  { track: "govt", label: "Government and bank jobs", icon: "shield", tone: "round-group-govt" },
+  {
+    track: "mba",
+    label: "MBA entrance",
+    icon: "trophy",
+    tone: "round-group-mba",
+    photo: IMG.graduation,
+    veil: "veil-mba",
+  },
+  {
+    track: "govt",
+    label: "Government and bank jobs",
+    icon: "shield",
+    tone: "round-group-govt",
+    photo: IMG.manOffice,
+    veil: "veil-govt",
+  },
 ] as const;
+
+/** Group header in the official look: a site photo under the track's veil. */
+function RoundBand({ g }: { g: (typeof ROUND_GROUPS)[number] }) {
+  return (
+    <span className="round-band g-photo">
+      <SmartImage src={g.photo} alt="" fill sizes="(min-width: 768px) 70vw, 100vw" />
+      <span aria-hidden="true" className={`absolute inset-0 ${g.veil}`} />
+      <span className="relative inline-flex items-center gap-2 text-white">
+        <span className="grid h-8 w-8 place-items-center rounded-xl bg-white/20">
+          <Icon name={g.icon} size={16} />
+        </span>
+        {g.label}
+      </span>
+    </span>
+  );
+}
 
 /** A filled round pill, or a dashed empty slot when the exam has no such round. */
 function RoundPill({ kind, on, delay }: { kind: ClassKind; on: boolean; delay: number }) {
@@ -1293,9 +1323,7 @@ function Rounds() {
               <tbody key={g.track} className={g.tone}>
                 <tr>
                   <th scope="colgroup" colSpan={4} className="p-0">
-                    <span className="round-group">
-                      <Icon name={g.icon} size={15} /> {g.label}
-                    </span>
+                    <RoundBand g={g} />
                   </th>
                 </tr>
                 {GDPI_ROUNDS.filter((r) => r.track === g.track).map((r, i) => (
@@ -1329,8 +1357,8 @@ function Rounds() {
         <VizIn className="grid gap-3 md:hidden">
           {ROUND_GROUPS.map((g) => (
             <div key={g.track} className={`grid gap-3 ${g.tone}`}>
-              <p className="round-group round-group-m">
-                <Icon name={g.icon} size={15} /> {g.label}
+              <p className="overflow-hidden rounded-2xl">
+                <RoundBand g={g} />
               </p>
               {GDPI_ROUNDS.filter((r) => r.track === g.track).map((r, i) => (
                 <article key={r.who} className="viz-pop brut round-card p-4" style={d(i * 70)}>
@@ -1394,15 +1422,27 @@ function Counts() {
         <VizIn className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
           {GDPI_COUNTS.map((c, i) => {
             const st = COUNT_STYLE[i] ?? COUNT_STYLE[0];
-            const s = KIND_STYLE[st.kind];
+            const lead = i === 0;
+            const s = lead ? KIND_STYLE.gd : KIND_STYLE[st.kind];
             return (
               <div
                 key={c.t}
-                className={`viz-pop brut-hover g-tile count-tile ${s.fill} ${
-                  i === 0 ? "col-span-2 md:col-span-1" : ""
+                className={`viz-pop brut-hover g-tile count-tile ${
+                  lead ? "g-photo col-span-2 md:col-span-1" : s.fill
                 }`}
                 style={d(i * 90)}
               >
+                {lead ? (
+                  <>
+                    <SmartImage
+                      src={IMG.interview}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 20vw, 100vw"
+                    />
+                    <span aria-hidden="true" className="absolute inset-0 z-[-1] veil-count" />
+                  </>
+                ) : null}
                 <span aria-hidden="true" className="count-ghost">
                   <Icon name={st.icon} size={130} />
                 </span>
@@ -1417,17 +1457,18 @@ function Counts() {
           })}
         </VizIn>
         {/* The month as one bar: each round coloured by type. */}
-        <VizIn className="brut mt-4 md:mt-5 p-4 md:p-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <p className="font-display font-extrabold text-ink">
-              <span className="brut-num text-3xl g-text">{COUNT_ROUNDS}</span> recorded, marked
-              rounds + 3 hours one-to-one
+        <VizIn className="brut g-photo relative mt-4 md:mt-5 overflow-hidden p-4 md:p-5">
+          <BandPhoto src={IMG.groupClass} />
+          <div className="relative z-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <p className="font-display font-extrabold text-white">
+              <span className="brut-num text-3xl text-sunshine">{COUNT_ROUNDS}</span> recorded,
+              marked rounds + 3 hours one-to-one
             </p>
-            <p className="text-sm font-semibold text-ink/70">
+            <p className="text-sm font-semibold text-white/90">
               In 30 days · ₹{GDPI.fee.toLocaleString("en-IN")} · no admission fee
             </p>
           </div>
-          <div className="count-bar mt-3" aria-hidden="true">
+          <div className="count-bar relative z-10 mt-3" aria-hidden="true">
             {GDPI_COUNTS.slice(0, 4).flatMap((c, i) =>
               Array.from({ length: Number(c.n) }, (_, k) => (
                 <span
@@ -1460,6 +1501,8 @@ const MARKET_SHORT: Record<string, string> = {
   "RBI Grade B interview programmes": "RBI Grade B batches",
   "Premium and one-to-one programmes": "Premium 1:1",
 };
+
+const GUIDE_FILL = ["g-gd", "g-wat", "g-mock", "g-private", "g-pi"] as const;
 
 const PRICE_GUIDES = [
   {
@@ -1713,6 +1756,14 @@ function VizCovers() {
   );
 }
 
+/** Header colour per price question: the same shaded fills as the class map. */
+const PF_FILL = {
+  ladder: KIND_STYLE.private,
+  unit: KIND_STYLE.gd,
+  gst: KIND_STYLE.mock,
+  covers: KIND_STYLE.wat,
+} as const;
+
 const PRICE_VIZ = { ladder: VizLadder, unit: VizUnit, gst: VizGst, covers: VizCovers } as const;
 
 /**
@@ -1766,43 +1817,50 @@ function PriceGuide() {
             {GDPI_PRICE_FAQS.map((f, i) => {
               const Viz = PRICE_VIZ[f.viz];
               return (
-                <details
-                  key={f.q}
-                  id={faqAnchor(f.q)}
-                  className={`price-faq group pf-${f.viz}`}
-                  open={i < 2}
-                >
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
+                <details key={f.q} id={faqAnchor(f.q)} className="price-faq group" open={i < 2}>
+                  <summary
+                    className={`price-faq-head ${PF_FILL[f.viz].fill} ${PF_FILL[f.viz].text} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25`}
+                  >
                     <span className="flex items-start gap-2.5">
                       <span className="price-faq-num" aria-hidden="true">
                         {i + 1}
                       </span>
-                      <h5 className="font-display font-extrabold leading-snug text-ink">{f.q}</h5>
+                      <h5
+                        className={`font-display font-extrabold leading-snug ${PF_FILL[f.viz].text}`}
+                      >
+                        {f.q}
+                      </h5>
                     </span>
                     <Icon
                       name="caret-right"
                       size={16}
-                      className="mt-1 shrink-0 rotate-90 text-ink/60 transition group-open:-rotate-90"
+                      className="mt-1 shrink-0 rotate-90 transition group-open:-rotate-90"
                     />
                   </summary>
-                  <VizIn className="mt-3">
-                    <Viz />
-                  </VizIn>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/85">{f.a}</p>
+                  <div className="p-4 pt-3">
+                    <VizIn>
+                      <Viz />
+                    </VizIn>
+                    <p className="mt-3 text-sm leading-relaxed text-ink/85">{f.a}</p>
+                  </div>
                 </details>
               );
             })}
           </div>
         </div>
-        <nav aria-label="Related guides" className="price-guides">
-          <p className="font-display text-sm font-extrabold uppercase tracking-wider text-ink/75">
+        <nav aria-label="Related guides" className="price-guides g-pi g-tile">
+          <p className="inline-flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider text-white">
+            <Icon name="book" size={16} />
             Read the guides
           </p>
           <ul className="mt-3 grid gap-2">
-            {PRICE_GUIDES.map((g) => (
+            {PRICE_GUIDES.map((g, gi) => (
               <li key={g.to}>
                 <Link to={g.to} className="price-guide-link">
-                  <span className="price-guide-icon" aria-hidden="true">
+                  <span
+                    className={`price-guide-icon ${GUIDE_FILL[gi % GUIDE_FILL.length]}`}
+                    aria-hidden="true"
+                  >
                     <Icon name={g.icon} size={16} />
                   </span>
                   <span className="min-w-0 flex-1">{g.label}</span>
@@ -1954,27 +2012,50 @@ function Kit() {
           }
         />
         <VizIn as="ul" className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          {/* Lead card in the official look: photo, veil, gradient frame. */}
+          <li className="viz-pop brut brut-hover col-span-2 overflow-hidden lg:row-span-2">
+            <div className="g-photo relative flex h-full min-h-[15rem] flex-col justify-end p-6 md:p-7">
+              <SmartImage
+                src={IMG.girlReading}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
+              <span aria-hidden="true" className="absolute inset-0 veil-govt" />
+              <span className="relative inline-flex self-start rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+                Your interview folder
+              </span>
+              <p className="relative mt-3 font-display text-2xl md:text-3xl font-extrabold leading-tight text-white">
+                Built from your own form. Yours to keep after week 4.
+              </p>
+              <p className="relative mt-2 text-sm font-semibold text-white/90">
+                Recordings, marked essays and your answers, in one place for the real panel.
+              </p>
+            </div>
+          </li>
           {GDPI_KIT.map((k, i) => {
             const kind = KIT_KIND[i] ?? "gd";
             const s = KIND_STYLE[kind];
             return (
               <li
                 key={k.t}
-                className={`viz-pop brut-hover kit-card tint-${kind} p-5 md:p-6`}
-                style={d(i * 70)}
+                className={`viz-pop brut-hover g-tile kit-card ${s.fill} p-5 md:p-6`}
+                style={d(120 + i * 70)}
               >
                 <span aria-hidden="true" className="kit-num">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-[0_12px_24px_-12px_rgba(20,33,61,.6)] ${s.fill} ${s.text}`}
+                  className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-white/25 shadow-[inset_0_0_0_1px_rgba(255,255,255,.4)] ${s.text}`}
                 >
-                  <Icon name={k.icon} size={24} />
+                  <Icon name={k.icon} size={22} />
                 </span>
-                <p className="mt-4 font-display text-lg md:text-xl font-extrabold text-ink leading-tight">
+                <p
+                  className={`mt-4 font-display text-lg md:text-xl font-extrabold leading-tight ${s.text}`}
+                >
                   {k.t}
                 </p>
-                <p className="mt-1 text-sm text-ink/85">{k.d}</p>
+                <p className={`mt-1 text-sm font-medium ${s.sub}`}>{k.d}</p>
               </li>
             );
           })}
