@@ -53,6 +53,34 @@ const JUMP = [
 
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
+/* Existing site photos, each under its own gradient veil (CSS: .veil-*). */
+const WEEK_PHOTO = [IMG.teacherWoman, IMG.groupClass, IMG.studentLaptop, IMG.interview];
+const TRACK_PHOTO = [IMG.graduation, IMG.manOffice, IMG.presentation];
+
+/** Full-bleed photo behind a dark band; the band's gradient sits on top. */
+function BandPhoto({ src }: { src: string }) {
+  return (
+    <div className="absolute inset-0 z-0" aria-hidden="true">
+      <SmartImage src={src} alt="" fill sizes="100vw" />
+      <div className="absolute inset-0 band-gradient" />
+    </div>
+  );
+}
+
+/**
+ * Jump-link click. Sections below render and rise as they scroll into view,
+ * so a far target moves while the smooth scroll runs: scroll, then re-aim.
+ */
+function jumpTo(e: { preventDefault: () => void }, href: string) {
+  const el = document.getElementById(href.slice(1));
+  if (!el) return;
+  e.preventDefault();
+  history.replaceState(null, "", href);
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 700);
+  window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 1500);
+}
+
 /* ------------------------------------------------------------------ hero */
 
 function PassCard() {
@@ -262,6 +290,7 @@ function JumpNav() {
           <a
             key={l.href}
             href={l.href}
+            onClick={(e) => jumpTo(e, l.href)}
             className="shrink-0 rounded-full border border-border px-3.5 py-1.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand"
           >
             {l.label}
@@ -341,18 +370,23 @@ function ClassMap() {
               className="grid md:grid-cols-[13rem_1fr] gap-3 md:gap-4 items-stretch"
             >
               <div
-                className={`viz-pop flex md:flex-col justify-between gap-2 p-4 ${w.week === 1 ? "brut brut-warm" : "brut-sm"}`}
+                className="viz-pop g-tile g-photo relative flex min-h-[8.5rem] md:flex-col justify-between gap-2 overflow-hidden p-4"
                 style={d(wi * 140)}
               >
-                <div>
-                  <p className={`brut-num text-5xl ${w.week === 1 ? "text-[#b35f00]" : "g-text"}`}>
-                    W{w.week}
-                  </p>
-                  <p className="mt-1 font-display font-extrabold text-ink leading-tight">
+                <SmartImage
+                  src={WEEK_PHOTO[wi]}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 13rem, 100vw"
+                />
+                <span aria-hidden="true" className={`absolute inset-0 veil-w${w.week}`} />
+                <div className="relative">
+                  <p className="brut-num text-5xl text-white">W{w.week}</p>
+                  <p className="mt-1 font-display font-extrabold text-white leading-tight">
                     {w.name}
                   </p>
                 </div>
-                <p className="text-xs font-bold uppercase tracking-wider text-ink/80 self-end md:self-start">
+                <p className="relative text-xs font-bold uppercase tracking-wider text-white self-end md:self-start">
                   {w.format}
                 </p>
               </div>
@@ -569,7 +603,8 @@ function OneToOne() {
 function Format() {
   const privatePct = ((GDPI.privateClasses * GDPI.privateMinutes) / 60 / GDPI.liveHours) * 100;
   return (
-    <section className="section brut-band" id="format">
+    <section className="section brut-band relative overflow-hidden" id="format">
+      <BandPhoto src={IMG.heroClass} />
       <div className="container-x">
         <BoldHeader
           invert
@@ -670,22 +705,24 @@ function Tracks() {
         />
         <VizIn className="grid md:grid-cols-3 gap-5 md:gap-6">
           {GDPI_TRACKS.map((t, i) => {
-            const light = head[i] === "g-mock";
             return (
               <article
                 key={t.key}
                 className="viz-pop brut brut-hover flex flex-col overflow-hidden"
                 style={d(i * 110)}
               >
-                <div className={`${head[i]} relative overflow-hidden px-6 py-5`}>
-                  <span className="relative inline-flex rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+                <div className="g-photo relative flex min-h-[11rem] flex-col justify-end overflow-hidden px-6 py-5">
+                  <SmartImage
+                    src={TRACK_PHOTO[i]}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                  />
+                  <span aria-hidden="true" className={`absolute inset-0 veil-${t.key}`} />
+                  <span className="relative inline-flex self-start rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                     {t.tag}
                   </span>
-                  <h3
-                    className={`relative mt-3 text-2xl font-extrabold ${light ? "text-ink" : "text-white"}`}
-                  >
-                    {t.title}
-                  </h3>
+                  <h3 className="relative mt-3 text-2xl font-extrabold text-white">{t.title}</h3>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-sm text-ink/85">{t.who}</p>
@@ -1133,7 +1170,8 @@ function Fit() {
 
 function FinalCta() {
   return (
-    <section className="section brut-band" data-cta-location="final">
+    <section className="section brut-band relative overflow-hidden" data-cta-location="final">
+      <BandPhoto src={IMG.speaking} />
       <div className="container-x grid lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
         <div>
           <span className="brut-tag brut-tag-glass">Seats are 6–8 per batch</span>

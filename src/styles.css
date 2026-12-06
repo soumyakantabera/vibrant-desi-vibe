@@ -2328,6 +2328,94 @@ main h1 {
       linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
       linear-gradient(135deg, #023428 0%, #034a38 45%, #075f57 100%);
   }
+  /* Photo bands: an existing site photo under the same teal gradient. */
+  .gdpi .brut-band > .container-x {
+    position: relative;
+    z-index: 1;
+  }
+  .gdpi .band-gradient {
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgba(47, 91, 234, 0.4) 0%, transparent 60%),
+      radial-gradient(50% 70% at 0% 100%, rgba(242, 164, 15, 0.2) 0%, transparent 60%),
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(
+        135deg,
+        rgba(2, 52, 40, 0.95) 0%,
+        rgba(3, 74, 56, 0.88) 45%,
+        rgba(7, 95, 87, 0.8) 100%
+      );
+  }
+  /* Photo tiles: picture fills the frame, a coloured gradient veil on top
+     carries the white text (veils stay dark enough for AA on any photo). */
+  .gdpi .g-photo {
+    isolation: isolate;
+    background: #0d1b33;
+  }
+  .gdpi .g-photo .img-frame-fill img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .gdpi .g-photo:hover .img-frame-fill img,
+  .gdpi .brut-hover:hover .g-photo .img-frame-fill img {
+    transform: scale(1.06);
+  }
+  .gdpi .veil-w1 {
+    background: linear-gradient(
+      160deg,
+      rgba(110, 55, 0, 0.94) 0%,
+      rgba(179, 95, 0, 0.82) 55%,
+      rgba(242, 164, 15, 0.55) 100%
+    );
+  }
+  .gdpi .veil-w2 {
+    background: linear-gradient(
+      160deg,
+      rgba(2, 52, 40, 0.94) 0%,
+      rgba(3, 94, 67, 0.84) 55%,
+      rgba(11, 127, 115, 0.6) 100%
+    );
+  }
+  .gdpi .veil-w3 {
+    background: linear-gradient(
+      160deg,
+      rgba(36, 20, 100, 0.94) 0%,
+      rgba(78, 52, 190, 0.82) 55%,
+      rgba(122, 90, 240, 0.55) 100%
+    );
+  }
+  .gdpi .veil-w4 {
+    background: linear-gradient(
+      160deg,
+      rgba(120, 38, 22, 0.94) 0%,
+      rgba(150, 52, 90, 0.84) 50%,
+      rgba(47, 91, 234, 0.62) 100%
+    );
+  }
+  /* Track headers keep the text at the bottom, so the veil is darkest there. */
+  .gdpi .veil-mba {
+    background: linear-gradient(
+      to top,
+      rgba(36, 20, 100, 0.96) 0%,
+      rgba(78, 52, 190, 0.78) 55%,
+      rgba(122, 90, 240, 0.35) 100%
+    );
+  }
+  .gdpi .veil-govt {
+    background: linear-gradient(
+      to top,
+      rgba(2, 52, 40, 0.96) 0%,
+      rgba(3, 94, 67, 0.8) 55%,
+      rgba(11, 127, 115, 0.35) 100%
+    );
+  }
+  .gdpi .veil-general {
+    background: linear-gradient(
+      to top,
+      rgba(110, 32, 18, 0.96) 0%,
+      rgba(178, 74, 48, 0.8) 55%,
+      rgba(232, 115, 91, 0.35) 100%
+    );
+  }
   .gdpi .brut-band .brut {
     box-shadow:
       0 40px 80px -40px rgba(0, 0, 0, 0.7),
