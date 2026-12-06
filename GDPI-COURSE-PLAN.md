@@ -146,3 +146,44 @@ The 1:1 week is the costly part. Two ways to protect margin if needed:
 3. **Mixed or separate batches:** one batch for MBA and govt with split PI practice (recommended at launch), or separate batches once demand grows?
 4. **Guest panelists:** bring in an outside panelist for the week 4 mock PI?
 5. **Website:** add as a new course (`/course-gdpi-preparation`) in `src/lib/courses.ts`, next to Interview Preparation?
+
+---
+
+## 8. Website page: `/course-gdpi-preparation`
+
+**Files:** `src/routes/course-gdpi-preparation.tsx`, `src/components/gdpi/GdpiPage.tsx`, `src/lib/gdpi.ts` (one place for all copy, FAQs and schema), style layer "GDPI: bold layer" in `src/styles.css`. SEO entry in `PAGES` (`src/lib/seo.ts`): title, description, FAQPage, Course JSON-LD and sitemap. Linked from the Courses menu and the footer.
+
+### Visual direction: the site's theme, pushed harder
+- **Same family:** deep-teal photo hero with the site's `hero-veil`, Bricolage headings, brand / sunshine / indigo / violet / coral tokens, rounded cards, soft glow shadows.
+- **What makes it bolder:** 3px **gradient frames** (brand → teal → indigo → violet) on every card, **gradient text** on key words and numbers, **gradient tiles** for each class type, bigger display numerals (₹4,999, W1–W4, 16.5 hrs), multi-tint wash backgrounds, and a moving ticker of exam names.
+- **One colour per class type, everywhere:** Private 1:1 = sunshine (diagonal sheen) · GD = brand green · PI = indigo · WAT / current affairs = violet · Full mock = coral.
+
+### Page flow (sections, top to bottom)
+| # | Section | Infographic / UI | Job |
+|---|---|---|---|
+| 1 | Hero (teal photo) | **Course pass card**: ₹4,999 counter, ₹0 admission sticker, 5 facts, 12-bar "month strip" | Price + format in 5 seconds |
+| 2 | Ticker | WAT · GD · PI · Bank PO · SSC · PSC · UPSC · Campus | "This is for my exam" |
+| 3 | Sticky jump bar | 12-class map · 1:1 → group · MBA/Govt · Fee · Week by week · FAQ | Fast navigation |
+| 4 | **12-class map** | 4 × 3 grid of gradient tiles: week label + 3 classes each, legend | The whole month at a glance |
+| 5 | **The room** (teal band) | 1:1 diagram (teacher, form, you) → round table with 6 filled + 2 optional seats; stacked bar 3 h private + 13.5 h group = 16.5 h | Explains private → group of 6–8 |
+| 6 | Three tracks | MBA / Govt / General cards: "the panel asks" lists; mixed-batch photo | Self-identification |
+| 7 | **Scorecard** | GD and PI sheets, 5 criteria × 1–5 boxes (labelled as a sample) | Shows how progress is measured |
+| 8 | **Count back 4 weeks** | 5-step timeline Day 1 → Day 29+ panel | When to join |
+| 9 | **Fee slip** | ₹0 admission / registration / material / recordings → ₹4,999; ₹0 and ≈₹417/class tiles | Kills the "hidden fee" doubt |
+| 10 | Take-home kit | 8 gradient-icon cards | Value of the month |
+| 11 | Week-by-week syllabus | Accordion, week 1 open; each class with items + "Output" | Detail for serious buyers |
+| 12 | Fit check | Join if / Not for you if, plus a link to Interview Preparation | Honest filter |
+| 13 | FAQ | 7 GDPI questions + site join FAQ (matches FAQPage schema) | Objections |
+| 14 | Final CTA (teal band) | "Tell us your panel date" card, WhatsApp + consultation | Conversion |
+
+### UX rules followed
+- Every number on the page comes from `src/lib/gdpi.ts`, so the fee and class counts can't drift.
+- Prerendered HTML always shows final numbers and bars. Animations run only for blocks below the fold and stop under reduced motion.
+- Text stays AA on every tile: white on green, indigo and violet; ink on sunshine and coral.
+- No fabricated proof: no testimonials for a new course; the scorecard boxes are marked as a sample; no promise of a seat or job.
+- Mobile: the class grid stacks by week, tiles go to one column, and the timeline goes vertical.
+
+### Still to do
+- Real OG image for the page (currently `/og/default.jpg`).
+- Add to `llms.ts` course list, `CourseLadder` and `english-career` hub cards.
+- Add testimonials once the first batch finishes.

@@ -31,7 +31,8 @@ const ENGLISH_COURSES: {
   to: string;
   label: string;
   icon?: IconName;
-  slug: IntlSlug;
+  /** Fee table key; omitted for INR-only courses (GDPI). */
+  slug?: IntlSlug;
   inr: string;
 }[] = [
   {
@@ -75,6 +76,12 @@ const ENGLISH_COURSES: {
     icon: "clipboard",
     slug: "interview-preparation",
     inr: "2 months · ₹2,499/month, inclusive of taxes",
+  },
+  {
+    to: "/course-gdpi-preparation",
+    label: "GDPI Preparation",
+    icon: "messages",
+    inr: "1 month · ₹4,999 · no admission fee",
   },
 ];
 

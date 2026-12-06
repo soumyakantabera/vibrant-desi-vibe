@@ -81,6 +81,7 @@ import { Route as CourseSpokenEnglishRouteImport } from './routes/course-spoken-
 import { Route as CourseInterviewPreparationRouteImport } from './routes/course-interview-preparation'
 import { Route as CourseIntermediateEnglishRouteImport } from './routes/course-intermediate-english'
 import { Route as CourseInteractiveSpeakingRouteImport } from './routes/course-interactive-speaking'
+import { Route as CourseGdpiPreparationRouteImport } from './routes/course-gdpi-preparation'
 import { Route as CourseDemoSessionRouteImport } from './routes/course-demo-session'
 import { Route as CourseCareerCounsellingRouteImport } from './routes/course-career-counselling'
 import { Route as CourseBusinessEnglishRouteImport } from './routes/course-business-english'
@@ -509,6 +510,11 @@ const CourseInteractiveSpeakingRoute =
     path: '/course-interactive-speaking',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CourseGdpiPreparationRoute = CourseGdpiPreparationRouteImport.update({
+  id: '/course-gdpi-preparation',
+  path: '/course-gdpi-preparation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CourseDemoSessionRoute = CourseDemoSessionRouteImport.update({
   id: '/course-demo-session',
   path: '/course-demo-session',
@@ -589,6 +595,7 @@ export interface FileRoutesByFullPath {
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
+  '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
   '/course-interview-preparation': typeof CourseInterviewPreparationRoute
@@ -676,6 +683,7 @@ export interface FileRoutesByTo {
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
+  '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
   '/course-interview-preparation': typeof CourseInterviewPreparationRoute
@@ -764,6 +772,7 @@ export interface FileRoutesById {
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
+  '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
   '/course-interview-preparation': typeof CourseInterviewPreparationRoute
@@ -853,6 +862,7 @@ export interface FileRouteTypes {
     | '/course-business-english'
     | '/course-career-counselling'
     | '/course-demo-session'
+    | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
     | '/course-interview-preparation'
@@ -940,6 +950,7 @@ export interface FileRouteTypes {
     | '/course-business-english'
     | '/course-career-counselling'
     | '/course-demo-session'
+    | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
     | '/course-interview-preparation'
@@ -1027,6 +1038,7 @@ export interface FileRouteTypes {
     | '/course-business-english'
     | '/course-career-counselling'
     | '/course-demo-session'
+    | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
     | '/course-interview-preparation'
@@ -1115,6 +1127,7 @@ export interface RootRouteChildren {
   CourseBusinessEnglishRoute: typeof CourseBusinessEnglishRoute
   CourseCareerCounsellingRoute: typeof CourseCareerCounsellingRoute
   CourseDemoSessionRoute: typeof CourseDemoSessionRoute
+  CourseGdpiPreparationRoute: typeof CourseGdpiPreparationRoute
   CourseInteractiveSpeakingRoute: typeof CourseInteractiveSpeakingRoute
   CourseIntermediateEnglishRoute: typeof CourseIntermediateEnglishRoute
   CourseInterviewPreparationRoute: typeof CourseInterviewPreparationRoute
@@ -1697,6 +1710,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CourseInteractiveSpeakingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/course-gdpi-preparation': {
+      id: '/course-gdpi-preparation'
+      path: '/course-gdpi-preparation'
+      fullPath: '/course-gdpi-preparation'
+      preLoaderRoute: typeof CourseGdpiPreparationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/course-demo-session': {
       id: '/course-demo-session'
       path: '/course-demo-session'
@@ -1804,6 +1824,7 @@ const rootRouteChildren: RootRouteChildren = {
   CourseBusinessEnglishRoute: CourseBusinessEnglishRoute,
   CourseCareerCounsellingRoute: CourseCareerCounsellingRoute,
   CourseDemoSessionRoute: CourseDemoSessionRoute,
+  CourseGdpiPreparationRoute: CourseGdpiPreparationRoute,
   CourseInteractiveSpeakingRoute: CourseInteractiveSpeakingRoute,
   CourseIntermediateEnglishRoute: CourseIntermediateEnglishRoute,
   CourseInterviewPreparationRoute: CourseInterviewPreparationRoute,

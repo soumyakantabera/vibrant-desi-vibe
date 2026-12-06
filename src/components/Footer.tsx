@@ -23,6 +23,7 @@ const ENGLISH = [
   { to: "/course-intermediate-english", label: "Intermediate English" },
   { to: "/course-interactive-speaking", label: "Interactive Speaking" },
   { to: "/course-interview-preparation", label: "Interview Preparation" },
+  { to: "/course-gdpi-preparation", label: "GDPI Preparation (MBA · Govt)" },
   { to: "/bolo", label: "Bolo practice app" },
 ];
 

@@ -126,6 +126,7 @@ export const COVERAGE_CITIES = [
  */
 export { RATING } from "@/lib/rating";
 import { RATING } from "@/lib/rating";
+import { GDPI, GDPI_FAQS, gdpiCourseLd } from "@/lib/gdpi";
 
 /** "5.0★" — the display form used in stat tiles and stickers. */
 export const RATING_DISPLAY = `${RATING.value}★`;
@@ -776,6 +777,36 @@ export const EVERY_PAGE_KEYWORDS = uniqueKeywords(
  * ------------------------------------------------------------------------ */
 
 const RAW_PAGES: Record<string, PageSeo> = {
+  [GDPI.path]: {
+    path: GDPI.path,
+    title: "GDPI Course Online: 1 Month, ₹4,999, No Admission Fee",
+    description:
+      "1-month GDPI course for MBA WAT-GD-PI and government job interviews: 3 private 1:1 classes, then 9 live GD and PI classes in a batch of 6–8. ₹4,999 all-in.",
+    shortTitle: "GDPI Preparation",
+    keywords: [
+      "gdpi preparation online",
+      "gd pi coaching online india",
+      "mba gd pi preparation course",
+      "wat gd pi preparation online",
+      "group discussion and personal interview classes",
+      "bank po interview preparation online",
+      "government job interview preparation course",
+      "upsc personality test mock interview english",
+      "gdpi coaching fees",
+      "gd pi course no admission fee",
+    ],
+    ogImage: "/og/default.jpg",
+    priority: 0.8,
+    changefreq: "weekly",
+    dateModified: "2026-12-06",
+    summary:
+      "GDPI Preparation: 1 month, ₹4,999 inclusive of taxes, no admission fee. Week 1: three private 60-minute one-to-one classes (cold mock, form-based question bank, core answers). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (GD, WAT, current affairs, PI panels, full mocks). For MBA WAT-GD-PI rounds, government interview boards and general rounds. No guaranteed seat or job.",
+    faqs: GDPI_FAQS,
+    breadcrumb: [
+      { name: "English & Career Courses", path: "/english-career" },
+      { name: "GDPI Preparation", path: GDPI.path },
+    ],
+  },
   "/": {
     path: "/",
     title: "Online Spoken English Classes India | Live from ₹999/mo",
@@ -2855,6 +2886,7 @@ export function pageHead(path: string): HeadResult {
   if (path === CONSULTATION_PATH) jsonLd.push(consultationServiceLd());
   if (path === DEMO_SESSION.path) jsonLd.push(demoServiceLd());
   if (path === BOLO.path) jsonLd.push(boloAppLd());
+  if (path === GDPI.path) jsonLd.push(gdpiCourseLd(abs, `${SITE_URL}/#organization`));
 
   const head = buildHead({
     path: page.path,

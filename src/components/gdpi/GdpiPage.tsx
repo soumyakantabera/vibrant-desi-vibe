@@ -1,0 +1,1206 @@
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { Layout } from "@/components/Layout";
+import { Icon, type IconName } from "@/components/Icon";
+import { WaButton } from "@/components/ui-bits";
+import { FaqSection } from "@/components/FaqSection";
+import { PaymentTrust } from "@/components/PaymentTrust";
+import { SmartImage } from "@/components/SmartImage";
+import { CountUp, VizIn } from "@/components/viz/Viz";
+import { IMG } from "@/lib/images";
+import { PAGES } from "@/lib/seo";
+import { CHAT_CTA, DEMO_CTA, WHATSAPP_DISPLAY, waLink } from "@/lib/whatsapp";
+import {
+  CLASS_KIND,
+  GDPI,
+  GDPI_FEE_LINES,
+  GDPI_FIT,
+  GDPI_KIT,
+  GDPI_SCORECARD,
+  GDPI_TRACKS,
+  GDPI_WEEKS,
+  type ClassKind,
+} from "@/lib/gdpi";
+
+/**
+ * /course-gdpi-preparation
+ *
+ * The site's own theme, pushed harder: deep-teal photo hero, gradient-framed
+ * cards (brand → teal → indigo), glow shadows, gradient tiles and big display
+ * numerals. CSS: "GDPI: bold layer" in styles.css, scoped to .gdpi.
+ *
+ * One gradient per class type, used the same way in every infographic:
+ *   private 1:1 = sunshine · GD = brand green · PI = indigo
+ *   WAT / current affairs = violet · full mock = coral
+ */
+
+const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; icon: IconName }> = {
+  private: { fill: "g-private", text: "text-ink", sub: "text-ink/85", icon: "user" },
+  gd: { fill: "g-gd", text: "text-white", sub: "text-white/90", icon: "messages" },
+  pi: { fill: "g-pi", text: "text-white", sub: "text-white/90", icon: "mic" },
+  wat: { fill: "g-wat", text: "text-white", sub: "text-white/90", icon: "pen" },
+  mock: { fill: "g-mock", text: "text-ink", sub: "text-ink/85", icon: "target" },
+};
+
+const JUMP = [
+  { href: "#map", label: "12-class map" },
+  { href: "#format", label: "1:1 → group" },
+  { href: "#tracks", label: "MBA · Govt" },
+  { href: "#fee", label: "Fee ₹4,999" },
+  { href: "#syllabus", label: "Week by week" },
+  { href: "#faq", label: "FAQ" },
+];
+
+const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
+
+/* ------------------------------------------------------------------ hero */
+
+function PassCard() {
+  const rows: { k: string; v: string; dot: string }[] = [
+    { k: "Duration", v: "1 month", dot: "bg-brand" },
+    { k: "Live classes", v: "12 · 3 a week", dot: "bg-teal" },
+    { k: "Week 1", v: "3 × private 1:1", dot: "bg-sunshine" },
+    { k: "Weeks 2–4", v: "9 × group GDPI", dot: "bg-indigo-pop" },
+    { k: "Batch", v: "6–8 learners", dot: "bg-tile-violet" },
+  ];
+  return (
+    <VizIn eager className="brut relative overflow-hidden" aria-label="Course at a glance">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand-soft"
+      />
+      <div className="relative p-5 md:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <span className="brut-tag">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-wa opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-wa" />
+            </span>
+            Enrolling · next batch
+          </span>
+          <span className="brut-sticker-r rounded-2xl px-3 py-2 text-center font-display font-extrabold leading-tight text-ink shadow-[0_14px_28px_-14px_rgba(242,164,15,.95)] g-private">
+            ₹0
+            <span className="block text-[0.65rem] tracking-widest uppercase">admission</span>
+          </span>
+        </div>
+        <p className="mt-3 text-xs font-bold uppercase tracking-wider text-ink/80">
+          GDPI Preparation · full month
+        </p>
+        <p className="mt-1 brut-num text-6xl md:text-7xl g-text">
+          <CountUp value={GDPI.fee} prefix="₹" />
+        </p>
+        <p className="mt-2 text-sm font-semibold text-ink/80">
+          Inclusive of taxes · ≈ ₹{GDPI.perClass} per live class
+        </p>
+        <dl className="mt-5 grid gap-2.5 border-t border-border pt-4">
+          {rows.map((r, i) => (
+            <div
+              key={r.k}
+              className="viz-pop flex items-center justify-between gap-3"
+              style={d(120 + i * 70)}
+            >
+              <dt className="flex items-center gap-2.5 text-sm font-semibold text-ink/80">
+                <span className={`h-2.5 w-2.5 rounded-full ${r.dot}`} />
+                {r.k}
+              </dt>
+              <dd className="font-display font-extrabold text-ink">{r.v}</dd>
+            </div>
+          ))}
+        </dl>
+        {/* The whole month as one strip of 12 gradient bars. */}
+        <div className="mt-5" aria-hidden="true">
+          <div className="grid grid-cols-12 items-end gap-1.5">
+            {GDPI_WEEKS.flatMap((w) => w.classes).map((c, i) => (
+              <span
+                key={c.n}
+                className={`viz-col rounded-md ${KIND_STYLE[c.kind].fill} ${c.kind === "mock" ? "h-14" : c.kind === "private" ? "h-8" : "h-11"}`}
+                style={d(300 + i * 45)}
+              />
+            ))}
+          </div>
+          <div className="mt-2 grid grid-cols-4 text-center text-[0.7rem] font-display font-bold uppercase tracking-wider text-ink/80">
+            <span>Week 1 · 1:1</span>
+            <span>Week 2</span>
+            <span>Week 3</span>
+            <span>Week 4</span>
+          </div>
+        </div>
+      </div>
+      <div className="relative bg-gradient-to-r from-brand to-teal px-5 py-2.5 text-center text-xs font-bold tracking-wide text-white">
+        No admission fee · No registration fee · One payment
+      </div>
+    </VizIn>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero-teal relative overflow-hidden" id="overview">
+      <div className="absolute inset-0 z-0">
+        <SmartImage
+          src={IMG.interview}
+          alt="Interview panel practice"
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 hero-veil" />
+      </div>
+      <div className="container-x relative z-10 pt-8 pb-16 md:pt-12 md:pb-24 grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <Link
+            to="/english-career"
+            className="inline-flex items-center gap-1 font-display text-sm font-bold text-sunshine hover:underline"
+          >
+            <Icon name="arrow-right" size={14} className="rotate-180" /> English & Career Courses
+          </Link>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="brut-tag brut-tag-sun">New · 1-month course</span>
+            <span className="brut-tag brut-tag-glass">MBA · Govt jobs · General rounds</span>
+          </div>
+          <h1 className="mt-5 text-5xl md:text-6xl lg:text-[4.6rem] font-extrabold text-white leading-[0.98]">
+            Walk into the GD. <span className="g-text-warm">Own the interview.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-white">
+            <strong className="text-white">One private week</strong> to fix your own answers, then{" "}
+            <strong className="text-white">three weeks of live GD, WAT and PI panels</strong> in a
+            batch of 6–8. 12 classes. ₹4,999. No admission fee.
+          </p>
+          <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
+            {[
+              { n: "3", l: "private 1:1 classes", c: "g-private", t: "text-ink" },
+              { n: "9", l: "group GDPI classes", c: "g-gd", t: "text-white" },
+              { n: "6–8", l: "learners per batch", c: "g-pi", t: "text-white" },
+            ].map((s) => (
+              <li
+                key={s.l}
+                className={`rounded-2xl px-3 py-3 ring-1 ring-white/25 shadow-[0_20px_40px_-24px_rgba(0,0,0,.7)] ${s.c}`}
+              >
+                <span className={`brut-num block text-3xl md:text-4xl ${s.t}`}>{s.n}</span>
+                <span className={`mt-1 block text-xs md:text-sm font-semibold leading-snug ${s.t}`}>
+                  {s.l}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-wrap gap-3" data-cta-location="hero">
+            <WaButton message={GDPI.waSeat} variant="wa" size="lg" goal="gdpi_seat">
+              {CHAT_CTA}
+            </WaButton>
+            <WaButton message={GDPI.waMessage} variant="sun" size="lg">
+              {DEMO_CTA}
+            </WaButton>
+          </div>
+          <p className="mt-3 text-sm text-white/90">
+            Or WhatsApp{" "}
+            <a
+              href={waLink(GDPI.waMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-sunshine underline"
+            >
+              {WHATSAPP_DISPLAY}
+            </a>{" "}
+            · replies 10am–midnight IST · no sales calls
+          </p>
+          <PaymentTrust tone="dark" className="mt-4" />
+        </div>
+        <div className="relative mx-auto w-full max-w-[28rem]">
+          <PassCard />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Marquee() {
+  const words = [
+    "WAT",
+    "Group discussion",
+    "Personal interview",
+    "IIM & B-school rounds",
+    "Bank PO",
+    "SSC",
+    "State PSC",
+    "UPSC personality test",
+    "Campus & HR rounds",
+  ];
+  const run = (hidden: boolean) => (
+    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {words.map((w) => (
+        <li
+          key={w}
+          className="flex items-center gap-5 px-5 font-display text-base md:text-lg font-extrabold uppercase tracking-wider text-ink"
+        >
+          {w}
+          <span className="inline-block h-2.5 w-2.5 rotate-45 rounded-[2px] bg-gradient-to-br from-brand to-indigo-pop" />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="overflow-hidden bg-gradient-to-r from-[#ffd166] via-sunshine to-[#f4a07a] py-3">
+      <div className="brut-marquee">
+        {run(false)}
+        {run(true)}
+      </div>
+    </div>
+  );
+}
+
+/* ----------------------------------------------------------- jump links */
+
+function JumpNav() {
+  return (
+    <nav
+      aria-label="On this page"
+      data-jump-links=""
+      className="sticky top-16 lg:top-[72px] z-20 border-b border-border bg-white/95 backdrop-blur"
+    >
+      <div className="container-x flex gap-2 overflow-x-auto py-2.5 no-scrollbar">
+        {JUMP.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            className="shrink-0 rounded-full border border-border px-3.5 py-1.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand"
+          >
+            {l.label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+/* ------------------------------------------------------- section header */
+
+function BoldHeader({
+  tag,
+  title,
+  sub,
+  invert = false,
+}: {
+  tag: string;
+  title: ReactNode;
+  sub?: ReactNode;
+  invert?: boolean;
+}) {
+  return (
+    <div className="mb-8 md:mb-12 max-w-3xl">
+      <span className={`brut-tag ${invert ? "brut-tag-glass" : ""}`}>{tag}</span>
+      <h2
+        className={`mt-4 text-4xl md:text-[3.4rem] font-extrabold leading-[1.02] ${invert ? "text-white" : "text-ink"}`}
+      >
+        {title}
+      </h2>
+      {sub && (
+        <p className={`mt-4 text-base md:text-lg ${invert ? "text-white/90" : "text-ink/85"}`}>
+          {sub}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------ infographic: the map */
+
+function Legend() {
+  return (
+    <ul className="flex flex-wrap gap-2" aria-label="Class types">
+      {(Object.keys(CLASS_KIND) as ClassKind[]).map((k) => (
+        <li
+          key={k}
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-ink shadow-sm"
+        >
+          <span className={`inline-block h-3.5 w-3.5 rounded-full ${KIND_STYLE[k].fill}`} />
+          {CLASS_KIND[k].label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ClassMap() {
+  return (
+    <section className="section brut-wash" id="map">
+      <div className="container-x">
+        <BoldHeader
+          tag="Infographic · the month"
+          title={
+            <>
+              12 classes. 4 weeks. <span className="g-text">One grid.</span>
+            </>
+          }
+          sub="Every class has one job. Week 1 is yours alone; weeks 2–4 are the panel room."
+        />
+        <Legend />
+        <VizIn className="mt-6 space-y-4">
+          {GDPI_WEEKS.map((w, wi) => (
+            <div
+              key={w.week}
+              className="grid md:grid-cols-[13rem_1fr] gap-3 md:gap-4 items-stretch"
+            >
+              <div
+                className={`viz-pop flex md:flex-col justify-between gap-2 p-4 ${w.week === 1 ? "brut brut-warm" : "brut-sm"}`}
+                style={d(wi * 140)}
+              >
+                <div>
+                  <p className={`brut-num text-5xl ${w.week === 1 ? "text-[#b35f00]" : "g-text"}`}>
+                    W{w.week}
+                  </p>
+                  <p className="mt-1 font-display font-extrabold text-ink leading-tight">
+                    {w.name}
+                  </p>
+                </div>
+                <p className="text-xs font-bold uppercase tracking-wider text-ink/80 self-end md:self-start">
+                  {w.format}
+                </p>
+              </div>
+              <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+                {w.classes.map((c, ci) => {
+                  const s = KIND_STYLE[c.kind];
+                  return (
+                    <li
+                      key={c.n}
+                      className={`viz-pop g-tile brut-hover relative flex flex-col overflow-hidden p-5 ${s.fill}`}
+                      style={d(wi * 140 + (ci + 1) * 80)}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-6 -bottom-8 brut-num text-[7rem] opacity-[0.14] text-white"
+                      >
+                        {String(c.n).padStart(2, "0")}
+                      </span>
+                      <div className="relative flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+                          <Icon name={s.icon} size={13} />
+                          {CLASS_KIND[c.kind].short}
+                        </span>
+                        <span className={`brut-num text-3xl ${s.text}`}>
+                          {String(c.n).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <h3
+                        className={`relative mt-3 text-lg md:text-xl font-display font-extrabold leading-snug ${s.text}`}
+                      >
+                        {c.title}
+                      </h3>
+                      <p className={`relative mt-1 text-sm font-semibold ${s.sub}`}>{c.line}</p>
+                      <p
+                        className={`relative mt-auto pt-4 text-xs font-bold uppercase tracking-wider ${s.text}`}
+                      >
+                        {c.kind === "private" ? "60 min · just you" : "90 min · 6–8 learners"}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+        </VizIn>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------------- infographic: 1:1 → round table */
+
+function GradDefs() {
+  return (
+    <defs>
+      <linearGradient id="gd-seat" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#059669" />
+        <stop offset="1" stopColor="#0b7f73" />
+      </linearGradient>
+      <linearGradient id="gd-sun" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#ffd166" />
+        <stop offset="1" stopColor="#f2a40f" />
+      </linearGradient>
+      <linearGradient id="gd-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#04815b" />
+        <stop offset="0.5" stopColor="#2f5bea" />
+        <stop offset="1" stopColor="#7a5af0" />
+      </linearGradient>
+    </defs>
+  );
+}
+
+function RoundTable() {
+  const cx = 150;
+  const cy = 128;
+  const r = 92;
+  const seats = Array.from({ length: 8 }, (_, i) => {
+    const a = (Math.PI * 2 * i) / 8 - Math.PI / 2 + Math.PI / 8;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a), filled: i < 6 };
+  });
+  return (
+    <svg
+      viewBox="0 0 300 272"
+      className="w-full h-auto"
+      role="img"
+      aria-label="Group discussion table with 6 to 8 seats and a teacher moderating"
+    >
+      <GradDefs />
+      <circle cx={cx} cy={cy} r={60} fill="#fef4dc" stroke="url(#gd-ring)" strokeWidth={4} />
+      <text
+        x={cx}
+        y={cy - 4}
+        textAnchor="middle"
+        fontSize="15"
+        fontWeight="800"
+        fill="#14213d"
+        fontFamily="var(--font-display)"
+      >
+        GD TOPIC
+      </text>
+      <text x={cx} y={cy + 16} textAnchor="middle" fontSize="12" fontWeight="600" fill="#14213d">
+        15 min · scored
+      </text>
+      {seats.map((s, i) => (
+        <g key={i} className="viz-dot" style={d(200 + i * 90)}>
+          <circle
+            cx={s.x}
+            cy={s.y}
+            r={18}
+            fill={s.filled ? "url(#gd-seat)" : "#ffffff"}
+            stroke={s.filled ? "#ffffff" : "#7a5af0"}
+            strokeWidth={s.filled ? 3 : 2.5}
+            strokeDasharray={s.filled ? undefined : "5 4"}
+          />
+          <text
+            x={s.x}
+            y={s.y + 5}
+            textAnchor="middle"
+            fontSize="14"
+            fontWeight="800"
+            fill={s.filled ? "#ffffff" : "#5f3fdc"}
+            fontFamily="var(--font-display)"
+          >
+            {s.filled ? i + 1 : "+"}
+          </text>
+        </g>
+      ))}
+      <g className="viz-dot" style={d(1000)}>
+        <rect x={cx - 38} y={246} width={76} height={22} rx={11} fill="url(#gd-sun)" />
+        <text
+          x={cx}
+          y={261}
+          textAnchor="middle"
+          fontSize="11"
+          fontWeight="800"
+          fill="#14213d"
+          fontFamily="var(--font-display)"
+        >
+          TEACHER
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function OneToOne() {
+  return (
+    <svg
+      viewBox="0 0 300 272"
+      className="w-full h-auto"
+      role="img"
+      aria-label="One-to-one session: you and the teacher over your form"
+    >
+      <GradDefs />
+      <rect
+        x={66}
+        y={112}
+        width={168}
+        height={48}
+        rx={14}
+        fill="#fef4dc"
+        stroke="url(#gd-ring)"
+        strokeWidth={3}
+      />
+      <text
+        x={150}
+        y={142}
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="800"
+        fill="#14213d"
+        fontFamily="var(--font-display)"
+      >
+        YOUR FORM / DAF
+      </text>
+      <path
+        d="M150 94 V110 M150 162 V178"
+        stroke="url(#gd-ring)"
+        strokeWidth={3}
+        strokeLinecap="round"
+      />
+      <g className="viz-dot" style={d(150)}>
+        <circle cx={150} cy={58} r={36} fill="url(#gd-sun)" stroke="#ffffff" strokeWidth={4} />
+        <text
+          x={150}
+          y={63}
+          textAnchor="middle"
+          fontSize="12"
+          fontWeight="800"
+          fill="#14213d"
+          fontFamily="var(--font-display)"
+        >
+          TEACHER
+        </text>
+      </g>
+      <g className="viz-dot" style={d(350)}>
+        <circle cx={150} cy={214} r={36} fill="url(#gd-seat)" stroke="#ffffff" strokeWidth={4} />
+        <text
+          x={150}
+          y={219}
+          textAnchor="middle"
+          fontSize="14"
+          fontWeight="800"
+          fill="#ffffff"
+          fontFamily="var(--font-display)"
+        >
+          YOU
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function Format() {
+  const privatePct = ((GDPI.privateClasses * GDPI.privateMinutes) / 60 / GDPI.liveHours) * 100;
+  return (
+    <section className="section brut-band" id="format">
+      <div className="container-x">
+        <BoldHeader
+          invert
+          tag="Infographic · the room"
+          title={
+            <>
+              From <span className="g-text-warm">1</span> to{" "}
+              <span className="g-text-warm">6–8</span>.
+            </>
+          }
+          sub="Week 1 the room is you and the teacher. Then it fills up, because a GD needs real voices to compete with."
+        />
+        <VizIn className="grid lg:grid-cols-[1fr_auto_1fr] gap-6 items-stretch">
+          <div className="brut brut-warm p-6">
+            <div className="flex items-center justify-between gap-2">
+              <span className="brut-tag brut-tag-sun">Week 1 · private</span>
+              <span className="brut-num text-2xl text-ink">3 × 60 min</span>
+            </div>
+            <div className="mx-auto mt-2 max-w-[17rem]">
+              <OneToOne />
+            </div>
+            <p className="text-sm text-ink/85">
+              Cold mock, your form line by line, your core answers. Nobody else in the room, so
+              nothing is generic.
+            </p>
+          </div>
+          <div className="flex items-center justify-center" aria-hidden="true">
+            <span className="g-private flex h-16 w-16 rotate-90 items-center justify-center rounded-full text-ink shadow-[0_0_0_8px_rgba(255,255,255,.08),0_18px_36px_-12px_rgba(242,164,15,.8)] lg:rotate-0">
+              <Icon name="arrow-right" size={30} />
+            </span>
+          </div>
+          <div className="brut p-6">
+            <div className="flex items-center justify-between gap-2">
+              <span className="brut-tag">Weeks 2–4 · group</span>
+              <span className="brut-num text-2xl g-text">9 × 90 min</span>
+            </div>
+            <div className="mx-auto mt-2 max-w-[17rem]">
+              <RoundTable />
+            </div>
+            <p className="text-sm text-ink/85">
+              6 seats always filled, up to 8. Every learner speaks in every GD and sits in the
+              interview hot seat.
+            </p>
+          </div>
+        </VizIn>
+
+        <VizIn className="mt-10 brut p-6 md:p-7">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-ink/80">
+                Total live time
+              </p>
+              <p className="font-display text-lg font-extrabold text-ink">
+                Teacher in the room, live
+              </p>
+            </div>
+            <p className="brut-num text-5xl md:text-6xl g-text">16.5 hrs</p>
+          </div>
+          <div className="mt-5 flex h-16 gap-1.5 overflow-hidden rounded-2xl">
+            <div
+              className="viz-bar g-private flex items-center rounded-l-2xl px-4 font-display font-extrabold text-ink"
+              style={{ width: `${privatePct}%`, ...d(100) }}
+            >
+              3 h
+            </div>
+            <div
+              className="viz-bar g-gd flex items-center rounded-r-2xl px-4 font-display font-extrabold text-white"
+              style={{ width: `${100 - privatePct}%`, ...d(350) }}
+            >
+              13.5 h in the GDPI room
+            </div>
+          </div>
+          <div className="mt-2 flex justify-between text-xs font-bold uppercase tracking-wider text-ink/80">
+            <span>Private 1:1</span>
+            <span>Group · 6–8 learners</span>
+          </div>
+        </VizIn>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------- tracks */
+
+function Tracks() {
+  const head = ["g-pi", "g-gd", "g-mock"] as const;
+  return (
+    <section className="section bg-paper" id="tracks">
+      <div className="container-x">
+        <BoldHeader
+          tag="Who it's for"
+          title={
+            <>
+              Three panels. <span className="g-text">One room.</span>
+            </>
+          }
+          sub="Group discussions and WAT are the same for everyone. Interview practice splits by track, so an MBA aspirant is not asked about a district and a bank PO aspirant is not asked about a specialisation."
+        />
+        <VizIn className="grid md:grid-cols-3 gap-5 md:gap-6">
+          {GDPI_TRACKS.map((t, i) => {
+            const light = head[i] === "g-mock";
+            return (
+              <article
+                key={t.key}
+                className="viz-pop brut brut-hover flex flex-col overflow-hidden"
+                style={d(i * 110)}
+              >
+                <div className={`${head[i]} relative overflow-hidden px-6 py-5`}>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-5 right-3 brut-num text-[4.5rem] text-white opacity-20"
+                  >
+                    {t.tag}
+                  </span>
+                  <span className="relative inline-flex rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+                    {t.tag}
+                  </span>
+                  <h3
+                    className={`relative mt-3 text-2xl font-extrabold ${light ? "text-ink" : "text-white"}`}
+                  >
+                    {t.title}
+                  </h3>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-sm text-ink/85">{t.who}</p>
+                  <p className="mt-4 font-display text-xs font-extrabold uppercase tracking-wider text-brand-deep">
+                    The panel asks
+                  </p>
+                  <ul className="mt-2 space-y-2.5">
+                    {t.asks.map((a) => (
+                      <li
+                        key={a}
+                        className="flex items-start gap-2.5 text-sm font-semibold text-ink"
+                      >
+                        <span
+                          className={`mt-1 inline-block h-3 w-3 shrink-0 rounded-full ${head[i]}`}
+                        />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
+        </VizIn>
+        <div className="mt-10 grid md:grid-cols-[1.1fr_1fr] gap-8 items-center">
+          <div className="brut overflow-hidden">
+            <SmartImage
+              src={IMG.groupClass}
+              alt="Learners in a live online group class"
+              className="h-64 md:h-80 w-full"
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+          </div>
+          <div>
+            <p className="font-display text-3xl md:text-4xl font-extrabold text-ink leading-tight">
+              Mixed batch. <span className="g-text">Split hot seat.</span>
+            </p>
+            <p className="mt-3 text-ink/85">
+              Mixed tracks make GDs better: an engineer heading for an IIM and a graduate heading
+              for a bank board argue the same topic from different sides. When the interview starts,
+              the questions come from your own form.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------------------- infographic: scorecard */
+
+function ScoreRows({ rows, fill }: { rows: readonly { k: string; d: string }[]; fill: string }) {
+  return (
+    <ul className="mt-2 divide-y divide-border">
+      {rows.map((r, i) => (
+        <li key={r.k} className="grid grid-cols-[1fr_auto] items-center gap-3 py-3.5">
+          <div>
+            <p className="font-display text-lg font-extrabold text-ink">{r.k}</p>
+            <p className="text-sm text-ink/80">{r.d}</p>
+          </div>
+          <div className="flex gap-1" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <span
+                key={n}
+                className={`viz-pop h-5 w-5 rounded-md ${n <= 5 - (i % 3) ? fill : "bg-muted ring-1 ring-inset ring-border"}`}
+                style={d(i * 90 + n * 50)}
+              />
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Scorecard() {
+  return (
+    <section className="section bg-white" id="scorecard">
+      <div className="container-x">
+        <BoldHeader
+          tag="Infographic · how you're marked"
+          title={
+            <>
+              Same scorecard, <span className="g-text">every class.</span>
+            </>
+          }
+          sub="Each GD and each mock interview is marked 1–5 on the same five lines. Week 4 is marked on the same sheet as week 2, so you can see what changed."
+        />
+        <VizIn className="grid md:grid-cols-2 gap-6">
+          <div className="brut p-6">
+            <div className="flex items-center justify-between gap-2">
+              <span className="brut-tag">
+                <Icon name="messages" size={13} /> GD scorecard
+              </span>
+              <span className="text-xs font-bold uppercase tracking-wider text-ink/80">
+                1–5 each
+              </span>
+            </div>
+            <ScoreRows rows={GDPI_SCORECARD.gd} fill="g-gd" />
+          </div>
+          <div className="brut p-6">
+            <div className="flex items-center justify-between gap-2">
+              <span className="brut-tag">
+                <Icon name="mic" size={13} /> PI scorecard
+              </span>
+              <span className="text-xs font-bold uppercase tracking-wider text-ink/80">
+                1–5 each
+              </span>
+            </div>
+            <ScoreRows rows={GDPI_SCORECARD.pi} fill="g-pi" />
+          </div>
+        </VizIn>
+        <p className="mt-4 text-sm text-ink/80">
+          The filled boxes show what a filled-in sheet looks like. They are not a learner's score.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------- infographic: count back */
+
+function CountBack() {
+  const steps = [
+    { day: "Day 1", t: "Join", s: "Private class 1 · cold mock", c: "g-private", txt: "text-ink" },
+    {
+      day: "Day 1–7",
+      t: "Private week",
+      s: "Question bank + core answers",
+      c: "g-private",
+      txt: "text-ink",
+    },
+    { day: "Day 8–21", t: "GD · WAT · PI", s: "6 group classes", c: "g-gd", txt: "text-white" },
+    { day: "Day 22–28", t: "Full mocks", s: "Recorded panels + kit", c: "g-mock", txt: "text-ink" },
+    { day: "Day 29+", t: "Your panel", s: "Walk in rehearsed", c: "g-pi", txt: "text-white" },
+  ];
+  return (
+    <section className="section brut-wash" id="when">
+      <div className="container-x">
+        <BoldHeader
+          tag="Infographic · when to join"
+          title={
+            <>
+              Count back <span className="g-text">4 weeks</span> from your panel.
+            </>
+          }
+          sub="Most B-school WAT-GD-PI rounds fall between January and April. Bank, SSC, PSC and UPSC interviews follow each mains result. Panel sooner than 4 weeks? Ask on WhatsApp before you pay."
+        />
+        <VizIn className="brut p-2 md:p-2.5">
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-2">
+            {steps.map((s, i) => (
+              <li
+                key={s.day}
+                className={`viz-pop relative rounded-[1.1rem] p-5 ${s.c}`}
+                style={d(i * 120)}
+              >
+                <p
+                  className={`font-display text-xs font-extrabold uppercase tracking-wider ${s.txt}`}
+                >
+                  {s.day}
+                </p>
+                <p className={`mt-2 brut-num text-[1.7rem] ${s.txt}`}>{s.t}</p>
+                <p className={`mt-2 text-sm font-semibold ${s.txt}`}>{s.s}</p>
+                {i < steps.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-md lg:flex"
+                  >
+                    <Icon name="arrow-right" size={14} />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </VizIn>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------- infographic: fee slip */
+
+function Fee() {
+  return (
+    <section className="section bg-white" id="fee">
+      <div className="container-x grid lg:grid-cols-[1fr_1.05fr] gap-10 items-center">
+        <div>
+          <BoldHeader
+            tag="Fee · no admission fee"
+            title={
+              <>
+                One fee. <span className="g-text">Nothing hidden.</span>
+              </>
+            }
+            sub="₹4,999 covers the whole month: 3 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes."
+          />
+          <div className="grid grid-cols-2 gap-4 max-w-md">
+            <div className="g-private g-tile p-5">
+              <p className="brut-num text-5xl text-ink">₹0</p>
+              <p className="mt-1 text-sm font-bold text-ink">admission fee</p>
+            </div>
+            <div className="g-gd g-tile p-5">
+              <p className="brut-num text-5xl text-white">₹{GDPI.perClass}</p>
+              <p className="mt-1 text-sm font-bold text-white">≈ per live class</p>
+            </div>
+          </div>
+          <PaymentTrust className="mt-6" />
+        </div>
+        <VizIn className="brut brut-sticker-r relative mx-auto w-full max-w-md overflow-hidden">
+          <div className="relative p-6 md:p-7">
+            <div className="flex items-center justify-between">
+              <p className="font-display font-extrabold text-ink uppercase tracking-wider text-sm">
+                Fee slip
+              </p>
+              <span className="brut-tag">1 month</span>
+            </div>
+            <ul className="mt-4 divide-y divide-dashed divide-border border-y border-border">
+              {GDPI_FEE_LINES.map((l, i) => (
+                <li
+                  key={l.k}
+                  className="viz-pop flex items-center justify-between gap-3 py-3"
+                  style={d(i * 90)}
+                >
+                  <span className="text-sm font-semibold text-ink">{l.k}</span>
+                  <span
+                    className={`font-display font-extrabold ${l.v === "₹0" ? "rounded-full bg-brand-soft px-2.5 py-0.5 text-brand-deep" : "text-ink"}`}
+                  >
+                    {l.v}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 flex items-end justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-ink/80">Total</p>
+                <p className="text-xs text-ink/80">inclusive of taxes</p>
+              </div>
+              <p className="brut-num text-6xl g-text">₹4,999</p>
+            </div>
+            <div className="mt-5" data-cta-location="fee">
+              <WaButton
+                message={GDPI.waSeat}
+                variant="wa"
+                size="lg"
+                className="w-full"
+                goal="gdpi_seat"
+              >
+                Ask for the next batch
+              </WaButton>
+            </div>
+          </div>
+        </VizIn>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------- take-home kit */
+
+function Kit() {
+  const chips = ["g-private", "g-gd", "g-pi", "g-wat", "g-mock", "g-gd", "g-pi", "g-private"];
+  return (
+    <section className="section bg-paper" id="kit">
+      <div className="container-x">
+        <BoldHeader
+          tag="What you walk out with"
+          title={
+            <>
+              <span className="g-text">8 things</span> in your folder by week 4.
+            </>
+          }
+        />
+        <VizIn as="ul" className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          {GDPI_KIT.map((k, i) => {
+            const dark = !["g-private", "g-mock"].includes(chips[i]);
+            return (
+              <li key={k.t} className="viz-pop brut brut-hover p-5 md:p-6" style={d(i * 70)}>
+                <span
+                  className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-[0_12px_24px_-12px_rgba(20,33,61,.6)] ${chips[i]} ${dark ? "text-white" : "text-ink"}`}
+                >
+                  <Icon name={k.icon} size={24} />
+                </span>
+                <p className="mt-4 font-display text-lg md:text-xl font-extrabold text-ink leading-tight">
+                  {k.t}
+                </p>
+                <p className="mt-1 text-sm text-ink/85">{k.d}</p>
+              </li>
+            );
+          })}
+        </VizIn>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------ week by week */
+
+function Syllabus() {
+  return (
+    <section className="section bg-white" id="syllabus">
+      <div className="container-x">
+        <BoldHeader
+          tag="Syllabus · week by week"
+          title={
+            <>
+              What happens in <span className="g-text">each class.</span>
+            </>
+          }
+          sub="Open a week to see every class, what you practise and what you take away."
+        />
+        <div className="space-y-5">
+          {GDPI_WEEKS.map((w) => (
+            <details
+              key={w.week}
+              className={`brut group ${w.week === 1 ? "brut-warm" : ""}`}
+              open={w.week === 1}
+            >
+              <summary className="flex cursor-pointer list-none items-center gap-4 rounded-[1.3rem] p-4 md:p-5">
+                <span
+                  className={`brut-num flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${w.week === 1 ? "g-private text-ink" : "g-gd text-white"}`}
+                >
+                  {w.week}
+                </span>
+                <span className="flex-1">
+                  <span className="block font-display text-xl md:text-2xl font-extrabold text-ink">
+                    Week {w.week}: {w.name}
+                  </span>
+                  <span className="block text-sm font-semibold text-ink/80">
+                    {w.format} · {w.goal}
+                  </span>
+                </span>
+                <span className="brut-caret flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-2xl font-extrabold leading-none text-brand-deep">
+                  +
+                </span>
+              </summary>
+              <div className="grid md:grid-cols-3 gap-4 border-t border-border p-4 md:p-5">
+                {w.classes.map((c) => {
+                  const s = KIND_STYLE[c.kind];
+                  return (
+                    <article
+                      key={c.n}
+                      className="flex flex-col rounded-2xl bg-paper p-5 ring-1 ring-inset ring-border"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className={`inline-block h-3.5 w-3.5 rounded-full ${s.fill}`} />
+                        <span className="font-display text-xs font-extrabold uppercase tracking-wider text-ink">
+                          Class {c.n} · {CLASS_KIND[c.kind].label}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 text-lg font-display font-extrabold text-ink">
+                        {c.title}
+                      </h3>
+                      <ul className="mt-2 space-y-1.5">
+                        {c.items.map((it) => (
+                          <li key={it} className="flex gap-2 text-sm text-ink/90">
+                            <Icon name="check" size={15} className="mt-0.5 shrink-0 text-brand" />
+                            {it}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-auto pt-3 text-sm font-bold text-ink">
+                        <span className="mr-1 rounded-full g-private px-2 py-0.5 text-xs uppercase tracking-wider">
+                          Output
+                        </span>
+                        {c.output}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------- fit + compare */
+
+function Fit() {
+  return (
+    <section className="section brut-wash" id="fit">
+      <div className="container-x">
+        <BoldHeader
+          tag="Honest fit check"
+          title={
+            <>
+              Is this the <span className="g-text">right room?</span>
+            </>
+          }
+        />
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="brut p-6">
+            <span className="brut-tag">
+              <Icon name="check" size={13} /> Join if
+            </span>
+            <ul className="mt-4 space-y-3">
+              {GDPI_FIT.yes.map((y) => (
+                <li key={y} className="flex gap-3 font-semibold text-ink">
+                  <span className="g-gd flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white">
+                    <Icon name="check" size={14} />
+                  </span>
+                  {y}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="brut brut-warm p-6">
+            <span className="brut-tag brut-tag-sun">
+              <Icon name="ban" size={13} /> Not for you if
+            </span>
+            <ul className="mt-4 space-y-3">
+              {GDPI_FIT.no.map((n) => (
+                <li key={n} className="flex gap-3 font-semibold text-ink">
+                  <span className="g-mock flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink">
+                    <Icon name="close" size={14} />
+                  </span>
+                  {n}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-8 brut-sm p-5 grid md:grid-cols-[auto_1fr_auto] gap-4 items-center">
+          <span className="brut-tag">Job interview, not GDPI?</span>
+          <p className="text-sm text-ink/90">
+            <strong className="text-ink">Interview Preparation</strong> is the 2-month course for
+            job HR screens: 60-second intro, STAR stories, salary talk. ₹2,499/month, inclusive of
+            taxes.
+          </p>
+          <Link
+            to="/course-interview-preparation"
+            className="inline-flex items-center gap-1 font-display font-bold text-brand-deep hover:underline"
+          >
+            Compare <Icon name="arrow-right" size={15} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------- final CTA */
+
+function FinalCta() {
+  return (
+    <section className="section brut-band" data-cta-location="final">
+      <div className="container-x grid lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
+        <div>
+          <span className="brut-tag brut-tag-glass">Seats are 6–8 per batch</span>
+          <h2 className="mt-4 text-4xl md:text-6xl font-extrabold text-white leading-[1]">
+            Rehearse the panel <span className="g-text-warm">before</span> it's real.
+          </h2>
+          <p className="mt-4 max-w-xl text-lg text-white/90">
+            1 month · 3 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee.
+          </p>
+        </div>
+        <div className="brut p-6">
+          <p className="font-display text-xl font-extrabold text-ink">Tell us your panel date</p>
+          <p className="mt-1 text-sm text-ink/85">
+            We'll reply with the next batch start, slot times and whether 4 weeks fits before your
+            interview.
+          </p>
+          <div className="mt-4 flex flex-col gap-3">
+            <WaButton
+              message={GDPI.waSeat}
+              variant="wa"
+              size="lg"
+              className="w-full"
+              goal="gdpi_seat"
+            >
+              {CHAT_CTA}
+            </WaButton>
+            <WaButton message={GDPI.waMessage} variant="sun" size="lg" className="w-full">
+              {DEMO_CTA}
+            </WaButton>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function GdpiPage() {
+  const faqs = PAGES[GDPI.path]?.faqs ?? [];
+  return (
+    <Layout waMessage={GDPI.waMessage}>
+      <div className="gdpi">
+        <Hero />
+        <Marquee />
+        <JumpNav />
+        <ClassMap />
+        <Format />
+        <Tracks />
+        <Scorecard />
+        <CountBack />
+        <Fee />
+        <Kit />
+        <Syllabus />
+        <Fit />
+        <FaqSection
+          faqs={faqs}
+          title="GDPI Preparation: Questions & Answers"
+          waMessage={GDPI.waMessage}
+          className="section bg-white"
+        />
+        <FinalCta />
+      </div>
+    </Layout>
+  );
+}
