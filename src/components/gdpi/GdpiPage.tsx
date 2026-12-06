@@ -1,5 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { Layout } from "@/components/Layout";
 import { Icon, type IconName } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
@@ -351,151 +357,342 @@ function Legend() {
 
 type Week = (typeof GDPI_WEEKS)[number];
 
-/**
- * One week of the map. Desktop: label tile + 3 class tiles in a grid.
- * Mobile: one swipeable strip (scroll-snap) — the week card, then its three
- * classes — with dots that follow the swipe. The slide in view sits at full
- * size; its neighbours shrink back a little. CSS: .week-swipe in styles.css.
- */
-function WeekRow({ week: w, wi }: { week: Week; wi: number }) {
-  const track = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const slides = w.classes.length + 1;
+/** Resting tilt of each card in a mobile deck, so the stack fans a little. */
+const DECK_TILT = [-3, 2.5, -2, 3.5];
+const SWIPE_AT = 70;
 
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const first = el.children[0] as HTMLElement | undefined;
-        if (!first) return;
-        const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
-        setActive(Math.max(0, Math.min(slides - 1, Math.round(el.scrollLeft / step))));
-      });
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      el.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, [slides]);
+/**
+ * One week of the map as flashcards.
+ *
+ * Desktop: the week card + 3 class cards in a grid; click a class card to
+ * flip it to what happens in class and what you leave with.
+ * Phones: the same four cards stacked as a deck. Swipe the top card away (or
+ * use the arrows/dots), tap it to flip. The last card deals the deck again.
+ * Positions come in as --m-* variables that only the phone CSS reads.
+ * CSS: .deck in src/styles.css.
+ */
+function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
+  const count = w.classes.length + 1;
+  const [active, setActive] = useState(0);
+  const [flipped, setFlipped] = useState<boolean[]>(() => w.classes.map(() => false));
+  const [dx, setDx] = useState(0);
+  const drag = useRef<{ x: number; y: number; on: boolean } | null>(null);
+  const swallowClick = useRef(false);
 
   const go = (i: number) => {
-    const el = track.current;
-    const target = el?.querySelectorAll<HTMLElement>("[data-slide]")[i];
-    if (!el || !target) return;
-    el.scrollTo({
-      left: target.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft),
-      behavior: "smooth",
-    });
+    setActive(((i % count) + count) % count);
+    setDx(0);
+  };
+  const flip = (ci: number) => setFlipped((f) => f.map((v, j) => (j === ci ? !v : v)));
+  const phone = () => window.matchMedia("(max-width: 767.98px)").matches;
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!phone() || e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, on: false };
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = drag.current;
+    if (!g) return;
+    const mx = e.clientX - g.x;
+    const my = e.clientY - g.y;
+    if (!g.on) {
+      if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) {
+        drag.current = null; // a page scroll, not a swipe
+        return;
+      }
+      if (Math.abs(mx) < 8) return;
+      g.on = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    setDx(mx);
+  };
+  const onPointerEnd = () => {
+    const g = drag.current;
+    drag.current = null;
+    if (!g?.on) return;
+    swallowClick.current = true;
+    if (dx <= -SWIPE_AT) go(active + 1);
+    else if (dx >= SWIPE_AT) go(active - 1);
+    else setDx(0);
   };
 
+  const place = (i: number): CSSProperties => {
+    const k = i - active;
+    const v = (t: string, r: string, s: number, o: number, z: number) =>
+      ({
+        "--m-t": t,
+        "--m-r": r,
+        "--m-s": String(s),
+        "--m-o": String(o),
+        "--m-z": String(z),
+      }) as CSSProperties;
+    if (k < 0) return v("-135% -2rem", "-20deg", 0.9, 0, i);
+    if (k === 0) return v(`${dx}px 0`, `${dx * 0.06}deg`, 1, 1, 20);
+    const depth = Math.min(k, 3);
+    return v(`0 ${depth * 15}px`, `${DECK_TILT[i]}deg`, 1 - depth * 0.05, 1, 20 - k);
+  };
+  const cardState = (i: number) => ({
+    "data-card": "",
+    "data-top": i === active || undefined,
+    "data-drag": (i === active && drag.current?.on) || undefined,
+  });
+
+  const nowLabel =
+    active === 0 ? `Week ${w.week}` : `Class ${String(w.classes[active - 1].n).padStart(2, "0")}`;
+
   return (
-    <div>
+    <div className="deck-wrap">
       <div
-        ref={track}
-        className="week-swipe md:grid md:grid-cols-[13rem_1fr] gap-3 md:gap-4 items-stretch"
+        className="deck md:grid md:grid-cols-[13rem_1fr] gap-3 md:gap-4 items-stretch"
         role="group"
         aria-label={`Week ${w.week}: ${w.name}`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onClickCapture={(e) => {
+          if (!swallowClick.current) return;
+          swallowClick.current = false;
+          e.stopPropagation();
+          e.preventDefault();
+        }}
       >
+        {/* Week card */}
         <div
-          data-slide
-          data-on={active === 0 || undefined}
-          className="viz-pop g-tile g-photo relative flex min-h-[8.5rem] flex-col justify-between gap-2 overflow-hidden p-5 md:p-4"
-          style={d(wi * 140)}
+          {...cardState(0)}
+          className="deck-card viz-pop"
+          style={{ ...d(wi * 140), ...place(0) }}
         >
-          <SmartImage src={WEEK_PHOTO[wi]} alt="" fill sizes="(min-width: 768px) 13rem, 80vw" />
-          <span aria-hidden="true" className={`absolute inset-0 veil-w${w.week}`} />
-          <div className="relative">
-            <p className="brut-num text-4xl md:text-[2.15rem] text-white whitespace-nowrap">
-              Week {w.week}
-            </p>
-            <p className="mt-1.5 font-display text-lg md:text-base font-extrabold text-white leading-tight">
-              {w.name}
-            </p>
+          <div className="face g-photo g-tile relative flex h-full flex-col justify-between gap-3 overflow-hidden p-5 md:p-4">
+            <SmartImage src={WEEK_PHOTO[wi]} alt="" fill sizes="(min-width: 768px) 13rem, 90vw" />
+            <span aria-hidden="true" className={`absolute inset-0 veil-w${w.week}`} />
+            <div className="relative">
+              <span className="week-kicker">Week</span>
+              <p className="week-num" data-n={w.week}>
+                {w.week}
+              </p>
+            </div>
+            <div className="relative">
+              <p className="font-display text-xl md:text-base font-extrabold text-white leading-tight">
+                {w.name}
+              </p>
+              <p className="mt-2 text-xs font-bold uppercase tracking-wider text-white/90">
+                {w.format}
+              </p>
+            </div>
           </div>
-          <p className="relative text-xs font-bold uppercase tracking-wider text-white">
-            {w.format}
-          </p>
-          <span className="swipe-next md:hidden" aria-hidden="true">
-            <Icon name="arrow-right" size={16} />
-          </span>
+          <button
+            type="button"
+            className="deck-hit md:hidden"
+            aria-label={`Week ${w.week}: next card`}
+            onClick={() => go(active + 1)}
+          />
         </div>
-        <ol className="week-classes md:grid md:grid-cols-3 gap-3 md:gap-4">
+
+        {/* Class flashcards */}
+        <ol className="deck-classes md:grid md:grid-cols-3 gap-3 md:gap-4">
           {w.classes.map((c, ci) => {
             const s = KIND_STYLE[c.kind];
+            const num = String(c.n).padStart(2, "0");
+            const on = flipped[ci];
             return (
               <li
                 key={c.n}
-                data-slide
-                data-on={active === ci + 1 || undefined}
-                className={`viz-pop g-tile brut-hover relative flex flex-col overflow-hidden p-5 ${s.fill}`}
-                style={d(wi * 140 + (ci + 1) * 80)}
+                {...cardState(ci + 1)}
+                className="deck-card viz-pop"
+                style={{ ...d(wi * 140 + (ci + 1) * 80), ...place(ci + 1) }}
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-6 -bottom-8 brut-num text-[7rem] opacity-[0.14] text-white"
-                >
-                  {String(c.n).padStart(2, "0")}
-                </span>
-                <div className="relative flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
-                    <Icon name={s.icon} size={13} />
-                    {CLASS_KIND[c.kind].short}
-                  </span>
-                  <span className={`brut-num text-3xl ${s.text}`}>
-                    {String(c.n).padStart(2, "0")}
-                  </span>
+                <div className="flip" data-flipped={on || undefined}>
+                  <div
+                    className={`face face-front g-tile relative flex flex-col overflow-hidden p-5 ${s.fill}`}
+                    aria-hidden={on || undefined}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-6 -bottom-8 brut-num text-[7rem] md:text-[9rem] opacity-[0.14] text-white"
+                    >
+                      {num}
+                    </span>
+                    <div className="relative flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+                        <Icon name={s.icon} size={13} />
+                        {CLASS_KIND[c.kind].short}
+                      </span>
+                      <span className={`brut-num text-3xl ${s.text}`}>{num}</span>
+                    </div>
+                    <h3
+                      className={`relative mt-3 text-xl font-display font-extrabold leading-snug ${s.text}`}
+                    >
+                      {c.title}
+                    </h3>
+                    <p className={`relative mt-1 text-sm font-semibold ${s.sub}`}>{c.line}</p>
+                    <div className="relative mt-auto flex items-end justify-between gap-3 pt-4">
+                      <p className={`text-xs font-bold uppercase tracking-wider ${s.text}`}>
+                        {c.kind === "private" ? "60 min · just you" : "90 min · 6–8 learners"}
+                      </p>
+                      <span className="flip-chip" aria-hidden="true">
+                        <Icon name="refresh" size={13} /> Flip
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    className="face face-back brut relative flex flex-col p-5"
+                    aria-hidden={!on || undefined}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider ${s.fill} ${s.text}`}
+                      >
+                        <Icon name={s.icon} size={13} />
+                        Class {num}
+                      </span>
+                      <span className="text-[0.7rem] font-extrabold uppercase tracking-wider text-ink/60">
+                        In class
+                      </span>
+                    </div>
+                    <ul className="mt-3 space-y-2 md:space-y-1.5">
+                      {c.items.map((it) => (
+                        <li
+                          key={it}
+                          className="flex gap-2 text-sm md:text-[0.8rem] font-semibold leading-snug text-ink"
+                        >
+                          <span className="mt-0.5 shrink-0 text-brand">
+                            <Icon name="check" size={14} />
+                          </span>
+                          {it}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="back-out mt-auto">
+                      <p className="text-[0.68rem] font-extrabold uppercase tracking-wider text-ink/70">
+                        You leave with
+                      </p>
+                      <p className="mt-0.5 font-display text-sm font-extrabold leading-snug text-ink">
+                        {c.output}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <h3
-                  className={`relative mt-3 text-lg md:text-xl font-display font-extrabold leading-snug ${s.text}`}
-                >
-                  {c.title}
-                </h3>
-                <p className={`relative mt-1 text-sm font-semibold ${s.sub}`}>{c.line}</p>
-                <p
-                  className={`relative mt-auto pt-4 text-xs font-bold uppercase tracking-wider ${s.text}`}
-                >
-                  {c.kind === "private" ? "60 min · just you" : "90 min · 6–8 learners"}
-                </p>
+                <button
+                  type="button"
+                  className="deck-hit"
+                  aria-pressed={on}
+                  aria-label={`Class ${c.n}, ${c.title}: ${on ? "show the front" : "flip to see what happens in class"}`}
+                  onClick={() => flip(ci)}
+                />
               </li>
             );
           })}
         </ol>
       </div>
-      <div className="mt-3 flex items-center justify-between gap-3 md:hidden">
-        <p className="text-xs font-bold uppercase tracking-wider text-ink/70" aria-live="polite">
-          {active === 0
-            ? `Week ${w.week}`
-            : `Class ${String(w.classes[active - 1].n).padStart(2, "0")}`}
-          <span className="text-ink/50">
-            {" "}
-            · {active + 1}/{slides}
-          </span>
-        </p>
-        <div className="flex items-center gap-1.5">
-          {Array.from({ length: slides }, (_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => go(i)}
-              aria-label={i === 0 ? `Week ${w.week} overview` : `Class ${w.classes[i - 1].n}`}
-              aria-current={active === i || undefined}
-              className="swipe-dot"
-            />
-          ))}
+
+      {/* Phone controls */}
+      <div className="deck-bar md:hidden">
+        <button
+          type="button"
+          className="deck-arrow"
+          aria-label="Previous card"
+          onClick={() => go(active - 1)}
+        >
+          <Icon name="caret-left" size={18} />
+        </button>
+        <div className="flex flex-col items-center gap-1.5">
+          <p
+            className="text-xs font-extrabold uppercase tracking-wider text-ink"
+            aria-live="polite"
+          >
+            {nowLabel}{" "}
+            <span className="text-ink/50">
+              · {active + 1}/{count}
+            </span>
+          </p>
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: count }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => go(i)}
+                aria-label={i === 0 ? `Week ${w.week} card` : `Class ${w.classes[i - 1].n}`}
+                aria-current={active === i || undefined}
+                className="swipe-dot"
+              />
+            ))}
+          </div>
         </div>
+        <button
+          type="button"
+          className="deck-arrow deck-arrow-next"
+          aria-label={active === count - 1 ? "Deal the week again" : "Next card"}
+          onClick={() => go(active + 1)}
+        >
+          <Icon name={active === count - 1 ? "refresh" : "caret-right"} size={18} />
+        </button>
       </div>
+    </div>
+  );
+}
+
+/** Slow-drifting shapes behind the class map: decoration only. */
+function MapObjects() {
+  return (
+    <div className="map-objects" aria-hidden="true">
+      <svg className="obj obj-ring" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="obj-g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#04815b" />
+            <stop offset="0.5" stopColor="#2f5bea" />
+            <stop offset="1" stopColor="#7a5af0" />
+          </linearGradient>
+          <linearGradient id="obj-g2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffd166" />
+            <stop offset="1" stopColor="#e8735b" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="50"
+          cy="50"
+          r="38"
+          fill="none"
+          stroke="url(#obj-g1)"
+          strokeWidth="10"
+          strokeDasharray="18 10"
+        />
+      </svg>
+      <svg className="obj obj-star" viewBox="0 0 100 100">
+        <path d="M50 4 61 39 96 50 61 61 50 96 39 61 4 50 39 39Z" fill="url(#obj-g2)" />
+      </svg>
+      <svg className="obj obj-squiggle" viewBox="0 0 160 40">
+        <path
+          d="M4 20c12-16 24-16 36 0s24 16 36 0 24-16 36 0 24 16 36 0"
+          fill="none"
+          stroke="#e8735b"
+          strokeWidth="8"
+          strokeLinecap="round"
+        />
+      </svg>
+      <svg className="obj obj-plus" viewBox="0 0 100 100">
+        <path d="M38 6h24v32h32v24H62v32H38V62H6V38h32Z" fill="#2f5bea" />
+      </svg>
+      <svg className="obj obj-dots" viewBox="0 0 100 100">
+        {Array.from({ length: 16 }, (_, i) => (
+          <circle
+            key={i}
+            cx={14 + (i % 4) * 24}
+            cy={14 + Math.floor(i / 4) * 24}
+            r="5"
+            fill="#04815b"
+          />
+        ))}
+      </svg>
     </div>
   );
 }
 
 function ClassMap() {
   return (
-    <section className="section brut-wash" id="map">
-      <div className="container-x">
+    <section className="section brut-wash relative overflow-hidden" id="map">
+      <MapObjects />
+      <div className="container-x relative">
         <BoldHeader
           tag="Infographic · the month"
           title={
@@ -503,15 +700,17 @@ function ClassMap() {
               12 classes. 4 weeks. <span className="g-text">One grid.</span>
             </>
           }
-          sub="Every class has one job. Week 1 is yours alone; weeks 2–4 are the panel room."
+          sub="Every class has one job. Week 1 is yours alone; weeks 2–4 are the panel room. Flip any card to see what happens in that class."
         />
         <Legend />
-        <p className="swipe-hint mt-5 md:hidden" aria-hidden="true">
-          <Icon name="arrow-right" size={14} /> Swipe each week
+        <p className="deck-hint mt-5" aria-hidden="true">
+          <Icon name="refresh" size={14} />
+          <span className="md:hidden">Swipe the deck · tap a card to flip</span>
+          <span className="hidden md:inline">Click a card to flip it</span>
         </p>
-        <VizIn className="mt-4 md:mt-6 space-y-6 md:space-y-4">
+        <VizIn className="mt-5 md:mt-6 space-y-8 md:space-y-4">
           {GDPI_WEEKS.map((w, wi) => (
-            <WeekRow key={w.week} week={w} wi={wi} />
+            <WeekDeck key={w.week} week={w} wi={wi} />
           ))}
         </VizIn>
       </div>

@@ -2416,67 +2416,264 @@ main h1 {
       rgba(232, 115, 91, 0.35) 100%
     );
   }
-  /* Class map on phones: each week is a swipe strip (scroll-snap). */
+  /* ---- Class map flashcards (WeekDeck) ---- */
+  .gdpi .deck-card {
+    position: relative;
+    isolation: isolate;
+    perspective: 1400px;
+    border-radius: 1.5rem;
+  }
+  /* Spinning gradient frame: shows on hover, focus and the top card. */
+  .gdpi .deck-card::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+    border-radius: calc(1.5rem + 4px);
+    background: conic-gradient(
+      from var(--spin, 0deg),
+      #04815b,
+      #f2a40f,
+      #e8735b,
+      #2f5bea,
+      #7a5af0,
+      #04815b
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: frame-spin 4s linear infinite;
+  }
+  .gdpi .deck-card:hover::before,
+  .gdpi .deck-card:focus-within::before {
+    opacity: 1;
+  }
+  .gdpi .deck-card .face {
+    border-radius: 1.5rem;
+  }
+  .gdpi .deck-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 1.5rem;
+    cursor: pointer;
+  }
+  .gdpi .deck-hit:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 5px;
+  }
+  /* 3D flip: both faces share one grid cell, so the card is as tall as the
+     taller face and nothing jumps when it turns. */
+  .gdpi .flip {
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.3, 1.35, 0.4, 1);
+  }
+  .gdpi .flip[data-flipped] {
+    transform: rotateY(180deg);
+  }
+  .gdpi .flip > .face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .gdpi .flip > .face-back {
+    transform: rotateY(180deg);
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--g-frame) border-box;
+  }
+  .gdpi .back-out {
+    margin-top: auto;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.9rem;
+    background:
+      linear-gradient(var(--amber-soft), var(--amber-soft)) padding-box,
+      var(--g-warm) border-box;
+    border: 2px solid transparent;
+  }
+  .gdpi .flip-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.9);
+    transition: rotate 0.3s ease;
+  }
+  .gdpi .deck-card:hover .flip-chip svg {
+    animation: chip-turn 0.8s ease;
+  }
+  /* Week card: small kicker, huge number with an outlined echo. */
+  .gdpi .week-kicker {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .gdpi .week-num {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    width: max-content;
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 7rem;
+    line-height: 0.82;
+    letter-spacing: -0.06em;
+    color: #fff;
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.18);
+  }
+  .gdpi .week-num::after {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
+    text-shadow: none;
+    translate: 14px 10px;
+    animation: echo-drift 5s ease-in-out infinite;
+  }
+  .gdpi .deck-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      var(--g-frame) border-box;
+    border: 2px solid transparent;
+    box-shadow: var(--g-glow);
+  }
+  .gdpi .deck-hint svg {
+    animation: chip-turn 2.4s ease-in-out infinite;
+  }
+  /* Drifting shapes behind the map. */
+  .gdpi .map-objects {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .gdpi .obj {
+    position: absolute;
+    opacity: 0.55;
+  }
+  .gdpi .obj-ring {
+    width: 9rem;
+    top: 3rem;
+    right: 6%;
+    animation: obj-spin 22s linear infinite;
+  }
+  .gdpi .obj-star {
+    width: 3.4rem;
+    top: 16rem;
+    left: 2%;
+    animation: obj-bob 6s ease-in-out infinite;
+  }
+  .gdpi .obj-squiggle {
+    width: 9rem;
+    bottom: 6rem;
+    left: 3%;
+    animation: obj-drift 9s ease-in-out infinite;
+  }
+  .gdpi .obj-plus {
+    width: 2.6rem;
+    bottom: 12rem;
+    right: 2%;
+    animation: obj-spin 14s linear infinite reverse;
+  }
+  .gdpi .obj-dots {
+    width: 5rem;
+    top: 9rem;
+    left: 40%;
+    opacity: 0.25;
+    animation: obj-drift 11s ease-in-out infinite;
+  }
+
+  /* Phones: each week is a stacked deck. */
   @media (max-width: 767.98px) {
-    .gdpi .week-swipe {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      /* Room for the tiles' glow so the scroller doesn't clip it to a box. */
-      margin: -1.5rem -1.25rem -2rem;
-      padding: 1.5rem 1.25rem 2.5rem;
-      scroll-padding-inline: 1.25rem;
+    .gdpi .deck {
+      display: grid;
+      padding-bottom: 3.25rem;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .gdpi .week-swipe::-webkit-scrollbar {
-      display: none;
-    }
-    .gdpi .week-classes {
+    .gdpi .deck-classes {
       display: contents;
     }
-    .gdpi .week-swipe > [data-slide],
-    .gdpi .week-classes > [data-slide] {
-      flex: 0 0 80%;
-      min-height: 13.5rem;
-      scroll-snap-align: start;
+    .gdpi .deck [data-card] {
+      grid-area: 1 / 1;
+      min-height: 21rem;
+      transform-origin: 50% 100%;
+      translate: var(--m-t);
+      rotate: var(--m-r);
+      scale: var(--m-s);
+      opacity: var(--m-o);
+      z-index: var(--m-z);
+      pointer-events: none;
     }
-    .gdpi .week-swipe [data-slide]:not([data-on]) {
-      scale: 0.93;
-      opacity: 0.72;
-      filter: saturate(0.85);
+    .gdpi .deck [data-card][data-top] {
+      pointer-events: auto;
     }
-    .gdpi .swipe-next {
-      position: absolute;
-      right: 1rem;
-      bottom: 1rem;
+    .gdpi .deck [data-card]:not([data-top]) .face {
+      filter: saturate(0.8) brightness(0.97);
+    }
+    .gdpi .deck [data-card][data-top]::before {
+      opacity: 1;
+    }
+    .gdpi .deck [data-card] .face {
+      box-shadow: 0 22px 40px -26px rgba(20, 33, 61, 0.55);
+    }
+    .gdpi .week-num {
+      font-size: 9rem;
+    }
+    .gdpi .deck-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .gdpi .deck-arrow {
       display: grid;
       place-items: center;
-      width: 2.25rem;
-      height: 2.25rem;
+      width: 2.9rem;
+      height: 2.9rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
       color: var(--ink);
-      animation: swipe-nudge 1.6s ease-in-out infinite;
-    }
-    .gdpi .swipe-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      border-radius: 999px;
-      padding: 0.35rem 0.8rem;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-      background: #fff;
+      background:
+        linear-gradient(#fff, #fff) padding-box,
+        var(--g-frame) border-box;
+      border: 2.5px solid transparent;
       box-shadow: var(--g-glow);
+      transition: scale 0.2s ease;
     }
-    .gdpi .swipe-hint svg {
-      animation: swipe-nudge 1.6s ease-in-out infinite;
+    .gdpi .deck-arrow:active {
+      scale: 0.9;
     }
     .gdpi .swipe-dot {
+      position: relative;
       width: 0.55rem;
       height: 0.55rem;
       border-radius: 999px;
@@ -2485,46 +2682,82 @@ main h1 {
         width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
         background 0.35s ease;
     }
-    .gdpi .swipe-dot[aria-current] {
-      width: 1.6rem;
-      background: var(--g-frame);
-    }
-    /* Larger hit area without changing the dot's look. */
-    .gdpi .swipe-dot {
-      position: relative;
-    }
     .gdpi .swipe-dot::after {
       content: "";
       position: absolute;
       inset: -0.6rem -0.25rem;
     }
-  }
-  @media (min-width: 640px) and (max-width: 767.98px) {
-    .gdpi .week-swipe {
-      margin-inline: -1.75rem;
-      padding-inline: 1.75rem;
-      scroll-padding-inline: 1.75rem;
+    .gdpi .swipe-dot[aria-current] {
+      width: 1.6rem;
+      background: var(--g-frame);
     }
-    .gdpi .week-swipe > [data-slide],
-    .gdpi .week-classes > [data-slide] {
-      flex-basis: 46%;
+    .gdpi .obj-ring {
+      width: 6rem;
+      top: 1.5rem;
+      right: -1.5rem;
+    }
+    .gdpi .obj-dots,
+    .gdpi .obj-squiggle {
+      display: none;
     }
   }
-  @keyframes swipe-nudge {
+  @keyframes frame-spin {
+    to {
+      --spin: 360deg;
+    }
+  }
+  @keyframes echo-drift {
+    0%,
+    100% {
+      translate: 14px 10px;
+    }
+    50% {
+      translate: 20px 4px;
+    }
+  }
+  @keyframes chip-turn {
+    0%,
+    70%,
+    100% {
+      rotate: 0deg;
+    }
+    85% {
+      rotate: 180deg;
+    }
+  }
+  @keyframes obj-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes obj-bob {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: -8deg;
+    }
+    50% {
+      translate: 0 -18px;
+      rotate: 10deg;
+    }
+  }
+  @keyframes obj-drift {
     0%,
     100% {
       translate: 0 0;
     }
     50% {
-      translate: 5px 0;
+      translate: 24px -10px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .gdpi .swipe-next,
-    .gdpi .swipe-hint svg {
+    .gdpi .deck-card::before,
+    .gdpi .week-num::after,
+    .gdpi .deck-hint svg,
+    .gdpi .obj {
       animation: none;
     }
-    .gdpi .week-swipe [data-slide] {
+    .gdpi .flip {
       transition: none;
     }
   }
@@ -2577,14 +2810,25 @@ main h1 {
   }
 }
 
-/* GDPI swipe slides: unlayered so it outranks the .viz-pop entrance
-   transition, which would otherwise drop the scale/filter easing. */
+/* GDPI flashcards. @property can't sit inside a layer: it lets the frame's
+   conic gradient angle animate. */
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+/* Deck motion, unlayered so it outranks the .viz-pop entrance transition
+   (which would put its stagger delay on every swipe). */
 @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
-  html.js .gdpi .week-swipe [data-slide] {
+  html.js .gdpi .deck [data-card] {
     transition:
       opacity 0.45s ease,
       transform 0.6s var(--ease-pro) var(--d, 0ms),
-      scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-      filter 0.45s ease;
+      translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      rotate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html.js .gdpi .deck [data-card][data-drag] {
+    transition: none;
   }
 }
