@@ -1971,7 +1971,7 @@ function Fee() {
                 <FeeText text="₹4,999 covers the whole month: 3 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes." />
               }
             />
-            <VizIn className="grid grid-cols-3 gap-3 max-w-lg">
+            <VizIn className="fee-tiles grid grid-cols-3 gap-3 max-w-lg">
               {FEE_TILES.map((t, i) => {
                 const s = KIND_STYLE[t.kind];
                 return (
@@ -2028,7 +2028,7 @@ function Fee() {
                         <span className="text-sm font-semibold text-ink">{l.k}</span>
                       </span>
                       <span className={`fee-val ${free ? "is-free" : "is-paid"}`}>
-                        {free ? "Free" : l.v}
+                        {free ? "Free" : <FeeText text={l.v} />}
                         {free ? <span className="sr-only"> (₹0)</span> : null}
                       </span>
                     </li>
