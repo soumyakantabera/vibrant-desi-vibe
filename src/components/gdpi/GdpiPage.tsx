@@ -20,8 +20,12 @@ import {
   CLASS_KIND,
   GDPI,
   GDPI_FEE_LINES,
+  GDPI_COUNTS,
   GDPI_FIT,
   GDPI_KIT,
+  GDPI_MARKET,
+  GDPI_MARKET_CHECKED,
+  GDPI_ROUNDS,
   GDPI_SCORECARD,
   GDPI_TRACKS,
   GDPI_WEEKS,
@@ -51,6 +55,7 @@ const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; i
 const JUMP = [
   { href: "#map", label: "12-class map" },
   { href: "#format", label: "1:1 → group" },
+  { href: "#rounds", label: "Your round" },
   { href: "#tracks", label: "MBA · Govt" },
   { href: "#fee", label: "Fee ₹4,999" },
   { href: "#syllabus", label: "Week by week" },
@@ -193,12 +198,15 @@ function Hero() {
             <span className="brut-tag brut-tag-glass">MBA · Govt jobs · General rounds</span>
           </div>
           <h1 className="mt-5 text-5xl md:text-6xl lg:text-[4.6rem] font-extrabold text-white leading-[0.98]">
-            Walk into the GD. <span className="g-text-warm">Own the interview.</span>
+            Write the WAT. Hold the room. <span className="g-text-warm">Own the interview.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-white">
             <strong className="text-white">One private week</strong> to fix your own answers, then{" "}
-            <strong className="text-white">three weeks of live GD, WAT and PI panels</strong> in a
-            batch of 6–8. 12 classes. ₹4,999. No admission fee.
+            <strong className="text-white">
+              three weeks of live WAT, group rounds and PI panels
+            </strong>{" "}
+            in a batch of 6–8: 4 recorded mock interviews, 3 marked WATs. 12 classes. ₹4,999. No
+            admission fee.
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
@@ -251,6 +259,8 @@ function Marquee() {
   const words = [
     "WAT",
     "Group discussion",
+    "Group exercise",
+    "Extempore",
     "Personal interview",
     "IIM & B-school rounds",
     "Bank PO",
@@ -982,7 +992,7 @@ function Tracks() {
               Three panels. <span className="g-text">One room.</span>
             </>
           }
-          sub="Group discussions and WAT are the same for everyone. Interview practice splits by track, so an MBA aspirant is not asked about a district and a bank PO aspirant is not asked about a specialisation."
+          sub="WAT, group rounds and extempore are the same for everyone. Interview practice splits by track, so an MBA aspirant is not asked about a district and a bank PO aspirant is not asked about a specialisation."
         />
         <VizIn className="grid md:grid-cols-3 gap-5 md:gap-6">
           {GDPI_TRACKS.map((t, i) => {
@@ -1090,7 +1100,7 @@ function Scorecard() {
               Same scorecard, <span className="g-text">every class.</span>
             </>
           }
-          sub="Each GD and each mock interview is marked 1–5 on the same five lines. Week 4 is marked on the same sheet as week 2, so you can see what changed."
+          sub="Each group round and each mock interview is marked 1–5 on the same five lines. Week 4 is marked on the same sheet as week 2, so you can see what changed."
         />
         <VizIn className="grid md:grid-cols-2 gap-6">
           <div className="brut p-6">
@@ -1136,7 +1146,7 @@ function CountBack() {
       c: "g-private",
       txt: "text-ink",
     },
-    { day: "Day 8–21", t: "GD · WAT · PI", s: "6 group classes", c: "g-gd", txt: "text-white" },
+    { day: "Day 8–21", t: "WAT · group · PI", s: "6 group classes", c: "g-gd", txt: "text-white" },
     { day: "Day 22–28", t: "Full mocks", s: "Recorded panels + kit", c: "g-mock", txt: "text-ink" },
     { day: "Day 29+", t: "Your panel", s: "Walk in rehearsed", c: "g-pi", txt: "text-white" },
   ];
@@ -1150,7 +1160,7 @@ function CountBack() {
               Count back <span className="g-text">4 weeks</span> from your panel.
             </>
           }
-          sub="Most B-school WAT-GD-PI rounds fall between January and April. Bank, SSC, PSC and UPSC interviews follow each mains result. Panel sooner than 4 weeks? Ask on WhatsApp before you pay."
+          sub="For the 2027 MBA cycle, CAT results are expected in early January and most IIM WAT-PI rounds run February to April; SNAP results are expected on 12 January. SBI PO Phase III runs from December; other bank, PSC and UPSC interviews follow each mains result. Panel sooner than 4 weeks? Ask on WhatsApp before you pay."
         />
         <VizIn className="brut p-2 md:p-2.5">
           <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-2">
@@ -1186,76 +1196,278 @@ function CountBack() {
 
 /* ---------------------------------------------- infographic: fee slip */
 
+/* --------------------------------------- infographic: rounds by exam */
+
+const ROUND_COLS: { kind: ClassKind; label: string }[] = [
+  { kind: "wat", label: "WAT / essay" },
+  { kind: "gd", label: "GD / group exercise" },
+  { kind: "pi", label: "Interview" },
+];
+
+/** Which second round each exam runs, as a dot matrix. Data: GDPI_ROUNDS. */
+function Rounds() {
+  return (
+    <section className="section bg-white" id="rounds">
+      <div className="container-x">
+        <BoldHeader
+          tag="Infographic · 2026–27 rounds"
+          title={
+            <>
+              Know your round. <span className="g-text">Train for that one.</span>
+            </>
+          }
+          sub="Most IIMs now run a written test and an interview, with no group discussion. XLRI, Symbiosis and the SBI PO still put you in a group round. The course trains all three, and gives the WAT and the interview the most time."
+        />
+        <VizIn className="brut overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[34rem] text-left">
+              <caption className="sr-only">
+                Second-round format by exam, as reported for the 2026–27 cycle
+              </caption>
+              <thead>
+                <tr className="border-b border-border">
+                  <th
+                    scope="col"
+                    className="p-4 md:p-5 font-display text-xs font-extrabold uppercase tracking-wider text-ink/70"
+                  >
+                    Exam / institute
+                  </th>
+                  {ROUND_COLS.map((c) => (
+                    <th
+                      key={c.kind}
+                      scope="col"
+                      className="p-3 text-center font-display text-xs font-extrabold uppercase tracking-wider text-ink/70"
+                    >
+                      {c.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {GDPI_ROUNDS.map((r, i) => (
+                  <tr key={r.who} className="border-b border-border/70 last:border-0">
+                    <th scope="row" className="p-4 md:p-5 align-top font-normal">
+                      <span className="block font-display text-base md:text-lg font-extrabold text-ink">
+                        {r.who}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-ink/80">{r.note}</span>
+                      <span className="mt-1 inline-flex rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-ink/75">
+                        {r.when}
+                      </span>
+                    </th>
+                    {ROUND_COLS.map((c, ci) => {
+                      const on = r.rounds.includes(c.kind);
+                      return (
+                        <td key={c.kind} className="p-3 text-center align-middle">
+                          {on ? (
+                            <span
+                              className={`viz-dot round-dot ${KIND_STYLE[c.kind].fill}`}
+                              style={d(i * 70 + ci * 40)}
+                            >
+                              <Icon name="check" size={16} />
+                              <span className="sr-only">Yes</span>
+                            </span>
+                          ) : (
+                            <span className="round-dot round-dot-off" aria-label="No">
+                              –
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </VizIn>
+        <p className="mt-4 text-sm text-ink/75">
+          As reported for the 2026–27 cycle, checked {GDPI_MARKET_CHECKED}. Formats change by
+          institute and year: your call letter is the final word. Bank PO, RBI and UPSC panels test
+          banking awareness and your DAF; we train how you answer in English, not the syllabus.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------- what you get, counted */
+
+function Counts() {
+  return (
+    <section className="section brut-wash" id="counts">
+      <div className="container-x">
+        <BoldHeader
+          tag="Counted, per learner"
+          title={
+            <>
+              Not “unlimited”. <span className="g-text">Counted.</span>
+            </>
+          }
+          sub="Interview programmes are sold by the number of mocks. Here is ours, for one learner, in one month."
+        />
+        <VizIn className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
+          {GDPI_COUNTS.map((c, i) => (
+            <div
+              key={c.t}
+              className={`viz-pop brut brut-hover p-5 ${i === 0 ? "col-span-2 md:col-span-1" : ""}`}
+              style={d(i * 90)}
+            >
+              <p className="brut-num text-5xl md:text-6xl g-text">{c.n}</p>
+              <p className="mt-2 font-display font-extrabold leading-snug text-ink">{c.t}</p>
+              <p className="mt-1 text-sm text-ink/75">{c.d}</p>
+            </div>
+          ))}
+        </VizIn>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------- infographic: market prices */
+
+const MARKET_MAX = 30000;
+const pct = (v: number) => `${(v / MARKET_MAX) * 100}%`;
+
+/** Price ranges as bars on one ₹0–₹30,000 axis, with our fee as a gold line. */
+function MarketCheck() {
+  return (
+    <div className="mt-12 md:mt-16">
+      <div className="max-w-3xl">
+        <span className="brut-tag">Market check · {GDPI_MARKET_CHECKED}</span>
+        <h3 className="mt-4 text-3xl md:text-4xl font-extrabold leading-tight text-ink">
+          What interview prep costs <span className="g-text">in India right now</span>
+        </h3>
+        <p className="mt-3 text-ink/85">
+          Public prices from providers&apos; own pages and comparison listings. Bands, not brands:
+          prices move every cycle, and several exclude GST. Ours includes taxes.
+        </p>
+      </div>
+      <VizIn className="brut mt-6 p-5 md:p-7">
+        <ul className="market-chart" aria-label="Price ranges for interview preparation in India">
+          {GDPI_MARKET.map((m, i) => (
+            <li key={m.k} className="market-row">
+              <div className="market-label">
+                <span className="font-display font-extrabold text-ink">{m.k}</span>
+                <span className="text-sm text-ink/70">
+                  {m.v} · {m.note}
+                </span>
+              </div>
+              <div className="market-track" aria-hidden="true">
+                <span
+                  className="viz-bar market-bar"
+                  style={{
+                    left: pct(m.lo),
+                    width: `max(0.6rem, ${pct(m.hi - m.lo)})`,
+                    ...d(i * 90),
+                  }}
+                />
+              </div>
+            </li>
+          ))}
+          <li className="market-row market-ours">
+            <div className="market-label">
+              <span className="font-display font-extrabold text-ink">
+                GDPI Preparation (this course)
+              </span>
+              <span className="text-sm text-ink/80">
+                ₹4,999 · inclusive of taxes · 4 mock PIs, 3 WATs, 5 group rounds, 3 h one-to-one
+              </span>
+            </div>
+            <div className="market-track" aria-hidden="true">
+              <span className="market-pin" style={{ left: pct(GDPI.fee) }}>
+                ₹4,999
+              </span>
+            </div>
+          </li>
+        </ul>
+        <div className="market-axis" aria-hidden="true">
+          {[0, 5000, 10000, 15000, 20000, 25000, 30000].map((v) => (
+            <span key={v} style={{ left: pct(v) }}>
+              {v === 0 ? "₹0" : `₹${v / 1000}k`}
+            </span>
+          ))}
+        </div>
+      </VizIn>
+    </div>
+  );
+}
+
+/* --------------------------------------------------------------- fee */
+
 function Fee() {
   return (
     <section className="section bg-white" id="fee">
-      <div className="container-x grid lg:grid-cols-[1fr_1.05fr] gap-10 items-center">
-        <div>
-          <BoldHeader
-            tag="Fee · no admission fee"
-            title={
-              <>
-                One fee. <span className="g-text">Nothing hidden.</span>
-              </>
-            }
-            sub="₹4,999 covers the whole month: 3 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes."
-          />
-          <div className="grid grid-cols-2 gap-4 max-w-md">
-            <div className="g-private g-tile p-5">
-              <p className="brut-num text-5xl text-ink">₹0</p>
-              <p className="mt-1 text-sm font-bold text-ink">admission fee</p>
-            </div>
-            <div className="g-gd g-tile p-5">
-              <p className="brut-num text-5xl text-white">₹{GDPI.perClass}</p>
-              <p className="mt-1 text-sm font-bold text-white">≈ per live class</p>
-            </div>
-          </div>
-          <PaymentTrust className="mt-6" />
-        </div>
-        <VizIn className="brut brut-sticker-r relative mx-auto w-full max-w-md overflow-hidden">
-          <div className="relative p-6 md:p-7">
-            <div className="flex items-center justify-between">
-              <p className="font-display font-extrabold text-ink uppercase tracking-wider text-sm">
-                Fee slip
-              </p>
-              <span className="brut-tag">1 month</span>
-            </div>
-            <ul className="mt-4 divide-y divide-dashed divide-border border-y border-border">
-              {GDPI_FEE_LINES.map((l, i) => (
-                <li
-                  key={l.k}
-                  className="viz-pop flex items-center justify-between gap-3 py-3"
-                  style={d(i * 90)}
-                >
-                  <span className="text-sm font-semibold text-ink">{l.k}</span>
-                  <span
-                    className={`font-display font-extrabold ${l.v === "₹0" ? "rounded-full bg-brand-soft px-2.5 py-0.5 text-brand-deep" : "text-ink"}`}
-                  >
-                    {l.v}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 flex items-end justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-ink/80">Total</p>
-                <p className="text-xs text-ink/80">inclusive of taxes</p>
+      <div className="container-x">
+        <div className="grid lg:grid-cols-[1fr_1.05fr] gap-10 items-center">
+          <div>
+            <BoldHeader
+              tag="Fee · no admission fee"
+              title={
+                <>
+                  One fee. <span className="g-text">Nothing hidden.</span>
+                </>
+              }
+              sub="₹4,999 covers the whole month: 3 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes."
+            />
+            <div className="grid grid-cols-2 gap-4 max-w-md">
+              <div className="g-private g-tile p-5">
+                <p className="brut-num text-5xl text-ink">₹0</p>
+                <p className="mt-1 text-sm font-bold text-ink">admission fee</p>
               </div>
-              <p className="brut-num text-6xl g-text">₹4,999</p>
+              <div className="g-gd g-tile p-5">
+                <p className="brut-num text-5xl text-white">₹{GDPI.perClass}</p>
+                <p className="mt-1 text-sm font-bold text-white">≈ per live class</p>
+              </div>
             </div>
-            <div className="mt-5" data-cta-location="fee">
-              <WaButton
-                message={GDPI.waSeat}
-                variant="wa"
-                size="lg"
-                className="w-full"
-                goal="gdpi_seat"
-              >
-                Ask for the next batch
-              </WaButton>
-            </div>
+            <PaymentTrust className="mt-6" />
           </div>
-        </VizIn>
+          <VizIn className="brut brut-sticker-r relative mx-auto w-full max-w-md overflow-hidden">
+            <div className="relative p-6 md:p-7">
+              <div className="flex items-center justify-between">
+                <p className="font-display font-extrabold text-ink uppercase tracking-wider text-sm">
+                  Fee slip
+                </p>
+                <span className="brut-tag">1 month</span>
+              </div>
+              <ul className="mt-4 divide-y divide-dashed divide-border border-y border-border">
+                {GDPI_FEE_LINES.map((l, i) => (
+                  <li
+                    key={l.k}
+                    className="viz-pop flex items-center justify-between gap-3 py-3"
+                    style={d(i * 90)}
+                  >
+                    <span className="text-sm font-semibold text-ink">{l.k}</span>
+                    <span
+                      className={`font-display font-extrabold ${l.v === "₹0" ? "rounded-full bg-brand-soft px-2.5 py-0.5 text-brand-deep" : "text-ink"}`}
+                    >
+                      {l.v}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex items-end justify-between">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-ink/80">Total</p>
+                  <p className="text-xs text-ink/80">inclusive of taxes</p>
+                </div>
+                <p className="brut-num text-6xl g-text">₹4,999</p>
+              </div>
+              <div className="mt-5" data-cta-location="fee">
+                <WaButton
+                  message={GDPI.waSeat}
+                  variant="wa"
+                  size="lg"
+                  className="w-full"
+                  goal="gdpi_seat"
+                >
+                  Ask for the next batch
+                </WaButton>
+              </div>
+            </div>
+          </VizIn>
+        </div>
+        <MarketCheck />
       </div>
     </section>
   );
@@ -1499,9 +1711,11 @@ export function GdpiPage() {
         <JumpNav />
         <ClassMap />
         <Format />
+        <Rounds />
         <Tracks />
         <Scorecard />
         <CountBack />
+        <Counts />
         <Fee />
         <Kit />
         <Syllabus />

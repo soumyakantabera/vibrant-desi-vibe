@@ -102,33 +102,33 @@ export const GDPI_WEEKS: GdpiWeek[] = [
   },
   {
     week: 2,
-    name: "GD foundations + first PI",
+    name: "WAT, group round, first PI",
     format: "Group of 6–8 · 3 × 90 min",
-    goal: "Learn how a GD is marked, then speak in one. Sit your first panel.",
+    goal: "Write under time, learn how group rounds are marked, sit your first panel.",
     classes: [
       {
         n: 4,
-        kind: "gd",
-        title: "How a GD is scored",
-        line: "Openings, entries, summaries",
+        kind: "wat",
+        title: "WAT: the round most IIMs kept",
+        line: "200–300 words in 15–20 min",
         items: [
-          "What the panel watches: content, initiation, listening, summary",
-          "Five ways to open: definition, fact, quote, question, short story",
-          "Entering a loud GD and disagreeing without a fight",
+          "Stand → 2–3 arguments → counter-view → conclusion, in 15–20 minutes",
+          "Abstract, business and current-affairs prompts · précis for the government track",
+          "Your essay marked overnight on structure, argument and English",
         ],
-        output: "2 timed GDs · peer and teacher scoring",
+        output: "Timed WAT 1, marked · your WAT template",
       },
       {
         n: 5,
         kind: "gd",
-        title: "GD topic types",
-        line: "Abstract, current, business, case",
+        title: "GD and group exercise: how you are marked",
+        line: "XLRI, MDI, Symbiosis GE, SBI PO",
         items: [
-          "Abstract topics, current affairs, economy, social issues, case GDs",
-          "One frame per type: stakeholders, for/against/middle path, PESTEL",
-          "Building on someone else's point instead of repeating it",
+          "What the panel watches: content, initiation, listening, summary",
+          "Group exercises (SBI PO, Symbiosis GE): a task or case to solve together, not a debate",
+          "Five ways to open, entering a loud room, disagreeing without a fight",
         ],
-        output: "2 GDs on different topic types · recorded",
+        output: "2 timed rounds (1 GD, 1 group exercise) · peer and teacher scoring",
       },
       {
         n: 6,
@@ -140,39 +140,39 @@ export const GDPI_WEEKS: GdpiWeek[] = [
           "Eye contact, answer length, recovering from a blank",
           "Peers sit on the panel too: you learn what interviewers see",
         ],
-        output: "Every learner in the hot seat at least once",
+        output: "Mock PI 2 for every learner · recorded",
       },
     ],
   },
   {
     week: 3,
-    name: "WAT, current affairs, hard PI",
+    name: "Case rounds, extempore, hard PI",
     format: "Group of 6–8 · 3 × 90 min",
-    goal: "Write under time, form opinions fast, survive the stress round.",
+    goal: "Think on your feet: cases, 2-minute extempore and the stress round.",
     classes: [
       {
         n: 7,
-        kind: "wat",
-        title: "WAT / essay writing",
-        line: "200–300 words in 15–20 min",
+        kind: "gd",
+        title: "Case GDs and group exercises",
+        line: "Stakeholders, options, a decision",
         items: [
-          "Stand → 2–3 arguments → counter-view → conclusion",
-          "Government track: précis and descriptive answers",
-          "Turning your WAT into your first GD point",
+          "Short business, social and banking cases: read, discuss, decide in 15 minutes",
+          "One frame per type: stakeholders, for/against/middle path, PESTEL",
+          "Building on someone else's point, then closing the round with a summary",
         ],
-        output: "1 timed WAT, marked overnight · 1 GD on the same topic",
+        output: "2 case rounds · recorded",
       },
       {
         n: 8,
         kind: "wat",
-        title: "Current affairs + opinions",
-        line: "Balanced, not political",
+        title: "Current affairs, extempore, WAT 2",
+        line: "2 minutes, no notes",
         items: [
-          "Economy, budget, RBI, schemes, India and the world, tech and AI",
-          "A balanced opinion in 2 minutes without picking a party",
-          "MBA: business news and sectors · Government: your state's issues",
+          "Extempore: a topic, 30 seconds to think, 2 minutes to speak (FMS-style)",
+          "MBA: business news and sectors · Bank: RBI, inclusion, digital payments · Government: your state",
+          "A balanced opinion without picking a party, then a second timed WAT",
         ],
-        output: "Rapid-fire 2-minute opinions · 1 GD on the week's news",
+        output: "3 extempores each · timed WAT 2, marked",
       },
       {
         n: 9,
@@ -180,11 +180,11 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         title: "PI round 2: stress + situational",
         line: "Tough questions, recorded",
         items: [
-          "“Your scores are low. Why should we pick you?”",
-          "Gap years, failures, ethics and situational questions",
+          "“Your scores are low. Why should we pick you?” · gap years, failures, ethics",
+          "Bank panels: questions drawn from your personality-test profile",
           "Saying “I don't know” well, and politely taking a question back",
         ],
-        output: "8-minute stress PI for every learner · recorded",
+        output: "Mock PI 3: 8-minute stress round for every learner · recorded",
       },
     ],
   },
@@ -192,18 +192,18 @@ export const GDPI_WEEKS: GdpiWeek[] = [
     week: 4,
     name: "Full mock panels",
     format: "Group of 6–8 · 3 × 90 min",
-    goal: "Rehearse the real day end to end, then fix the two weakest spots.",
+    goal: "Rehearse your real day end to end, then fix the two weakest spots.",
     classes: [
       {
         n: 10,
         kind: "mock",
-        title: "Full mock: WAT + GD",
-        line: "Run like the real day",
+        title: "Full mock: WAT + group round",
+        line: "In the order your call letter runs",
         items: [
-          "WAT (15 min) → GD (15 min) → panel feedback",
+          "WAT 3 (15 min) → GD or group exercise (15 min) → panel feedback",
           "Marked on the same scorecard as week 2, so you see the change",
         ],
-        output: "Scorecard for each learner",
+        output: "Scorecard for each learner · WAT 3 marked",
       },
       {
         n: 11,
@@ -211,10 +211,11 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         title: "Full mock PI panel",
         line: "12–15 min, from your own form",
         items: [
-          "2–3 panelists, questions built from your own form or DAF",
+          "3–4 panelists, questions built from your own form, SOP or DAF",
+          "Bank track: a 4–5 member panel, as IBPS PO interviews usually run",
           "Recorded, with written notes on freeze points",
         ],
-        output: "Mock PI recording + written feedback",
+        output: "Mock PI 4 recording + written feedback",
       },
       {
         n: 12,
@@ -223,7 +224,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         line: "Fix two weak spots, then go",
         items: [
           "Your two weakest areas from the mocks, drilled again",
-          "Entering and leaving the room, dress, online setup: camera, light, mic",
+          "Entering and leaving the room, dress, online setup: camera, light, mic, a glitch plan",
           "Documents checklist and the night before",
         ],
         output: "Interview-Day Kit",
@@ -232,12 +233,121 @@ export const GDPI_WEEKS: GdpiWeek[] = [
   },
 ];
 
+/**
+ * What one learner gets, counted. The market sells GDPI by mock count, so the
+ * page says ours plainly. Keep in step with GDPI_WEEKS above.
+ */
+export const GDPI_COUNTS = [
+  { n: "4", t: "Recorded mock interviews", d: "1 private + 3 panel rounds" },
+  { n: "3", t: "Timed WATs, marked", d: "Structure, argument, English" },
+  { n: "5", t: "GD, group-exercise and case rounds", d: "Recorded, scored" },
+  { n: "3", t: "Extempores", d: "2 minutes, no notes" },
+  { n: "3 h", t: "One-to-one with your teacher", d: "Week 1, on your own form" },
+] as const;
+
+/**
+ * The second round by exam, as reported for the 2026–27 cycle. Formats change
+ * by institute and year: the page tells learners to check their own call
+ * letter. Sources: institute notices and coverage checked 6 December 2026.
+ */
+export const GDPI_ROUNDS: { who: string; rounds: ClassKind[]; note: string; when: string }[] = [
+  {
+    who: "Most IIMs (CAT)",
+    rounds: ["wat", "pi"],
+    note: "WAT + PI; most have dropped the GD, a few run PI only",
+    when: "Feb–Apr 2027, after the CAT result in early January",
+  },
+  {
+    who: "XLRI (XAT)",
+    rounds: ["wat", "gd", "pi"],
+    note: "Essay, GD in some panels, then PI",
+    when: "Into March",
+  },
+  {
+    who: "Symbiosis (SNAP)",
+    rounds: ["gd", "pi", "wat"],
+    note: "Group exercise + interaction; some institutes add a WAT",
+    when: "After the SNAP result (12 Jan 2027, expected)",
+  },
+  {
+    who: "FMS, MDI and others",
+    rounds: ["wat", "gd", "pi"],
+    note: "Mixes of extempore, WAT, GD and PI by school",
+    when: "Feb–Apr 2027",
+  },
+  {
+    who: "SBI PO",
+    rounds: ["gd", "pi"],
+    note: "Group exercise (20 marks) + interview (30); a psychometric test goes to the panel",
+    when: "Phase III, December 2026",
+  },
+  {
+    who: "IBPS PO / RBI Grade B",
+    rounds: ["pi"],
+    note: "Interview only; IBPS PO is 100 marks, 20% of the final merit",
+    when: "After the Mains result",
+  },
+  {
+    who: "UPSC, state PSC",
+    rounds: ["pi"],
+    note: "Personality test built from your DAF",
+    when: "After Mains",
+  },
+];
+
+/**
+ * Public price bands for GDPI and interview prep, checked 6 December 2026 on
+ * providers' own pages and comparison listings. Bands, not brands: prices move
+ * every cycle and several exclude GST.
+ */
+export const GDPI_MARKET = [
+  {
+    k: "AI mock-interview apps",
+    lo: 99,
+    hi: 299,
+    v: "₹99/mock · ₹299/month",
+    note: "No human panel",
+  },
+  { k: "A single mock PI", lo: 399, hi: 999, v: "₹399–₹999", note: "One session" },
+  {
+    k: "Bank PO interview programmes",
+    lo: 2600,
+    hi: 3500,
+    v: "₹2,600–₹3,500",
+    note: "Interview only",
+  },
+  {
+    k: "RBI Grade B interview programmes",
+    lo: 10000,
+    hi: 13500,
+    v: "₹10,000–₹13,500",
+    note: "1–3 mocks",
+  },
+  {
+    k: "MBA mock-count packages",
+    lo: 5999,
+    hi: 17999,
+    v: "₹5,999–₹17,999",
+    note: "2–15 mock PIs, some + GST",
+  },
+  {
+    k: "Premium and one-to-one programmes",
+    lo: 19999,
+    hi: 30000,
+    v: "₹19,999–₹30,000",
+    note: "Top tiers, mostly private",
+  },
+] as const;
+
+/** Where the market numbers come from (shown under the chart, and in the plan). */
+export const GDPI_MARKET_CHECKED = "6 December 2026";
+
 export const GDPI_TRACKS = [
   {
     key: "mba",
     tag: "MBA",
     title: "B-school WAT · GD · PI",
-    who: "CAT, XAT, CMAT, SNAP, MAT takers waiting for, or holding, calls.",
+    who: "CAT, XAT, CMAT, SNAP, MAT takers waiting for, or holding, calls. Most IIM rounds are now WAT + PI.",
     asks: [
       "Why MBA, why now, why us",
       "Your graduation subject, in depth",
@@ -249,12 +359,12 @@ export const GDPI_TRACKS = [
     key: "govt",
     tag: "Govt",
     title: "Government interview boards",
-    who: "Bank PO / SO, RBI Grade B, SSC, state PSC, PSU, UPSC personality test.",
+    who: "Bank PO / SO (incl. the SBI PO group exercise), RBI Grade B, state PSC, PSU, UPSC personality test.",
     asks: [
       "Questions from your DAF or form",
-      "Your home state and district",
+      "Banking awareness: RBI, inclusion, payments",
       "The job itself: what a PO or officer does",
-      "Ethics and situational questions",
+      "Ethics, situations, your home state",
     ],
   },
   {
@@ -292,10 +402,10 @@ export const GDPI_KIT = [
   { icon: "speak", t: "60–90 sec intro", d: "Fitted to your panel" },
   { icon: "clipboard", t: "Question Bank", d: "30–40 questions from your own form" },
   { icon: "check", t: "10 core answers", d: "Why MBA / why government, goals, strengths" },
-  { icon: "messages", t: "GD toolkit", d: "Openings, entries, summaries, topic frames" },
-  { icon: "pen", t: "WAT template", d: "Plus a marked timed essay" },
+  { icon: "messages", t: "GD & group-exercise toolkit", d: "Openings, case frames, summaries" },
+  { icon: "pen", t: "WAT template", d: "Plus 3 marked timed essays" },
   { icon: "globe", t: "Current-affairs sheet", d: "The month's news, ready to quote" },
-  { icon: "video", t: "3+ recorded mocks", d: "Replay them before the real panel" },
+  { icon: "video", t: "4 recorded mock PIs", d: "Replay them before the real panel" },
   { icon: "shield", t: "Interview-Day Kit", d: "Dress, documents, online setup" },
 ] as const;
 
@@ -311,12 +421,13 @@ export const GDPI_FIT = {
   yes: [
     "You have a call, or expect one in the next 1–2 months",
     "You can speak in English sentences and freeze in panels",
-    "You want to practise GDs with 6–8 people, not read about them",
+    "You want WAT, GD and panel practice with 6–8 people, not videos",
     "You want feedback on your own form, not a generic question list",
   ],
   no: [
     "You cannot yet form a sentence in English: start with Basic Spoken English",
     "You want a written-exam course (CAT, bank or SSC prelims)",
+    "You want GK, banking-awareness or UPSC content coaching: we train how you say it",
     "You want a guaranteed call, seat or job: nobody can promise that",
   ],
 } as const;
@@ -328,7 +439,15 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How is the 1-month GDPI course structured?",
-    a: "12 live classes over 4 weeks, 3 a week. Week 1 is three private one-to-one sessions of 60 minutes each. Weeks 2 to 4 are nine 90-minute group classes in a batch of 6 to 8 learners: group discussions, WAT, current affairs and personal-interview panels, ending with full mock rounds.",
+    a: "12 live classes over 4 weeks, 3 a week. Week 1 is three private one-to-one sessions of 60 minutes each. Weeks 2 to 4 are nine 90-minute group classes in a batch of 6 to 8 learners: WAT, group discussions and group exercises, case rounds, extempore and personal-interview panels, ending with full mock rounds.",
+  },
+  {
+    q: "How many mock interviews, WATs and GDs do I get?",
+    a: "Each learner gets 4 recorded mock interviews (1 private, 3 in front of a panel), 3 timed WATs marked by the teacher, 5 GD, group-exercise or case rounds, and 3 two-minute extempores, plus 3 hours one-to-one in week 1.",
+  },
+  {
+    q: "Do IIMs still have a group discussion?",
+    a: "Most IIMs now run a written ability test (WAT) and a personal interview, and have dropped the GD. GDs and group exercises are still used by XLRI and several other B-schools, Symbiosis (group exercise) and the SBI PO Phase III (a group exercise worth 20 marks). The course trains both, and gives WAT and the interview the most time. Check your own call letter for your format.",
   },
   {
     q: "Why is the first week one-to-one?",
@@ -344,7 +463,11 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "When should I join?",
-    a: "About 4 weeks before your interview date. If your panel is sooner than that, message us on WhatsApp before you pay and we will tell you honestly what fits.",
+    a: "About 4 weeks before your interview date, or as soon as your shortlist arrives. For the 2027 MBA cycle, CAT results are expected in early January with most IIM WAT-PI rounds from February to April; SNAP results are expected on 12 January. SBI PO Phase III runs from December. If your panel is sooner than 4 weeks, message us on WhatsApp before you pay and we will tell you honestly what fits.",
+  },
+  {
+    q: "How does ₹4,999 compare with other GDPI programmes?",
+    a: "Public prices checked in December 2026: a single mock interview costs about ₹399–₹999, MBA mock-count packages about ₹5,999–₹17,999 (some plus GST), and fully one-to-one programmes up to about ₹30,000. Ours is ₹4,999 inclusive of taxes for 16.5 live hours, 3 of them one-to-one, in a batch of 6–8.",
   },
   {
     q: "Can you guarantee a call, a seat or a job?",

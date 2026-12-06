@@ -187,3 +187,58 @@ The 1:1 week is the costly part. Two ways to protect margin if needed:
 - Real OG image for the page (currently `/og/default.jpg`).
 - Add to `llms.ts` course list, `CourseLadder` and `english-career` hub cards.
 - Add testimonials once the first batch finishes.
+
+## 9. Market research and content changes (6 December 2026)
+
+Public sources only: provider pages, comparison listings and exam coverage. Prices move every cycle and several exclude GST, so the page shows **bands, not brands**, with the check date.
+
+### What the market charges
+
+| Offer | Public price band | Notes |
+|---|---|---|
+| AI mock-interview apps | ₹99 per mock · ₹299/month | No human panel |
+| A single mock PI | ₹399–₹999 | One session |
+| Bank PO interview programmes | ₹2,600–₹3,500 | Interview only |
+| RBI Grade B interview programmes | ₹10,000–₹13,500 | 1–3 mocks |
+| MBA mock-count packages | ₹5,999–₹17,999 | 2–15 mock PIs, some + GST, cohorts up to ~27 |
+| Premium and one-to-one programmes | ₹19,999–₹30,000 | Top tiers, mostly private |
+| UPSC DAF analysis + mock | often free for Mains qualifiers | Several large institutes |
+
+**Read:** ₹4,999 inclusive of taxes sits below the MBA packages and far below one-to-one programmes, with 3 private hours and a 6–8 batch (competitor cohorts run to ~27). The market sells **by mock count**, so the page now states ours plainly.
+
+### What the rounds actually are now (2026–27, as reported)
+
+- **Most IIMs: WAT + PI.** The GD has largely been dropped; a few run PI only. CAT result expected early January 2027; WAT-PI rounds February–April.
+- **XLRI (XAT):** essay, GD in some panels, PI, into March.
+- **Symbiosis (SNAP):** group exercise (GE) + personal interaction, some add a WAT. SNAP result expected 12 January 2027.
+- **FMS, MDI and others:** mixes of extempore, WAT, GD and PI.
+- **SBI PO Phase III:** group exercise (20 marks) + interview (30); a psychometric test feeds the panel. December 2026.
+- **IBPS PO:** interview only, 100 marks, 20% of final merit, panel of 4–5 incl. a psychologist; personality test before.
+- **UPSC / state PSC:** personality test built from the DAF.
+
+### Content changes made from this
+
+1. **Weeks 2–4 rebuilt around WAT + PI**, the dominant IIM format. WAT moved to week 2 (class 4), three marked WATs across the month (classes 4, 8, 10).
+2. **GD widened to "GD and group exercise"** (class 5) and **case rounds** (class 7), because SBI PO and Symbiosis run task-based group exercises, not debates.
+3. **Extempore added** (class 8): 30 seconds to think, 2 minutes to speak.
+4. **Bank track made specific:** banking-awareness answers, questions from the personality-test profile (class 9), a 4–5 member mock panel (class 11).
+5. **Counted deliverables** on the page and in llms.json: 4 recorded mock interviews, 3 marked WATs, 5 group rounds, 3 extempores, 3 h one-to-one.
+6. **New page sections:** "Know your round" matrix (exam × WAT / group / interview) and a market price chart with our fee pinned.
+7. **Dated "when to join"** copy: CAT, SNAP and SBI PO dates for the 2027 cycle.
+8. **Honest scope:** not GK, banking-awareness or UPSC content coaching; we train how you answer in English. UPSC candidates are pointed to free DAF mocks too.
+9. **New FAQs:** mock count, "do IIMs still have a GD?", and how ₹4,999 compares.
+
+### Sources
+
+- [MBAUniverse: GD PI WAT coaching fees 2026](https://www.mbauniverse.com/gd-pi-wat-coaching-courses)
+- [Cracku GDPI course](https://cracku.in/gdpi-course) · [GDPIWAT.in courses](https://gdpiwat.in/courses/) · [Learnous](https://online.learnous.in/) · [Gradskool PI-WAT-GD](https://gradskool.in/pi-wat-gd) · [Arun Sharma Academy GDPI](https://www.arunsharmaacademy.com/courses/gdpi-interview-prep)
+- [MBA Compass AI mocks](https://mbacompass.online/) · [Rehearsal AI: GDPI on a budget](https://tryrehearsal.ai/blog/gdpi-prep-budget-free-resources-2025)
+- [Career Launcher listings (Collegedunia)](https://collegedunia.com/institute/9395-career-launcher-new-delhi/courses-fees?id=9395&parent_course_id=95)
+- [ixamBee RBI Grade B interview](https://www.ixambee.com/online-course/rbi-grade-b-interview) · [MockMentor](https://www.mockmentor.in/)
+- [Unacademy free DAF + mock](https://unacademy.com/content/upsc/the-last-mile-upsc-testing/) · [ClearIAS interview mentorship](https://www.clearias.com/upsc-interview-personal-mentorship/)
+- [MBAUniverse: IIM selection process](https://www.mbauniverse.com/iim-selection-process) · [Masai: IIM WAT-PI weightage](https://www.masaischool.com/resources/iim-selection-process-gd-wat-pi)
+- [XLRI GD/PI 2026 (OnlyEducation)](https://www.onlyeducation.in/news/xlri-2026-gdpi-slot-booking-concludes-post-sop-phase-interviews-commenced-across-major-cities)
+- [Oliveboard: SBI PO group exercise 2026](https://www.oliveboard.in/blog/sbi-po-group-discussion/) · [Testbook: SBI PO interview](https://testbook.com/sbi-po/interview)
+- [Oliveboard: IBPS PO interview guide](https://www.oliveboard.in/blog/ibps-po-interview-guide/) · [TalkDrill: IBPS PO interview 2026](https://www.talkdrill.com/blog/exams/bank-po-interview/ibps-po-interview-2026/)
+- [Careers360: SNAP GE-PI](https://bschool.careers360.com/articles/snap-selection-procedure/amp)
+- [MBA Compass: IIM interview dates 2027](https://mbacompass.in/article/iim-interview-dates-2027-timeline-shortlist-final-offer) · [Collegedunia: CAT result 2026](https://collegedunia.com/exams/cat/score-calculation)
