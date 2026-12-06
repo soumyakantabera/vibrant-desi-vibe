@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import {
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -1755,6 +1756,89 @@ function VizCovers() {
 
 const PRICE_VIZ = { ladder: VizLadder, unit: VizUnit, gst: VizGst, covers: VizCovers } as const;
 
+/** True on phones (below md). Server render and first paint assume desktop. */
+const PHONE_QUERY = "(max-width: 767px)";
+function usePhone() {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(PHONE_QUERY);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
+  );
+}
+
+/**
+ * One price question. Desktop: always open. Phones: an accordion whose closed
+ * state still shows the top of the answer, fading out, so the card reads as a
+ * preview rather than a bare question. The answer is always in the DOM, so the
+ * FAQPage JSON-LD stays matched to visible text for crawlers.
+ */
+function PriceFaqCard({ f, i }: { f: (typeof GDPI_PRICE_FAQS)[number]; i: number }) {
+  const phone = usePhone();
+  const [open, setOpen] = useState(i === 0);
+  const Viz = PRICE_VIZ[f.viz];
+  const shut = phone && !open;
+  const bodyId = `price-faq-body-${i}`;
+  const inner = (
+    <>
+      <span className="flex items-start gap-2.5">
+        <span className="price-faq-num" aria-hidden="true">
+          {i + 1}
+        </span>
+        <span className="font-display font-extrabold leading-snug text-ink">{f.q}</span>
+      </span>
+      {phone ? (
+        <Icon
+          name="caret-right"
+          size={16}
+          className={`mt-1 shrink-0 text-brand-deep transition-transform duration-300 ${open ? "-rotate-90" : "rotate-90"}`}
+        />
+      ) : null}
+    </>
+  );
+  return (
+    <article id={faqAnchor(f.q)} className={`price-faq ${shut ? "is-shut" : ""}`}>
+      <h5>
+        {phone ? (
+          <button
+            type="button"
+            className="price-faq-head w-full text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand/30"
+            aria-expanded={open}
+            aria-controls={bodyId}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {inner}
+          </button>
+        ) : (
+          <span className="price-faq-head">{inner}</span>
+        )}
+      </h5>
+      <div id={bodyId} className="price-faq-body">
+        <div className="p-4 pt-3">
+          <VizIn>
+            <Viz />
+          </VizIn>
+          <p className="mt-3 text-sm leading-relaxed text-ink/85">{f.a}</p>
+        </div>
+      </div>
+      {shut ? (
+        <button
+          type="button"
+          className="price-faq-more"
+          aria-expanded={false}
+          aria-controls={bodyId}
+          onClick={() => setOpen(true)}
+        >
+          Read the answer <Icon name="caret-right" size={14} className="rotate-90" />
+        </button>
+      ) : null}
+    </article>
+  );
+}
+
 /**
  * Price guide, answer-first like the guide pages: a short answer, one chart,
  * then the price questions with a small chart each. The questions are in the
@@ -1805,32 +1889,9 @@ function PriceGuide() {
             Price questions
           </h4>
           <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-start">
-            {GDPI_PRICE_FAQS.map((f, i) => {
-              const Viz = PRICE_VIZ[f.viz];
-              return (
-                <details key={f.q} id={faqAnchor(f.q)} className="price-faq group" open={i < 2}>
-                  <summary className="price-faq-head focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
-                    <span className="flex items-start gap-2.5">
-                      <span className="price-faq-num" aria-hidden="true">
-                        {i + 1}
-                      </span>
-                      <h5 className="font-display font-extrabold leading-snug text-ink">{f.q}</h5>
-                    </span>
-                    <Icon
-                      name="caret-right"
-                      size={16}
-                      className="mt-1 shrink-0 rotate-90 text-brand-deep transition group-open:-rotate-90"
-                    />
-                  </summary>
-                  <div className="p-4 pt-3">
-                    <VizIn>
-                      <Viz />
-                    </VizIn>
-                    <p className="mt-3 text-sm leading-relaxed text-ink/85">{f.a}</p>
-                  </div>
-                </details>
-              );
-            })}
+            {GDPI_PRICE_FAQS.map((f, i) => (
+              <PriceFaqCard key={f.q} f={f} i={i} />
+            ))}
           </div>
         </div>
         <nav aria-label="Related guides" className="price-guides g-gd g-tile">
