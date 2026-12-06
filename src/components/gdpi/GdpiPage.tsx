@@ -2096,6 +2096,154 @@ function Kit() {
 
 /* ------------------------------------------------------ week by week */
 
+function WeekHead({ w }: { w: Week }) {
+  return (
+    <>
+      <span
+        className={`brut-num flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${w.week === 1 ? "g-private text-ink" : "g-gd text-white"}`}
+      >
+        {w.week}
+      </span>
+      <span className="flex-1">
+        <span className="block font-display text-xl md:text-2xl font-extrabold text-ink">
+          Week {w.week}: {w.name}
+        </span>
+        <span className="block text-sm font-semibold text-ink/80">
+          {w.format} · {w.goal}
+        </span>
+      </span>
+      <span
+        aria-hidden="true"
+        className="brut-caret flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-2xl font-extrabold leading-none text-brand-deep"
+      >
+        +
+      </span>
+    </>
+  );
+}
+
+function WeekClasses({ w }: { w: Week }) {
+  return (
+    <div className="grid md:grid-cols-3 gap-4 border-t border-border p-4 md:p-5">
+      {w.classes.map((c) => {
+        const s = KIND_STYLE[c.kind];
+        return (
+          <article
+            key={c.n}
+            className="flex flex-col rounded-2xl bg-paper p-5 ring-1 ring-inset ring-border"
+          >
+            <div className="flex items-center gap-2">
+              <span className={`inline-block h-3.5 w-3.5 rounded-full ${s.fill}`} />
+              <span className="font-display text-xs font-extrabold uppercase tracking-wider text-ink">
+                Class {c.n} · {CLASS_KIND[c.kind].label}
+              </span>
+            </div>
+            <h3 className="mt-2 text-lg font-display font-extrabold text-ink">{c.title}</h3>
+            <ul className="mt-2 space-y-1.5">
+              {c.items.map((it) => (
+                <li key={it} className="flex gap-2 text-sm text-ink/90">
+                  <Icon name="check" size={15} className="mt-0.5 shrink-0 text-brand" />
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto pt-3 text-sm font-bold text-ink">
+              <span className="mr-1 rounded-full g-private px-2 py-0.5 text-xs uppercase tracking-wider">
+                Output
+              </span>
+              {c.output}
+            </p>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Closed height of a week on phones; keep in step with .week-peek-body in styles.css. */
+const WEEK_PEEK = "11rem";
+
+/**
+ * One syllabus week. Desktop keeps the native disclosure. On phones a closed
+ * week still shows the top of its first class, fading out, with a button to
+ * see every class. Every class stays in the DOM either way.
+ */
+function SyllabusWeek({ w }: { w: Week }) {
+  const phone = usePhone();
+  const [open, setOpen] = useState(w.week === 1);
+  const card = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const bodyId = `syllabus-week-${w.week}`;
+
+  // Animate max-height between the peek and the real content height. When the
+  // transition ends, an open week drops the limit so it reflows on rotate, and
+  // a shut one hands back to the stylesheet's peek height.
+  const toggle = (next: boolean) => {
+    const el = body.current;
+    if (el && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.maxHeight = `${next ? el.offsetHeight : el.scrollHeight}px`;
+      void el.offsetHeight;
+      el.style.maxHeight = next ? `${el.scrollHeight}px` : WEEK_PEEK;
+    }
+    if (!next) {
+      // Closing a long week from inside it: bring its header back into view.
+      const top = card.current?.getBoundingClientRect().top ?? 0;
+      if (top < 0) card.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    setOpen(next);
+  };
+
+  if (!phone) {
+    return (
+      <details className={`brut group ${w.week === 1 ? "brut-warm" : ""}`} open={w.week === 1}>
+        <summary className="flex cursor-pointer list-none items-center gap-4 rounded-[1.3rem] p-4 md:p-5">
+          <WeekHead w={w} />
+        </summary>
+        <WeekClasses w={w} />
+      </details>
+    );
+  }
+
+  return (
+    <div
+      ref={card}
+      className={`brut week-peek scroll-mt-24 ${w.week === 1 ? "brut-warm" : ""} ${open ? "is-open" : "is-shut"}`}
+    >
+      <button
+        type="button"
+        className="flex w-full cursor-pointer items-center gap-4 rounded-[1.3rem] p-4 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand/30"
+        aria-expanded={open}
+        aria-controls={bodyId}
+        onClick={() => toggle(!open)}
+      >
+        <WeekHead w={w} />
+      </button>
+      <div
+        id={bodyId}
+        ref={body}
+        className="week-peek-body"
+        onTransitionEnd={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.style.maxHeight = open ? "none" : "";
+        }}
+      >
+        <WeekClasses w={w} />
+      </div>
+      {open ? null : (
+        <button
+          type="button"
+          className="week-peek-more"
+          aria-expanded={false}
+          aria-controls={bodyId}
+          onClick={() => toggle(true)}
+        >
+          See all {w.classes.length} classes{" "}
+          <Icon name="caret-right" size={14} className="rotate-90" />
+        </button>
+      )}
+    </div>
+  );
+}
+
 function Syllabus() {
   return (
     <section className="section bg-white" id="syllabus">
@@ -2111,65 +2259,7 @@ function Syllabus() {
         />
         <div className="space-y-5">
           {GDPI_WEEKS.map((w) => (
-            <details
-              key={w.week}
-              className={`brut group ${w.week === 1 ? "brut-warm" : ""}`}
-              open={w.week === 1}
-            >
-              <summary className="flex cursor-pointer list-none items-center gap-4 rounded-[1.3rem] p-4 md:p-5">
-                <span
-                  className={`brut-num flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${w.week === 1 ? "g-private text-ink" : "g-gd text-white"}`}
-                >
-                  {w.week}
-                </span>
-                <span className="flex-1">
-                  <span className="block font-display text-xl md:text-2xl font-extrabold text-ink">
-                    Week {w.week}: {w.name}
-                  </span>
-                  <span className="block text-sm font-semibold text-ink/80">
-                    {w.format} · {w.goal}
-                  </span>
-                </span>
-                <span className="brut-caret flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-2xl font-extrabold leading-none text-brand-deep">
-                  +
-                </span>
-              </summary>
-              <div className="grid md:grid-cols-3 gap-4 border-t border-border p-4 md:p-5">
-                {w.classes.map((c) => {
-                  const s = KIND_STYLE[c.kind];
-                  return (
-                    <article
-                      key={c.n}
-                      className="flex flex-col rounded-2xl bg-paper p-5 ring-1 ring-inset ring-border"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className={`inline-block h-3.5 w-3.5 rounded-full ${s.fill}`} />
-                        <span className="font-display text-xs font-extrabold uppercase tracking-wider text-ink">
-                          Class {c.n} · {CLASS_KIND[c.kind].label}
-                        </span>
-                      </div>
-                      <h3 className="mt-2 text-lg font-display font-extrabold text-ink">
-                        {c.title}
-                      </h3>
-                      <ul className="mt-2 space-y-1.5">
-                        {c.items.map((it) => (
-                          <li key={it} className="flex gap-2 text-sm text-ink/90">
-                            <Icon name="check" size={15} className="mt-0.5 shrink-0 text-brand" />
-                            {it}
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="mt-auto pt-3 text-sm font-bold text-ink">
-                        <span className="mr-1 rounded-full g-private px-2 py-0.5 text-xs uppercase tracking-wider">
-                          Output
-                        </span>
-                        {c.output}
-                      </p>
-                    </article>
-                  );
-                })}
-              </div>
-            </details>
+            <SyllabusWeek key={w.week} w={w} />
           ))}
         </div>
       </div>
