@@ -1,0 +1,148 @@
+# GDPI Interview Preparation — 1-Month Programme Plan
+
+**For:** MBA admission rounds (WAT / GD / PI) and government-job / general interview rounds (bank PO, SSC, state PSC, PSU, UPSC personality test, HR/general rounds)
+**Fee:** ₹4,999 for the full month, inclusive of taxes. **No admission or registration fee.**
+**Format:** 100% online live. 12 classes in 4 weeks (3 classes/week).
+- **Week 1:** one-to-one (you and the teacher)
+- **Weeks 2–4:** group GDPI batch of 6–8 learners (a GD needs at least 6 voices)
+
+---
+
+## 1. Offer at a glance
+
+| Item | Detail |
+|---|---|
+| Duration | 4 weeks |
+| Classes | 12 live classes (3 × 1:1 + 9 × group) |
+| 1:1 class length | 60 min |
+| Group class length | 90 min |
+| Total live time | 3 hrs one-to-one + 13.5 hrs group = **16.5 hrs** |
+| Batch size (weeks 2–4) | 6–8 learners |
+| Fee | ₹4,999 all-inclusive (≈ ₹417/class) |
+| Admission fee | None |
+| Recordings | Every mock GD and mock PI recorded and shared |
+| Slots | Afternoon / evening / night IST (same as other courses) |
+| Promise | We rehearse the GD and the interview. We do **not** promise a call, a seat or a job. |
+
+**Positioning versus the current Interview Preparation course:**
+- **Interview Preparation** (2 months, ₹2,499/month): for job HR screens, STAR stories and salary talk.
+- **GDPI** (1 month, ₹4,999): for **admission and selection panels**. It covers the group discussion, the written ability test (WAT) and a panel interview built from your own form (the application, or the DAF in UPSC). It is a short, intense course for people who already have a call or expect one soon.
+
+---
+
+## 2. Who it is for
+
+1. **MBA aspirants.** CAT / XAT / CMAT / SNAP / MAT takers waiting for or holding IIM / non-IIM calls.
+2. **Government-job aspirants.** Bank PO / SO (SBI, IBPS, RBI Grade B), SSC, state PSC, PSU and UPSC personality-test candidates.
+3. **General interview rounds.** Campus and off-campus general/HR rounds where the panel asks about you, your background and current affairs.
+
+**Entry check (free consultation on WhatsApp):** the learner must be able to speak in English sentences. A learner who can't yet form a sentence goes to Basic Spoken English first.
+
+---
+
+## 3. Week-by-week plan
+
+### WEEK 1: One-to-one revision and personal profile (3 × 60 min)
+
+The goal is to find each learner's gaps, build their personal answer bank and get them ready for group work.
+
+| Class | Focus | What happens | Output |
+|---|---|---|---|
+| **1:1 – Class 1** | **Diagnostic and the 60-second intro** | 10-min cold mock PI (recorded). The teacher marks freeze points, fillers, pace and body language on camera. We rebuild "Tell me about yourself" for the target panel (MBA or govt). | Diagnostic sheet. Final 60–90 sec intro. |
+| **1:1 – Class 2** | **Form-based profile revision** | We go line by line through the learner's application form, DAF or résumé: name meaning, hometown/state, graduation subject, work experience, hobbies, gap years. Every line becomes a likely question. | **Personal Question Bank** of 30–40 likely questions, with answer notes. |
+| **1:1 – Class 3** | **Core "why" answers and fixing the language** | MBA track: Why MBA, why now, why this institute, short- and long-term goals, specialisation. Govt track: why a govt job, why this service/bank, why leave a private job, the state's issues. Also fixes the learner's repeated grammar and pronunciation errors. | 10 polished core answers. Personal error list to watch. |
+
+**Homework in week 1:**
+- Read the news 20 min/day and keep a 1-page current-affairs log. The teacher shares a weekly sheet.
+- Record your intro daily for 7 days and send 2 recordings for feedback.
+- Update the question bank after every class.
+
+---
+
+### WEEK 2: Group-discussion foundations and core PI (3 × 90 min, group)
+
+| Class | Focus | Content | Live practice |
+|---|---|---|---|
+| **Group – Class 4** | **How a GD is scored** | What panels observe: content, initiation, listening, leadership without shouting, summarising. Openings: definition, fact/statistic, quote, question, short story. Entering a crowded GD. Phrases for agreeing, disagreeing and building on others. | 2 short GDs (12 min each) on general topics. Peer and teacher scoring. |
+| **Group – Class 5** | **GD topic types** | Abstract topics ("Red is the new black"), current affairs, business/economy, social issues, case-based GDs. A frame for each type, e.g. PESTEL, stakeholder view, for/against/middle path. | 2 GDs on different topic types. Recorded. |
+| **Group – Class 6** | **PI round 1: standard questions** | Rotating hot seat. Each learner faces a 7–8 min panel with 2 interviewers (the teacher plus a peer). Questions cover intro, strengths/weaknesses, hobbies and academics. Feedback on eye contact, answer length and recovering from a blank. | Every learner gets at least one hot seat. |
+
+---
+
+### WEEK 3: WAT, current affairs and track-specific PI (3 × 90 min, group)
+
+| Class | Focus | Content | Live practice |
+|---|---|---|---|
+| **Group – Class 7** | **WAT / essay and summarisation** | Written Ability Test format (200–300 words in 15–20 min). Structure: stand → 2–3 arguments → counter-view → conclusion. Govt track: précis / descriptive writing. Turning a WAT into a GD point. | 1 timed WAT, marked overnight. 1 GD on the same topic. |
+| **Group – Class 8** | **Current affairs and opinion questions** | Economy (budget, RBI, inflation), govt schemes, India and the world, tech/AI, environment, sports. How to give a balanced opinion without sounding political. Govt track: state-specific issues. MBA track: business news and sectors. | Rapid-fire round of 2-min opinions. 1 GD on the week's news. |
+| **Group – Class 9** | **PI round 2: tough, stress and situational questions** | Stress questions ("Your scores are low. Why should we pick you?"). Gap-year and failure questions. Situational and ethics questions (govt boards). Saying "I don't know" gracefully. Taking a question back politely. | 8-min stress PIs for each learner. Recorded. |
+
+**The batch splits by track for PI practice** wherever the tracks differ:
+- **MBA PI:** academics (graduation subject), work experience, B-school knowledge, basic business awareness.
+- **Govt PI:** DAF / home state and district, the job's role (e.g. a PO's duties), banking awareness, ethics, public-service motivation.
+
+---
+
+### WEEK 4: Full mock GDPI panels and final polish (3 × 90 min, group)
+
+| Class | Focus | Content | Output |
+|---|---|---|---|
+| **Group – Class 10** | **Full mock: WAT + GD** | Run as on the real day: WAT (15 min), then a 15-min GD, then panel feedback. Scored on a standard rubric (content, communication, leadership, listening, summary). | Rubric scorecard for each learner. |
+| **Group – Class 11** | **Full mock PI panel** | 12–15 min individual PI with 2–3 panelists (the teacher plus a guest panelist if available). Built from each learner's own form. Recorded. | Recording and written feedback. |
+| **Group – Class 12** | **Final mock, review and interview-day kit** | Fix the 2 weakest areas from the mocks. Last GD. Interview-day etiquette: formal dress, entering/leaving, online-interview setup (camera, light, mic), documents checklist, the night before. | Final review. Personal **Interview-Day Kit**. |
+
+**Optional bonus (add if teacher time allows):** a 15-min one-to-one call after week 4 to review the learner's final mock recording.
+
+---
+
+## 4. What each learner takes away
+
+1. A **60–90 second intro** fitted to their panel (MBA or govt)
+2. A **Personal Question Bank** (30–40 questions from their form/DAF/résumé)
+3. **10 polished core answers** (Why MBA / why govt job, goals, strengths and weaknesses, etc.)
+4. A **GD toolkit**: 5 opening styles, phrases for entering, agreeing and summarising, and a frame for each topic type
+5. A **WAT template** and 2 marked essays
+6. A **current-affairs sheet** for the month
+7. At least **3 recorded mocks** (cold mock in week 1 plus week 3 and week 4 PIs) and **at least 5 GDs**
+8. An **Interview-Day Kit** checklist
+
+---
+
+## 5. Class rules (group weeks)
+
+- Cameras on. Each learner speaks in every class.
+- Every GD is timed and scored on the same rubric, so learners can see their progress.
+- Peer feedback uses one format: "1 thing that worked, 1 thing to fix".
+- Rescheduling: no 1:1 changes on the same day. Missed group classes have a recording, but a missed mock is offered again only if a seat exists.
+
+---
+
+## 6. Business notes for the team
+
+**Unit economics (per batch of 6, fee inclusive of 18% GST):**
+- Revenue: 6 × ₹4,999 = ₹29,994. After GST ≈ **₹25,420**
+- Teacher time: 1:1 = 6 learners × 3 hrs = **18 hrs**. Group = 9 × 1.5 = **13.5 hrs**. Total ≈ **31.5 hrs**, plus WAT marking (~3 hrs)
+- ≈ **₹740 per teacher-hour** before platform and marketing costs
+
+The 1:1 week is the costly part. Two ways to protect margin if needed:
+- Make 1:1 classes **45 min** (saves 4.5 hrs per batch of 6), or
+- Fill batches to **8**. Group cost stays the same, and revenue rises to ≈ ₹33,890 after GST.
+
+**When to run batches (season):**
+- **MBA:** IIM and other B-school GDPI/WAT rounds run from about **January to April**, after CAT results. Start batches in late December, January, February and March.
+- **Government / bank:** interview rounds follow mains results through the year. Open a batch about 2 weeks after each major mains result.
+
+**Rolling start:** learners can join on any Monday. Week 1 is 1:1, so they can start on their own schedule and then join the next group cycle that starts. Group weeks 2–4 run as a fixed 3-week cycle.
+
+**Wording for the website and WhatsApp (in line with existing copy):**
+> "1-month GDPI. Week 1 one-to-one, weeks 2–4 live GD and PI panels in a batch of 6–8. 12 classes. ₹4,999 inclusive of taxes. No admission fee. We rehearse the GD and the interview, and we do not promise a seat or a job."
+
+---
+
+## 7. Open decisions
+
+1. **Class length:** 1:1 at 60 min or 45 min?
+2. **Batch size:** a hard cap of 6 (matches the site) or 8 (better GDs and margin)?
+3. **Mixed or separate batches:** one batch for MBA and govt with split PI practice (recommended at launch), or separate batches once demand grows?
+4. **Guest panelists:** bring in an outside panelist for the week 4 mock PI?
+5. **Website:** add as a new course (`/course-gdpi-preparation`) in `src/lib/courses.ts`, next to Interview Preparation?
