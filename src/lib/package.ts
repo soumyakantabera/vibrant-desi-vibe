@@ -124,24 +124,20 @@ export const WEEK: {
   },
 ];
 
-export type VideoCourse =
-  | "Spoken English"
-  | "Intermediate"
-  | "Interactive Speaking"
-  | "Interview Prep";
+export type VideoCourse = "Spoken English" | "Intermediate" | "Interactive Speaking";
 
 export const VIDEO_TOPICS: { cat: string; title: string; blurb: string; tags: VideoCourse[] }[] = [
   {
     cat: "Tips & tricks",
     title: "Tips and tricks to start speaking",
     blurb: "Simple ways to say your first sentences out loud, and keep going.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking", "Interview Prep"],
+    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Grammar",
     title: "Grammar you actually use",
     blurb: "Tenses, articles and prepositions through real sentences, not rule lists.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking", "Interview Prep"],
+    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Thinking",
@@ -153,13 +149,13 @@ export const VIDEO_TOPICS: { cat: string; title: string; blurb: string; tags: Vi
     cat: "Mind blank",
     title: "When your mind goes blank",
     blurb: "What to say in the first three seconds to buy time and restart calmly.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking", "Interview Prep"],
+    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Phrases",
     title: "Small words, big difference",
     blurb: "Connectors and natural fillers that make your speech flow.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking", "Interview Prep"],
+    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Fluency",
@@ -183,7 +179,7 @@ export const VIDEO_TOPICS: { cat: string; title: string; blurb: string; tags: Vi
     cat: "Interview",
     title: "Tell me about yourself + STAR",
     blurb: "A 60-second introduction and STAR answers that sound like you.",
-    tags: ["Interview Prep", "Spoken English"],
+    tags: ["Interactive Speaking", "Spoken English"],
   },
   {
     cat: "Speaking",
@@ -275,15 +271,6 @@ export const COURSE_PACKAGE: Record<
     teacher: "The same teacher every class, who notices when the freeze starts and why.",
     videoTag: "Interactive Speaking",
   },
-  "interview-preparation": {
-    live: "HR screens, 60-second introductions, STAR answers and mock interviews in front of the batch.",
-    portal: "Full interview conversations, answer phrases and grammar inside sample answers.",
-    videos: "Tell me about yourself, STAR stories and what to do when you blank on a question.",
-    review:
-      "Every week your teacher reviews your recorded answers and reading, so each mock starts from last week’s notes.",
-    teacher: "The same teacher across every mock, so feedback builds week to week.",
-    videoTag: "Interview Prep",
-  },
 };
 
 /**
@@ -322,5 +309,5 @@ export const MARKET_PRICE: [string, string, string, string] = [
   "₹299–₹2,500 / month",
   "₹2,700–₹5,500 / month",
   "₹1,500–₹6,000 / 3 months",
-  "₹999–₹2,499 / month",
+  "₹999–₹1,999 / month",
 ];

@@ -14,6 +14,10 @@ export const REDIRECTS: Record<string, string> = {
   // 29 Nov 2026. It is a page again: the Business English landing page.
   // The Marathi-medium Basic Spoken English course was retired November 2026.
   "/course-spoken-english-marathi": "/course-spoken-english",
+  // The 2-month Interview Preparation course was retired December 2026. The
+  // 1-month GDPI course teaches the same HR round (intro, strengths, why us)
+  // plus GD and panel interviews, so its reach moves there.
+  "/course-interview-preparation": "/course-gdpi-preparation",
   ...Object.fromEntries(
     RETIRED_CITY_PATHS.map((from) => [from, RETIRED_CITY_TARGET[from] ?? RETIRED_CITY_REDIRECT]),
   ),

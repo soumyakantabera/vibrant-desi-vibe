@@ -33,7 +33,7 @@ export const body: ArticleBody = [
       ],
       [
         "You need interview answers rather than day-to-day office communication",
-        "Take Interview Preparation: 2 months, ₹2,499/month. HR screens, STAR and recorded mocks. Interactive Speaking covers meetings after you have the job.",
+        "Take GDPI & Interview Preparation: 1 month, ₹4,999. HR screens, STAR and recorded mocks. Interactive Speaking covers meetings after you have the job.",
       ],
     ],
   },

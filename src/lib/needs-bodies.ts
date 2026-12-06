@@ -63,7 +63,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     { t: "h2", text: "Who this is not" },
     {
       t: "p",
-      text: "We do not run accent-neutralisation or test-cheat courses, and nobody can guarantee you a BPO job. If you already speak comfortably and only the interview scares you, [Interview Preparation](/course-interview-preparation) is the room.",
+      text: "We do not run accent-neutralisation or test-cheat courses, and nobody can guarantee you a BPO job. If you already speak comfortably and only the interview scares you, [GDPI & Interview Preparation](/course-gdpi-preparation) is the room.",
     },
   ],
   it: [
@@ -180,9 +180,9 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise your interview answers live, in a batch of about 6: 2 months, ₹2,499/month.",
-      course: "/course-interview-preparation",
-      label: "Interview Preparation",
+      text: "Practise your interview answers live: 3 private classes, then a batch of 6–8. 1 month, ₹4,999.",
+      course: "/course-gdpi-preparation",
+      label: "GDPI & Interview Preparation",
     },
     { t: "h2", text: "Who this is not" },
     {
@@ -212,9 +212,9 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise panel-style answers live, in a batch of about 6: 2 months, ₹2,499/month.",
-      course: "/course-interview-preparation",
-      label: "Interview Preparation",
+      text: "Practise panel-style answers live: 3 private classes, then a batch of 6–8. 1 month, ₹4,999.",
+      course: "/course-gdpi-preparation",
+      label: "GDPI & Interview Preparation",
     },
     { t: "h2", text: "What we don't do" },
     {

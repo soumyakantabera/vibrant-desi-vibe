@@ -14,6 +14,8 @@ import { usePhone } from "@/hooks/use-phone";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { SmartImage } from "@/components/SmartImage";
 import { CountUp, VizIn } from "@/components/viz/Viz";
+import { FeeText, MarketCopy } from "@/components/FeeText";
+import { GdpiFee, GdpiIntlFee } from "@/components/gdpi/GdpiGolden";
 import { IMG } from "@/lib/images";
 import { faqAnchor } from "@/lib/anchors";
 import { DEMO_CTA, WHATSAPP_DISPLAY, waLink } from "@/lib/whatsapp";
@@ -136,10 +138,13 @@ function PassCard() {
           GDPI Preparation · full month
         </p>
         <p className="mt-1 brut-num text-6xl md:text-7xl g-text">
-          <CountUp value={GDPI.fee} prefix="₹" />
+          <MarketCopy inr={<CountUp value={GDPI.fee} prefix="₹" />} usd={<GdpiIntlFee />} />
         </p>
         <p className="mt-2 text-sm font-semibold text-ink/80">
-          Inclusive of taxes · ≈ ₹{GDPI.perClass} per live class
+          <MarketCopy
+            inr={`Inclusive of taxes · ≈ ₹${GDPI.perClass} per live class`}
+            usd="One fee for all 12 live classes"
+          />
         </p>
         <dl className="mt-5 grid gap-2.5 border-t border-border pt-4">
           {rows.map((r, i) => (
@@ -239,8 +244,8 @@ function Hero() {
             <strong className="text-white">
               three weeks of live WAT, group rounds and PI panels
             </strong>{" "}
-            in a batch of 6–8: 4 recorded mock interviews, 3 marked WATs. 12 classes. ₹4,999. No
-            admission fee.
+            in a batch of 6–8: 4 recorded mock interviews, 3 marked WATs. 12 classes. <GdpiFee />.
+            No admission fee.
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
@@ -338,7 +343,7 @@ function JumpNav() {
             onClick={(e) => jumpTo(e, l.href)}
             className="shrink-0 rounded-full border border-border px-3.5 py-1.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand"
           >
-            {l.label}
+            <FeeText text={l.label} />
           </a>
         ))}
       </div>
@@ -1487,7 +1492,7 @@ function Counts() {
               marked rounds + 3 hours one-to-one
             </p>
             <p className="text-sm font-semibold text-white/90">
-              In 30 days · ₹{GDPI.fee.toLocaleString("en-IN")} · no admission fee
+              <FeeText text="In 30 days · ₹4,999 · no admission fee" />
             </p>
           </div>
           <div className="count-bar relative z-10 mt-3" aria-hidden="true">
@@ -1860,6 +1865,16 @@ function PriceGuide() {
           </h3>
           <p className="mt-2 text-ink/80">
             Public prices from providers&apos; own pages. Bands, not brands.
+            <MarketCopy
+              inr={null}
+              usd={
+                <>
+                  {" "}
+                  These are rupee prices for learners in India. Outside India this course is{" "}
+                  <GdpiIntlFee />.
+                </>
+              }
+            />
           </p>
         </div>
         {/* Official look: gradient frame with a site photo beside the answer. */}
@@ -1952,7 +1967,9 @@ function Fee() {
                   One fee. <span className="g-text">Nothing hidden.</span>
                 </>
               }
-              sub="₹4,999 covers the whole month: 3 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes."
+              sub={
+                <FeeText text="₹4,999 covers the whole month: 3 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes." />
+              }
             />
             <VizIn className="grid grid-cols-3 gap-3 max-w-lg">
               {FEE_TILES.map((t, i) => {
@@ -1960,10 +1977,13 @@ function Fee() {
                 return (
                   <div
                     key={t.k}
-                    className={`viz-pop brut-hover g-tile count-tile ${s.fill}`}
+                    // Per-class and per-hour figures are rupee maths: India only.
+                    className={`viz-pop brut-hover g-tile count-tile ${s.fill} ${t.v === "₹0" ? "" : "lws-inr"}`}
                     style={d(i * 90)}
                   >
-                    <p className={`brut-num text-3xl md:text-5xl ${s.text}`}>{t.v}</p>
+                    <p className={`brut-num text-3xl md:text-5xl ${s.text}`}>
+                      <FeeText text={t.v} />
+                    </p>
                     <p className={`mt-1 text-xs md:text-sm font-bold ${s.text}`}>{t.k}</p>
                   </div>
                 );
@@ -2020,7 +2040,9 @@ function Fee() {
                   <p className="text-xs font-extrabold uppercase tracking-wider text-ink">Total</p>
                   <p className="text-xs font-semibold text-ink/85">inclusive of taxes</p>
                 </div>
-                <p className="brut-num text-5xl md:text-6xl text-ink">₹4,999</p>
+                <p className="brut-num text-5xl md:text-6xl text-ink">
+                  <GdpiFee />
+                </p>
               </div>
               <div className="mt-5" data-cta-location="fee">
                 <WaButton
@@ -2333,17 +2355,17 @@ function Fit() {
           </div>
         </div>
         <div className="mt-8 brut-sm p-5 grid md:grid-cols-[auto_1fr_auto] gap-4 items-center">
-          <span className="brut-tag">Job interview, not GDPI?</span>
+          <span className="brut-tag">Only a job HR round?</span>
           <p className="text-sm text-ink/90">
-            <strong className="text-ink">Interview Preparation</strong> is the 2-month course for
-            job HR screens: 60-second intro, STAR stories, salary talk. ₹2,499/month, inclusive of
-            taxes.
+            <strong className="text-ink">The general track covers it</strong>: tell me about
+            yourself, strengths and gaps, why should we pick you, rehearsed in the same 12 classes.
+            Cannot hold a conversation in English yet? Start with Basic Spoken English.
           </p>
           <Link
-            to="/course-interview-preparation"
+            to="/course-spoken-english"
             className="inline-flex items-center gap-1 font-display font-bold text-brand-deep hover:underline"
           >
-            Compare <Icon name="arrow-right" size={15} />
+            Basic Spoken English <Icon name="arrow-right" size={15} />
           </Link>
         </div>
       </div>
@@ -2364,7 +2386,7 @@ function FinalCta() {
             Rehearse the panel <span className="g-text-warm">before</span> it's real.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-white/90">
-            1 month · 3 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee.
+            <FeeText text="1 month · 3 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee." />
           </p>
         </div>
         <div className="brut p-6">

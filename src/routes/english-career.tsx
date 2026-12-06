@@ -102,9 +102,10 @@ function Page() {
               <Link to="/course-spoken-english-bengali" className="underline hover:text-sunshine">
                 Bengali to English
               </Link>
-              ), Intermediate Spoken, Interactive Speaking and Interview Preparation. Business
-              English — meetings, calls and emails — is taught inside Interactive Speaking and
-              Intermediate. Interview Preparation is the room when the HR screen is the bottleneck.{" "}
+              ), Intermediate Spoken and Interactive Speaking, plus the 1-month GDPI & Interview
+              Preparation course. Business English — meetings, calls and emails — is taught inside
+              Interactive Speaking and Intermediate. GDPI & Interview Preparation is the room when
+              an HR round, GD or panel is the bottleneck.{" "}
               <FeeText text="From ₹999/month, inclusive of taxes." />
             </p>
             <p className="mt-3 text-sm text-white/90 max-w-2xl">
@@ -152,8 +153,8 @@ function Page() {
                 headline={feeHeadline("₹999/month", "spoken-english")}
                 subnote={
                   <MarketCopy
-                    inr="₹999–₹2,499/month · inclusive of taxes · Razorpay"
-                    usd={`${intlUnit()} · ${INTL_FEE["spoken-english"].display} to ${INTL_FEE["interview-preparation"].display}`}
+                    inr="₹999–₹1,999/month · inclusive of taxes · Razorpay"
+                    usd={`${intlUnit()} · ${INTL_FEE["spoken-english"].display} to ${INTL_FEE["intermediate-english"].display}`}
                   />
                 }
                 rows={[
@@ -191,7 +192,7 @@ function Page() {
             title={
               <FeeText text="4 Programmes · Small live rooms · From ₹999/month, inclusive of taxes" />
             }
-            subtitle="Basic Spoken, Intermediate Spoken, Interactive, Workplace and Interview Preparation. Pick the outcome, then the fee and duration."
+            subtitle="Basic Spoken, Intermediate Spoken, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and duration."
           />
           <section
             id="golden-course"
@@ -298,7 +299,7 @@ function Page() {
         faqs={PAGES["/english-career"].faqs ?? []}
         eyebrow="Course FAQs"
         title="Choosing Between Our Courses"
-        subtitle="Basic Spoken, Intermediate, Interactive, Workplace or Interview Preparation? Start here."
+        subtitle="Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
         waMessage="Hi, I want a free consultation to choose my spoken English course."
       />
 

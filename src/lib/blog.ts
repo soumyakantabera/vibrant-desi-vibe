@@ -120,7 +120,7 @@ const DECISION_POSTS: BlogPost[] = [
       "/course-spoken-english",
       "/course-intermediate-english",
       "/course-interactive-speaking",
-      "/course-interview-preparation",
+      "/course-gdpi-preparation",
     ],
     keywords: [
       "is spoken english course worth it",
@@ -139,7 +139,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "How much does a full course cost at Learn With Smile?",
-        a: "Inclusive of taxes and paid monthly: Basic Spoken English ₹5,994 over 6 months, Intermediate ₹7,996 over 4 months, Interactive Speaking ₹4,797 over 3 months and Interview Preparation ₹4,998 over 2 months. No EMI or auto-debit.",
+        a: "Inclusive of taxes and paid monthly: Basic Spoken English ₹5,994 over 6 months, Intermediate ₹7,996 over 4 months, Interactive Speaking ₹4,797 over 3 months and GDPI & Interview Preparation ₹4,999 for 1 month. No EMI or auto-debit.",
       },
       {
         q: "Who should not join a spoken English course yet?",
@@ -176,12 +176,12 @@ const DECISION_POSTS: BlogPost[] = [
       "which english course should i take",
     ],
     shortAnswer:
-      "Can't build sentences: Basic Spoken English (₹999/month, 6 months). Errors and fillers: Intermediate (₹1,999/month, 4 months). Know it but freeze: Interactive Speaking (₹1,599/month, 3 months). Only interviews go wrong: Interview Preparation (₹2,499/month, 2 months).",
+      "Can't build sentences: Basic Spoken English (₹999/month, 6 months). Errors and fillers: Intermediate (₹1,999/month, 4 months). Know it but freeze: Interactive Speaking (₹1,599/month, 3 months). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 1 month).",
     sources: [SRC.cambridgeHours],
     faqs: [
       {
         q: "Which English fluency course should I take?",
-        a: "Match it to your gap. If you can't introduce yourself for 30 seconds, take Basic Spoken English. If you speak with errors and fillers, take Intermediate. If you know the English and freeze in meetings or calls, take Interactive Speaking. If only interviews go wrong, take Interview Preparation.",
+        a: "Match it to your gap. If you can't introduce yourself for 30 seconds, take Basic Spoken English. If you speak with errors and fillers, take Intermediate. If you know the English and freeze in meetings or calls, take Interactive Speaking. If only interviews go wrong, take GDPI & Interview Preparation.",
       },
       {
         q: "What is the difference between fluency and accuracy?",
@@ -845,7 +845,7 @@ const RAW_POSTS: BlogPost[] = [
     relatedCourses: [
       "/course-spoken-english",
       "/course-interactive-speaking",
-      "/course-interview-preparation",
+      "/course-gdpi-preparation",
     ],
     keywords: [
       "tell me about yourself in 60 seconds",
@@ -887,7 +887,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-08-27",
     readingTime: 9,
     wordCount: 1837,
-    relatedCourses: ["/course-interview-preparation", "/course-spoken-english"],
+    relatedCourses: ["/course-gdpi-preparation", "/course-spoken-english"],
     keywords: [
       "bpo to client facing role",
       "bpo to client facing english",

@@ -476,6 +476,10 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
     a: "A group discussion needs real voices to compete with. Below 6 it stops feeling like a GD; above 8 not everyone gets enough turns. With 6 to 8, every learner speaks in every class and sits in the interview hot seat.",
   },
   {
+    q: "I only have a job interview (HR round). Is this course for me?",
+    a: "Yes. The general track rehearses the job HR round: tell me about yourself in 60 seconds, strengths and gaps, why should we pick you, and current-affairs opinions, in the same 12 classes and 4 recorded mock interviews. This 1-month course replaced our 2-month Interview Preparation course in December 2026. If you cannot hold a conversation in English yet, start with Basic Spoken English (₹999/month).",
+  },
+  {
     q: "Is it for MBA or for government job interviews?",
     a: "Both, plus general and HR rounds. Group discussions are common to everyone. Interview practice splits by track: MBA learners get academics, work experience and B-school questions; government aspirants get DAF, home-state, ethics and job-role questions.",
   },

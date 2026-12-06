@@ -93,7 +93,7 @@ export function levelTestBody(lang: Exclude<TestLang, "en">): ArticleBody {
         [
           RANGE.performing,
           `${t.bands.performing.name} (${t.bands.performing.cefr})`,
-          `${course("interactive", "Interactive Speaking")} (${w.interviewGoal}: ${course("interview", "Interview Preparation")})`,
+          `${course("interactive", "Interactive Speaking")} (${w.interviewGoal}: ${course("interview", "GDPI & Interview Preparation")})`,
         ],
       ],
     },

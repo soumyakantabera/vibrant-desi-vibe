@@ -109,8 +109,8 @@ export const TEST_COPY: Record<TestLang, TestCopy> = {
         why: "Role-plays, meetings, client calls and presentations until speaking under pressure feels ordinary.",
       },
       interview: {
-        fee: "₹2,499/month · 2 months",
-        why: "The 60-second intro, STAR answers, HR and panel rounds, with recorded mock interviews.",
+        fee: "₹4,999 · 1 month",
+        why: "The 60-second intro, HR and panel rounds, group discussions, with 4 recorded mock interviews.",
       },
     },
     resultLabel: "Your result",
@@ -183,7 +183,7 @@ export const TEST_COPY: Record<TestLang, TestCopy> = {
         why: "रोल-प्ले, मीटिंग, क्लाइंट कॉल और प्रेज़ेंटेशन — जब तक दबाव में बोलना आम न लगने लगे।",
       },
       interview: {
-        fee: "₹2,499/माह · 2 महीने",
+        fee: "₹4,999 · 1 महीना",
         why: "60 सेकंड का परिचय, STAR जवाब, HR और पैनल राउंड, रिकॉर्ड किए गए मॉक इंटरव्यू।",
       },
     },
@@ -256,7 +256,7 @@ export const TEST_COPY: Record<TestLang, TestCopy> = {
         why: "রোল-প্লে, মিটিং, ক্লায়েন্ট কল আর প্রেজেন্টেশন — যতক্ষণ না চাপের মধ্যে বলা স্বাভাবিক লাগে।",
       },
       interview: {
-        fee: "₹2,499/মাস · 2 মাস",
+        fee: "₹4,999 · 1 মাস",
         why: "60 সেকেন্ডের পরিচয়, STAR উত্তর, HR আর প্যানেল রাউন্ড, রেকর্ড করা মক ইন্টারভিউ।",
       },
     },

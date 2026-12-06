@@ -137,7 +137,7 @@ export const body: ArticleBody = [
       ],
       ["Intermediate Spoken English", "4 months · up to 2 classes/week", "₹1,999/month"],
       ["Interactive Speaking", "3 months · up to 2 classes/week", "₹1,599/month"],
-      ["Interview Preparation", "2 months · up to 2 classes/week", "₹2,499/month"],
+      ["GDPI & Interview Preparation", "1 month · 3 private + 9 group classes", "₹4,999"],
     ],
   },
   {

@@ -251,23 +251,6 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
       description: "A practical communication and career progression plan.",
     },
   ],
-  "interview-preparation": [
-    {
-      href: "/blog/tell-me-about-yourself-in-60-seconds",
-      title: "Tell me about yourself in 60 seconds",
-      description: "Present → past → future. Cut the life story. Keep the job thread.",
-    },
-    {
-      href: "/spoken-business-or-interactive-english",
-      title: "Which English class do I need?",
-      description: "If you cannot form a sentence yet, Interview Preparation is the wrong room.",
-    },
-    {
-      href: "/english-for-presentations-india",
-      title: "Explain your work in 3 minutes",
-      description: "The same muscle as a technical round: numbers, names, next step.",
-    },
-  ],
 };
 
 const TEACHER_NOTE: Record<string, string> = {
@@ -275,8 +258,6 @@ const TEACHER_NOTE: Record<string, string> = {
   "intermediate-english":
     "Same teacher for all 4 months. They hear your tense slip in month 1 and check it is gone by month 4.",
   "interactive-speaking": "You talk every hour. Your teacher tracks hesitation week by week.",
-  "interview-preparation":
-    "The same teacher on every mock. They hear the freeze on the 60-second intro, and they mark it until it stops.",
 };
 
 /** The learner's-language block: short, real text, marked with its own lang. */

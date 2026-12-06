@@ -22,8 +22,7 @@ const ENGLISH = [
   { to: "/course-spoken-english-bengali", label: "Spoken English — Bengali to English" },
   { to: "/course-intermediate-english", label: "Intermediate English" },
   { to: "/course-interactive-speaking", label: "Interactive Speaking" },
-  { to: "/course-interview-preparation", label: "Interview Preparation" },
-  { to: "/course-gdpi-preparation", label: "GDPI Preparation (MBA · Govt)" },
+  { to: "/course-gdpi-preparation", label: "GDPI & Interview Preparation" },
   { to: "/bolo", label: "Bolo practice app" },
 ];
 
@@ -198,7 +197,7 @@ function EnrolmentNote() {
   const spoken = INTL_FEE["spoken-english"].display;
   const intermediate = INTL_FEE["intermediate-english"].display;
   const interactive = INTL_FEE["interactive-speaking"].display;
-  const interview = INTL_FEE["interview-preparation"].display;
+  const gdpi = INTL_FEE["gdpi-preparation"].display;
   const demo = intlDemo();
   return (
     <MarketCopy
@@ -207,9 +206,9 @@ function EnrolmentNote() {
         <>
           Fees shown to a learner outside India are the international list, in {intlUnit()}. These
           published figures are Basic Spoken English {spoken}, Intermediate Spoken English{" "}
-          {intermediate}, Interactive Speaking {interactive}, Interview Preparation {interview}, and
-          a one-class Demo Class of {demo}. They are the labeled fee, not a conversion of the India
-          price. The fee confirmed on WhatsApp is the contract price.
+          {intermediate}, Interactive Speaking {interactive} (each per month), GDPI Preparation{" "}
+          {gdpi} for its one month, and a one-class Demo Class of {demo}. They are the labeled fee,
+          not a conversion of the India price. The fee confirmed on WhatsApp is the contract price.
         </>
       }
     />

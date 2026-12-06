@@ -26,7 +26,7 @@ export const body: ArticleBody = [
       ["Speaking in front of others", "Never", "Every class"],
       ["Hearing others corrected", "No", "Yes, and you learn from it"],
       ["Same teacher", "Only if you rebook them", "Yes, for the whole batch"],
-      ["How you pay", "Per hour or session", "Per month. Ours: ₹999–₹2,499, inclusive of taxes"],
+      ["How you pay", "Per hour or session", "Per month. Ours: ₹999–₹1,999, inclusive of taxes"],
     ],
   },
 
@@ -85,8 +85,8 @@ export const body: ArticleBody = [
       ],
       [
         "can talk but lose HR rounds",
-        "[Interview Preparation](/course-interview-preparation)",
-        "₹2,499/month · 2 months",
+        "[GDPI & Interview Preparation](/course-gdpi-preparation)",
+        "₹4,999 · 1 month",
       ],
     ],
   },

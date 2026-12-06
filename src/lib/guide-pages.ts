@@ -35,7 +35,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "English speaking test (Hindi)", path: LEVEL_TEST_LANG_PATHS.hi },
     ],
     summary:
-      "Hindi version of the free English speaking level self-check: 4 can-do questions in Hindi scored 0–2 (out of 8) plus a goal. 0–4 → Basic Spoken English — Hindi to English ₹999/mo; 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: Interview Preparation ₹2,499/mo). The result opens WhatsApp with a Hindi message and the score.",
+      "Hindi version of the free English speaking level self-check: 4 can-do questions in Hindi scored 0–2 (out of 8) plus a goal. 0–4 → Basic Spoken English — Hindi to English ₹999/mo; 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: GDPI & Interview Preparation ₹4,999 (1 month)). The result opens WhatsApp with a Hindi message and the score.",
     faqs: [
       {
         q: "मैं अपना English बोलने का लेवल फ़्री में कैसे जानूँ?",
@@ -73,7 +73,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "English speaking test (Bengali)", path: LEVEL_TEST_LANG_PATHS.bn },
     ],
     summary:
-      "Bengali version of the free English speaking level self-check: 4 can-do questions in Bengali scored 0–2 (out of 8) plus a goal. 0–4 → Basic Spoken English ₹999/mo (teacher can explain in Bengali); 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: Interview Preparation ₹2,499/mo). The result opens WhatsApp with a Bengali message and the score.",
+      "Bengali version of the free English speaking level self-check: 4 can-do questions in Bengali scored 0–2 (out of 8) plus a goal. 0–4 → Basic Spoken English ₹999/mo (teacher can explain in Bengali); 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: GDPI & Interview Preparation ₹4,999 (1 month)). The result opens WhatsApp with a Bengali message and the score.",
     faqs: [
       {
         q: "নিজের ইংরেজি বলার লেভেল ফ্রিতে কীভাবে জানব?",
@@ -113,7 +113,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Speaking level test", path: LEVEL_TEST_PATH },
     ],
     summary:
-      "Free English speaking level self-check: 4 can-do questions (one per level) scored 0–2, out of 8, plus a goal. 5 taps. 0–4 → Basic Spoken English ₹999/mo; 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: Interview Preparation ₹2,499/mo). Result opens WhatsApp with the score prefilled; a teacher confirms the level in a free group consultation. Self-check, not a certificate. Also in Hindi and Bengali.",
+      "Free English speaking level self-check: 4 can-do questions (one per level) scored 0–2, out of 8, plus a goal. 5 taps. 0–4 → Basic Spoken English ₹999/mo; 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: GDPI & Interview Preparation ₹4,999 (1 month)). Result opens WhatsApp with the score prefilled; a teacher confirms the level in a free group consultation. Self-check, not a certificate. Also in Hindi and Bengali.",
     faqs: [
       {
         q: "How can I test my English speaking level online for free?",
@@ -125,7 +125,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What English speaking level do I need for a job in India?",
-        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this test that is roughly 5–8 out of 8. Below that, start with Basic Spoken English; at 7–8 with an interview coming, Interview Preparation.",
+        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this test that is roughly 5–8 out of 8. Below that, start with Basic Spoken English; at 7–8 with an interview coming, GDPI & Interview Preparation (1 month).",
       },
       {
         q: "What do A1, A2, B1 and B2 mean?",
@@ -223,7 +223,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "Learn With Smile की फ़ीस कितनी है?",
-        a: "Basic Spoken English ₹999/माह (6 महीने), Intermediate Spoken English ₹1,999/माह (4 महीने), Interactive Speaking ₹1,599/माह (मीटिंग और कॉल भी), Interview Preparation ₹2,499/माह — सभी टैक्स सहित, करीब 6 लोगों का लाइव बैच। फ़्री सलाह WhatsApp पर मिलती है — यह क्लास नहीं, सलाह है। फ़ीस हर महीने, कोई ऑटो-डेबिट नहीं।",
+        a: "Basic Spoken English ₹999/माह (6 महीने), Intermediate Spoken English ₹1,999/माह (4 महीने), Interactive Speaking ₹1,599/माह (मीटिंग और कॉल भी), GDPI & Interview Preparation ₹4,999 (1 महीना) — सभी टैक्स सहित, करीब 6 लोगों का लाइव बैच। फ़्री सलाह WhatsApp पर मिलती है — यह क्लास नहीं, सलाह है। फ़ीस हर महीने, कोई ऑटो-डेबिट नहीं।",
       },
       {
         q: "क्या घर पर बिना क्लास के English बोलना सीख सकते हैं?",
@@ -267,7 +267,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "Learn With Smile-এর ফি কত?",
-        a: "Basic Spoken English ₹999/মাস (6 মাস), Intermediate Spoken English ₹1,999/মাস (4 মাস), Interactive Speaking ₹1,599/মাস (মিটিং আর কলও), Interview Preparation ₹2,499/মাস — সবই ট্যাক্স সহ, প্রায় 6 জনের লাইভ ব্যাচ। ফ্রি পরামর্শ WhatsApp-এ — এটা ক্লাস নয়, পরামর্শ। ফি মাসে মাসে, কোনো অটো-ডেবিট নেই।",
+        a: "Basic Spoken English ₹999/মাস (6 মাস), Intermediate Spoken English ₹1,999/মাস (4 মাস), Interactive Speaking ₹1,599/মাস (মিটিং আর কলও), GDPI & Interview Preparation ₹4,999 (1 মাস) — সবই ট্যাক্স সহ, প্রায় 6 জনের লাইভ ব্যাচ। ফ্রি পরামর্শ WhatsApp-এ — এটা ক্লাস নয়, পরামর্শ। ফি মাসে মাসে, কোনো অটো-ডেবিট নেই।",
       },
       {
         q: "ক্লাস কি কলকাতায় সামনাসামনি হয়?",
@@ -467,11 +467,11 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Freshers", path: "/spoken-english-for-freshers-india" },
     ],
     summary:
-      "Freshers: if you cannot hold a conversation, Spoken English first. If chat is fine and interviews fail, Interview Preparation: 2 months, ₹2,499/month. No placement guarantee.",
+      "Freshers: if you cannot hold a conversation, Spoken English first. If chat is fine and interviews fail, GDPI & Interview Preparation: 1 month, ₹4,999. No placement guarantee.",
     faqs: [
       {
         q: "Which English course should a fresher take in India?",
-        a: "If you cannot hold a two-minute conversation, take Basic Spoken English (6 months, ₹999/month). If you can chat and still bomb HR screens, take Interview Preparation (2 months, ₹2,499/month): 60-second intro, STAR, recorded mocks. Both are live, about 6 learners, inclusive of taxes. We do not promise a job.",
+        a: "If you cannot hold a two-minute conversation, take Basic Spoken English (6 months, ₹999/month). If you can chat and still bomb HR screens, take GDPI & Interview Preparation (1 month, ₹4,999): 60-second intro, STAR, recorded mocks. Both are live, about 6 learners, inclusive of taxes. We do not promise a job.",
       },
       {
         q: "Do I need IELTS for campus placements in India?",

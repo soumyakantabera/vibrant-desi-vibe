@@ -257,7 +257,7 @@ function Home() {
             <SectionHeader
               eyebrow={<MarketCopy inr="What we teach · from ₹999/month" usd="What we teach" />}
               title="Choose the Goal You Need Now"
-              subtitle="Four live courses for adults 15+, about 6 learners a batch, billed one month at a time — inclusive of taxes. Basic Spoken English is also taught Hindi to English and Bengali to English."
+              subtitle="Three live courses for adults 15+, about 6 learners a batch, billed one month at a time — inclusive of taxes, plus the 1-month GDPI & interview course. Basic Spoken English is also taught Hindi to English and Bengali to English."
             />
             <PricingGrid />
             {/* Golden course: the 1-month GDPI intensive, kept apart from the

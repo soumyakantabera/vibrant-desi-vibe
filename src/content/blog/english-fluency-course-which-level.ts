@@ -74,9 +74,9 @@ export const body: ArticleBody = [
       ],
       [
         "Answers under judgement",
-        "[Interview Preparation](/course-interview-preparation)",
-        "2 months · ₹2,499/month",
-        "₹4,998",
+        "[GDPI & Interview Preparation](/course-gdpi-preparation)",
+        "1 month · one fee",
+        "₹4,999",
       ],
     ],
   },
@@ -91,7 +91,7 @@ export const body: ArticleBody = [
     items: [
       "A beginner buys a conversation app or a 1:1 chat tutor before they can build a sentence. Start with Basic.",
       "A B1 professional buys a grammar course. They know the rules already; they need practice under pressure.",
-      "Someone buys Interview Preparation for general fluency. It is a two-month sprint that assumes you already talk.",
+      "Someone buys GDPI & Interview Preparation for general fluency. It is a one-month sprint that assumes you already talk.",
       "Someone buys three courses at once. Fix one gap first.",
     ],
   },

@@ -58,7 +58,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What a big-brand course costs" },
   {
     t: "p",
-    text: "British Council India sells adult classes as credits. Its India pricing page lists 10 credits for 15 hours at ₹10,350, and a group class on its English Online platform uses 1 credit for 55 minutes. Prices change, so check their page. Pay for it if the name matters to you. We teach the same speaking practice in batches of about 6 for ₹999–₹2,499 a month, inclusive of taxes.",
+    text: "British Council India sells adult classes as credits. Its India pricing page lists 10 credits for 15 hours at ₹10,350, and a group class on its English Online platform uses 1 credit for 55 minutes. Prices change, so check their page. Pay for it if the name matters to you. We teach the same speaking practice in batches of about 6 for ₹999–₹1,999 a month, inclusive of taxes.",
   },
 
   { t: "h2", text: "A combination that works" },
@@ -94,8 +94,8 @@ export const body: ArticleBody = [
       ],
       [
         "freeze only in interviews",
-        "[Interview Preparation](/course-interview-preparation)",
-        "₹2,499/month · 2 months",
+        "[GDPI & Interview Preparation](/course-gdpi-preparation)",
+        "₹4,999 · 1 month",
       ],
     ],
   },

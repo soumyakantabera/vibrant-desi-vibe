@@ -80,8 +80,10 @@ FEES = {
     "Intermediate Spoken English": "₹1,999",
     "Interactive Speaking": "₹1,599",
     "Business English": "₹2,499",
-    "Interview Preparation": "₹2,499",
 }
+# Retired December 2026: the old URL redirects to the GDPI course, and no
+# page may quote the old monthly fee or link to the old URL.
+RETIRED_COURSE = "/course-interview-preparation"
 AD_RISK = [
     (r"\bguarantee[ds]?\b(?![^.]{0,60}\b(no|not|never|cannot)\b)", "guarantee claim"),
     (r"\b100% (job|placement|fluency|result)", "100% outcome claim"),
@@ -208,6 +210,12 @@ for p in locs:
             if mm.group(1) != fee:
                 err(f"{p}: {course} stated as {mm.group(1)}, list says {fee}")
 
+    if p != RETIRED_COURSE:
+        if re.search(r'href="(?:https://www\.learnwithsmile\.app)?/course-interview-preparation', h):
+            err(f"{p}: links to the retired {RETIRED_COURSE}")
+        if re.search(r"Interview Preparation\s*[·:(]?\s*₹[\d,]+\s*/\s*(?:mo|month)", visible):
+            err(f"{p}: quotes a monthly fee for Interview Preparation (now ₹4,999 for 1 month)")
+
     # Ad-policy wording about ourselves
     low = visible.lower()
     for rx, label in AD_RISK:
@@ -271,7 +279,7 @@ SEM = {
     "intermediate spoken english": "/course-intermediate-english",
     "interactive speaking": "/course-interactive-speaking",
     "business english": "/course-business-english",
-    "interview preparation": "/course-interview-preparation",
+    "interview preparation": "/course-gdpi-preparation",
     "english class fees": "/english-class-fees-india",
     "free consultation": "/free-consultation",
     "free consultation demo class": "/free-consultation",

@@ -40,14 +40,12 @@ export const COURSE_POSE: Record<FeeSlug, BoloPose> = {
   "spoken-english": "talk",
   "intermediate-english": "read",
   "interactive-speaking": "cheer",
-  "interview-preparation": "mic",
 };
 
 const PLAN_PATH: Record<FeeSlug, string> = {
   "spoken-english": "/course-spoken-english",
   "intermediate-english": "/course-intermediate-english",
   "interactive-speaking": "/course-interactive-speaking",
-  "interview-preparation": "/course-interview-preparation",
 };
 
 const SLUGS = Object.keys(COURSE_FEE) as FeeSlug[];
@@ -351,7 +349,6 @@ const LEVEL_TABS: { level: BoloLevel; label: string; course: string }[] = [
   { level: "basic", label: "Basic", course: "Basic Spoken English (also Hindi / Bengali medium)" },
   { level: "intermediate", label: "Intermediate", course: "Intermediate Spoken English" },
   { level: "interactive", label: "Interactive", course: "Interactive Speaking" },
-  { level: "interview", label: "Interview", course: "Interview Preparation" },
 ];
 
 /** One phone, four levels: what Bolo looks like in each course. */

@@ -451,7 +451,7 @@ export const STATES: StateInfo[] = [
     faqs: [
       {
         q: "Which English course helps for Bengaluru GCC and IT interviews?",
-        a: "Interactive Speaking (3 months, ₹1,599/month) for standups, demos and client calls; Interview Preparation (2 months, ₹2,499/month) for the interview itself. Live online batches of about 6, with the Bolo app for daily practice.",
+        a: "Interactive Speaking (3 months, ₹1,599/month) for standups, demos and client calls; GDPI & Interview Preparation (1 month, ₹4,999) for the interview itself. Live online batches of about 6, with the Bolo app for daily practice.",
       },
       {
         q: "I moved to Bengaluru from a Hindi-speaking state. Is there a Hindi-medium option?",
@@ -512,7 +512,7 @@ export const STATES: StateInfo[] = [
     faqs: [
       {
         q: "Which spoken English course is best for Hyderabad IT freshers?",
-        a: "If you can talk but freeze in interviews, Interview Preparation (₹2,499/month). For standups and client calls, Interactive Speaking (₹1,599/month). Starting from zero, Basic Spoken English (₹999/month): also taught Hindi to English. All live online, about 6 per batch, Bolo app included.",
+        a: "If you can talk but freeze in interviews, GDPI & Interview Preparation (₹4,999, 1 month). For standups and client calls, Interactive Speaking (₹1,599/month). Starting from zero, Basic Spoken English (₹999/month): also taught Hindi to English. All live online, about 6 per batch, Bolo app included.",
       },
     ],
     title: "Spoken English Classes in Telangana | Warangal & Karimnagar",

@@ -78,7 +78,6 @@ import { Route as EducatorRouteImport } from './routes/educator'
 import { Route as CourseSpokenEnglishHindiRouteImport } from './routes/course-spoken-english-hindi'
 import { Route as CourseSpokenEnglishBengaliRouteImport } from './routes/course-spoken-english-bengali'
 import { Route as CourseSpokenEnglishRouteImport } from './routes/course-spoken-english'
-import { Route as CourseInterviewPreparationRouteImport } from './routes/course-interview-preparation'
 import { Route as CourseIntermediateEnglishRouteImport } from './routes/course-intermediate-english'
 import { Route as CourseInteractiveSpeakingRouteImport } from './routes/course-interactive-speaking'
 import { Route as CourseGdpiPreparationRouteImport } from './routes/course-gdpi-preparation'
@@ -492,12 +491,6 @@ const CourseSpokenEnglishRoute = CourseSpokenEnglishRouteImport.update({
   path: '/course-spoken-english',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CourseInterviewPreparationRoute =
-  CourseInterviewPreparationRouteImport.update({
-    id: '/course-interview-preparation',
-    path: '/course-interview-preparation',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const CourseIntermediateEnglishRoute =
   CourseIntermediateEnglishRouteImport.update({
     id: '/course-intermediate-english',
@@ -598,7 +591,6 @@ export interface FileRoutesByFullPath {
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
-  '/course-interview-preparation': typeof CourseInterviewPreparationRoute
   '/course-spoken-english': typeof CourseSpokenEnglishRoute
   '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
   '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
@@ -686,7 +678,6 @@ export interface FileRoutesByTo {
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
-  '/course-interview-preparation': typeof CourseInterviewPreparationRoute
   '/course-spoken-english': typeof CourseSpokenEnglishRoute
   '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
   '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
@@ -775,7 +766,6 @@ export interface FileRoutesById {
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
-  '/course-interview-preparation': typeof CourseInterviewPreparationRoute
   '/course-spoken-english': typeof CourseSpokenEnglishRoute
   '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
   '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
@@ -865,7 +855,6 @@ export interface FileRouteTypes {
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
-    | '/course-interview-preparation'
     | '/course-spoken-english'
     | '/course-spoken-english-bengali'
     | '/course-spoken-english-hindi'
@@ -953,7 +942,6 @@ export interface FileRouteTypes {
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
-    | '/course-interview-preparation'
     | '/course-spoken-english'
     | '/course-spoken-english-bengali'
     | '/course-spoken-english-hindi'
@@ -1041,7 +1029,6 @@ export interface FileRouteTypes {
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
-    | '/course-interview-preparation'
     | '/course-spoken-english'
     | '/course-spoken-english-bengali'
     | '/course-spoken-english-hindi'
@@ -1130,7 +1117,6 @@ export interface RootRouteChildren {
   CourseGdpiPreparationRoute: typeof CourseGdpiPreparationRoute
   CourseInteractiveSpeakingRoute: typeof CourseInteractiveSpeakingRoute
   CourseIntermediateEnglishRoute: typeof CourseIntermediateEnglishRoute
-  CourseInterviewPreparationRoute: typeof CourseInterviewPreparationRoute
   CourseSpokenEnglishRoute: typeof CourseSpokenEnglishRoute
   CourseSpokenEnglishBengaliRoute: typeof CourseSpokenEnglishBengaliRoute
   CourseSpokenEnglishHindiRoute: typeof CourseSpokenEnglishHindiRoute
@@ -1689,13 +1675,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CourseSpokenEnglishRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/course-interview-preparation': {
-      id: '/course-interview-preparation'
-      path: '/course-interview-preparation'
-      fullPath: '/course-interview-preparation'
-      preLoaderRoute: typeof CourseInterviewPreparationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/course-intermediate-english': {
       id: '/course-intermediate-english'
       path: '/course-intermediate-english'
@@ -1827,7 +1806,6 @@ const rootRouteChildren: RootRouteChildren = {
   CourseGdpiPreparationRoute: CourseGdpiPreparationRoute,
   CourseInteractiveSpeakingRoute: CourseInteractiveSpeakingRoute,
   CourseIntermediateEnglishRoute: CourseIntermediateEnglishRoute,
-  CourseInterviewPreparationRoute: CourseInterviewPreparationRoute,
   CourseSpokenEnglishRoute: CourseSpokenEnglishRoute,
   CourseSpokenEnglishBengaliRoute: CourseSpokenEnglishBengaliRoute,
   CourseSpokenEnglishHindiRoute: CourseSpokenEnglishHindiRoute,

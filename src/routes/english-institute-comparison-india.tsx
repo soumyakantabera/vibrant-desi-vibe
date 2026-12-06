@@ -235,7 +235,7 @@ function Page() {
           <h2 className="text-cream section-title">Compare in a class.</h2>
           <p className="mt-3 text-white">
             About 6 learners. From ₹999/mo, inclusive of taxes. Spoken, Interactive, Workplace and
-            Interview Preparation.
+            GDPI & Interview Preparation.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <WaButton message={waMessage} variant="wa" size="lg">

@@ -11,8 +11,11 @@ export const INTL_SLUGS = [
   "spoken-english",
   "intermediate-english",
   "interactive-speaking",
-  "interview-preparation",
+  "gdpi-preparation",
 ] as const;
+
+/** Courses priced once for the whole course, not per month. */
+const ONE_OFF: readonly IntlSlug[] = ["gdpi-preparation"];
 
 export type IntlSlug = (typeof INTL_SLUGS)[number];
 
@@ -38,7 +41,9 @@ function chars(codes: readonly number[]): string {
  *
  * Currency codes and marks are character codes, never literals, so the script
  * bundle carries no readable price list. Digits are the visible figure.
- * Fees per month: Basic, Intermediate, Interactive, Interview.
+ * Fees: Basic, Intermediate and Interactive per month; GDPI Preparation once for
+ * its one month. GDPI is twice the monthly fee of the 2-month Interview
+ * Preparation course it replaced in December 2026, so its total is unchanged.
  */
 type FxList = {
   /** Where the list applies, for assistant files. */
@@ -62,21 +67,21 @@ export const FX_LISTS: Record<string, FxList> = {
     label: "other countries outside India",
     code: [85, 83, 68],
     mark: [36],
-    fee: fx("49", "89", "79", "99"),
+    fee: fx("49", "89", "79", "199"),
     demo: "5",
   },
   CA: {
     label: "Canada",
     code: [67, 65, 68],
     mark: [67, 36],
-    fee: fx("69", "129", "109", "139"),
+    fee: fx("69", "129", "109", "279"),
     demo: "7",
   },
   GB: {
     label: "United Kingdom",
     code: [71, 66, 80],
     mark: [163],
-    fee: fx("49", "69", "59", "79"),
+    fee: fx("49", "69", "59", "159"),
     demo: "4",
   },
   // Euro for all of Europe (EU, EEA, Switzerland, the Balkans …) and the /eu
@@ -85,28 +90,28 @@ export const FX_LISTS: Record<string, FxList> = {
     label: "Europe, including Switzerland",
     code: [69, 85, 82],
     mark: [8364],
-    fee: fx("49", "79", "69", "89"),
+    fee: fx("49", "79", "69", "179"),
     demo: "5",
   },
   AU: {
     label: "Australia",
     code: [65, 85, 68],
     mark: [65, 36],
-    fee: fx("69", "129", "119", "149"),
+    fee: fx("69", "129", "119", "299"),
     demo: "8",
   },
   NZ: {
     label: "New Zealand",
     code: [78, 90, 68],
     mark: [78, 90, 36],
-    fee: fx("79", "149", "129", "169"),
+    fee: fx("79", "149", "129", "339"),
     demo: "9",
   },
   SG: {
     label: "Singapore",
     code: [83, 71, 68],
     mark: [83, 36],
-    fee: fx("59", "109", "99", "129"),
+    fee: fx("59", "109", "99", "259"),
     demo: "7",
   },
   // Gulf: one regional price well below the $49 default (Basic about $22).
@@ -115,7 +120,7 @@ export const FX_LISTS: Record<string, FxList> = {
     code: [65, 69, 68],
     mark: [65, 69, 68],
     spaced: true,
-    fee: fx("79", "129", "119", "159"),
+    fee: fx("79", "129", "119", "319"),
     demo: "9",
   },
   SA: {
@@ -123,7 +128,7 @@ export const FX_LISTS: Record<string, FxList> = {
     code: [83, 65, 82],
     mark: [83, 65, 82],
     spaced: true,
-    fee: fx("79", "129", "119", "159"),
+    fee: fx("79", "129", "119", "319"),
     demo: "9",
   },
   QA: {
@@ -131,7 +136,7 @@ export const FX_LISTS: Record<string, FxList> = {
     code: [81, 65, 82],
     mark: [81, 65, 82],
     spaced: true,
-    fee: fx("79", "129", "119", "159"),
+    fee: fx("79", "129", "119", "319"),
     demo: "9",
   },
   KW: {
@@ -139,7 +144,7 @@ export const FX_LISTS: Record<string, FxList> = {
     code: [75, 87, 68],
     mark: [75, 87, 68],
     spaced: true,
-    fee: fx("6", "11", "10", "13"),
+    fee: fx("6", "11", "10", "26"),
     demo: "1",
   },
   BH: {
@@ -147,7 +152,7 @@ export const FX_LISTS: Record<string, FxList> = {
     code: [66, 72, 68],
     mark: [66, 72, 68],
     spaced: true,
-    fee: fx("8", "14", "13", "15"),
+    fee: fx("8", "14", "13", "30"),
     demo: "2",
   },
   OM: {
@@ -155,17 +160,17 @@ export const FX_LISTS: Record<string, FxList> = {
     code: [79, 77, 82],
     mark: [79, 77, 82],
     spaced: true,
-    fee: fx("8", "14", "13", "15"),
+    fee: fx("8", "14", "13", "30"),
     demo: "2",
   },
 };
 
-function fx(spoken: string, intermediate: string, interactive: string, interview: string) {
+function fx(spoken: string, intermediate: string, interactive: string, gdpi: string) {
   return {
     "spoken-english": spoken,
     "intermediate-english": intermediate,
     "interactive-speaking": interactive,
-    "interview-preparation": interview,
+    "gdpi-preparation": gdpi,
   } satisfies Record<IntlSlug, string>;
 }
 
@@ -295,7 +300,8 @@ export function intlZero(): string {
 function feeOf(slug: IntlSlug, key?: string): IntlFee {
   const l = key ? FX_LISTS[key] : list();
   const digits = l.fee[slug];
-  return { display: money(digits, "/mo", key), big: money(digits, "", key), suffix: "/mo" };
+  const suffix = ONE_OFF.includes(slug) ? "" : "/mo";
+  return { display: money(digits, suffix, key), big: money(digits, "", key), suffix };
 }
 
 /**
@@ -344,7 +350,7 @@ export function localFeeSentence(): string {
   );
   return (
     "Outside India, some countries see the outside-India list in their own currency " +
-    "(Basic Spoken English, Intermediate Spoken English, Interactive Speaking, Interview Preparation, then the one-off Demo Class): " +
+    "(Basic Spoken English, Intermediate Spoken English and Interactive Speaking per month, GDPI Preparation for its one month, then the one-off Demo Class): " +
     parts.join("; ") +
     "."
   );
@@ -381,7 +387,7 @@ export function fxBootData() {
 /** India tokens, longest first. */
 function inrToIntl(): [string, string][] {
   return [
-    ["₹2,499/month", INTL_FEE["interview-preparation"].display],
+    ["₹4,999", INTL_FEE["gdpi-preparation"].big],
     ["₹1,999/month", INTL_FEE["intermediate-english"].display],
     ["₹1,599/month", INTL_FEE["interactive-speaking"].display],
     ["₹999/month", INTL_FEE["spoken-english"].display],

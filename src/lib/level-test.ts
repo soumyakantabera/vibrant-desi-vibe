@@ -114,10 +114,10 @@ const ROOMS: Record<LevelRoomId, LevelRoom> = {
   },
   interview: {
     id: "interview",
-    path: "/course-interview-preparation",
-    title: "Interview Preparation",
-    fee: "₹2,499/month · 2 months",
-    why: "The 60-second intro, STAR answers, HR and panel rounds, with recorded mock interviews.",
+    path: "/course-gdpi-preparation",
+    title: "GDPI & Interview Preparation",
+    fee: "₹4,999 · 1 month",
+    why: "The 60-second intro, HR and panel rounds, group discussions, with 4 recorded mock interviews.",
   },
 };
 
@@ -161,6 +161,6 @@ export const LEVEL_KEY_ROWS: string[][] = [
   [
     bandRange(band("performing")),
     "Ready to perform (around B2)",
-    "Interactive Speaking (₹1,599/month (interview goal: Interview Preparation) ₹2,499/month)",
+    "Interactive Speaking (₹1,599/month; interview goal: GDPI & Interview Preparation, ₹4,999 for 1 month)",
   ],
 ];

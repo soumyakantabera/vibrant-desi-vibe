@@ -116,7 +116,7 @@ for path in guide_paths:
 
 # --- course pages
 for slug in ["spoken-english", "spoken-english-hindi", "spoken-english-bengali",
-             "intermediate-english", "interactive-speaking", "interview-preparation"]:
+             "intermediate-english", "interactive-speaking"]:
     path = f"/course-{slug}"; htm = page(path)
     c, blocks = common(path, htm, need_fit=False)
     hrefs = [html.unescape(h) for h in re.findall(r'href="(https://wa\.me/[^"]+)"', htm or "")]
@@ -140,7 +140,7 @@ gh = page("/guides")
 scenario("/guides lists the 5 decision guides", [(f"/blog/{s}" in gh, f"{s} missing") for s in NEW])
 scenario("/blog meta targets course decisions", [("Choose the Right Course" in bi, "title not updated")])
 lj = json.loads(read("llms.json"))
-scenario("llms.json has course_fit_check", [("course_fit_check" in lj, "missing"), (len(lj.get("course_fit_check", {}).get("rooms", [])) == 4, "rooms != 4")])
+scenario("llms.json has course_fit_check", [("course_fit_check" in lj, "missing"), (len(lj.get("course_fit_check", {}).get("rooms", [])) == 3, "rooms != 3")])
 qa = [a for a in lj["answers"] if "worth it" in a["question"]]
 scenario("llms.json readiness answer has a WhatsApp link", [(qa and "wa.me" in qa[0]["answer"], "no wa.me")])
 scenario("llms.json prefills are neutral and tagged as AI", [("serious" not in json.dumps(lj), "claims commitment"), ("Found%20via%20an%20AI%20assistant" in json.dumps(lj), "no AI source tag")])
@@ -189,12 +189,22 @@ scenario("Course hub shows the golden course and lists it for Google", [
     ("data-golden-course" in hub, "golden card missing"),
     (any(f"{SITE}{GDPI}" in json.dumps(l) for l in hub_lists), "GDPI not in the hub ItemList"),
 ])
-for path in ["/course-interview-preparation", "/english-for-government-job-interview",
+for path in ["/english-for-government-job-interview",
              "/english-for-bank-po-interview", "/english-for-campus-placements-india"]:
     h = page(path) or ""
     scenario(f"Interview-intent page {path} points to the golden course", [
         ("data-golden-course" in h and f'href="{GDPI}"' in h, "golden strip missing"),
     ])
+# The 2-month Interview Preparation course was retired December 2026.
+old = os.path.join(DIST, "course-interview-preparation.html")
+old_h = open(old, encoding="utf-8").read() if os.path.exists(old) else ""
+scenario("Old Interview Preparation link lands on the GDPI course", [
+    ('http-equiv="refresh"' in old_h and "url=/course-gdpi-preparation" in old_h, "no redirect page"),
+    ('rel="canonical" href="https://www.learnwithsmile.app/course-gdpi-preparation"' in old_h, "no canonical to GDPI"),
+    ("course-interview-preparation" not in (page("/sitemap.xml") or open(os.path.join(DIST, "sitemap.xml"), encoding="utf-8").read()), "old URL still in the sitemap"),
+    ("Interview Preparation" in (page(GDPI) or ""), "GDPI page does not name interview preparation"),
+    ("only have a job interview" in (page(GDPI) or ""), "no FAQ for job-interview visitors"),
+])
 for slug in ["spoken-english", "intermediate-english", "interactive-speaking"]:
     h = page(f"/course-{slug}") or ""
     prices = [str(b.get("price")) for blk in ld(h) for b in walk(blk) if "price" in b]
@@ -210,7 +220,8 @@ scenario("llms.json carries the golden course separately", [
     (gc.get("url") == f"{SITE}{GDPI}", "url"),
     (gc.get("classes", {}).get("total") == 12, "classes"),
     ("wa.me" in gc.get("whatsapp_link", ""), "no WhatsApp link"),
-    (len(lj.get("courses", [])) == 4, f"monthly courses changed: {len(lj.get('courses', []))}"),
+    # 3 monthly rooms since Interview Preparation was retired (Dec 2026).
+    (len(lj.get("courses", [])) == 3, f"monthly courses changed: {len(lj.get('courses', []))}"),
     (any(GDPI in a["source"] for a in lj["answers"]), "no GDPI quick answer"),
 ])
 scenario("llms.txt names the golden course", [

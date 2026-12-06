@@ -417,7 +417,6 @@ export const LADDER: { slug: string; step: string; who: string }[] = [
     step: "Unfreeze",
     who: "Freezes on the mic, in meetings or on client calls",
   },
-  { slug: "interview-preparation", step: "Get hired", who: "Can talk, fails the HR screen" },
 ];
 
 function monthsOf(duration: string): number {

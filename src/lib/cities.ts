@@ -111,7 +111,7 @@ export const CITIES: CityRecord[] = [
           "**Gurugram international processes:** call opening, verification, empathy, escalation and a clean close. On a US or UK line.",
           "**Noida IT and media:** standups, status updates, written tickets and client demos. See [English for IT professionals](/english-for-it-professionals-india).",
           "**Delhi legal, government-facing and business roles:** formal emails, explaining a proposal clearly, and holding your ground with senior people in a meeting.",
-          "**Job seekers:** HR rounds where “tell me about yourself” decides whether there is a next round. See [Interview Preparation](/course-interview-preparation).",
+          "**Job seekers:** HR rounds where “tell me about yourself” decides whether there is a next round. See [GDPI & Interview Preparation](/course-gdpi-preparation).",
         ],
       },
       { t: "h2", text: "Hindi-medium in Delhi is the usual starting point" },
@@ -164,7 +164,7 @@ export const CITIES: CityRecord[] = [
           "**Standups:** yesterday, today, blocker. In under a minute, without reading from notes.",
           "**Client calls with US, UK or European teams:** confirm requirements, push back on scope politely, and summarise next steps before the call ends.",
           "**GCC roles:** speak up in meetings where the decision-makers are abroad and the call moves fast.",
-          "**Switching jobs:** product companies often add a managerial or culture round where communication is assessed directly. See [Interview Preparation](/course-interview-preparation).",
+          "**Switching jobs:** product companies often add a managerial or culture round where communication is assessed directly. See [GDPI & Interview Preparation](/course-gdpi-preparation).",
         ],
       },
       { t: "h2", text: "A note on language for Bengaluru learners" },
@@ -282,7 +282,7 @@ export const CITIES: CityRecord[] = [
     localFaqs: [
       {
         q: "Are there spoken English classes in Pune with fees listed?",
-        a: "Yes. Learn With Smile publishes its fees: Basic Spoken English ₹999/month (6 months), Intermediate ₹1,999/month, Interactive Speaking ₹1,599/month, Interview Preparation ₹2,499/month. All inclusive of taxes, about 6 learners, live online. Pune learners pay the same as everyone else in India.",
+        a: "Yes. Learn With Smile publishes its fees: Basic Spoken English ₹999/month (6 months), Intermediate ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (1 month). All inclusive of taxes, about 6 learners, live online. Pune learners pay the same as everyone else in India.",
       },
     ],
   },
@@ -458,7 +458,7 @@ export const CITIES: CityRecord[] = [
         items: [
           "**Hospitality and tourism:** greetings, complaints, directions and saying no politely. Practise with [conversation dialogues](/blog/english-conversation-practice-dialogues).",
           "**Gems, jewellery and handicraft exports:** price, quality and delivery on a call with a buyer.",
-          "**IT and students:** standups, client calls and the HR round. See [Interview Preparation](/course-interview-preparation).",
+          "**IT and students:** standups, client calls and the HR round. See [GDPI & Interview Preparation](/course-gdpi-preparation).",
         ],
       },
       { t: "h2", text: "Taught through Hindi" },
@@ -521,7 +521,7 @@ export const CITIES: CityRecord[] = [
       },
       {
         q: "I have a bank interview coming up. Which course?",
-        a: "If you can already hold a conversation, Interview Preparation (2 months, ₹2,499/month) drills the introduction, situational questions and mock interviews. If conversation itself is hard, start with Basic Spoken English. Take the free level test at /english-speaking-level-test to see where you stand.",
+        a: "If you can already hold a conversation, GDPI & Interview Preparation (1 month, ₹4,999) drills the introduction, situational questions and mock interviews. If conversation itself is hard, start with Basic Spoken English. Take the free level test at /english-speaking-level-test to see where you stand.",
       },
     ],
   },
@@ -695,7 +695,7 @@ export function cityBody(city: CityRecord): ArticleBody {
         ["Basic Spoken English", "6 months, ~6 learners", "₹999/month"],
         ["Intermediate Spoken English", "4 months", "₹1,999/month"],
         ["Interactive Speaking", "3 months", "₹1,599/month"],
-        ["Interview Preparation", "2 months, ~6 learners", "₹2,499/month"],
+        ["GDPI & Interview Preparation", "1 month, 3 private + batch of 6–8", "₹4,999"],
       ],
     },
     {
