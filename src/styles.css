@@ -3128,13 +3128,13 @@ main h1 {
     justify-self: start;
   }
   .gdpi .round-group-mba {
-    --g-accent: #3047c9;
-    --g-accent-soft: rgba(61, 107, 242, 0.09);
+    --g-accent: var(--indigo-pop);
+    --g-accent-soft: var(--slate-soft);
     --g-accent-line: rgba(61, 107, 242, 0.2);
   }
   .gdpi .round-group-govt {
-    --g-accent: #04724f;
-    --g-accent-soft: rgba(5, 150, 105, 0.09);
+    --g-accent: var(--brand-deep);
+    --g-accent-soft: var(--brand-soft);
     --g-accent-line: rgba(5, 150, 105, 0.22);
   }
   .gdpi .round-row > th {
@@ -3208,12 +3208,12 @@ main h1 {
     letter-spacing: 0.02em;
   }
   .gdpi .is-under .market-chip {
-    color: #06564a;
-    background: #d3f4eb;
+    color: var(--teal);
+    background: var(--teal-soft);
   }
   .gdpi .is-over .market-chip {
-    color: #8a2a16;
-    background: #ffe0d6;
+    color: var(--coral-deep);
+    background: var(--terra-soft);
   }
   .gdpi .market-track {
     position: relative;
@@ -3230,7 +3230,7 @@ main h1 {
     left: var(--ours);
     top: -0.2rem;
     bottom: -0.2rem;
-    border-left: 2px dashed rgba(226, 146, 10, 0.85);
+    border-left: 2px dashed var(--sunshine);
     pointer-events: none;
   }
   @media (min-width: 768px) {
@@ -3255,12 +3255,12 @@ main h1 {
     transform-origin: left center;
   }
   .gdpi .is-under .market-bar {
-    background: linear-gradient(90deg, #2dd4bf, #0d9488);
-    box-shadow: 0 6px 14px -8px rgba(13, 148, 136, 0.9);
+    background: linear-gradient(90deg, var(--brand), var(--teal));
+    box-shadow: 0 6px 14px -8px rgba(11, 127, 115, 0.8);
   }
   .gdpi .is-over .market-bar {
-    background: linear-gradient(90deg, #fb9a7c, #e8735b 55%, #d9485f);
-    box-shadow: 0 6px 14px -8px rgba(217, 72, 95, 0.9);
+    background: linear-gradient(90deg, var(--coral), var(--tile-red));
+    box-shadow: 0 6px 14px -8px rgba(204, 58, 85, 0.75);
   }
   .gdpi .market-val {
     position: absolute;
@@ -3286,11 +3286,11 @@ main h1 {
     text-shadow: 0 1px 2px rgba(80, 20, 10, 0.35);
   }
   .gdpi .market-ours {
-    background: linear-gradient(90deg, rgba(255, 216, 138, 0.35), rgba(255, 241, 199, 0.5));
+    background: var(--amber-soft);
     box-shadow: inset 0 0 0 1px rgba(242, 164, 15, 0.35);
   }
   .gdpi .market-ours:hover {
-    background: linear-gradient(90deg, rgba(255, 216, 138, 0.5), rgba(255, 241, 199, 0.6));
+    background: #fdecc2;
   }
   .gdpi .market-ours .market-track {
     background: rgba(242, 164, 15, 0.14);
@@ -3305,8 +3305,8 @@ main h1 {
     font-family: var(--font-display);
     font-size: 0.85rem;
     font-weight: 800;
-    color: #2b1900;
-    background: linear-gradient(135deg, #ffe08a, #f2a40f);
+    color: var(--ink);
+    background: var(--sunshine);
     box-shadow:
       0 0 0 3px #fff,
       0 8px 18px -6px rgba(179, 95, 0, 0.8);
@@ -3355,16 +3355,16 @@ main h1 {
     border-radius: 999px;
   }
   .gdpi .market-legend .is-under::before {
-    background: linear-gradient(90deg, #2dd4bf, #0d9488);
+    background: linear-gradient(90deg, var(--brand), var(--teal));
   }
   .gdpi .market-legend .is-over::before {
-    background: linear-gradient(90deg, #fb9a7c, #d9485f);
+    background: linear-gradient(90deg, var(--coral), var(--tile-red));
   }
   .gdpi .market-legend .is-ours::before {
     width: 0;
     height: 0.9rem;
     border-radius: 0;
-    border-left: 2px dashed #e2920a;
+    border-left: 2px dashed var(--sunshine);
   }
 }
 
@@ -3373,17 +3373,33 @@ main h1 {
   /* ---- Fee */
   .gdpi .fee-wash {
     background:
-      radial-gradient(45% 60% at 0% 0%, rgba(255, 209, 102, 0.28) 0%, transparent 70%),
-      radial-gradient(40% 55% at 100% 8%, rgba(61, 107, 242, 0.14) 0%, transparent 70%),
-      radial-gradient(45% 50% at 100% 70%, rgba(238, 138, 114, 0.16) 0%, transparent 70%),
-      radial-gradient(40% 45% at 0% 95%, rgba(5, 150, 105, 0.12) 0%, transparent 70%), #fff;
+      radial-gradient(45% 60% at 0% 0%, var(--amber-soft) 0%, transparent 70%),
+      radial-gradient(40% 55% at 100% 8%, var(--slate-soft) 0%, transparent 70%),
+      radial-gradient(45% 50% at 100% 70%, var(--terra-soft) 0%, transparent 70%),
+      radial-gradient(40% 45% at 0% 95%, var(--brand-soft) 0%, transparent 70%), #fff;
+  }
+  /* Lighter veil for small photo panels: the photo shows, white text still reads. */
+  .gdpi .band-gradient-soft {
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(2, 52, 40, 0.55) 100%),
+      linear-gradient(
+        135deg,
+        rgba(4, 129, 91, 0.55) 0%,
+        rgba(11, 127, 115, 0.35) 50%,
+        rgba(47, 91, 234, 0.45) 100%
+      );
+  }
+  .gdpi .band-gradient-soft ~ *,
+  .gdpi .g-photo .text-white {
+    text-shadow: 0 1px 3px rgba(2, 30, 24, 0.55);
   }
   .gdpi .fee-slip-head {
+    position: relative;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    align-items: flex-end;
+    min-height: 7.5rem;
     padding: 1rem 1.5rem;
+    overflow: hidden;
   }
   .gdpi .fee-line-icon {
     display: inline-grid;
@@ -3402,12 +3418,12 @@ main h1 {
     white-space: nowrap;
   }
   .gdpi .fee-val.is-free {
-    color: #04724f;
-    background: #d5f5e8;
+    color: var(--brand-deep);
+    background: var(--brand-soft);
   }
   .gdpi .fee-val.is-paid {
-    color: #2b1900;
-    background: #ffe7a8;
+    color: var(--tile-saffron);
+    background: var(--amber-soft);
   }
   .gdpi .fee-total {
     display: flex;
@@ -3422,34 +3438,34 @@ main h1 {
   /* ---- Kit: tinted cards, one colour per item */
   .gdpi .kit-wash {
     background:
-      radial-gradient(45% 60% at 100% 0%, rgba(122, 90, 240, 0.12) 0%, transparent 70%),
-      radial-gradient(45% 60% at 0% 100%, rgba(255, 209, 102, 0.2) 0%, transparent 70%),
+      radial-gradient(45% 60% at 100% 0%, var(--plum-soft) 0%, transparent 70%),
+      radial-gradient(45% 60% at 0% 100%, var(--amber-soft) 0%, transparent 70%),
       var(--paper, #f5f7fa);
   }
   .gdpi .tint-private {
-    --tint: #fff1c7;
+    --tint: var(--amber-soft);
     --tint-line: rgba(242, 164, 15, 0.35);
-    --tint-ink: #b36b00;
+    --tint-ink: var(--sunshine);
   }
   .gdpi .tint-gd {
-    --tint: #d9f5ea;
-    --tint-line: rgba(5, 150, 105, 0.3);
-    --tint-ink: #04815b;
+    --tint: var(--brand-soft);
+    --tint-line: rgba(4, 129, 91, 0.28);
+    --tint-ink: var(--brand);
   }
   .gdpi .tint-pi {
-    --tint: #dfe8ff;
-    --tint-line: rgba(61, 107, 242, 0.3);
-    --tint-ink: #2f5bea;
+    --tint: var(--slate-soft);
+    --tint-line: rgba(47, 91, 234, 0.28);
+    --tint-ink: var(--indigo-pop);
   }
   .gdpi .tint-wat {
-    --tint: #ebe4ff;
-    --tint-line: rgba(122, 90, 240, 0.3);
-    --tint-ink: #6a4ae6;
+    --tint: var(--plum-soft);
+    --tint-line: rgba(122, 90, 240, 0.28);
+    --tint-ink: var(--plum);
   }
   .gdpi .tint-mock {
-    --tint: #ffe3da;
-    --tint-line: rgba(232, 115, 91, 0.35);
-    --tint-ink: #d4573e;
+    --tint: var(--terra-soft);
+    --tint-line: rgba(232, 115, 91, 0.32);
+    --tint-ink: var(--coral);
   }
   .gdpi .kit-card {
     position: relative;
@@ -3479,13 +3495,6 @@ main h1 {
   }
 
   /* ---- Price guide */
-  .gdpi .price-answer {
-    border-radius: 1.25rem;
-    padding: 1.1rem 1.25rem;
-    background: linear-gradient(135deg, #fff6d8, #ffe4a3);
-    border: 1px solid rgba(242, 164, 15, 0.45);
-    box-shadow: 0 16px 32px -22px rgba(179, 95, 0, 0.8);
-  }
   .gdpi .price-faq {
     border-radius: 1.25rem;
     padding: 1rem 1.1rem;
@@ -3501,19 +3510,19 @@ main h1 {
     border-color: var(--pf-line);
   }
   .gdpi .pf-ladder {
-    --pf: #f2a40f;
+    --pf: var(--sunshine);
     --pf-line: rgba(242, 164, 15, 0.5);
   }
   .gdpi .pf-unit {
-    --pf: #04815b;
+    --pf: var(--brand);
     --pf-line: rgba(5, 150, 105, 0.45);
   }
   .gdpi .pf-gst {
-    --pf: #e8735b;
+    --pf: var(--coral);
     --pf-line: rgba(232, 115, 91, 0.5);
   }
   .gdpi .pf-covers {
-    --pf: #6a4ae6;
+    --pf: var(--plum);
     --pf-line: rgba(122, 90, 240, 0.45);
   }
   .gdpi .price-faq-num {
@@ -3533,7 +3542,7 @@ main h1 {
     align-self: start;
     border-radius: 1.25rem;
     padding: 1rem;
-    background: linear-gradient(160deg, #eef3ff, #fff 70%);
+    background: var(--slate-soft);
     border: 1px solid rgba(61, 107, 242, 0.2);
   }
   .gdpi .price-guide-link {
@@ -3564,7 +3573,7 @@ main h1 {
     flex-shrink: 0;
     border-radius: 0.6rem;
     color: #fff;
-    background: linear-gradient(140deg, #3d6bf2, #2449c4);
+    background: var(--indigo-pop);
   }
 
   /* FAQ chart: price staircase */
@@ -3587,13 +3596,13 @@ main h1 {
     border-radius: 0.45rem 0.45rem 0.15rem 0.15rem;
   }
   .gdpi .faq-step.is-under .faq-step-bar {
-    background: linear-gradient(180deg, #2dd4bf, #0d9488);
+    background: linear-gradient(180deg, var(--brand), var(--teal));
   }
   .gdpi .faq-step.is-over .faq-step-bar {
-    background: linear-gradient(180deg, #fb9a7c, #d9485f);
+    background: linear-gradient(180deg, var(--coral), var(--tile-red));
   }
   .gdpi .faq-step.is-ours .faq-step-bar {
-    background: linear-gradient(180deg, #ffe08a, #f2a40f);
+    background: var(--sunshine);
     box-shadow:
       0 0 0 2px #fff,
       0 0 0 4px rgba(242, 164, 15, 0.55);
@@ -3614,7 +3623,7 @@ main h1 {
     color: rgba(20, 33, 61, 0.72);
   }
   .gdpi .faq-step.is-ours .faq-step-k {
-    color: #8a5300;
+    color: var(--tile-saffron);
   }
   @media (min-width: 768px) {
     .gdpi .faq-step-val {
@@ -3641,7 +3650,7 @@ main h1 {
     font-weight: 800;
     color: #fff;
     white-space: nowrap;
-    background: linear-gradient(90deg, #fb9a7c, #d9485f);
+    background: linear-gradient(90deg, var(--coral), var(--tile-red));
   }
   .gdpi .faq-unit-pin {
     position: absolute;
@@ -3651,8 +3660,8 @@ main h1 {
     padding: 0.1rem 0.5rem;
     font-size: 0.72rem;
     font-weight: 800;
-    color: #2b1900;
-    background: linear-gradient(135deg, #ffe08a, #f2a40f);
+    color: var(--ink);
+    background: var(--sunshine);
     box-shadow: 0 0 0 2px #fff;
   }
 
@@ -3675,16 +3684,16 @@ main h1 {
   }
   .gdpi .faq-gst-base {
     color: #fff;
-    background: linear-gradient(90deg, #fb9a7c, #e8735b);
+    background: var(--coral);
   }
   .gdpi .faq-gst-tax {
     justify-content: center;
-    color: #7a2414;
-    background: repeating-linear-gradient(-45deg, #ffd3c7 0 5px, #ffe6df 5px 10px);
+    color: var(--coral-deep);
+    background: repeating-linear-gradient(-45deg, var(--terra-soft) 0 5px, #fff 5px 10px);
   }
   .gdpi .faq-gst-ours {
-    color: #2b1900;
-    background: linear-gradient(90deg, #ffe08a, #f2a40f);
+    color: var(--ink);
+    background: var(--sunshine);
   }
 
   /* FAQ chart: what each option covers */
@@ -3698,7 +3707,7 @@ main h1 {
     color: rgba(20, 33, 61, 0.72);
   }
   .gdpi .faq-covers thead th.is-ours {
-    color: #5f3fdc;
+    color: var(--plum);
   }
   .gdpi .faq-covers tbody th {
     text-align: left;
@@ -3716,12 +3725,12 @@ main h1 {
     border-radius: 999px;
   }
   .gdpi .faq-tick.is-on {
-    color: #04724f;
-    background: #d5f5e8;
+    color: var(--brand-deep);
+    background: var(--brand-soft);
   }
   .gdpi .faq-tick.is-ours {
     color: #fff;
-    background: linear-gradient(140deg, #8a6cf5, #5f3fdc);
+    background: var(--plum);
   }
   .gdpi .faq-tick.is-off {
     color: rgba(20, 33, 61, 0.3);

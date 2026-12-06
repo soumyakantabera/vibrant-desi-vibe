@@ -73,11 +73,16 @@ const WEEK_PHOTO = [IMG.teacherWoman, IMG.groupClass, IMG.studentLaptop, IMG.int
 const TRACK_PHOTO = [IMG.graduation, IMG.manOffice, IMG.presentation];
 
 /** Full-bleed photo behind a dark band; the band's gradient sits on top. */
-function BandPhoto({ src }: { src: string }) {
+function BandPhoto({ src, soft = false }: { src: string; soft?: boolean }) {
   return (
     <div className="absolute inset-0 z-0" aria-hidden="true">
-      <SmartImage src={src} alt="" fill sizes="100vw" />
-      <div className="absolute inset-0 band-gradient" />
+      <SmartImage
+        src={src}
+        alt=""
+        fill
+        sizes={soft ? "(min-width: 768px) 28rem, 100vw" : "100vw"}
+      />
+      <div className={`absolute inset-0 ${soft ? "band-gradient-soft" : "band-gradient"}`} />
     </div>
   );
 }
@@ -1501,10 +1506,10 @@ function MarketChart() {
       >
         <li className="market-row market-ours">
           <div className="market-label">
-            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-[#6b3d00]">
+            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-tile-saffron">
               <Icon name="star" size={13} filled /> This course
             </span>
-            <span className="text-xs font-semibold text-[#6b3d00]/80">taxes included</span>
+            <span className="text-xs font-semibold text-tile-saffron/80">taxes included</span>
           </div>
           <div className="market-track" aria-hidden="true">
             <span className="market-pin" style={{ left: pct(fee) }}>
@@ -1526,7 +1531,7 @@ function MarketChart() {
                 <span className="text-xs font-medium text-ink/70">
                   {m.note}
                   {inside ? (
-                    <span className="md:hidden font-extrabold text-[#8a2a16]"> · {value}</span>
+                    <span className="md:hidden font-extrabold text-coral-deep"> · {value}</span>
                   ) : null}
                 </span>
               </div>
@@ -1647,7 +1652,7 @@ function VizGst() {
             +₹{gst.toLocaleString("en-IN")}
           </span>
         </div>
-        <p className="mt-1 text-right text-xs font-extrabold text-[#8a2a16]">
+        <p className="mt-1 text-right text-xs font-extrabold text-coral-deep">
           ₹{max.toLocaleString("en-IN")} at checkout
         </p>
       </div>
@@ -1728,15 +1733,25 @@ function PriceGuide() {
             Public prices from providers&apos; own pages. Bands, not brands.
           </p>
         </div>
-        <div className="price-answer">
-          <p className="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[#8a5300]">
-            Short answer
-          </p>
-          <p className="mt-1.5 font-medium leading-relaxed text-ink">
-            From ₹99 for an AI mock app to about ₹30,000 for premium one-to-one. Multi-mock MBA
-            packages run ₹5,999–₹17,999. GDPI Preparation is ₹4,999 with taxes, for 15 marked rounds
-            and 3 hours one-to-one.
-          </p>
+        {/* Official look: gradient frame with a site photo beside the answer. */}
+        <div className="brut grid overflow-hidden sm:grid-cols-[9rem_1fr]">
+          <div className="g-photo relative min-h-[6.5rem]">
+            <BandPhoto src={IMG.heroGrad} soft />
+            <div className="relative z-10 flex h-full flex-col justify-end p-4">
+              <p className="brut-num text-3xl text-white">₹4,999</p>
+              <p className="text-xs font-bold text-white">taxes included</p>
+            </div>
+          </div>
+          <div className="p-4 md:p-5">
+            <p className="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-brand-deep">
+              Short answer
+            </p>
+            <p className="mt-1.5 font-medium leading-relaxed text-ink">
+              From ₹99 for an AI mock app to about ₹30,000 for premium one-to-one. Multi-mock MBA
+              packages run ₹5,999–₹17,999. GDPI Preparation is ₹4,999 with taxes, for 15 marked
+              rounds and 3 hours one-to-one.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -1851,13 +1866,22 @@ function Fee() {
             <PaymentTrust className="mt-6" />
           </div>
           <VizIn className="brut brut-sticker-r relative mx-auto w-full max-w-md overflow-hidden">
-            <div className="fee-slip-head g-pi">
-              <p className="inline-flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider text-white">
-                <Icon name="clipboard" size={16} /> Fee slip
-              </p>
-              <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold text-white">
-                1 month · 12 classes
-              </span>
+            {/* Official look: a site photo under the gradient veil. */}
+            <div className="fee-slip-head g-photo">
+              <BandPhoto src={IMG.womanLaptop} soft />
+              <div className="relative z-10 flex w-full items-end justify-between gap-3">
+                <div>
+                  <p className="inline-flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider text-white">
+                    <Icon name="clipboard" size={16} /> Fee slip
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-white">
+                    GDPI Preparation · paid once
+                  </p>
+                </div>
+                <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-sm">
+                  1 month · 12 classes
+                </span>
+              </div>
             </div>
             <div className="relative p-6 md:p-7">
               <ul className="divide-y divide-dashed divide-border">
