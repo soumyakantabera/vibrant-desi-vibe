@@ -55,6 +55,13 @@ function nLines(text, fs, wIn) {
 const _ic = new Map();
 async function iconOf(Comp, color) { const k = Comp.name + color; if (!_ic.has(k)) _ic.set(k, await icon(Comp, color)); return _ic.get(k); }
 const TINT = { "04815B": "E6F6EF", "0B7F73": "E3F4F1", "B35F00": "FEF4DC", "7A5AF0": "F0ECFE", "CC3A55": "FDECEA", "2F5BEA": "EAF0FE" };
+async function roundPhoto(file, w, h, rIn) {
+  const W = Math.round(w * 200), Hh = Math.round(h * 200), R = Math.round(rIn * 200);
+  const mask = Buffer.from(`<svg width="${W}" height="${Hh}"><rect width="${W}" height="${Hh}" rx="${R}" ry="${R}" fill="#fff"/></svg>`);
+  const buf = await sharp(path.join(REPO, "src/assets", file)).resize(W, Hh, { fit: "cover", position: "attention" })
+    .composite([{ input: mask, blend: "dest-in" }]).png({ compressionLevel: 9 }).toBuffer();
+  return "image/png;base64," + buf.toString("base64");
+}
 async function photo(file, w, h) {
   const buf = await sharp(path.join(REPO, "src/assets", file))
     .resize(Math.round(w * 200), Math.round(h * 200), { fit: "cover", position: "attention" })
@@ -165,8 +172,8 @@ async function photo(file, w, h) {
     T(s, "500+ learners  ·  11 Indian states  ·  Taught in Hindi or English", { x: 0.6, y: 6.68, w: 6.6, h: 0.3, fontSize: 12, color: "B7DCCD" });
 
     // photo with offset block
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.0, y: 1.05, w: 4.85, h: 5.75, rectRadius: 0.25, fill: { color: H.sun }, line: { type: "none" }, objectName: "photo backer" });
-    s.addImage({ data: await photo("hero-class.jpg", 4.85, 5.75), x: 7.75, y: 0.8, w: 4.85, h: 5.75, altText: "Learners speaking in a live Learn With Smile class", objectName: "hero photo" });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.0, y: 1.05, w: 4.85, h: 5.75, rectRadius: 0.3, fill: { color: H.sun }, line: { type: "none" }, objectName: "photo backer" });
+    s.addImage({ data: await roundPhoto("hero-class.jpg", 4.85, 5.75, 0.3), x: 7.75, y: 0.8, w: 4.85, h: 5.75, altText: "Learners speaking in a live Learn With Smile class", objectName: "hero photo" });
     // speech bubbles
     const bubble = (t, x, y, w, fill, col, name) => {
       s.addShape(pres.shapes.ROUNDED_RECTANGULAR_CALLOUT, { x, y, w, h: 0.6, fill: { color: fill }, line: { type: "none" }, objectName: name,
