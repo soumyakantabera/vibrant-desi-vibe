@@ -254,7 +254,7 @@ export function Nav() {
       {/* MOBILE SHEET */}
       {open && (
         <div
-          className="fixed inset-0 z-50 lg:hidden"
+          className="fixed inset-0 z-[60] lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-labelledby="mobile-menu-title"
@@ -303,7 +303,7 @@ export function Nav() {
             {/* Main links */}
             <div className="px-4 py-4">
               <SectionLabel>Browse</SectionLabel>
-              <div className="grid gap-1">
+              <div className="grid grid-cols-1 gap-1">
                 {MAIN.map((l) => (
                   <MobileLink
                     key={l.to}
@@ -325,7 +325,7 @@ export function Nav() {
               >
                 View all courses →
               </Link>
-              <div className="grid gap-1 pb-6">
+              <div className="grid grid-cols-1 gap-1 pb-6">
                 {courses.map((c) => (
                   <MobileCourseLink
                     key={c.to}
@@ -486,18 +486,18 @@ function MobileCourseLink({
     <Link
       to={item.to}
       onClick={onClick}
-      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${active ? "bg-brand-soft/70" : "hover:bg-white"}`}
+      className={`flex min-w-0 items-center gap-3 rounded-xl px-3 py-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${active ? "bg-brand-soft/70" : "hover:bg-white"}`}
     >
       <span className={`h-9 w-9 shrink-0 rounded-lg ${iconBg} grid place-items-center`}>
         {item.icon && <Icon name={item.icon} size={16} />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-display font-semibold text-sm text-ink truncate">
+        <span className="block font-display font-semibold text-sm leading-snug text-ink">
           {item.label}
         </span>
         {item.desc && <span className="block text-xs text-ink/75">{item.desc}</span>}
       </span>
-      <Icon name="arrow-right" size={14} className="opacity-30" />
+      <Icon name="arrow-right" size={14} className="shrink-0 opacity-30" />
     </Link>
   );
 }
