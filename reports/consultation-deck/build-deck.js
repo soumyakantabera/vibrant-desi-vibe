@@ -141,17 +141,28 @@ async function photo(file, w, h) {
     const s = pres.addSlide({ masterName: "LWS Dark", sectionTitle: "Welcome" });
     s.addImage({ data: logo, x: 0.6, y: 0.5, w: 0.55, h: 0.55 });
     T(s, "Learn With Smile", { x: 1.28, y: 0.5, w: 4, h: 0.55, fontSize: 18, bold: true, color: H.white, valign: "middle" });
-    T(s, "FREE CONSULTATION  ·  DECEMBER 2026 EDITION", { x: 0.6, y: 1.7, w: 6.6, h: 0.35, fontSize: 12, bold: true, color: H.sun, charSpacing: 2 });
+    T(s, "FREE CONSULTATION  ·  DECEMBER 2026 EDITION", { x: 0.6, y: 1.4, w: 6.6, h: 0.35, fontSize: 12, bold: true, color: H.sun, charSpacing: 2 });
     T(s, [
       { text: "Speak English", options: { color: H.white, breakLine: true } },
       { text: "without freezing.", options: { color: H.sun } },
-    ], { x: 0.6, y: 2.1, w: 6.7, h: 1.85, fontSize: 50, bold: true, valign: "top", lineSpacingMultiple: 0.95 });
+    ], { x: 0.6, y: 1.8, w: 6.7, h: 1.85, fontSize: 50, bold: true, valign: "top", lineSpacingMultiple: 0.95 });
     T(s, "Live spoken English classes in small batches: from your very first sentence to confident, spontaneous conversation at home and at work.",
-      { x: 0.6, y: 4.05, w: 6.2, h: 0.95, fontSize: 17, color: "D6EFE5" });
-    pill(s, "≈ 6 learners per batch", 0.6, 5.2, 2.35, H.white, H.deep, "pill batch", 12);
-    pill(s, "100% live classes", 3.1, 5.2, 1.95, H.white, H.deep, "pill live", 12);
-    pill(s, "From ₹999 / month", 5.2, 5.2, 1.95, H.sun, H.ink, "pill price", 12);
-    T(s, "500+ learners  ·  11 Indian states  ·  Taught in Hindi or English", { x: 0.6, y: 6.55, w: 6.6, h: 0.35, fontSize: 13, color: "B7DCCD" });
+      { x: 0.6, y: 3.72, w: 6.2, h: 0.95, fontSize: 17, color: "D6EFE5" });
+    pill(s, "≈ 6 learners per batch", 0.6, 4.85, 2.35, "CC3A55", H.white, "pill batch", 12);
+    pill(s, "100% live classes", 3.1, 4.85, 1.95, H.indigo, H.white, "pill live", 12);
+    pill(s, "From ₹999 / month", 5.2, 4.85, 1.95, H.sun, H.ink, "pill price", 12);
+    // three course tiles
+    const tiles = [[COURSE.basic, "seed", "₹999/mo", "0FA374"], [COURSE.inter, "mic", "₹1,599/mo", H.violet], [COURSE.mid, "trend", "₹1,999/mo", H.indigo]];
+    for (let i = 0; i < 3; i++) {
+      const [k, ico, fee, fill] = tiles[i], x = 0.6 + i * 2.25;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 5.5, w: 2.1, h: 0.9, rectRadius: 0.14, fill: { color: fill }, line: { type: "none" }, objectName: k.name + " tile",
+        shadow: { type: "outer", color: "000000", opacity: 0.25, blur: 6, offset: 2, angle: 90 } });
+      s.addShape(pres.shapes.OVAL, { x: x + 0.14, y: 5.7, w: 0.5, h: 0.5, fill: { color: H.white }, line: { type: "none" } });
+      s.addImage({ data: await iconOf(want[ico][0], fill), x: x + 0.26, y: 5.82, w: 0.26, h: 0.26 });
+      T(s, k.nick.toUpperCase(), { x: x + 0.74, y: 5.66, w: 1.3, h: 0.24, fontSize: 9, bold: true, color: H.white, charSpacing: 1 });
+      T(s, fee, { x: x + 0.74, y: 5.9, w: 1.3, h: 0.34, fontSize: 15, bold: true, color: H.white });
+    }
+    T(s, "500+ learners  ·  11 Indian states  ·  Taught in Hindi or English", { x: 0.6, y: 6.68, w: 6.6, h: 0.3, fontSize: 12, color: "B7DCCD" });
 
     // photo with offset block
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.0, y: 1.05, w: 4.85, h: 5.75, rectRadius: 0.25, fill: { color: H.sun }, line: { type: "none" }, objectName: "photo backer" });
@@ -162,7 +173,7 @@ async function photo(file, w, h) {
         shadow: { type: "outer", color: "000000", opacity: 0.25, blur: 6, offset: 2, angle: 90 } });
       T(s, t, { x, y, w, h: 0.5, fontSize: 15, bold: true, color: col, align: "center", valign: "middle", objectName: name + " text" });
     };
-    bubble("Hello! How are you?", 6.9, 1.35, 2.5, H.white, H.ink, "bubble hello");
+    bubble("Hello! How are you?", 6.9, 1.35, 2.5, "CC3A55", H.white, "bubble hello");
     bubble("I can speak English!", 10.2, 5.55, 2.55, H.sun, H.ink, "bubble can");
     s.addNotes("Welcome everyone. Introduce yourself and Learn With Smile in one line: live spoken English in batches of about 6, taught in Hindi or English, from ₹999 a month inclusive of taxes. Set the expectation: this is a free consultation, not a class. In the next few minutes we'll find what's actually holding each of you back and point you to ONE course, with fee and timing in writing. You decide after.");
   }
@@ -286,15 +297,32 @@ async function photo(file, w, h) {
       for (let j = 0; j < 3; j++) s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 1.3 + j * 0.42, y: py + 0.03, w: 0.36, h: 0.1, rectRadius: 0.05, fill: { color: j <= i ? col : "E3E7EC" }, line: { type: "none" }, objectName: `progress ${j + 1}` });
     }
 
-    // ---- bottom strip
-    const sIcons = [pi.PiLightningFill, pi.PiTargetFill, pi.PiBriefcaseFill];
-    for (let i = 0; i < d.strip.length; i++) {
-      const [l, t] = d.strip[i], col = pal[i], x = mx + i * (cw + gap);
+    // ---- gap we close: before -> after
+    {
+      const k1 = k.c, x = mx, w = cw * 2 + gap, y = 5.8;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.85, rectRadius: 0.15, fill: { color: TINT[k1] || k.soft }, line: { type: "none" }, objectName: "gap we close" });
+      s.addImage({ data: await iconOf(pi.PiLightningFill, k1), x: x + 0.15, y: y + 0.07, w: 0.17, h: 0.17 });
+      T(s, "THE GAP WE CLOSE", { x: x + 0.37, y: y + 0.06, w: 3, h: 0.2, fontSize: 9, bold: true, color: k1, charSpacing: 1.2 });
+      const py = y + 0.3, ph = 0.47, bw = 2.5;
+      // before
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.13, y: py, w: bw, h: ph, rectRadius: 0.1, fill: { color: H.white }, line: { color: "E8735B", width: 1 }, objectName: "before" });
+      s.addImage({ data: await iconOf(pi.PiSmileySadFill, "E8735B"), x: x + 0.22, y: py + 0.1, w: 0.27, h: 0.27 });
+      T(s, d.gap[0], { x: x + 0.56, y: py, w: bw - 0.5, h: ph, fontSize: 10.5, italic: true, color: H.ink, valign: "middle" });
+      // arrow
+      s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 0.13 + bw + 0.05, y: py + 0.11, w: 0.32, h: 0.25, fill: { color: k1 }, line: { type: "none" }, objectName: "gap arrow" });
+      // after
+      const ax = x + 0.13 + bw + 0.42, aw = w - (ax - x) - 0.13;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: ax, y: py, w: aw, h: ph, rectRadius: 0.1, fill: { color: k1 }, line: { type: "none" }, objectName: "after" });
+      s.addImage({ data: await iconOf(pi.PiSmileyFill, H.sun), x: ax + 0.09, y: py + 0.1, w: 0.27, h: 0.27 });
+      T(s, d.gap[1], { x: ax + 0.43, y: py, w: aw - 0.5, h: ph, fontSize: 10.5, bold: true, color: H.white, valign: "middle" });
+    }
+    {
+      const col = pal[2], x = mx + 2 * (cw + gap), [l, t] = d.strip[2];
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 5.8, w: cw, h: 0.85, rectRadius: 0.15, fill: { color: TINT[col] }, line: { type: "none" }, objectName: "strip " + l });
       s.addShape(pres.shapes.OVAL, { x: x + 0.15, y: 5.93, w: 0.38, h: 0.38, fill: { color: col }, line: { type: "none" } });
-      s.addImage({ data: await iconOf(sIcons[i], H.white), x: x + 0.24, y: 6.02, w: 0.2, h: 0.2 });
+      s.addImage({ data: await iconOf(pi.PiBriefcaseFill, H.white), x: x + 0.24, y: 6.02, w: 0.2, h: 0.2 });
       T(s, l.toUpperCase(), { x: x + 0.63, y: 5.9, w: cw - 0.72, h: 0.2, fontSize: 9, bold: true, color: col, charSpacing: 1.2 });
-      T(s, t, { x: x + 0.63, y: 6.1, w: cw - 0.72, h: 0.5, fontSize: 11, italic: i === 0, bold: i === 0 });
+      T(s, t, { x: x + 0.63, y: 6.1, w: cw - 0.72, h: 0.5, fontSize: 11 });
     }
     s.addNotes(d.notes);
   };
@@ -307,7 +335,7 @@ async function photo(file, w, h) {
       { lab: "Module 2", t: "Daily Life English", icon: pi.PiSunFill, body: ["Present simple tense", "Verbs: go · have · do", "Always · usually · never", "Prepositions: in · on · at", "Common phrasal verbs", "Meetings: simple phrases & updates"] },
       { lab: "Module 3", t: "Real Conversations", icon: pi.PiChatsCircleFill, body: ["Family, friends & home", "Shopping & prices", "Asking directions", "Requests: can / could", "Weather & feelings", "Phone etiquette", "Interview: “tell me about yourself”"] },
     ],
-    strip: [["The gap we close", "“I can't build a full sentence.”"], ["You'll be able to", "Introduce yourself and handle daily talk."], ["At work", "Self-intros, greetings and simple meeting phrases."]],
+    gap: ["“I can't build a full sentence.”", "“Now I introduce myself and chat daily!”"], strip: [["The gap we close", ""], ["You'll be able to", "Introduce yourself and handle daily talk."], ["At work", "Self-intros, greetings and simple meeting phrases."]],
     notes: "Basic Spoken English, our Zero to Hero course. Point to the left panel first: it takes you from A1 to A2, six months, two live 90-minute classes a week, taught in Hindi or English so nobody gets lost. Every class is 30 minutes of grammar, then a full hour of speaking. With about 6 people in the batch, you get roughly 10 minutes of speaking each class; in a 30-student class it would be about 2. Then walk the three modules: build the base, daily-life English, real conversations including phone etiquette and 'tell me about yourself'. ₹999 a month, inclusive of taxes, and extendable if you need more time.",
   });
   await courseSlide(COURSE.inter, {
@@ -318,7 +346,7 @@ async function photo(file, w, h) {
       { lab: "Month 2", t: "Expanding Expression", icon: pi.PiMegaphoneFill, body: ["Opinions & polite debate", "Group discussions", "Storytelling techniques", "Idioms & role-plays", "Handling interruptions", "Team meetings & status updates"] },
       { lab: "Month 3", t: "Spontaneous Speaking", icon: pi.PiLightningFill, body: ["Impromptu speaking", "Public speaking basics", "Thinking on your feet", "Networking simulations", "Mock HR interviews (STAR)", "Final presentation"] },
     ],
-    strip: [["The gap we close", "“I know the words. I just freeze.”"], ["You'll be able to", "Speak without preparing, in any situation."], ["At work", "Meetings, status updates, intros and HR rounds."]],
+    gap: ["“I know the words. I just freeze.”", "“Now I speak up without preparing!”"], strip: [["The gap we close", ""], ["You'll be able to", "Speak without preparing, in any situation."], ["At work", "Meetings, status updates, intros and HR rounds."]],
     notes: "Interactive Speaking is for the person who says 'I know English, but I freeze'. Left panel: A1 to B1 in three months, and all 90 minutes of every class are speaking; no grammar lectures. In a batch of about 6, that's around 15 minutes of speaking each per class. Month 1 removes hesitation, Month 2 builds expression through debates and storytelling, Month 3 is spontaneous speaking: impromptu talks, networking, mock HR interviews with the STAR method and a final presentation. ₹1,599 a month, inclusive of taxes.",
   });
   await courseSlide(COURSE.mid, {
@@ -329,7 +357,7 @@ async function photo(file, w, h) {
       { lab: "Stage 2", t: "Expanding & Connecting", icon: pi.PiLinkFill, body: [{ h: "GRAMMAR" }, { p: "Connectors & modals" }, { h: "SPEAKING" }, "Declining invitations", "Summarising points", "Describing experiences", "Negotiation skills", "Meetings: clarify, agree, follow up", "Talks, podcasts & news"] },
       { lab: "Stage 3", t: "Fluency & Confidence", icon: pi.PiRocketLaunchFill, body: [{ h: "GRAMMAR" }, { p: "Conditionals: 0, 1st, 2nd" }, { h: "SPEAKING" }, "Debates & problem-solving", "Agree, disagree, interrupt politely", "2–3 min talks + Q&A", "Mock interviews & presentations", "Role-play & storytelling"] },
     ],
-    strip: [["The gap we close", "“My tenses slip and fillers pile up.”"], ["You'll be able to", "Present, negotiate and write accurately."], ["At work", "Lead meetings with a formal, polished tone."]],
+    gap: ["“My tenses slip, fillers pile up.”", "“Now I present, negotiate & write right!”"], strip: [["The gap we close", ""], ["You'll be able to", "Present, negotiate and write accurately."], ["At work", "Lead meetings with a formal, polished tone."]],
     notes: "Intermediate is for people who can already speak but want to be accurate and professional. Left panel: A2 to B2 in four months; each class is 30 minutes grammar and an hour of communication across all four skills, and writing is included, which is unique to this course. Batch of about 6 again, so you're speaking every class. Three stages: foundation, expanding and connecting ideas, then fluency and confidence with debates, 2–3 minute talks with Q&A, mock interviews and presentations. Practice runs through: vocabulary for work and current events, daily recordings, shadow speaking and flashcards. ₹1,999 a month, inclusive of taxes.",
   });
 
@@ -495,15 +523,21 @@ async function photo(file, w, h) {
       ["Pick a timing", "Afternoon, evening or night IST. We send batch details in writing."],
       ["Start speaking", "Pay ₹399 admission + your first month. The Bolo app comes free."],
     ];
-    steps.forEach(([h, b], i) => {
+    for (let i = 0; i < steps.length; i++) {
+      const [h, b] = steps[i];
       const x = 0.6 + i * 2.75, y = 3.55;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 2.55, h: 2.4, rectRadius: 0.15, fill: { color: H.white, transparency: 90 }, line: { color: "2E8C6E", width: 0.75 }, objectName: `step ${i + 1}` });
-      s.addShape(pres.shapes.OVAL, { x: x + 0.22, y: y + 0.22, w: 0.6, h: 0.6, fill: { color: H.sun }, line: { type: "none" } });
-      T(s, String(i + 1), { x: x + 0.22, y: y + 0.22, w: 0.6, h: 0.6, fontSize: 20, bold: true, color: H.ink, align: "center", valign: "middle" });
+      const sc = [H.violet, H.indigo, "CC3A55"][i], si = [pi.PiCompassFill, pi.PiClockFill, pi.PiMicrophoneStageFill][i];
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 2.55, h: 2.4, rectRadius: 0.15, fill: { color: sc }, line: { type: "none" }, objectName: `step ${i + 1}`,
+        shadow: { type: "outer", color: "000000", opacity: 0.25, blur: 8, offset: 3, angle: 90 } });
+      s.addShape(pres.shapes.OVAL, { x: x + 0.22, y: y + 0.22, w: 0.6, h: 0.6, fill: { color: H.white }, line: { type: "none" } });
+      T(s, String(i + 1), { x: x + 0.22, y: y + 0.22, w: 0.6, h: 0.6, fontSize: 20, bold: true, color: sc, align: "center", valign: "middle" });
+      s.addImage({ data: await iconOf(si, H.white), x: x + 1.95, y: y + 0.3, w: 0.42, h: 0.42, transparency: 25 });
       T(s, h, { x: x + 0.22, y: y + 0.95, w: 2.15, h: 0.4, fontSize: 17, bold: true, color: H.white });
-      T(s, b, { x: x + 0.22, y: y + 1.35, w: 2.15, h: 0.95, fontSize: 13, color: "D6EFE5" });
-    });
-    T(s, "No payment to book. Fees inclusive of taxes, billed monthly.", { x: 0.6, y: 6.3, w: 8, h: 0.35, fontSize: 13, italic: true, color: "B7DCCD" });
+      T(s, b, { x: x + 0.22, y: y + 1.35, w: 2.15, h: 0.95, fontSize: 13, color: H.white });
+    }
+    pill(s, "No payment to book", 0.6, 6.25, 2.2, H.sun, H.ink, "pill nopay", 12);
+    pill(s, "Fees incl. taxes", 2.95, 6.25, 1.9, H.white, H.deep, "pill tax", 12);
+    pill(s, "Billed monthly", 5.0, 6.25, 1.75, "0FA374", H.white, "pill monthly", 12);
 
     // contact card
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 9.15, y: 0.9, w: 3.6, h: 5.75, rectRadius: 0.2, fill: { color: H.white }, line: { type: "none" }, objectName: "contact card" });
