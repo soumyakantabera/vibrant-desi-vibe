@@ -55,6 +55,15 @@ function nLines(text, fs, wIn) {
 const _ic = new Map();
 async function iconOf(Comp, color) { const k = Comp.name + color; if (!_ic.has(k)) _ic.set(k, await icon(Comp, color)); return _ic.get(k); }
 const TINT = { "04815B": "E6F6EF", "0B7F73": "E3F4F1", "B35F00": "FEF4DC", "7A5AF0": "F0ECFE", "CC3A55": "FDECEA", "2F5BEA": "EAF0FE" };
+async function fadedBg(file, tintHex, keep) {
+  // photo at `keep` opacity over a solid tint, full slide 13.333 x 7.5
+  const W = 1600, Hh = 900;
+  const img = await sharp(path.join(REPO, "src/assets", file)).resize(W, Hh, { fit: "cover", position: "attention" }).grayscale().toBuffer();
+  const faded = await sharp(img).toColourspace("srgb").removeAlpha().ensureAlpha(keep).png().toBuffer();
+  const buf = await sharp({ create: { width: W, height: Hh, channels: 3, background: "#" + tintHex } })
+    .composite([{ input: faded }]).jpeg({ quality: 80 }).toBuffer();
+  return "image/jpeg;base64," + buf.toString("base64");
+}
 async function roundPhoto(file, w, h, rIn) {
   const W = Math.round(w * 200), Hh = Math.round(h * 200), R = Math.round(rIn * 200);
   const mask = Buffer.from(`<svg width="${W}" height="${Hh}"><rect width="${W}" height="${Hh}" rx="${R}" ry="${R}" fill="#fff"/></svg>`);
@@ -217,6 +226,7 @@ async function photo(file, w, h) {
   pres.addSection({ title: "Courses" });
   const courseSlide = async (k, d) => {
     const s = content("Courses", d.kicker, k.name);
+    s.background = { data: await fadedBg(d.bg, TINT[k.c], d.bgKeep || 0.13) };
     // price block
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 10.25, y: 0.4, w: 2.48, h: 1.07, rectRadius: 0.15, fill: { color: k.c }, line: { type: "none" }, objectName: "price block" });
     T(s, d.fee, { x: 10.25, y: 0.46, w: 2.48, h: 0.58, fontSize: 30, bold: true, color: H.white, align: "center", valign: "middle" });
@@ -307,7 +317,7 @@ async function photo(file, w, h) {
     // ---- gap we close: before -> after
     {
       const k1 = k.c, x = mx, w = cw * 2 + gap, y = 5.8;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.85, rectRadius: 0.15, fill: { color: TINT[k1] || k.soft }, line: { type: "none" }, objectName: "gap we close" });
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.85, rectRadius: 0.15, fill: { color: H.white }, line: { color: H.border, width: 0.75 }, objectName: "gap we close" });
       s.addImage({ data: await iconOf(pi.PiLightningFill, k1), x: x + 0.15, y: y + 0.07, w: 0.17, h: 0.17 });
       T(s, "THE GAP WE CLOSE", { x: x + 0.37, y: y + 0.06, w: 3, h: 0.2, fontSize: 9, bold: true, color: k1, charSpacing: 1.2 });
       const py = y + 0.3, ph = 0.47, bw = 2.5;
@@ -335,7 +345,7 @@ async function photo(file, w, h) {
   };
 
   await courseSlide(COURSE.basic, {
-    kicker: "02 · Course 1 · Zero to Hero", pal: ["04815B", "B35F00", "2F5BEA"], stepWord: "Module", fee: "₹999", only: "taught in Hindi or English",
+    kicker: "02 · Course 1 · Zero to Hero", bg: "spoken-english.jpg", pal: ["04815B", "B35F00", "2F5BEA"], stepWord: "Module", fee: "₹999", only: "taught in Hindi or English",
     lv: [0, 2], lvText: "Beginner → Elementary (A1–A2)", grammar: true, dur: "6 months · extendable", lang: "Hindi or English",
     mods: [
       { lab: "Module 1", t: "Build the Base", icon: pi.PiCubeFill, body: ["To be: am · is · are", "Sentence building", "Nouns & articles", "Pronouns & possessives", "This · that · these · those", "Formal vs informal greetings"] },
@@ -346,7 +356,7 @@ async function photo(file, w, h) {
     notes: "Basic Spoken English, our Zero to Hero course. Point to the left panel first: it takes you from A1 to A2, six months, two live 90-minute classes a week, taught in Hindi or English so nobody gets lost. Every class is 30 minutes of grammar, then a full hour of speaking. With about 6 people in the batch, you get roughly 10 minutes of speaking each class; in a 30-student class it would be about 2. Then walk the three modules: build the base, daily-life English, real conversations including phone etiquette and 'tell me about yourself'. ₹999 a month, inclusive of taxes, and extendable if you need more time.",
   });
   await courseSlide(COURSE.inter, {
-    kicker: "02 · Course 2 · Speak freely", pal: ["7A5AF0", "CC3A55", "0B7F73"], stepWord: "Month", fee: "₹1,599", only: "100% speaking, every class",
+    kicker: "02 · Course 2 · Speak freely", bg: "interactive-speaking.jpg", bgKeep: 0.08, pal: ["7A5AF0", "CC3A55", "0B7F73"], stepWord: "Month", fee: "₹1,599", only: "100% speaking, every class",
     lv: [0, 3], lvText: "Hesitant to spontaneous (A1–B1)", grammar: false, dur: "3 months · extendable", lang: "English",
     mods: [
       { lab: "Month 1", t: "Confident Conversations", icon: pi.PiHandshakeFill, body: ["Icebreakers & small talk", "Active listening", "Pronunciation & rhythm", "Overcoming hesitation", "Daily speaking routine", "Formal introductions at work"] },
@@ -357,7 +367,7 @@ async function photo(file, w, h) {
     notes: "Interactive Speaking is for the person who says 'I know English, but I freeze'. Left panel: A1 to B1 in three months, and all 90 minutes of every class are speaking; no grammar lectures. In a batch of about 6, that's around 15 minutes of speaking each per class. Month 1 removes hesitation, Month 2 builds expression through debates and storytelling, Month 3 is spontaneous speaking: impromptu talks, networking, mock HR interviews with the STAR method and a final presentation. ₹1,599 a month, inclusive of taxes.",
   });
   await courseSlide(COURSE.mid, {
-    kicker: "02 · Course 3 · Level up", pal: ["2F5BEA", "0B7F73", "7A5AF0"], stepWord: "Stage", itemGap: 0.045, fee: "₹1,999", only: "writing included: all 4 skills",
+    kicker: "02 · Course 3 · Level up", bg: "presentation.jpg", pal: ["2F5BEA", "0B7F73", "7A5AF0"], stepWord: "Stage", itemGap: 0.045, fee: "₹1,999", only: "writing included: all 4 skills",
     lv: [1, 4], lvText: "Elementary → Upper-int. (A2–B2)", grammar: true, commLabel: "speak · write · listen · read", dur: "4 months · extendable", lang: "English", fs: 11,
     mods: [
       { lab: "Stage 1", t: "Foundation", icon: pi.PiStackFill, body: [{ h: "GRAMMAR" }, { p: "8 parts of speech · tenses & articles · subject–verb agreement · questions" }, { h: "SPEAKING" }, "Listen–speak–read–write", "Sounds & word stress", "60–90 sec timed talks", "Cut um, ah, like", "Formal tone & polite phrasing"] },
