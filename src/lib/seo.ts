@@ -806,7 +806,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/default.jpg",
     priority: 0.8,
     changefreq: "weekly",
-    dateModified: "2026-12-06",
+    dateModified: "2026-12-07",
     summary:
       "GDPI Preparation: a 1-month job interview course, ₹4,999 inclusive of taxes, no admission fee. For private-company hiring: freshers (campus placements, off-campus drives, walk-ins) and job switchers (manager, HR and final rounds). Week 1: four private 60-minute one-to-one classes (cold mock, résumé-based question bank, core answers, an intensive English and communication review). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (written rounds, GD, HR and manager rounds, full mock panels). On-page guides answer the rounds of a job interview, “Tell me about yourself”, the STAR method and common HR questions. No guaranteed job.",
     // Price questions are answered beside the market chart, with their own charts.
