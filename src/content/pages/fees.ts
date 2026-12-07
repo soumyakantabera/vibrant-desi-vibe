@@ -198,7 +198,7 @@ export const body: ArticleBody = [
       [
         "GDPI & Interview Preparation",
         "1 month",
-        "3 private classes, then a batch of 6–8",
+        "4 private classes, then a batch of 6–8",
         "₹4,999 (one fee)",
       ],
     ],

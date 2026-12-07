@@ -781,7 +781,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: GDPI.path,
     title: "GDPI & Interview Preparation Online: 1 Month, ₹4,999",
     description:
-      "1-month GDPI & interview course: MBA WAT-GD-PI, govt boards and job HR rounds. 3 private 1:1 classes, then 9 live classes in a batch of 6–8. ₹4,999 all-in.",
+      "1-month GDPI & interview course: MBA WAT-GD-PI, govt boards and job HR rounds. 4 private 1:1 classes, then 9 live classes in a batch of 6–8. ₹4,999 all-in.",
     shortTitle: "GDPI Preparation",
     keywords: [
       "gdpi preparation online",
@@ -809,7 +809,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "weekly",
     dateModified: "2026-12-06",
     summary:
-      "GDPI Preparation: 1 month, ₹4,999 inclusive of taxes, no admission fee. Week 1: three private 60-minute one-to-one classes (cold mock, form-based question bank, core answers). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (GD, WAT, current affairs, PI panels, full mocks). For MBA WAT-GD-PI rounds, government interview boards and general rounds. No guaranteed seat or job.",
+      "GDPI Preparation: 1 month, ₹4,999 inclusive of taxes, no admission fee. Week 1: four private 60-minute one-to-one classes (cold mock, form-based question bank, core answers, an intensive English and communication review). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (GD, WAT, current affairs, PI panels, full mocks). For MBA WAT-GD-PI rounds, government interview boards and general rounds. No guaranteed seat or job.",
     // Price questions are answered beside the market chart, with their own charts.
     faqs: [...GDPI_FAQS, ...GDPI_PRICE_FAQS.map(({ q, a }) => ({ q, a }))],
     breadcrumb: [
@@ -1428,7 +1428,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Do you prepare Kolkata students for job interviews too?",
-        a: "Yes. GDPI & Interview Preparation is a 1-month course, ₹4,999 inclusive of taxes: 3 private classes, then a live batch of 6–8: HR screens, 60-second intro, STAR, panel, salary, recorded mocks. Spoken and Interactive still practise interview English inside those rooms. Business English for meetings and client calls after you have the job is taught in Interactive Speaking, ₹1,599/month. We do not sell IELTS as a course.",
+        a: "Yes. GDPI & Interview Preparation is a 1-month course, ₹4,999 inclusive of taxes: 4 private classes, then a live batch of 6–8: HR screens, 60-second intro, STAR, panel, salary, recorded mocks. Spoken and Interactive still practise interview English inside those rooms. Business English for meetings and client calls after you have the job is taught in Interactive Speaking, ₹1,599/month. We do not sell IELTS as a course.",
       },
     ],
   },

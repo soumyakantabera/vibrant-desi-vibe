@@ -187,7 +187,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "Does Learn With Smile teach the bank exam?",
-        a: "No. We help with speaking: the interview, introductions and explaining your answers calmly in English. GDPI & Interview Preparation is 1 month at ₹4,999: 3 private classes, then a batch of 6–8.",
+        a: "No. We help with speaking: the interview, introductions and explaining your answers calmly in English. GDPI & Interview Preparation is 1 month at ₹4,999: 4 private classes, then a batch of 6–8.",
       },
     ],
   },
@@ -223,7 +223,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "Does Learn With Smile coach government exams?",
-        a: "No. We help only with speaking: interview and personality-test answers in English, if you choose English. GDPI & Interview Preparation is 1 month at ₹4,999: 3 private classes, then a batch of 6–8.",
+        a: "No. We help only with speaking: interview and personality-test answers in English, if you choose English. GDPI & Interview Preparation is 1 month at ₹4,999: 4 private classes, then a batch of 6–8.",
       },
     ],
   },

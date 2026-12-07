@@ -12,21 +12,21 @@ export const GDPI = {
   title: "GDPI Preparation",
   fee: 4999,
   feeText: "₹4,999",
-  perClass: 417, // ₹4,999 ÷ 12, rounded
+  perClass: 385, // ₹4,999 ÷ 13, rounded
   weeks: 4,
-  classes: 12,
-  privateClasses: 3,
+  classes: 13,
+  privateClasses: 4,
   groupClasses: 9,
   privateMinutes: 60,
   groupMinutes: 90,
   batchMin: 6,
   batchMax: 8,
-  /** 3 × 60 min + 9 × 90 min = 16.5 hours */
-  liveHours: 16.5,
+  /** 4 × 60 min + 9 × 90 min = 17.5 hours */
+  liveHours: 17.5,
   waMessage: "Hi, I want a free consultation for the 1-month GDPI Preparation course (₹4,999).",
   waSeat: "Hi, I want to book a seat in the next GDPI Preparation batch (₹4,999, 1 month).",
   waCurriculum:
-    "Hi, please send me the full GDPI Preparation curriculum: all 12 classes, week by week.",
+    "Hi, please send me the full GDPI Preparation curriculum: all 13 classes, week by week.",
   curriculumCta: "Get the full curriculum",
   promise:
     "1 month, ₹4,999 inclusive of taxes. A teacher replies on WhatsApp within 24 hours. No sales calls.",
@@ -64,7 +64,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
   {
     week: 1,
     name: "Private revision",
-    format: "One-to-one · 3 × 60 min",
+    format: "One-to-one · 4 × 60 min",
     goal: "Find your gaps, build your own answer bank, walk into the group ready.",
     classes: [
       {
@@ -94,14 +94,26 @@ export const GDPI_WEEKS: GdpiWeek[] = [
       {
         n: 3,
         kind: "private",
-        title: "The “why” answers + your error list",
+        title: "The “why” answers",
         line: "Why MBA / why a government job",
         items: [
           "MBA: why MBA, why now, why this institute, goals, specialisation",
           "Government: why this service, why leave a private job, your state",
-          "Your repeated grammar and pronunciation slips, fixed one by one",
+          "The follow-up a panel asks after each “why”, practised aloud",
         ],
-        output: "10 polished core answers · personal error list",
+        output: "10 polished core answers",
+      },
+      {
+        n: 4,
+        kind: "private",
+        title: "English & communication deep review",
+        line: "Intense 1:1 review, recorded",
+        items: [
+          "Class 1–3 recordings reviewed: grammar, pronunciation, vocabulary, flow",
+          "Communication audit: clarity, structure, pace, fillers, eye contact, body language",
+          "Rapid-fire questions, live correction, every repeated slip drilled out",
+        ],
+        output: "Error list · communication report · drill plan for weeks 2–4",
       },
     ],
   },
@@ -112,7 +124,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
     goal: "Write under time, learn how group rounds are marked, sit your first panel.",
     classes: [
       {
-        n: 4,
+        n: 5,
         kind: "wat",
         title: "WAT: the round most IIMs kept",
         line: "200–300 words in 15–20 min",
@@ -124,7 +136,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         output: "Timed WAT 1, marked · your WAT template",
       },
       {
-        n: 5,
+        n: 6,
         kind: "gd",
         title: "GD and group exercise: how you are marked",
         line: "XLRI, MDI, Symbiosis GE, SBI PO",
@@ -136,7 +148,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         output: "2 timed rounds (1 GD, 1 group exercise) · peer and teacher scoring",
       },
       {
-        n: 6,
+        n: 7,
         kind: "pi",
         title: "PI round 1: standard questions",
         line: "Hot seat, 2-person panel",
@@ -156,7 +168,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
     goal: "Think on your feet: cases, 2-minute extempore and the stress round.",
     classes: [
       {
-        n: 7,
+        n: 8,
         kind: "gd",
         title: "Case GDs and group exercises",
         line: "Stakeholders, options, a decision",
@@ -168,7 +180,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         output: "2 case rounds · recorded",
       },
       {
-        n: 8,
+        n: 9,
         kind: "wat",
         title: "Current affairs, extempore, WAT 2",
         line: "2 minutes, no notes",
@@ -180,7 +192,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         output: "3 extempores each · timed WAT 2, marked",
       },
       {
-        n: 9,
+        n: 10,
         kind: "pi",
         title: "PI round 2: stress + situational",
         line: "Tough questions, recorded",
@@ -200,7 +212,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
     goal: "Rehearse your real day end to end, then fix the two weakest spots.",
     classes: [
       {
-        n: 10,
+        n: 11,
         kind: "mock",
         title: "Full mock: WAT + group round",
         line: "In the order your call letter runs",
@@ -211,7 +223,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         output: "Scorecard for each learner · WAT 3 marked",
       },
       {
-        n: 11,
+        n: 12,
         kind: "mock",
         title: "Full mock PI panel",
         line: "12–15 min, from your own form",
@@ -223,7 +235,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         output: "Mock PI 4 recording + written feedback",
       },
       {
-        n: 12,
+        n: 13,
         kind: "mock",
         title: "Final mock + interview-day kit",
         line: "Fix two weak spots, then go",
@@ -247,7 +259,7 @@ export const GDPI_COUNTS = [
   { n: "3", t: "Timed WATs, marked", d: "Structure, argument, English" },
   { n: "5", t: "GD, group-exercise and case rounds", d: "Recorded, scored" },
   { n: "3", t: "Extempores", d: "2 minutes, no notes" },
-  { n: "3 h", t: "One-to-one with your teacher", d: "Week 1, on your own form" },
+  { n: "4 h", t: "One-to-one with your teacher", d: "Week 1: your form, your English" },
 ] as const;
 
 /**
@@ -432,7 +444,7 @@ export const GDPI_FEE_LINES = [
   { k: "Registration fee", v: "₹0" },
   { k: "Study material & question bank", v: "₹0" },
   { k: "Mock recordings", v: "₹0" },
-  { k: "3 private + 9 group live classes", v: "₹4,999" },
+  { k: "4 private + 9 group live classes", v: "₹4,999" },
 ] as const;
 
 export const GDPI_FIT = {
@@ -453,15 +465,15 @@ export const GDPI_FIT = {
 export const GDPI_FAQS: { q: string; a: string }[] = [
   {
     q: "What is the fee for GDPI Preparation, and is there an admission fee?",
-    a: "₹4,999 for the full month, inclusive of taxes. There is no admission fee, no registration fee and no separate charge for study material or mock recordings. That is about ₹417 per live class.",
+    a: "₹4,999 for the full month, inclusive of taxes. There is no admission fee, no registration fee and no separate charge for study material or mock recordings. That is about ₹385 per live class.",
   },
   {
     q: "How is the 1-month GDPI course structured?",
-    a: "12 live classes over 4 weeks, 3 a week. Week 1 is three private one-to-one sessions of 60 minutes each. Weeks 2 to 4 are nine 90-minute group classes in a batch of 6 to 8 learners: WAT, group discussions and group exercises, case rounds, extempore and personal-interview panels, ending with full mock rounds.",
+    a: "13 live classes over 4 weeks. Week 1 is four private one-to-one sessions of 60 minutes each, the last an intensive review of your English and communication. Weeks 2 to 4 are nine 90-minute group classes in a batch of 6 to 8 learners: WAT, group discussions and group exercises, case rounds, extempore and personal-interview panels, ending with full mock rounds.",
   },
   {
     q: "How many mock interviews, WATs and GDs do I get?",
-    a: "Each learner gets 4 recorded mock interviews (1 private, 3 in front of a panel), 3 timed WATs marked by the teacher, 5 GD, group-exercise or case rounds, and 3 two-minute extempores, plus 3 hours one-to-one in week 1.",
+    a: "Each learner gets 4 recorded mock interviews (1 private, 3 in front of a panel), 3 timed WATs marked by the teacher, 5 GD, group-exercise or case rounds, and 3 two-minute extempores, plus 4 hours one-to-one in week 1, including a full English and communication review.",
   },
   {
     q: "Do IIMs still have a group discussion?",
@@ -477,7 +489,7 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "I only have a job interview (HR round). Is this course for me?",
-    a: "Yes. The general track rehearses the job HR round: tell me about yourself in 60 seconds, strengths and gaps, why should we pick you, and current-affairs opinions, in the same 12 classes and 4 recorded mock interviews. This 1-month course replaced our 2-month Interview Preparation course in December 2026. If you cannot hold a conversation in English yet, start with Basic Spoken English (₹999/month).",
+    a: "Yes. The general track rehearses the job HR round: tell me about yourself in 60 seconds, strengths and gaps, why should we pick you, and current-affairs opinions, in the same 13 classes and 4 recorded mock interviews. This 1-month course replaced our 2-month Interview Preparation course in December 2026. If you cannot hold a conversation in English yet, start with Basic Spoken English (₹999/month).",
   },
   {
     q: "Is it for MBA or for government job interviews?",
@@ -493,8 +505,8 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
   },
 ];
 
-/** ₹4,999 ÷ 16.5 live hours, and ÷ the 15 marked rounds in GDPI_COUNTS. */
-export const GDPI_PER_HOUR = 303;
+/** ₹4,999 ÷ 17.5 live hours, and ÷ the 15 marked rounds in GDPI_COUNTS. */
+export const GDPI_PER_HOUR = 286;
 export const GDPI_PER_ROUND = 333;
 
 /**
@@ -515,7 +527,7 @@ export const GDPI_PRICE_FAQS: {
   {
     viz: "unit",
     q: "What does ₹4,999 work out to per class, per hour and per mock round?",
-    a: "About ₹417 per live class (12 classes), ₹303 per live hour (16.5 hours) and ₹333 per marked round (4 mock interviews, 3 WATs, 5 group rounds and 3 extempores). A single mock interview bought on its own costs ₹399–₹999.",
+    a: "About ₹385 per live class (13 classes), ₹286 per live hour (17.5 hours) and ₹333 per marked round (4 mock interviews, 3 WATs, 5 group rounds and 3 extempores). A single mock interview bought on its own costs ₹399–₹999.",
   },
   {
     viz: "gst",
@@ -538,7 +550,7 @@ export function gdpiCourseLd(abs: (p: string) => string, orgId: string) {
     "@id": `${url}#course`,
     name: "GDPI Preparation (1 month)",
     description:
-      "1-month GDPI course for MBA WAT-GD-PI rounds and government-job interviews: 3 private one-to-one classes, then 9 live group classes in a batch of 6–8. ₹4,999 inclusive of taxes, no admission fee.",
+      "1-month GDPI course for MBA WAT-GD-PI rounds and government-job interviews: 4 private one-to-one classes, including an English and communication review, then 9 live group classes in a batch of 6–8. ₹4,999 inclusive of taxes, no admission fee.",
     url,
     inLanguage: "en-IN",
     educationalLevel: "Intermediate",
@@ -557,7 +569,7 @@ export function gdpiCourseLd(abs: (p: string) => string, orgId: string) {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "Online",
-      courseWorkload: "PT16H30M",
+      courseWorkload: "PT17H30M",
       maximumAttendeeCapacity: GDPI.batchMax,
       location: { "@type": "VirtualLocation", url },
     },

@@ -218,7 +218,7 @@ gc = lj.get("golden_course", {})
 scenario("llms.json carries the golden course separately", [
     (gc.get("fee_inr") == 4999, f"fee {gc.get('fee_inr')}"),
     (gc.get("url") == f"{SITE}{GDPI}", "url"),
-    (gc.get("classes", {}).get("total") == 12, "classes"),
+    (gc.get("classes", {}).get("total") == 13, "classes"),
     ("wa.me" in gc.get("whatsapp_link", ""), "no WhatsApp link"),
     # 3 monthly rooms since Interview Preparation was retired (Dec 2026).
     (len(lj.get("courses", [])) == 3, f"monthly courses changed: {len(lj.get('courses', []))}"),

@@ -60,7 +60,7 @@ const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; i
 };
 
 const JUMP = [
-  { href: "#map", label: "12-class map" },
+  { href: "#map", label: "13-class map" },
   { href: "#format", label: "1:1 → group" },
   { href: "#rounds", label: "Your round" },
   { href: "#tracks", label: "MBA · Govt" },
@@ -109,8 +109,8 @@ function jumpTo(e: { preventDefault: () => void }, href: string) {
 function PassCard() {
   const rows: { k: string; v: string; dot: string }[] = [
     { k: "Duration", v: "1 month", dot: "bg-brand" },
-    { k: "Live classes", v: "12 · 3 a week", dot: "bg-teal" },
-    { k: "Week 1", v: "3 × private 1:1", dot: "bg-sunshine" },
+    { k: "Live classes", v: "13 · 3–4 a week", dot: "bg-teal" },
+    { k: "Week 1", v: "4 × private 1:1", dot: "bg-sunshine" },
     { k: "Weeks 2–4", v: "9 × group GDPI", dot: "bg-indigo-pop" },
     { k: "Batch", v: "6–8 learners", dot: "bg-coral" },
   ];
@@ -143,7 +143,7 @@ function PassCard() {
         <p className="mt-2 text-sm font-semibold text-ink/80">
           <MarketCopy
             inr={`Inclusive of taxes · ≈ ₹${GDPI.perClass} per live class`}
-            usd="One fee for all 12 live classes"
+            usd="One fee for all 13 live classes"
           />
         </p>
         <dl className="mt-5 grid gap-2.5 border-t border-border pt-4">
@@ -161,9 +161,9 @@ function PassCard() {
             </div>
           ))}
         </dl>
-        {/* The whole month as one strip of 12 gradient bars. */}
+        {/* The whole month as one strip of 13 gradient bars. */}
         <div className="mt-5" aria-hidden="true">
-          <div className="grid grid-cols-12 items-end gap-1.5">
+          <div className="grid grid-cols-13 items-end gap-1.5">
             {GDPI_WEEKS.flatMap((w) => w.classes).map((c, i) => (
               <span
                 key={c.n}
@@ -172,7 +172,7 @@ function PassCard() {
               />
             ))}
           </div>
-          <div className="mt-2 grid grid-cols-4 text-center text-[0.7rem] font-display font-bold uppercase tracking-wider text-ink/80">
+          <div className="mt-2 grid grid-cols-[4fr_3fr_3fr_3fr] gap-1.5 text-center text-[0.7rem] font-display font-bold uppercase tracking-wider text-ink/80">
             <span>Week 1 · 1:1</span>
             <span>Week 2</span>
             <span>Week 3</span>
@@ -240,16 +240,17 @@ function Hero() {
             Write the WAT. Hold the room. <span className="g-text-warm">Own the interview.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-white">
-            <strong className="text-white">One private week</strong> to fix your own answers, then{" "}
+            <strong className="text-white">One private week</strong> to fix your answers and your
+            English, then{" "}
             <strong className="text-white">
               three weeks of live WAT, group rounds and PI panels
             </strong>{" "}
-            in a batch of 6–8: 4 recorded mock interviews, 3 marked WATs. 12 classes. <GdpiFee />.
+            in a batch of 6–8: 4 recorded mock interviews, 3 marked WATs. 13 classes. <GdpiFee />.
             No admission fee.
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
-              { n: "3", l: "private 1:1 classes", c: "g-private", t: "text-ink" },
+              { n: "4", l: "private 1:1 classes", c: "g-private", t: "text-ink" },
               { n: "9", l: "group GDPI classes", c: "g-gd", t: "text-white" },
               { n: "6–8", l: "learners per batch", c: "g-pi", t: "text-white" },
             ].map((s) => (
@@ -404,7 +405,7 @@ function Legend() {
 type Week = (typeof GDPI_WEEKS)[number];
 
 /** Resting tilt of each card in a mobile deck, so the stack fans a little. */
-const DECK_TILT = [-3, 2.5, -2, 3.5];
+const DECK_TILT = [-3, 2.5, -2, 3.5, -2.5];
 const SWIPE_AT = 70;
 
 /**
@@ -536,7 +537,9 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
         </div>
 
         {/* Class flashcards */}
-        <ol className="deck-classes md:grid md:grid-cols-3 gap-3 md:gap-4">
+        <ol
+          className={`deck-classes md:grid ${w.classes.length > 3 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"} gap-3 md:gap-4`}
+        >
           {w.classes.map((c, ci) => {
             const s = KIND_STYLE[c.kind];
             const num = String(c.n).padStart(2, "0");
@@ -743,7 +746,7 @@ function ClassMap() {
           tag="Infographic · the month"
           title={
             <>
-              12 classes. 4 weeks. <span className="g-text">One grid.</span>
+              13 classes. 4 weeks. <span className="g-text">One grid.</span>
             </>
           }
           sub="Every class has one job. Week 1 is yours alone; weeks 2–4 are the panel room. Flip any card to see what happens in that class."
@@ -948,14 +951,14 @@ function Format() {
           <div className="brut brut-warm p-6">
             <div className="flex items-center justify-between gap-2">
               <span className="brut-tag brut-tag-sun">Week 1 · private</span>
-              <span className="brut-num text-2xl text-ink">3 × 60 min</span>
+              <span className="brut-num text-2xl text-ink">4 × 60 min</span>
             </div>
             <div className="mx-auto mt-2 max-w-[17rem]">
               <OneToOne />
             </div>
             <p className="text-sm text-ink/85">
-              Cold mock, your form line by line, your core answers. Nobody else in the room, so
-              nothing is generic.
+              Cold mock, your form line by line, your core answers, then a deep review of your
+              English and communication. Nobody else in the room, so nothing is generic.
             </p>
           </div>
           <div className="flex items-center justify-center" aria-hidden="true">
@@ -988,14 +991,14 @@ function Format() {
                 Teacher in the room, live
               </p>
             </div>
-            <p className="brut-num text-5xl md:text-6xl g-text">16.5 hrs</p>
+            <p className="brut-num text-5xl md:text-6xl g-text">17.5 hrs</p>
           </div>
           <div className="mt-5 flex h-16 gap-1.5 overflow-hidden rounded-2xl">
             <div
               className="viz-bar g-private flex items-center rounded-l-2xl px-4 font-display font-extrabold text-ink"
               style={{ width: `${privatePct}%`, ...d(100) }}
             >
-              3 h
+              4 h
             </div>
             <div
               className="viz-bar g-gd flex items-center rounded-r-2xl px-4 font-display font-extrabold text-white"
@@ -1489,7 +1492,7 @@ function Counts() {
           <div className="relative z-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <p className="font-display font-extrabold text-white">
               <span className="brut-num text-3xl text-sunshine">{COUNT_ROUNDS}</span> recorded,
-              marked rounds + 3 hours one-to-one
+              marked rounds + 4 hours one-to-one
             </p>
             <p className="text-sm font-semibold text-white/90">
               <FeeText text="In 30 days · ₹4,999 · no admission fee" />
@@ -1893,7 +1896,7 @@ function PriceGuide() {
             <p className="mt-1.5 font-medium leading-relaxed text-ink">
               From ₹99 for an AI mock app to about ₹30,000 for premium one-to-one. Multi-mock MBA
               packages run ₹5,999–₹17,999. GDPI Preparation is ₹4,999 with taxes, for 15 marked
-              rounds and 3 hours one-to-one.
+              rounds and 4 hours one-to-one.
             </p>
           </div>
         </div>
@@ -1968,7 +1971,7 @@ function Fee() {
                 </>
               }
               sub={
-                <FeeText text="₹4,999 covers the whole month: 3 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes." />
+                <FeeText text="₹4,999 covers the whole month: 4 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes." />
               }
             />
             <VizIn className="fee-tiles grid grid-cols-3 gap-3 max-w-lg">
@@ -2005,7 +2008,7 @@ function Fee() {
                   </p>
                 </div>
                 <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-sm">
-                  1 month · 12 classes
+                  1 month · 13 classes
                 </span>
               </div>
             </div>
@@ -2358,7 +2361,7 @@ function Fit() {
           <span className="brut-tag">Only a job HR round?</span>
           <p className="text-sm text-ink/90">
             <strong className="text-ink">The general track covers it</strong>: tell me about
-            yourself, strengths and gaps, why should we pick you, rehearsed in the same 12 classes.
+            yourself, strengths and gaps, why should we pick you, rehearsed in the same 13 classes.
             Cannot hold a conversation in English yet? Start with Basic Spoken English.
           </p>
           <Link
@@ -2386,7 +2389,7 @@ function FinalCta() {
             Rehearse the panel <span className="g-text-warm">before</span> it's real.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-white/90">
-            <FeeText text="1 month · 3 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee." />
+            <FeeText text="1 month · 4 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee." />
           </p>
         </div>
         <div className="brut p-6">

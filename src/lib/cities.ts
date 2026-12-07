@@ -695,7 +695,7 @@ export function cityBody(city: CityRecord): ArticleBody {
         ["Basic Spoken English", "6 months, ~6 learners", "₹999/month"],
         ["Intermediate Spoken English", "4 months", "₹1,999/month"],
         ["Interactive Speaking", "3 months", "₹1,599/month"],
-        ["GDPI & Interview Preparation", "1 month, 3 private + batch of 6–8", "₹4,999"],
+        ["GDPI & Interview Preparation", "1 month, 4 private + batch of 6–8", "₹4,999"],
       ],
     },
     {
