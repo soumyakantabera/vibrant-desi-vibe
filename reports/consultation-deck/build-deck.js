@@ -380,9 +380,10 @@ async function photo(file, w, h) {
 
   // =====================================================================
   // 8. COMPARE
-  pres.addSection({ title: "Compare & fees" });
+  pres.addSection({ title: "Compare" });
   {
-    const s = content("Compare & fees", "03 · Side by side", "Compare the courses");
+    const s = content("Compare", "03 · Side by side", "Compare the courses");
+    s.background = { data: await fadedBg("group.jpg", "E6F6EF", 0.12) };
     const cols = [
       { k: COURSE.basic, ico: "seed", gapQ: "“I can't build a sentence.”", gapA: "Everyday conversations", lv: [0, 2], m: 6, gm: true, lang: "Hindi or English", work: "Greetings, simple meeting phrases, “tell me about yourself”", sk: [1, 1, 1, 0], fee: "₹999" },
       { k: COURSE.inter, ico: "mic", gapQ: "“I know it, but I freeze.”", gapA: "Speaking on the spot", lv: [0, 3], m: 3, gm: false, lang: "English", work: "Team meetings, formal intros, mock HR interviews (STAR)", sk: [1, 1, 1, 0], fee: "₹1,599" },
@@ -409,6 +410,7 @@ async function photo(file, w, h) {
       T(s, C2.k.nick.toUpperCase(), { x: x + 0.78, y: 1.63, w: cw - 0.9, h: 0.2, fontSize: 9, bold: true, color: H.white, charSpacing: 1.2 });
       T(s, C2.k.name, { x: x + 0.78, y: 1.84, w: cw - 0.85, h: 0.42, fontSize: 15, bold: true, color: H.white, fontFace: HEAD, valign: "middle", fit: "shrink" });
     }
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: ry0 - 0.06, w: 12.13, h: rows.reduce((a, r) => a + r[2], 0) + 0.12, rectRadius: 0.12, fill: { color: H.white }, line: { type: "none" }, objectName: "table backing" });
     let ry = ry0;
     for (let r = 0; r < rows.length; r++) {
       const [key, label, rh, Ico] = rows[r];
@@ -475,63 +477,13 @@ async function photo(file, w, h) {
   }
 
   // =====================================================================
-  // 9. FEES
-  {
-    const s = content("Compare & fees", "04 · Fees", "Simple monthly fees. No lump sum.");
-    T(s, "Pay one month at a time. All fees inclusive of taxes.", { x: 0.6, y: 1.5, w: 9, h: 0.4, fontSize: 15, color: H.graphite });
-    const fees = [
-      { k: COURSE.basic, ico: "seed", mo: "₹999", m: 6, tot: "₹5,994" },
-      { k: COURSE.inter, ico: "mic", mo: "₹1,599", m: 3, tot: "₹4,797" },
-      { k: COURSE.mid, ico: "trend", mo: "₹1,999", m: 4, tot: "₹7,996" },
-    ];
-    T(s, "PER MONTH", { x: 4.05, y: 2.08, w: 1.4, h: 0.26, fontSize: 10, bold: true, color: H.graphite, charSpacing: 1.2 });
-    T(s, "COURSE LENGTH (MONTHS)", { x: 5.55, y: 2.08, w: 3.6, h: 0.26, fontSize: 10, bold: true, color: H.graphite, charSpacing: 1.2 });
-    T(s, "FULL COURSE", { x: 9.2, y: 2.08, w: 1.5, h: 0.26, fontSize: 10, bold: true, color: H.graphite, charSpacing: 1.2, align: "center" });
-    fees.forEach((f, i) => {
-      const y = 2.45 + i * 0.95, col = f.k.c;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y, w: 10.3, h: 0.8, rectRadius: 0.15, fill: { color: TINT[col] }, line: { type: "none" }, objectName: `fee row ${i + 1}` });
-      circleIcon(s, f.ico, 0.78, y + 0.14, 0.52, col, f.k.name);
-      T(s, [{ text: f.k.nick.toUpperCase(), options: { fontSize: 9, bold: true, color: col, charSpacing: 1.2, breakLine: true } }, { text: f.k.name, options: { fontSize: 14, bold: true, fontFace: HEAD } }],
-        { x: 1.45, y, w: 2.6, h: 0.8, valign: "middle" });
-      T(s, f.mo, { x: 4.05, y, w: 1.4, h: 0.8, fontSize: 21, bold: true, color: col, valign: "middle", fontFace: HEAD });
-      for (let m = 0; m < 6; m++) {
-        const on = m < f.m;
-        s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.55 + m * 0.58, y: y + 0.21, w: 0.5, h: 0.38, rectRadius: 0.08, fill: { color: on ? col : H.white }, line: { color: on ? col : H.border, width: 0.75 }, objectName: `month ${m + 1}` });
-        T(s, "M" + (m + 1), { x: 5.55 + m * 0.58, y: y + 0.21, w: 0.5, h: 0.38, fontSize: 10, bold: true, color: on ? H.white : "B9C2CE", align: "center", valign: "middle" });
-      }
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 9.25, y: y + 0.16, w: 1.45, h: 0.48, rectRadius: 0.24, fill: { color: H.white }, line: { color: col, width: 1.25 }, objectName: `total ${i + 1}` });
-      T(s, f.tot, { x: 9.25, y: y + 0.16, w: 1.45, h: 0.48, fontSize: 16, bold: true, align: "center", valign: "middle", fontFace: HEAD });
-    });
-    T(s, "Full course = monthly fee × months, excluding the one-time ₹399 admission.", { x: 0.6, y: 5.3, w: 10.3, h: 0.3, fontSize: 11, italic: true, color: H.graphite });
-    // Bolo app strip
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 5.75, w: 10.3, h: 0.9, rectRadius: 0.15, fill: { color: H.teal }, line: { type: "none" }, objectName: "bolo strip" });
-    s.addShape(pres.shapes.OVAL, { x: 0.8, y: 5.88, w: 0.64, h: 0.64, fill: { color: H.white }, line: { type: "none" } });
-    s.addImage({ data: await iconOf(pi.PiDeviceMobileSpeakerFill, H.teal), x: 0.96, y: 6.04, w: 0.32, h: 0.32 });
-    T(s, [{ text: "Bolo practice app, free with admission", options: { bold: true, color: H.sun, breakLine: true } },
-          { text: "Stories, grammar, conversation & speaking practice, with translations in 10 Indian languages.", options: { color: H.white } }],
-      { x: 1.6, y: 5.8, w: 9.1, h: 0.8, fontSize: 13, valign: "middle" });
-    // admission card
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 11.15, y: 2.05, w: 1.58, h: 4.6, rectRadius: 0.15, fill: { color: H.deep }, line: { type: "none" }, objectName: "admission card" });
-    T(s, "ONE-TIME ADMISSION", { x: 11.25, y: 2.2, w: 1.4, h: 0.5, fontSize: 10, bold: true, color: H.sun, charSpacing: 1, align: "center" });
-    T(s, "₹399", { x: 11.15, y: 2.7, w: 1.58, h: 0.6, fontSize: 28, bold: true, color: H.white, align: "center" });
-    const perks = [["Switch courses", pi.PiSwapFill, "2F5BEA"], ["Extend anytime", pi.PiCalendarPlusFill, "B35F00"], ["Study materials", pi.PiFilesFill, "7A5AF0"], ["Bolo app, free", pi.PiDeviceMobileSpeakerFill, "CC3A55"]];
-    for (let i = 0; i < perks.length; i++) {
-      const [p, Ico, col] = perks[i], y = 3.45 + i * 0.78;
-      s.addShape(pres.shapes.OVAL, { x: 11.74, y, w: 0.4, h: 0.4, fill: { color: col }, line: { type: "none" } });
-      s.addImage({ data: await iconOf(Ico, H.white), x: 11.83, y: y + 0.09, w: 0.22, h: 0.22 });
-      T(s, p, { x: 11.2, y: y + 0.42, w: 1.48, h: 0.3, fontSize: 11, bold: true, color: H.white, align: "center" });
-    }
-    s.addNotes("Fees are monthly and inclusive of taxes: no big lump sum, you pay one month at a time. Full-course totals are shown for transparency. The ₹399 admission is paid once: it lets you switch courses, extend anytime, and includes study materials and the Bolo practice app, with stories, grammar and speaking practice and translations in 10 Indian languages.");
-  }
-
-  // =====================================================================
   // 10. CTA
   pres.addSection({ title: "Join" });
   {
     const s = pres.addSlide({ masterName: "LWS Dark", sectionTitle: "Join" });
     s.addImage({ data: logo, x: 0.6, y: 0.5, w: 0.55, h: 0.55 });
     T(s, "Learn With Smile", { x: 1.28, y: 0.5, w: 4, h: 0.55, fontSize: 18, bold: true, color: H.white, valign: "middle" });
-    T(s, "05 · JOIN A BATCH", { x: 0.6, y: 1.45, w: 6, h: 0.35, fontSize: 12, bold: true, color: H.sun, charSpacing: 2 });
+    T(s, "04 · JOIN A BATCH", { x: 0.6, y: 1.45, w: 6, h: 0.35, fontSize: 12, bold: true, color: H.sun, charSpacing: 2 });
     T(s, [{ text: "Chalo, ", options: { color: H.sun } }, { text: "let's speak!", options: { color: H.white } }],
       { x: 0.6, y: 1.8, w: 8, h: 0.95, fontSize: 48, bold: true });
     T(s, "Your seat in a batch of about 6 is three steps away.", { x: 0.6, y: 2.75, w: 7.5, h: 0.45, fontSize: 18, color: "D6EFE5" });
