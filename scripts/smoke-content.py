@@ -170,7 +170,7 @@ c.append((read("course-gdpi-preparation.md") is not None, "no .md twin"))
 c.append(("no admission fee" in (gp or "").lower(), "no-admission-fee line missing"))
 scenario(f"Prospect on golden course page {GDPI}", c)
 gdpi_qs = [q.get("name", "") for blk in blocks for b in walk(blk) if b.get("@type") == "FAQPage" for q in b.get("mainEntity", [])]
-price_qs = ["How much does a GDPI course cost in India?", "Do GDPI course prices include GST?"]
+price_qs = ["How much does an interview preparation course cost in India?", "Do GDPI course prices include GST?"]
 scenario("GDPI price guide: questions visible and in FAQPage JSON-LD", [
     *[(q in gdpi_qs, f"not in FAQPage: {q}") for q in price_qs],
     *[(q in (gp or ""), f"not visible: {q}") for q in price_qs],
@@ -203,7 +203,7 @@ scenario("Old Interview Preparation link lands on the GDPI course", [
     ('rel="canonical" href="https://www.learnwithsmile.app/course-gdpi-preparation"' in old_h, "no canonical to GDPI"),
     ("course-interview-preparation" not in (page("/sitemap.xml") or open(os.path.join(DIST, "sitemap.xml"), encoding="utf-8").read()), "old URL still in the sitemap"),
     ("Interview Preparation" in (page(GDPI) or ""), "GDPI page does not name interview preparation"),
-    ("only have a job interview" in (page(GDPI) or ""), "no FAQ for job-interview visitors"),
+    ("I have a private-company job interview" in (page(GDPI) or ""), "no FAQ for job-interview visitors"),
 ])
 for slug in ["spoken-english", "intermediate-english", "interactive-speaking"]:
     h = page(f"/course-{slug}") or ""
@@ -218,7 +218,7 @@ gc = lj.get("golden_course", {})
 scenario("llms.json carries the golden course separately", [
     (gc.get("fee_inr") == 4999, f"fee {gc.get('fee_inr')}"),
     (gc.get("url") == f"{SITE}{GDPI}", "url"),
-    (gc.get("classes", {}).get("total") == 12, "classes"),
+    (gc.get("classes", {}).get("total") == 13, "classes"),
     ("wa.me" in gc.get("whatsapp_link", ""), "no WhatsApp link"),
     # 3 monthly rooms since Interview Preparation was retired (Dec 2026).
     (len(lj.get("courses", [])) == 3, f"monthly courses changed: {len(lj.get('courses', []))}"),

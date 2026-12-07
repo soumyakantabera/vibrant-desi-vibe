@@ -28,13 +28,13 @@ export function GdpiIntlFee() {
  */
 
 const FACTS = [
-  { big: "1 month", small: "4 weeks · 12 live classes" },
-  { big: "3 + 9", small: "Private 1:1, then group" },
+  { big: "1 month", small: "4 weeks · 13 live classes" },
+  { big: "4 + 9", small: "Private 1:1, then group" },
   { big: `${GDPI.batchMin}–${GDPI.batchMax}`, small: "Learners in a GD batch" },
   { big: "₹0", small: "Admission fee" },
 ] as const;
 
-/** 12 bars: 3 private (gold), 9 group (gradient). */
+/** 13 bars: 4 private (gold), 9 group (gradient). */
 function MonthStrip() {
   return (
     <div className="gold-strip" aria-hidden="true">
@@ -82,7 +82,7 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
       </div>
       <div className="relative flex flex-col p-6 md:p-8">
         <p className="font-display text-xs font-extrabold uppercase tracking-[0.18em] text-[#8a5300]">
-          MBA · Government jobs · Campus and HR rounds
+          Freshers · Job switchers · HR and GD rounds
         </p>
         <h3
           id="gdpi-golden-title"
@@ -91,9 +91,10 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
           GDPI Preparation
         </h3>
         <p className="mt-3 text-ink/85">
-          Week 1 is three private one-to-one classes on your form and your answers. Weeks 2–4 are
-          nine live group classes in a batch of {GDPI.batchMin}–{GDPI.batchMax}: group discussions,
-          WAT, interview rounds and full mock panels.
+          For campus placements, off-campus drives and job switches. Week 1 is four private
+          one-to-one classes on your résumé, your answers and your English. Weeks 2–4 are nine live
+          group classes in a batch of {GDPI.batchMin}–{GDPI.batchMax}: HR and manager rounds, group
+          discussions, written rounds and full mock panels.
         </p>
         <dl className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {FACTS.map((f) => (
@@ -117,7 +118,7 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link to="/course-gdpi-preparation" className="gold-cta">
-            See the 12-class map <Icon name="arrow-right" size={16} />
+            See the 13-class map <Icon name="arrow-right" size={16} />
           </Link>
           <WaButton message={GDPI.waCurriculum} variant="wa" goal={goal}>
             {GDPI.curriculumCta}
@@ -143,8 +144,8 @@ export function GdpiGoldenStrip({ context }: { context?: string }) {
             <FeeText text="GDPI Preparation: 1 month, ₹4,999, no admission fee." />
           </p>
           <p className="mt-1 text-sm text-ink/80">
-            3 private one-to-one classes, then 9 live group classes ({GDPI.batchMin}–{GDPI.batchMax}{" "}
-            learners): GD, WAT, interview rounds and full mock panels.
+            4 private one-to-one classes, then 9 live group classes ({GDPI.batchMin}–{GDPI.batchMax}{" "}
+            learners): HR and manager rounds, GDs, written rounds and full mock panels.
           </p>
         </div>
       </div>

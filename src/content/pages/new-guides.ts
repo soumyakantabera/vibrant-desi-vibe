@@ -460,7 +460,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ],
           [
             "Learn With Smile GDPI & Interview Preparation",
-            "3 private classes, then live mocks in a batch of 6–8, recorded",
+            "4 private classes, then live mocks in a batch of 6–8, recorded",
             "1 month, ₹4,999; we do not place you anywhere",
           ],
         ],

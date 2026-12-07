@@ -180,7 +180,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise your interview answers live: 3 private classes, then a batch of 6–8. 1 month, ₹4,999.",
+      text: "Practise your interview answers live: 4 private classes, then a batch of 6–8. 1 month, ₹4,999.",
       course: "/course-gdpi-preparation",
       label: "GDPI & Interview Preparation",
     },
@@ -212,7 +212,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise panel-style answers live: 3 private classes, then a batch of 6–8. 1 month, ₹4,999.",
+      text: "Practise panel-style answers live: 4 private classes, then a batch of 6–8. 1 month, ₹4,999.",
       course: "/course-gdpi-preparation",
       label: "GDPI & Interview Preparation",
     },

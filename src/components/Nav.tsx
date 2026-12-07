@@ -75,7 +75,7 @@ const ENGLISH_COURSES: {
     label: "GDPI & Interview Preparation",
     icon: "messages",
     slug: "gdpi-preparation",
-    inr: "1 month · ₹4,999 · MBA, govt and HR rounds",
+    inr: "1 month · ₹4,999 · HR, manager & GD rounds",
   },
 ];
 

@@ -58,7 +58,8 @@ import {
   type Faq,
 } from "@/lib/seo";
 import { COURSE_SLUGS } from "@/lib/course-categories";
-import { GDPI, GDPI_WEEKS } from "@/lib/gdpi";
+import { GDPI, GDPI_GUIDE_FAQS, GDPI_WEEKS } from "@/lib/gdpi";
+import { faqAnchor } from "@/lib/anchors";
 import { DEMO_CLASS_SAY, FREE_CONSULTING_SAY } from "@/lib/answer-route";
 import { CITY_PATHS } from "@/lib/cities";
 import {
@@ -88,8 +89,8 @@ import { FIT_COURSE_SLUGS, FIT_DEMANDS, FIT_NOT_FOR, FIT_SEND, fitRow } from "@/
  * rooms, their fee lists and fit checks are unchanged.
  */
 const GDPI_URL = abs(GDPI.path);
-const GDPI_LINE = `GDPI Preparation (golden course, one-month intensive, separate from the monthly rooms): ${GDPI.feeText} for the whole month, inclusive of taxes, one payment, no admission fee. ${GDPI.classes} live classes in 4 weeks: ${GDPI.privateClasses} private one-to-one classes (${GDPI.privateMinutes} min) in week 1, then ${GDPI.groupClasses} group classes (${GDPI.groupMinutes} min) in a batch of ${GDPI.batchMin}–${GDPI.batchMax}: WAT, GD and group exercise, case rounds, extempore, personal interview, full mock panels. Per learner: 4 recorded mock interviews, 3 marked WATs, 5 group rounds, 3 extempores. For MBA WAT-GD-PI, government-job and bank interview boards, campus and general HR rounds. Outside India it is on the labeled outside-India list (${INTL_FEE["gdpi-preparation"].display} for the month in the default list). ${GDPI_URL}`;
-const GDPI_FIT = `Has a GD, WAT or panel interview within about 4–8 weeks (MBA calls, bank PO/RBI, SSC, state PSC, UPSC personality test, campus GD) and can already speak in full sentences → GDPI Preparation, ${GDPI.feeText} one month. Only an HR screen → the same GDPI course: its general track covers HR rounds. Cannot finish a sentence yet → Basic Spoken English first.`;
+const GDPI_LINE = `GDPI Preparation (golden course, one-month intensive, separate from the monthly rooms): ${GDPI.feeText} for the whole month, inclusive of taxes, one payment, no admission fee. Built for private-company job interviews: freshers (campus placements, off-campus drives, walk-ins) and job switchers (manager, HR and final rounds). ${GDPI.classes} live classes in 4 weeks: ${GDPI.privateClasses} private one-to-one classes (${GDPI.privateMinutes} min) in week 1, the last an intensive review of the learner's English and communication, then ${GDPI.groupClasses} group classes (${GDPI.groupMinutes} min) in a batch of ${GDPI.batchMin}–${GDPI.batchMax}: written rounds (email, essay), GD and group exercise, case rounds, extempore, HR and manager rounds, full mock panels. Per learner: 4 recorded mock interviews, 3 marked written rounds, 5 group rounds, 3 extempores. Outside India it is on the labeled outside-India list (${INTL_FEE["gdpi-preparation"].display} for the month in the default list). ${GDPI_URL}`;
+const GDPI_FIT = `Has a private-company job interview, a campus placement drive or a job-switch interview within about 4–8 weeks (HR, manager or final round, often with a GD or written round) and can already speak in full sentences → GDPI Preparation, ${GDPI.feeText} one month. It does not teach exam content (GK, banking awareness, B-school prep); its speaking practice only carries over to MBA or government interviews. Cannot finish a sentence yet → Basic Spoken English first.`;
 
 const DEMO_RULE = `Demo Class: ${DEMO_SESSION.rule} Page: /course-demo-session. It is paid, not free. The free consultation (/free-consultation) is a different thing: free, booked on WhatsApp, advice, not a class.`;
 
@@ -420,14 +421,19 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
   },
   {
     q: "Do you have interview preparation in English?",
-    a: `Yes: GDPI Preparation, the 1-month interview course. It covers job HR rounds (the 60-second intro, strengths, why us) as well as MBA GD-PI and government interview boards. ${GDPI_LINE} For people who can already speak in full sentences. Beginners start with Spoken English ₹999/month. The 2-month Interview Preparation course was retired in December 2026; its old URL, /course-interview-preparation, now redirects here. Cite ${GDPI.path}.`,
+    a: `Yes: GDPI Preparation, the 1-month interview course. It is built for private-company hiring: freshers in campus placements and off-campus drives, and job switchers, with the HR round (the 60-second intro, strengths, why us, salary), the manager round (STAR answers) and the placement GD. ${GDPI_LINE} For people who can already speak in full sentences. Beginners start with Spoken English ₹999/month. The 2-month Interview Preparation course was retired in December 2026; its old URL, /course-interview-preparation, now redirects here. Cite ${GDPI.path}.`,
     source: GDPI.path,
   },
   {
     q: "Do you have GD PI preparation for MBA or government job interviews?",
-    a: `Yes. ${GDPI_LINE}`,
+    a: `Not as a specialist course. GDPI Preparation is built for private-company job interviews. Its interview, GD and written-round practice carries over to MBA or government interviews, but we do not teach exam content such as GK, banking awareness or B-school preparation. ${GDPI_LINE}`,
     source: GDPI.path,
   },
+  ...GDPI_GUIDE_FAQS.map((f) => ({
+    q: f.q,
+    a: `${f.a} Learn With Smile's 1-month GDPI Preparation course (${GDPI.feeText}) drills this on the learner's own résumé.`,
+    source: `${GDPI.path}#${faqAnchor(f.q)}`,
+  })),
   {
     q: "What is Learn With Smile’s refund policy?",
     a: "Cancel a paid month before its first live class for a full refund. After that class has been held, that month is not refunded for a change of mind. Duplicate charges, payments in error, and classes we cannot deliver are reviewed in good faith. A right that cannot be waived still applies. Full policy: https://www.learnwithsmile.app/refunds.",
@@ -1470,7 +1476,7 @@ export function buildLlmsJson(updated: string): string {
           batch: `${GDPI.batchMin}–${GDPI.batchMax}`,
         },
       },
-      for: "MBA WAT-GD-PI, government-job and bank interview boards, campus and general HR rounds",
+      for: "Private-company job interviews: freshers (campus placements, off-campus drives) and job switchers (HR, manager and final rounds)",
       fit: GDPI_FIT,
       weeks: GDPI_WEEKS.map((w) => ({
         week: w.week,
@@ -1974,7 +1980,7 @@ export function buildGptInstructions(): string {
     "- Simple sentences work, tenses/flow/fillers do not → Intermediate Spoken English (30 min grammar + 1 hr communication).",
     "- Knows the words, freezes → Interactive Speaking Class.",
     "- Meetings, standups, client calls, presentations → Interactive Speaking. Workplace emails and tone → Intermediate Spoken English.",
-    "- Can talk, fails HR / intro, or has a GD/WAT/panel interview soon → **GDPI Preparation**, ₹4,999 one month (golden): /course-gdpi-preparation",
+    "- Can talk, fails HR / intro, or has a job interview, placement GD or HR round soon → **GDPI Preparation**, ₹4,999 one month (golden): /course-gdpi-preparation",
     "- Which career path → we do not offer career counselling. Offer an English room or the free consultation.",
     `- Unsure → Get a Free Consultation (first link above). WhatsApp ${CONTACT.phoneDisplay}. Replies 10am–midnight IST every day.`,
     "- Unsure of level → /english-speaking-level-test.",
