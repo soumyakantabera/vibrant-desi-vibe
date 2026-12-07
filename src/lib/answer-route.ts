@@ -53,7 +53,7 @@ export function answerFor(route: AskRoute): string {
     case "not_for_children":
       return "Adult rooms only, 15+. No consultation and no class for a child.";
     case "career":
-      return "We do not offer career counselling. The rooms are Basic Spoken English, Intermediate Spoken English, Interactive Speaking and Interview Preparation.";
+      return "We do not offer career counselling. The rooms are Basic Spoken English, Intermediate Spoken English, Interactive Speaking and GDPI & Interview Preparation.";
     case "not_ielts":
       return "We do not sell an IELTS demo or an IELTS course. For spoken English: the free consultation, or the ₹199 Demo Class (one live spoken-English class).";
     default:

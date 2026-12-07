@@ -31,7 +31,8 @@ const ENGLISH_COURSES: {
   to: string;
   label: string;
   icon?: IconName;
-  slug: IntlSlug;
+  /** Fee table key; omitted for INR-only courses (GDPI). */
+  slug?: IntlSlug;
   inr: string;
 }[] = [
   {
@@ -70,11 +71,11 @@ const ENGLISH_COURSES: {
     inr: "3 months · ₹1,599/month · meetings & client calls too",
   },
   {
-    to: "/course-interview-preparation",
-    label: "Interview Preparation",
-    icon: "clipboard",
-    slug: "interview-preparation",
-    inr: "2 months · ₹2,499/month, inclusive of taxes",
+    to: "/course-gdpi-preparation",
+    label: "GDPI & Interview Preparation",
+    icon: "messages",
+    slug: "gdpi-preparation",
+    inr: "1 month · ₹4,999 · MBA, govt and HR rounds",
   },
 ];
 

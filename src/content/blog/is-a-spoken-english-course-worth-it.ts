@@ -28,10 +28,10 @@ export const body: ArticleBody = [
       "You can name one situation to fix: an HR round, client calls, daily conversation. “Improve my English” gives a teacher nothing to aim at.",
       "You can keep up to two 90-minute live slots a week (afternoon, evening or night IST) for the whole course. Rotating shifts make this hard.",
       "You can practise 15–20 minutes on the days between classes. Classes give about 12 hours a month; most progress happens in between.",
-      "You can stay for the full course: 6 months for Basic, 4 for Intermediate, 3 for Interactive Speaking, 2 for Interview Preparation. You pay monthly, but the plan needs the months.",
+      "You can stay for the full course: 6 months for Basic, 4 for Intermediate, 3 for Interactive Speaking, 1 for GDPI & Interview Preparation. You pay monthly, but the plan needs the months.",
       "You are willing to speak, and get things wrong, in front of about 5 other adults every class.",
       "You accept that nobody gets fluent in 30 days.",
-      "You can fund the whole course: Basic ₹5,994 in total, Intermediate ₹7,996, Interactive Speaking ₹4,797, Interview Preparation ₹4,998, inclusive of taxes.",
+      "You can fund the whole course: Basic ₹5,994 in total, Intermediate ₹7,996, Interactive Speaking ₹4,797, GDPI & Interview Preparation ₹4,999, inclusive of taxes.",
     ],
   },
 

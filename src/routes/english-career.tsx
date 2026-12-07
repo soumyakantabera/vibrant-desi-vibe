@@ -18,6 +18,8 @@ import { CHAT_CTA, DEMO_CTA } from "@/lib/whatsapp";
 import { FeeText, MarketCopy, feeHeadline } from "@/components/FeeText";
 import { INTL_FEE, intlUnit } from "@/lib/intl-fees";
 import { useFxList } from "@/hooks/use-intl-market";
+import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
+import { GDPI } from "@/lib/gdpi";
 
 type CoursePath = `/course-${CourseSlug}`;
 
@@ -47,17 +49,26 @@ export const Route = createFileRoute("/english-career")({
         "@type": "ItemList",
         name: page.title,
         description: page.description,
-        numberOfItems: hubSlugs.length,
-        itemListElement: hubSlugs.map((slug, i) => {
-          const c = COURSES[slug];
-          return {
+        numberOfItems: hubSlugs.length + 1,
+        itemListElement: hubSlugs
+          .map((slug, i) => {
+            const c = COURSES[slug];
+            return {
+              "@type": "ListItem",
+              position: i + 1,
+              url: abs(`/course-${slug}`),
+              name: COURSE_SEO[slug]?.title ?? c.title,
+              description: c.metaDescription,
+            };
+          })
+          .concat({
+            // Golden course: the 1-month GDPI intensive (separate data, src/lib/gdpi.ts).
             "@type": "ListItem",
-            position: i + 1,
-            url: abs(`/course-${slug}`),
-            name: COURSE_SEO[slug]?.title ?? c.title,
-            description: c.metaDescription,
-          };
-        }),
+            position: hubSlugs.length + 1,
+            url: abs(GDPI.path),
+            name: PAGES[GDPI.path].title,
+            description: PAGES[GDPI.path].description,
+          }),
       }),
     });
     return head;
@@ -91,9 +102,10 @@ function Page() {
               <Link to="/course-spoken-english-bengali" className="underline hover:text-sunshine">
                 Bengali to English
               </Link>
-              ), Intermediate Spoken, Interactive Speaking and Interview Preparation. Business
-              English — meetings, calls and emails — is taught inside Interactive Speaking and
-              Intermediate. Interview Preparation is the room when the HR screen is the bottleneck.{" "}
+              ), Intermediate Spoken and Interactive Speaking, plus the 1-month GDPI & Interview
+              Preparation course. Business English — meetings, calls and emails — is taught inside
+              Interactive Speaking and Intermediate. GDPI & Interview Preparation is the room when
+              an HR round, GD or panel is the bottleneck.{" "}
               <FeeText text="From ₹999/month, inclusive of taxes." />
             </p>
             <p className="mt-3 text-sm text-white/90 max-w-2xl">
@@ -111,6 +123,12 @@ function Page() {
                   </span>
                 );
               })}
+              <Link
+                to="/course-gdpi-preparation"
+                className="gold-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1"
+              >
+                ★ GDPI Preparation · ₹4,999 one month
+              </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3" data-cta-location="hero">
@@ -135,8 +153,8 @@ function Page() {
                 headline={feeHeadline("₹999/month", "spoken-english")}
                 subnote={
                   <MarketCopy
-                    inr="₹999–₹2,499/month · inclusive of taxes · Razorpay"
-                    usd={`${intlUnit()} · ${INTL_FEE["spoken-english"].display} to ${INTL_FEE["interview-preparation"].display}`}
+                    inr="₹999–₹1,999/month · inclusive of taxes · Razorpay"
+                    usd={`${intlUnit()} · ${INTL_FEE["spoken-english"].display} to ${INTL_FEE["intermediate-english"].display}`}
                   />
                 }
                 rows={[
@@ -174,8 +192,23 @@ function Page() {
             title={
               <FeeText text="4 Programmes · Small live rooms · From ₹999/month, inclusive of taxes" />
             }
-            subtitle="Basic Spoken, Intermediate Spoken, Interactive, Workplace and Interview Preparation. Pick the outcome, then the fee and duration."
+            subtitle="Basic Spoken, Intermediate Spoken, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and duration."
           />
+          {/* Work & Career is now one course: GDPI & Interview Preparation
+              (the 2-month Interview Preparation course was retired Dec 2026).
+              The old category anchor stays so #work-and-career links land here. */}
+          <div id="work-and-career" className="scroll-mt-28">
+            <section
+              id="golden-course"
+              aria-labelledby="golden-course-title"
+              className="mb-12 scroll-mt-28"
+            >
+              <h2 id="golden-course-title" className="sr-only">
+                Work &amp; Career: GDPI &amp; Interview Preparation
+              </h2>
+              <GdpiGoldenCard goal="gdpi_golden_hub" />
+            </section>
+          </div>
           <div className="space-y-10">
             {COURSE_CATEGORIES.map((group) => (
               <section
@@ -271,7 +304,7 @@ function Page() {
         faqs={PAGES["/english-career"].faqs ?? []}
         eyebrow="Course FAQs"
         title="Choosing Between Our Courses"
-        subtitle="Basic Spoken, Intermediate, Interactive, Workplace or Interview Preparation? Start here."
+        subtitle="Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
         waMessage="Hi, I want a free consultation to choose my spoken English course."
       />
 

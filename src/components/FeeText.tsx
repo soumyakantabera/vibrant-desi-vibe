@@ -10,12 +10,12 @@ import { useFxList } from "@/hooks/use-intl-market";
  */
 function tokens(): { inr: string; usd: string }[] {
   return [
-    { inr: "₹2,499/month", usd: INTL_FEE["interview-preparation"].display },
     { inr: "₹1,999/month", usd: INTL_FEE["intermediate-english"].display },
     { inr: "₹1,599/month", usd: INTL_FEE["interactive-speaking"].display },
     { inr: "₹999/month", usd: INTL_FEE["spoken-english"].display },
     { inr: "₹999/mo", usd: INTL_FEE["spoken-english"].display },
-    { inr: "₹2,499", usd: INTL_FEE["interview-preparation"].big },
+    // GDPI Preparation: one fee for the whole month.
+    { inr: "₹4,999", usd: INTL_FEE["gdpi-preparation"].big },
     { inr: "₹1,999", usd: INTL_FEE["intermediate-english"].big },
     { inr: "₹1,599", usd: INTL_FEE["interactive-speaking"].big },
     { inr: "₹999", usd: INTL_FEE["spoken-english"].big },

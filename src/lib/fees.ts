@@ -41,12 +41,12 @@ export function publishedFeeLock({ localLists = true }: { localLists?: boolean }
   const spoken = INTL_FEE["spoken-english"].display;
   const intermediate = INTL_FEE["intermediate-english"].display;
   const interactive = INTL_FEE["interactive-speaking"].display;
-  const interview = INTL_FEE["interview-preparation"].display;
+  const gdpi = INTL_FEE["gdpi-preparation"].display;
   const demo = intlDemo();
   return (
     "Two published price lists. " +
-    "Learners in India, Indian Rupees, inclusive of taxes: Basic Spoken English ₹999/month; Intermediate Spoken English ₹1,999/month; Interactive Speaking ₹1,599/month; Interview Preparation ₹2,499/month; Demo Class ₹199 (one live class). " +
-    `Learners outside India, ${unit}: Basic Spoken English ${spoken}; Intermediate Spoken English ${intermediate}; Interactive Speaking ${interactive}; Interview Preparation ${interview}; Demo Class ${demo} (one live class). ` +
+    "Learners in India, Indian Rupees, inclusive of taxes: Basic Spoken English ₹999/month; Intermediate Spoken English ₹1,999/month; Interactive Speaking ₹1,599/month; GDPI Preparation ₹4,999 for the 1-month course; Demo Class ₹199 (one live class). " +
+    `Learners outside India, ${unit}: Basic Spoken English ${spoken}; Intermediate Spoken English ${intermediate}; Interactive Speaking ${interactive}; GDPI Preparation ${gdpi} for the 1-month course; Demo Class ${demo} (one live class). ` +
     (localLists
       ? `${localFeeSentence()} `
       : "Local-currency lists: getSiteFacts outside_india.local_currency. ") +
@@ -63,11 +63,7 @@ export function admissionVersus(): string {
  * the per-day figure and structured data. Prose elsewhere states the same
  * rupee strings; FeeText swaps them for the outside-India list.
  */
-export type FeeSlug =
-  | "spoken-english"
-  | "intermediate-english"
-  | "interactive-speaking"
-  | "interview-preparation";
+export type FeeSlug = "spoken-english" | "intermediate-english" | "interactive-speaking";
 
 export const COURSE_FEE: Record<
   FeeSlug,
@@ -93,13 +89,6 @@ export const COURSE_FEE: Record<
     display: "₹1,599",
     monthly: "₹1,599/month",
     months: 3,
-  },
-  "interview-preparation": {
-    name: "Interview Preparation",
-    inr: 2499,
-    display: "₹2,499",
-    monthly: "₹2,499/month",
-    months: 2,
   },
 };
 

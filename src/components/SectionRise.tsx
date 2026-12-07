@@ -32,7 +32,14 @@ export function SectionRise() {
     );
 
     const arm = (el: HTMLElement) => {
-      if (el.dataset.rise) return;
+      if (el.dataset.rise === "in") return;
+      // Hidden by an earlier run of this effect (React StrictMode runs it
+      // twice in dev; a route change re-runs it): that run's observer is gone,
+      // so watch it again or it stays invisible for good.
+      if (el.dataset.rise === "out") {
+        io.observe(el);
+        return;
+      }
       // A section inside a section rises with its parent.
       if (el.parentElement?.closest("[data-rise]")) return;
       if (el.getBoundingClientRect().top < window.innerHeight) return;

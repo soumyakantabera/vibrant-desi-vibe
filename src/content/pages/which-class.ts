@@ -7,7 +7,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** If you cannot hold a conversation yet, start with [Spoken English](/course-spoken-english) (6 months, ₹999/mo, inclusive of taxes). If basic sentences work but tenses, flow and fillers do not, take [Intermediate Spoken English](/course-intermediate-english) (4 months, ₹1,999/mo). If you know the words but freeze, take [Interactive Speaking](/course-interactive-speaking) (3 months, ₹1,599/mo). Meetings and calls are practised in the same room; work emails are in [Intermediate](/course-intermediate-english). If you can talk and still fail the HR screen, take [Interview Preparation](/course-interview-preparation) (2 months, ₹2,499/mo). Sit an exam course only if a form asks for the exam.",
+    text: "**Short answer.** If you cannot hold a conversation yet, start with [Spoken English](/course-spoken-english) (6 months, ₹999/mo, inclusive of taxes). If basic sentences work but tenses, flow and fillers do not, take [Intermediate Spoken English](/course-intermediate-english) (4 months, ₹1,999/mo). If you know the words but freeze, take [Interactive Speaking](/course-interactive-speaking) (3 months, ₹1,599/mo). Meetings and calls are practised in the same room; work emails are in [Intermediate](/course-intermediate-english). If you can talk and still fail the HR screen, take [GDPI & Interview Preparation](/course-gdpi-preparation) (2 months, ₹2,499/mo). Sit an exam course only if a form asks for the exam.",
   },
   {
     t: "p",
@@ -47,9 +47,9 @@ export const body: ArticleBody = [
       ],
       [
         "HR screens, tell-me-about-yourself, STAR",
-        "Interview Preparation",
-        "2 months · ₹2,499/mo",
-        "60-second intro, live mocks, salary line",
+        "GDPI & Interview Preparation",
+        "1 month · ₹4,999",
+        "60-second intro, HR and panel rounds, 4 recorded mocks",
       ],
     ],
   },
@@ -79,7 +79,7 @@ export const body: ArticleBody = [
       "Do not buy IELTS because a cousin went abroad. Sit it with the test board when a **form** asks: we do not sell that paper.",
       "Do not buy 1:1 chat apps if you cannot form a sentence yet. There is nothing to practise.",
       "Do not buy a 30-day fluency pack. Everyday talk is about 6 months live.",
-      "Interview Preparation is for people who already speak and now fail the job conversation: 2 months, ₹2,499/mo. Sneha’s story is that lane. If you cannot form a sentence yet, start with Spoken English.",
+      "GDPI & Interview Preparation is for people who already speak and now fail the job conversation: 1 month, ₹4,999. Sneha’s story is that lane. If you cannot form a sentence yet, start with Spoken English.",
     ],
   },
 
@@ -98,7 +98,7 @@ export const body: ArticleBody = [
     items: [
       "**You describe the problem.** Shop, freeze, standup, HR screen, career change, visa form.",
       "**We name the bottleneck.** One sentence. Not three rooms.",
-      "**You leave with one recommendation** (Basic Spoken, Intermediate, Interactive, Workplace, Interview Preparation, sit IELTS with the test board, or stay free) plus fee, duration and IST slot in writing.",
+      "**You leave with one recommendation** (Basic Spoken, Intermediate, Interactive, GDPI & Interview Preparation, sit IELTS with the test board, or stay free) plus fee, duration and IST slot in writing.",
       "**Every question you brought gets an answer.** Fees, GST, recordings, certificate, kids, refunds. If we cannot answer it, we say so.",
     ],
   },
@@ -136,7 +136,7 @@ export const body: ArticleBody = [
 
   {
     t: "cta",
-    text: "Unsure? Get a free consultation. We diagnose the bottleneck and place you in one room (Basic Spoken, Intermediate, Interactive, Workplace or Interview Preparation), not all of them.",
+    text: "Unsure? Get a free consultation. We diagnose the bottleneck and place you in one room (Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation), not all of them.",
     course: "/free-consultation",
     label: "Get Free Consultation",
   },

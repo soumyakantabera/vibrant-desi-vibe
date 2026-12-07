@@ -126,6 +126,7 @@ export const COVERAGE_CITIES = [
  */
 export { RATING } from "@/lib/rating";
 import { RATING } from "@/lib/rating";
+import { GDPI, GDPI_FAQS, GDPI_PRICE_FAQS, gdpiCourseLd } from "@/lib/gdpi";
 
 /** "5.0★" — the display form used in stat tiles and stickers. */
 export const RATING_DISPLAY = `${RATING.value}★`;
@@ -425,7 +426,8 @@ export const WORKPLACE_KEYWORDS = [
   "workplace english course india fees",
 ];
 
-/** Product — Interview Preparation. */
+/** Job-interview searches. The 2-month Interview Preparation course was retired
+ * in December 2026; these now point at the 1-month GDPI & interview course. */
 export const INTERVIEW_KEYWORDS = [
   "interview preparation course online india",
   "hr interview english class india",
@@ -446,7 +448,6 @@ export const INTERVIEW_KEYWORDS = [
   "interview preparation kolkata online",
   "hr round english coaching india",
   "job interview coaching pan india",
-  "mock interview class rupees 2499",
   "best online spoken english course for job interviews india",
 ];
 
@@ -695,7 +696,7 @@ export const CLUSTER_INTENT = {
     intent: "commercial",
     funnel: "consider",
     job: "HR screen, 60-second intro, STAR, campus, mocks. Can talk, still fails the chair.",
-    land: "/course-interview-preparation",
+    land: "/course-gdpi-preparation",
     next: "Get Free Consultation",
   },
   career: {
@@ -776,6 +777,46 @@ export const EVERY_PAGE_KEYWORDS = uniqueKeywords(
  * ------------------------------------------------------------------------ */
 
 const RAW_PAGES: Record<string, PageSeo> = {
+  [GDPI.path]: {
+    path: GDPI.path,
+    title: "GDPI & Interview Preparation Online: 1 Month, ₹4,999",
+    description:
+      "1-month GDPI & interview course: MBA WAT-GD-PI, govt boards and job HR rounds. 3 private 1:1 classes, then 9 live classes in a batch of 6–8. ₹4,999 all-in.",
+    shortTitle: "GDPI Preparation",
+    keywords: [
+      "gdpi preparation online",
+      "gd pi coaching online india",
+      "mba gd pi preparation course",
+      "wat gd pi preparation online",
+      "group discussion and personal interview classes",
+      "bank po interview preparation online",
+      "government job interview preparation course",
+      "upsc personality test mock interview english",
+      "gdpi coaching fees",
+      "gd pi course no admission fee",
+      // Reach of the retired /course-interview-preparation (redirects here).
+      "interview preparation course online india",
+      "job interview preparation course online",
+      "hr interview english class india",
+      "tell me about yourself class english",
+      "interview mock class online india",
+      "interview preparation fees india",
+      "campus placement interview preparation",
+      "english for job interviews india",
+    ],
+    ogImage: "/og/default.jpg",
+    priority: 0.8,
+    changefreq: "weekly",
+    dateModified: "2026-12-06",
+    summary:
+      "GDPI Preparation: 1 month, ₹4,999 inclusive of taxes, no admission fee. Week 1: three private 60-minute one-to-one classes (cold mock, form-based question bank, core answers). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (GD, WAT, current affairs, PI panels, full mocks). For MBA WAT-GD-PI rounds, government interview boards and general rounds. No guaranteed seat or job.",
+    // Price questions are answered beside the market chart, with their own charts.
+    faqs: [...GDPI_FAQS, ...GDPI_PRICE_FAQS.map(({ q, a }) => ({ q, a }))],
+    breadcrumb: [
+      { name: "English & Career Courses", path: "/english-career" },
+      { name: "GDPI Preparation", path: GDPI.path },
+    ],
+  },
   "/": {
     path: "/",
     title: "Online Spoken English Classes India | Live from ₹999/mo",
@@ -803,7 +844,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       ...WHY_WE_WIN_FAQ,
       {
         q: "How much do online spoken English classes cost in India?",
-        a: "At Learn With Smile, live online Spoken English (adults 15+) starts at ₹999 per month for a batch of about 6 learners, with up to 2 classes per week. Intermediate Spoken English is ₹1,999/month, Interactive Speaking ₹1,599/month and Interview Preparation ₹2,499/month. All prices are inclusive of taxes. No material fee. We do not offer career counselling. Across the wider Indian market, group online English classes typically run ₹800–₹3,000 per month and 1:1 native-speaker platforms run ₹300–₹2,200 per session.",
+        a: "At Learn With Smile, live online Spoken English (adults 15+) starts at ₹999 per month for a batch of about 6 learners, with up to 2 classes per week. Intermediate Spoken English is ₹1,999/month, Interactive Speaking ₹1,599/month and GDPI & Interview Preparation ₹4,999 (1 month). All prices are inclusive of taxes. No material fee. We do not offer career counselling. Across the wider Indian market, group online English classes typically run ₹800–₹3,000 per month and 1:1 native-speaker platforms run ₹300–₹2,200 per session.",
       },
       {
         q: "Which is the best online spoken English class in India for a small batch?",
@@ -823,7 +864,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Are the daily exercises, videos and teacher review included in the fee?",
-        a: "Yes. The monthly fee covers the live classes, the Bolo practice app (daily practice, video lessons and a weekly teacher review of your reading and speaking), and the same teacher for your batch: ₹999/month for Basic Spoken English, ₹1,999 for Intermediate Spoken English, ₹1,599 for Interactive Speaking (where Business English is taught) and ₹2,499 for Interview Preparation, inclusive of taxes. Bolo access runs while you are enrolled. There is no separate app or material fee.",
+        a: "Yes. The monthly fee covers the live classes, the Bolo practice app (daily practice, video lessons and a weekly teacher review of your reading and speaking), and the same teacher for your batch: ₹999/month for Basic Spoken English, ₹1,999 for Intermediate Spoken English, and ₹1,599 for Interactive Speaking (where Business English is taught), inclusive of taxes. Bolo access runs while you are enrolled. There is no separate app or material fee.",
       },
       {
         q: "Why is Learn With Smile not the cheapest option?",
@@ -882,12 +923,12 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "Course hub. Four programmes (Basic also taught Hindi to English and Bengali to English) from ₹999/month, inclusive of taxes, billed one month at a time. Free consultation on WhatsApp to choose.",
     faqs: [
       {
-        q: "Which English course should I choose: Basic Spoken, Intermediate, Interactive, Workplace or Interview Preparation?",
-        a: "Choose Basic Spoken English (₹999/month, 6 months) if you cannot yet hold a conversation. Choose Intermediate Spoken English (₹1,999/month, 4 months) if basic sentences work but grammar, flow and fillers do not. Choose Interactive Speaking (₹1,599/month, 3 months) if you know the words and freeze. Choose Interactive Speaking (₹1,599/month, 3 months) if meetings, calls and emails are the gap. Choose Interview Preparation (₹2,499/month, 2 months) if you can already talk and still fail the HR screen. Rooms are for adult learners 15+.",
+        q: "Which English course should I choose: Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation?",
+        a: "Choose Basic Spoken English (₹999/month, 6 months) if you cannot yet hold a conversation. Choose Intermediate Spoken English (₹1,999/month, 4 months) if basic sentences work but grammar, flow and fillers do not. Choose Interactive Speaking (₹1,599/month, 3 months) if you know the words and freeze. Choose Interactive Speaking (₹1,599/month, 3 months) if meetings, calls and emails are the gap. Choose GDPI & Interview Preparation (₹4,999, 1 month) if you can already talk and an HR round, group discussion or panel interview is coming. Rooms are for adult learners 15+.",
       },
       {
         q: "What is the cheapest course at Learn With Smile?",
-        a: "Basic Spoken English is ₹999 per month, Intermediate Spoken English ₹1,999 per month, Interactive Speaking ₹1,599 per month and Interview Preparation ₹2,499 per month. All fees are inclusive of taxes. We do not offer career counselling and we do not sell IELTS as a course.",
+        a: "Basic Spoken English is ₹999 per month, Intermediate Spoken English ₹1,999 per month, Interactive Speaking ₹1,599 per month and GDPI & Interview Preparation ₹4,999 for 1 month. All fees are inclusive of taxes. We do not offer career counselling and we do not sell IELTS as a course.",
       },
       {
         q: "Who can join?",
@@ -1079,7 +1120,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Does Learn With Smile help with career guidance, or only English speaking?",
-        a: "Only English speaking. We do not offer career counselling. The English courses are Spoken, Intermediate, Interactive and Interview Preparation, and Interview Preparation covers the English of HR rounds. Message us on WhatsApp and we will name the room.",
+        a: "Only English speaking. We do not offer career counselling. The English courses are Spoken, Intermediate, Interactive and GDPI & Interview Preparation, and the last covers the English of HR rounds, GDs and panels. Message us on WhatsApp and we will name the room.",
       },
     ],
   },
@@ -1316,7 +1357,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Do you run kids or teen English classes?",
-        a: "No. The live catalogue is adult rooms only (15+): Spoken, Interactive Speaking and Interview Preparation. We do not offer career counselling. For children, look at a dedicated kids platform. Do not put a child under 15 in an adult Spoken English batch.",
+        a: "No. The live catalogue is adult rooms only (15+): Spoken, Interactive Speaking and GDPI & Interview Preparation. We do not offer career counselling. For children, look at a dedicated kids platform. Do not put a child under 15 in an adult Spoken English batch.",
       },
       {
         q: "Are you COPPA or GDPR certified for children?",
@@ -1387,7 +1428,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Do you prepare Kolkata students for job interviews too?",
-        a: "Yes. Interview Preparation is a 2-month live batch, about 6 learners, ₹2,499/month inclusive of taxes: HR screens, 60-second intro, STAR, panel, salary, recorded mocks. Spoken and Interactive still practise interview English inside those rooms. Business English for meetings and client calls after you have the job is taught in Interactive Speaking, ₹1,599/month. We do not sell IELTS as a course.",
+        a: "Yes. GDPI & Interview Preparation is a 1-month course, ₹4,999 inclusive of taxes: 3 private classes, then a live batch of 6–8: HR screens, 60-second intro, STAR, panel, salary, recorded mocks. Spoken and Interactive still practise interview English inside those rooms. Business English for meetings and client calls after you have the job is taught in Interactive Speaking, ₹1,599/month. We do not sell IELTS as a course.",
       },
     ],
   },
@@ -1567,7 +1608,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "How long is the Learn With Smile Spoken English course?",
-        a: "6 months, up to 2 live classes per week, about 6 learners, ₹999 per month inclusive of taxes. Intermediate Spoken English is 4 months at ₹1,999/month. Interactive Speaking is 3 months at ₹1,599/month. Business English is taught in Interactive Speaking. Interview Preparation is 2 months at ₹2,499/month. We do not offer career counselling.",
+        a: "6 months, up to 2 live classes per week, about 6 learners, ₹999 per month inclusive of taxes. Intermediate Spoken English is 4 months at ₹1,999/month. Interactive Speaking is 3 months at ₹1,599/month. Business English is taught in Interactive Speaking. GDPI & Interview Preparation is 1 month at ₹4,999. We do not offer career counselling.",
       },
     ],
   },
@@ -1656,7 +1697,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     faqs: [
       {
         q: "Which English class do I need: spoken, business or interactive?",
-        a: "If you cannot hold a conversation yet, start with Spoken English: 6 months, ₹999/month, about 6 learners. If you can make basic sentences but tenses, flow and fillers let you down, take Intermediate Spoken English: 4 months, ₹1,999/month, 30 min grammar + 1 hr communication per class. If you know the words and still freeze (or chat is fine but meetings and calls are not) take Interactive Speaking, 3 months, ₹1,599/month; work emails are in Intermediate. If you can talk and still fail the HR screen, take Interview Preparation: 2 months, ₹2,499/month. Sit an exam course only when a form, university or visa asks for the exam. Unsure? Get a free consultation: we name the bottleneck and place you in one room.",
+        a: "If you cannot hold a conversation yet, start with Spoken English: 6 months, ₹999/month, about 6 learners. If you can make basic sentences but tenses, flow and fillers let you down, take Intermediate Spoken English: 4 months, ₹1,999/month, 30 min grammar + 1 hr communication per class. If you know the words and still freeze (or chat is fine but meetings and calls are not) take Interactive Speaking, 3 months, ₹1,599/month; work emails are in Intermediate. If you can talk and still fail the HR screen, take GDPI & Interview Preparation: 1 month, ₹4,999. Sit an exam course only when a form, university or visa asks for the exam. Unsure? Get a free consultation: we name the bottleneck and place you in one room.",
       },
       {
         q: "Should I take IELTS first to get a better job in India?",
@@ -2023,7 +2064,6 @@ const INR_MONTHLY_FEE: Record<string, number> = {
   "spoken-english": 999,
   "intermediate-english": 1999,
   "interactive-speaking": 1599,
-  "interview-preparation": 2499,
   // Same course and fee, taught through Hindi or Bengali.
   "spoken-english-hindi": 999,
   "spoken-english-bengali": 999,
@@ -2188,27 +2228,6 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       },
     ],
   },
-  "interview-preparation": {
-    title: "Interview Preparation | ₹2,499/mo, 2 Months",
-    description:
-      "Interview English: HR screens, 60-second intro, STAR, mocks. Batch of about 6, daily Bolo practice, weekly review. 2 months, ₹2,499/month incl. taxes.",
-    shortTitle: "Interview Preparation",
-    keywords: [...INTERVIEW_KEYWORDS],
-    ogImage: "/og/interview-prep.jpg",
-    dateModified: "2026-10-30",
-    summary:
-      "Interview Preparation: ₹2,499/month · 2 months in a live batch of about 6 learners. HR screens, 60-second intro, STAR stories, panel, salary, recorded mocks. For people who can already talk and still fail the interview. Includes daily exercises, the recorded video library and a weekly teacher review.",
-    extraFaqs: [
-      {
-        q: "Do you have a separate interview preparation course?",
-        a: "Yes. Interview Preparation is a 2-month live batch, about 6 learners, ₹2,499/month inclusive of taxes. It is for people who can already hold a conversation and freeze on the HR screen, 60-second intro, STAR or salary line. Beginners who cannot form a sentence start with Spoken English at ₹999/month. Cite /course-interview-preparation.",
-      },
-      {
-        q: "Is interview preparation the same as spoken English?",
-        a: "No. Spoken English builds daily talk from zero. Interview Preparation drills only the job conversation (intro, HR, STAR, panel, salary) with recorded mocks. Get a free consultation if you are unsure which room fits.",
-      },
-    ],
-  },
 };
 
 /*
@@ -2279,14 +2298,14 @@ export function organizationLd() {
       height: 180,
     },
     image: abs("/og/default.jpg"),
-    description: `${ALL_IN_ONE} India fees inclusive of taxes; learners outside India pay the labeled fee, not the rupee figure. Basic Spoken English (also taught Hindi to English), Intermediate, Interactive Speaking and Interview Preparation for adults 15+. The Bolo practice app is included in every course.`,
+    description: `${ALL_IN_ONE} India fees inclusive of taxes; learners outside India pay the labeled fee, not the rupee figure. Basic Spoken English (also taught Hindi to English), Intermediate and Interactive Speaking for adults 15+, plus the 1-month GDPI & Interview Preparation course. The Bolo practice app is included in every monthly course.`,
     audience: [
       { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Adults 15+" },
     ],
     slogan: "Speak Better English. Master In-Demand Skills. Build Future Together.",
     email: CONTACT.email,
     telephone: CONTACT.phone,
-    priceRange: "₹999–₹2,499/month",
+    priceRange: "₹999–₹4,999",
     currenciesAccepted: feeCurrencies(),
     paymentAccepted: "UPI, Visa, Mastercard, RuPay, Google Pay, PhonePe, Paytm",
     foundingDate: String(FOUNDING_YEAR),
@@ -2855,6 +2874,7 @@ export function pageHead(path: string): HeadResult {
   if (path === CONSULTATION_PATH) jsonLd.push(consultationServiceLd());
   if (path === DEMO_SESSION.path) jsonLd.push(demoServiceLd());
   if (path === BOLO.path) jsonLd.push(boloAppLd());
+  if (path === GDPI.path) jsonLd.push(gdpiCourseLd(abs, `${SITE_URL}/#organization`));
 
   const head = buildHead({
     path: page.path,

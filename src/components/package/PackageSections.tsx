@@ -824,7 +824,6 @@ const VIDEO_TABS: ("All" | VideoCourse)[] = [
   "Spoken English",
   "Intermediate",
   "Interactive Speaking",
-  "Interview Prep",
 ];
 const CAT_TONE: Tone[] = ["amber", "blue", "teal", "plum", "green", "terra"];
 /** The card colours as hex, for small fills inside the white cartoon props. */
@@ -1131,12 +1130,7 @@ export function MarketCompare() {
 
 /* --------------------------------------------------------------- pricing */
 
-const PLAN_ORDER: FeeSlug[] = [
-  "spoken-english",
-  "intermediate-english",
-  "interactive-speaking",
-  "interview-preparation",
-];
+const PLAN_ORDER: FeeSlug[] = ["spoken-english", "intermediate-english", "interactive-speaking"];
 
 type PlanCopy = {
   /** Step on the ladder — the card's headline tag. */
@@ -1197,19 +1191,6 @@ const PLAN_COPY: Record<FeeSlug, PlanCopy> = {
     path: "/course-interactive-speaking",
     tone: "teal",
   },
-  "interview-preparation": {
-    tag: "Get hired",
-    icon: "clipboard",
-    image: IMG.interview,
-    for: "You can talk: the interview is the gap.",
-    highlights: [
-      "60-second intro, HR and STAR answers",
-      "Panel and salary rounds, rehearsed live",
-      "Recorded mock interviews with feedback",
-    ],
-    path: "/course-interview-preparation",
-    tone: "plum",
-  },
 };
 
 const PLAN_INCLUDES: { tone: Tone; icon: IconName; text: string; short: string }[] = [
@@ -1244,7 +1225,7 @@ export function PricingGrid({ showOffer = true }: { showOffer?: boolean }) {
           {LAUNCH_OFFER.short} on every course · enrol by 30 Nov
         </p>
       )}
-      <VizIn id="all-courses" className="phone-swipe grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <VizIn id="all-courses" className="phone-swipe grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PLAN_ORDER.map((slug, i) => {
           const fee = COURSE_FEE[slug];
           const copy = PLAN_COPY[slug];
@@ -1263,7 +1244,7 @@ export function PricingGrid({ showOffer = true }: { showOffer?: boolean }) {
                   src={copy.image}
                   alt=""
                   fill
-                  sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 84vw"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 84vw"
                   className="!absolute inset-0 -z-10 opacity-25 mix-blend-luminosity transition duration-500 group-hover:opacity-35"
                 />
                 {/* Keeps the white title and duration readable over bright
@@ -1354,7 +1335,7 @@ export function PricingGrid({ showOffer = true }: { showOffer?: boolean }) {
       </VizIn>
       <SwipeHint label="Swipe to compare courses" />
 
-      {/* What every course includes — said once, not four times. */}
+      {/* What every course includes — said once, not three times. */}
       <div className="mt-6 rounded-3xl border border-border bg-white p-5 md:p-6">
         <p className="text-center font-display text-sm font-extrabold uppercase tracking-[0.14em] text-ink/70">
           Every course includes, in the one monthly fee

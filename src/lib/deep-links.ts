@@ -17,7 +17,6 @@ export const DEEP_LINK_COURSES = [
   "spoken-english-bengali",
   "intermediate-english",
   "interactive-speaking",
-  "interview-preparation",
 ] as const;
 
 export type DeepLink = {

@@ -69,7 +69,7 @@ const COURSE_NAME: Record<BoloLevel, string> = {
   intermediate: "Intermediate Spoken English",
   interactive: "Interactive Speaking",
   business: "Business English",
-  interview: "Interview Preparation",
+  interview: "Interview practice",
 };
 
 function Visuals({ level }: { level: BoloLevel }) {

@@ -19,6 +19,7 @@ import { PaymentTrust } from "@/components/PaymentTrust";
 import { CourseLadder } from "@/components/CourseVisuals";
 import { BoloSection } from "@/components/bolo/BoloSections";
 import { WhyDifferent } from "@/components/WhyDifferent";
+import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
 import { IMG, imageSources } from "@/lib/images";
 import { RATING, RATING_DISPLAY, pageHead, PAGES } from "@/lib/seo";
 import { COURSES } from "@/lib/courses";
@@ -256,9 +257,14 @@ function Home() {
             <SectionHeader
               eyebrow={<MarketCopy inr="What we teach · from ₹999/month" usd="What we teach" />}
               title="Choose the Goal You Need Now"
-              subtitle="Four live courses for adults 15+, about 6 learners a batch, billed one month at a time — inclusive of taxes. Basic Spoken English is also taught Hindi to English and Bengali to English."
+              subtitle="Three live courses for adults 15+, about 6 learners a batch, billed one month at a time — inclusive of taxes, plus the 1-month GDPI & interview course. Basic Spoken English is also taught Hindi to English and Bengali to English."
             />
             <PricingGrid />
+            {/* Golden course: the 1-month GDPI intensive, kept apart from the
+                monthly rooms above (own data in src/lib/gdpi.ts). */}
+            <div className="mt-10 md:mt-14" id="golden-course">
+              <GdpiGoldenCard goal="gdpi_golden_home" />
+            </div>
             <ConsultStrip />
             <div className="mt-6 text-center">
               <DemoButton />

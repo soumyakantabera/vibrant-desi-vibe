@@ -45,8 +45,8 @@ export const body: ArticleBody = [
       ],
       [
         "You are interviewing for a new role this month",
-        "Interview Preparation, 2 months",
-        "₹2,499/month",
+        "GDPI & Interview Preparation, 1 month",
+        "₹4,999",
       ],
       [
         "You cannot yet hold a simple conversation in English",

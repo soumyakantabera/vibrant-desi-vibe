@@ -379,12 +379,13 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "Spoken English for freshers in India",
     h1Accent: "The 60-second chair",
     standfirst:
-      "Campus intro, HR screen, tell-me-about-yourself. Spoken English from ₹999/month if you cannot chat yet; Interview Preparation ₹2,499/month if you can chat but freeze in HR. Inclusive of taxes. No placement promise.",
+      "Campus intro, HR screen, tell-me-about-yourself. Spoken English from ₹999/month if you cannot chat yet; GDPI & Interview Preparation ₹4,999 (1 month) if you can chat but freeze in HR. Inclusive of taxes. No placement promise.",
     shortAnswer:
-      "If you cannot hold a two-minute conversation, take Spoken English first. If you can chat and still freeze in HR rounds, take Interview Preparation (2 months). If the freeze is everywhere, not just interviews, Interactive Speaking. IELTS is for forms, not most Indian campus drives, and we do not sell it.",
+      "If you cannot hold a two-minute conversation, take Spoken English first. If you can chat and still freeze in HR rounds, take GDPI & Interview Preparation (1 month). If the freeze is everywhere, not just interviews, Interactive Speaking. IELTS is for forms, not most Indian campus drives, and we do not sell it.",
     image: IMG.interview,
     alt: "Fresher practising a job interview in English on a video call",
-    waMessage: "Hi, I am a fresher and I want a free consultation for Interview Preparation.",
+    waMessage:
+      "Hi, I am a fresher and I want a free consultation for GDPI & Interview Preparation.",
     ctaTitle: "Practise the chair before the drive",
     ctaBody: "We will not promise a job. We will put you on the mic in a batch of around 6.",
     faqTitle: "Freshers: questions",
@@ -405,8 +406,8 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ],
           [
             "You can chat, HR screens still collapse",
-            "Interview Preparation, 2 months",
-            "₹2,499/month",
+            "GDPI & Interview Preparation, 1 month",
+            "₹4,999",
           ],
         ],
       },
@@ -458,9 +459,9 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
             "Accepts weak answers; no sense of how you come across",
           ],
           [
-            "Learn With Smile Interview Preparation",
-            "Live mocks in a batch of about 6, recorded, same teacher",
-            "2 months, ₹2,499/month; we do not place you anywhere",
+            "Learn With Smile GDPI & Interview Preparation",
+            "3 private classes, then live mocks in a batch of 6–8, recorded",
+            "1 month, ₹4,999; we do not place you anywhere",
           ],
         ],
       },
@@ -491,7 +492,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "cta",
-        text: "Freshers sit in one room (Spoken, Interview Preparation or Interactive), not three. Message us.",
+        text: "Freshers sit in one room (Spoken, GDPI & Interview Preparation or Interactive), not three. Message us.",
         course: "/free-consultation",
         label: "Get Free Consultation",
       },
@@ -654,7 +655,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           "One month at a time. Never several months upfront.",
           "No auto-debit, no UPI mandate, no loans, no EMI.",
           "Paid through Razorpay: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard, RuPay.",
-          "Fees are inclusive of taxes: Basic Spoken English ₹999/month, Intermediate ₹1,999/month, Interactive Speaking ₹1,599/month, Interview Preparation ₹2,499/month.",
+          "Fees are inclusive of taxes: Basic Spoken English ₹999/month, Intermediate ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (1 month).",
         ],
       },
       { t: "h2", text: "How refunds work" },
@@ -720,7 +721,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Step 4: Pay the first month" },
       {
         t: "p",
-        text: "You get a Razorpay link on WhatsApp: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard or RuPay. One month at a time, inclusive of taxes: Basic Spoken English ₹999/month, Intermediate ₹1,999, Interactive Speaking ₹1,599, Interview Preparation ₹2,499. No auto-debit, no loans. Cancel before the month's first class for a full refund ([refunds](/refunds)).",
+        text: "You get a Razorpay link on WhatsApp: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard or RuPay. One month at a time, inclusive of taxes: Basic Spoken English ₹999/month, Intermediate ₹1,999, Interactive Speaking ₹1,599 a month; GDPI & Interview Preparation ₹4,999 for its one month. No auto-debit, no loans. Cancel before the month's first class for a full refund ([refunds](/refunds)).",
       },
       { t: "h2", text: "After you join" },
       {
@@ -1070,7 +1071,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "p",
-        text: "Spoken English, Interactive, Workplace and Interview Preparation fees sit on the [India fees guide](/english-class-fees-india). Do not buy IELTS coaching to “get a better job in India” if no form asked for a band.",
+        text: "Spoken English, Interactive and GDPI & Interview Preparation fees sit on the [India fees guide](/english-class-fees-india). Do not buy IELTS coaching to “get a better job in India” if no form asked for a band.",
       },
       { t: "h2", text: "What is not included anywhere honest" },
       {

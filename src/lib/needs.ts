@@ -88,7 +88,7 @@ export const NEEDS: Record<NeedKey, Need> = {
     standfirst:
       "IT services and global capability centres check English early: in a communication round and in how you explain your own project. Then you use it every day in standups.",
     shortAnswer:
-      "Freshers in IT and GCC drives usually face a communication assessment (often first or alongside aptitude) and an HR round where you explain your work in English. On the job it is standups, demos and client calls. Interactive Speaking (₹1,599/month, 3 months) practises exactly that; Interview Preparation (₹2,499/month, 2 months) is for the interview itself.",
+      "Freshers in IT and GCC drives usually face a communication assessment (often first or alongside aptitude) and an HR round where you explain your work in English. On the job it is standups, demos and client calls. Interactive Speaking (₹1,599/month, 3 months) practises exactly that; GDPI & Interview Preparation (₹4,999, 1 month) is for the interview itself.",
     course: { path: "/course-interactive-speaking", name: "Interactive Speaking" },
     keywords: [
       "english for software engineers india",
@@ -99,7 +99,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       "english for it professionals online class",
     ],
     summary:
-      "Guide: English for software engineers and IT/GCC freshers in India. Communication assessments appear early in campus and lateral drives (some employers add Versant after aptitude), HR rounds ask you to explain your project in English, and the job runs on standups and client calls. Learn With Smile: Interactive Speaking ₹1,599/month (3 months), Interview Preparation ₹2,499/month (2 months), about 6 per batch.",
+      "Guide: English for software engineers and IT/GCC freshers in India. Communication assessments appear early in campus and lateral drives (some employers add Versant after aptitude), HR rounds ask you to explain your project in English, and the job runs on standups and client calls. Learn With Smile: Interactive Speaking ₹1,599/month (3 months), GDPI & Interview Preparation ₹4,999 (1 month), about 6 per batch.",
     waMessage:
       "Hi, I am a software engineer / IT fresher. I want to speak better English in interviews and standups.",
     faqs: [
@@ -109,7 +109,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "Which Learn With Smile course is best for software engineers?",
-        a: "Interactive Speaking (3 months, ₹1,599/month, about 6 learners) for standups, demos and client calls; Interview Preparation (2 months, ₹2,499/month) if the interview is the only gap. Every course includes the Bolo practice app and a weekly teacher review.",
+        a: "Interactive Speaking (3 months, ₹1,599/month, about 6 learners) for standups, demos and client calls; GDPI & Interview Preparation (1 month, ₹4,999) if the interview is the only gap. Every course includes the Bolo practice app and a weekly teacher review.",
       },
       {
         q: "Will this guarantee a placement?",
@@ -150,7 +150,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "Is workplace English practice useful for analyst interviews?",
-        a: "Yes, interviews ask you to walk through a project and explain a finding. If the interview is your only gap, Interview Preparation (2 months, ₹2,499/month) focuses on that.",
+        a: "Yes, interviews ask you to walk through a project and explain a finding. If the interview is your only gap, GDPI & Interview Preparation (1 month, ₹4,999) focuses on that.",
       },
     ],
   },
@@ -167,8 +167,8 @@ export const NEEDS: Record<NeedKey, Need> = {
     standfirst:
       "We do not teach the written exam. We help with the part after it: speaking calmly to a panel. In English, if that is the language you choose.",
     shortAnswer:
-      "IBPS publishes no rule forcing English in the PO interview; candidates report answering in English or Hindi. If you choose English, practise a 60-second introduction, 'why banking', and current-affairs answers out loud. Interview Preparation (₹2,499/month, 2 months) does this live; if basic sentences are hard, start with Basic Spoken English — Hindi to English (₹999/month).",
-    course: { path: "/course-interview-preparation", name: "Interview Preparation" },
+      "IBPS publishes no rule forcing English in the PO interview; candidates report answering in English or Hindi. If you choose English, practise a 60-second introduction, 'why banking', and current-affairs answers out loud. GDPI & Interview Preparation (₹4,999, 1 month) does this live; if basic sentences are hard, start with Basic Spoken English — Hindi to English (₹999/month).",
+    course: { path: "/course-gdpi-preparation", name: "GDPI & Interview Preparation" },
     keywords: [
       "bank po interview english preparation",
       "ibps po interview in english or hindi",
@@ -177,7 +177,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       "english speaking for bank exam interview",
     ],
     summary:
-      "Guide: English for bank PO interviews. IBPS publishes no language clause for the interview and candidates report using English or Hindi; if you choose English, practise a 60-second introduction, 'why banking' and current-affairs answers aloud. Learn With Smile does not teach the written exam. Interview Preparation ₹2,499/month (2 months); Basic Spoken English — Hindi to English ₹999/month.",
+      "Guide: English for bank PO interviews. IBPS publishes no language clause for the interview and candidates report using English or Hindi; if you choose English, practise a 60-second introduction, 'why banking' and current-affairs answers aloud. Learn With Smile does not teach the written exam. GDPI & Interview Preparation ₹4,999 (1 month); Basic Spoken English — Hindi to English ₹999/month.",
     waMessage:
       "Hi, I have a bank PO interview coming up and want to practise answering in English.",
     faqs: [
@@ -187,7 +187,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "Does Learn With Smile teach the bank exam?",
-        a: "No. We help with speaking: the interview, introductions and explaining your answers calmly in English. Interview Preparation is 2 months at ₹2,499/month, about 6 learners per batch.",
+        a: "No. We help with speaking: the interview, introductions and explaining your answers calmly in English. GDPI & Interview Preparation is 1 month at ₹4,999: 3 private classes, then a batch of 6–8.",
       },
     ],
   },
@@ -204,8 +204,8 @@ export const NEEDS: Record<NeedKey, Need> = {
     standfirst:
       "For the UPSC personality test you choose the interview language. If you choose English, the panel wants calm, clear answers, not big words.",
     shortAnswer:
-      "UPSC lets candidates choose the interview language (English, Hindi or a listed Indian language, with an interpreter for others); state PSCs set their own rules. SSC dropped interviews for non-gazetted posts in 2016. If you choose English, practise structured answers aloud. Interview Preparation (₹2,499/month) does this live; we do not teach any written exam.",
-    course: { path: "/course-interview-preparation", name: "Interview Preparation" },
+      "UPSC lets candidates choose the interview language (English, Hindi or a listed Indian language, with an interpreter for others); state PSCs set their own rules. SSC dropped interviews for non-gazetted posts in 2016. If you choose English, practise structured answers aloud. GDPI & Interview Preparation (₹4,999, 1 month) does this live; we do not teach any written exam.",
+    course: { path: "/course-gdpi-preparation", name: "GDPI & Interview Preparation" },
     keywords: [
       "upsc interview in english preparation",
       "personality test english speaking practice",
@@ -214,7 +214,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       "hindi medium upsc interview english",
     ],
     summary:
-      "Guide: English for government job interviews in India. UPSC lets candidates choose the interview language (English, Hindi or an Eighth Schedule language, with an interpreter); state PSCs set their own rules; SSC removed interviews for non-gazetted posts from 2016. If you choose English, practise calm, structured answers aloud. Learn With Smile Interview Preparation ₹2,499/month; no written-exam coaching.",
+      "Guide: English for government job interviews in India. UPSC lets candidates choose the interview language (English, Hindi or an Eighth Schedule language, with an interpreter); state PSCs set their own rules; SSC removed interviews for non-gazetted posts from 2016. If you choose English, practise calm, structured answers aloud. Learn With Smile GDPI & Interview Preparation ₹4,999 (1 month); no written-exam coaching.",
     waMessage: "Hi, I have a government job interview and want to practise speaking in English.",
     faqs: [
       {
@@ -223,7 +223,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "Does Learn With Smile coach government exams?",
-        a: "No. We help only with speaking: interview and personality-test answers in English, if you choose English. Interview Preparation is 2 months at ₹2,499/month, about 6 learners per batch.",
+        a: "No. We help only with speaking: interview and personality-test answers in English, if you choose English. GDPI & Interview Preparation is 1 month at ₹4,999: 3 private classes, then a batch of 6–8.",
       },
     ],
   },
@@ -240,7 +240,7 @@ export const NEEDS: Record<NeedKey, Need> = {
     standfirst:
       "Group discussion, HR round, admission interview: three places where students who know the answer still lose because the words don't come out.",
     shortAnswer:
-      "Placements test spoken English in group discussions, communication assessments and HR rounds; higher-studies admissions add interviews. Practise entering a GD, a 60-second introduction and 'why this course'. Intermediate Spoken English (₹1,999/month) builds flow; Interview Preparation (₹2,499/month) targets the interview; Basic Spoken English (₹999/month) starts from zero.",
+      "Placements test spoken English in group discussions, communication assessments and HR rounds; higher-studies admissions add interviews. Practise entering a GD, a 60-second introduction and 'why this course'. Intermediate Spoken English (₹1,999/month) builds flow; GDPI & Interview Preparation (₹4,999, 1 month) targets the interview; Basic Spoken English (₹999/month) starts from zero.",
     course: { path: "/course-intermediate-english", name: "Intermediate Spoken English" },
     keywords: [
       "english for campus placement",
@@ -250,13 +250,13 @@ export const NEEDS: Record<NeedKey, Need> = {
       "spoken english for college students online",
     ],
     summary:
-      "Guide: English for campus placements and higher-studies admissions. Group discussions, communication assessments, HR rounds and admission interviews. Practise entering a GD, a 60-second introduction and 'why this course'. Learn With Smile: Basic Spoken English ₹999/month (also taught through Hindi or Bengali), Intermediate Spoken English ₹1,999/month, Interview Preparation ₹2,499/month.",
+      "Guide: English for campus placements and higher-studies admissions. Group discussions, communication assessments, HR rounds and admission interviews. Practise entering a GD, a 60-second introduction and 'why this course'. Learn With Smile: Basic Spoken English ₹999/month (also taught through Hindi or Bengali), Intermediate Spoken English ₹1,999/month, GDPI & Interview Preparation ₹4,999 (1 month).",
     waMessage:
       "Hi, I am a student preparing for placements / admission interviews. Which English course fits?",
     faqs: [
       {
         q: "How can college students improve English for placements?",
-        a: "Speak every day, not just read: a 60-second introduction, one group-discussion point and one HR answer, said out loud and recorded. Learn With Smile courses include the Bolo app for daily practice and a weekly teacher review; Intermediate Spoken English (₹1,999/month) builds flow, Interview Preparation (₹2,499/month) targets the interview.",
+        a: "Speak every day, not just read: a 60-second introduction, one group-discussion point and one HR answer, said out loud and recorded. Learn With Smile courses include the Bolo app for daily practice and a weekly teacher review; Intermediate Spoken English (₹1,999/month) builds flow, GDPI & Interview Preparation (₹4,999, 1 month) targets the interview.",
       },
       {
         q: "I studied in Hindi or Bengali medium. Am I behind for placements?",

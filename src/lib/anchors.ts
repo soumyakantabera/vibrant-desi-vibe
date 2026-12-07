@@ -2,7 +2,7 @@ import { headingId } from "@/content/blog/blocks";
 
 /**
  * Stable deep-link ids, so search engines and AI answers can link to the
- * exact answer instead of the top of a page (e.g. /course-interview-preparation#q-…).
+ * exact answer instead of the top of a page (e.g. /course-gdpi-preparation…).
  *
  * - Every FAQ question: `q-` + the question slug (FaqSection, CoursePage).
  * - Every article heading: its slug (ArticleBody, via headingId).

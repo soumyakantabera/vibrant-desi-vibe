@@ -86,7 +86,7 @@ export const CONSULTATION_WALK_AWAY: {
     icon: "check",
     color: "sunshine",
     title: "One course, not three",
-    body: "Basic Spoken, Intermediate, Interactive, Workplace or Interview Preparation: with fee, duration, batch size and IST slots in writing on WhatsApp. Or we tell you the right buy is not us.",
+    body: "Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation: with fee, duration, batch size and IST slots in writing on WhatsApp. Or we tell you the right buy is not us.",
   },
   {
     icon: "book",
@@ -164,8 +164,8 @@ export const CONSULTATION_BOTTLENECKS: {
     icon: "clipboard",
     ifThis: "Interviews fail on the 60-second intro, not the CV",
     weName: "Interview English is the gap",
-    weRecommend: "Interview Preparation: 2 months, ₹2,499/mo, recorded mocks",
-    href: "/course-interview-preparation",
+    weRecommend: "GDPI & Interview Preparation: 1 month, ₹4,999, recorded mocks",
+    href: "/course-gdpi-preparation",
   },
   {
     icon: "school",
@@ -179,7 +179,7 @@ export const CONSULTATION_BOTTLENECKS: {
 export const CONSULTATION_QUERIES: { icon: IconName; text: string }[] = [
   {
     icon: "compass",
-    text: "Which course do I actually need: Basic Spoken, Intermediate, Interactive, Workplace, Interview Preparation, or counselling?",
+    text: "Which course do I actually need: Basic Spoken, Intermediate, Interactive, GDPI & Interview Preparation, or counselling?",
   },
   { icon: "rupee", text: "What is the fee, and is GST included?" },
   {
@@ -303,7 +303,7 @@ export const CONSULTATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do you decide which course I should take?",
-    a: "From the problem you describe, not from a brochure. Cannot finish a sentence → Spoken English (6 months, ₹999/month, about 6 learners). Basic sentences work, grammar and flow do not → Intermediate Spoken English (4 months, ₹1,999/month). Know the words and freeze, or chat is fine but meetings and calls are not → Interactive Speaking (3 months, ₹1,599/month). Interviews fail on the 60-second intro → Interview Preparation (2 months, ₹2,499/month). We do not offer career counselling. Visa or university form → sit IELTS with the test board; we do not sell that paper. One room, not three.",
+    a: "From the problem you describe, not from a brochure. Cannot finish a sentence → Spoken English (6 months, ₹999/month, about 6 learners). Basic sentences work, grammar and flow do not → Intermediate Spoken English (4 months, ₹1,999/month). Know the words and freeze, or chat is fine but meetings and calls are not → Interactive Speaking (3 months, ₹1,599/month). Interviews fail on the 60-second intro → GDPI & Interview Preparation (1 month, ₹4,999). We do not offer career counselling. Visa or university form → sit IELTS with the test board; we do not sell that paper. One room, not three.",
   },
   {
     q: "Do you offer a free demo class?",

@@ -239,8 +239,8 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "If you already know the target role and need the interview reps, practise them in Spoken English or Interview Preparation. We do not offer career counselling.",
-    course: "/course-interview-preparation",
-    label: "See Interview Preparation",
+    text: "If you already know the target role and need the interview reps, practise them in Spoken English or GDPI & Interview Preparation. We do not offer career counselling.",
+    course: "/course-gdpi-preparation",
+    label: "See GDPI & Interview Preparation",
   },
 ];

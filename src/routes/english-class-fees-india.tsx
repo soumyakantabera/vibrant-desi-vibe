@@ -5,6 +5,7 @@ import { IMG } from "@/lib/images";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/fees";
 import { ConsultStrip, PricingGrid } from "@/components/package/PackageSections";
+import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
 import { MarketGap } from "@/components/package/MarketSections";
 
 const PATH = "/english-class-fees-india";
@@ -79,10 +80,14 @@ function Page() {
         <div className="container-x">
           <h2 className="mb-2 section-title">Learn With Smile fees, side by side</h2>
           <p className="mb-6 max-w-3xl text-ink/80">
-            Every fee includes live classes, the Bolo practice app — daily practice, video lessons
-            and a weekly teacher review — and the same teacher.
+            Every monthly fee includes live classes, the Bolo practice app — daily practice, video
+            lessons and a weekly teacher review — and the same teacher.
           </p>
           <PricingGrid />
+          {/* The 1-month GDPI & interview course: one fee, kept apart from the monthly courses. */}
+          <div className="mt-10 md:mt-14" id="golden-course">
+            <GdpiGoldenCard goal="gdpi_golden_fees" />
+          </div>
           <ConsultStrip />
         </div>
       </section>

@@ -23,7 +23,6 @@ export const FIT_COURSE_SLUGS = [
   "spoken-english",
   "intermediate-english",
   "interactive-speaking",
-  "interview-preparation",
 ] as const;
 export type FitCourseSlug = (typeof FIT_COURSE_SLUGS)[number];
 
@@ -32,7 +31,6 @@ const FIT_LINE: Record<FitCourseSlug, string> = {
   "spoken-english": "You can't yet introduce yourself for 30 seconds.",
   "intermediate-english": "You get by in simple sentences, with errors and fillers.",
   "interactive-speaking": "You know the English but freeze in meetings and calls.",
-  "interview-preparation": "You can talk, yet interviews go wrong.",
 };
 
 function months(slug: FitCourseSlug): number {
@@ -110,9 +108,9 @@ export const FIT_WA_MESSAGE = "Hi, I'd like to know which course and batch suit 
 export function fitSlugsForPath(path: string): FitCourseSlug[] {
   const p = path.toLowerCase();
   if (/interview|placement|bank-po|government-job/.test(p)) {
-    return ["interview-preparation", "interactive-speaking"];
+    return ["interactive-speaking", "spoken-english"];
   }
-  if (/freshers/.test(p)) return ["spoken-english", "interview-preparation"];
+  if (/freshers/.test(p)) return ["spoken-english", "interactive-speaking"];
   if (/intermediate/.test(p)) return ["intermediate-english", "interactive-speaking"];
   if (
     /presentation|client-call|it-professional|software|data-analyst|hesitation|interactive|business/.test(

@@ -31,13 +31,16 @@ function showsFeeFirst(pathname: string): boolean {
 const BAR_BTN =
   "min-h-11 justify-center gap-1 whitespace-nowrap px-1.5 text-[clamp(10.5px,3.2vw,12px)]";
 
-export function WhatsAppFab({ message }: { message?: string }) {
+/** A page's own first button in the phone bar, in place of the generic chat. */
+export type FabChat = { label: string; message: string; goal: string };
+
+export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabChat }) {
   const page = usePageLabel();
   // Select the boolean, not the path, so the bar re-renders only when it flips.
   const feeFirst = useRouterState({ select: (st) => !showsFeeFirst(st.location.pathname) });
   // Chat asks a question; the consultation button uses the page's own message
   // (it usually names the course or city) as a booking-link request.
-  const whatsapp = waLink(withPageTag(CHAT_MSG, page));
+  const whatsapp = waLink(withPageTag(chat?.message ?? CHAT_MSG, page));
   const consult = waLink(withPageTag(message ? consultRequest(message) : DEMO_MSG, page));
   return (
     <>
@@ -67,11 +70,11 @@ export function WhatsAppFab({ message }: { message?: string }) {
           target="_blank"
           rel="noopener noreferrer"
           className={`btn btn-wa btn-sm ${BAR_BTN}`}
-          data-cta-goal="whatsapp_chat"
+          data-cta-goal={chat?.goal ?? "whatsapp_chat"}
         >
-          <BrandIcon name="whatsapp" size={14} color="#053b1e" /> {CHAT_CTA}
+          <BrandIcon name="whatsapp" size={14} color="#053b1e" /> {chat?.label ?? CHAT_CTA}
         </a>
-        {feeFirst ? (
+        {feeFirst && !chat ? (
           <Link
             to="/english-class-fees-india"
             className={`btn btn-ink btn-sm ${BAR_BTN}`}

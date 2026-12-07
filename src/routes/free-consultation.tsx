@@ -361,7 +361,7 @@ function Page() {
           <h2 className="text-cream section-title">Bring the problem. Leave with one room.</h2>
           <p className="mt-3 text-white">
             Get Free Consultation — 100% free, small batch, personalised advice. We diagnose the
-            bottleneck, answer your queries, and place you in Spoken, Interactive, Workplace,
+            bottleneck, answer your queries, and place you in Spoken, Interactive, Workplace, GDPI &
             Interview Preparation or counselling — or tell you to stay free.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">

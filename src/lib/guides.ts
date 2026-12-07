@@ -209,7 +209,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-business-or-interactive-english",
     title: "Which class you need",
-    sub: "Basic, Intermediate, Interactive, Workplace or Interview Preparation. Exam only if a form asks.",
+    sub: "Basic, Intermediate, Interactive or GDPI & Interview Preparation. Exam only if a form asks.",
     icon: "compass",
     color: "brand",
     group: "choose",
