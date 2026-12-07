@@ -82,7 +82,7 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
       </div>
       <div className="relative flex flex-col p-6 md:p-8">
         <p className="font-display text-xs font-extrabold uppercase tracking-[0.18em] text-[#8a5300]">
-          Private-job interviews first · MBA · Govt
+          Freshers · Job switchers · HR and GD rounds
         </p>
         <h3
           id="gdpi-golden-title"

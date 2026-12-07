@@ -26,6 +26,7 @@ import {
   GDPI_COUNTS,
   GDPI_FAQS,
   GDPI_FIT,
+  GDPI_GUIDE_FAQS,
   GDPI_KIT,
   GDPI_MARKET,
   GDPI_MARKET_CHECKED,
@@ -48,7 +49,7 @@ import {
  *
  * One gradient per class type, used the same way in every infographic:
  *   private 1:1 = sunshine · GD = brand green · PI = indigo
- *   WAT / current affairs = saffron · full mock = coral
+ *   written round / current affairs = saffron · full mock = coral
  */
 
 const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; icon: IconName }> = {
@@ -62,8 +63,9 @@ const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; i
 const JUMP = [
   { href: "#map", label: "13-class map" },
   { href: "#format", label: "1:1 → group" },
-  { href: "#rounds", label: "Your round" },
-  { href: "#tracks", label: "Jobs · MBA · Govt" },
+  { href: "#rounds", label: "Your rounds" },
+  { href: "#interview-guide", label: "Interview answers" },
+  { href: "#tracks", label: "Who it's for" },
   { href: "#fee", label: "Fee ₹4,999" },
   { href: "#syllabus", label: "Week by week" },
   { href: "#faq", label: "FAQ" },
@@ -73,7 +75,7 @@ const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
 /* Existing site photos, each under its own gradient veil (CSS: .veil-*). */
 const WEEK_PHOTO = [IMG.teacherWoman, IMG.groupClass, IMG.studentLaptop, IMG.interview];
-const TRACK_PHOTO = [IMG.womanOffice, IMG.graduation, IMG.manOffice];
+const TRACK_PHOTO = [IMG.graduation, IMG.manOffice, IMG.womanOffice];
 
 /** Full-bleed photo behind a dark band; the band's gradient sits on top. */
 function BandPhoto({ src, soft = false }: { src: string; soft?: boolean }) {
@@ -234,7 +236,7 @@ function Hero() {
           </Link>
           <div className="mt-4 flex flex-wrap gap-2">
             <span className="brut-tag brut-tag-sun">New · 1-month course</span>
-            <span className="brut-tag brut-tag-glass">Private jobs first · MBA · Govt</span>
+            <span className="brut-tag brut-tag-glass">Freshers · Job switchers</span>
           </div>
           <h1 className="mt-5 text-5xl md:text-6xl lg:text-[4.6rem] font-extrabold text-white leading-[0.98]">
             Crack the HR round. Hold the GD. <span className="g-text-warm">Get the offer.</span>
@@ -246,8 +248,8 @@ function Hero() {
             <strong className="text-white">
               three weeks of live HR rounds, GDs and manager panels
             </strong>{" "}
-            in a batch of 6–8, with 4 recorded mock interviews. MBA and government panels get their
-            own track. 13 classes. <GdpiFee />. No admission fee.
+            in a batch of 6–8, with 4 recorded mock interviews. 13 classes. <GdpiFee />. No
+            admission fee.
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
@@ -302,9 +304,9 @@ function Marquee() {
     "Group discussion",
     "Salary & notice period",
     "Written round",
-    "MBA WAT-PI",
-    "Bank PO",
-    "Govt boards",
+    "STAR answers",
+    "Mock interviews",
+    "Thank-you email",
   ];
   const run = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
@@ -1030,18 +1032,18 @@ function Tracks() {
           tag="Who it's for"
           title={
             <>
-              Private jobs first. <span className="g-text">MBA and govt too.</span>
+              Freshers and switchers. <span className="g-text">One room.</span>
             </>
           }
-          sub="Most learners come for private-company interviews: campus placements, off-campus drives and job switches. Written rounds, GDs and extempore are shared by everyone; the hot seat splits by track, so a fresher is asked about projects and internships, not a district."
+          sub="Most learners are freshers facing placement drives or working people switching jobs. Written rounds, GDs and extempore are shared; the hot seat splits by track, so a fresher is asked about projects and internships, and a switcher about results and notice period."
         />
-        <VizIn className="grid md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr] gap-5 md:gap-6">
+        <VizIn className="grid md:grid-cols-2 lg:grid-cols-[1.2fr_1.2fr_1fr] gap-5 md:gap-6">
           {GDPI_TRACKS.map((t, i) => {
-            const main = i === 0;
+            const main = t.tag === "Main track";
             return (
               <article
                 key={t.key}
-                className={`viz-pop brut brut-hover flex flex-col overflow-hidden ${main ? "track-main md:col-span-2 lg:col-span-1" : ""}`}
+                className={`viz-pop brut brut-hover flex flex-col overflow-hidden ${main ? "track-main" : "md:col-span-2 lg:col-span-1"}`}
                 style={d(i * 110)}
               >
                 <div className="g-photo relative flex min-h-[11rem] flex-col justify-end overflow-hidden px-6 py-5">
@@ -1051,12 +1053,12 @@ function Tracks() {
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
                   />
-                  <span aria-hidden="true" className={`absolute inset-0 veil-${t.key}`} />
+                  <span aria-hidden="true" className={`absolute inset-0 ${t.veil}`} />
                   <span className="relative inline-flex self-start rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                     {t.tag}
                   </span>
                   <h3
-                    className={`relative mt-3 font-extrabold text-white ${main ? "text-3xl" : "text-2xl"}`}
+                    className={`relative mt-3 font-extrabold text-white ${main ? "text-[1.7rem]" : "text-2xl"}`}
                   >
                     {t.title}
                   </h3>
@@ -1098,9 +1100,9 @@ function Tracks() {
               Mixed batch. <span className="g-text">Split hot seat.</span>
             </p>
             <p className="mt-3 text-ink/85">
-              Mixed tracks make GDs better: a fresher heading for a placement drive, a sales
-              executive switching jobs and a graduate heading for an IIM argue the same topic from
-              different sides. When the interview starts, the questions come from your own résumé.
+              Mixed tracks make GDs better: a final-year student heading for a placement drive and a
+              sales executive switching jobs argue the same topic from different sides. When the
+              interview starts, the questions come from your own résumé.
             </p>
           </div>
         </div>
@@ -1206,7 +1208,7 @@ function CountBack() {
               Count back <span className="g-text">4 weeks</span> from your interview.
             </>
           }
-          sub="Job interviews: start when you start applying or a placement drive is announced, because switch interviews often come within 1–2 weeks. MBA: most IIM WAT-PI rounds run February to April 2027. Bank, PSC and UPSC interviews follow each mains result. Interview sooner than 4 weeks? Ask on WhatsApp before you pay."
+          sub="Start when you start applying or a placement drive is announced: job-switch interviews often come within 1–2 weeks of applying. Interview sooner than 4 weeks? Ask on WhatsApp before you pay."
         />
         <VizIn className="brut p-2 md:p-2.5">
           <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-2">
@@ -1245,7 +1247,7 @@ function CountBack() {
 /* --------------------------------------- infographic: rounds by exam */
 
 const ROUND_COLS: { kind: ClassKind; label: string; short: string }[] = [
-  { kind: "wat", label: "Written / WAT", short: "Written" },
+  { kind: "wat", label: "Written test", short: "Written" },
   { kind: "gd", label: "GD / group exercise", short: "GD" },
   { kind: "pi", label: "Interview", short: "Interview" },
 ];
@@ -1253,27 +1255,19 @@ const ROUND_COLS: { kind: ClassKind; label: string; short: string }[] = [
 const ROUND_GROUPS = [
   {
     track: "jobs",
-    label: "Private jobs · main track",
+    label: "Private-company hiring",
     icon: "trend",
     tone: "round-group-jobs",
     photo: IMG.womanOffice,
-    veil: "veil-jobs",
+    veil: "veil-coral",
   },
   {
-    track: "mba",
-    label: "MBA entrance",
-    icon: "trophy",
-    tone: "round-group-mba",
+    track: "other",
+    label: "Also helps with",
+    icon: "compass",
+    tone: "round-group-other",
     photo: IMG.graduation,
-    veil: "veil-mba",
-  },
-  {
-    track: "govt",
-    label: "Government and bank jobs",
-    icon: "shield",
-    tone: "round-group-govt",
-    photo: IMG.manOffice,
-    veil: "veil-govt",
+    veil: "veil-navy",
   },
 ] as const;
 
@@ -1325,7 +1319,7 @@ function Rounds() {
               Know your round. <span className="g-text">Train for that one.</span>
             </>
           }
-          sub="Private-company hiring usually ends in HR and manager interviews, often after a written test and a GD in campus and mass drives. Most IIMs run a written test and an interview; some bank boards add a group exercise. The course trains all three rounds, and gives the interview the most time."
+          sub="Private-company hiring usually ends in manager and HR interviews, often after a written test and a GD in campus and mass-hiring drives. Job switchers mostly go straight to the interviews. The course trains all three rounds, and gives the interview the most time."
         />
         {/* Colour key for the phone cards; the table has coloured headers. */}
         <ul className="mb-5 flex flex-wrap gap-2 md:hidden" aria-label="Round types">
@@ -1342,14 +1336,14 @@ function Rounds() {
         {/* Tablet and desktop: a matrix. */}
         <VizIn className="brut overflow-hidden hidden md:block">
           <table className="w-full text-left">
-            <caption className="sr-only">Rounds after the test, by hiring route and exam</caption>
+            <caption className="sr-only">Rounds in private-company hiring, by route</caption>
             <thead>
               <tr className="round-headrow">
                 <th
                   scope="col"
                   className="p-4 md:p-5 font-display text-xs font-extrabold uppercase tracking-wider text-ink/70"
                 >
-                  Hiring route / exam
+                  Hiring route
                 </th>
                 {ROUND_COLS.map((c) => (
                   <th key={c.kind} scope="col" className="p-3 text-center">
@@ -1426,11 +1420,229 @@ function Rounds() {
           ))}
         </VizIn>
         <p className="mt-4 text-sm text-ink/75">
-          Private-job rows show the usual shape; each employer and role runs its own. MBA and
-          government rows as reported for the 2026–27 cycle, checked {GDPI_MARKET_CHECKED}. Your
-          recruiter's mail or call letter is the final word. We train how you answer in English, not
-          technical, GK or banking-awareness content.
+          The usual shape, not one employer's rules: the recruiter's mail is the final word. We
+          train how you answer in English, not technical or subject content.
         </p>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------ infographic: interview answers */
+
+/** The usual order of private-company rounds, with the steps each lane sits. */
+const FLOW: { k: string; kind: ClassKind; fresher: boolean; switcher: boolean }[] = [
+  { k: "Test", kind: "wat", fresher: true, switcher: false },
+  { k: "GD", kind: "gd", fresher: true, switcher: false },
+  { k: "Manager", kind: "pi", fresher: true, switcher: true },
+  { k: "HR", kind: "mock", fresher: true, switcher: true },
+  { k: "Offer", kind: "private", fresher: true, switcher: true },
+];
+
+function VizRoundsFlow() {
+  const lanes = [
+    { k: "Freshers", on: (f: (typeof FLOW)[number]) => f.fresher },
+    { k: "Job switchers", on: (f: (typeof FLOW)[number]) => f.switcher },
+  ];
+  return (
+    <figure className="guide-viz">
+      {lanes.map((l, li) => (
+        <div key={l.k} className="guide-lane">
+          <p className="guide-lane-k">{l.k}</p>
+          <ol className="guide-chain" aria-label={`${l.k}: usual rounds`}>
+            {FLOW.map((f, i) =>
+              l.on(f) ? (
+                <li
+                  key={f.k}
+                  className={`viz-pop ${KIND_STYLE[f.kind].fill} ${KIND_STYLE[f.kind].text}`}
+                  style={d(li * 200 + i * 70)}
+                >
+                  {f.k}
+                </li>
+              ) : (
+                <li key={f.k} className="is-off">
+                  <span aria-hidden="true">{f.k}</span>
+                  <span className="sr-only">{f.k}: usually skipped</span>
+                </li>
+              ),
+            )}
+          </ol>
+        </div>
+      ))}
+      <figcaption>Usual order. Each employer sets its own.</figcaption>
+    </figure>
+  );
+}
+
+/** A segmented bar: parts of one answer, sized by share of the time. */
+function TimeBar({
+  parts,
+  caption,
+}: {
+  parts: { k: string; v: string; w: number; d: string; kind: ClassKind }[];
+  caption: string;
+}) {
+  return (
+    <figure className="guide-viz">
+      <div className="guide-bar">
+        {parts.map((p, i) => (
+          <div
+            key={p.k}
+            className={`viz-bar ${KIND_STYLE[p.kind].fill} ${KIND_STYLE[p.kind].text}`}
+            style={{ width: `${p.w}%`, ...d(i * 120) }}
+          >
+            <span className="font-display font-extrabold">{p.k}</span>
+            <span className="text-[0.7rem] font-bold opacity-90">{p.v}</span>
+          </div>
+        ))}
+      </div>
+      <dl className="guide-legend">
+        {parts.map((p) => (
+          <div key={p.k}>
+            <dt>
+              <span className={`guide-sw ${KIND_STYLE[p.kind].fill}`} aria-hidden="true" />
+              {p.k}
+            </dt>
+            <dd>{p.d}</dd>
+          </div>
+        ))}
+      </dl>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+function VizIntro() {
+  return (
+    <TimeBar
+      caption="A 90-second answer, by part"
+      parts={[
+        { k: "Present", v: "~20 s", w: 24, d: "Who you are now, in one line", kind: "private" },
+        { k: "Past", v: "~45 s", w: 48, d: "Two proofs, with numbers", kind: "gd" },
+        { k: "Future", v: "~25 s", w: 28, d: "Why this role is next", kind: "pi" },
+      ]}
+    />
+  );
+}
+
+function VizStar() {
+  return (
+    <TimeBar
+      caption="Share of a 2-minute answer"
+      parts={[
+        { k: "S", v: "15%", w: 15, d: "Situation: the context", kind: "wat" },
+        { k: "T", v: "15%", w: 15, d: "Task: what you had to do", kind: "private" },
+        { k: "A", v: "50%", w: 50, d: "Action: what you did", kind: "gd" },
+        { k: "R", v: "20%", w: 20, d: "Result: what changed", kind: "pi" },
+      ]}
+    />
+  );
+}
+
+const HR_GROUPS: { k: string; kind: ClassKind; qs: string[] }[] = [
+  {
+    k: "About you",
+    kind: "private",
+    qs: ["Tell me about yourself", "Your strengths", "Your weaknesses"],
+  },
+  {
+    k: "The job",
+    kind: "gd",
+    qs: ["Why this company?", "Why this role?", "Why should we hire you?", "Five years from now?"],
+  },
+  { k: "The hard one", kind: "wat", qs: ["Why are you leaving, or the gap?"] },
+  { k: "Money and close", kind: "pi", qs: ["Salary expectations", "Any questions for us?"] },
+];
+
+function VizHr() {
+  let n = 0;
+  return (
+    <figure className="guide-viz">
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {HR_GROUPS.map((g) => (
+          <div key={g.k} className="guide-group">
+            <p className={`guide-group-head ${KIND_STYLE[g.kind].fill} ${KIND_STYLE[g.kind].text}`}>
+              <Icon name={KIND_STYLE[g.kind].icon} size={13} /> {g.k}
+            </p>
+            <ol className="guide-qs" start={n + 1}>
+              {g.qs.map((q) => {
+                n += 1;
+                return <li key={q}>{q}</li>;
+              })}
+            </ol>
+          </div>
+        ))}
+      </div>
+      <figcaption>The ten that come up most, in four groups</figcaption>
+    </figure>
+  );
+}
+
+const GUIDE_VIZ = { rounds: VizRoundsFlow, intro: VizIntro, star: VizStar, hr: VizHr } as const;
+
+const INTERVIEW_GUIDES = [
+  {
+    to: "/english-for-campus-placements-india",
+    label: "English for campus placements",
+    icon: "users",
+  },
+  {
+    to: "/spoken-english-for-freshers-india",
+    label: "Spoken English for freshers",
+    icon: "school",
+  },
+  {
+    to: "/english-for-it-professionals-india",
+    label: "English for IT professionals",
+    icon: "computer",
+  },
+] as const;
+
+/**
+ * Answer-first interview guide: the questions job seekers search for and ask
+ * assistants, each answered in full beside a diagram. In the page's FAQPage
+ * JSON-LD and llms output (GDPI_GUIDE_FAQS), so the text matches everywhere.
+ */
+function InterviewGuide() {
+  return (
+    <section className="section brut-wash" id="interview-guide">
+      <div className="container-x">
+        <BoldHeader
+          tag="Infographic · job interview answers"
+          title={
+            <>
+              The answers interviewers want, <span className="g-text">drawn.</span>
+            </>
+          }
+          sub="Four questions every fresher and job switcher asks before an interview, answered in full. These are the shapes we drill in class, on your own résumé."
+        />
+        <div className="grid gap-4 md:grid-cols-2 md:items-start">
+          {GDPI_GUIDE_FAQS.map((f, i) => (
+            <DiagramFaqCard
+              key={f.q}
+              q={f.q}
+              a={f.a}
+              Viz={GUIDE_VIZ[f.viz]}
+              i={i}
+              prefix="guide-faq"
+              level="h3"
+            />
+          ))}
+        </div>
+        <nav aria-label="Interview guides" className="mt-6 flex flex-wrap items-center gap-2">
+          <span className="font-display text-sm font-extrabold uppercase tracking-wider text-ink/75">
+            Read next
+          </span>
+          {INTERVIEW_GUIDES.map((g) => (
+            <Link
+              key={g.to}
+              to={g.to}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand"
+            >
+              <Icon name={g.icon} size={14} /> {g.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );
@@ -1539,28 +1751,21 @@ const INSIDE_AT = 0.25;
 /** Short chart labels, keyed by GDPI_MARKET[].k. */
 const MARKET_SHORT: Record<string, string> = {
   "AI mock-interview apps": "AI mock apps",
-  "A single mock PI": "One mock PI",
-  "Bank PO interview programmes": "Bank PO batches",
-  "MBA mock-count packages": "MBA mock packages",
-  "RBI Grade B interview programmes": "RBI Grade B batches",
+  "A single mock interview": "One mock interview",
+  "Multi-mock GD-PI packages": "Multi-mock packages",
   "Premium and one-to-one programmes": "Premium 1:1",
 };
 
 const PRICE_GUIDES = [
   {
-    to: "/english-for-bank-po-interview",
-    label: "English for the bank PO interview",
-    icon: "shield",
-  },
-  {
-    to: "/english-for-government-job-interview",
-    label: "English for government job interviews",
-    icon: "trophy",
-  },
-  {
     to: "/english-for-campus-placements-india",
     label: "English for campus placements",
     icon: "users",
+  },
+  {
+    to: "/spoken-english-for-freshers-india",
+    label: "Spoken English for freshers",
+    icon: "school",
   },
   { to: "/english-class-fees-india", label: "English class fees in India", icon: "rupee" },
   {
@@ -1755,7 +1960,7 @@ const COVERS = {
   rows: [
     { k: "Human panel", v: [false, true, true] },
     { k: "Group discussion", v: [false, false, true] },
-    { k: "WAT marked by a teacher", v: [false, false, true] },
+    { k: "Written round marked by a teacher", v: [false, false, true] },
     { k: "Questions from your own form", v: [false, true, true] },
   ],
 };
@@ -1798,24 +2003,39 @@ function VizCovers() {
 const PRICE_VIZ = { ladder: VizLadder, unit: VizUnit, gst: VizGst, covers: VizCovers } as const;
 
 /**
- * One price question. Desktop: always open. Phones: an accordion whose closed
- * state still shows the top of the answer, fading out, so the card reads as a
+ * One question answered beside a small diagram (price questions, interview
+ * answers). Desktop: always open. Phones: an accordion whose closed state
+ * still shows the top of the answer, fading out, so the card reads as a
  * preview rather than a bare question. The answer is always in the DOM, so the
  * FAQPage JSON-LD stays matched to visible text for crawlers.
  */
-function PriceFaqCard({ f, i }: { f: (typeof GDPI_PRICE_FAQS)[number]; i: number }) {
+function DiagramFaqCard({
+  q,
+  a,
+  Viz,
+  i,
+  prefix,
+  level = "h5",
+}: {
+  q: string;
+  a: string;
+  Viz: () => ReactNode;
+  i: number;
+  prefix: string;
+  level?: "h3" | "h5";
+}) {
   const phone = usePhone();
   const [open, setOpen] = useState(i === 0);
-  const Viz = PRICE_VIZ[f.viz];
   const shut = phone && !open;
-  const bodyId = `price-faq-body-${i}`;
+  const bodyId = `${prefix}-body-${i}`;
+  const H = level;
   const inner = (
     <>
       <span className="flex items-start gap-2.5">
         <span className="price-faq-num" aria-hidden="true">
           {i + 1}
         </span>
-        <span className="font-display font-extrabold leading-snug text-ink">{f.q}</span>
+        <span className="font-display font-extrabold leading-snug text-ink">{q}</span>
       </span>
       {phone ? (
         <Icon
@@ -1827,8 +2047,8 @@ function PriceFaqCard({ f, i }: { f: (typeof GDPI_PRICE_FAQS)[number]; i: number
     </>
   );
   return (
-    <article id={faqAnchor(f.q)} className={`price-faq ${shut ? "is-shut" : ""}`}>
-      <h5>
+    <article id={faqAnchor(q)} className={`price-faq ${shut ? "is-shut" : ""}`}>
+      <H className="text-base">
         {phone ? (
           <button
             type="button"
@@ -1842,13 +2062,13 @@ function PriceFaqCard({ f, i }: { f: (typeof GDPI_PRICE_FAQS)[number]; i: number
         ) : (
           <span className="price-faq-head">{inner}</span>
         )}
-      </h5>
+      </H>
       <div id={bodyId} className="price-faq-body">
         <div className="p-4 pt-3">
           <VizIn>
             <Viz />
           </VizIn>
-          <p className="mt-3 text-sm leading-relaxed text-ink/85">{f.a}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink/85">{a}</p>
         </div>
       </div>
       {shut ? (
@@ -1878,7 +2098,7 @@ function PriceGuide() {
         <div>
           <span className="brut-tag">Price guide · checked {GDPI_MARKET_CHECKED}</span>
           <h3 className="mt-4 text-4xl md:text-5xl font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
-            What GDPI prep costs <span className="g-text">in India</span>
+            What interview prep costs <span className="g-text">in India</span>
           </h3>
           <p className="mt-2 text-ink/80">
             Public prices from providers&apos; own pages. Bands, not brands.
@@ -1908,7 +2128,7 @@ function PriceGuide() {
               Short answer
             </p>
             <p className="mt-1.5 font-medium leading-relaxed text-ink">
-              From ₹99 for an AI mock app to about ₹30,000 for premium one-to-one. Multi-mock MBA
+              From ₹99 for an AI mock app to about ₹30,000 for premium one-to-one. Multi-mock
               packages run ₹5,999–₹17,999. GDPI Preparation is ₹4,999 with taxes, for 15 marked
               rounds and 4 hours one-to-one.
             </p>
@@ -1927,7 +2147,14 @@ function PriceGuide() {
           </h4>
           <div className="mt-3 grid gap-3 md:grid-cols-2 md:items-start">
             {GDPI_PRICE_FAQS.map((f, i) => (
-              <PriceFaqCard key={f.q} f={f} i={i} />
+              <DiagramFaqCard
+                key={f.q}
+                q={f.q}
+                a={f.a}
+                Viz={PRICE_VIZ[f.viz]}
+                i={i}
+                prefix="price-faq"
+              />
             ))}
           </div>
         </div>
@@ -1985,7 +2212,7 @@ function Fee() {
                 </>
               }
               sub={
-                <FeeText text="₹4,999 covers the whole month: 4 private classes, 9 group classes, the question bank, the WAT marking and every recording. Inclusive of taxes." />
+                <FeeText text="₹4,999 covers the whole month: 4 private classes, 9 group classes, the question bank, the written-round marking and every recording. Inclusive of taxes." />
               }
             />
             <VizIn className="fee-tiles grid grid-cols-3 gap-3 max-w-lg">
@@ -2083,7 +2310,7 @@ function Fee() {
 
 /* ------------------------------------------------------- take-home kit */
 
-/** Colour per kit item, by topic: GD green, WAT saffron, interview blue. */
+/** Colour per kit item, by topic: GD green, written round saffron, interview blue. */
 const KIT_KIND: ClassKind[] = ["mock", "private", "pi", "gd", "wat", "mock", "pi", "private"];
 
 function Kit() {
@@ -2108,7 +2335,7 @@ function Kit() {
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
-              <span aria-hidden="true" className="absolute inset-0 veil-govt" />
+              <span aria-hidden="true" className="absolute inset-0 veil-green" />
               <span className="relative inline-flex self-start rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                 Your interview folder
               </span>
@@ -2436,6 +2663,7 @@ export function GdpiPage() {
         <ClassMap />
         <Format />
         <Rounds />
+        <InterviewGuide />
         <Tracks />
         <Scorecard />
         <CountBack />
@@ -2446,7 +2674,7 @@ export function GdpiPage() {
         <Fit />
         <FaqSection
           faqs={GDPI_FAQS}
-          title="Job Interview & GDPI Preparation: Questions & Answers"
+          title="Job Interview & GD Preparation: Questions & Answers"
           waMessage={GDPI.waMessage}
           className="section bg-white"
           peek

@@ -1,7 +1,9 @@
 /*
- * GDPI Preparation: a 1-month interview course. Private-job interviews come
- * first (campus placements, off-campus drives, job switches: HR, manager and
- * final rounds); MBA WAT-GD-PI rounds and government boards are second tracks.
+ * GDPI Preparation: a 1-month job-interview course for private-company hiring:
+ * freshers (campus placements, off-campus drives) and job switchers (HR,
+ * manager and final rounds). The same practice carries over to MBA and
+ * government interviews, but the course does not teach exam content, so the
+ * page keeps those mentions light.
  *
  * One source for the page copy, the FAQ (visible accordion + FAQPage JSON-LD)
  * and the Course JSON-LD. Plain data only: src/lib/seo.ts imports this file,
@@ -39,7 +41,7 @@ export const CLASS_KIND: Record<ClassKind, { label: string; short: string }> = {
   private: { label: "Private 1:1", short: "1:1" },
   gd: { label: "Group discussion", short: "GD" },
   pi: { label: "Personal interview", short: "PI" },
-  wat: { label: "WAT & current affairs", short: "WAT" },
+  wat: { label: "Written round & current affairs", short: "Written" },
   mock: { label: "Full mock panel", short: "Mock" },
 };
 
@@ -76,7 +78,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         items: [
           "10-minute cold mock interview, recorded",
           "Freeze points, fillers, pace and camera presence marked",
-          "“Tell me about yourself” rebuilt for your interview: job, MBA or government",
+          "“Tell me about yourself” rebuilt for the role you are applying for",
         ],
         output: "Diagnostic sheet · final 60–90 second intro",
       },
@@ -84,7 +86,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         n: 2,
         kind: "private",
         title: "Your résumé, line by line",
-        line: "Résumé / application form / DAF",
+        line: "Résumé, projects, internships, work",
         items: [
           "Education, projects, internships, work, skills, hobbies, gap years",
           "Every line of your résumé turned into the question an interviewer will ask",
@@ -99,7 +101,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         line: "Why this company / why this role",
         items: [
           "Jobs: why this company, why this role, why should we hire you, why are you leaving",
-          "MBA: why MBA, why now · Government: why this service, your state",
+          "Freshers: why this field · Switchers: why now, and what you bring",
           "The follow-up a panel asks after each “why”, practised aloud",
         ],
         output: "10 polished core answers",
@@ -127,11 +129,11 @@ export const GDPI_WEEKS: GdpiWeek[] = [
       {
         n: 5,
         kind: "wat",
-        title: "Written round: email, essay, WAT",
-        line: "Placement essays, formal emails, the MBA WAT",
+        title: "Written round: email and essay",
+        line: "Placement essays and formal emails",
         items: [
           "A formal email in five parts, and a 200–300 word essay in 15–20 minutes",
-          "Stand → 2–3 arguments → counter-view → conclusion · précis for the government track",
+          "Stand → 2–3 arguments → counter-view → conclusion, the shape every essay round wants",
           "Your writing marked overnight on structure, argument and English",
         ],
         output: "Timed written round 1, marked · email and essay templates",
@@ -140,7 +142,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         n: 6,
         kind: "gd",
         title: "Placement GD: how you are marked",
-        line: "Campus drives, B-school GDs, bank group exercise",
+        line: "Campus and mass-hiring drives",
         items: [
           "What the panel watches: content, initiation, listening, summary",
           "Group exercises: a task or case to solve together, not a debate",
@@ -187,7 +189,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         line: "2 minutes, no notes",
         items: [
           "Extempore or JAM: a topic, 30 seconds to think, 2 minutes to speak",
-          "Jobs: your industry and the company in the news · MBA: business · Bank and govt: your state",
+          "Your industry, the company in the news, and the topics drives repeat",
           "A balanced opinion without picking a party, then a second timed written round",
         ],
         output: "3 extempores each · timed written round 2, marked",
@@ -216,7 +218,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         n: 11,
         kind: "mock",
         title: "Full mock: written + group round",
-        line: "In the order your drive or call letter runs",
+        line: "In the order your drive runs",
         items: [
           "Written round 3 (15 min) → GD or group exercise (15 min) → panel feedback",
           "Marked on the same scorecard as week 2, so you see the change",
@@ -229,7 +231,7 @@ export const GDPI_WEEKS: GdpiWeek[] = [
         title: "Full mock interview panel",
         line: "12–15 min, from your own résumé",
         items: [
-          "HR + manager panel built from your résumé (or your SOP, form or DAF)",
+          "HR + manager panel built from your résumé and the job description",
           "Salary, notice period and offer questions answered calmly",
           "Recorded, with written notes on freeze points",
         ],
@@ -257,22 +259,20 @@ export const GDPI_WEEKS: GdpiWeek[] = [
  */
 export const GDPI_COUNTS = [
   { n: "4", t: "Recorded mock interviews", d: "1 private + 3 panel rounds" },
-  { n: "3", t: "Timed written rounds, marked", d: "Email, essay or WAT" },
+  { n: "3", t: "Timed written rounds, marked", d: "Email or essay" },
   { n: "5", t: "GD, group-exercise and case rounds", d: "Recorded, scored" },
   { n: "3", t: "Extempores", d: "2 minutes, no notes" },
   { n: "4 h", t: "One-to-one with your teacher", d: "Week 1: your résumé, your English" },
 ] as const;
 
 /**
- * The rounds after the test, by hiring route and exam. Private-job rows are
- * the usual shape, not one employer's rules. MBA and government rows are as
- * reported for the 2026–27 cycle. Formats change by employer, institute and
- * year: the page tells learners to check their own mail or call letter.
- * Sources: institute notices and coverage checked 6 December 2026.
+ * The rounds in private-company hiring, by route. These are the usual shape,
+ * not one employer's rules: the page tells learners to read their own mail.
+ * One light row says what carries over to MBA and government interviews.
  */
 export const GDPI_ROUNDS: {
   who: string;
-  track: "jobs" | "mba" | "govt";
+  track: "jobs" | "other";
   rounds: ClassKind[];
   note: string;
   when: string;
@@ -299,53 +299,11 @@ export const GDPI_ROUNDS: {
     when: "All year, often within 1–2 weeks of applying",
   },
   {
-    who: "Most IIMs (CAT)",
-    track: "mba",
-    rounds: ["wat", "pi"],
-    note: "WAT + PI; most have dropped the GD, a few run PI only",
-    when: "Feb–Apr 2027, after the CAT result in early January",
-  },
-  {
-    who: "XLRI (XAT)",
-    track: "mba",
-    rounds: ["wat", "gd", "pi"],
-    note: "Essay, GD in some panels, then PI",
-    when: "Into March",
-  },
-  {
-    who: "Symbiosis (SNAP)",
-    track: "mba",
-    rounds: ["gd", "pi", "wat"],
-    note: "Group exercise + interaction; some institutes add a WAT",
-    when: "After the SNAP result (12 Jan 2027, expected)",
-  },
-  {
-    who: "FMS, MDI and others",
-    track: "mba",
-    rounds: ["wat", "gd", "pi"],
-    note: "Mixes of extempore, WAT, GD and PI by school",
-    when: "Feb–Apr 2027",
-  },
-  {
-    who: "SBI PO",
-    track: "govt",
-    rounds: ["gd", "pi"],
-    note: "Group exercise (20 marks) + interview (30); a psychometric test goes to the panel",
-    when: "Phase III, December 2026",
-  },
-  {
-    who: "IBPS PO / RBI Grade B",
-    track: "govt",
+    who: "MBA or government interview",
+    track: "other",
     rounds: ["pi"],
-    note: "Interview only; IBPS PO is 100 marks, 20% of the final merit",
-    when: "After the Mains result",
-  },
-  {
-    who: "UPSC, state PSC",
-    track: "govt",
-    rounds: ["pi"],
-    note: "Personality test built from your DAF",
-    when: "After Mains",
+    note: "The speaking practice carries over; we do not teach the exam's content",
+    when: "Check your own call letter",
   },
 ];
 
@@ -362,23 +320,9 @@ export const GDPI_MARKET = [
     v: "₹99/mock · ₹299/month",
     note: "No human panel",
   },
-  { k: "A single mock PI", lo: 399, hi: 999, v: "₹399–₹999", note: "One session" },
+  { k: "A single mock interview", lo: 399, hi: 999, v: "₹399–₹999", note: "One session" },
   {
-    k: "Bank PO interview programmes",
-    lo: 2600,
-    hi: 3500,
-    v: "₹2,600–₹3,500",
-    note: "Interview only",
-  },
-  {
-    k: "RBI Grade B interview programmes",
-    lo: 10000,
-    hi: 13500,
-    v: "₹10,000–₹13,500",
-    note: "1–3 mocks",
-  },
-  {
-    k: "MBA mock-count packages",
+    k: "Multi-mock GD-PI packages",
     lo: 5999,
     hi: 17999,
     v: "₹5,999–₹17,999",
@@ -398,40 +342,38 @@ export const GDPI_MARKET_CHECKED = "6 December 2026";
 
 export const GDPI_TRACKS = [
   {
-    key: "jobs",
+    key: "fresher",
     tag: "Main track",
-    title: "Private-job interviews",
-    who: "Freshers in campus placements and off-campus drives, and working people switching jobs: HR, manager and final rounds.",
+    title: "Freshers: campus and off-campus",
+    who: "Final-year students and recent graduates facing placement drives, walk-ins and first-job interviews.",
+    veil: "veil-coral",
     asks: [
       "Tell me about yourself",
+      "Your projects and internships",
       "Why this company, why this role",
-      "Strengths, weaknesses, gaps, job switches",
-      "Salary expectations and notice period",
+      "Strengths, weaknesses, a gap year",
     ],
   },
   {
-    key: "mba",
-    tag: "MBA",
-    title: "B-school WAT · GD · PI",
-    who: "CAT, XAT, CMAT, SNAP, MAT takers waiting for, or holding, calls. Most IIM rounds are now WAT + PI.",
+    key: "switch",
+    tag: "Main track",
+    title: "Job switchers",
+    who: "Working people moving companies or roles: manager, technical-communication and HR rounds.",
+    veil: "veil-navy",
     asks: [
-      "Why MBA, why now, why us",
-      "Your graduation subject, in depth",
-      "Work experience and goals",
-      "Business and economy news",
+      "Why are you leaving?",
+      "A time you solved a problem (STAR)",
+      "Salary expectations",
+      "Notice period and joining date",
     ],
   },
   {
-    key: "govt",
-    tag: "Govt",
-    title: "Government interview boards",
-    who: "Bank PO / SO (incl. the SBI PO group exercise), RBI Grade B, state PSC, PSU, UPSC personality test.",
-    asks: [
-      "Questions from your DAF or form",
-      "Banking awareness: RBI, inclusion, payments",
-      "The job itself: what a PO or officer does",
-      "Ethics, situations, your home state",
-    ],
+    key: "other",
+    tag: "Also helps",
+    title: "MBA or government interview",
+    who: "The intro, clear answers and GD practice carry over. We do not teach GK, banking awareness or exam content.",
+    veil: "veil-green",
+    asks: ["Tell me about yourself", "Why this course or service", "A current-affairs opinion"],
   },
 ] as const;
 
@@ -457,7 +399,7 @@ export const GDPI_KIT = [
   { icon: "clipboard", t: "Question Bank", d: "30–40 questions from your own résumé" },
   { icon: "check", t: "10 core answers", d: "Why this company, why hire you, strengths, goals" },
   { icon: "messages", t: "GD & group-exercise toolkit", d: "Openings, case frames, summaries" },
-  { icon: "pen", t: "Email, essay & WAT templates", d: "Plus 3 marked timed written rounds" },
+  { icon: "pen", t: "Email and essay templates", d: "Plus 3 marked timed written rounds" },
   { icon: "globe", t: "Current-affairs sheet", d: "The month's news, ready to quote" },
   { icon: "video", t: "4 recorded mock PIs", d: "Replay them before the real panel" },
   { icon: "shield", t: "Interview-Day Kit", d: "Dress, documents, online setup" },
@@ -480,8 +422,8 @@ export const GDPI_FIT = {
   ],
   no: [
     "You cannot yet form a sentence in English: start with Basic Spoken English",
-    "You want a written-exam course (aptitude tests, CAT, bank or SSC prelims)",
-    "You want technical, GK or banking-awareness coaching: we train how you say it",
+    "You want an aptitude-test or entrance-exam course",
+    "You want technical or subject coaching: we train how you say it",
     "You want a guaranteed job, call or seat: nobody can promise that",
   ],
 } as const;
@@ -492,8 +434,8 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
     a: "₹4,999 for the full month, inclusive of taxes. There is no admission fee, no registration fee and no separate charge for study material or mock recordings. That is about ₹385 per live class.",
   },
   {
-    q: "Who is this course for: private jobs, MBA or government?",
-    a: "Private-job interviews first: freshers in campus placements and off-campus drives, and working people switching jobs, for the HR, manager and final rounds. MBA WAT-GD-PI rounds and government interview boards are second tracks. Group discussions and written rounds are shared by everyone; the mock interviews split by track and are built from your own résumé or form.",
+    q: "Who is this course for?",
+    a: "People facing private-company job interviews: freshers in campus placements, off-campus drives and walk-ins, and working people switching jobs, for the HR, manager and final rounds. You should already speak in English sentences. Every mock interview is built from your own résumé and the job you are applying for.",
   },
   {
     q: "I have a private-company job interview. Will this course help?",
@@ -505,31 +447,27 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How many mock interviews, written rounds and GDs do I get?",
-    a: "Each learner gets 4 recorded mock interviews (1 private, 3 in front of a panel), 3 timed written rounds (email, essay or WAT) marked by the teacher, 5 GD, group-exercise or case rounds, and 3 two-minute extempores, plus 4 hours one-to-one in week 1, including a full English and communication review.",
+    a: "Each learner gets 4 recorded mock interviews (1 private, 3 in front of a panel), 3 timed written rounds (email or essay) marked by the teacher, 5 GD, group-exercise or case rounds, and 3 two-minute extempores, plus 4 hours one-to-one in week 1, including a full English and communication review.",
   },
   {
     q: "Why is the first week one-to-one?",
-    a: "Your interview is built from your own résumé (or your application form or DAF). In the private week the teacher records a cold mock interview, goes through your résumé line by line and fixes your core answers, so you join the group with your own question bank instead of a generic list.",
+    a: "Your interview is built from your own résumé. In the private week the teacher records a cold mock interview, goes through your résumé line by line and fixes your core answers, so you join the group with your own question bank instead of a generic list.",
   },
   {
     q: "Why 6 to 8 learners in the group weeks?",
     a: "A group discussion needs real voices to compete with. Below 6 it stops feeling like a GD; above 8 not everyone gets enough turns. With 6 to 8, every learner speaks in every class and sits in the interview hot seat.",
   },
   {
-    q: "Do you cover MBA and government interviews too?",
-    a: "Yes, as second tracks. MBA learners get WAT practice and academics, work-experience and B-school questions; government and bank aspirants get DAF, home-state, ethics and job-role questions, and the group exercise some bank boards use. We train how you answer in English, not GK or banking-awareness content.",
-  },
-  {
-    q: "Do IIMs still have a group discussion?",
-    a: "Most IIMs now run a written ability test (WAT) and a personal interview, and have dropped the GD. GDs and group exercises are still used by XLRI and several other B-schools, Symbiosis (group exercise) and the SBI PO Phase III (a group exercise worth 20 marks). Many campus placement drives also run a GD. Check your own call letter for your format.",
+    q: "Can I use this course for an MBA or government interview?",
+    a: "The speaking practice carries over: a 60-second introduction, clear answers under pressure, group discussions and mock interviews. But the course is built around private-company hiring, and we do not teach exam content such as GK, banking awareness or B-school preparation. If that content is what you need, take a specialist course for it.",
   },
   {
     q: "When should I join?",
-    a: "About 4 weeks before your interview, or as soon as you start applying or a placement drive is announced. Job switchers often get an interview within 1–2 weeks of applying, so start the course when you start applying. For the 2027 MBA cycle, most IIM WAT-PI rounds run from February to April. If your interview is sooner than 4 weeks, message us on WhatsApp before you pay and we will tell you honestly what fits.",
+    a: "About 4 weeks before your interview, or as soon as you start applying or a placement drive is announced. Job switchers often get an interview within 1–2 weeks of applying, so start the course when you start applying. If your interview is sooner than 4 weeks, message us on WhatsApp before you pay and we will tell you honestly what fits.",
   },
   {
-    q: "Can you guarantee a job, a call or a seat?",
-    a: "No. We rehearse the interview, the group discussion and the written round with you. The result depends on your profile, the role and the panel. Nobody honest can promise a job or a seat.",
+    q: "Can you guarantee a job?",
+    a: "No. We rehearse the interview, the group discussion and the written round with you. The result depends on your profile, the role and the panel. Nobody honest can promise a job.",
   },
 ];
 
@@ -549,13 +487,13 @@ export const GDPI_PRICE_FAQS: {
 }[] = [
   {
     viz: "ladder",
-    q: "How much does a GDPI course cost in India?",
-    a: "Public prices checked on 6 December 2026: AI mock-interview apps ₹99–₹299, a single mock PI ₹399–₹999, bank PO interview programmes ₹2,600–₹3,500, MBA mock-count packages ₹5,999–₹17,999 (some plus GST), RBI Grade B interview programmes ₹10,000–₹13,500, and premium one-to-one programmes ₹19,999–₹30,000. GDPI Preparation is ₹4,999 inclusive of taxes: below every multi-mock MBA package, above a single session.",
+    q: "How much does an interview preparation course cost in India?",
+    a: "Public prices checked on 6 December 2026: AI mock-interview apps ₹99–₹299, a single mock interview ₹399–₹999, multi-mock GD-PI packages ₹5,999–₹17,999 (some plus GST), and premium one-to-one programmes ₹19,999–₹30,000. GDPI Preparation is ₹4,999 inclusive of taxes: below every multi-mock package, above a single session.",
   },
   {
     viz: "unit",
     q: "What does ₹4,999 work out to per class, per hour and per mock round?",
-    a: "About ₹385 per live class (13 classes), ₹286 per live hour (17.5 hours) and ₹333 per marked round (4 mock interviews, 3 WATs, 5 group rounds and 3 extempores). A single mock interview bought on its own costs ₹399–₹999.",
+    a: "About ₹385 per live class (13 classes), ₹286 per live hour (17.5 hours) and ₹333 per marked round (4 mock interviews, 3 written rounds, 5 group rounds and 3 extempores). A single mock interview bought on its own costs ₹399–₹999.",
   },
   {
     viz: "gst",
@@ -565,7 +503,39 @@ export const GDPI_PRICE_FAQS: {
   {
     viz: "covers",
     q: "Is an AI mock-interview app enough for GDPI preparation?",
-    a: "It helps you rehearse answers, but it has no human panel, no group discussion and no teacher marking your WAT. Use one between classes for extra practice; use a live course or a human mock to practise the panel itself.",
+    a: "It helps you rehearse answers, but it has no human panel, no group discussion and no teacher marking your written round. Use one between classes for extra practice; use a live course or a human mock to practise the panel itself.",
+  },
+];
+
+/**
+ * Job-interview questions people search for and ask assistants, each answered
+ * in full beside a diagram. They join the page's FAQPage JSON-LD and llms
+ * output; the visible text is the same text, so crawlers and readers match.
+ */
+export const GDPI_GUIDE_FAQS: {
+  q: string;
+  a: string;
+  viz: "rounds" | "intro" | "star" | "hr";
+}[] = [
+  {
+    viz: "rounds",
+    q: "What are the rounds in a private-company job interview in India?",
+    a: "Most private-company hiring in India runs in this order: an online or written test (aptitude, sometimes an email or essay), a group discussion in many campus and mass-hiring drives, a technical or manager round, and then the HR round before the offer. Experienced hires usually skip the test and the GD and go straight to the manager and HR rounds. Each employer sets its own order, so read the recruiter's mail.",
+  },
+  {
+    viz: "intro",
+    q: "How do I answer “Tell me about yourself” in a job interview?",
+    a: "Use present, past, future in 60 to 90 seconds. Present: who you are now, your degree or role, in one line. Past: two proofs, such as a project, an internship or a result, with numbers. Future: why this role at this company is your next step. Then stop and let the interviewer pick a thread. Do not recite your résumé, your family details or your hobbies unless asked.",
+  },
+  {
+    viz: "star",
+    q: "What is the STAR method for interview answers?",
+    a: "STAR is a way to answer “tell me about a time when…” questions: Situation (the context, in one line), Task (what you had to do), Action (what you did, the longest part) and Result (what changed, with a number if you can). A good STAR answer runs about 1 to 2 minutes, and most of the time goes to Action. Manager rounds and experienced-hire interviews lean on it.",
+  },
+  {
+    viz: "hr",
+    q: "What are the most common HR interview questions?",
+    a: "The same ten come up again and again: tell me about yourself; why this company; why this role; your strengths; your weaknesses; why should we hire you; where you see yourself in five years; why you are leaving your job, or a gap in your résumé; your salary expectations; and do you have any questions for us. Prepare a short, true answer to each, and say it out loud.",
   },
 ];
 
@@ -576,9 +546,9 @@ export function gdpiCourseLd(abs: (p: string) => string, orgId: string) {
     "@context": "https://schema.org",
     "@type": "Course",
     "@id": `${url}#course`,
-    name: "Job Interview & GDPI Preparation (1 month)",
+    name: "Job Interview & GD Preparation (1 month)",
     description:
-      "1-month interview course for private-job HR, manager and campus placement rounds, with MBA WAT-GD-PI and government-board tracks: 4 private one-to-one classes, including an English and communication review, then 9 live group classes in a batch of 6–8. ₹4,999 inclusive of taxes, no admission fee.",
+      "1-month job-interview course for freshers and job switchers in private-company hiring: HR, manager, group-discussion and written rounds. 4 private one-to-one classes, including an English and communication review, then 9 live group classes in a batch of 6–8. ₹4,999 inclusive of taxes, no admission fee.",
     url,
     inLanguage: "en-IN",
     educationalLevel: "Intermediate",

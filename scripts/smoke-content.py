@@ -170,7 +170,7 @@ c.append((read("course-gdpi-preparation.md") is not None, "no .md twin"))
 c.append(("no admission fee" in (gp or "").lower(), "no-admission-fee line missing"))
 scenario(f"Prospect on golden course page {GDPI}", c)
 gdpi_qs = [q.get("name", "") for blk in blocks for b in walk(blk) if b.get("@type") == "FAQPage" for q in b.get("mainEntity", [])]
-price_qs = ["How much does a GDPI course cost in India?", "Do GDPI course prices include GST?"]
+price_qs = ["How much does an interview preparation course cost in India?", "Do GDPI course prices include GST?"]
 scenario("GDPI price guide: questions visible and in FAQPage JSON-LD", [
     *[(q in gdpi_qs, f"not in FAQPage: {q}") for q in price_qs],
     *[(q in (gp or ""), f"not visible: {q}") for q in price_qs],

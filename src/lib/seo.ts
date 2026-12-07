@@ -126,7 +126,7 @@ export const COVERAGE_CITIES = [
  */
 export { RATING } from "@/lib/rating";
 import { RATING } from "@/lib/rating";
-import { GDPI, GDPI_FAQS, GDPI_PRICE_FAQS, gdpiCourseLd } from "@/lib/gdpi";
+import { GDPI, GDPI_FAQS, GDPI_GUIDE_FAQS, GDPI_PRICE_FAQS, gdpiCourseLd } from "@/lib/gdpi";
 
 /** "5.0★" — the display form used in stat tiles and stickers. */
 export const RATING_DISPLAY = `${RATING.value}★`;
@@ -779,42 +779,42 @@ export const EVERY_PAGE_KEYWORDS = uniqueKeywords(
 const RAW_PAGES: Record<string, PageSeo> = {
   [GDPI.path]: {
     path: GDPI.path,
-    title: "Job Interview & GDPI Preparation Online: 1 Month, ₹4,999",
+    title: "Job Interview & GD Preparation Online: 1 Month, ₹4,999",
     description:
-      "1-month job interview course: HR, manager and placement rounds first, plus MBA GD-PI and govt boards. 4 private 1:1 classes, 9 live group classes. ₹4,999.",
+      "1-month job interview course for freshers and job switchers: HR, manager and GD rounds. 4 private 1:1 classes, then 9 live mock classes. ₹4,999 all-in.",
     shortTitle: "GDPI Preparation",
     keywords: [
       "job interview preparation course online",
       "hr interview preparation online india",
-      "campus placement interview preparation",
       "interview preparation for freshers",
+      "campus placement interview preparation",
       "job switch interview preparation",
-      "gdpi preparation online",
-      "gd pi coaching online india",
-      "mba gd pi preparation course",
-      "wat gd pi preparation online",
-      "group discussion and personal interview classes",
-      "bank po interview preparation online",
-      "government job interview preparation course",
-      "upsc personality test mock interview english",
-      "gdpi coaching fees",
-      "gd pi course no admission fee",
+      "mock interview online india",
+      "hr interview questions and answers",
+      "tell me about yourself answer for freshers",
+      "star method interview answers",
+      "group discussion for placements",
+      "english for job interviews india",
+      "interview preparation course fees india",
       // Reach of the retired /course-interview-preparation (redirects here).
       "interview preparation course online india",
       "hr interview english class india",
-      "tell me about yourself class english",
       "interview mock class online india",
-      "interview preparation fees india",
-      "english for job interviews india",
+      "gdpi preparation online",
+      "gd pi course no admission fee",
     ],
     ogImage: "/og/default.jpg",
     priority: 0.8,
     changefreq: "weekly",
     dateModified: "2026-12-06",
     summary:
-      "GDPI Preparation: 1 month, ₹4,999 inclusive of taxes, no admission fee. Private-job interviews first (campus placements, off-campus drives, job switches: HR, manager and final rounds), with MBA WAT-GD-PI and government-board tracks. Week 1: four private 60-minute one-to-one classes (cold mock, résumé-based question bank, core answers, an intensive English and communication review). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (written rounds, GD, HR and manager rounds, full mock panels). No guaranteed job or seat.",
+      "GDPI Preparation: a 1-month job interview course, ₹4,999 inclusive of taxes, no admission fee. For private-company hiring: freshers (campus placements, off-campus drives, walk-ins) and job switchers (manager, HR and final rounds). Week 1: four private 60-minute one-to-one classes (cold mock, résumé-based question bank, core answers, an intensive English and communication review). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (written rounds, GD, HR and manager rounds, full mock panels). On-page guides answer the rounds of a job interview, “Tell me about yourself”, the STAR method and common HR questions. No guaranteed job.",
     // Price questions are answered beside the market chart, with their own charts.
-    faqs: [...GDPI_FAQS, ...GDPI_PRICE_FAQS.map(({ q, a }) => ({ q, a }))],
+    faqs: [
+      ...GDPI_FAQS,
+      ...GDPI_GUIDE_FAQS.map(({ q, a }) => ({ q, a })),
+      ...GDPI_PRICE_FAQS.map(({ q, a }) => ({ q, a })),
+    ],
     breadcrumb: [
       { name: "English & Career Courses", path: "/english-career" },
       { name: "GDPI Preparation", path: GDPI.path },
