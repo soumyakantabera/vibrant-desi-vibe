@@ -194,16 +194,21 @@ function Page() {
             }
             subtitle="Basic Spoken, Intermediate Spoken, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and duration."
           />
-          <section
-            id="golden-course"
-            aria-labelledby="golden-course-title"
-            className="mb-12 scroll-mt-28"
-          >
-            <h2 id="golden-course-title" className="sr-only">
-              Golden course: GDPI Preparation
-            </h2>
-            <GdpiGoldenCard goal="gdpi_golden_hub" />
-          </section>
+          {/* Work & Career is now one course: GDPI & Interview Preparation
+              (the 2-month Interview Preparation course was retired Dec 2026).
+              The old category anchor stays so #work-and-career links land here. */}
+          <div id="work-and-career" className="scroll-mt-28">
+            <section
+              id="golden-course"
+              aria-labelledby="golden-course-title"
+              className="mb-12 scroll-mt-28"
+            >
+              <h2 id="golden-course-title" className="sr-only">
+                Work &amp; Career: GDPI &amp; Interview Preparation
+              </h2>
+              <GdpiGoldenCard goal="gdpi_golden_hub" />
+            </section>
+          </div>
           <div className="space-y-10">
             {COURSE_CATEGORIES.map((group) => (
               <section
