@@ -21,8 +21,8 @@ const H = {
 };
 const THEME = {
   name: "Learn With Smile",
-  headFontFace: "Arial",
-  bodyFontFace: "Arial",
+  headFontFace: "Bricolage Grotesque",
+  bodyFontFace: "DM Sans",
   colors: {
     dk1: H.ink, lt1: H.white, dk2: H.deep, lt2: H.paper,
     accent1: H.green, accent2: H.sun, accent3: H.indigo, accent4: H.violet,
@@ -84,7 +84,7 @@ async function photo(file, w, h) {
     cal: [pi.PiCalendarCheckFill, H.white], video: [pi.PiVideoCameraFill, H.white], arrows: [pi.PiArrowsClockwiseFill, H.white],
     seed: [pi.PiPlantFill, H.white], mic: [pi.PiMicrophoneStageFill, H.white], trend: [pi.PiTrendUpFill, H.white],
     blocks: [pi.PiCubeFill, H.white], sun: [pi.PiSunFill, H.white], chat2: [pi.PiChatCircleDotsFill, H.white],
-    speak: [pi.PiSpeakerHighFill, H.white], pen: [pi.PiPencilSimpleLineFill, H.white], ear: [pi.PiEarFill, H.white],
+    speak: [pi.PiSpeakerHighFill, H.white], userG: [pi.PiUserFill, H.green], userX: [pi.PiUserFill, "B9C2CE"], userY: [pi.PiUserFill, H.sun], play: [pi.PiPlayCircleFill, H.white], appW: [pi.PiDeviceMobileSpeakerFill, H.white], pen: [pi.PiPencilSimpleLineFill, H.white], ear: [pi.PiEarFill, H.white],
     book: [pi.PiBookOpenTextFill, H.white], arrowR: [pi.PiArrowRightBold, H.graphite], check: [pi.PiCheckCircleFill, H.green],
     checkW: [pi.PiCheckCircleFill, H.sun], wa: [pi.PiWhatsappLogoFill, H.white], mail: [pi.PiEnvelopeSimpleFill, H.white],
     globe: [pi.PiGlobeFill, H.white], phone: [pi.PiDeviceMobileFill, H.white], star: [pi.PiStarFill, H.sun],
@@ -110,7 +110,8 @@ async function photo(file, w, h) {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.38, rectRadius: 0.19, fill: { color: fill }, line: { type: "none" }, objectName: name });
     s.addText(text, { x, y, w, h: 0.38, fontSize: fs, bold: true, color, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: name + " text" });
   };
-  const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, color: H.ink, fontSize: 14, valign: "top" }, o));
+  const HEAD = "Bricolage Grotesque";
+  const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, color: H.ink, fontSize: 14, valign: "top" }, (o.bold && (o.fontSize || 14) >= 15 && !o.italic) ? { fontFace: HEAD } : {}, o));
 
   const content = (sec, kicker, title) => {
     const s = pres.addSlide({ masterName: "LWS Content", sectionTitle: sec });
@@ -184,32 +185,60 @@ async function photo(file, w, h) {
   pres.addSection({ title: "How it works" });
   {
     const s = content("How it works", "02 · Why small batches", "6 learners. So you actually speak.");
-    card(s, 0.6, 1.65, 6.9, 5.0, H.white, "chart card");
-    T(s, "Your speaking time in a 60-minute communication block", { x: 0.85, y: 1.85, w: 6.4, h: 0.35, fontSize: 15, bold: true });
-    T(s, "Minutes per learner, if the time is shared equally", { x: 0.85, y: 2.2, w: 6.4, h: 0.3, fontSize: 12, color: H.graphite });
-    s.addChart(pres.charts.BAR, [{ name: "Minutes each", labels: ["Our batch (6)", "Typical batch (15)", "Crowded batch (30)"], values: [10, 4, 2] }], {
-      x: 0.75, y: 2.55, w: 6.6, h: 3.95, barDir: "bar", catAxisOrientation: "maxMin",
-      chartColors: [H.green, "B9C2CE", "B9C2CE"], invertedColors: [H.green], varyColors: true,
-      showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '0" min"', dataLabelFontSize: 16, dataLabelFontBold: true, dataLabelColor: H.ink,
-      dataLabelFontFace: "+mn-lt",
-      catAxisLabelColor: H.ink, catAxisLabelFontSize: 13, catAxisLabelFontFace: "+mn-lt", catAxisLineShow: false,
-      valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, valAxisMaxVal: 12, barGapWidthPct: 45,
-      showLegend: false, objectName: "speaking time chart",
+    T(s, "Your share of a 60-minute speaking block, if the time is shared equally", { x: 0.6, y: 1.5, w: 8.3, h: 0.35, fontSize: 14, color: H.graphite });
+    const groups = [
+      { lab: "Learn With Smile", n: 6, cols: 3, rows: 2, min: "10 min", ours: true },
+      { lab: "Typical class", n: 15, cols: 5, rows: 3, min: "4 min" },
+      { lab: "Crowded class", n: 30, cols: 6, rows: 5, min: "2 min" },
+    ];
+    groups.forEach((g, i) => {
+      const x = 0.6 + i * 2.8, y = 2.0, w = 2.6, h = 2.85;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.15, fill: { color: g.ours ? H.greenSoft : H.paper }, line: { color: g.ours ? H.green : H.border, width: g.ours ? 1.5 : 0.75 }, objectName: g.lab + " card" });
+      T(s, g.lab.toUpperCase(), { x: x + 0.2, y: y + 0.15, w: w - 0.4, h: 0.26, fontSize: 10, bold: true, color: g.ours ? H.green : H.graphite, charSpacing: 1.2 });
+      T(s, `${g.n} learners`, { x: x + 0.2, y: y + 0.4, w: w - 0.4, h: 0.32, fontSize: 15, bold: true });
+      const gw = 2.1, gh = 1.1, cell = Math.min(gw / g.cols, gh / g.rows), d = cell * 0.82;
+      const ox = x + (w - cell * g.cols) / 2, oy = y + 0.85 + (gh - cell * g.rows) / 2;
+      for (let j = 0; j < g.n; j++) {
+        const cx = ox + (j % g.cols) * cell + (cell - d) / 2, cy = oy + Math.floor(j / g.cols) * cell + (cell - d) / 2;
+        s.addImage({ data: j === 0 ? ic.userY : g.ours ? ic.userG : ic.userX, x: cx, y: cy, w: d, h: d, objectName: `${g.lab} learner ${j + 1}` });
+      }
+      T(s, g.min, { x: x + 0.2, y: y + 2.05, w: w - 0.4, h: 0.5, fontSize: 28, bold: true, color: g.ours ? H.green : H.graphite });
+      T(s, "of speaking, per learner", { x: x + 0.2, y: y + 2.5, w: w - 0.4, h: 0.26, fontSize: 11, color: H.graphite });
     });
+    s.addImage({ data: ic.userY, x: 0.6, y: 4.95, w: 0.22, h: 0.22 });
+    T(s, "= you", { x: 0.88, y: 4.95, w: 1.0, h: 0.22, fontSize: 11, color: H.graphite, valign: "middle" });
+
+    // inside a class
+    T(s, "Inside every 90-minute class", { x: 0.6, y: 5.3, w: 4, h: 0.3, fontSize: 15, bold: true });
+    pill(s, "Grammar", 4.95, 5.27, 1.1, H.sunSoft, H.saffron, "legend grammar", 10);
+    pill(s, "Speaking & communication", 6.15, 5.27, 2.35, H.greenSoft, H.green, "legend speaking", 10);
+    const an = [[COURSE.basic, 30], [COURSE.inter, 0], [COURSE.mid, 30]];
+    an.forEach(([k, gm], i) => {
+      const y = 5.75 + i * 0.32, bx = 3.2, bw = 5.4;
+      T(s, k.name, { x: 0.6, y, w: 2.55, h: 0.26, fontSize: 11, bold: true, valign: "middle" });
+      if (gm) {
+        s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y, w: bw / 3 - 0.03, h: 0.26, rectRadius: 0.06, fill: { color: H.sun }, line: { type: "none" }, objectName: k.name + " grammar" });
+        T(s, "30 min", { x: bx, y, w: bw / 3 - 0.03, h: 0.26, fontSize: 10, bold: true, align: "center", valign: "middle" });
+      }
+      const sx = gm ? bx + bw / 3 : bx, sw = gm ? bw * 2 / 3 : bw;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: sx, y, w: sw, h: 0.26, rectRadius: 0.06, fill: { color: k.c }, line: { type: "none" }, objectName: k.name + " speaking" });
+      T(s, gm ? "60 min" : "90 min, all speaking", { x: sx, y, w: sw, h: 0.26, fontSize: 10, bold: true, color: H.white, align: "center", valign: "middle" });
+    });
+
     const facts = [
-      ["video", H.green, "2 live classes a week", "Always with your teacher, never pre-recorded"],
-      ["clock", H.indigo, "90 minutes per class", "30 min grammar + 60 min speaking*"],
+      ["video", H.green, "2 live classes a week", "Always with your teacher, in real time"],
       ["cal", H.violet, "Flexible timings", "Afternoon, evening and night IST slots"],
       ["arrows", H.saffron, "Extendable", "Need more time? Extend any course"],
+      ["play", H.indigo, "Recordings to revise", "Missed something? Watch it again"],
     ];
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 9.15, y: 2.0, w: 3.58, h: 4.65, rectRadius: 0.15, fill: { color: H.paper }, line: { type: "none" }, objectName: "facts panel" });
     facts.forEach(([k, col, h, b], i) => {
-      const y = 1.65 + i * 1.27;
-      circleIcon(s, k, 7.95, y + 0.1, 0.8, col, h);
-      T(s, h, { x: 8.95, y: y + 0.08, w: 3.8, h: 0.42, fontSize: 19, bold: true });
-      T(s, b, { x: 8.95, y: y + 0.5, w: 3.8, h: 0.4, fontSize: 14, color: H.graphite });
+      const y = 2.25 + i * 1.1;
+      circleIcon(s, k, 9.35, y, 0.65, col, h);
+      T(s, h, { x: 10.15, y: y - 0.03, w: 2.5, h: 0.36, fontSize: 15, bold: true });
+      T(s, b, { x: 10.15, y: y + 0.33, w: 2.5, h: 0.5, fontSize: 12, color: H.graphite });
     });
-    T(s, "*Interactive Speaking is 90 minutes of pure speaking.", { x: 7.95, y: 6.38, w: 4.8, h: 0.28, fontSize: 11, italic: true, color: H.graphite });
-    s.addNotes("This is our biggest difference. In a 30-student class you speak once a week and listen for the rest. With about 6 learners, everyone speaks in every class, and the teacher hears the same mistake every week until it goes away. The chart is simple arithmetic: 60 minutes of communication divided by the batch size. Classes are live, twice a week, 90 minutes, at flexible IST timings, and every course can be extended.");
+    s.addNotes("This is our biggest difference. In a 30-student class you speak for about 2 minutes and listen for the rest. With about 6 learners, everyone speaks in every class, and the teacher hears the same mistake every week until it goes away. The numbers are simple arithmetic: 60 minutes of speaking time divided by the batch size. Each 90-minute class is 30 minutes grammar plus 60 minutes speaking, except Interactive, which is speaking for all 90 minutes. Classes are live, twice a week, at flexible IST timings; courses are extendable and recordings are there for revision.");
   }
 
   // =====================================================================
@@ -279,7 +308,7 @@ async function photo(file, w, h) {
       { text: "introduce yourself and handle everyday talk." },
     ], { x: 5.95, y: 2.08, w: 6.8, h: 0.4, fontSize: 14, valign: "middle" });
     T(s, "Only here: learn in Hindi or English", { x: 0.6, y: 2.08, w: 4.8, h: 0.4, fontSize: 15, bold: true, italic: true, color: k.c, valign: "middle" });
-    s.addNotes("Basic Spoken English, our Zero to Hero course. Six months, two live classes a week, taught in Hindi or English, so nobody gets lost. Each class: 30 minutes of grammar then a full hour of speaking. Module 1 builds the base, Module 2 is daily-life English, Module 3 is real conversations including phone etiquette and 'tell me about yourself' for interviews. ₹999 a month, inclusive of taxes. That's roughly ₹125 per live 90-minute class.");
+    s.addNotes("Basic Spoken English, our Zero to Hero course. Six months, two live classes a week, taught in Hindi or English, so nobody gets lost. Each class: 30 minutes of grammar then a full hour of speaking. Module 1 builds the base, Module 2 is daily-life English, Module 3 is real conversations including phone etiquette and 'tell me about yourself' for interviews. ₹999 a month, inclusive of taxes.");
   }
 
   // =====================================================================
@@ -295,7 +324,7 @@ async function photo(file, w, h) {
     const chips = [["3 months", 1.4], ["English", 1.15], ["₹1,599 / month", 1.75]];
     let cx = 4.9;
     chips.forEach(([t, w], i) => { pill(s, t, cx, 1.6, w, i === 2 ? H.sun : k.soft, i === 2 ? H.ink : k.c, "chip " + t, 13); cx += w + 0.15; });
-    T(s, "For people who know English but hesitate", { x: cx + 0.05, y: 1.6, w: 12.75 - cx, h: 0.38, fontSize: 12, color: H.graphite, valign: "middle" });
+    T(s, "For hesitant speakers", { x: cx + 0.05, y: 1.6, w: 12.75 - cx, h: 0.38, fontSize: 12, color: H.graphite, valign: "middle" });
 
     const months = [
       ["Month 1", "Confident Conversations", "Icebreakers & small talk · active listening · pronunciation & rhythm · overcoming hesitation · formal introductions at work"],
@@ -331,14 +360,16 @@ async function photo(file, w, h) {
       ["Stage 2", "Expanding & Connecting", "Connectors & modals", "Summarising · describing experiences · negotiation · meetings: clarify, agree, follow up"],
       ["Stage 3", "Fluency & Confidence", "Conditionals: 0, 1st, 2nd", "Debates · 2–3 min talks + Q&A · mock interviews & presentations · role-play"],
     ];
+    const shades = ["6F8DF2", H.indigo, "1F3FB5"];
     stages.forEach(([st, t, g, sp], i) => {
-      const x = 0.6 + i * 3.25, y = 2.2, w = 3.05;
-      card(s, x, y, w, 3.15, H.white, st);
-      T(s, st.toUpperCase(), { x: x + 0.25, y: y + 0.2, w: w - 0.5, h: 0.28, fontSize: 11, bold: true, color: k.c, charSpacing: 1.5 });
-      T(s, t, { x: x + 0.25, y: y + 0.48, w: w - 0.4, h: 0.4, fontSize: 15, bold: true });
-      T(s, [{ text: "Grammar  ", options: { bold: true, color: k.c } }, { text: g }], { x: x + 0.25, y: y + 1.0, w: w - 0.45, h: 0.85, fontSize: 12 });
-      T(s, [{ text: "Speaking  ", options: { bold: true, color: k.c } }, { text: sp }], { x: x + 0.25, y: y + 1.9, w: w - 0.45, h: 1.15, fontSize: 12 });
-      if (i < 2) s.addImage({ data: ic.arrowR, x: x + w - 0.02, y: y + 1.4, w: 0.24, h: 0.24 });
+      const cx = 0.6 + i * 3.12;
+      s.addShape(i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, { x: cx, y: 2.2, w: 3.35, h: 0.75, fill: { color: shades[i] }, line: { type: "none" }, objectName: st + " chevron" });
+      T(s, [{ text: st.toUpperCase(), options: { fontSize: 9, charSpacing: 1.2, breakLine: true } }, { text: t, options: { fontSize: 14, fontFace: HEAD } }],
+        { x: cx + (i === 0 ? 0.2 : 0.45), y: 2.2, w: 2.6, h: 0.75, bold: true, color: H.white, valign: "middle" });
+      const x = 0.6 + i * 3.25, y = 3.15, w = 3.05;
+      card(s, x, y, w, 2.2, H.white, st + " card");
+      T(s, [{ text: "GRAMMAR", options: { bold: true, color: k.c, fontSize: 10, charSpacing: 1.2, breakLine: true } }, { text: g }], { x: x + 0.2, y: y + 0.15, w: w - 0.4, h: 0.8, fontSize: 12 });
+      T(s, [{ text: "SPEAKING", options: { bold: true, color: k.c, fontSize: 10, charSpacing: 1.2, breakLine: true } }, { text: sp }], { x: x + 0.2, y: y + 1.12, w: w - 0.4, h: 1.0, fontSize: 12 });
     });
     // four skills panel
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 10.4, y: 2.2, w: 2.33, h: 4.45, rectRadius: 0.15, fill: { color: k.c }, line: { type: "none" }, objectName: "four skills" });
@@ -396,9 +427,9 @@ async function photo(file, w, h) {
     const s = content("Compare & fees", "05 · Fees", "Simple monthly fees. No lump sum.");
     T(s, "Pay one month at a time. All fees inclusive of taxes.", { x: 0.6, y: 1.5, w: 9, h: 0.4, fontSize: 15, color: H.graphite });
     const fees = [
-      { k: COURSE.basic, mo: "₹999", m: 6, tot: "₹5,994", per: "≈ ₹125" },
-      { k: COURSE.inter, mo: "₹1,599", m: 3, tot: "₹4,797", per: "≈ ₹200" },
-      { k: COURSE.mid, mo: "₹1,999", m: 4, tot: "₹7,996", per: "≈ ₹250" },
+      { k: COURSE.basic, mo: "₹999", m: 6, tot: "₹5,994" },
+      { k: COURSE.inter, mo: "₹1,599", m: 3, tot: "₹4,797" },
+      { k: COURSE.mid, mo: "₹1,999", m: 4, tot: "₹7,996" },
     ];
     // header labels
     T(s, "Per month", { x: 4.0, y: 2.05, w: 1.4, h: 0.3, fontSize: 11, bold: true, color: H.graphite });
@@ -417,13 +448,12 @@ async function photo(file, w, h) {
       T(s, f.tot, { x: 9.2, y, w: 1.55, h: 0.8, fontSize: 18, bold: true, align: "right", valign: "middle" });
     });
     T(s, "Full course = monthly fee × months, excluding the one-time ₹399 admission.", { x: 0.6, y: 5.3, w: 10.3, h: 0.3, fontSize: 11, italic: true, color: H.graphite });
-    // per class strip
-    card(s, 0.6, 5.75, 10.3, 0.9, H.sunSoft, "per class", false);
-    T(s, "That's about", { x: 0.85, y: 5.75, w: 1.6, h: 0.9, fontSize: 13, bold: true, valign: "middle", color: H.saffron });
-    fees.forEach((f, i) => {
-      T(s, [{ text: f.per, options: { fontSize: 22, bold: true, color: H.ink } }, { text: "  per live class", options: { fontSize: 12, color: H.graphite } }],
-        { x: 2.45 + i * 2.75, y: 5.75, w: 2.7, h: 0.9, valign: "middle" });
-    });
+    // Bolo app strip
+    card(s, 0.6, 5.75, 10.3, 0.9, H.tealSoft, "bolo strip", false);
+    circleIcon(s, "appW", 0.8, 5.88, 0.64, H.teal, "Bolo app");
+    T(s, [{ text: "Bolo practice app, free with admission", options: { bold: true, color: H.teal, breakLine: true } },
+          { text: "Stories, grammar, conversation & speaking practice, with translations in 10 Indian languages." }],
+      { x: 1.6, y: 5.8, w: 9.1, h: 0.8, fontSize: 13, valign: "middle" });
     // admission card
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 11.15, y: 2.05, w: 1.58, h: 4.6, rectRadius: 0.15, fill: { color: H.deep }, line: { type: "none" }, objectName: "admission card" });
     T(s, "ONE-TIME ADMISSION", { x: 11.25, y: 2.2, w: 1.4, h: 0.5, fontSize: 10, bold: true, color: H.sun, charSpacing: 1, align: "center" });
@@ -434,7 +464,7 @@ async function photo(file, w, h) {
       s.addImage({ data: ic.checkW, x: 11.78, y, w: 0.32, h: 0.32 });
       T(s, p, { x: 11.2, y: y + 0.34, w: 1.48, h: 0.34, fontSize: 11, bold: true, color: H.white, align: "center" });
     });
-    s.addNotes("Fees are monthly and inclusive of taxes: no big lump sum, you pay one month at a time. Full-course totals are shown for transparency. Break it down per class: Basic works out to about ₹125 for a 90-minute live class with a teacher (assuming 8 classes a month). The ₹399 admission is paid once: it lets you switch courses, extend anytime, and includes study materials and the Bolo practice app, with stories, grammar and speaking practice and translations in 10 Indian languages.");
+    s.addNotes("Fees are monthly and inclusive of taxes: no big lump sum, you pay one month at a time. Full-course totals are shown for transparency. The ₹399 admission is paid once: it lets you switch courses, extend anytime, and includes study materials and the Bolo practice app, with stories, grammar and speaking practice and translations in 10 Indian languages.");
   }
 
   // =====================================================================
