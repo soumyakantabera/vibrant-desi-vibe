@@ -203,7 +203,7 @@ scenario("Old Interview Preparation link lands on the GDPI course", [
     ('rel="canonical" href="https://www.learnwithsmile.app/course-gdpi-preparation"' in old_h, "no canonical to GDPI"),
     ("course-interview-preparation" not in (page("/sitemap.xml") or open(os.path.join(DIST, "sitemap.xml"), encoding="utf-8").read()), "old URL still in the sitemap"),
     ("Interview Preparation" in (page(GDPI) or ""), "GDPI page does not name interview preparation"),
-    ("only have a job interview" in (page(GDPI) or ""), "no FAQ for job-interview visitors"),
+    ("I have a private-company job interview" in (page(GDPI) or ""), "no FAQ for job-interview visitors"),
 ])
 for slug in ["spoken-english", "intermediate-english", "interactive-speaking"]:
     h = page(f"/course-{slug}") or ""

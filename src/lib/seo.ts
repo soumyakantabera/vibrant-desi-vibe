@@ -779,11 +779,16 @@ export const EVERY_PAGE_KEYWORDS = uniqueKeywords(
 const RAW_PAGES: Record<string, PageSeo> = {
   [GDPI.path]: {
     path: GDPI.path,
-    title: "GDPI & Interview Preparation Online: 1 Month, ₹4,999",
+    title: "Job Interview & GDPI Preparation Online: 1 Month, ₹4,999",
     description:
-      "1-month GDPI & interview course: MBA WAT-GD-PI, govt boards and job HR rounds. 4 private 1:1 classes, then 9 live classes in a batch of 6–8. ₹4,999 all-in.",
+      "1-month job interview course: HR, manager and placement rounds first, plus MBA GD-PI and govt boards. 4 private 1:1 classes, 9 live group classes. ₹4,999.",
     shortTitle: "GDPI Preparation",
     keywords: [
+      "job interview preparation course online",
+      "hr interview preparation online india",
+      "campus placement interview preparation",
+      "interview preparation for freshers",
+      "job switch interview preparation",
       "gdpi preparation online",
       "gd pi coaching online india",
       "mba gd pi preparation course",
@@ -796,12 +801,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "gd pi course no admission fee",
       // Reach of the retired /course-interview-preparation (redirects here).
       "interview preparation course online india",
-      "job interview preparation course online",
       "hr interview english class india",
       "tell me about yourself class english",
       "interview mock class online india",
       "interview preparation fees india",
-      "campus placement interview preparation",
       "english for job interviews india",
     ],
     ogImage: "/og/default.jpg",
@@ -809,7 +812,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "weekly",
     dateModified: "2026-12-06",
     summary:
-      "GDPI Preparation: 1 month, ₹4,999 inclusive of taxes, no admission fee. Week 1: four private 60-minute one-to-one classes (cold mock, form-based question bank, core answers, an intensive English and communication review). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (GD, WAT, current affairs, PI panels, full mocks). For MBA WAT-GD-PI rounds, government interview boards and general rounds. No guaranteed seat or job.",
+      "GDPI Preparation: 1 month, ₹4,999 inclusive of taxes, no admission fee. Private-job interviews first (campus placements, off-campus drives, job switches: HR, manager and final rounds), with MBA WAT-GD-PI and government-board tracks. Week 1: four private 60-minute one-to-one classes (cold mock, résumé-based question bank, core answers, an intensive English and communication review). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (written rounds, GD, HR and manager rounds, full mock panels). No guaranteed job or seat.",
     // Price questions are answered beside the market chart, with their own charts.
     faqs: [...GDPI_FAQS, ...GDPI_PRICE_FAQS.map(({ q, a }) => ({ q, a }))],
     breadcrumb: [

@@ -82,7 +82,7 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
       </div>
       <div className="relative flex flex-col p-6 md:p-8">
         <p className="font-display text-xs font-extrabold uppercase tracking-[0.18em] text-[#8a5300]">
-          MBA · Government jobs · Campus and HR rounds
+          Private-job interviews first · MBA · Govt
         </p>
         <h3
           id="gdpi-golden-title"
@@ -91,9 +91,10 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
           GDPI Preparation
         </h3>
         <p className="mt-3 text-ink/85">
-          Week 1 is four private one-to-one classes on your form, your answers and your English.
-          Weeks 2–4 are nine live group classes in a batch of {GDPI.batchMin}–{GDPI.batchMax}: group
-          discussions, WAT, interview rounds and full mock panels.
+          For campus placements, off-campus drives and job switches. Week 1 is four private
+          one-to-one classes on your résumé, your answers and your English. Weeks 2–4 are nine live
+          group classes in a batch of {GDPI.batchMin}–{GDPI.batchMax}: HR and manager rounds, group
+          discussions, written rounds and full mock panels.
         </p>
         <dl className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {FACTS.map((f) => (
@@ -144,7 +145,7 @@ export function GdpiGoldenStrip({ context }: { context?: string }) {
           </p>
           <p className="mt-1 text-sm text-ink/80">
             4 private one-to-one classes, then 9 live group classes ({GDPI.batchMin}–{GDPI.batchMax}{" "}
-            learners): GD, WAT, interview rounds and full mock panels.
+            learners): HR and manager rounds, GDs, written rounds and full mock panels.
           </p>
         </div>
       </div>

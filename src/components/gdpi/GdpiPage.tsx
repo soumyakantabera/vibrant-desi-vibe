@@ -63,7 +63,7 @@ const JUMP = [
   { href: "#map", label: "13-class map" },
   { href: "#format", label: "1:1 → group" },
   { href: "#rounds", label: "Your round" },
-  { href: "#tracks", label: "MBA · Govt" },
+  { href: "#tracks", label: "Jobs · MBA · Govt" },
   { href: "#fee", label: "Fee ₹4,999" },
   { href: "#syllabus", label: "Week by week" },
   { href: "#faq", label: "FAQ" },
@@ -73,7 +73,7 @@ const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
 /* Existing site photos, each under its own gradient veil (CSS: .veil-*). */
 const WEEK_PHOTO = [IMG.teacherWoman, IMG.groupClass, IMG.studentLaptop, IMG.interview];
-const TRACK_PHOTO = [IMG.graduation, IMG.manOffice, IMG.presentation];
+const TRACK_PHOTO = [IMG.womanOffice, IMG.graduation, IMG.manOffice];
 
 /** Full-bleed photo behind a dark band; the band's gradient sits on top. */
 function BandPhoto({ src, soft = false }: { src: string; soft?: boolean }) {
@@ -111,7 +111,7 @@ function PassCard() {
     { k: "Duration", v: "1 month", dot: "bg-brand" },
     { k: "Live classes", v: "13 · 3–4 a week", dot: "bg-teal" },
     { k: "Week 1", v: "4 × private 1:1", dot: "bg-sunshine" },
-    { k: "Weeks 2–4", v: "9 × group GDPI", dot: "bg-indigo-pop" },
+    { k: "Weeks 2–4", v: "9 × HR, GD & panel", dot: "bg-indigo-pop" },
     { k: "Batch", v: "6–8 learners", dot: "bg-coral" },
   ];
   return (
@@ -217,7 +217,7 @@ function Hero() {
       <div className="absolute inset-0 z-0">
         <SmartImage
           src={IMG.interview}
-          alt="Interview panel practice"
+          alt="Job interview practice with a panel"
           fill
           priority
           sizes="100vw"
@@ -234,24 +234,25 @@ function Hero() {
           </Link>
           <div className="mt-4 flex flex-wrap gap-2">
             <span className="brut-tag brut-tag-sun">New · 1-month course</span>
-            <span className="brut-tag brut-tag-glass">MBA · Govt jobs · General rounds</span>
+            <span className="brut-tag brut-tag-glass">Private jobs first · MBA · Govt</span>
           </div>
           <h1 className="mt-5 text-5xl md:text-6xl lg:text-[4.6rem] font-extrabold text-white leading-[0.98]">
-            Write the WAT. Hold the room. <span className="g-text-warm">Own the interview.</span>
+            Crack the HR round. Hold the GD. <span className="g-text-warm">Get the offer.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-white">
-            <strong className="text-white">One private week</strong> to fix your answers and your
+            Built for <strong className="text-white">private-job interviews</strong>: campus
+            placements, off-campus drives and job switches. One private week on your résumé and your
             English, then{" "}
             <strong className="text-white">
-              three weeks of live WAT, group rounds and PI panels
+              three weeks of live HR rounds, GDs and manager panels
             </strong>{" "}
-            in a batch of 6–8: 4 recorded mock interviews, 3 marked WATs. 13 classes. <GdpiFee />.
-            No admission fee.
+            in a batch of 6–8, with 4 recorded mock interviews. MBA and government panels get their
+            own track. 13 classes. <GdpiFee />. No admission fee.
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
               { n: "4", l: "private 1:1 classes", c: "g-private", t: "text-ink" },
-              { n: "9", l: "group GDPI classes", c: "g-gd", t: "text-white" },
+              { n: "9", l: "group HR, GD & panel classes", c: "g-gd", t: "text-white" },
               { n: "6–8", l: "learners per batch", c: "g-pi", t: "text-white" },
             ].map((s) => (
               <li
@@ -292,17 +293,18 @@ function Hero() {
 
 function Marquee() {
   const words = [
-    "WAT",
+    "HR round",
+    "Tell me about yourself",
+    "Campus placements",
+    "Off-campus drives",
+    "Job switch",
+    "Manager round",
     "Group discussion",
-    "Group exercise",
-    "Extempore",
-    "Personal interview",
-    "IIM & B-school rounds",
+    "Salary & notice period",
+    "Written round",
+    "MBA WAT-PI",
     "Bank PO",
-    "SSC",
-    "State PSC",
-    "UPSC personality test",
-    "Campus & HR rounds",
+    "Govt boards",
   ];
   const run = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
@@ -868,7 +870,7 @@ function OneToOne() {
       viewBox="0 0 300 272"
       className="w-full h-auto"
       role="img"
-      aria-label="One-to-one session: you and the teacher over your form"
+      aria-label="One-to-one session: you and the teacher over your résumé"
     >
       <GradDefs />
       <rect
@@ -890,7 +892,7 @@ function OneToOne() {
         fill="#14213d"
         fontFamily="var(--font-display)"
       >
-        YOUR FORM / DAF
+        YOUR RÉSUMÉ
       </text>
       <path
         d="M150 94 V110 M150 162 V178"
@@ -957,7 +959,7 @@ function Format() {
               <OneToOne />
             </div>
             <p className="text-sm text-ink/85">
-              Cold mock, your form line by line, your core answers, then a deep review of your
+              Cold mock, your résumé line by line, your core answers, then a deep review of your
               English and communication. Nobody else in the room, so nothing is generic.
             </p>
           </div>
@@ -1028,17 +1030,18 @@ function Tracks() {
           tag="Who it's for"
           title={
             <>
-              Three panels. <span className="g-text">One room.</span>
+              Private jobs first. <span className="g-text">MBA and govt too.</span>
             </>
           }
-          sub="WAT, group rounds and extempore are the same for everyone. Interview practice splits by track, so an MBA aspirant is not asked about a district and a bank PO aspirant is not asked about a specialisation."
+          sub="Most learners come for private-company interviews: campus placements, off-campus drives and job switches. Written rounds, GDs and extempore are shared by everyone; the hot seat splits by track, so a fresher is asked about projects and internships, not a district."
         />
-        <VizIn className="grid md:grid-cols-3 gap-5 md:gap-6">
+        <VizIn className="grid md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr] gap-5 md:gap-6">
           {GDPI_TRACKS.map((t, i) => {
+            const main = i === 0;
             return (
               <article
                 key={t.key}
-                className="viz-pop brut brut-hover flex flex-col overflow-hidden"
+                className={`viz-pop brut brut-hover flex flex-col overflow-hidden ${main ? "track-main md:col-span-2 lg:col-span-1" : ""}`}
                 style={d(i * 110)}
               >
                 <div className="g-photo relative flex min-h-[11rem] flex-col justify-end overflow-hidden px-6 py-5">
@@ -1052,7 +1055,11 @@ function Tracks() {
                   <span className="relative inline-flex self-start rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                     {t.tag}
                   </span>
-                  <h3 className="relative mt-3 text-2xl font-extrabold text-white">{t.title}</h3>
+                  <h3
+                    className={`relative mt-3 font-extrabold text-white ${main ? "text-3xl" : "text-2xl"}`}
+                  >
+                    {t.title}
+                  </h3>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-sm text-ink/85">{t.who}</p>
@@ -1091,9 +1098,9 @@ function Tracks() {
               Mixed batch. <span className="g-text">Split hot seat.</span>
             </p>
             <p className="mt-3 text-ink/85">
-              Mixed tracks make GDs better: an engineer heading for an IIM and a graduate heading
-              for a bank board argue the same topic from different sides. When the interview starts,
-              the questions come from your own form.
+              Mixed tracks make GDs better: a fresher heading for a placement drive, a sales
+              executive switching jobs and a graduate heading for an IIM argue the same topic from
+              different sides. When the interview starts, the questions come from your own résumé.
             </p>
           </div>
         </div>
@@ -1185,9 +1192,9 @@ function CountBack() {
       c: "g-private",
       txt: "text-ink",
     },
-    { day: "Day 8–21", t: "WAT · group · PI", s: "6 group classes", c: "g-gd", txt: "text-white" },
+    { day: "Day 8–21", t: "HR · GD · written", s: "6 group classes", c: "g-gd", txt: "text-white" },
     { day: "Day 22–28", t: "Full mocks", s: "Recorded panels + kit", c: "g-mock", txt: "text-ink" },
-    { day: "Day 29+", t: "Your panel", s: "Walk in rehearsed", c: "g-pi", txt: "text-white" },
+    { day: "Day 29+", t: "Your interview", s: "Walk in rehearsed", c: "g-pi", txt: "text-white" },
   ];
   return (
     <section className="section brut-wash" id="when">
@@ -1196,10 +1203,10 @@ function CountBack() {
           tag="Infographic · when to join"
           title={
             <>
-              Count back <span className="g-text">4 weeks</span> from your panel.
+              Count back <span className="g-text">4 weeks</span> from your interview.
             </>
           }
-          sub="For the 2027 MBA cycle, CAT results are expected in early January and most IIM WAT-PI rounds run February to April; SNAP results are expected on 12 January. SBI PO Phase III runs from December; other bank, PSC and UPSC interviews follow each mains result. Panel sooner than 4 weeks? Ask on WhatsApp before you pay."
+          sub="Job interviews: start when you start applying or a placement drive is announced, because switch interviews often come within 1–2 weeks. MBA: most IIM WAT-PI rounds run February to April 2027. Bank, PSC and UPSC interviews follow each mains result. Interview sooner than 4 weeks? Ask on WhatsApp before you pay."
         />
         <VizIn className="brut p-2 md:p-2.5">
           <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-2">
@@ -1238,12 +1245,20 @@ function CountBack() {
 /* --------------------------------------- infographic: rounds by exam */
 
 const ROUND_COLS: { kind: ClassKind; label: string; short: string }[] = [
-  { kind: "wat", label: "WAT / essay", short: "WAT" },
+  { kind: "wat", label: "Written / WAT", short: "Written" },
   { kind: "gd", label: "GD / group exercise", short: "GD" },
-  { kind: "pi", label: "Interview", short: "PI" },
+  { kind: "pi", label: "Interview", short: "Interview" },
 ];
 
 const ROUND_GROUPS = [
+  {
+    track: "jobs",
+    label: "Private jobs · main track",
+    icon: "trend",
+    tone: "round-group-jobs",
+    photo: IMG.womanOffice,
+    veil: "veil-jobs",
+  },
   {
     track: "mba",
     label: "MBA entrance",
@@ -1304,13 +1319,13 @@ function Rounds() {
     <section className="section bg-white" id="rounds">
       <div className="container-x">
         <BoldHeader
-          tag="Infographic · 2026–27 rounds"
+          tag="Infographic · your rounds"
           title={
             <>
               Know your round. <span className="g-text">Train for that one.</span>
             </>
           }
-          sub="Most IIMs now run a written test and an interview, with no group discussion. XLRI, Symbiosis and the SBI PO still put you in a group round. The course trains all three, and gives the WAT and the interview the most time."
+          sub="Private-company hiring usually ends in HR and manager interviews, often after a written test and a GD in campus and mass drives. Most IIMs run a written test and an interview; some bank boards add a group exercise. The course trains all three rounds, and gives the interview the most time."
         />
         {/* Colour key for the phone cards; the table has coloured headers. */}
         <ul className="mb-5 flex flex-wrap gap-2 md:hidden" aria-label="Round types">
@@ -1327,16 +1342,14 @@ function Rounds() {
         {/* Tablet and desktop: a matrix. */}
         <VizIn className="brut overflow-hidden hidden md:block">
           <table className="w-full text-left">
-            <caption className="sr-only">
-              Second-round format by exam, as reported for the 2026–27 cycle
-            </caption>
+            <caption className="sr-only">Rounds after the test, by hiring route and exam</caption>
             <thead>
               <tr className="round-headrow">
                 <th
                   scope="col"
                   className="p-4 md:p-5 font-display text-xs font-extrabold uppercase tracking-wider text-ink/70"
                 >
-                  Exam / institute
+                  Hiring route / exam
                 </th>
                 {ROUND_COLS.map((c) => (
                   <th key={c.kind} scope="col" className="p-3 text-center">
@@ -1413,9 +1426,10 @@ function Rounds() {
           ))}
         </VizIn>
         <p className="mt-4 text-sm text-ink/75">
-          As reported for the 2026–27 cycle, checked {GDPI_MARKET_CHECKED}. Formats change by
-          institute and year: your call letter is the final word. Bank PO, RBI and UPSC panels test
-          banking awareness and your DAF; we train how you answer in English, not the syllabus.
+          Private-job rows show the usual shape; each employer and role runs its own. MBA and
+          government rows as reported for the 2026–27 cycle, checked {GDPI_MARKET_CHECKED}. Your
+          recruiter's mail or call letter is the final word. We train how you answer in English, not
+          technical, GK or banking-awareness content.
         </p>
       </div>
     </section>
@@ -2358,11 +2372,11 @@ function Fit() {
           </div>
         </div>
         <div className="mt-8 brut-sm p-5 grid md:grid-cols-[auto_1fr_auto] gap-4 items-center">
-          <span className="brut-tag">Only a job HR round?</span>
+          <span className="brut-tag">English itself the gap?</span>
           <p className="text-sm text-ink/90">
-            <strong className="text-ink">The general track covers it</strong>: tell me about
-            yourself, strengths and gaps, why should we pick you, rehearsed in the same 13 classes.
-            Cannot hold a conversation in English yet? Start with Basic Spoken English.
+            <strong className="text-ink">This course assumes you can speak in sentences.</strong> If
+            you cannot hold a conversation in English yet, start with Basic Spoken English, then
+            join this course in your interview month.
           </p>
           <Link
             to="/course-spoken-english"
@@ -2386,14 +2400,16 @@ function FinalCta() {
         <div>
           <span className="brut-tag brut-tag-glass">Seats are 6–8 per batch</span>
           <h2 className="mt-4 text-[2.6rem] sm:text-5xl md:text-[4.25rem] lg:text-[4.75rem] font-extrabold text-white leading-[0.98] tracking-[-0.02em]">
-            Rehearse the panel <span className="g-text-warm">before</span> it's real.
+            Rehearse the interview <span className="g-text-warm">before</span> it's real.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-white/90">
             <FeeText text="1 month · 4 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee." />
           </p>
         </div>
         <div className="brut p-6">
-          <p className="font-display text-xl font-extrabold text-ink">Tell us your panel date</p>
+          <p className="font-display text-xl font-extrabold text-ink">
+            Tell us your interview date
+          </p>
           <p className="mt-1 text-sm text-ink/85">
             We'll reply with the next batch start, slot times and whether 4 weeks fits before your
             interview.
@@ -2430,7 +2446,7 @@ export function GdpiPage() {
         <Fit />
         <FaqSection
           faqs={GDPI_FAQS}
-          title="GDPI Preparation: Questions & Answers"
+          title="Job Interview & GDPI Preparation: Questions & Answers"
           waMessage={GDPI.waMessage}
           className="section bg-white"
           peek
