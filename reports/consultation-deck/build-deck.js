@@ -41,6 +41,20 @@ async function icon(Comp, color, size = 256) {
   const buf = await sharp(Buffer.from(svg)).png().toBuffer();
   return "image/png;base64," + buf.toString("base64");
 }
+const opentype = require("opentype.js");
+const _fb = fs.readFileSync(path.join(REPO, "reports/consultation-deck/fonts/DMSans-Regular.ttf")); const DMS = opentype.parse(_fb.buffer.slice(_fb.byteOffset, _fb.byteOffset + _fb.byteLength));
+const adv = (t) => [...t].reduce((a, c) => a + (DMS.charToGlyph(c).advanceWidth || 600), 0);
+function nLines(text, fs, wIn) {
+  const maxW = wIn * 72 * 1.0; let lines = 1, cur = "";
+  for (const word of text.split(" ")) {
+    const t = cur ? cur + " " + word : word;
+    if (adv(t) * fs / DMS.unitsPerEm > maxW && cur) { lines++; cur = word; } else cur = t;
+  }
+  return lines;
+}
+const _ic = new Map();
+async function iconOf(Comp, color) { const k = Comp.name + color; if (!_ic.has(k)) _ic.set(k, await icon(Comp, color)); return _ic.get(k); }
+const TINT = { "04815B": "E6F6EF", "0B7F73": "E3F4F1", "B35F00": "FEF4DC", "7A5AF0": "F0ECFE", "CC3A55": "FDECEA", "2F5BEA": "EAF0FE" };
 async function photo(file, w, h) {
   const buf = await sharp(path.join(REPO, "src/assets", file))
     .resize(Math.round(w * 200), Math.round(h * 200), { fit: "cover", position: "attention" })
@@ -226,7 +240,7 @@ async function photo(file, w, h) {
     ];
     rows.forEach(([ico, l, v], i) => {
       const y = 3.95 + i * 0.53;
-      circleIcon(s, ico, ix, y + 0.03, 0.4, k.c, l);
+      circleIcon(s, ico, ix, y + 0.03, 0.4, ["B35F00", "0B7F73", "CC3A55", "04815B", "2F5BEA"][i], l);
       T(s, l, { x: ix + 0.52, y, w: iw - 0.5, h: 0.2, fontSize: 9, bold: true, color: H.graphite, charSpacing: 0.8 });
       if (v) T(s, v, { x: ix + 0.52, y: y + 0.2, w: iw - 0.5, h: 0.27, fontSize: 12.5, bold: true });
       else {
@@ -235,67 +249,87 @@ async function photo(file, w, h) {
       }
     });
 
-    // ---- modules
+    // ---- modules (colourful cards)
     const mx = 4.2, cw = 2.71, gap = 0.2;
-    d.mods.forEach((m, i) => {
-      const x = mx + i * (cw + gap), y = 1.65, h = 3.78;
+    const pal = d.pal;
+    for (let i = 0; i < d.mods.length; i++) {
+      const m = d.mods[i], col = pal[i], x = mx + i * (cw + gap), y = 1.65, h = 3.98, hh = 0.85;
       card(s, x, y, cw, h, H.white, `${m.lab} card`);
-      s.addShape(pres.shapes.OVAL, { x: x + 0.18, y: y + 0.2, w: 0.5, h: 0.5, fill: { color: k.c }, line: { type: "none" }, objectName: m.lab + " number" });
-      T(s, String(i + 1), { x: x + 0.18, y: y + 0.2, w: 0.5, h: 0.5, fontSize: 16, bold: true, color: H.white, align: "center", valign: "middle" });
-      T(s, m.lab.toUpperCase(), { x: x + 0.8, y: y + 0.17, w: cw - 0.9, h: 0.22, fontSize: 9, bold: true, color: k.c, charSpacing: 1.2 });
-      T(s, m.t, { x: x + 0.8, y: y + 0.38, w: cw - 0.9, h: 0.5, fontSize: 14, bold: true, fontFace: HEAD });
-      const runs = [];
-      m.body.forEach((b, j) => {
-        const last = j === m.body.length - 1;
-        if (b.h) runs.push({ text: b.h, options: { bold: true, color: k.c, fontSize: 9, charSpacing: 1.2, paraSpaceBefore: j ? 5 : 0, breakLine: !last } });
-        else if (b.p) runs.push({ text: b.p, options: { breakLine: !last } });
-        else runs.push({ text: b, options: { bullet: { indent: 11 }, breakLine: !last } });
-      });
-      T(s, runs, { x: x + 0.2, y: y + 1.0, w: cw - 0.35, h: h - 1.1, fontSize: d.fs || 12, paraSpaceAfter: 3 });
-    });
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: cw, h: hh, rectRadius: 0.15, fill: { color: col }, line: { type: "none" }, objectName: m.lab + " header" });
+      s.addShape(pres.shapes.RECTANGLE, { x, y: y + hh - 0.2, w: cw, h: 0.2, fill: { color: col }, line: { type: "none" }, objectName: m.lab + " header base" });
+      s.addShape(pres.shapes.OVAL, { x: x + 0.18, y: y + 0.15, w: 0.56, h: 0.56, fill: { color: H.white }, line: { type: "none" }, objectName: m.lab + " icon circle" });
+      s.addImage({ data: await iconOf(m.icon, col), x: x + 0.3, y: y + 0.27, w: 0.32, h: 0.32, objectName: m.lab + " icon" });
+      T(s, m.lab.toUpperCase(), { x: x + 0.86, y: y + 0.1, w: cw - 0.95, h: 0.22, fontSize: 9, bold: true, color: H.white, charSpacing: 1.2 });
+      T(s, m.t, { x: x + 0.86, y: y + 0.3, w: cw - 0.95, h: 0.5, fontSize: 14, bold: true, color: H.white, fontFace: HEAD, valign: "middle" });
+      // items
+      const check = await iconOf(pi.PiCheckCircleFill, col);
+      const fs = d.fs || 12, lineH = fs * 0.0185, cpl = Math.round((cw - 0.6) * (fs === 12 ? 11.4 : 12.4));
+      let cy = y + hh + 0.16;
+      for (const b of m.body) {
+        if (b.h) {
+          T(s, b.h, { x: x + 0.2, y: cy, w: cw - 0.35, h: 0.2, fontSize: 9, bold: true, color: col, charSpacing: 1.2 });
+          cy += 0.24;
+        } else if (b.p) {
+          const n = nLines(b.p, fs, cw - 0.35);
+          T(s, b.p, { x: x + 0.2, y: cy, w: cw - 0.35, h: n * lineH + 0.04, fontSize: fs });
+          cy += n * lineH + 0.1;
+        } else {
+          const n = nLines(b, fs, cw - 0.6);
+          s.addImage({ data: check, x: x + 0.2, y: cy + 0.015, w: 0.17, h: 0.17 });
+          T(s, b, { x: x + 0.45, y: cy, w: cw - 0.6, h: n * lineH + 0.04, fontSize: fs });
+          cy += n * lineH + (d.itemGap ?? 0.075);
+        }
+      }
+      // progress
+      const py = y + h - 0.38;
+      T(s, `${d.stepWord} ${i + 1} of 3`, { x: x + 0.2, y: py - 0.02, w: 1.2, h: 0.2, fontSize: 9, bold: true, color: H.graphite });
+      for (let j = 0; j < 3; j++) s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 1.3 + j * 0.42, y: py + 0.03, w: 0.36, h: 0.1, rectRadius: 0.05, fill: { color: j <= i ? col : "E3E7EC" }, line: { type: "none" }, objectName: `progress ${j + 1}` });
+    }
 
     // ---- bottom strip
-    const fills = [k.soft, H.paper, H.paper];
-    d.strip.forEach(([l, t], i) => {
-      const x = mx + i * (cw + gap);
-      card(s, x, 5.6, cw, 1.05, fills[i], "strip " + l, false);
-      T(s, l.toUpperCase(), { x: x + 0.2, y: 5.7, w: cw - 0.35, h: 0.22, fontSize: 9, bold: true, color: k.c, charSpacing: 1.2 });
-      T(s, t, { x: x + 0.2, y: 5.93, w: cw - 0.35, h: 0.66, fontSize: 12 });
-    });
+    const sIcons = [pi.PiTargetFill, pi.PiBriefcaseFill, d.lastIcon || pi.PiUserCircleFill];
+    for (let i = 0; i < d.strip.length; i++) {
+      const [l, t] = d.strip[i], col = pal[i], x = mx + i * (cw + gap);
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 5.8, w: cw, h: 0.85, rectRadius: 0.15, fill: { color: TINT[col] }, line: { type: "none" }, objectName: "strip " + l });
+      s.addShape(pres.shapes.OVAL, { x: x + 0.15, y: 5.93, w: 0.38, h: 0.38, fill: { color: col }, line: { type: "none" } });
+      s.addImage({ data: await iconOf(sIcons[i], H.white), x: x + 0.24, y: 6.02, w: 0.2, h: 0.2 });
+      T(s, l.toUpperCase(), { x: x + 0.63, y: 5.9, w: cw - 0.72, h: 0.2, fontSize: 9, bold: true, color: col, charSpacing: 1.2 });
+      T(s, t, { x: x + 0.63, y: 6.1, w: cw - 0.72, h: 0.5, fontSize: 11 });
+    }
     s.addNotes(d.notes);
   };
 
   await courseSlide(COURSE.basic, {
-    kicker: "02 · Course 1 · Zero to Hero", fee: "₹999", only: "taught in Hindi or English",
+    kicker: "02 · Course 1 · Zero to Hero", pal: ["04815B", "B35F00", "2F5BEA"], stepWord: "Module", fee: "₹999", only: "taught in Hindi or English",
     lv: [0, 2], lvText: "Beginner → Elementary (A1–A2)", grammar: true, dur: "6 months · extendable", lang: "Hindi or English",
     mods: [
-      { lab: "Module 1", t: "Build the Base", body: ["To be: am · is · are", "Sentence building", "Nouns & articles", "Pronouns & possessives", "This · that · these · those", "Formal vs informal greetings"] },
-      { lab: "Module 2", t: "Daily Life English", body: ["Present simple tense", "Verbs: go · have · do", "Always · usually · never", "Prepositions: in · on · at", "Common phrasal verbs", "Meetings: simple phrases & updates"] },
-      { lab: "Module 3", t: "Real Conversations", body: ["Family, friends & home", "Shopping & prices", "Asking directions", "Requests: can / could", "Weather & feelings", "Phone etiquette", "Interview: “tell me about yourself”"] },
+      { lab: "Module 1", t: "Build the Base", icon: pi.PiCubeFill, body: ["To be: am · is · are", "Sentence building", "Nouns & articles", "Pronouns & possessives", "This · that · these · those", "Formal vs informal greetings"] },
+      { lab: "Module 2", t: "Daily Life English", icon: pi.PiSunFill, body: ["Present simple tense", "Verbs: go · have · do", "Always · usually · never", "Prepositions: in · on · at", "Common phrasal verbs", "Meetings: simple phrases & updates"] },
+      { lab: "Module 3", t: "Real Conversations", icon: pi.PiChatsCircleFill, body: ["Family, friends & home", "Shopping & prices", "Asking directions", "Requests: can / could", "Weather & feelings", "Phone etiquette", "Interview: “tell me about yourself”"] },
     ],
-    strip: [["You'll be able to", "Introduce yourself and handle daily conversations."], ["At work", "Self-introductions, greetings and simple meeting phrases."], ["Best for", "Beginners and students starting from the basics."]],
+    strip: [["You'll be able to", "Introduce yourself and handle daily talk."], ["At work", "Self-intros, greetings and simple meeting phrases."], ["Best for", "Beginners and students starting from scratch."]],
     notes: "Basic Spoken English, our Zero to Hero course. Point to the left panel first: it takes you from A1 to A2, six months, two live 90-minute classes a week, taught in Hindi or English so nobody gets lost. Every class is 30 minutes of grammar, then a full hour of speaking. With about 6 people in the batch, you get roughly 10 minutes of speaking each class; in a 30-student class it would be about 2. Then walk the three modules: build the base, daily-life English, real conversations including phone etiquette and 'tell me about yourself'. ₹999 a month, inclusive of taxes, and extendable if you need more time.",
   });
   await courseSlide(COURSE.inter, {
-    kicker: "02 · Course 2 · Speak freely", fee: "₹1,599", only: "100% speaking, every class",
+    kicker: "02 · Course 2 · Speak freely", pal: ["7A5AF0", "CC3A55", "0B7F73"], stepWord: "Month", fee: "₹1,599", only: "100% speaking, every class",
     lv: [0, 3], lvText: "Hesitant to spontaneous (A1–B1)", grammar: false, dur: "3 months · extendable", lang: "English",
     mods: [
-      { lab: "Month 1", t: "Confident Conversations", body: ["Icebreakers & small talk", "Active listening", "Pronunciation & rhythm", "Overcoming hesitation", "Daily speaking routine", "Formal introductions at work"] },
-      { lab: "Month 2", t: "Expanding Expression", body: ["Opinions & polite debate", "Group discussions", "Storytelling techniques", "Idioms & role-plays", "Handling interruptions", "Team meetings & status updates"] },
-      { lab: "Month 3", t: "Spontaneous Speaking", body: ["Impromptu speaking", "Public speaking basics", "Thinking on your feet", "Networking simulations", "Mock HR interviews (STAR)", "Final presentation"] },
+      { lab: "Month 1", t: "Confident Conversations", icon: pi.PiHandshakeFill, body: ["Icebreakers & small talk", "Active listening", "Pronunciation & rhythm", "Overcoming hesitation", "Daily speaking routine", "Formal introductions at work"] },
+      { lab: "Month 2", t: "Expanding Expression", icon: pi.PiMegaphoneFill, body: ["Opinions & polite debate", "Group discussions", "Storytelling techniques", "Idioms & role-plays", "Handling interruptions", "Team meetings & status updates"] },
+      { lab: "Month 3", t: "Spontaneous Speaking", icon: pi.PiLightningFill, body: ["Impromptu speaking", "Public speaking basics", "Thinking on your feet", "Networking simulations", "Mock HR interviews (STAR)", "Final presentation"] },
     ],
-    strip: [["You'll be able to", "Speak without preparing, in any situation."], ["At work", "Team meetings, status updates, formal intros and HR rounds."], ["Best for", "People who understand English but hesitate to speak."]],
+    strip: [["You'll be able to", "Speak without preparing, in any situation."], ["At work", "Meetings, status updates, intros and HR rounds."], ["Best for", "People who understand English but hesitate."]],
     notes: "Interactive Speaking is for the person who says 'I know English, but I freeze'. Left panel: A1 to B1 in three months, and all 90 minutes of every class are speaking; no grammar lectures. In a batch of about 6, that's around 15 minutes of speaking each per class. Month 1 removes hesitation, Month 2 builds expression through debates and storytelling, Month 3 is spontaneous speaking: impromptu talks, networking, mock HR interviews with the STAR method and a final presentation. ₹1,599 a month, inclusive of taxes.",
   });
   await courseSlide(COURSE.mid, {
-    kicker: "02 · Course 3 · Level up", fee: "₹1,999", only: "writing included: all 4 skills",
+    kicker: "02 · Course 3 · Level up", pal: ["2F5BEA", "0B7F73", "7A5AF0"], stepWord: "Stage", lastIcon: pi.PiArrowsClockwiseFill, itemGap: 0.045, fee: "₹1,999", only: "writing included: all 4 skills",
     lv: [1, 4], lvText: "Elementary → Upper-int. (A2–B2)", grammar: true, commLabel: "speak · write · listen · read", dur: "4 months · extendable", lang: "English", fs: 11,
     mods: [
-      { lab: "Stage 1", t: "Foundation", body: [{ h: "GRAMMAR" }, { p: "8 parts of speech · tenses & articles · subject–verb agreement · Wh- & yes/no questions" }, { h: "SPEAKING" }, "Listen–speak–read–write loop", "Vowels, consonants & stress", "60–90 sec timed talks", "Cut um, ah, like", "Formal tone & polite phrasing"] },
-      { lab: "Stage 2", t: "Expanding & Connecting", body: [{ h: "GRAMMAR" }, { p: "Connectors & modals" }, { h: "SPEAKING" }, "Declining invitations", "Summarising points", "Describing experiences", "Negotiation skills", "Meetings: clarify, agree, follow up", "TED talks, podcasts & news"] },
-      { lab: "Stage 3", t: "Fluency & Confidence", body: [{ h: "GRAMMAR" }, { p: "Conditionals: 0, 1st, 2nd" }, { h: "SPEAKING" }, "Debates & problem-solving", "Agree, disagree, interrupt politely", "2–3 min talks + Q&A", "Mock interviews & presentations", "Role-play & storytelling"] },
+      { lab: "Stage 1", t: "Foundation", icon: pi.PiStackFill, body: [{ h: "GRAMMAR" }, { p: "8 parts of speech · tenses & articles · subject–verb agreement · questions" }, { h: "SPEAKING" }, "Listen–speak–read–write", "Sounds & word stress", "60–90 sec timed talks", "Cut um, ah, like", "Formal tone & polite phrasing"] },
+      { lab: "Stage 2", t: "Expanding & Connecting", icon: pi.PiLinkFill, body: [{ h: "GRAMMAR" }, { p: "Connectors & modals" }, { h: "SPEAKING" }, "Declining invitations", "Summarising points", "Describing experiences", "Negotiation skills", "Meetings: clarify, agree, follow up", "Talks, podcasts & news"] },
+      { lab: "Stage 3", t: "Fluency & Confidence", icon: pi.PiRocketLaunchFill, body: [{ h: "GRAMMAR" }, { p: "Conditionals: 0, 1st, 2nd" }, { h: "SPEAKING" }, "Debates & problem-solving", "Agree, disagree, interrupt politely", "2–3 min talks + Q&A", "Mock interviews & presentations", "Role-play & storytelling"] },
     ],
-    strip: [["You'll be able to", "Present, negotiate and write accurately."], ["At work", "Lead meetings with a formal, polished tone."], ["Every week", "Vocabulary, daily recordings, shadowing, flashcards."]],
+    strip: [["You'll be able to", "Present, negotiate and write accurately."], ["At work", "Lead meetings with a formal, polished tone."], ["Every week", "Vocabulary, recordings, shadowing, flashcards."]],
     notes: "Intermediate is for people who can already speak but want to be accurate and professional. Left panel: A2 to B2 in four months; each class is 30 minutes grammar and an hour of communication across all four skills, and writing is included, which is unique to this course. Batch of about 6 again, so you're speaking every class. Three stages: foundation, expanding and connecting ideas, then fluency and confidence with debates, 2–3 minute talks with Q&A, mock interviews and presentations. Practice runs through: vocabulary for work and current events, daily recordings, shadow speaking and flashcards. ₹1,999 a month, inclusive of taxes.",
   });
 
