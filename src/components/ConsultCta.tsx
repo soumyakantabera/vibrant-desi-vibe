@@ -83,7 +83,7 @@ export function ConsultCta({
           href={chatHref(chatMessage, page)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`btn btn-lg hidden whitespace-nowrap sm:inline-flex ${dark ? "btn-ghost-white" : "btn-outline-wa"}`}
+          className={`btn btn-lg hidden whitespace-nowrap sm:inline-flex ${dark ? "wa-btn" : "btn-outline-wa"}`}
           data-cta-goal="whatsapp_chat"
         >
           <BrandIcon name="whatsapp" size={18} color={dark ? "#ffffff" : "#128C4A"} />

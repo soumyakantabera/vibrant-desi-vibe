@@ -1630,6 +1630,12 @@ html.js [data-viz="in"] .viz-draw {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
 }
+/* Dark text on the amber fact tile, wherever the tile sits (dark bands force
+   white text on li and span). */
+.fact-ink > span:last-child,
+.fact-ink > span:last-child * {
+  color: #1c1917 !important;
+}
 /* Second-row hero buttons: Check your level (saffron) and WhatsApp (green). */
 .btn.level-btn {
   background: #ffd36b;

@@ -1,6 +1,6 @@
 const BANDS = ["A1", "A2", "B1", "B2", "C1"] as const;
-/** Bands above the minimum, shaded like the fact tiles (65%). */
-const ABOVE = ["bg-[#CC3A55]/65", "bg-[#2F5BEA]/65", "bg-[#7A5AF0]/65"] as const;
+/** Bands above the minimum, in the fact tiles' rose and blue. */
+const ABOVE = ["bg-[#D61A45]", "bg-[#2563EB]", "bg-[#7C3AED]"] as const;
 type Band = (typeof BANDS)[number];
 
 /**
@@ -47,7 +47,7 @@ function LevelBands({ min, at, className }: { min: Band; at: number; className: 
                 below
                   ? "bg-white/8 text-white/40 line-through decoration-white/40"
                   : start
-                    ? "bg-sunshine text-ink ring-2 ring-white/70"
+                    ? "bg-sunshine text-ink"
                     : `${ABOVE[i - at - 1] ?? ABOVE[ABOVE.length - 1]} text-white`
               }`}
               aria-label={below ? `${b}: below the minimum` : start ? `${b}: minimum` : b}
