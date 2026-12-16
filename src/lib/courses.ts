@@ -111,10 +111,6 @@ export const COURSES: Record<string, CourseData> = {
         q: "I am in a Basic Spoken English batch. What happens to me?",
         a: "Nothing changes for you. Basic Spoken English closed to new learners in December 2026; current Basic learners finish their batches as promised, with the same teacher, at their current fee.",
       },
-      {
-        q: "What if I miss a class?",
-        a: "Every class is recorded and shared. A reschedule can be requested only within the same week and depends on teacher and slot availability.",
-      },
     ],
     prerequisites:
       "You can read simple English. The course brushes up the basics from the start. For adults 18+.",
@@ -274,7 +270,7 @@ export const COURSES: Record<string, CourseData> = {
         items: [
           "News & current events, work & career",
           "Idioms, collocations, phrasal verbs",
-          "Daily recordings and shadow speaking",
+          "Recordings and shadow speaking between classes",
           "Flashcards and podcasts between classes",
         ],
       },
@@ -416,7 +412,7 @@ export const COURSES: Record<string, CourseData> = {
       practice: [
         "Role-plays",
         "Storytelling",
-        "Daily recordings",
+        "Recordings between classes",
         "Shadow speaking",
         "Flashcards",
         "Podcasts",
@@ -429,7 +425,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "Should I take Intermediate or Communication Fundamentals?",
-        a: "One test: can you talk for a minute about your studies or work, even with errors? If yes, and the problem is wrong tenses, broken flow and fillers, take Intermediate English Communication (₹1,999/month). If you understand English but freeze and lose the sentence halfway, start with Communication Fundamentals (₹1,499/month, 3 live classes a week). The 1-minute self-check and the live course consultation decide it.",
+        a: "Take Intermediate if you can talk for a minute about your studies or work, even with errors. If the problem is wrong tenses, broken flow and fillers, Intermediate English Communication fixes it. If you are still building simple sentences, start with Communication Fundamentals (3 live classes a week). The 1-minute self-check and the live course consultation decide it.",
       },
       {
         q: "How is Intermediate different from Interactive Speaking?",
@@ -440,16 +436,12 @@ export const COURSES: Record<string, CourseData> = {
         a: "90 minutes, live, about 6 learners. The first 30 minutes are grammar: one structure, used in a sentence. The next hour is communication: timed turns, role-plays, listening tasks, discussion and short writing, using what you just learned.",
       },
       {
-        q: "Is the class taught in Hindi?",
-        a: "No. Intermediate English Communication is taught in English, because at this level hearing English is part of the training. Explanations in Hindi or Bengali are part of Communication Fundamentals only.",
+        q: "Are the classes daily?",
+        a: "No. Intermediate English Communication has 2 live classes a week, 90 minutes each. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review.",
       },
       {
         q: "How long will it take me?",
         a: "Most learners need 8–12 months of classes and practice to move from B1 to upper intermediate. The course is continuous and billed one month at a time, so you stay as long as you need.",
-      },
-      {
-        q: "What if I miss a class?",
-        a: "Every class is recorded and shared. A reschedule can be requested only within the same week and depends on teacher and slot availability.",
       },
     ],
     metaDescription:
@@ -543,16 +535,6 @@ export const COURSES: Record<string, CourseData> = {
         ],
       },
     ],
-    testimonials: [
-      {
-        quote:
-          "SQL was easy. The Monday standup was not. I speak the dashboard now: no translating in my head.",
-        name: "Ananya Iyer",
-        detail: "Interactive Speaking · Data Analyst, Bengaluru",
-        waMessage:
-          "Hi, I saw Ananya's story and I'd like to join a course consultation for Interactive Speaking.",
-      },
-    ],
     faqs: [
       {
         q: "Is this a Business English course?",
@@ -597,7 +579,7 @@ export const COURSES: Record<string, CourseData> = {
               items: [
                 "Icebreakers & small talk",
                 "Overcoming hesitation",
-                "Daily speaking routine",
+                "A speaking routine between classes",
               ],
             },
             { skill: "Listening", items: ["Active listening"] },

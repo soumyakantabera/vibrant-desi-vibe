@@ -57,7 +57,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       },
     ],
     headline:
-      "Takes learners who can already speak basic English to fluent, accurate, professional English in 4 months.",
+      "Takes learners at around B1 to accurate, professional English: most need 8–12 months to reach upper intermediate.",
     bio: "Sunanda Dey is the lead educator at Learn With Smile and teaches the Intermediate English Course herself. Over 7+ years of live online teaching she has trained 500+ learners across India, from college students and homemakers to working professionals preparing for promotions and client calls. Her intermediate batches fix the errors that basic courses leave behind: tense slips, article and preposition mistakes, translated sentences and the long pauses that cost marks in interviews. She also trains and guides every co-educator on the team, so each batch is taught the same way. Having learnt French and Italian herself, she knows how a second language feels from the learner's side.",
     background: [
       "7+ years teaching live online English and career development",
@@ -112,7 +112,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
     ],
     focus: [
       "Group discussion (GD) practice",
-      "Role-plays for office, interview and daily life",
+      "Role-plays for office, interviews and everyday situations",
       "Fluency drills to beat hesitation",
       "Pronunciation, stress and intonation",
       "Debate, opinion and extempore English",

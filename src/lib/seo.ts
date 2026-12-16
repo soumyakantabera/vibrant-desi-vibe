@@ -227,6 +227,8 @@ export type PageSeo = {
    * hreflang, og:locale, WebPage.inLanguage and the sitemap entry.
    */
   lang?: PageLang;
+  /** WhatsApp and social preview line (og:description), when it differs from the description. */
+  ogDescription?: string;
 };
 
 export type PageLang = "en-IN" | "hi-IN" | "bn-IN";
@@ -796,9 +798,10 @@ export const EVERY_PAGE_KEYWORDS = uniqueKeywords(
 const RAW_PAGES: Record<string, PageSeo> = {
   [GDPI.path]: {
     path: GDPI.path,
-    title: "Job Interview & GD Preparation Online: 1 Month, ₹4,999",
+    title: "GDPI and Interview Preparation in English: 4-Week Course",
     description:
-      "1-month job interview course for freshers and job switchers: HR, manager and GD rounds. 4 private 1:1 classes, then 9 live mock classes. ₹4,999 all-in.",
+      "One-to-one sessions, then group discussions and mock panels, in the month before your interview or admission round.",
+    ogDescription: "Walk into the panel having already done it.",
     shortTitle: "GDPI Preparation",
     keywords: [
       "job interview preparation course online",
@@ -825,7 +828,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "weekly",
     dateModified: "2026-12-07",
     summary:
-      "GDPI Preparation: a 1-month job interview course, ₹4,999 inclusive of taxes, no admission fee. For private-company hiring: freshers (campus placements, off-campus drives, walk-ins) and job switchers (manager, HR and final rounds). Week 1: four private 60-minute one-to-one classes (cold mock, résumé-based question bank, core answers, an intensive English and communication review). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (written rounds, GD, HR and manager rounds, full mock panels). On-page guides answer the rounds of a job interview, “Tell me about yourself”, the STAR method and common HR questions. No guaranteed job.",
+      "GDPI & Interview Preparation: a 4-week course, ₹4,999 once, inclusive of taxes, no admission fee. For anyone with an interview or admission date: freshers (campus placements, off-campus drives, walk-ins), job switchers (manager, HR and final rounds), and MBA and higher-studies aspirants (GD and personal interview). Week 1: four private 60-minute one-to-one classes (cold mock, résumé-based question bank, core answers, an intensive English and communication review). Weeks 2–4: nine 90-minute live group classes in a batch of 6–8 (written rounds, GD, HR and manager rounds, full mock panels). On-page guides answer the rounds of a job interview, “Tell me about yourself”, the STAR method and common HR questions. No guaranteed job.",
     // Price questions are answered beside the market chart, with their own charts.
     faqs: [
       ...GDPI_FAQS,
@@ -1144,9 +1147,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/course-demo-session": {
     path: DEMO_SESSION.path,
-    title: "₹199 Demo Class: One Live Spoken English Class",
+    title: "Demo Class: One Live Spoken English Class Before You Join",
     description:
-      "Sit one real 90-minute live English class in a batch of about 6 for ₹199, inclusive of taxes. Book on WhatsApp. Adjusted in your fee if you join in 48 hours.",
+      "After your level check, sit one real live class of your course, in a batch of about 6, for ₹199. Adjusted in your fee if you join within 48 hours.",
+    ogDescription: "Sit one real class before you pay for a month.",
     shortTitle: "₹199 Demo Class",
     keywords: [
       ...DEMO_CLASS_KEYWORDS,
@@ -1159,17 +1163,16 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/default.jpg",
     priority: 0.8,
     changefreq: "weekly",
-    dateModified: "2026-11-24",
-    summary: `₹199 Demo Class: ${DEMO_SESSION.rule} Book on WhatsApp +91 96744 79949 (10am–midnight IST). Not the free consultation, which is advice, not a class.`,
+    dateModified: "2026-12-16",
+    summary: `₹199 Demo Class: ${DEMO_SESSION.rule} Book on WhatsApp +91 96744 79949 (10am–midnight IST). It is not the course consultation, which is advice, not a class.`,
     faqs: DEMO_FAQS,
     howTo: {
       name: "Book the ₹199 Demo Class",
       description: "How to sit one live Learn With Smile class before you enrol.",
-      totalTime: "PT90M",
       steps: [
-        "Message us on WhatsApp and ask for the Demo Class. We send a slot and the payment link.",
-        "Pay ₹199, inclusive of taxes. We place you in a live batch within 72 hours of payment.",
-        "Sit the 90-minute class with the teacher and a batch of about 6.",
+        "Check your level: a 1-minute self-check, then a teacher places you in a live consultation or from a 2-minute voice note.",
+        "Message us on WhatsApp and ask for the Demo Class. We send a slot in that course and the payment link.",
+        "Pay ₹199, inclusive of taxes, and sit the class. We place you in a live batch within 72 hours of payment.",
         "Take admission within 48 hours if it fits, and the ₹199 is adjusted against your course fee.",
       ],
     },
@@ -1813,9 +1816,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/course-business-english": {
     path: "/course-business-english",
-    title: "Business English Course Online India | ₹1,599/mo",
+    title: "Business English Course Online for Working Adults in India",
     description:
-      "Live Business English for meetings, client calls and standups: 3 months, about 6 per batch, twice a week, ₹1,599/month incl. taxes. Emails in Intermediate.",
+      "Live Business English for meetings, client calls, stand-ups and emails: 2 classes a week, not daily, about 6 per batch, the same teacher. From ₹1,599/month.",
+    ogDescription: "English for meetings, client calls and emails, live in small batches.",
     shortTitle: "Business English",
     // Commercial intent for "business english course". The Interactive
     // Speaking course page dropped "Business English" from its title on
@@ -1830,25 +1834,28 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/business-english.jpg",
     priority: 0.9,
     changefreq: "monthly",
-    summary:
-      "Business English is taught live in Interactive Speaking: meetings, client calls, standups and presentations, 3 months, ₹1,599/month inclusive of taxes, about 6 per batch, twice a week. Emails and tone are in Intermediate Spoken English, ₹1,999/month.",
-    dateModified: "2026-11-29",
+    summary: `Business English is taught live in two courses, not a separate one: ${LINEUP["interactive-speaking"].name} (${LINEUP["interactive-speaking"].monthly}, ${LINEUP["interactive-speaking"].formatShort}) for meetings, client calls, stand-ups, appraisals and presentations; ${LINEUP["intermediate-english"].name} (${LINEUP["intermediate-english"].monthly}, ${LINEUP["intermediate-english"].formatShort}) for emails, tone and accuracy. Not daily, about 6 per batch, the same teacher. A 1-minute level check and a teacher's review decide which.`,
+    dateModified: "2026-12-16",
     faqs: [
       {
         q: "Do you have a Business English course?",
-        a: "Yes. Business English is taught in Interactive Speaking: live practice for meetings, client calls, standups and presentations, 3 months, about 6 per batch, up to two 90-minute classes a week, ₹1,599/month inclusive of taxes. For emails and tone, the room is Intermediate Spoken English, 4 months at ₹1,999/month.",
+        a: `Yes, taught in two live courses. ${LINEUP["interactive-speaking"].name} (${LINEUP["interactive-speaking"].monthly}, inclusive of taxes, ${LINEUP["interactive-speaking"].format}) covers meetings, client calls, stand-ups and presentations. For emails, tone and grammar, take ${LINEUP["intermediate-english"].name} (${LINEUP["intermediate-english"].monthly}).`,
       },
       {
         q: "What is the Business English course fee?",
-        a: "₹1,599/month inclusive of taxes for Interactive Speaking, billed one month at a time for 3 months (₹4,797 in total). No EMI, no loan, no auto-debit.",
+        a: `${LINEUP["interactive-speaking"].monthly} for ${LINEUP["interactive-speaking"].name}, or ${LINEUP["intermediate-english"].monthly} for ${LINEUP["intermediate-english"].name}, inclusive of taxes. ${FAIR_BILLING}`,
       },
       {
-        q: "Is Business English good for working professionals with a full-time job?",
-        a: "Yes, if you can keep a fixed slot twice a week for the whole course. Batches run in the afternoon, evening and night IST. If your shifts rotate, a self-paced course or a 1:1 tutor fits better.",
+        q: "Are the classes daily?",
+        a: "No. Both courses have 2 live classes a week, 90 minutes each, in a fixed slot. Between classes, practice materials and the Bolo app are there whenever you want, with a weekly teacher review.",
       },
       {
-        q: "Will I get a certificate?",
-        a: "No. We do not issue certificates or sell exam scores. The course is for speaking better at work.",
+        q: "Is Business English good for working adults with a full-time job?",
+        a: "Yes, if you can keep a fixed slot twice a week. Batches run in the afternoon, evening and night IST. If your shifts rotate, a self-paced course or a 1:1 tutor fits better.",
+      },
+      {
+        q: "How long does it take?",
+        a: `${LINEUP["interactive-speaking"].timeline} In ${LINEUP["intermediate-english"].name}, most learners need 8–12 months to move from B1 to upper intermediate.`,
       },
     ],
   },
@@ -1995,6 +2002,8 @@ export type CourseSeoExtra = {
    */
   title: string;
   description: string;
+  /** WhatsApp and social preview line (og:description). */
+  ogDescription?: string;
   /** Breadcrumb / llms.txt label. */
   shortTitle: string;
   keywords: string[];
@@ -2019,9 +2028,12 @@ const INR_MONTHLY_FEE: Record<string, number> = {
 
 export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "communication-fundamentals": {
-    title: "Communication Fundamentals | Live English, ₹1,499/mo",
+    // The wording plan's "Speak English Without Freezing" assumed learners who
+    // already understand English; Fundamentals now takes A1 with a brush-up.
+    title: "Communication Fundamentals: Spoken English Basics, Live Online",
     description:
-      "Brush up the basics, then speak in every class: live English for adults in India. 3 classes a week, 60 min, about 6 per batch. ₹1,499/month incl. taxes.",
+      "For adults who know some English and want to speak it: a brush-up of the basics, then speaking in every class. 3 live classes a week, about 6 learners.",
+    ogDescription: "You know some English. Now say it.",
     shortTitle: "Communication Fundamentals",
     keywords: [
       ...SPOKEN_KEYWORDS,
@@ -2037,18 +2049,15 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     extraFaqs: [
       {
         q: "What does Communication Fundamentals cost?",
-        a: "₹1,499 per month, inclusive of taxes, paid one month at a time. That covers 3 live classes a week of 60 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. There is no material fee.",
-      },
-      {
-        q: "I feel embarrassed about my English. Will I be judged in class?",
-        a: "The batch usually has around 6 learners at a similar level: that is the entire design. There is no ranking, no public scoring and no one is put on the spot cold. Errors are corrected as they happen, as a pattern for the group rather than aimed at a person.",
+        a: `₹1,499 a month, inclusive of taxes, for learners in India. That covers 3 live classes a week of 60 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. ${FAIR_BILLING}`,
       },
     ],
   },
   "intermediate-english": {
-    title: "Intermediate English Communication | ₹1,999/mo, Live",
+    title: "Intermediate English Communication: All Four Skills, Towards B2",
     description:
-      "Grammar and fluency in every class: debates, work emails and tone. 2 live classes a week, 90 min, about 6 per batch. ₹1,999/month incl. taxes.",
+      "Speaking, listening, reading, writing and grammar for adults at around B1. Live online, 2 classes a week, small batches.",
+    ogDescription: "English that sounds finished at work.",
     shortTitle: "Intermediate English Communication",
     keywords: [
       ...INTERMEDIATE_KEYWORDS,
@@ -2059,52 +2068,45 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "workplace english course india fees",
     ],
     ogImage: "/og/intermediate-english.jpg",
-    dateModified: "2026-11-04",
+    dateModified: "2026-12-16",
     summary:
       "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week, not daily. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. The course is continuous: most learners need 8–12 months to move from B1 to upper intermediate.",
     extraFaqs: [
       {
-        q: "Is there a business English email course?",
-        a: "Workplace emails are part of Intermediate English Communication at Learn With Smile: clear subject lines and action requests, formal, neutral and friendly tone, updates, follow-ups and escalation messages, and saying no or asking for more time politely. ₹1,999/month inclusive of taxes, 2 live classes a week, about 6 learners. Meetings and client calls are practised in Interactive Speaking.",
-      },
-      {
-        q: "What is the fee for an intermediate spoken English course in India?",
-        a: "Learn With Smile charges ₹1,999 per month for Intermediate English Communication: 2 live classes a week of 90 minutes, about 6 learners per batch, inclusive of taxes. Level-based intermediate courses from other Indian providers were listed at roughly ₹4,500–₹7,000 a month for 1:1 formats in October 2026; check each provider's current page.",
-      },
-      {
-        q: "What does an intermediate English course cover?",
-        a: "Here: months 1–2 fix the grammar under your sentences (all 8 parts of speech, tenses, articles, subject-verb agreement, Wh- and Yes/No questions) and train sounds, 60–90 second timed turns and filler-free speech. Month 3 adds connectors, modals, negotiation and real listening: podcasts, news clips, simplified TED-style talks. Month 4 is conditionals, debates, polite disagreement, 2–3 minute presentations with Q&A, role-play and storytelling. Vocabulary runs throughout: news, work, idioms, collocations, phrasal verbs.",
-      },
-      {
-        q: "How long does it take to go from simple sentences to fluent English?",
-        a: "Most learners need 8–12 months to move from B1 to upper intermediate: longer, connected and more accurate speech, a 2–3 minute talk, a debate, a polite disagreement. It does not produce native-like English. Results depend on attending and practising between classes. The course is continuous, so you stay as long as you need.",
+        q: "What does Intermediate English Communication cost?",
+        a: `₹1,999 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. ${FAIR_BILLING}`,
       },
     ],
   },
   "interactive-speaking": {
     // "Business English" moved to its own landing page, /course-business-english
     // (29 Nov 2026); this title keeps the freeze and speaking intent.
-    title: "Interactive Speaking Class | Meetings & Calls, ₹1,599/mo",
+    title: "Interactive Speaking: Spoken English for Interviews and Meetings",
     description:
-      "Stop freezing in chats, meetings and client calls: live role-plays, debates, presentations. 2 classes a week, 90 min, about 6 per batch. ₹1,599/mo.",
+      "For learners whose grammar is fine but who freeze under pressure: group discussions, interviews, meetings. Live online, 2 classes a week.",
+    ogDescription: "Your English is fine. Make it work under pressure.",
     shortTitle: "Interactive Speaking",
     keywords: [...INTERACTIVE_KEYWORDS, ...WORKPLACE_KEYWORDS, ...PACKAGE_KEYWORDS.slice(8)],
     ogImage: "/og/interactive-speaking.jpg",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-16",
     summary:
-      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners. Debates, role-plays and storytelling, plus the speaking side of Business English: team meetings, status updates, client calls, clarifying requirements and presentations with Q&A. Includes practice materials, the video library and a weekly teacher review. Most learners notice a real difference in 3–6 months.",
+      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. Most learners notice a real difference in 3–6 months.",
     extraFaqs: [
       {
-        q: "How do I stop hesitating and freezing when I speak English?",
-        a: "Hesitation is almost never a grammar problem: it is a retrieval-speed and confidence problem, and it responds to repetition under mild pressure. That means speaking often in a low-stakes group where being wrong costs nothing. Our Interactive Speaking course is built entirely around that: one-minute impromptu topics, word-association warm-ups, structured debates, role-plays and storytelling, twice a week in a batch of around six. Most learners notice a real difference in 3–6 months.",
-      },
-      {
-        q: "Do you have a Business English course?",
-        a: "Business English is taught inside Interactive Speaking (₹1,599/month inclusive of taxes, 2 live classes a week, about 6 learners): team meetings, standups and status updates, client calls, clarifying requirements, presentations and Q&A. As live role-plays, with evening and night IST batches for working people. Workplace emails and professional tone are in Intermediate English Communication (₹1,999/month).",
+        q: "How do I stop freezing when I speak English under pressure?",
+        a: "By speaking often, under mild pressure, where being wrong costs nothing: freezing is a speed and nerve problem, not a grammar problem. Interactive Speaking is built around that: timed turns, group discussions, mock meetings and interview rounds, twice a week in a batch of about 6, with the teacher tracking your pauses week by week.",
       },
       {
         q: "Is this course useful if my grammar is already good?",
-        a: "That is exactly who it is for. Many Indian learners read and write English well but freeze in conversation because they translate mentally before speaking. This course does no grammar teaching: it is 100% live speaking reps designed to move you from translating to thinking directly in English.",
+        a: "Yes, that is who it is for. Many learners read and write English well but freeze in conversation because they translate before speaking. Interactive Speaking has no grammar lesson: the full 90 minutes is speaking.",
+      },
+      {
+        q: "How long until I notice a difference?",
+        a: "Most learners notice a real difference in 3–6 months of regular attendance. It depends on coming to both classes a week and practising between them. We do not promise fluency in a set number of days.",
+      },
+      {
+        q: "What does Interactive Speaking cost?",
+        a: `₹1,599 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. ${FAIR_BILLING}`,
       },
     ],
   },
@@ -2113,7 +2115,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
 /*
  * Every paid course gets the same three additions, generated so they never
  * drift: the Bolo practice it includes *at its level*, the all-in-one line,
- * and a "what daily practice do I get?" FAQ (rendered + FAQPage JSON-LD).
+ * and a "what practice comes with it?" FAQ (rendered + FAQPage JSON-LD).
  */
 for (const [slug, seo] of Object.entries(COURSE_SEO)) {
   if (slug === "career-counselling") continue;
@@ -2131,10 +2133,6 @@ for (const [slug, seo] of Object.entries(COURSE_SEO)) {
     {
       q: `What practice comes with ${seo.shortTitle}?`,
       a: `Bolo, the Learn With Smile practice app, at ${L.badge} level: ${path}, whenever you want; short video lessons such as ${videos}; and a weekly teacher review of the reading and speaking you send (this level focuses on ${L.review.tipLabel.toLowerCase()}). It is included in the course fee.`,
-    },
-    {
-      q: `How do I pay for ${seo.shortTitle} — monthly, or upfront? Is there a refund?`,
-      a: FAIR_BILLING,
     },
   ];
   seo.summary = `${seo.summary} ${FAIR_BILLING}`;
@@ -2612,6 +2610,8 @@ export function buildHead(opts: {
   jsonLd?: unknown[];
   keywords?: string[];
   lang?: PageLang;
+  /** Preview line; defaults to the description without its fee. */
+  ogDescription?: string;
 }): HeadResult {
   const lang = opts.lang ?? "en-IN";
   const url = abs(opts.path);
@@ -2621,7 +2621,7 @@ export function buildHead(opts: {
   // (src/lib/preview-text.ts). Search keeps the rupee title and description.
   const ogTitle = previewTitle(opts.title);
   const ogDescription = previewDescription(
-    opts.description,
+    opts.ogDescription ?? opts.description,
     "Live online spoken English classes in small batches of about 6, with the same teacher.",
   );
 
@@ -2762,6 +2762,7 @@ export function pageHead(path: string): HeadResult {
     jsonLd,
     keywords: page.keywords,
     lang: page.lang,
+    ogDescription: page.ogDescription,
   });
   if (page.dateModified ?? CONTENT_REVISED) {
     head.meta.push(

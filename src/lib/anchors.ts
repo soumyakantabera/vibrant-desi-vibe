@@ -29,10 +29,11 @@ export function moduleAnchor(title: string): string {
 /** Fixed section anchors every course page carries (when the section exists). */
 export const COURSE_SECTIONS = [
   { id: "overview", label: "Overview, fee and duration" },
+  { id: "in-short", label: "In short" },
+  { id: "for-you", label: "For you, and not for you" },
+  { id: "in-class", label: "What happens in a class" },
   { id: "outcomes", label: "What you will be able to do" },
-  { id: "class-split", label: "What one class looks like" },
-  { id: "roadmap", label: "Month-by-month roadmap" },
-  { id: "skills", label: "Skills coverage map" },
+  { id: "roadmap", label: "Honest timeline, month by month" },
   { id: "included", label: "What the monthly fee includes" },
   { id: "syllabus", label: "Full syllabus" },
   { id: "faq", label: "Questions and answers" },

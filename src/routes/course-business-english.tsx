@@ -4,16 +4,21 @@ import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/business-english";
+import { LINEUP } from "@/lib/fees";
+import { waConsult } from "@/lib/whatsapp";
+
+const S = LINEUP["interactive-speaking"];
+const M = LINEUP["intermediate-english"];
 
 /**
  * Business English landing page, restored 29 Nov 2026 on its old URL (it
  * redirected to Interactive Speaking from 4 Nov). Business English is taught
- * in Interactive Speaking and Intermediate; this page routes working
- * professionals to the right one and quotes those fees.
+ * in Interactive Speaking and Intermediate English Communication; this page
+ * routes working adults to the right one and quotes those fees.
  */
 const PATH = "/course-business-english";
 const PUBLISHED = "2026-11-29";
-const UPDATED = "2026-11-29";
+const UPDATED = "2026-12-16";
 
 export const Route = createFileRoute("/course-business-english")({
   component: Page,
@@ -54,21 +59,21 @@ function Page() {
   const page = PAGES[PATH];
   return (
     <GuidePage
-      eyebrow="Business English · live online · for working professionals"
+      eyebrow="Business English · live online · for working adults"
       breadcrumb="Business English"
       h1={
         <>
           Business English for work. <span className="text-sunshine">Meetings, calls, emails.</span>
         </>
       }
-      standfirst="Taught live in Interactive Speaking: 3 months, ₹1,599/month inclusive of taxes, about 6 per batch, twice a week. Emails and tone are in Intermediate, ₹1,999/month."
+      standfirst={`Taught live in ${S.name} (${S.monthly}) and ${M.name} (${M.monthly}). 2 classes a week, not daily, about 6 in a batch.`}
       heroImage={IMG.businessEnglish}
       heroAlt="Indian professional speaking in a live online Business English class"
       lastUpdated={UPDATED}
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="Business English: clear answers"
-      waMessage="Hi, I'd like a free consultation for Business English."
+      waMessage={waConsult("Business English")}
       ctaTitle="Bring a meeting or call from this week"
       ctaBody="We will practise it in a live batch of about 6."
     />

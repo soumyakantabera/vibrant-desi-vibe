@@ -10,8 +10,18 @@ import type { Educator } from "@/lib/educators";
  * Built from the same parts as the Outcomes section (photo left, section
  * header, white check cards, primary CTA) so it reads as part of the page.
  */
-export function CourseEducator({ educator: e, slug }: { educator: Educator; slug: string }) {
-  const course = e.courses.find((c) => c.slug === slug) ?? e.courses[0];
+export function CourseEducator({
+  educator: e,
+  slug,
+  courseTitle,
+}: {
+  educator: Educator;
+  slug: string;
+  /** The page's course, named even when the educator's own list does not carry it. */
+  courseTitle?: string;
+}) {
+  const course = e.courses.find((c) => c.slug === slug);
+  const title = courseTitle ?? course?.title ?? e.courses[0].title;
   const firstName = e.name.split(" ")[0];
   return (
     <section className="section bg-brand-soft/30" id="educator" aria-labelledby="educator-heading">
@@ -29,22 +39,31 @@ export function CourseEducator({ educator: e, slug }: { educator: Educator; slug
             align="left"
             eyebrow={
               <>
-                <Icon name="user" size={12} /> Your Educator
+                <Icon name="user" size={12} /> Your teacher
               </>
             }
             eyebrowTone="indigo"
             title={<span id="educator-heading">Meet {e.name}</span>}
             subtitle={
-              <>
-                <strong className="text-ink">
-                  {e.id === "sunanda" ? "Lead Educator" : "Co-Educator"}, {course.title}.
-                </strong>{" "}
-                {e.headline} Teaches in {e.languages.map((l) => l.label).join(", ")}.
-              </>
+              course ? (
+                <>
+                  <strong className="text-ink">
+                    {e.id === "sunanda" ? "Lead Educator" : "Co-Educator"}, {title}.
+                  </strong>{" "}
+                  {e.headline}
+                </>
+              ) : (
+                // Not this educator's own course (no teacher assigned yet): say
+                // only what is true, and none of her other course's bio.
+                <>
+                  <strong className="text-ink">Lead Educator, Learn With Smile.</strong> Ask in the
+                  consultation who teaches your {title} batch; it stays the same teacher.
+                </>
+              )
             }
           />
-          <ul className="grid sm:grid-cols-2 gap-3">
-            {e.focus.slice(0, 4).map((f) => (
+          <ul className={`grid sm:grid-cols-2 gap-3 ${course ? "" : "hidden"}`}>
+            {e.focus.slice(0, course ? 4 : 0).map((f) => (
               <li
                 key={f}
                 className="flex items-start gap-3 p-4 bg-white rounded-xl border border-border"

@@ -26,9 +26,9 @@ export const body: ArticleBody = [
     rows: [
       [
         "Learn With Smile (us)",
-        "₹999–₹1,999/mo inclusive of taxes",
-        "Adults 15+. Live ≈6. Named teacher. No material fee.",
-        "Free consultation. Not a class.",
+        "₹1,499–₹1,999/mo inclusive of taxes",
+        "Adults 18+. Live ≈6. Named teacher. No material fee.",
+        "Live course consultation, no charge. Not a class.",
       ],
       [
         "EngVarta",

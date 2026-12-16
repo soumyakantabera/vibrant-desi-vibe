@@ -1,29 +1,27 @@
 import type { ReactNode } from "react";
-import { DemoButton } from "@/components/DemoButton";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
-import { TestimonialSlider, type Testimonial } from "@/components/TestimonialSlider";
 import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
 import { SmartImage } from "@/components/SmartImage";
 import { Reveal } from "@/components/Reveal";
 import { CourseIncluded } from "@/components/package/PackageSections";
-import { WhyDifferent } from "@/components/WhyDifferent";
 import { CourseEducator } from "@/components/CourseEducator";
-import { educatorForCourse } from "@/lib/educators";
-import { levelForCourse } from "@/lib/bolo-levels";
-import { COURSE_FEE, LINEUP, type FeeSlug } from "@/lib/fees";
+import { EDUCATORS, educatorForCourse } from "@/lib/educators";
+import { COURSE_STORY } from "@/lib/course-story";
+import {
+  CourseAnswer,
+  CourseFit,
+  CourseInClass,
+  CourseLevelCta,
+  CourseStories,
+  CourseTimeline,
+} from "@/components/course/CourseStory";
+import { COURSE_FEE, LINEUP, type CourseSlug, type FeeSlug } from "@/lib/fees";
 
 const isPackageSlug = (slug: string): slug is FeeSlug => slug in COURSE_FEE;
-import { PaymentTrust } from "@/components/PaymentTrust";
-import {
-  ClassSplit,
-  CourseLadder,
-  CoverageMap,
-  Roadmap,
-  type CourseVisuals,
-} from "@/components/CourseVisuals";
+import { CourseLadder, Roadmap, type CourseVisuals } from "@/components/CourseVisuals";
 import { feeHeadline } from "@/lib/fees";
 import { ConsultCta } from "@/components/ConsultCta";
 import { FactBlocks } from "@/components/FactBlocks";
@@ -91,7 +89,6 @@ export type CourseData = {
   modules: Module[];
   projects?: Project[];
   faqs?: { q: string; a: string }[];
-  testimonials?: Testimonial[];
   /** Class split, month-by-month roadmap and coverage map. */
   visuals?: CourseVisuals;
   /** Who should already be able to do what before joining (Course.coursePrerequisites). */
@@ -208,14 +205,6 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
       description: "A practical communication and career progression plan.",
     },
   ],
-};
-
-const TEACHER_NOTE: Record<string, string> = {
-  "communication-fundamentals":
-    "Same teacher every class. They hear you speak, and they remember your words.",
-  "intermediate-english":
-    "Same teacher every class. They hear your tense slip early on and check it is gone months later.",
-  "interactive-speaking": "You talk every hour. Your teacher tracks hesitation week by week.",
 };
 
 /** The learner's-language block: short, real text, marked with its own lang. */
@@ -368,8 +357,9 @@ export function CoursePage({
 }) {
   const shownTagline = data.tagline;
   const feeKey = data.feeSlug ?? data.slug;
-  const teacherNote = TEACHER_NOTE[data.slug] ?? TEACHER_NOTE[feeKey];
-  const educator = educatorForCourse(data.slug);
+  const story = feeKey in COURSE_STORY ? COURSE_STORY[feeKey as CourseSlug] : null;
+  // The course's own teacher; a course with none assigned shows the lead educator.
+  const teacher = educatorForCourse(data.slug) ?? (story ? EDUCATORS.sunanda : undefined);
   const waPrimary = data.waDemo ?? waConsult(data.title);
   const waSyllabus = `Hi, I'd like the syllabus and batch timings for ${data.title}.`;
   const facts = isPackageSlug(feeKey) ? LINEUP[feeKey] : null;
@@ -424,6 +414,11 @@ export function CoursePage({
             </Link>
             <h1 className="mt-1 text-[2.35rem] font-extrabold leading-[1.04] text-cream md:text-6xl">
               {data.title}
+              {story && (
+                <span className="mt-2 block font-display text-lg font-bold leading-snug text-white md:text-2xl">
+                  {story.searchLine}
+                </span>
+              )}
             </h1>
             <p className="mt-3 max-w-xl font-display text-lg font-bold text-sunshine md:text-xl">
               {facts?.heroLine ?? shownTagline}
@@ -486,10 +481,11 @@ export function CoursePage({
       >
         <div className="container-x flex gap-2 overflow-x-auto py-2.5 text-sm font-display font-bold no-scrollbar">
           {[
-            isPackageSlug(feeKey) && { href: "#included", label: "Fees & what's included" },
-            { href: "#syllabus", label: "What you'll learn" },
-            { href: "#outcomes", label: "Outcomes" },
-            data.testimonials?.length ? { href: "#stories", label: "Reviews" } : null,
+            story && { href: "#for-you", label: "For you?" },
+            story && { href: "#in-class", label: "In a class" },
+            data.visuals && { href: "#roadmap", label: "Timeline" },
+            isPackageSlug(feeKey) && { href: "#included", label: "Fees" },
+            { href: "#syllabus", label: "Syllabus" },
             faqs.length > 0 && { href: "#faq", label: "FAQ" },
           ]
             .filter((l): l is { href: string; label: string } => Boolean(l))
@@ -506,93 +502,26 @@ export function CoursePage({
         </div>
       </nav>
 
-      {/* Mobile snapshot card */}
-      <section className="hero-light lg:hidden bg-paper py-8">
-        <div className="container-x flex justify-center">
-          <div className="relative w-full max-w-[28rem]">{snapshot}</div>
-        </div>
-      </section>
-
-      {/* Teacher note, the paid Demo Class and payment terms: out of the hero,
-          so its first screen is the level, the facts and one button. */}
-      <section className="border-b border-border bg-white py-6">
-        <div className="container-x flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          {teacherNote && (
-            <p className="flex max-w-xl items-start gap-3 text-sm text-ink/85 md:text-base">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-deep">
-                <Icon name="teacher" size={18} />
-              </span>
-              <span className="pt-1.5">{teacherNote}</span>
-            </p>
-          )}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <DemoButton size="md" />
-            <PaymentTrust className="sm:ml-2" />
+      {/* The template (strategy, "Template for every course page"): answer,
+          for you / not for you, inside a class, honest timeline, teacher,
+          stories, fee box, FAQ, check your level. */}
+      {story ? (
+        <CourseAnswer slug={feeKey as CourseSlug} />
+      ) : (
+        <section className="hero-light lg:hidden bg-paper py-8">
+          <div className="container-x flex justify-center">
+            <div className="relative w-full max-w-[28rem]">{snapshot}</div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {data.native && <NativeBlock native={data.native} />}
 
+      {story && <CourseFit slug={feeKey as CourseSlug} />}
+
       {data.support && <SupportBlock support={data.support} />}
 
-      {/* WHY WE'RE DIFFERENT — all-in-one at a low cost */}
-      <WhyDifferent compact level={levelForCourse(feeKey)} />
-
-      {/* OUTCOMES */}
-      <section className="section" id="outcomes">
-        <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
-          <SmartImage
-            src={data.midImage}
-            alt={`${data.title} outcomes`}
-            className="rounded-3xl shadow-lg h-[360px] w-full"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-          <div>
-            <SectionHeader
-              align="left"
-              eyebrow="What You'll Achieve"
-              eyebrowTone="sun"
-              title={<>By the end, you'll be able to…</>}
-              subtitle={
-                facts
-                  ? `What most learners can do after ${facts.stayShort}. A typical stay, not a promise.`
-                  : undefined
-              }
-            />
-            <ul className="grid sm:grid-cols-2 gap-3">
-              {data.outcomes.map((o) => (
-                <li
-                  key={o}
-                  className="flex items-start gap-3 p-4 bg-white rounded-xl border border-border"
-                >
-                  <span className="mt-0.5 h-6 w-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
-                    <Icon name="check" size={14} />
-                  </span>
-                  <span className="text-ink/85 text-sm leading-relaxed">{o}</span>
-                </li>
-              ))}
-            </ul>
-            <ConsultCta message={waPrimary} facts={false} className="mt-6" />
-          </div>
-        </div>
-      </section>
-
-      {data.visuals && (
-        <>
-          <ClassSplit title={data.title} visuals={data.visuals} />
-          <Roadmap title={data.title} visuals={data.visuals} />
-          <CoverageMap title={data.title} visuals={data.visuals} />
-        </>
-      )}
-
-      {/* MEET YOUR EDUCATOR — the named teacher of this course */}
-      {educator && <CourseEducator educator={educator} slug={data.slug} />}
-
-      {/* COMPLETE PACKAGE — live classes + Bolo + same teacher */}
-      {isPackageSlug(feeKey) && <CourseIncluded slug={feeKey} />}
-
-      {related && <div className="container-x py-8 md:py-10">{related}</div>}
+      {story && <CourseInClass slug={feeKey as CourseSlug} />}
 
       {/* CURRICULUM */}
       <section className="section bg-brand-soft/40" id="syllabus">
@@ -640,6 +569,63 @@ export function CoursePage({
         </div>
       </section>
 
+      {data.visuals && (
+        <Roadmap
+          title={data.title}
+          visuals={data.visuals}
+          lead={story ? <CourseTimeline slug={feeKey as CourseSlug} /> : undefined}
+        />
+      )}
+
+      {/* OUTCOMES */}
+      <section className="section" id="outcomes">
+        <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
+          <SmartImage
+            src={data.midImage}
+            alt={`${data.title} outcomes`}
+            className="rounded-3xl shadow-lg h-[360px] w-full"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+          />
+          <div>
+            <SectionHeader
+              align="left"
+              eyebrow="What You'll Achieve"
+              eyebrowTone="sun"
+              title={<>By the end, you'll be able to…</>}
+              subtitle={
+                facts
+                  ? `What most learners can do after ${facts.stayShort}. A typical stay, not a promise.`
+                  : undefined
+              }
+            />
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {data.outcomes.map((o) => (
+                <li
+                  key={o}
+                  className="flex items-start gap-3 p-4 bg-white rounded-xl border border-border"
+                >
+                  <span className="mt-0.5 h-6 w-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
+                    <Icon name="check" size={14} />
+                  </span>
+                  <span className="text-ink/85 text-sm leading-relaxed">{o}</span>
+                </li>
+              ))}
+            </ul>
+            <ConsultCta message={waPrimary} facts={false} className="mt-6" />
+          </div>
+        </div>
+      </section>
+
+      {/* The teacher, named, with a photo. */}
+      {teacher && <CourseEducator educator={teacher} slug={data.slug} courseTitle={data.title} />}
+
+      {story && <CourseStories slug={feeKey as CourseSlug} />}
+
+      {/* Fee box: what the fee includes, the fee, then Book a consultation. */}
+      {isPackageSlug(feeKey) && <CourseIncluded slug={feeKey} />}
+
+      {related && <div className="container-x py-8 md:py-10">{related}</div>}
+
       <CourseLadder highlight={feeKey} />
 
       {data.projects && data.projects.length > 0 && (
@@ -674,27 +660,14 @@ export function CoursePage({
         </section>
       )}
 
-      {data.testimonials && data.testimonials.length > 0 && (
-        <section className="section" id="stories">
-          <div className="container-x">
-            <SectionHeader
-              eyebrow="Student Stories"
-              eyebrowTone="coral"
-              title="Real Results from Real Learners"
-            />
-            <TestimonialSlider items={data.testimonials} />
-          </div>
-        </section>
-      )}
-
       {(RELATED_GUIDES[data.slug]?.length ?? 0) > 0 && (
         <section className="section bg-brand-soft/30" id="guides">
           <div className="container-x">
             <SectionHeader
-              eyebrow="Free Learning Guides"
+              eyebrow="Guides"
               eyebrowTone="indigo"
               title={`Practise ${data.title} Between Classes`}
-              subtitle="Use these practical lessons before your consultation or between live sessions."
+              subtitle="Short lessons to read before your consultation or between classes."
             />
             <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
               {RELATED_GUIDES[data.slug].map((guide) => (
@@ -750,6 +723,8 @@ export function CoursePage({
           </div>
         </section>
       )}
+
+      {story && <CourseLevelCta slug={feeKey as CourseSlug} waMessage={waPrimary} />}
     </Layout>
   );
 }

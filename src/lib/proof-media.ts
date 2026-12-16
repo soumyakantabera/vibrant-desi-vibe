@@ -56,6 +56,11 @@ export const PROOF_MEDIA: {
   teacherVideo: ProofVideo | null;
   /** Snapshot 5: a 60-second clip from a real class. */
   classClip: ProofVideo | null;
+  /**
+   * Course hero videos, keyed by course slug ("interactive-speaking"): the
+   * teacher of that course, about 45 seconds, saying who it is for.
+   */
+  courseVideos: Partial<Record<string, ProofVideo>>;
   /** Snapshot 7: 3–4 learner stories with role, problem and result. */
   stories: LearnerStory[];
   /** Snapshot 8: the founder, shown first among the teachers. */
@@ -63,6 +68,7 @@ export const PROOF_MEDIA: {
 } = {
   teacherVideo: null,
   classClip: null,
+  courseVideos: {},
   stories: [],
   founder: null,
 };

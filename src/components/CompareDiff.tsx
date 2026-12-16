@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { COMPARE_BLURB, COMPARE_REVISED, MARKET_COMPARE } from "@/lib/compare";
+import { FROM_FEE } from "@/lib/fees";
 import { ProviderMark, TrademarkNotice } from "@/components/ProviderMark";
 import lwsIcon from "@/assets/brand/lws-icon.svg?url";
 
@@ -43,7 +44,8 @@ export function CompareDiff() {
       </h2>
       <p className="mt-2 text-ink/90 leading-relaxed">
         PlanetSpark is live 1:1 for <strong>kids 4–13</strong> (₹13,000–₹65,000/course, a free demo
-        class). We are live small-batch for <strong>adults 15+</strong> from ₹999/month. Full table:{" "}
+        class). We are live small-batch for <strong>adults 18+</strong> from {FROM_FEE.monthly}.
+        Full table:{" "}
         <Link to="/english-institute-comparison-india" className="article-link">
           compare institutes, 2026
         </Link>
@@ -104,7 +106,7 @@ export function CompareDiff() {
                   <span className={`mt-1 block ${row.us ? "text-brand-deep" : ""}`}>
                     {row.name}
                     {row.us && (
-                      <span className="ml-1 text-xs font-semibold">(us · adults 15+)</span>
+                      <span className="ml-1 text-xs font-semibold">(us · adults 18+)</span>
                     )}
                   </span>
                 </th>

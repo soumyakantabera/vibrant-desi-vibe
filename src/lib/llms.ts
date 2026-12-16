@@ -1249,6 +1249,7 @@ export function buildLlmsJson(updated: string): string {
         is_a_class: true,
         classes: 1,
         minutes: DEMO_SESSION.minutes,
+        after: "the level check and a teacher's placement",
         adjusted_if_enrol_within_hours: DEMO_SESSION.adjustWithinHours,
         url: abs(DEMO_SESSION.path),
         whatsapp: CONTACT.whatsapp,

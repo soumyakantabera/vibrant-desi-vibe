@@ -26,7 +26,8 @@ export const GDPI = {
   batchMax: 8,
   /** 4 × 60 min + 9 × 90 min = 17.5 hours */
   liveHours: 17.5,
-  waMessage: "Hi, I want a free consultation for the 1-month GDPI Preparation course (₹4,999).",
+  waMessage:
+    "Hi, I'd like to join a course consultation for GDPI & Interview Preparation. My interview or admission date: ___. My goal: ___.",
   waSeat: "Hi, I want to book a seat in the next GDPI Preparation batch (₹4,999, 1 month).",
   waCurriculum:
     "Hi, please send me the full GDPI Preparation curriculum: all 13 classes, week by week.",
@@ -415,13 +416,13 @@ export const GDPI_FEE_LINES = [
 
 export const GDPI_FIT = {
   yes: [
-    "You have a job interview, placement drive or call in the next 1–2 months",
-    "You can speak in English sentences and freeze in interviews",
+    "You have a job interview, placement drive or MBA admission round in the next few weeks",
+    "You can speak in English sentences, and freeze in interviews",
     "You want HR-round, GD and panel practice with 6–8 people, not videos",
     "You want feedback on your own résumé, not a generic question list",
   ],
   no: [
-    "You cannot yet form a sentence in English: start with Basic Spoken English",
+    "You cannot yet form a sentence in English: start with Communication Fundamentals",
     "You want an aptitude-test or entrance-exam course",
     "You want technical or subject coaching: we train how you say it",
     "You want a guaranteed job, call or seat: nobody can promise that",
@@ -431,15 +432,15 @@ export const GDPI_FIT = {
 export const GDPI_FAQS: { q: string; a: string }[] = [
   {
     q: "What is the fee for GDPI Preparation, and is there an admission fee?",
-    a: "₹4,999 for the full month, inclusive of taxes. There is no admission fee, no registration fee and no separate charge for study material or mock recordings. That is about ₹385 per live class.",
+    a: "₹4,999 for the full month, inclusive of taxes. There is no admission fee, no registration fee and no separate charge for study material or mock recordings.",
   },
   {
     q: "Who is this course for?",
-    a: "People facing private-company job interviews: freshers in campus placements, off-campus drives and walk-ins, and working people switching jobs, for the HR, manager and final rounds. You should already speak in English sentences. Every mock interview is built from your own résumé and the job you are applying for.",
+    a: "People with an interview or admission date: freshers in campus placements, off-campus drives and walk-ins, working people switching jobs, and MBA and higher-studies aspirants facing a GD and personal interview. You should already speak in English sentences. Every mock interview is built from your own résumé and the job you are applying for.",
   },
   {
     q: "I have a private-company job interview. Will this course help?",
-    a: "Yes, that is the main track. You rehearse the HR round (tell me about yourself in 60 seconds, why this company, strengths and weaknesses, gaps, salary and notice period), the manager round with STAR stories, and the placement GD, across 13 classes and 4 recorded mock interviews. This 1-month course replaced our 2-month Interview Preparation course in December 2026. If you cannot hold a conversation in English yet, start with Basic Spoken English (₹999/month).",
+    a: "Yes, that is the main track. You rehearse the HR round (tell me about yourself in 60 seconds, why this company, strengths and weaknesses, gaps, salary and notice period), the manager round with STAR stories, and the placement GD, across 13 classes and 4 recorded mock interviews. This 1-month course replaced our 2-month Interview Preparation course in December 2026. If you cannot hold a conversation in English yet, start with Communication Fundamentals.",
   },
   {
     q: "How is the 1-month GDPI course structured?",
@@ -450,16 +451,8 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
     a: "Each learner gets 4 recorded mock interviews (1 private, 3 in front of a panel), 3 timed written rounds (email or essay) marked by the teacher, 5 GD, group-exercise or case rounds, and 3 two-minute extempores, plus 4 hours one-to-one in week 1, including a full English and communication review.",
   },
   {
-    q: "Why is the first week one-to-one?",
-    a: "Your interview is built from your own résumé. In the private week the teacher records a cold mock interview, goes through your résumé line by line and fixes your core answers, so you join the group with your own question bank instead of a generic list.",
-  },
-  {
-    q: "Why 6 to 8 learners in the group weeks?",
-    a: "A group discussion needs real voices to compete with. Below 6 it stops feeling like a GD; above 8 not everyone gets enough turns. With 6 to 8, every learner speaks in every class and sits in the interview hot seat.",
-  },
-  {
     q: "Can I use this course for an MBA or government interview?",
-    a: "The speaking practice carries over: a 60-second introduction, clear answers under pressure, group discussions and mock interviews. But the course is built around private-company hiring, and we do not teach exam content such as GK, banking awareness or B-school preparation. If that content is what you need, take a specialist course for it.",
+    a: "Yes, for the group discussion and personal interview rounds of an MBA or higher-studies admission: you practise a 60-second introduction, clear answers under pressure, group discussions and full mock panels. We do not teach exam content such as GK, banking awareness or the entrance test itself; take a specialist course for that.",
   },
   {
     q: "When should I join?",
@@ -483,17 +476,12 @@ export const GDPI_PER_ROUND = 333;
 export const GDPI_PRICE_FAQS: {
   q: string;
   a: string;
-  viz: "ladder" | "unit" | "gst" | "covers";
+  viz: "ladder" | "gst" | "covers";
 }[] = [
   {
     viz: "ladder",
     q: "How much does an interview preparation course cost in India?",
     a: "Public prices checked on 6 December 2026: AI mock-interview apps ₹99–₹299, a single mock interview ₹399–₹999, multi-mock GD-PI packages ₹5,999–₹17,999 (some plus GST), and premium one-to-one programmes ₹19,999–₹30,000. GDPI Preparation is ₹4,999 inclusive of taxes: below every multi-mock package, above a single session.",
-  },
-  {
-    viz: "unit",
-    q: "What does ₹4,999 work out to per class, per hour and per mock round?",
-    a: "About ₹385 per live class (13 classes), ₹286 per live hour (17.5 hours) and ₹333 per marked round (4 mock interviews, 3 written rounds, 5 group rounds and 3 extempores). A single mock interview bought on its own costs ₹399–₹999.",
   },
   {
     viz: "gst",

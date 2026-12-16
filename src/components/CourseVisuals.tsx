@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { monthAnchor } from "@/lib/anchors";
 import { SectionHeader } from "@/components/ui-bits";
@@ -164,18 +165,34 @@ export function ClassSplit({ title, visuals }: { title: string; visuals: CourseV
  * Month ruler on top, one bar per phase spanning its months, then the topic
  * cards. On a phone the ruler stays (it is only N columns) and the cards stack.
  */
-export function Roadmap({ title, visuals }: { title: string; visuals: CourseVisuals }) {
+export function Roadmap({
+  title,
+  visuals,
+  lead,
+}: {
+  title: string;
+  visuals: CourseVisuals;
+  /** Shown above the month ruler: the course page's honest-timeline band. */
+  lead?: ReactNode;
+}) {
   const months = totalMonths(visuals.roadmap);
   const cols = { gridTemplateColumns: `repeat(${months}, minmax(0, 1fr))` };
   return (
     <section className="section bg-cream" id="roadmap" aria-labelledby="roadmap-title">
       <div className="container-x">
         <SectionHeader
-          eyebrow={`${months}-Month Roadmap`}
+          eyebrow={lead ? "Honest timeline" : `${months}-Month Roadmap`}
           eyebrowTone="sun"
-          title={<span id="roadmap-title">Exactly what you cover, month by month</span>}
+          title={
+            <span id="roadmap-title">
+              {lead
+                ? "How long it takes, month by month"
+                : "Exactly what you cover, month by month"}
+            </span>
+          }
           subtitle={`${title}: ${visuals.roadmap.length} phases across ${months} months. Each phase builds on the last.`}
         />
+        {lead}
         <div className="max-w-5xl mx-auto">
           {/* Decorative ruler: aria-hidden spans, so screen readers and the
               Markdown twin get the phase cards below, not "M1 M2 M3". */}

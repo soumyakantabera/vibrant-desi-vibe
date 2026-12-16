@@ -3080,6 +3080,18 @@ main h1 {
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* Dark tiles inside light sections (the course page's "typical stay" card):
+   same escape as the golden card, so their text stays light. */
+.dark-tile p {
+  color: #fff;
+}
+.dark-tile p.text-white\/85 {
+  color: rgba(255, 255, 255, 0.85);
+}
+.dark-tile p.text-\[\#FFD479\] {
+  color: #ffd479;
+}
+
 /* GDPI page: counts, round matrix, market chart (layered so utilities win). */
 @layer components {
   /* ---- Counts: coloured tiles with a big ghost icon. */

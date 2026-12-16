@@ -1,3 +1,4 @@
+import { FROM_FEE } from "@/lib/fees";
 /** Visible + schema date for the institute comparison. Public 2026 bands. */
 export const COMPARE_REVISED = "2026-11-29";
 
@@ -36,16 +37,16 @@ export type MarketRow = {
 
 /**
  * Online 2026 comparison. Public bands only — confirm on their site.
- * PlanetSpark is kids 4–13. We are adults 15+.
+ * PlanetSpark is kids 4–13. We are adults 18+.
  */
 export const MARKET_COMPARE: readonly MarketRow[] = [
   {
     name: "Learn With Smile",
     us: true,
-    fee: "From ₹999/mo, tax incl.",
+    fee: `From ${FROM_FEE.monthly}, tax incl.`,
     extra: "Named teacher. No material fee.",
-    batch: "≈6 live · adults 15+",
-    session: "Free consultation. Not a class.",
+    batch: "≈6 live · 2 or 3 a week · adults 18+",
+    session: "Live course consultation, no charge. Not a class.",
     tone: "us",
   },
   {
@@ -106,4 +107,4 @@ export const MARKET_COMPARE: readonly MarketRow[] = [
   },
 ] as const;
 
-export const COMPARE_BLURB = `Updated ${COMPARE_REVISED_LABEL}. Online 2026 fee bands: confirm on their site before you pay. We sell one of the rows. PlanetSpark is for children. We are adults 15+.`;
+export const COMPARE_BLURB = `Updated ${COMPARE_REVISED_LABEL}. Online 2026 fee bands: confirm on their site before you pay. We sell one of the rows. PlanetSpark is for children. We are adults 18+.`;
