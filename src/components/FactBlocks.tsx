@@ -20,17 +20,17 @@ const LIGHT_ICON = {
   indigo: "bg-indigo-pop text-white",
 } as const;
 
-/* On the green hero the tiles stay calm white glass; each fact's colour
-   shows only in its icon circle and a thin top edge. */
-const DARK_EDGE = {
-  sun: "border-t-[#FFD36B]",
-  brand: "border-t-[#FF9C86]",
-  indigo: "border-t-[#A9BCFF]",
+/* On the green hero each fact is shaded in its theme colour at 65% opacity:
+   saffron fee, red format, blue batch. The icon sits on a white circle. */
+const DARK = {
+  sun: "bg-[#B35F00]/65",
+  brand: "bg-[#CC3A55]/65",
+  indigo: "bg-[#2F5BEA]/65",
 } as const;
 const DARK_ICON = {
-  sun: "bg-[#FFD36B] text-ink",
-  brand: "bg-[#FF9C86] text-ink",
-  indigo: "bg-[#A9BCFF] text-ink",
+  sun: "bg-white/90 text-[#B35F00]",
+  brand: "bg-white/90 text-[#CC3A55]",
+  indigo: "bg-white/90 text-[#2F5BEA]",
 } as const;
 
 /**
@@ -58,9 +58,7 @@ export function FactBlocks({
           <li
             key={f.top}
             className={`flex min-w-0 flex-col gap-1.5 rounded-2xl border p-2.5 sm:flex-row sm:items-center sm:gap-2.5 sm:p-3 ${
-              dark
-                ? `border-white/20 border-t-[3px] bg-white/10 text-white ${DARK_EDGE[f.tone]}`
-                : LIGHT[f.tone]
+              dark ? `border-white/20 text-white backdrop-blur-sm ${DARK[f.tone]}` : LIGHT[f.tone]
             }`}
           >
             <span
