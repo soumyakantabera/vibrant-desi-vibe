@@ -11,7 +11,6 @@ import { Link, useRouterState } from "@tanstack/react-router";
 
 import { usePageLabel } from "@/lib/use-page-label";
 import { BrandIcon } from "./BrandIcon";
-import { FeeText } from "./FeeText";
 import { Icon } from "./Icon";
 
 /**
@@ -80,9 +79,7 @@ export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabCha
             className={`btn btn-ink btn-sm ${BAR_BTN}`}
             data-cta-goal="fees_from_bar"
           >
-            <span>
-              <FeeText text="From ₹999/mo" /> · Fees
-            </span>
+            <span>From ₹1,499/mo · Fees</span>
             <Icon name="caret-right" size={12} />
           </Link>
         ) : (

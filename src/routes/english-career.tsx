@@ -15,24 +15,11 @@ import { CourseLadder } from "@/components/CourseVisuals";
 import { PAGES, abs, pageHead, COURSE_SEO } from "@/lib/seo";
 import { COURSE_CATEGORIES, type CourseSlug } from "@/lib/course-categories";
 import { CHAT_CTA, DEMO_CTA } from "@/lib/whatsapp";
-import { FeeText, MarketCopy, feeHeadline } from "@/components/FeeText";
-import { INTL_FEE, intlUnit } from "@/lib/intl-fees";
-import { useFxList } from "@/hooks/use-intl-market";
+import { feeHeadline } from "@/lib/fees";
 import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
 import { GDPI } from "@/lib/gdpi";
 
 type CoursePath = `/course-${CourseSlug}`;
-
-/** Basic Spoken English taught through the learner's language (same course and fee). */
-const MEDIUM_SLUGS = ["spoken-english-hindi", "spoken-english-bengali"] as const;
-const MEDIUM_LINKS = [
-  { to: "/course-spoken-english-hindi", label: "Hindi to English", slug: "spoken-english-hindi" },
-  {
-    to: "/course-spoken-english-bengali",
-    label: "Bengali to English",
-    slug: "spoken-english-bengali",
-  },
-] as const;
 
 export const Route = createFileRoute("/english-career")({
   component: Page,
@@ -41,7 +28,7 @@ export const Route = createFileRoute("/english-career")({
     const head = pageHead("/english-career");
     // Course hub: an ItemList of every live programme gives Google (and AI
     // answer engines) the whole catalogue with prices from a single fetch.
-    const hubSlugs: string[] = [...COURSE_CATEGORIES.flatMap((g) => [...g.slugs]), ...MEDIUM_SLUGS];
+    const hubSlugs: string[] = COURSE_CATEGORIES.flatMap((g) => [...g.slugs]);
     head.scripts.push({
       type: "application/ld+json",
       children: JSON.stringify({
@@ -76,7 +63,6 @@ export const Route = createFileRoute("/english-career")({
 });
 
 function Page() {
-  useFxList();
   const wa = "Hi, I want a free consultation for English and Career.";
   return (
     <Layout waMessage={wa} footerImage={IMG.groupClass}>
@@ -94,22 +80,15 @@ function Page() {
               Speak Better English. <span className="text-sunshine">Master In-Demand Skills.</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-white">
-              Four live programmes. Basic Spoken (also taught{" "}
-              <Link to="/course-spoken-english-hindi" className="underline hover:text-sunshine">
-                Hindi to English
-              </Link>{" "}
-              and{" "}
-              <Link to="/course-spoken-english-bengali" className="underline hover:text-sunshine">
-                Bengali to English
-              </Link>
-              ), Intermediate Spoken and Interactive Speaking, plus the 1-month GDPI & Interview
-              Preparation course. Business English — meetings, calls and emails — is taught inside
-              Interactive Speaking and Intermediate. GDPI & Interview Preparation is the room when
-              an HR round, GD or panel is the bottleneck.{" "}
-              <FeeText text="From ₹999/month, inclusive of taxes." />
+              Three live courses for adults who already understand English: Communication
+              Fundamentals, Intermediate English Communication and Interactive Speaking, plus the
+              4-week GDPI & Interview Preparation course. Business English (meetings, calls and
+              emails) is taught inside Interactive Speaking and Intermediate. From ₹1,499/month,
+              inclusive of taxes.
             </p>
             <p className="mt-3 text-sm text-white/90 max-w-2xl">
-              Adult rooms for learners 15+: about 6 learners, 1 hr 30 min, up to 2 classes/week.
+              For adults 18+: about 6 learners, the same teacher, 2 or 3 live classes a week. Not
+              daily, and not a beginner course.
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-display font-bold">
               {COURSE_CATEGORIES.flatMap((g) => [...g.slugs]).map((slug) => {
@@ -119,7 +98,7 @@ function Page() {
                     key={slug}
                     className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 border border-cream/20 px-2.5 py-1 text-white"
                   >
-                    {c.title} · <FeeText text={c.price} />
+                    {c.title} · {c.price}
                   </span>
                 );
               })}
@@ -127,7 +106,7 @@ function Page() {
                 to="/course-gdpi-preparation"
                 className="gold-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1"
               >
-                ★ GDPI Preparation · ₹4,999 one month
+                ★ GDPI Preparation · ₹4,999 for 4 weeks
               </Link>
             </div>
 
@@ -150,13 +129,8 @@ function Page() {
               <SnapshotCard
                 badge="Live · English Track"
                 eyebrow="Whole track from"
-                headline={feeHeadline("₹999/month", "spoken-english")}
-                subnote={
-                  <MarketCopy
-                    inr="₹999–₹1,999/month · inclusive of taxes · Razorpay"
-                    usd={`${intlUnit()} · ${INTL_FEE["spoken-english"].display} to ${INTL_FEE["intermediate-english"].display}`}
-                  />
-                }
+                headline={feeHeadline("₹1,499/month")}
+                subnote="₹1,499–₹1,999/month · inclusive of taxes · Razorpay"
                 rows={[
                   {
                     tone: "brand",
@@ -189,10 +163,8 @@ function Page() {
         <div className="container-x">
           <SectionHeader
             eyebrow="Clear Categories"
-            title={
-              <FeeText text="4 Programmes · Small live rooms · From ₹999/month, inclusive of taxes" />
-            }
-            subtitle="Basic Spoken, Intermediate Spoken, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and duration."
+            title="Live courses in small rooms · From ₹1,499/month, inclusive of taxes"
+            subtitle="Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and format."
           />
           {/* Work & Career is now one course: GDPI & Interview Preparation
               (the 2-month Interview Preparation course was retired Dec 2026).
@@ -254,13 +226,13 @@ function Page() {
                             <Icon name={c.icon} size={20} />
                           </span>
                           <span className="pill bg-slate-soft text-[#1F3D63] border-indigo-pop/25">
-                            <FeeText text={c.price} />
+                            {c.price}
                           </span>
                           <span className="pill bg-brand-soft text-brand-deep">{c.duration}</span>
                         </div>
                         <h3 className="text-lg font-display font-bold text-ink">{c.title}</h3>
                         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink/85">
-                          <FeeText text={c.tagline} />
+                          {c.tagline}
                         </p>
                         <span className="syllabus-cta mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-4 py-2 text-sm font-display font-bold transition bg-brand-soft text-brand-deep group-hover:bg-brand group-hover:text-white group-active:bg-brand group-active:text-white group-focus-within:bg-brand group-focus-within:text-white">
                           View Full Syllabus <Icon name="arrow-right" size={14} />
@@ -272,23 +244,21 @@ function Page() {
                 {group.id === "speak-confidently" && (
                   <div
                     className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-bolo-mint/40 px-5 py-4"
-                    aria-label="Basic Spoken English in your language"
+                    aria-label="Hindi and Bengali support"
                   >
                     <span className="inline-flex items-center gap-2 font-display font-bold text-ink">
                       <Icon name="translate" size={20} className="text-bolo-teal" />
-                      Basic Spoken English in your language:
+                      Think in Hindi or Bengali?
                     </span>
-                    {MEDIUM_LINKS.map((m) => (
-                      <Link
-                        key={m.to}
-                        to={m.to}
-                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-sm hover:underline"
-                      >
-                        {m.label} <Icon name="arrow-right" size={14} />
-                      </Link>
-                    ))}
+                    <a
+                      href="/course-communication-fundamentals#hindi-bengali-support"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-sm hover:underline"
+                    >
+                      Hindi and Bengali support <Icon name="arrow-right" size={14} />
+                    </a>
                     <span className="w-full text-sm text-ink/75 sm:w-auto">
-                      <FeeText text="Same course and fee (₹999/month) — a teacher who explains in your language." />
+                      In Communication Fundamentals, the teacher can explain in Hindi or Bengali
+                      when an idea does not land. The speaking stays in English.
                     </span>
                   </div>
                 )}
@@ -304,7 +274,7 @@ function Page() {
         faqs={PAGES["/english-career"].faqs ?? []}
         eyebrow="Course FAQs"
         title="Choosing Between Our Courses"
-        subtitle="Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
+        subtitle="Fundamentals, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
         waMessage="Hi, I want a free consultation to choose my spoken English course."
       />
 

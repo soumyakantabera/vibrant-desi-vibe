@@ -1,5 +1,4 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { FeeText } from "@/components/FeeText";
 import { Icon } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
 import { DemoButton } from "@/components/DemoButton";
@@ -45,7 +44,7 @@ export function ConsultOffer({
         <p
           className={`font-display text-xs uppercase tracking-[0.16em] font-extrabold ${sun ? "text-brand-deep" : "text-sunshine"}`}
         >
-          <FeeText text={CONSULTATION.hook} />
+          {CONSULTATION.hook}
         </p>
         <h2
           className={`section-title mt-3 font-display font-extrabold ${sun ? "text-ink" : "text-cream"}`}

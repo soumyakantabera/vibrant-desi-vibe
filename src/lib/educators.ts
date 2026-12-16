@@ -142,7 +142,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       {
         slug: "spoken-english",
         title: "Basic Spoken English",
-        href: "/course-spoken-english",
+        href: "/course-communication-fundamentals",
       },
     ],
     headline:
@@ -186,12 +186,12 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       {
         slug: "spoken-english-hindi",
         title: "Basic Spoken English through Hindi",
-        href: "/course-spoken-english-hindi",
+        href: "/course-communication-fundamentals",
       },
       {
         slug: "spoken-english-bengali",
         title: "Basic Spoken English through Bengali",
-        href: "/course-spoken-english-bengali",
+        href: "/course-communication-fundamentals",
       },
     ],
     headline:

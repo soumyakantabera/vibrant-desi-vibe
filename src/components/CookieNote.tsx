@@ -45,8 +45,7 @@ export function CookieNote() {
       className="cookie-note fixed z-40 inset-x-2 bottom-[4.75rem] sm:inset-x-auto sm:left-5 sm:bottom-5 flex items-center gap-2 rounded-full bg-ink py-1.5 pl-4 pr-1.5 text-white shadow-2xl ring-1 ring-white/10"
     >
       <p className="flex-1 sm:whitespace-nowrap text-[clamp(12px,3.4vw,13.5px)] leading-snug">
-        <span aria-hidden="true">🍪</span> No tracking cookies here
-        <span className="hidden sm:inline">, only your country choice</span>.{" "}
+        <span aria-hidden="true">🍪</span> No tracking cookies here.{" "}
         <Link
           to="/privacy"
           hash="cookies"

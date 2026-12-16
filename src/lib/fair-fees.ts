@@ -43,7 +43,7 @@ export const FAIR_PROMISES: { title: string; body: string }[] = [
   },
   {
     title: "Taxes included, no material fee",
-    body: "Course fees are inclusive of taxes, with no material fee; the Bolo app, video lessons and the weekly review are in the course fee. Any other fee is confirmed in writing in the free consultation, before you pay.",
+    body: "Course fees are inclusive of taxes, with no material fee; the Bolo app, video lessons and the weekly review are in the course fee. Your course, batch and fee come in writing on WhatsApp before you pay.",
   },
 ];
 
@@ -134,10 +134,10 @@ export const BEFORE_YOU_PAY: { check: string; ask: string; warning: string; ours
     ours: "We never ask anyone to change a review.",
   },
   {
-    check: "Did you speak in the trial?",
-    ask: "Is the free session a class, or a sales pitch?",
-    warning: "A 'free demo' that is a counsellor and a payment link.",
-    ours: "Free consultation is counselling and we say so. Not a class, no payment link pushed.",
+    check: "Did a teacher hear you speak?",
+    ask: "Did a teacher hear me speak before I paid?",
+    warning: "A 'demo' that is a counsellor and a payment link.",
+    ours: "A teacher hears you in the live course consultation or your voice note before you pay. No payment link pushed.",
   },
 ];
 

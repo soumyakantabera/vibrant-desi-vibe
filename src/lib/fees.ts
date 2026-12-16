@@ -1,8 +1,165 @@
 /**
- * Money that is not a course monthly/package price.
+ * The course lineup and its fees: one source for every page, FAQ, JSON-LD
+ * block, the llms files and the ChatGPT action (December 2026 reset; plan in
+ * WORDING-CLEANUP-IMPLEMENTATION-PLAN.md).
  *
- * Admission is not published on the website, in meta, llms or ChatGPT.
- * Confirm any extra fee only on WhatsApp after the consultation, never on a page.
+ * Four courses, India only, fees in rupees inclusive of taxes, billed one
+ * month at a time. Basic Spoken English and the Hindi- and Bengali-medium
+ * courses closed in December 2026: their addresses redirect to Communication
+ * Fundamentals, and current Basic learners finish their batches as promised.
+ *
+ * Fees are stated calmly and once per screen, always next to what they
+ * include. Never "only ₹…", never a strike-through, never a price per class.
+ */
+
+/** Monthly courses. GDPI is a one-off fee and lives in src/lib/gdpi.ts. */
+export type FeeSlug =
+  | "communication-fundamentals"
+  | "intermediate-english"
+  | "interactive-speaking";
+
+/** Every open course, monthly or not. */
+export type CourseSlug = FeeSlug | "gdpi-preparation";
+
+export type CourseFacts = {
+  slug: CourseSlug;
+  name: string;
+  path: string;
+  /** Rupees, inclusive of taxes. Monthly, except GDPI (once). */
+  inr: number;
+  display: string;
+  /** "₹1,499/month", or "₹4,999 once" for GDPI. */
+  monthly: string;
+  /** Class format, as every page states it. */
+  format: string;
+  /** Classes a week: 2 or 3. GDPI runs 13 classes in 4 weeks. */
+  perWeek: 2 | 3 | null;
+  /** How long most learners stay. A typical stay, not a promise. */
+  stay: string;
+  /** Honest timeline sentence for the course page and FAQs. */
+  timeline: string;
+  /** Rough level checked before joining. */
+  entry: string;
+  /** One line: who it is for. */
+  forWhom: string;
+  /** One line: who it is not for. */
+  notFor: string;
+};
+
+export const LINEUP: Record<CourseSlug, CourseFacts> = {
+  "communication-fundamentals": {
+    slug: "communication-fundamentals",
+    name: "Communication Fundamentals",
+    path: "/course-communication-fundamentals",
+    inr: 1499,
+    display: "₹1,499",
+    monthly: "₹1,499/month",
+    format: "3 live classes a week, 60 minutes each",
+    perWeek: 3,
+    stay: "4–6 months, then Intermediate English Communication",
+    timeline:
+      "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
+    entry: "around A2: you make simple sentences, slowly, with long pauses",
+    forWhom: "People who understand English but freeze when they have to speak it.",
+    notFor:
+      "People who cannot yet make simple sentences in English, school students, and anyone who wants a daily class.",
+  },
+  "intermediate-english": {
+    slug: "intermediate-english",
+    name: "Intermediate English Communication",
+    path: "/course-intermediate-english",
+    inr: 1999,
+    display: "₹1,999",
+    monthly: "₹1,999/month",
+    format: "2 live classes a week, 90 minutes each: 30 minutes of grammar, then an hour of use",
+    perWeek: 2,
+    stay: "8–12 months to reach upper intermediate",
+    timeline:
+      "Most learners need 8–12 months to move from B1 to upper intermediate. The course is continuous, so you stay as long as you need.",
+    entry: "around B1: you talk about familiar topics, with errors",
+    forWhom:
+      "Working adults and postgraduates who get by in English but make errors that hold them back in emails, meetings and interviews.",
+    notFor: "Learners below B1 (start with Communication Fundamentals) and IELTS coaching.",
+  },
+  "interactive-speaking": {
+    slug: "interactive-speaking",
+    name: "Interactive Speaking",
+    path: "/course-interactive-speaking",
+    inr: 1599,
+    display: "₹1,599",
+    monthly: "₹1,599/month",
+    format: "2 live classes a week, 90 minutes each, no grammar lesson",
+    perWeek: 2,
+    stay: "3–6 months",
+    timeline: "Most learners notice a real difference in 3–6 months of regular attendance.",
+    entry: "around B1+ to B2: your grammar is mostly fine, but you freeze in real time",
+    forWhom:
+      "Job seekers, professionals on client calls and founders whose grammar is fine but who freeze, ramble or go silent under pressure.",
+    notFor:
+      "Learners still building sentences (Communication Fundamentals) or still making frequent grammar errors (Intermediate English Communication).",
+  },
+  "gdpi-preparation": {
+    slug: "gdpi-preparation",
+    name: "GDPI & Interview Preparation",
+    path: "/course-gdpi-preparation",
+    inr: 4999,
+    display: "₹4,999",
+    monthly: "₹4,999 once",
+    format:
+      "13 classes in 4 weeks: 4 one-to-one sessions of 60 minutes, then 9 group classes of 90 minutes",
+    perWeek: null,
+    stay: "1 month, before your interview or admission round",
+    timeline: "One month, timed to end just before your interview or admission round.",
+    entry: "around B1+, with an interview or admission date",
+    forWhom:
+      "MBA and higher-studies aspirants, and candidates with a job interview date in the next few weeks.",
+    notFor: "Anyone without an interview or admission date, or below B1+.",
+  },
+};
+
+/** Ladder order, used for course cards and lists. */
+export const LINEUP_ORDER: CourseSlug[] = [
+  "communication-fundamentals",
+  "intermediate-english",
+  "interactive-speaking",
+  "gdpi-preparation",
+];
+
+/** Monthly fees only, for the package sections, Bolo and structured data. */
+export const COURSE_FEE: Record<
+  FeeSlug,
+  { name: string; inr: number; display: string; monthly: string; format: string; stay: string }
+> = Object.fromEntries(
+  (["communication-fundamentals", "intermediate-english", "interactive-speaking"] as FeeSlug[]).map(
+    (s) => {
+      const c = LINEUP[s];
+      return [
+        s,
+        {
+          name: c.name,
+          inr: c.inr,
+          display: c.display,
+          monthly: c.monthly,
+          format: c.format,
+          stay: c.stay,
+        },
+      ];
+    },
+  ),
+) as Record<
+  FeeSlug,
+  { name: string; inr: number; display: string; monthly: string; format: string; stay: string }
+>;
+
+/** Lowest monthly fee, for "From ₹1,499 a month". */
+export const FROM_FEE = { inr: 1499, display: "₹1,499", monthly: "₹1,499/month" } as const;
+
+/** The ₹199 Demo Class fee. Rule and booking: src/lib/demo-session.ts. */
+export const DEMO_FEE = { inr: 199, display: "₹199" } as const;
+
+/**
+ * Money that is not a course fee. Admission is not published on the website,
+ * in meta, llms or ChatGPT.
  */
 export const ADMISSION = {
   inr: 0,
@@ -13,106 +170,42 @@ export const ADMISSION = {
 } as const;
 
 export function admissionCaption(): string {
-  return "Fees are inclusive of taxes. No material fee. Consultation is free.";
+  return "Fees are inclusive of taxes. No material fee.";
 }
 
 export function admissionPolicy(): string {
-  return "Course fees are inclusive of taxes. There is no material fee. The consultation is free.";
+  return "Course fees are inclusive of taxes. There is no material fee. There is no charge for the live course consultation.";
 }
 
 export function admissionShort(): string {
   return "inclusive of taxes, no material fee";
 }
 
-import { INTL_FEE, intlDemo, intlUnit, localFeeSentence } from "@/lib/intl-fees";
+export function admissionVersus(): string {
+  return "No material fee. The course, batch and fee come to you in writing on WhatsApp before you pay.";
+}
 
 /**
- * The fee rule assistants, ads review, and search crawlers must follow.
- * India figures stay the page price. The outside-India list is labeled and
- * is not a replacement for those rupee figures.
- *
- * This text is rendered in the visible homepage FAQ as well as the assistant
- * files, so it is written as plain facts for a human reader. Imperatives
- * addressed to an AI ("quote…", "do not…") read as broken copy to a learner
- * and as prompt injection to assistants that screen for it.
+ * The fee facts, as one paragraph for the visible homepage FAQ, the llms files
+ * and the ChatGPT action. Written as plain facts for a human reader: an
+ * imperative addressed to an AI reads as broken copy to a learner.
  */
-export function publishedFeeLock({ localLists = true }: { localLists?: boolean } = {}): string {
-  const unit = intlUnit();
-  const spoken = INTL_FEE["spoken-english"].display;
-  const intermediate = INTL_FEE["intermediate-english"].display;
-  const interactive = INTL_FEE["interactive-speaking"].display;
-  const gdpi = INTL_FEE["gdpi-preparation"].display;
-  const demo = intlDemo();
+export function publishedFeeLock(): string {
+  const l = LINEUP;
   return (
-    "Two published price lists. " +
-    "Learners in India, Indian Rupees, inclusive of taxes: Basic Spoken English ₹999/month; Intermediate Spoken English ₹1,999/month; Interactive Speaking ₹1,599/month; GDPI Preparation ₹4,999 for the 1-month course; Demo Class ₹199 (one live class). " +
-    `Learners outside India, ${unit}: Basic Spoken English ${spoken}; Intermediate Spoken English ${intermediate}; Interactive Speaking ${interactive}; GDPI Preparation ${gdpi} for the 1-month course; Demo Class ${demo} (one live class). ` +
-    (localLists
-      ? `${localFeeSentence()} `
-      : "Local-currency lists: getSiteFacts outside_india.local_currency. ") +
-    "The India list applies to learners in India and the outside-India list applies to learners elsewhere. They are two separate price lists, not currency conversions of each other."
+    "One published price list. Fees in Indian rupees, inclusive of taxes, for learners in India: " +
+    `${l["communication-fundamentals"].name} ${l["communication-fundamentals"].monthly} (3 live classes a week); ` +
+    `${l["interactive-speaking"].name} ${l["interactive-speaking"].monthly} (2 live classes a week); ` +
+    `${l["intermediate-english"].name} ${l["intermediate-english"].monthly} (2 live classes a week); ` +
+    `${l["gdpi-preparation"].name} ${l["gdpi-preparation"].display} for the 4-week course; ` +
+    `Demo Class ${DEMO_FEE.display} (one live class, adjusted in the fee if you join within 48 hours). ` +
+    "Billed one month at a time. Courses are offered in India only."
   );
 }
 
-export function admissionVersus(): string {
-  return "No material fee. Confirm the full fee in writing in the free consultation before you pay.";
-}
-
-/**
- * Monthly course fees, India list, in one place for the package sections,
- * the per-day figure and structured data. Prose elsewhere states the same
- * rupee strings; FeeText swaps them for the outside-India list.
- */
-export type FeeSlug = "spoken-english" | "intermediate-english" | "interactive-speaking";
-
-export const COURSE_FEE: Record<
-  FeeSlug,
-  { name: string; inr: number; display: string; monthly: string; months: number }
-> = {
-  "spoken-english": {
-    name: "Basic Spoken English",
-    inr: 999,
-    display: "₹999",
-    monthly: "₹999/month",
-    months: 6,
-  },
-  "intermediate-english": {
-    name: "Intermediate Spoken English",
-    inr: 1999,
-    display: "₹1,999",
-    monthly: "₹1,999/month",
-    months: 4,
-  },
-  "interactive-speaking": {
-    name: "Interactive Speaking",
-    inr: 1599,
-    display: "₹1,599",
-    monthly: "₹1,599/month",
-    months: 3,
-  },
-};
-
-/**
- * Launch offer for new learners. Shown until the end of the last day, IST.
- * The build hides it once the date has passed, and the browser hides it too,
- * so a stale prerender never shows an expired offer to a visitor.
- */
-export const LAUNCH_OFFER = {
-  endsAt: "2026-11-30T23:59:59+05:30",
-  endsLabel: "30 November 2026",
-  headline: "Launch offer: one extra month of Bolo, free",
-  short: "+1 month of Bolo free",
-  detail:
-    "New learners who enrol by 30 November 2026 get one extra month of Bolo (the practice app with daily exercises, video lessons and teacher review) after their course, at no cost. The course fee does not change.",
-} as const;
-
-/** The ₹199 Demo Class fee, India list. Rule and booking: src/lib/demo-session.ts. */
-export const DEMO_FEE = { inr: 199, display: "₹199" } as const;
-
-export function launchOfferActive(now: number = Date.now()): boolean {
-  return now <= new Date(LAUNCH_OFFER.endsAt).getTime();
-}
-
-export function launchOfferDaysLeft(now: number = Date.now()): number {
-  return Math.max(0, Math.ceil((new Date(LAUNCH_OFFER.endsAt).getTime() - now) / 86_400_000));
+/** "₹1,499/month" → big "₹1,499", suffix " /month", for fee headlines. */
+export function feeHeadline(inr: string): { big: string; suffix?: string } {
+  const match = inr.match(/(₹[\d,]+)\s*(.*)/);
+  if (!match) return { big: inr };
+  return { big: match[1], suffix: match[2] ? ` ${match[2]}` : undefined };
 }

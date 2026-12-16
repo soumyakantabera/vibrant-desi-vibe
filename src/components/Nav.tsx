@@ -5,8 +5,7 @@ import { Icon, type IconName } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
 import { CHAT_CTA, CHAT_MSG, waLink, withPageTag } from "@/lib/whatsapp";
 import { pageLabel } from "@/lib/use-page-label";
-import { FeeText } from "@/components/FeeText";
-import type { IntlSlug } from "@/lib/intl-fees";
+import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
 
 type NavItem = {
   to: string;
@@ -27,57 +26,20 @@ const MAIN: NavItem[] = [
   { to: "/blog", label: "Blog" },
 ];
 
-const ENGLISH_COURSES: {
-  to: string;
-  label: string;
-  icon?: IconName;
-  /** Fee table key; omitted for INR-only courses (GDPI). */
-  slug?: IntlSlug;
-  inr: string;
-}[] = [
-  {
-    to: "/course-spoken-english",
-    label: "Basic Spoken English",
-    icon: "mic",
-    slug: "spoken-english",
-    inr: "6 months · ₹999/month, inclusive of taxes",
-  },
-  {
-    to: "/course-spoken-english-hindi",
-    label: "Basic Spoken English — Hindi to English",
-    icon: "translate",
-    slug: "spoken-english",
-    inr: "Hindi-speaking teacher · ₹999/month",
-  },
-  {
-    to: "/course-spoken-english-bengali",
-    label: "Basic Spoken English — Bengali to English",
-    icon: "translate",
-    slug: "spoken-english",
-    inr: "Bengali-speaking teacher · ₹999/month",
-  },
-  {
-    to: "/course-intermediate-english",
-    label: "Intermediate Spoken English",
-    icon: "trend",
-    slug: "intermediate-english",
-    inr: "4 months · ₹1,999/month, inclusive of taxes",
-  },
-  {
-    to: "/course-interactive-speaking",
-    label: "Interactive Speaking",
-    icon: "headset",
-    slug: "interactive-speaking",
-    inr: "3 months · ₹1,599/month · meetings & client calls too",
-  },
-  {
-    to: "/course-gdpi-preparation",
-    label: "GDPI & Interview Preparation",
-    icon: "messages",
-    slug: "gdpi-preparation",
-    inr: "1 month · ₹4,999 · HR, manager & GD rounds",
-  },
-];
+const COURSE_ICON: Record<CourseSlug, IconName> = {
+  "communication-fundamentals": "mic",
+  "intermediate-english": "trend",
+  "interactive-speaking": "headset",
+  "gdpi-preparation": "messages",
+};
+
+/** The four courses in ladder order, with format and fee from src/lib/fees.ts. */
+const ENGLISH_COURSES: { to: string; label: string; icon: IconName; inr: string }[] =
+  LINEUP_ORDER.map((slug) => {
+    const c = LINEUP[slug];
+    const when = c.perWeek ? `${c.perWeek} classes a week` : "13 classes in 4 weeks";
+    return { to: c.path, label: c.name, icon: COURSE_ICON[slug], inr: `${when} · ${c.monthly}` };
+  });
 
 /** On the home page, the logo and "Home" scroll back to the top instead of doing nothing. */
 function toTopOnHome(e: React.MouseEvent) {
@@ -130,7 +92,7 @@ export function Nav() {
     to: c.to,
     label: c.label,
     icon: c.icon,
-    desc: <FeeText text={c.inr} />,
+    desc: c.inr,
   }));
 
   return (

@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
-import { FeeText } from "@/components/FeeText";
 import { ANSWER_PAGES, allCourseDeepLinks, type DeepLink } from "@/lib/deep-links";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { CHAT_CTA } from "@/lib/whatsapp";
@@ -65,8 +64,8 @@ function Page() {
           <p className="mt-5 text-lg text-white/95">
             Fees, the month-by-month roadmap, each syllabus module and every question on every
             course page — each one links straight to the answer, not the top of the page. Live
-            online spoken English for adults, about 6 learners a batch,{" "}
-            <FeeText text="from ₹999/month" />, inclusive of taxes.
+            online spoken English for adults, about 6 learners a batch, from ₹999/month, inclusive
+            of taxes.
           </p>
         </div>
       </section>
@@ -100,9 +99,7 @@ function Page() {
                     {c.title}
                   </a>
                 </h2>
-                <span className="font-display font-bold text-brand-deep">
-                  <FeeText text={c.price} />
-                </span>
+                <span className="font-display font-bold text-brand-deep">{c.price}</span>
               </div>
               <div className="mt-5 grid gap-6 md:grid-cols-2">
                 {GROUPS.map((g) => {

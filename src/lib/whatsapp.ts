@@ -1,3 +1,5 @@
+import { FACTS_LINE } from "@/lib/positioning";
+
 export const WHATSAPP_PHONE = "919674479949";
 export const WHATSAPP_DISPLAY = "+91 96744 79949";
 export const CALL_LINK = `tel:+${WHATSAPP_PHONE}`;
@@ -9,43 +11,39 @@ export const CALL_LINK = `tel:+${WHATSAPP_PHONE}`;
 export const ARRIVAL_KEY = "lws-ai-source";
 
 /**
- * Primary conversion labels.
+ * Primary conversion labels (December 2026 reset).
  *
- * Two different actions, two different first messages:
- *  - "Chat on WhatsApp" asks a question, sent as written.
- *  - "Get Free Consultation" asks for the booking link to a free group
- *    consultation slot (advice, not a class).
- *
- * Until October 2026 every message was rewritten into a consultation request,
- * so both buttons opened the same chat and some prefills came out garbled.
+ * One button sells: "Book a consultation", the live course consultation with
+ * our founder, an English teacher. "Free" appears only in the small subtitle
+ * under it (CONSULT_SUBTITLE), never in the button, a headline or a title.
+ * WhatsApp stays everywhere as the quieter second option.
  *
  * Constant names stay DEMO_* so existing imports do not churn.
  */
-export const DEMO_CTA = "Get Free Consultation";
-/** Same SVG on every Get Free Consultation button — never a letter or ligature. */
+export const DEMO_CTA = "Book a consultation";
+/** Small text under every Book a consultation button. The only place "Free" appears. */
+export const CONSULT_SUBTITLE = "Free · 30 minutes · live with an English teacher";
+/** Second line inside the phone sticky-bar button. */
+export const CONSULT_SUBTITLE_SHORT = "Free · 30 min";
+/** Same SVG on every Book a consultation button — never a letter or ligature. */
 export const CONSULT_ICON = "compass" as const;
-export const CHAT_CTA = "Chat on WhatsApp";
+export const CHAT_CTA = "Ask on WhatsApp";
 /**
- * First messages are neutral (29 Nov 2026). From 26 Nov they said "I'm serious"
- * and "I can do two live classes a week" for the learner, so every one-tap
- * chat looked committed and admissions could no longer tell a buyer from a
- * browser. The commitment now sits in the line under the buttons
- * (TEACHER_PROMISE), before the tap; what the learner adds in their own
- * words is the signal.
+ * First messages ask the filter questions with blanks the learner fills in
+ * (December 2026). Answers are the learner's own words, never a prefilled
+ * claim: since 29 Nov 2026 no message says "I'm serious" or "I can do two
+ * classes a week" for them. The page tag says where the chat came from.
  */
-/** The consultation request: a free group slot, booked through a link we send. */
 export const DEMO_MSG =
-  "Hi, I'd like a free consultation for spoken English. Please send the booking link.";
+  "Hi, I'd like to join a course consultation. My goal: ___. My deadline: ___. I can attend 2 or 3 fixed live classes a week: yes / no.";
 /** The chat button: a plain question. The page tag says where it came from. */
-export const CHAT_MSG = "Hi, I'd like to know about your spoken English classes.";
+export const CHAT_MSG = "Hi, I'd like to know about your spoken English courses.";
 
 /**
- * The line under the WhatsApp buttons: the fee and the commitment, then who
- * replies. Render it through <FeeText> so outside-India visitors see their own
- * list. Saying the commitment before the tap filters the chats that follow.
+ * The facts line beside every WhatsApp button and under every fee: the fee,
+ * the format and who it is for, before anyone taps.
  */
-export const TEACHER_PROMISE =
-  "Live classes twice a week, from ₹999/month. A teacher replies on WhatsApp within 24 hours. No sales calls.";
+export const TEACHER_PROMISE = `${FACTS_LINE} A teacher replies on WhatsApp within 24 hours.`;
 
 /** Claims a learner should make in their own words, never in a prefill. */
 const CLAIMS = [
@@ -67,21 +65,20 @@ export function neutral(message: string): string {
   return t || CHAT_MSG;
 }
 
-/** Page-specific consultation request, e.g. waConsult("Business English"). */
+/** Page-specific consultation request, e.g. waConsult("Interactive Speaking"). */
 export function waConsult(forWhat?: string): string {
   if (!forWhat?.trim()) return DEMO_MSG;
-  return `Hi, I'd like a free consultation for ${forWhat.trim()}. Please send the booking link.`;
+  return `Hi, I'd like to join a course consultation for ${forWhat.trim()}. My goal: ___. My deadline: ___. I can attend 2 or 3 fixed live classes a week: yes / no.`;
 }
 
 /**
  * Turns any page message into a consultation request. A message that already
- * talks about a consultation keeps its own words (it usually names the course
- * or city) and gains the booking-link ask; anything else becomes DEMO_MSG.
+ * asks for a consultation keeps its own words (it usually names the course or
+ * city); anything else becomes DEMO_MSG.
  */
 export function consultRequest(message: string): string {
   const t = neutral(message);
-  if (/booking link/i.test(t)) return t;
-  if (/consultation/i.test(t)) return `${t} Please send the booking link.`;
+  if (/consultation/i.test(t)) return t;
   return DEMO_MSG;
 }
 

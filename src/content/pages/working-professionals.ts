@@ -42,7 +42,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "Daily talk still shaky → [Spoken English](/course-spoken-english), 6 months, ₹999/mo.",
+      "Daily talk still shaky → [Spoken English](/course-communication-fundamentals), 6 months, ₹999/mo.",
       "You freeze on calls you could write → [Interactive](/course-interactive-speaking), 3 months.",
       "Meetings, clients, emails, updates → [Interactive Speaking](/course-interactive-speaking), 3 months, ₹1,599/mo (emails: [Intermediate](/course-intermediate-english)). Then [client calls](/english-for-client-calls-india) and [presentations](/english-for-presentations-india).",
       "Hindi- or Bengali-medium start → [that guide](/english-hindi-bengali-medium).",

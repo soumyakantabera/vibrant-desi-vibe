@@ -31,7 +31,6 @@ import { BOLO, BOLO_FAQ } from "@/lib/bolo";
 import { ALL_IN_ONE, WHY_WE_WIN_FAQ } from "@/lib/positioning";
 import { FAIR_BILLING } from "@/lib/fair-fees";
 import { LEVELS, levelForCourse } from "@/lib/bolo-levels";
-import { feeCurrencies } from "@/lib/intl-fees";
 import { previewDescription, previewTitle } from "@/lib/preview-text";
 import { EXTRA_PAGES } from "@/lib/guide-pages";
 import { joinKindForPage, withJoinFaq } from "@/lib/join-faq";
@@ -139,7 +138,7 @@ export function abs(path: string): string {
 
 /**
  * The clean-Markdown mirror of a page, written by `scripts/prerender.mjs`:
- * `/` → `/index.md`, `/course-spoken-english` → `/course-spoken-english.md`.
+ * `/` → `/index.md`, `/course-communication-fundamentals` → `/course-communication-fundamentals.md`.
  *
  * Linked from every page's head as `rel="alternate"` so an assistant that has
  * already landed on the HTML can fetch the text without parsing ~60 kB of
@@ -152,8 +151,8 @@ export function markdownPathFor(path: string): string {
 export type Faq = { q: string; a: string };
 
 /** Same answer in the homepage FAQ, course FAQ schema, and assistant files. */
-export const OUTSIDE_INDIA_FEE_FAQ: Faq = {
-  q: "What do learners outside India pay?",
+export const FEES_FAQ: Faq = {
+  q: "What are the fees, and can I join from outside India?",
   a: publishedFeeLock(),
 };
 
@@ -219,9 +218,6 @@ const CORE_KEYWORDS = [
   "online english communication course for adults india",
   "english communication skills classes india",
   "small batch english classes online",
-  "english speaking course for beginners india",
-  "affordable spoken english classes india",
-  "english classes under 1000 rupees",
   "spoken english classes kolkata online",
 ];
 
@@ -236,8 +232,6 @@ export const INDIA_MARKET_KEYWORDS = [
   "english speaking course india fees",
   "gst inclusive english class india",
   "english class fees inclusive of taxes india",
-  "hindi medium spoken english classes",
-  "bengali medium spoken english classes",
   "spoken english for working professionals india",
   "spoken english for freshers india",
   "spoken english for homemakers india",
@@ -247,7 +241,6 @@ export const INDIA_MARKET_KEYWORDS = [
   "spoken english classes mumbai pune online",
   "spoken english classes bengaluru hyderabad chennai",
   "spoken english classes ahmedabad surat nagpur",
-  "english class 999 rupees per month",
   "upi payment english class india",
   "small batch spoken english india about 6 learners",
   "live english class with indian teacher",
@@ -303,8 +296,6 @@ export const CONSULTATION_KEYWORDS = [
   "spoken english free consultation",
   "spoken english free consultation whatsapp",
   "get free consultation spoken english",
-  "free consultation for basic spoken english",
-  "basic spoken english free consultation",
   "see the course before you enrol",
   "we don't sell without showing the course",
   "english consultation fee in writing",
@@ -331,22 +322,17 @@ export const CONSULTATION_KEYWORDS = [
 
 /** The complete package — live classes + the Bolo practice app. */
 export const PACKAGE_KEYWORDS = [
-  "spoken english course with daily practice",
   "free english practice app demo",
   "try english speaking practice app free",
   "online english classes with practice portal",
   "spoken english course with recorded videos",
-  "live english classes and daily practice india",
   "complete spoken english course online india",
-  "affordable premium spoken english course india",
   "interactive english grammar practice online",
   "english reading fluency practice online",
   "how to stop mind going blank while speaking english",
   "english phrases to sound natural while speaking",
   "think in english not translate course",
   "english speaking practice between classes",
-  "daily english grammar exercises online",
-  "daily english vocabulary exercises",
   "spoken english course with teacher feedback",
   "tips and tricks to start speaking english",
   "english reading and speaking practice reviewed by teacher",
@@ -354,14 +340,10 @@ export const PACKAGE_KEYWORDS = [
 
 /** Product — Spoken English (beginner / ₹999 / 6 months). */
 export const SPOKEN_KEYWORDS = [
-  "basic spoken english course for beginners",
   "spoken english class for zero level students",
-  "english speaking course 999 per month",
   "6 month spoken english course india",
-  "how to speak english fluently from zero",
   "spoken english classes online with live teacher",
   "spoken english course fees in india 2026",
-  "affordable live spoken english classes india",
 ];
 
 /**
@@ -403,7 +385,6 @@ export const INTERACTIVE_KEYWORDS = [
   "how to stop hesitating while speaking english",
   "english fluency practice group online",
   "english speaking club online india",
-  "daily english conversation practice class",
   "english debate and storytelling class online",
   "overcome english speaking fear india",
 ];
@@ -524,7 +505,6 @@ export const SEMANTIC_KEYWORDS = [
   // price / payment
   "spoken english monthly fees india",
   "spoken english course price in rupees",
-  "cheapest live spoken english class india",
   "english class no registration fee india",
   "gst included spoken english course",
   "pay english class by upi",
@@ -636,7 +616,7 @@ export const CLUSTER_INTENT = {
     intent: "commercial",
     funnel: "consider",
     job: "Find a live spoken-English class in India that is not an app and not a 40-person room.",
-    land: "/course-spoken-english",
+    land: "/course-communication-fundamentals",
     next: "Get Free Consultation",
   },
   india_market: {
@@ -665,18 +645,18 @@ export const CLUSTER_INTENT = {
   spoken: {
     intent: "commercial",
     funnel: "consider",
-    job: "Cannot finish a sentence. Wants beginners, ₹999, 6 months, live teacher.",
-    land: "/course-spoken-english",
+    job: "Understands English, stops after a sentence or two. Wants a live teacher, 3 classes a week, ₹1,499/month. Not a complete beginner.",
+    land: "/course-communication-fundamentals",
     next: "Get Free Consultation",
   },
   intermediate: {
     intent: "commercial",
     funnel: "consider",
-    job: "Can make basic sentences. Tenses slip, fillers pile up, ideas do not connect. Wants grammar and fluency together: ₹1,999, 4 months.",
+    job: "Can make basic sentences. Tenses slip, fillers pile up, ideas do not connect. Wants grammar and fluency together: ₹1,999/month, 2 classes a week.",
     land: "/course-intermediate-english",
     next: "Get Free Consultation",
     mismatch:
-      "Not for someone who cannot finish a sentence (Basic Spoken English) or whose grammar is fine and only freezes (Interactive Speaking).",
+      "Not for someone who stops after a sentence or two (Communication Fundamentals) or whose grammar is fine and only freezes (Interactive Speaking).",
   },
   interactive: {
     intent: "commercial",
@@ -893,7 +873,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
         q: "Do you teach students outside Kolkata and West Bengal?",
         a: "Yes. Every course runs live online, so learners join from West Bengal, Delhi, Maharashtra, Gujarat, Karnataka, Tamil Nadu, Telangana, Kerala, Andhra Pradesh, Bihar and Assam: from metros like Mumbai, Delhi, Bengaluru and Hyderabad to towns nationwide. Our registered office is in Kolkata. Same ₹999/month fee inside India. IST afternoon, evening and night slots.",
       },
-      OUTSIDE_INDIA_FEE_FAQ,
+      FEES_FAQ,
       {
         q: "Who are the classes for?",
         a: "Adult learners 15+: working professionals, graduates, freshers, homemakers and anyone who needs live speaking practice. Batches are about 6 learners. We currently run adult rooms only.",
@@ -953,9 +933,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     keywords: [
       "bolo english practice app",
       "learn with smile bolo app",
-      "daily english practice app with teacher feedback",
       "english speaking practice app india with live classes",
-      "spoken english app with streak",
       "english learner portal with video lessons",
       "english practice between classes",
       "app where teacher reviews my english speaking",
@@ -977,7 +955,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/why-us",
     title: "Why Us | Built for Indian Learners",
     description:
-      "500+ learners. 7 years. About 6 in a batch. A teacher who knows your name. From ₹999/month, inclusive of taxes. Kolkata, pan-India, now worldwide.",
+      "500+ learners. 7 years. About 6 in a batch. A teacher who knows your name. From ₹1,499/month, inclusive of taxes. Live from Kolkata, across India.",
     shortTitle: "Why Learn With Smile",
     keywords: [
       "small batch english classes online india",
@@ -1032,9 +1010,9 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/about-us": {
     path: "/about-us",
-    title: "About Us | 7 Years, Kolkata, India & Worldwide",
+    title: "About Us | 7 Years of Live English from Kolkata",
     description:
-      "7 years of live teaching, 500+ learners, about 6 in a batch, from ₹999/month. A Kolkata classroom that went online: across India, and now worldwide.",
+      "7 years of live teaching, 500+ learners, about 6 in a batch, from ₹1,499/month. A Kolkata classroom that went online, for adults across India.",
     shortTitle: "About Us",
     keywords: [
       "learn with smile about",
@@ -1062,7 +1040,6 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "learn with smile teachers",
       "online spoken english teacher india",
       "interactive speaking course teacher",
-      "basic spoken english teacher online",
       "spoken english teacher in hindi",
       "spoken english teacher in bengali",
       "intermediate english teacher online",
@@ -1143,7 +1120,6 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "professional email phrases english",
       "tell me about yourself answer example",
       "bpo to client facing role career change",
-      "how to improve english speaking daily",
     ],
     ogImage: "/og/blog.jpg",
     priority: 0.7,
@@ -1393,7 +1369,6 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "best spoken english institute kolkata",
       "english classes salt lake kolkata",
       "spoken english class gariahat",
-      "english speaking classes kolkata bengali medium",
       "online english classes kolkata working professionals",
       "spoken english in bengali kolkata",
       "bengali to english speaking course kolkata",
@@ -1403,7 +1378,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "monthly",
     dateModified: "2026-11-22",
     summary:
-      "Kolkata page. Live online Spoken English for Kolkata learners: why a small online batch beats a commute to Gariahat or Salt Lake, Bengali and Hindi support, Basic Spoken English — Bengali to English (/course-spoken-english-bengali) with a Bengali-speaking teacher, flexible afternoon/evening/night timings, and the same ₹999/month fee as everywhere else.",
+      "Kolkata page. Live online Spoken English for Kolkata learners: why a small online batch beats a commute to Gariahat or Salt Lake, Bengali and Hindi support, Basic Spoken English — Bengali to English (/course-communication-fundamentals) with a Bengali-speaking teacher, flexible afternoon/evening/night timings, and the same ₹999/month fee as everywhere else.",
     faqs: [
       {
         q: "Where in Kolkata are your spoken English classes held?",
@@ -1447,7 +1422,6 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "online english classes fees india",
       "spoken english course fees",
       "how much do english classes cost india",
-      "cheapest online english class india",
       "english speaking course price india",
       "ielts coaching fees india",
     ],
@@ -1588,10 +1562,8 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "Everyday English from zero takes about 6 months of live practice; workplace English about 3. Why 30-day fluency is marketing, and what to expect.",
     shortTitle: "How Long to Learn Spoken English",
     keywords: [
-      "how long to learn spoken english from zero",
       "how many months to speak english fluently india",
       "learn english in 6 months india",
-      "can i learn english in 30 days",
       "spoken english course duration india",
     ],
     ogImage: "/og/spoken-english.jpg",
@@ -1762,13 +1734,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     description:
       "Hindi- or Bengali-medium is not a wall. The teacher explains in your language, then you practise in English. About 6 per batch, from ₹999/mo.",
     shortTitle: "Hindi & Bengali medium",
-    keywords: [
-      "spoken english for hindi medium students",
-      "spoken english for bengali medium students",
-      "english class with hindi support india",
-      "learn spoken english from hindi medium",
-      "kolkata bengali medium spoken english",
-    ],
+    keywords: ["english class with hindi support india"],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
@@ -2064,115 +2030,52 @@ export type CourseSeoExtra = {
  * `price` strings in src/lib/courses.ts.
  */
 const INR_MONTHLY_FEE: Record<string, number> = {
-  "spoken-english": 999,
+  "communication-fundamentals": 1499,
   "intermediate-english": 1999,
   "interactive-speaking": 1599,
-  // Same course and fee, taught through Hindi or Bengali.
-  "spoken-english-hindi": 999,
-  "spoken-english-bengali": 999,
 };
 
 export const COURSE_SEO: Record<string, CourseSeoExtra> = {
-  "spoken-english": {
-    title: "Spoken English Course | ₹999/mo, 6 Months",
+  "communication-fundamentals": {
+    title: "Communication Fundamentals | Live English, ₹1,499/mo",
     description:
-      "Spoken English from zero: 6 months, up to 2 live classes a week, about 6 per batch, daily Bolo app practice, weekly review. ₹999/month incl. taxes.",
-    shortTitle: "Basic Spoken English",
+      "Live English for adults who understand English but stop after a sentence or two. 3 classes a week, 60 min, about 6 per batch. ₹1,499/month incl. taxes.",
+    shortTitle: "Communication Fundamentals",
     keywords: [
       ...SPOKEN_KEYWORDS,
       ...PACKAGE_KEYWORDS.slice(0, 6),
       "spoken english classes online india",
-      "spoken english classes kolkata online",
+      "english communication course for adults india",
+      "live english speaking class with hindi bengali help",
     ],
     ogImage: "/og/spoken-english.jpg",
-    dateModified: "2026-10-30",
+    dateModified: "2026-12-16",
     summary:
-      "Basic Spoken English: 6 months, up to 2 live classes a week, about 6 learners, ₹999/month, inclusive of taxes. Includes daily exercises, the recorded video library and a weekly teacher review. Designed for absolute beginners who cannot yet form a full sentence.",
+      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For adults 18+ who understand simple English but stop after a sentence or two when they speak. Minimum level: around A2. Not a beginner course and not daily. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
     extraFaqs: [
       {
-        q: "What is the fee for a basic spoken English course in India?",
-        a: "Learn With Smile charges ₹999 per month for Basic Spoken English: 6 months, up to 2 live classes per week, about 6 learners per batch, inclusive of taxes. Comparable live group courses in India generally run ₹800–₹3,000 per month; recorded-video-only courses cost less but give you no live speaking practice, and 1:1 native-tutor platforms cost considerably more per hour. Our fee includes the live classes and Bolo, our practice app: daily practice with a streak, video lessons and a weekly teacher review.",
+        q: "What does Communication Fundamentals cost?",
+        a: "₹1,499 per month, inclusive of taxes, paid one month at a time. That covers 3 live classes a week of 60 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. There is no material fee.",
       },
       {
-        q: "How long does it take to learn spoken English from zero?",
-        a: "Around 6 months of consistent live practice to reach comfortable everyday conversation: introducing yourself, shopping, phone calls, travel, small talk and basic group discussion. That assumes up to 2 classes a week plus 10–15 minutes of daily practice. Reaching professional or exam-level fluency typically takes another 3–6 months on top.",
+        q: "Can a complete beginner join Communication Fundamentals?",
+        a: "No. You need around A2 level: you understand simple English and can say a few sentences about yourself, even with mistakes. If you cannot yet do that, we will tell you honestly after the spoken level check, before you pay anything.",
+      },
+      {
+        q: "Can the teacher explain in Hindi or Bengali?",
+        a: "Yes. When an idea does not land, the teacher can explain it in Hindi or Bengali, then you go back to speaking English. The course itself is taught in English, and there are no separate Hindi-medium or Bengali-medium batches.",
       },
       {
         q: "I feel embarrassed about my English. Will I be judged in class?",
-        a: "The batch usually has around 6 learners and every person in it is at the same starting point: that is the entire design. There is no ranking, no public scoring and no one is put on the spot cold. Errors are corrected as they happen because that is how correction works, but it is done to the group as a pattern rather than aimed at a person.",
-      },
-    ],
-  },
-  "spoken-english-hindi": {
-    title: "Spoken English in Hindi | Hindi to English, ₹999/mo",
-    description:
-      "Learn English through Hindi: a Hindi-speaking teacher, live batch of about 6, daily Bolo practice and weekly review. 6 months, ₹999/month incl. taxes.",
-    shortTitle: "Basic Spoken English — Hindi to English",
-    keywords: [
-      "hindi to english speaking course",
-      "english speaking course in hindi",
-      "spoken english class hindi medium online",
-      "hindi se english bolna sikhe online class",
-      "english bolna seekhe live class",
-      "basic english speaking course in hindi for beginners",
-      "हिंदी से इंग्लिश बोलना सीखें",
-      "live english class taught in hindi",
-    ],
-    ogImage: "/og/spoken-english.jpg",
-    dateModified: "2026-11-03",
-    summary:
-      "Basic Spoken English — Hindi to English: the same 6-month Basic Spoken English course (₹999/month inclusive of taxes, about 6 learners, up to 2 live classes a week, Bolo app included) taught by a Hindi-speaking teacher. Hard ideas are explained in Hindi; speaking practice is in English, and the share of English grows month by month. For Hindi-speaking adults 15+ in UP, Bihar, Delhi NCR, MP, Rajasthan, Jharkhand and anywhere else.",
-    extraFaqs: [
-      {
-        q: "Is there a live spoken English course taught in Hindi?",
-        a: "Yes. Learn With Smile's Basic Spoken English — Hindi to English is taught live by a Hindi-speaking teacher in a batch of about 6. Hard grammar and vocabulary are explained in Hindi; you practise speaking in English every class. 6 months, ₹999/month inclusive of taxes, with daily practice in the Bolo app and a weekly teacher review. Message us on WhatsApp to book a free consultation.",
-      },
-      {
-        q: "What is the fee for a Hindi-medium spoken English course?",
-        a: "₹999 per month, inclusive of taxes, for 6 months: the same fee as Basic Spoken English. It includes up to 2 live classes a week (1 hr 30 min, about 6 learners), the Bolo practice app and a weekly teacher review. No material fee.",
-      },
-    ],
-  },
-  "spoken-english-bengali": {
-    title: "Spoken English in Bengali | Bengali to English, ₹999/mo",
-    description:
-      "Learn English through Bengali: a Bengali-speaking teacher, live batch of about 6, daily Bolo practice and weekly review. 6 months, ₹999/month incl. taxes.",
-    shortTitle: "Basic Spoken English — Bengali to English",
-    keywords: [
-      "bengali to english speaking course",
-      "spoken english in bengali",
-      "english speaking course in bengali",
-      "spoken english class bengali medium online",
-      "bangla theke english bolte shikhun",
-      "basic english speaking course in bengali for beginners",
-      "বাংলা থেকে ইংরেজি বলা শিখুন",
-      "live english class taught in bengali",
-      "spoken english classes kolkata online",
-    ],
-    ogImage: "/og/spoken-english.jpg",
-    dateModified: "2026-11-22",
-    summary:
-      "Basic Spoken English — Bengali to English: the same 6-month Basic Spoken English course (₹999/month inclusive of taxes, about 6 learners, up to 2 live classes a week, Bolo app included) taught by a Bengali-speaking teacher. Hard ideas are explained in Bengali; speaking practice is in English, and the share of English grows month by month. For Bengali-speaking adults 15+ in Kolkata, the rest of West Bengal, Tripura, Assam's Barak Valley and anywhere else.",
-    extraFaqs: [
-      {
-        q: "Is there a live spoken English course taught in Bengali?",
-        a: "Yes. Learn With Smile's Basic Spoken English — Bengali to English is taught live by a Bengali-speaking teacher in a batch of about 6. Hard grammar and vocabulary are explained in Bengali; you practise speaking in English every class. 6 months, ₹999/month inclusive of taxes, with daily practice in the Bolo app and a weekly teacher review. Message us on WhatsApp to book a free consultation.",
-      },
-      {
-        q: "What is the fee for a Bengali-medium spoken English course?",
-        a: "₹999 per month, inclusive of taxes, for 6 months: the same fee as Basic Spoken English. It includes up to 2 live classes a week (1 hr 30 min, about 6 learners), the Bolo practice app and a weekly teacher review. No material fee.",
-      },
-      {
-        q: "Will the teacher fix the mistakes Bengali speakers usually make?",
-        a: "Yes — that is the main advantage of a Bengali-speaking teacher. The common ones are he/she mix-ups (Bengali সে covers both), “I am agree”, “discussed about”, “since 2 years”, and sounds such as v/bh, s/sh and z/j. The teacher knows why each one happens and corrects the pattern, not just the sentence.",
+        a: "The batch usually has around 6 learners at a similar level: that is the entire design. There is no ranking, no public scoring and no one is put on the spot cold. Errors are corrected as they happen, as a pattern for the group rather than aimed at a person.",
       },
     ],
   },
   "intermediate-english": {
-    title: "Intermediate Spoken English | ₹1,999/mo, 4 Months",
+    title: "Intermediate English Communication | ₹1,999/mo, Live",
     description:
-      "Intermediate spoken English: grammar + fluency every class, debates, work emails and tone, daily Bolo practice. 4 months, about 6 per batch, ₹1,999/month.",
-    shortTitle: "Intermediate Spoken English",
+      "Grammar and fluency in every class: debates, work emails and tone. 2 live classes a week, 90 min, about 6 per batch. ₹1,999/month incl. taxes.",
+    shortTitle: "Intermediate English Communication",
     keywords: [
       ...INTERMEDIATE_KEYWORDS,
       "spoken english classes online india",
@@ -2184,23 +2087,23 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/intermediate-english.jpg",
     dateModified: "2026-11-04",
     summary:
-      "Intermediate Spoken English: 4 months, ₹1,999/month inclusive of taxes, about 6 learners, up to 2 live classes a week. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. Extendable.",
+      "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week, not daily. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. The course is continuous: most learners need 8–12 months to move from B1 to upper intermediate.",
     extraFaqs: [
       {
         q: "Is there a business English email course?",
-        a: "Workplace emails are part of Intermediate Spoken English at Learn With Smile: clear subject lines and action requests, formal, neutral and friendly tone, updates, follow-ups and escalation messages, and saying no or asking for more time politely. 4 months, ₹1,999/month inclusive of taxes, about 6 learners. Meetings and client calls are practised in Interactive Speaking.",
+        a: "Workplace emails are part of Intermediate English Communication at Learn With Smile: clear subject lines and action requests, formal, neutral and friendly tone, updates, follow-ups and escalation messages, and saying no or asking for more time politely. ₹1,999/month inclusive of taxes, 2 live classes a week, about 6 learners. Meetings and client calls are practised in Interactive Speaking.",
       },
       {
         q: "What is the fee for an intermediate spoken English course in India?",
-        a: "Learn With Smile charges ₹1,999 per month for Intermediate Spoken English: 4 months, up to 2 live classes a week, about 6 learners per batch, inclusive of taxes. Level-based intermediate courses from other Indian providers were listed at roughly ₹4,500–₹7,000 a month for 1:1 formats in October 2026; check each provider's current page.",
+        a: "Learn With Smile charges ₹1,999 per month for Intermediate English Communication: 2 live classes a week of 90 minutes, about 6 learners per batch, inclusive of taxes. Level-based intermediate courses from other Indian providers were listed at roughly ₹4,500–₹7,000 a month for 1:1 formats in October 2026; check each provider's current page.",
       },
       {
         q: "What does an intermediate English course cover?",
         a: "Here: months 1–2 fix the grammar under your sentences (all 8 parts of speech, tenses, articles, subject-verb agreement, Wh- and Yes/No questions) and train sounds, 60–90 second timed turns and filler-free speech. Month 3 adds connectors, modals, negotiation and real listening: podcasts, news clips, simplified TED-style talks. Month 4 is conditionals, debates, polite disagreement, 2–3 minute presentations with Q&A, role-play and storytelling. Vocabulary runs throughout: news, work, idioms, collocations, phrasal verbs.",
       },
       {
-        q: "Is 4 months enough to go from basic to fluent English?",
-        a: "Four months moves someone who can already make simple sentences to longer, connected and more accurate speech: a 2–3 minute talk, a debate, a polite disagreement. It does not produce native-like English. Results depend on attending, the daily recordings and shadow speaking between classes. The course is extendable if a phase needs longer.",
+        q: "How long does it take to go from simple sentences to fluent English?",
+        a: "Most learners need 8–12 months to move from B1 to upper intermediate: longer, connected and more accurate speech, a 2–3 minute talk, a debate, a polite disagreement. It does not produce native-like English. Results depend on attending and practising between classes. The course is continuous, so you stay as long as you need.",
       },
     ],
   },
@@ -2209,21 +2112,21 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     // (29 Nov 2026); this title keeps the freeze and speaking intent.
     title: "Interactive Speaking Class | Meetings & Calls, ₹1,599/mo",
     description:
-      "Stop freezing in chats, meetings and client calls: live role-plays, debates, presentations, about 6 per batch, daily Bolo practice. 3 months, ₹1,599/mo.",
+      "Stop freezing in chats, meetings and client calls: live role-plays, debates, presentations. 2 classes a week, 90 min, about 6 per batch. ₹1,599/mo.",
     shortTitle: "Interactive Speaking",
     keywords: [...INTERACTIVE_KEYWORDS, ...WORKPLACE_KEYWORDS, ...PACKAGE_KEYWORDS.slice(8)],
     ogImage: "/og/interactive-speaking.jpg",
     dateModified: "2026-11-29",
     summary:
-      "Interactive Speaking: ₹1,599/month · 3 months in a live batch of about 6 learners. Debates, role-plays and storytelling, plus the speaking side of Business English: team meetings, status updates, client calls, clarifying requirements and presentations with Q&A. Includes daily exercises, the recorded video library and a weekly teacher review.",
+      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners. Debates, role-plays and storytelling, plus the speaking side of Business English: team meetings, status updates, client calls, clarifying requirements and presentations with Q&A. Includes practice materials, the video library and a weekly teacher review. Most learners notice a real difference in 3–6 months.",
     extraFaqs: [
       {
         q: "How do I stop hesitating and freezing when I speak English?",
-        a: "Hesitation is almost never a grammar problem: it is a retrieval-speed and confidence problem, and it responds to repetition under mild pressure. That means speaking often in a low-stakes group where being wrong costs nothing. Our Interactive Speaking course is built entirely around that: one-minute impromptu topics, word-association warm-ups, structured debates, role-plays and storytelling, up to twice a week for 3 months, in a batch of around six.",
+        a: "Hesitation is almost never a grammar problem: it is a retrieval-speed and confidence problem, and it responds to repetition under mild pressure. That means speaking often in a low-stakes group where being wrong costs nothing. Our Interactive Speaking course is built entirely around that: one-minute impromptu topics, word-association warm-ups, structured debates, role-plays and storytelling, twice a week in a batch of around six. Most learners notice a real difference in 3–6 months.",
       },
       {
         q: "Do you have a Business English course?",
-        a: "Business English is now taught inside Interactive Speaking (3 months, ₹1,599/month inclusive of taxes, about 6 learners): team meetings, standups and status updates, client calls, clarifying requirements, presentations and Q&A. As live role-plays, with evening and night IST batches for working people. Workplace emails and professional tone are in Intermediate Spoken English (4 months, ₹1,999/month).",
+        a: "Business English is taught inside Interactive Speaking (₹1,599/month inclusive of taxes, 2 live classes a week, about 6 learners): team meetings, standups and status updates, client calls, clarifying requirements, presentations and Q&A. As live role-plays, with evening and night IST batches for working people. Workplace emails and professional tone are in Intermediate English Communication (₹1,999/month).",
       },
       {
         q: "Is this course useful if my grammar is already good?",
@@ -2243,18 +2146,17 @@ for (const [slug, seo] of Object.entries(COURSE_SEO)) {
   const L = LEVELS[levelForCourse(slug)];
   const path = L.nodes.map((n) => n.label.toLowerCase()).join(", ");
   const videos = L.videos.map((v) => v.title).join("; ");
-  seo.summary = `${seo.summary} Bolo practice app at ${L.badge} level: daily ${path}; video lessons (${videos}); weekly teacher review (${L.review.tipLabel.toLowerCase()}). ${ALL_IN_ONE}`;
+  seo.summary = `${seo.summary} Bolo practice app at ${L.badge} level: ${path}, whenever you want; video lessons (${videos}); weekly teacher review (${L.review.tipLabel.toLowerCase()}). ${ALL_IN_ONE}`;
   seo.keywords = [
     ...seo.keywords,
-    `${seo.shortTitle.toLowerCase()} with daily practice app`,
+    `${seo.shortTitle.toLowerCase()} with practice app`,
     "spoken english course with practice app and teacher review",
-    "all in one english course low fee india",
   ];
   seo.extraFaqs = [
     ...(seo.extraFaqs ?? []),
     {
-      q: `What daily practice comes with ${seo.shortTitle}?`,
-      a: `Bolo, the Learn With Smile practice app, at ${L.badge} level: ${path} with a daily streak; short video lessons such as ${videos}; and a weekly teacher review of the reading and speaking you send (this level focuses on ${L.review.tipLabel.toLowerCase()}). It is included in the course fee — ${ALL_IN_ONE.split(": ")[1] ?? ""}`,
+      q: `What practice comes with ${seo.shortTitle}?`,
+      a: `Bolo, the Learn With Smile practice app, at ${L.badge} level: ${path}, whenever you want; short video lessons such as ${videos}; and a weekly teacher review of the reading and speaking you send (this level focuses on ${L.review.tipLabel.toLowerCase()}). It is included in the course fee — ${ALL_IN_ONE.split(": ")[1] ?? ""}`,
     },
     {
       q: `How do I pay for ${seo.shortTitle} — monthly, or upfront? Is there a refund?`,
@@ -2301,7 +2203,7 @@ export function organizationLd() {
       height: 180,
     },
     image: abs("/og/default.jpg"),
-    description: `${ALL_IN_ONE} India fees inclusive of taxes; learners outside India pay the labeled fee, not the rupee figure. Basic Spoken English (also taught Hindi to English), Intermediate and Interactive Speaking for adults 15+, plus the 1-month GDPI & Interview Preparation course. The Bolo practice app is included in every monthly course.`,
+    description: `${ALL_IN_ONE} Fees are in rupees, inclusive of taxes. Communication Fundamentals, Intermediate English Communication and Interactive Speaking for adults 18+, plus the 4-week GDPI & Interview Preparation course. Practice materials and the Bolo app are included in every monthly course.`,
     audience: [
       { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Adults 15+" },
     ],
@@ -2309,7 +2211,7 @@ export function organizationLd() {
     email: CONTACT.email,
     telephone: CONTACT.phone,
     priceRange: "₹999–₹4,999",
-    currenciesAccepted: feeCurrencies(),
+    currenciesAccepted: "INR",
     paymentAccepted: "UPI, Visa, Mastercard, RuPay, Google Pay, PhonePe, Paytm",
     foundingDate: String(FOUNDING_YEAR),
     employee: {
@@ -2349,7 +2251,7 @@ export function organizationLd() {
         email: CONTACT.email,
         url: CONTACT.whatsapp,
         description:
-          "WhatsApp is the preferred admissions and consultation channel. Get Free Consultation is counselling, not a class. Phone is a fallback. India fees are in Indian Rupees, inclusive of taxes. Learners outside India pay the labeled fee.",
+          "WhatsApp is the preferred admissions and consultation channel. Get Free Consultation is counselling, not a class. Phone is a fallback. Fees are in Indian Rupees, inclusive of taxes. Courses are offered in India only.",
         areaServed: "IN",
         availableLanguage: ["English", "Hindi", "Bengali"],
         hoursAvailable: {
@@ -2452,7 +2354,6 @@ export function consultationServiceLd() {
       "Free English consultation",
       "Spoken English counselling",
       "Free consultation for spoken English",
-      "Free consultation for Basic Spoken English",
     ],
     serviceType: "Spoken English consultation",
     category: "Spoken English consultation",
@@ -2572,7 +2473,7 @@ export function webSiteLd() {
     url: SITE_URL,
     inLanguage: "en-IN",
     description:
-      "Speak better English with a teacher who knows your name. 500+ learners, 7 years, about 6 in a batch, from ₹999/month, inclusive of taxes. Kolkata, pan-India, now worldwide. Get a free consultation: counselling, not a class.",
+      "Speak better English with a teacher who knows your name. 500+ learners, 7 years, about 6 in a batch, from ₹1,499/month, inclusive of taxes. Live from Kolkata, across India. Book a course consultation on WhatsApp.",
     publisher: { "@id": `${SITE_URL}/#organization` },
     dateModified: CONTENT_REVISED,
     potentialAction: {
@@ -2807,7 +2708,7 @@ export function buildHead(opts: {
  *
  * Deliberately carries NO title, description, canonical, og:url or page-level
  * JSON-LD. The root route renders on every page, so anything page-specific put
- * here leaks everywhere: a homepage canonical on /course-spoken-english makes Google
+ * here leaks everywhere: a homepage canonical on /course-communication-fundamentals makes Google
  * drop the page, and a homepage FAQPage there is a structured-data violation
  * because the answers are not on the rendered page.
  */

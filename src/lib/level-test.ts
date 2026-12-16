@@ -93,30 +93,30 @@ export type LevelRoom = { id: LevelRoomId; path: string; title: string; fee: str
 const ROOMS: Record<LevelRoomId, LevelRoom> = {
   basic: {
     id: "basic",
-    path: "/course-spoken-english",
-    title: "Basic Spoken English",
-    fee: "₹999/month · 6 months",
-    why: "Sounds, sentence patterns and everyday vocabulary, with speaking in every class. Also taught through Hindi or Bengali.",
+    path: "/course-communication-fundamentals",
+    title: "Communication Fundamentals",
+    fee: "₹1,499/month · 3 live classes a week, 60 min",
+    why: "Sentence patterns, everyday vocabulary and longer answers, with speaking in every class. Hindi or Bengali explanations when an idea does not land.",
   },
   intermediate: {
     id: "intermediate",
     path: "/course-intermediate-english",
-    title: "Intermediate Spoken English",
-    fee: "₹1,999/month · 4 months",
+    title: "Intermediate English Communication",
+    fee: "₹1,999/month · 2 live classes a week, 90 min",
     why: "30 minutes of grammar and an hour of communication per class: tenses, flow, fewer fillers, longer answers.",
   },
   interactive: {
     id: "interactive",
     path: "/course-interactive-speaking",
     title: "Interactive Speaking",
-    fee: "₹1,599/month · 3 months",
+    fee: "₹1,599/month · 2 live classes a week, 90 min",
     why: "Role-plays, meetings, client calls and presentations until speaking under pressure feels ordinary.",
   },
   interview: {
     id: "interview",
     path: "/course-gdpi-preparation",
     title: "GDPI & Interview Preparation",
-    fee: "₹4,999 · 1 month",
+    fee: "₹4,999 · 13 classes in 4 weeks",
     why: "The 60-second intro, HR and panel rounds, group discussions, with 4 recorded mock interviews.",
   },
 };
@@ -139,7 +139,7 @@ export function levelMessage(score: number, goal: LevelGoal): string {
   const room = roomFor(score, goal);
   const label = LEVEL_GOALS.find((g) => g.id === goal)?.label ?? goal;
   const goalLabel = label.charAt(0).toLowerCase() + label.slice(1);
-  return `Hi, I took the English speaking level test on your website. My score is ${score}/${LEVEL_MAX} (${band.name}). My goal is ${goalLabel}. It suggested ${room.title}. I'd like to book a free group consultation to confirm my level. Please send me the booking link.`;
+  return `Hi, I took the English speaking level test on your website. My score is ${score}/${LEVEL_MAX} (${band.name}). My goal is ${goalLabel}. It suggested ${room.title}. I'd like to book a course consultation to confirm my level.`;
 }
 
 /** "0–2" style range for a band, for keys and copy. */
@@ -151,12 +151,20 @@ const band = (id: LevelBand["id"]) => LEVEL_BANDS.find((b) => b.id === id)!;
 
 /** Plain-text scoring key, rendered on the page so it works without JavaScript. */
 export const LEVEL_KEY_ROWS: string[][] = [
-  [bandRange(band("starting")), "Starting out (around A1)", "Basic Spoken English: ₹999/month"],
-  [bandRange(band("building")), "Building basics (around A2)", "Basic Spoken English: ₹999/month"],
+  [
+    bandRange(band("starting")),
+    "Starting out (around A1)",
+    "Communication Fundamentals: ₹1,499/month",
+  ],
+  [
+    bandRange(band("building")),
+    "Building basics (around A2)",
+    "Communication Fundamentals: ₹1,499/month",
+  ],
   [
     bandRange(band("connecting")),
     "Connecting sentences (around B1)",
-    "Intermediate Spoken English (₹1,999/month (work goal: Interactive Speaking) ₹1,599/month)",
+    "Intermediate English Communication: ₹1,999/month (work goal: Interactive Speaking, ₹1,599/month)",
   ],
   [
     bandRange(band("performing")),

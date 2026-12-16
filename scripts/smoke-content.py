@@ -19,6 +19,8 @@ STALE = [
     "I have a question about your spoken", "not a call centre", "five facts",
     "Set your goal", "Send my five facts", "I'm ready, message a teacher",
     "for spoken English. Please send me the booking link",
+    # "Basic Spoken English" joins this list once steps 6-10 rewrite the prose.
+    "$49/mo", "now worldwide",
 ]
 
 def read(rel):
@@ -115,13 +117,12 @@ for path in guide_paths:
     scenario(f"Visitor on guide {path}", c)
 
 # --- course pages
-for slug in ["spoken-english", "spoken-english-hindi", "spoken-english-bengali",
-             "intermediate-english", "interactive-speaking"]:
+for slug in ["communication-fundamentals", "intermediate-english", "interactive-speaking"]:
     path = f"/course-{slug}"; htm = page(path)
     c, blocks = common(path, htm, need_fit=False)
     hrefs = [html.unescape(h) for h in re.findall(r'href="(https://wa\.me/[^"]+)"', htm or "")]
-    c.append((any("booking%20link" in h for h in hrefs), "consult message lacks the booking-link ask"))
-    c.append(("Live classes twice a week" in (htm or ""), "no fee-and-commitment line under the buttons"))
+    c.append((any("course%20consultation" in h for h in hrefs), "no course-consultation prefill"))
+    c.append(("not daily" in (htm or ""), "no fee-and-commitment line under the buttons"))
     c.append(("A teacher replies on WhatsApp" in (htm or ""), "no teacher line in hero"))
     c.append((any(b.get("@type") == "Course" for blk in blocks for b in walk(blk)), "no Course JSON-LD"))
     scenario(f"Prospect on course page {path}", c)
@@ -129,10 +130,25 @@ for slug in ["spoken-english", "spoken-english-hindi", "spoken-english-bengali",
 # --- system scenarios
 home = page("/")
 prices = [b.get("price") for blk in ld(home) for b in walk(blk) if "price" in b]
-scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (999 in prices or "999" in map(str, prices), "999 missing")])
+scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (1499 in prices or "1499" in map(str, prices), "1499 missing"), (999 not in prices and "999" not in map(str, prices), f"retired 999 in OfferCatalog {prices}")])
 scenario("Homepage hero shows the teacher line", [("A teacher replies on WhatsApp" in home, "missing")])
 fc = page("/free-consultation")
-scenario("Free consultation page buttons use neutral wording", [("booking%20link" in fc and "serious" not in fc, "old wording"), ("not a call centre" not in fc, "old line")])
+scenario("Consultation page buttons use neutral wording", [("course%20consultation" in fc and "serious" not in fc, "old wording"), ("not a call centre" not in fc, "old line")])
+# Basic Spoken English retired (16 Dec 2026): its old addresses land on Fundamentals,
+# tagged so admissions can check those leads for a month.
+for old_path, target in [
+    ("course-spoken-english", "/course-communication-fundamentals?via=basic"),
+    ("course-spoken-english-hindi", "/course-communication-fundamentals?via=hindi#hindi-bengali-support"),
+    ("course-spoken-english-bengali", "/course-communication-fundamentals?via=bengali#hindi-bengali-support"),
+    ("course-spoken-english-marathi", "/course-communication-fundamentals?via=marathi"),
+]:
+    stub = read(f"{old_path}.html") or ""
+    scenario(f"Old /{old_path} lands on Fundamentals", [
+        ('http-equiv="refresh"' in stub, "no redirect page"),
+        (target.replace("&", "&amp;") in stub, f"does not point at {target}"),
+        ('rel="canonical" href="https://www.learnwithsmile.app/course-communication-fundamentals"' in stub, "no canonical to Fundamentals"),
+        (f"/{old_path}<" not in sitemap, "old URL still in the sitemap"),
+    ])
 bi = page("/blog")
 strip = bi.split("Choosing a course? Start here", 1)
 scenario("/blog leads with the 5 decision guides", [(len(strip) == 2, "strip missing")] + [(s in strip[-1][:20000], f"{s} not in strip") for s in NEW])
@@ -205,7 +221,7 @@ scenario("Old Interview Preparation link lands on the GDPI course", [
     ("Interview Preparation" in (page(GDPI) or ""), "GDPI page does not name interview preparation"),
     ("I have a private-company job interview" in (page(GDPI) or ""), "no FAQ for job-interview visitors"),
 ])
-for slug in ["spoken-english", "intermediate-english", "interactive-speaking"]:
+for slug in ["communication-fundamentals", "intermediate-english", "interactive-speaking"]:
     h = page(f"/course-{slug}") or ""
     prices = [str(b.get("price")) for blk in ld(h) for b in walk(blk) if "price" in b]
     scenario(f"Monthly course /course-{slug} is untouched by GDPI", [

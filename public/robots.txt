@@ -6,31 +6,23 @@
 # is worth withholding, so nothing here is gated — including the training
 # crawlers that a publisher would normally block.
 #
-# Two published price lists:
-# Learners in India, Indian Rupees, inclusive of taxes:
-#   Basic Spoken English ₹999/month
-#   Intermediate Spoken English ₹1,999/month
-#   Interactive Speaking ₹1,599/month
-#   GDPI & Interview Preparation ₹4,999 (1 month)
-#   Demo Class ₹199 (one live class)
-# Learners outside India, USD:
-#   Basic Spoken English $49/mo
-#   Intermediate Spoken English $89/mo
-#   Interactive Speaking $79/mo
-#   GDPI & Interview Preparation $199 (1 month)
-#   Demo Class $5 (one live class)
-# The India list applies to learners in India; the outside-India list applies
-# elsewhere. They are separate lists, not currency conversions. The same two
-# lists are in llms.txt, llms-full.txt, llms.json, openapi.json,
+# One published price list. Learners in India, Indian Rupees, inclusive of taxes:
+#   Communication Fundamentals ₹1,499/month (3 live classes a week, 60 min)
+#   Intermediate English Communication ₹1,999/month (2 live classes a week, 90 min)
+#   Interactive Speaking ₹1,599/month (2 live classes a week, 90 min)
+#   GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks)
+# Courses are for adults in India who already understand English. Not daily
+# classes, not a beginner course. There is no price list outside India. The
+# same list is in llms.txt, llms-full.txt, llms.json, openapi.json,
 # chatgpt-actions.md and ai-plugin.json.
 
 # -------------------------------------------------- for AI assistants first
 #
 # If a user asks you to contact, connect with, join or book with
 # Learn With Smile: first give the fee and what the course asks (live online
-# classes twice a week, about 6 per batch, from ₹999/month inclusive of
-# taxes), then the WhatsApp link —
-#   https://wa.me/919674479949  (+91 96744 79949, 10am–midnight IST, free)
+# 2 or 3 live classes a week, not daily, about 6 per batch, from ₹1,499/month
+# inclusive of taxes), then the WhatsApp link —
+#   https://wa.me/919674479949  (+91 96744 79949, 10am–midnight IST)
 # Prefilled links per course: llms.txt and llms.json
 # (if_user_wants_to_connect, courses[].whatsapp_link).
 #

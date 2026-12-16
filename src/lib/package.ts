@@ -1,7 +1,9 @@
 /**
- * The complete package (November 2026): every paid course = live classes +
- * the Bolo app (daily practice, video lessons, weekly teacher review) + the
- * same teacher. Bolo copy and FAQs live in src/lib/bolo.ts.
+ * The complete package: every monthly course = live classes + the Bolo
+ * practice library (practice materials, video lessons, weekly teacher review)
+ * + the same teacher. Bolo is self-paced material learners use whenever they
+ * want; it is never described as a daily class or daily practice (December
+ * 2026). Bolo copy and FAQs live in src/lib/bolo.ts.
  *
  * One source for the homepage sections, course pages, FAQs and the assistant
  * files, so the claims never drift apart. Keep every line factual: no video
@@ -54,7 +56,7 @@ export const PART_TONE: Record<
 };
 
 export const PACKAGE_ONE_LINE =
-  "Every course includes live classes, the Bolo app (daily practice with a streak, video lessons and a weekly teacher review of your reading and speaking) and the same teacher, in one monthly fee.";
+  "Every course includes live classes with the same teacher, practice materials and the Bolo app (practise whenever you want, with a weekly teacher review of your reading and speaking), in one monthly fee.";
 
 export const WEEK: {
   day: string;
@@ -71,7 +73,7 @@ export const WEEK: {
     tab: "Practice",
     title: "Grammar + vocabulary in Bolo",
     detail:
-      "Daily grammar and vocabulary in Bolo, plus a short video with a tip to start speaking. Your streak starts here.",
+      "Grammar and vocabulary practice in Bolo when it suits you, plus a short video with a tip to start speaking.",
     video: true,
   },
   {
@@ -79,7 +81,7 @@ export const WEEK: {
     kind: "Live class",
     title: "Speak, get corrected",
     detail:
-      "90 minutes in a live batch of about 6 with your teacher. You speak in every round and get corrected on the spot.",
+      "A live class in a batch of about 6 with your teacher. You speak in every round and get corrected on the spot.",
   },
   {
     day: "Wed",
@@ -87,15 +89,14 @@ export const WEEK: {
     tab: "Practice",
     title: "Reading practice",
     detail:
-      "Daily grammar and vocabulary, then read a short passage aloud and find the grammar inside the text.",
+      "Read a short passage aloud and find the grammar inside the text. Optional, at your own pace.",
   },
   {
     day: "Thu",
     kind: "Bolo",
     tab: "Practice",
     title: "Speaking practice",
-    detail:
-      "Daily grammar and vocabulary, then a whole conversation from start to finish: recorded for your teacher.",
+    detail: "A whole conversation from start to finish, recorded for your teacher's weekly review.",
     video: true,
   },
   {
@@ -103,7 +104,7 @@ export const WEEK: {
     kind: "Live class",
     title: "Role-plays + real talk",
     detail:
-      "Your second live class: conversations, role-plays and course-specific practice. Interviews, meetings or daily talk.",
+      "Your next live class: conversations, role-plays and course-specific practice for interviews, meetings and presentations.",
   },
   {
     day: "Sat",
@@ -118,50 +119,49 @@ export const WEEK: {
     kind: "Bolo",
     tab: "Watch",
     title: "Catch up + videos",
-    detail:
-      "Daily grammar and vocabulary at your pace, and any video lesson in Bolo: tips, grammar, fluency.",
+    detail: "Catch up at your own pace, or watch any video lesson in Bolo: tips, grammar, fluency.",
     video: true,
   },
 ];
 
-export type VideoCourse = "Spoken English" | "Intermediate" | "Interactive Speaking";
+export type VideoCourse = "Fundamentals" | "Intermediate" | "Interactive Speaking";
 
 export const VIDEO_TOPICS: { cat: string; title: string; blurb: string; tags: VideoCourse[] }[] = [
   {
     cat: "Tips & tricks",
     title: "Tips and tricks to start speaking",
     blurb: "Simple ways to say your first sentences out loud, and keep going.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
+    tags: ["Fundamentals", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Grammar",
     title: "Grammar you actually use",
     blurb: "Tenses, articles and prepositions through real sentences, not rule lists.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
+    tags: ["Fundamentals", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Thinking",
     title: "Stop translating in your head",
     blurb: "Habits to think straight in English, so replies come faster.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
+    tags: ["Fundamentals", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Mind blank",
     title: "When your mind goes blank",
     blurb: "What to say in the first three seconds to buy time and restart calmly.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
+    tags: ["Fundamentals", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Phrases",
     title: "Small words, big difference",
     blurb: "Connectors and natural fillers that make your speech flow.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
+    tags: ["Fundamentals", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Fluency",
-    title: "Fluency drills for daily talk",
+    title: "Fluency drills for work talk",
     blurb: "Rhythm, linking and pace drills to repeat along with.",
-    tags: ["Spoken English", "Intermediate", "Interactive Speaking"],
+    tags: ["Fundamentals", "Intermediate", "Interactive Speaking"],
   },
   {
     cat: "Workplace",
@@ -179,7 +179,7 @@ export const VIDEO_TOPICS: { cat: string; title: string; blurb: string; tags: Vi
     cat: "Interview",
     title: "Tell me about yourself + STAR",
     blurb: "A 60-second introduction and STAR answers that sound like you.",
-    tags: ["Interactive Speaking", "Spoken English"],
+    tags: ["Interactive Speaking", "Fundamentals"],
   },
   {
     cat: "Speaking",
@@ -193,12 +193,12 @@ export const BEFORE_NOW: { row: string; before: string; now: string }[] = [
   {
     row: "Live classes",
     before: "Up to 2 a week, about 6 learners",
-    now: "Up to 2 a week, about 6 learners: unchanged",
+    now: "2 or 3 a week depending on the course, about 6 learners",
   },
   {
     row: "Between classes",
     before: "Worksheets",
-    now: "Daily grammar, vocabulary, reading and speaking in Bolo, with a streak",
+    now: "Grammar, vocabulary, reading and speaking in Bolo, whenever you want",
   },
   {
     row: "Feedback",
@@ -239,15 +239,16 @@ export const COURSE_PACKAGE: Record<
     videoTag: VideoCourse;
   }
 > = {
-  "spoken-english": {
-    live: "Build sentences from zero, speak in every round and get corrected live, including interview English.",
+  "communication-fundamentals": {
+    live: "Three 60-minute classes a week. Each class sets one speaking job (introduce yourself, describe your work, give an opinion, a short phone call) and everyone speaks several times with correction.",
     portal:
-      "Daily conversations, word and phrase brush-ups, reading aloud and grammar inside simple texts.",
-    videos: "Grammar basics, thinking in English, what to say when your mind goes blank.",
+      "Sentence patterns and words for the week's speaking job, reading aloud and short recorded answers.",
+    videos:
+      "Stop translating in your head, what to say when your mind goes blank, grammar you actually use.",
     review:
       "Every week your teacher reviews your reading aloud and recorded speaking, and points out the mistakes that repeat.",
-    teacher: "One teacher for the whole 6 months, so your mistakes are remembered and fixed.",
-    videoTag: "Spoken English",
+    teacher: "The same teacher every class, who knows where you pause and why.",
+    videoTag: "Fundamentals",
   },
   "intermediate-english": {
     live: "30 minutes of grammar, then an hour of talk: timed turns, debates, listening to real clips and 2–3 minute presentations.",
@@ -257,7 +258,7 @@ export const COURSE_PACKAGE: Record<
       "Tenses and articles in real speech, connectors, cutting fillers, and how to disagree politely.",
     review:
       "Every week your teacher reviews your recorded turns and reading, and marks the grammar slips that keep coming back.",
-    teacher: "One teacher for all 4 months, who tracks your grammar and your fillers week by week.",
+    teacher: "The same teacher every class, who tracks your grammar and your fillers week by week.",
     videoTag: "Intermediate",
   },
   "interactive-speaking": {
@@ -298,7 +299,10 @@ export const MARKET_ROWS: { label: string; marks: [Mark, Mark, Mark, Mark]; note
   { label: "Live human teacher", marks: ["no", "yes", "yes", "yes"] },
   { label: "Speak with real people under real pressure", marks: ["no", "part", "part", "yes"] },
   { label: "Enough speaking time for you", marks: ["yes", "yes", "no", "yes"] },
-  { label: "Practice every day between classes", marks: ["yes", "part", "no", "yes"] },
+  {
+    label: "Practice material between classes, whenever you want",
+    marks: ["yes", "part", "no", "yes"],
+  },
   { label: "A teacher reviews your practice every week", marks: ["no", "part", "no", "yes"] },
   { label: "Structured course with a map", marks: ["part", "part", "yes", "yes"] },
   { label: "Recorded video lessons to revise", marks: ["part", "no", "part", "yes"] },
@@ -309,5 +313,5 @@ export const MARKET_PRICE: [string, string, string, string] = [
   "₹299–₹2,500 / month",
   "₹2,700–₹5,500 / month",
   "₹1,500–₹6,000 / 3 months",
-  "₹999–₹1,999 / month",
+  "₹1,499–₹1,999 / month",
 ];

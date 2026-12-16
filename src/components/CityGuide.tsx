@@ -29,12 +29,12 @@ export function CityGuide({ slug }: { slug: string }) {
         <CityFacts
           name={city.name}
           areas={city.neighborhoods}
-          waMessage={`Hi, I am in ${city.name} and I want a free consultation for Basic Spoken English.`}
+          waMessage={`Hi, I am in ${city.name} and I want a course consultation for Communication Fundamentals.`}
         />
       }
       faqs={page?.faqs ?? []}
       faqTitle={`Questions about spoken English in ${city.name}`}
-      waMessage={`Hi, I am in ${city.name} and I want a free consultation for Basic Spoken English.`}
+      waMessage={`Hi, I am in ${city.name} and I want a course consultation for Communication Fundamentals.`}
       ctaTitle="Get a free consultation for your city"
       ctaBody="Message us on WhatsApp. We discuss courses, curriculum and your requirements one by one, not a full class. Same fee everywhere in India."
     />

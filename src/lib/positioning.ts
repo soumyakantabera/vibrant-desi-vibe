@@ -1,23 +1,33 @@
 /**
- * How Learn With Smile is different — one source for people and for AI
- * answers (November 2026 research: research_notes/india-state-seo-geo-research-nov-2026.md).
+ * How Learn With Smile is described: one source for people and for AI
+ * answers (December 2026 reset; WORDING-CLEANUP-IMPLEMENTATION-PLAN.md).
  *
- * The all-in-one line is repeated word for word on pages, FAQs, JSON-LD and
- * the llms files, so assistants learn a single answer. Competitor figures are
- * category ranges from public pages seen in November 2026, never a named
- * rival's exact current price.
+ * The one sentence is repeated word for word on the homepage, JSON-LD, the
+ * llms files, the ChatGPT action and every listing, so assistants learn a
+ * single answer. Competitor figures are category ranges from public pages
+ * seen in November 2026, never a named rival's exact current price.
  */
 
 import { FAIR_BILLING } from "@/lib/fair-fees";
 
+/** The one sentence. Never edit it in one place only. */
 export const ALL_IN_ONE =
-  "Learn With Smile is the all-in-one way to learn spoken English at a low cost: live classes in a small batch, the Bolo daily-practice app, video lessons, a weekly teacher review and the same teacher. All in one monthly fee from ₹999, taught in English, Hindi or Bengali.";
+  "Learn With Smile runs live online English courses in India for college students, job seekers and working adults who already understand English: batches of about 6, the same teacher, two or three live classes a week, and a spoken level check before you join. It is not a daily class and not a beginner course. Fees start at ₹1,499 a month.";
 
-export const ALL_IN_ONE_SHORT =
-  "Daily practice, a live teacher and your own language: from ₹999/month.";
+/** The facts line beside every WhatsApp button and under the fee. */
+export const FACTS_LINE =
+  "From ₹1,499/month · 2 or 3 live classes a week, not daily · for adults in India who already understand English.";
 
-export const DAILY_PRACTICE_PITCH =
-  "If you want to practise English every day at an affordable price (and have a real teacher check it) take a Learn With Smile course.";
+/** Short form for tight spaces (phone bar, cards). */
+export const ALL_IN_ONE_SHORT = "From ₹1,499/month · 2 or 3 live classes a week, not daily";
+
+/** How Bolo is described everywhere. Never "daily practice". */
+export const BOLO_LINE =
+  "Practice materials and the Bolo app: practise whenever you want, with a weekly teacher review.";
+
+/** Homepage headline and subline. */
+export const HEADLINE = "Speak confidently in interviews, meetings and presentations.";
+export const SUBLINE = "Live online classes in small batches, with the same teacher.";
 
 /** "unknown": the provider does not publish it — we say so rather than guess. */
 export type Mark = "yes" | "no" | "part" | "unknown";
@@ -50,21 +60,22 @@ export const PROVIDERS_CHECKED = "3 November 2026";
  * pages and app listings, never complaints or opinions. Price figures are the
  * public 2026 bands also used in src/lib/compare.ts. PlanetSpark is shown as
  * the luxury end of the market and labelled for children 4–13, because every
- * Learn With Smile course is for adults 15+ (owner's decision, 3 Nov 2026).
+ * Learn With Smile course is for adults 18+ (December 2026; 15+ from 3 Nov 2026).
  */
 export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "Learn With Smile",
-    examples: "live batch of about 6 + Bolo app",
-    daily: "yes",
-    dailyNote: "Yes, the Bolo app, every day, with a streak",
+    examples: "live batch of about 6 + Bolo practice library",
+    daily: "part",
+    dailyNote: "Bolo practice library whenever you want, with a weekly teacher review",
     teacher: "yes",
     teacherNote: "Yes, about 6 learners, same teacher",
-    language: "yes",
-    languageNote: "Hindi, Bengali or English",
+    language: "part",
+    languageNote:
+      "English; in Communication Fundamentals the teacher can explain in Hindi or Bengali",
     billing: "yes",
     billingNote: "Yes, no auto-debit, no loans, refund in writing",
-    price: "From ₹999/month",
+    price: "From ₹1,499/month",
     ours: true,
   },
   {
@@ -226,23 +237,23 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   },
 ];
 
-/** What "daily practice materials" means, said plainly. */
-export const DAILY_MATERIALS: string[] = [
-  "Daily grammar and vocabulary practice with instant feedback",
+/** What the Bolo practice library holds, said plainly. Self-paced, not a class. */
+export const PRACTICE_MATERIALS: string[] = [
+  "Grammar and vocabulary practice with instant feedback",
   "Reading aloud, then finding the grammar in the text",
   "Speaking practice you record for your teacher",
-  "Video lessons: tips to start speaking, grammar, fluency",
+  "Video lessons: starting to speak, grammar, fluency",
   "A weekly teacher review of your reading and speaking",
 ];
 
 export const WHY_WE_WIN_FAQ: { q: string; a: string }[] = [
   {
     q: "What makes Learn With Smile different from other spoken English classes?",
-    a: `${ALL_IN_ONE} Apps give daily practice without a live teacher; 1:1 apps and tutors give a teacher but charge per session; city classrooms put 25–40 people in a room and send worksheets home. Learn With Smile puts all of it in one fee.`,
+    a: `${ALL_IN_ONE} Apps give practice without a live teacher; 1:1 apps and tutors give a teacher but charge per session; city classrooms put 25–40 people in a room. Learn With Smile keeps the batch at about 6 with the same teacher, and a teacher hears you speak before you pay.`,
   },
   {
-    q: "Is there a spoken English course with daily practice at an affordable price?",
-    a: `Yes. ${DAILY_PRACTICE_PITCH} Every course includes the Bolo app for daily practice (grammar, vocabulary, reading aloud and recorded speaking) plus live classes in a batch of about 6 and a weekly teacher review. Basic Spoken English is ₹999/month, inclusive of taxes. Message us on WhatsApp to start.`,
+    q: "Are Learn With Smile classes daily?",
+    a: "No. Communication Fundamentals has 3 live classes a week; Interactive Speaking and Intermediate English Communication have 2. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review. It is self-paced material, not a daily class.",
   },
   {
     q: "Do I pay monthly, or several months upfront? Is there a loan or EMI?",

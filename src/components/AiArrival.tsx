@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 import { BrandIcon } from "./BrandIcon";
-import { FeeText, MarketCopy } from "./FeeText";
 import { Icon } from "./Icon";
 import { ARRIVAL_KEY, waLink } from "@/lib/whatsapp";
 
@@ -139,8 +138,7 @@ export function AiArrival() {
           paragraph covered about 36% on a phone. */}
       <p className="pr-9 text-sm leading-snug text-ink">
         <span className="font-display font-extrabold">{headline}</span> Live classes twice a week,
-        from <FeeText text="₹999/month" />
-        <MarketCopy inr=" incl. taxes" usd="" />.
+        from ₹999/month incl. taxes.
       </p>
       <a
         href={href}

@@ -3,3 +3,14 @@
 # its line contains the text. Add a rule only after reading the line in
 # context: honest limits, code comments, lesson examples, the consultation
 # subtitle and the FAQ answers on the consultation and level-check pages.
+src/lib/positioning.ts:/** How Bolo is described everywhere. Never "daily practice". */
+src/lib/positioning.ts:It is not a daily class and not a beginner course.
+src/lib/package.ts: * want; it is never described as a daily class or daily practice (December
+src/lib/consultation.ts: * "free consultation", "free class" or "free trial". The time is not printed
+src/lib/fees.ts: * month at a time. Basic Spoken English and the Hindi- and Bengali-medium
+src/lib/courses.ts:Not a beginner course.
+src/lib/courses.ts:I am in a Basic Spoken English batch
+src/lib/courses.ts:Basic Spoken English closed to new learners
+src/lib/courses.ts:Basic Spoken English and the Hindi- and Bengali-medium courses have closed
+src/lib/courses.ts:switch language when you have to speak
+src/lib/level-test.ts:The free English speaking level self-check

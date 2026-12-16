@@ -214,7 +214,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "Chat on WhatsApp. We'll share the next Spoken English slot.",
-    course: "/course-spoken-english",
+    course: "/course-communication-fundamentals",
     label: "See the Spoken English course",
   },
 ];

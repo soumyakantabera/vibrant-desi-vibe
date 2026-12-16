@@ -159,7 +159,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "You could not finish 60 seconds, or stopped to translate every sentence",
             "Beginner",
-            "[Basic Spoken English](/course-spoken-english): 6 months, ₹999/month",
+            "[Basic Spoken English](/course-communication-fundamentals): 6 months, ₹999/month",
           ],
           [
             "You finished, but with 8+ fillers, tense slips and almost no connectors",
@@ -766,7 +766,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "p",
-        text: "6 months, ₹999/month inclusive of taxes. Also taught [Hindi to English](/course-spoken-english-hindi) and [Bengali to English](/course-spoken-english-bengali). [Course page](/course-spoken-english).",
+        text: "6 months, ₹999/month inclusive of taxes. Also taught [Hindi to English](/course-communication-fundamentals) and [Bengali to English](/course-communication-fundamentals). [Course page](/course-communication-fundamentals).",
       },
       { t: "h2", text: "Intermediate Spoken English: 30 + 60" },
       {
@@ -1117,7 +1117,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         text: "If speaking is the gap, start here. ₹999/mo, about 6 learners. Inclusive of taxes.",
-        course: "/course-spoken-english",
+        course: "/course-communication-fundamentals",
         label: "See Spoken English",
       },
     ],

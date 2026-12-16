@@ -12,7 +12,7 @@ import {
   CONTENT_REVISED,
   CONSULTATION_KEYWORDS,
   COURSE_SEO,
-  OUTSIDE_INDIA_FEE_FAQ,
+  FEES_FAQ,
   SITE_NAME,
   SITE_URL,
   abs,
@@ -48,7 +48,7 @@ function workloadISO(d: string): string | undefined {
  * the structured data as not matching the page.
  */
 export function courseFaqs(d: CourseData) {
-  const faqs = [...(d.faqs ?? []), ...(COURSE_SEO[d.slug]?.extraFaqs ?? []), OUTSIDE_INDIA_FEE_FAQ];
+  const faqs = [...(d.faqs ?? []), ...(COURSE_SEO[d.slug]?.extraFaqs ?? []), FEES_FAQ];
   return withJoinFaq(faqs, { kind: "course", title: d.title }) ?? faqs;
 }
 
@@ -133,9 +133,10 @@ export function courseSeo(d: CourseData) {
       // language with English practice; the page itself stays en-IN.
       inLanguage: d.native ? `${d.native.lang}-IN` : "en-IN",
       ...(d.native ? { availableLanguage: [`${d.native.lang}-IN`, "en-IN"] } : {}),
-      educationalLevel: (d.feeSlug ?? d.slug) === "spoken-english" ? "Beginner" : "Intermediate",
+      educationalLevel:
+        (d.feeSlug ?? d.slug) === "communication-fundamentals" ? "Elementary (A2)" : "Intermediate",
       ...(d.prerequisites ? { coursePrerequisites: d.prerequisites } : {}),
-      typicalAgeRange: "15+",
+      typicalAgeRange: "18+",
       teaches: d.outcomes,
       timeRequired: workload,
       isAccessibleForFree: false,

@@ -14,8 +14,7 @@ import { usePhone } from "@/hooks/use-phone";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { SmartImage } from "@/components/SmartImage";
 import { CountUp, VizIn } from "@/components/viz/Viz";
-import { FeeText, MarketCopy } from "@/components/FeeText";
-import { GdpiFee, GdpiIntlFee } from "@/components/gdpi/GdpiGolden";
+import { GdpiFee } from "@/components/gdpi/GdpiGolden";
 import { IMG } from "@/lib/images";
 import { faqAnchor } from "@/lib/anchors";
 import { DEMO_CTA, WHATSAPP_DISPLAY, waLink } from "@/lib/whatsapp";
@@ -140,13 +139,10 @@ function PassCard() {
           GDPI Preparation · full month
         </p>
         <p className="mt-1 brut-num text-6xl md:text-7xl g-text">
-          <MarketCopy inr={<CountUp value={GDPI.fee} prefix="₹" />} usd={<GdpiIntlFee />} />
+          <CountUp value={GDPI.fee} prefix="₹" />
         </p>
         <p className="mt-2 text-sm font-semibold text-ink/80">
-          <MarketCopy
-            inr={`Inclusive of taxes · ≈ ₹${GDPI.perClass} per live class`}
-            usd="One fee for all 13 live classes"
-          />
+          {`Inclusive of taxes · ≈ ₹${GDPI.perClass} per live class`}
         </p>
         <dl className="mt-5 grid gap-2.5 border-t border-border pt-4">
           {rows.map((r, i) => (
@@ -348,7 +344,7 @@ function JumpNav() {
             onClick={(e) => jumpTo(e, l.href)}
             className="shrink-0 rounded-full border border-border px-3.5 py-1.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand"
           >
-            <FeeText text={l.label} />
+            {l.label}
           </a>
         ))}
       </div>
@@ -1721,7 +1717,7 @@ function Counts() {
               marked rounds + 4 hours one-to-one
             </p>
             <p className="text-sm font-semibold text-white/90">
-              <FeeText text="In 30 days · ₹4,999 · no admission fee" />
+              In 30 days · ₹4,999 · no admission fee
             </p>
           </div>
           <div className="count-bar relative z-10 mt-3" aria-hidden="true">
@@ -2102,16 +2098,6 @@ function PriceGuide() {
           </h3>
           <p className="mt-2 text-ink/80">
             Public prices from providers&apos; own pages. Bands, not brands.
-            <MarketCopy
-              inr={null}
-              usd={
-                <>
-                  {" "}
-                  These are rupee prices for learners in India. Outside India this course is{" "}
-                  <GdpiIntlFee />.
-                </>
-              }
-            />
           </p>
         </div>
         {/* Official look: gradient frame with a site photo beside the answer. */}
@@ -2211,9 +2197,7 @@ function Fee() {
                   One fee. <span className="g-text">Nothing hidden.</span>
                 </>
               }
-              sub={
-                <FeeText text="₹4,999 covers the whole month: 4 private classes, 9 group classes, the question bank, the written-round marking and every recording. Inclusive of taxes." />
-              }
+              sub="₹4,999 covers the whole month: 4 private classes, 9 group classes, the question bank, the written-round marking and every recording. Inclusive of taxes."
             />
             <VizIn className="fee-tiles grid grid-cols-3 gap-3 max-w-lg">
               {FEE_TILES.map((t, i) => {
@@ -2225,9 +2209,7 @@ function Fee() {
                     className={`viz-pop brut-hover g-tile count-tile ${s.fill} ${t.v === "₹0" ? "" : "lws-inr"}`}
                     style={d(i * 90)}
                   >
-                    <p className={`brut-num text-3xl md:text-5xl ${s.text}`}>
-                      <FeeText text={t.v} />
-                    </p>
+                    <p className={`brut-num text-3xl md:text-5xl ${s.text}`}>{t.v}</p>
                     <p className={`mt-1 text-xs md:text-sm font-bold ${s.text}`}>{t.k}</p>
                   </div>
                 );
@@ -2272,7 +2254,7 @@ function Fee() {
                         <span className="text-sm font-semibold text-ink">{l.k}</span>
                       </span>
                       <span className={`fee-val ${free ? "is-free" : "is-paid"}`}>
-                        {free ? "Free" : <FeeText text={l.v} />}
+                        {free ? "Free" : l.v}
                         {free ? <span className="sr-only"> (₹0)</span> : null}
                       </span>
                     </li>
@@ -2606,7 +2588,7 @@ function Fit() {
             join this course in your interview month.
           </p>
           <Link
-            to="/course-spoken-english"
+            to="/course-communication-fundamentals"
             className="inline-flex items-center gap-1 font-display font-bold text-brand-deep hover:underline"
           >
             Basic Spoken English <Icon name="arrow-right" size={15} />
@@ -2630,7 +2612,7 @@ function FinalCta() {
             Rehearse the interview <span className="g-text-warm">before</span> it's real.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-white/90">
-            <FeeText text="1 month · 4 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee." />
+            1 month · 4 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee.
           </p>
         </div>
         <div className="brut p-6">

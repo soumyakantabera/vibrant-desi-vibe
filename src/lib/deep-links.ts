@@ -12,9 +12,7 @@ import { faqAnchor, moduleAnchor, monthAnchor } from "@/lib/anchors";
  */
 
 export const DEEP_LINK_COURSES = [
-  "spoken-english",
-  "spoken-english-hindi",
-  "spoken-english-bengali",
+  "communication-fundamentals",
   "intermediate-english",
   "interactive-speaking",
 ] as const;

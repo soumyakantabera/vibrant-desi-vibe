@@ -117,7 +117,7 @@ const DECISION_POSTS: BlogPost[] = [
     readingTime: 3,
     wordCount: 505,
     relatedCourses: [
-      "/course-spoken-english",
+      "/course-communication-fundamentals",
       "/course-intermediate-english",
       "/course-interactive-speaking",
       "/course-gdpi-preparation",
@@ -164,7 +164,7 @@ const DECISION_POSTS: BlogPost[] = [
     readingTime: 3,
     wordCount: 518,
     relatedCourses: [
-      "/course-spoken-english",
+      "/course-communication-fundamentals",
       "/course-intermediate-english",
       "/course-interactive-speaking",
     ],
@@ -209,7 +209,7 @@ const DECISION_POSTS: BlogPost[] = [
     dateModified: "2026-11-26",
     readingTime: 2,
     wordCount: 404,
-    relatedCourses: ["/course-interactive-speaking", "/course-spoken-english"],
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
     keywords: [
       "english tutor online",
       "online english tutor india",
@@ -246,7 +246,7 @@ const DECISION_POSTS: BlogPost[] = [
     dateModified: "2026-11-26",
     readingTime: 3,
     wordCount: 547,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "best english speaking course online",
       "coursera english speaking course",
@@ -325,7 +325,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-11-16",
     readingTime: 5,
     wordCount: 838,
-    relatedCourses: ["/course-interactive-speaking", "/course-spoken-english"],
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
     keywords: [
       "how to improve communication skills",
       "how to improve communication skills in english",
@@ -383,7 +383,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-11-16",
     readingTime: 4,
     wordCount: 765,
-    relatedCourses: ["/course-spoken-english", "/course-intermediate-english"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-intermediate-english"],
     keywords: [
       "how to improve english vocabulary",
       "how to improve vocabulary for speaking english",
@@ -425,7 +425,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-11-15",
     readingTime: 8,
     wordCount: 1582,
-    relatedCourses: ["/course-spoken-english-hindi", "/course-spoken-english"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-communication-fundamentals"],
     keywords: [
       "daily use english sentences",
       "daily use english sentences with hindi",
@@ -484,7 +484,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-11-15",
     readingTime: 5,
     wordCount: 889,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "daily english speaking practice",
       "english speaking practice",
@@ -543,7 +543,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-11-15",
     readingTime: 6,
     wordCount: 1146,
-    relatedCourses: ["/course-interactive-speaking", "/course-spoken-english"],
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
     keywords: [
       "english conversation practice",
       "english conversation practice for beginners",
@@ -585,7 +585,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-11-03",
     readingTime: 8,
     wordCount: 1047,
-    relatedCourses: ["/course-spoken-english"],
+    relatedCourses: ["/course-communication-fundamentals"],
     keywords: [
       "how to choose spoken english class india",
       "best spoken english institute checks",
@@ -641,7 +641,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-09-21",
     readingTime: 5,
     wordCount: 577,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "spoken english or ielts",
       "ielts vs spoken english course india",
@@ -676,7 +676,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-09-11",
     readingTime: 6,
     wordCount: 612,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "speaking minutes in english class",
       "small batch vs 30 student english class",
@@ -745,7 +745,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-09-02",
     readingTime: 6,
     wordCount: 977,
-    relatedCourses: ["/course-interactive-speaking", "/course-spoken-english"],
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
   },
   {
     slug: "5-speaking-habits-that-killed-my-hesitation",
@@ -762,7 +762,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-08-18",
     readingTime: 8,
     wordCount: 1654,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
   },
   {
     slug: "band-7-writing-4-paragraph-template",
@@ -780,7 +780,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-08-20",
     readingTime: 7,
     wordCount: 1381,
-    relatedCourses: ["/course-spoken-english"],
+    relatedCourses: ["/course-communication-fundamentals"],
     shortAnswer:
       "Four paragraphs, 260–280 words, 40 minutes. Task Response and Coherence are half the marks and they are organisation, not vocabulary.",
     howTo: {
@@ -843,7 +843,7 @@ const RAW_POSTS: BlogPost[] = [
     readingTime: 8,
     wordCount: 1584,
     relatedCourses: [
-      "/course-spoken-english",
+      "/course-communication-fundamentals",
       "/course-interactive-speaking",
       "/course-gdpi-preparation",
     ],
@@ -887,7 +887,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-08-27",
     readingTime: 9,
     wordCount: 1837,
-    relatedCourses: ["/course-gdpi-preparation", "/course-spoken-english"],
+    relatedCourses: ["/course-gdpi-preparation", "/course-communication-fundamentals"],
     keywords: [
       "bpo to client facing role",
       "bpo to client facing english",

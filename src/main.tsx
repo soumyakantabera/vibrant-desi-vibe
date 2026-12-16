@@ -30,7 +30,7 @@ window.addEventListener("unhandledrejection", (event) => {
  *
  * `scripts/prerender.mjs` writes both `course-spoken-english.html` and
  * `course-spoken-english/index.html` on purpose, so neither form 404s on GitHub Pages
- * and neither costs a redirect hop. The side effect is that `/course-spoken-english/`
+ * and neither costs a redirect hop. The side effect is that `/course-communication-fundamentals/`
  * answers 200 with the same page, so a crawler that finds both spends its
  * budget twice on every page. The canonical tag already prevents duplicate
  * *indexing*; this is about crawl budget and about the reader's address bar.
@@ -39,7 +39,7 @@ window.addEventListener("unhandledrejection", (event) => {
  * root route, which is the obvious place for it and does not work: throwing
  * `redirect()` from the root `beforeLoad` during the initial `router.load()`
  * below leaves that promise unresolved, so the module never finishes, the page
- * never fires DOMContentLoaded and `/course-spoken-english/` hangs on a blank screen.
+ * never fires DOMContentLoaded and `/course-communication-fundamentals/` hangs on a blank screen.
  * Rewriting the URL first means the router only ever sees canonical paths and
  * no redirect is involved at all.
  *
@@ -82,12 +82,6 @@ async function start() {
   // Note which photos the reader can already see, so re-creating the DOM does
   // not blink them back to their placeholders.
   recordPaintedImages();
-
-  // Print the visitor's local-currency fee list into the prerendered page
-  // first, so the static copies kept below show it too (boot-script.ts).
-  const market = (window as Window & { __lwsMarket?: { fx?: () => void } }).__lwsMarket;
-  market?.fx?.();
-  (window as Window & { __lwsFxReact?: boolean }).__lwsFxReact = true;
 
   // Keep the prerendered HTML of below-the-fold blocks so React can show it
   // as-is and build those blocks only when they scroll near (Deferred.tsx).

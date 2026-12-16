@@ -22,7 +22,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "**How it works.** Every class is live online, in a batch of about six, so you join from home. Our registered office is at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008, and the team is Kolkata-based. If you think in Bengali, [Basic Spoken English — Bengali to English](/course-spoken-english-bengali) is the same course and fee, taught by a Bengali-speaking teacher.",
+    text: "**How it works.** Every class is live online, in a batch of about six, so you join from home. Our registered office is at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008, and the team is Kolkata-based. If you think in Bengali, [Basic Spoken English — Bengali to English](/course-communication-fundamentals) is the same course and fee, taught by a Bengali-speaking teacher.",
   },
 
   { t: "h2", text: "Why Kolkata learners choose online" },
@@ -77,7 +77,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "As your level rises, the first-language explanations stop being needed. That is the point of them. If you would rather start with a teacher who explains in Bengali from day one, take [Basic Spoken English — Bengali to English](/course-spoken-english-bengali): same course and fee, ₹999/month.",
+    text: "As your level rises, the first-language explanations stop being needed. That is the point of them. If you would rather start with a teacher who explains in Bengali from day one, take [Basic Spoken English — Bengali to English](/course-communication-fundamentals): same course and fee, ₹999/month.",
   },
 
   { t: "h2", text: "What Kolkata learners are usually preparing for" },
@@ -107,7 +107,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Kolkata sends a lot of students to Canada, Australia and the UK. Writing is almost always the bottleneck, not Listening or Reading. We do not sell IELTS as a course. Sit that paper with IDP, the IELTS provider in India, when a form asks. Until then, practise speaking in [Spoken English](/course-spoken-english). The free [IELTS Band 7 four-paragraph template](/blog/band-7-writing-4-paragraph-template) is still useful as structure.",
+    text: "Kolkata sends a lot of students to Canada, Australia and the UK. Writing is almost always the bottleneck, not Listening or Reading. We do not sell IELTS as a course. Sit that paper with IDP, the IELTS provider in India, when a form asks. Until then, practise speaking in [Spoken English](/course-communication-fundamentals). The free [IELTS Band 7 four-paragraph template](/blog/band-7-writing-4-paragraph-template) is still useful as structure.",
   },
   {
     t: "h3",
@@ -115,11 +115,11 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Group discussion and HR rounds fail more candidates than aptitude tests do, and both are speaking problems. Interview English (60-second intro, STAR, salary talk) is practised inside [Spoken English](/course-spoken-english) and [Interactive Speaking](/course-interactive-speaking).",
+    text: "Group discussion and HR rounds fail more candidates than aptitude tests do, and both are speaking problems. Interview English (60-second intro, STAR, salary talk) is practised inside [Spoken English](/course-communication-fundamentals) and [Interactive Speaking](/course-interactive-speaking).",
   },
   {
     t: "p",
-    text: "If you are starting from further back than any of these (you read English fine but cannot hold a five-minute conversation), start with [Basic Spoken English](/course-spoken-english), or its [Bengali to English](/course-spoken-english-bengali) version if you want explanations in Bengali, and come back to the specialised course afterwards.",
+    text: "If you are starting from further back than any of these (you read English fine but cannot hold a five-minute conversation), start with [Basic Spoken English](/course-communication-fundamentals), or its [Bengali to English](/course-communication-fundamentals) version if you want explanations in Bengali, and come back to the specialised course afterwards.",
   },
 
   { t: "h2", text: "Fees" },
@@ -131,7 +131,7 @@ export const body: ArticleBody = [
     rows: [
       ["Basic Spoken English", "6 months · up to 2 classes/week", "₹999/month"],
       [
-        "[Basic Spoken English — Bengali to English](/course-spoken-english-bengali)",
+        "[Basic Spoken English — Bengali to English](/course-communication-fundamentals)",
         "6 months · up to 2 classes/week · Bengali-speaking teacher",
         "₹999/month",
       ],
@@ -176,7 +176,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "If none of those apply, chat on WhatsApp: we will suggest the batch that fits your timing. Not sure yet? Get a free consultation first.",
-    course: "/course-spoken-english",
+    course: "/course-communication-fundamentals",
     label: "See the Spoken English course",
   },
 ];

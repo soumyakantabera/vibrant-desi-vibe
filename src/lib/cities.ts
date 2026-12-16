@@ -276,7 +276,7 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Studied in Marathi medium? Start from zero" },
       {
         t: "p",
-        text: "Many Pune learners studied in Marathi medium. [Basic Spoken English](/course-spoken-english) starts from zero, with short, simple sentences and a teacher who slows down until each idea lands. Hindi-medium learners can take the [Hindi to English](/course-spoken-english-hindi) version.",
+        text: "Many Pune learners studied in Marathi medium. [Basic Spoken English](/course-communication-fundamentals) starts from zero, with short, simple sentences and a teacher who slows down until each idea lands. Hindi-medium learners can take the [Hindi to English](/course-communication-fundamentals) version.",
       },
     ],
     localFaqs: [
@@ -367,7 +367,7 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Gujarati or Hindi medium" },
       {
         t: "p",
-        text: "Gujarati is not used as a bridge language. Most Ahmedabad learners are comfortable in Hindi, and the [Hindi to English course](/course-spoken-english-hindi) explains stuck concepts in Hindi before moving you back to English: same ₹999/month.",
+        text: "Gujarati is not used as a bridge language. Most Ahmedabad learners are comfortable in Hindi, and the [Hindi to English course](/course-communication-fundamentals) explains stuck concepts in Hindi before moving you back to English: same ₹999/month.",
       },
     ],
     localFaqs: [
@@ -415,7 +415,7 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Taught through Hindi" },
       {
         t: "p",
-        text: "Most Patna learners think in Hindi. [Basic Spoken English — Hindi to English](/course-spoken-english-hindi) uses a Hindi-speaking teacher who explains in Hindi when a concept stalls, then switches you back to English. Grammar you already know from exam preparation becomes sentences you can say: that is usually the fastest part of the journey.",
+        text: "Most Patna learners think in Hindi. [Basic Spoken English — Hindi to English](/course-communication-fundamentals) uses a Hindi-speaking teacher who explains in Hindi when a concept stalls, then switches you back to English. Grammar you already know from exam preparation becomes sentences you can say: that is usually the fastest part of the journey.",
       },
     ],
     localFaqs: [
@@ -464,7 +464,7 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Taught through Hindi" },
       {
         t: "p",
-        text: "Most Jaipur learners are comfortable in Hindi. [Basic Spoken English — Hindi to English](/course-spoken-english-hindi) explains stuck ideas in Hindi and keeps speaking practice in English, at the same ₹999/month.",
+        text: "Most Jaipur learners are comfortable in Hindi. [Basic Spoken English — Hindi to English](/course-communication-fundamentals) explains stuck ideas in Hindi and keeps speaking practice in English, at the same ₹999/month.",
       },
     ],
     localFaqs: [
@@ -511,7 +511,7 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Taught through Hindi" },
       {
         t: "p",
-        text: "[Basic Spoken English — Hindi to English](/course-spoken-english-hindi) uses a Hindi-speaking teacher who explains in Hindi when a concept is not landing and then moves you back to English: same course and fee, ₹999/month.",
+        text: "[Basic Spoken English — Hindi to English](/course-communication-fundamentals) uses a Hindi-speaking teacher who explains in Hindi when a concept is not landing and then moves you back to English: same course and fee, ₹999/month.",
       },
     ],
     localFaqs: [
@@ -638,8 +638,8 @@ export function cityFaqs(city: CityRecord): Faq[] {
 /** City → its state page, so the two pages point at each other instead of competing. */
 const HINDI = {
   lang: "Hindi",
-  label: "Basic Spoken English — Hindi to English",
-  path: "/course-spoken-english-hindi",
+  label: "Communication Fundamentals, with Hindi help",
+  path: "/course-communication-fundamentals#hindi-bengali-support",
 };
 const STATE_PAGE: Record<
   string,

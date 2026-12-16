@@ -79,7 +79,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "cannot say a full sentence without stopping",
-        "[Basic Spoken English](/course-spoken-english)",
+        "[Basic Spoken English](/course-communication-fundamentals)",
         "₹999/month · 6 months",
       ],
       [

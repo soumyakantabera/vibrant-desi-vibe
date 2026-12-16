@@ -150,8 +150,8 @@ export const BOLO_STEPS: { title: string; body: string }[] = [
 
 /** What Bolo focuses on, per course. Live and teacher lines live in package.ts. */
 export const BOLO_FOR_COURSE: Record<FeeSlug, string> = {
-  "spoken-english":
-    "Daily conversations, word and phrase brush-ups, reading aloud and grammar inside simple texts.",
+  "communication-fundamentals":
+    "Sentence patterns and words for each week's speaking job, reading aloud and short recorded answers.",
   "intermediate-english":
     "Grammar you just learnt inside real sentences, connectors and modals, reading for rhythm and recorded 60–90 second turns.",
   "interactive-speaking":

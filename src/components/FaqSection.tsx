@@ -1,4 +1,3 @@
-import { FeeText } from "@/components/FeeText";
 import { useState, type ReactNode } from "react";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { TEACHER_PROMISE } from "@/lib/whatsapp";
@@ -90,9 +89,7 @@ export function FaqSection({
             <p className="font-display font-extrabold leading-snug text-ink">
               Still have a question?
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-ink/80">
-              <FeeText text={promise} />
-            </p>
+            <p className="mt-1 text-sm leading-relaxed text-ink/80">{promise}</p>
             <WaButton message={waMessage} variant="wa" size="lg" className="btn-chunky mt-4 w-full">
               Chat on WhatsApp
             </WaButton>
@@ -104,9 +101,7 @@ export function FaqSection({
                 Chat on WhatsApp
               </WaButton>
             )}
-            <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">
-              <FeeText text={promise} />
-            </p>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">{promise}</p>
           </div>
         )}
       </div>

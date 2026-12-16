@@ -5,11 +5,9 @@ import { SmartImage } from "@/components/SmartImage";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { FaqSection } from "@/components/FaqSection";
 import { WaButton } from "@/components/ui-bits";
-import { FeeText, MarketCopy } from "@/components/FeeText";
 import { CONSULTATION_PATH } from "@/lib/consultation";
 import { DEMO_FAQS, DEMO_SESSION } from "@/lib/demo-session";
 import { IMG } from "@/lib/images";
-import { intlUnit } from "@/lib/intl-fees";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/course-demo-session")({
@@ -49,7 +47,7 @@ const SEE = [
 ];
 
 function DemoSessionPage() {
-  const fee = (text: string) => <FeeText text={text} />;
+  const fee = (text: string) => text;
   const book = (
     <WaButton
       message={DEMO_SESSION.enrolMessage}
@@ -97,9 +95,7 @@ function DemoSessionPage() {
               <p className="mt-1 font-display text-3xl font-extrabold leading-none text-white sm:text-4xl">
                 {fee("₹199")}
               </p>
-              <p className="mt-1 text-xs font-semibold text-white/90">
-                <MarketCopy inr="90 min · tax included" usd={`90 min · ${intlUnit()}`} />
-              </p>
+              <p className="mt-1 text-xs font-semibold text-white/90">90 min · tax included</p>
             </div>
             <div className="border-t-2 border-[#053b1e]/15 bg-[#C6FF00] px-4 py-3 text-[#053b1e] min-[420px]:border-t-0 min-[420px]:border-l-2">
               <p className="text-[11px] font-display font-bold uppercase leading-tight tracking-[0.12em]">

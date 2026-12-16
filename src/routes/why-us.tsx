@@ -15,9 +15,7 @@ import { BoloMention } from "@/components/bolo/BoloSections";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
 import { CHAT_CTA, CHAT_MSG, DEMO_CTA, DEMO_MSG } from "@/lib/whatsapp";
-import { FeeText, MarketCopy, feeHeadline } from "@/components/FeeText";
-import { intlUnit } from "@/lib/intl-fees";
-import { useFxList } from "@/hooks/use-intl-market";
+import { feeHeadline } from "@/lib/fees";
 
 export const Route = createFileRoute("/why-us")({
   component: Page,
@@ -98,7 +96,6 @@ const MARKET = [
 ];
 
 function Page() {
-  useFxList();
   const wa = "Hi, I want a free consultation for spoken English at Learn With Smile.";
   return (
     <Layout waMessage={wa} footerImage={IMG.liveClass}>
@@ -124,8 +121,7 @@ function Page() {
             </h1>
             <p className="mt-5 text-base text-white md:text-lg">
               A teacher who knows your name. 500+ learners, 7 years, about 6 in a batch. You speak
-              every class. Kolkata, pan-India, now worldwide.{" "}
-              <FeeText text="From ₹999/mo, inclusive of taxes." />
+              every class. Kolkata, pan-India, now worldwide. From ₹999/mo, inclusive of taxes.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <WaButton message={wa} variant="wa" size="lg">
@@ -144,13 +140,8 @@ function Page() {
               <SnapshotCard
                 badge={`Why ${RATING.count} Google reviews`}
                 eyebrow="What you actually get"
-                headline={feeHeadline("₹999/mo", "spoken-english")}
-                subnote={
-                  <MarketCopy
-                    inr="inclusive of taxes · Kolkata-born · heard across India"
-                    usd={`${intlUnit()} · international fee`}
-                  />
-                }
+                headline={feeHeadline("₹1,499/month")}
+                subnote="inclusive of taxes · Kolkata-born · heard across India"
                 rows={[
                   {
                     tone: "brand",
@@ -194,13 +185,13 @@ function Page() {
                 key={m.tag}
                 className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl"
               >
-                <FeatureCard icon={m.icon} color={m.color} title={<FeeText text={m.title} />}>
+                <FeatureCard icon={m.icon} color={m.color} title={m.title}>
                   <span className="mb-2 block text-xs font-display font-bold uppercase tracking-wider text-ink/60">
                     {m.tag}
                   </span>
-                  <FeeText text={m.body} />
+                  {m.body}
                   <span className="mt-3 block font-display text-sm font-extrabold text-ink">
-                    <FeeText text={m.stat} />
+                    {m.stat}
                   </span>
                 </FeatureCard>
               </article>
@@ -235,15 +226,8 @@ function Page() {
           <FeatureCard icon="play" color="brand" title="100% Live, Always">
             Real teacher, real time, real Q&A. No passive video sold as a class.
           </FeatureCard>
-          <FeatureCard
-            icon="rupee"
-            color="sunshine"
-            title={<FeeText text="From ₹999/mo, inclusive of taxes" />}
-          >
-            <MarketCopy
-              inr="No material fee. Monthly UPI."
-              usd={`No material fee. Billed monthly in ${intlUnit()}.`}
-            />
+          <FeatureCard icon="rupee" color="sunshine" title="From ₹999/mo, inclusive of taxes">
+            No material fee. Monthly UPI.
           </FeatureCard>
           <FeatureCard icon="star" color="coral" title={`${RATING_DISPLAY} ${RATING.source}`}>
             {RATING.count} reviews. Named outcomes on Success Stories — not a guaranteed job.
@@ -280,9 +264,7 @@ function Page() {
         faqs={PAGES["/why-us"].faqs ?? []}
         eyebrow="Why Us FAQs"
         title="How We Teach — Questions Answered"
-        subtitle={
-          <FeeText text="₹999/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6." />
-        }
+        subtitle="₹999/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6."
         waMessage="Hi, I want a free consultation to know how your spoken English classes work."
       />
 
@@ -298,7 +280,7 @@ function Page() {
           <div className="text-cream">
             <h2 className="text-cream section-title">Ready to start?</h2>
             <p className="mt-3 text-white/95">
-              <FeeText text="Chat on WhatsApp. 7 years, 500+ learners, from ₹999/mo, inclusive of taxes." />
+              Chat on WhatsApp. 7 years, 500+ learners, from ₹999/mo, inclusive of taxes.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <WaButton message={wa} variant="wa" size="lg">

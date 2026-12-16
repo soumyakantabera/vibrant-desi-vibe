@@ -4,26 +4,20 @@ import { Icon } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
 import { SmartImage } from "./SmartImage";
 import { PaymentTrust } from "./PaymentTrust";
-import { CountryAuto } from "./CountryAuto";
 import { CALL_LINK, CHAT_MSG, WHATSAPP_DISPLAY, waLink, withPageTag } from "@/lib/whatsapp";
 import { pageLabel } from "@/lib/use-page-label";
 import { IMG } from "@/lib/images";
 import { CONTACT } from "@/lib/seo";
 import { FOOTER_GUIDES } from "@/lib/guides";
-import { FeeText, MarketCopy } from "@/components/FeeText";
-import { INTL_FEE, intlDemo, intlUnit } from "@/lib/intl-fees";
-import { useFxList } from "@/hooks/use-intl-market";
 
 const TRACKS = [{ to: "/english-career", label: "English & Career Hub" }];
 
 const ENGLISH = [
-  { to: "/course-spoken-english", label: "Spoken English" },
-  { to: "/course-spoken-english-hindi", label: "Spoken English — Hindi to English" },
-  { to: "/course-spoken-english-bengali", label: "Spoken English — Bengali to English" },
-  { to: "/course-intermediate-english", label: "Intermediate English" },
+  { to: "/course-communication-fundamentals", label: "Communication Fundamentals" },
+  { to: "/course-intermediate-english", label: "Intermediate English Communication" },
   { to: "/course-interactive-speaking", label: "Interactive Speaking" },
   { to: "/course-gdpi-preparation", label: "GDPI & Interview Preparation" },
-  { to: "/bolo", label: "Bolo practice app" },
+  { to: "/bolo", label: "Bolo practice library" },
 ];
 
 const COMPANY = [
@@ -33,7 +27,7 @@ const COMPANY = [
   { to: "/educator", label: "Educator" },
   { to: "/success-stories", label: "Success Stories" },
   { to: "/blog", label: "Blog" },
-  { to: "/free-consultation", label: "Get Free Consultation" },
+  { to: "/free-consultation", label: "Book a consultation" },
   { to: "/course-demo-session", label: "Demo Class" },
 ];
 
@@ -65,12 +59,13 @@ export function Footer({ image }: { image?: string }) {
                   Learn With <span className="text-sunshine">Smile</span>
                 </div>
                 <div className="text-xs text-white/85">
-                  7 years · about 6 a batch · now worldwide
+                  7 years · about 6 a batch · live online across India
                 </div>
               </div>
             </div>
             <p className="text-white/90 text-sm leading-relaxed mb-5">
-              <FeeText text="500+ learners. 7 years. About 6 in a batch. A teacher who knows your name. From ₹999/mo, inclusive of taxes. Kolkata, pan-India, now worldwide." />
+              500+ learners. 7 years. About 6 in a batch, the same teacher. From ₹1,499/month,
+              inclusive of taxes. Office in Kolkata; classes live online across India.
             </p>
             <SmartImage
               src={image || IMG_DEFAULT}
@@ -109,7 +104,7 @@ export function Footer({ image }: { image?: string }) {
             </a>
             <span className="inline-flex items-center gap-2">
               <Icon name="globe" size={16} />
-              Kolkata · pan-India · now worldwide · about 6 a batch
+              Office in Kolkata · live online across India · about 6 a batch
             </span>
             <span className="inline-flex items-center gap-2">
               <Icon name="clock" size={16} />
@@ -154,7 +149,6 @@ export function Footer({ image }: { image?: string }) {
               </a>
             </p>
           </address>
-          <CountryAuto />
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-white/80">
           <div className="space-y-1">
@@ -193,25 +187,11 @@ export function Footer({ image }: { image?: string }) {
 }
 
 function EnrolmentNote() {
-  useFxList();
-  const spoken = INTL_FEE["spoken-english"].display;
-  const intermediate = INTL_FEE["intermediate-english"].display;
-  const interactive = INTL_FEE["interactive-speaking"].display;
-  const gdpi = INTL_FEE["gdpi-preparation"].display;
-  const demo = intlDemo();
   return (
-    <MarketCopy
-      inr="Fees on this site are India pricing, in Indian Rupees, inclusive of taxes. These published figures are for learners in India."
-      usd={
-        <>
-          Fees shown to a learner outside India are the international list, in {intlUnit()}. These
-          published figures are Basic Spoken English {spoken}, Intermediate Spoken English{" "}
-          {intermediate}, Interactive Speaking {interactive} (each per month), GDPI Preparation{" "}
-          {gdpi} for its one month, and a one-class Demo Class of {demo}. They are the labeled fee,
-          not a conversion of the India price. The fee confirmed on WhatsApp is the contract price.
-        </>
-      }
-    />
+    <>
+      Fees are in Indian rupees, inclusive of taxes. Courses are for learners in India only. The fee
+      confirmed on WhatsApp is the contract price.
+    </>
   );
 }
 

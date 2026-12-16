@@ -37,13 +37,13 @@ const TAB_TONE: Record<BoloTabKey, Tone> = { practice: "teal", watch: "amber", r
 
 /** The pose each course's Bolo tile shows. */
 export const COURSE_POSE: Record<FeeSlug, BoloPose> = {
-  "spoken-english": "talk",
+  "communication-fundamentals": "talk",
   "intermediate-english": "read",
   "interactive-speaking": "cheer",
 };
 
 const PLAN_PATH: Record<FeeSlug, string> = {
-  "spoken-english": "/course-spoken-english",
+  "communication-fundamentals": "/course-communication-fundamentals",
   "intermediate-english": "/course-intermediate-english",
   "interactive-speaking": "/course-interactive-speaking",
 };
@@ -346,8 +346,8 @@ export function BoloTryIt() {
 }
 
 const LEVEL_TABS: { level: BoloLevel; label: string; course: string }[] = [
-  { level: "basic", label: "Basic", course: "Basic Spoken English (also Hindi / Bengali medium)" },
-  { level: "intermediate", label: "Intermediate", course: "Intermediate Spoken English" },
+  { level: "basic", label: "Fundamentals", course: "Communication Fundamentals" },
+  { level: "intermediate", label: "Intermediate", course: "Intermediate English Communication" },
   { level: "interactive", label: "Interactive", course: "Interactive Speaking" },
 ];
 

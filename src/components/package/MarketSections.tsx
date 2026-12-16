@@ -2,15 +2,12 @@ import { type CSSProperties, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { ProviderMark, TrademarkNotice } from "@/components/ProviderMark";
-import { FeeText, MarketCopy } from "@/components/FeeText";
 import { CountUp, LineDuo, VizIn } from "@/components/viz/Viz";
 import { SwipeHint } from "@/components/ui-bits";
-import { INTL_FEE } from "@/lib/intl-fees";
 import { COMPARE_REVISED_LABEL } from "@/lib/compare";
 import { RATING } from "@/lib/seo";
 import { TALK_TIME } from "@/lib/package";
 import { BlockMeter, SmileGauge, WeekArc } from "@/components/viz/Signature";
-import { useFxList } from "@/hooks/use-intl-market";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -495,7 +492,6 @@ const GAP_TILES: { tone: Deep; icon: IconName; who: string; gets: string; misses
 ];
 
 export function MarketGap() {
-  useFxList();
   return (
     <section className="section bg-white" id="market">
       <div className="container-x">
@@ -654,14 +650,7 @@ export function MarketGap() {
                     key={b.name}
                     className={`p-4 text-sm font-bold ${b.us ? "bg-tile-green text-white" : "text-ink/80"}`}
                   >
-                    {b.us ? (
-                      <MarketCopy
-                        inr={<FeeText text={b.fee} />}
-                        usd={`From ${INTL_FEE["spoken-english"].display}`}
-                      />
-                    ) : (
-                      <MarketCopy inr={b.fee} usd="Varies" />
-                    )}
+                    {b.fee}
                   </td>
                 ))}
               </tr>
@@ -737,7 +726,7 @@ export function MarketGap() {
 const PROOF: { tone: Deep; icon: IconName; value: number; suffix: string; label: string }[] = [
   { tone: "blue", icon: "users", value: 500, suffix: "+", label: "learners taught live" },
   { tone: "violet", icon: "calendar", value: 7, suffix: " yrs", label: "of live teaching" },
-  { tone: "teal", icon: "globe", value: 11, suffix: "", label: "Indian states, plus worldwide" },
+  { tone: "teal", icon: "globe", value: 11, suffix: "", label: "Indian states" },
   { tone: "red", icon: "speak", value: 6, suffix: "", label: "learners in a batch, approx." },
 ];
 

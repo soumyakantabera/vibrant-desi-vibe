@@ -1,5 +1,4 @@
 import { Fragment, type ReactNode } from "react";
-import { FeeText } from "@/components/FeeText";
 import { Link } from "@tanstack/react-router";
 
 import type { ArticleBody as ArticleBodyBlocks, Block } from "@/content/blog/blocks";
@@ -91,7 +90,8 @@ export function FeeStrip() {
         Want a teacher to practise this with you?
       </p>
       <p className="mt-1 text-sm leading-relaxed text-ink/85">
-        <FeeText text="Live online classes twice a week, about 6 per batch, the same teacher for the whole course. From ₹999/month, inclusive of taxes." />
+        Live online classes twice a week, about 6 per batch, the same teacher for the whole course.
+        From ₹999/month, inclusive of taxes.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <Link to="/english-class-fees-india" className="btn btn-sun btn-chunky w-full">
@@ -332,9 +332,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
               {CHAT_CTA}
             </WaButton>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-ink/75">
-            <FeeText text={TEACHER_PROMISE} />
-          </p>
+          <p className="mt-3 text-xs leading-relaxed text-ink/75">{TEACHER_PROMISE}</p>
         </aside>
       );
   }

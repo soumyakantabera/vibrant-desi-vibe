@@ -41,7 +41,7 @@ export function stateHead(slug: string) {
         price: 999,
         priceCurrency: "INR",
         valueAddedTaxIncluded: true,
-        url: abs("/course-spoken-english"),
+        url: abs("/course-communication-fundamentals"),
       },
     }),
   });

@@ -13,7 +13,7 @@ import { WhyDifferent } from "@/components/WhyDifferent";
 import { CourseEducator } from "@/components/CourseEducator";
 import { educatorForCourse } from "@/lib/educators";
 import { levelForCourse } from "@/lib/bolo-levels";
-import { COURSE_FEE, type FeeSlug } from "@/lib/fees";
+import { COURSE_FEE, LINEUP, type FeeSlug } from "@/lib/fees";
 
 const isPackageSlug = (slug: string): slug is FeeSlug => slug in COURSE_FEE;
 import { PaymentTrust } from "@/components/PaymentTrust";
@@ -24,15 +24,20 @@ import {
   Roadmap,
   type CourseVisuals,
 } from "@/components/CourseVisuals";
-import { intlUnit, isIntlSlug } from "@/lib/intl-fees";
-import { FeePair, FeeText, feeHeadline } from "@/components/FeeText";
-import { DEMO_CTA, CHAT_CTA, WHATSAPP_DISPLAY, waLink, TEACHER_PROMISE } from "@/lib/whatsapp";
+import { feeHeadline } from "@/lib/fees";
+import {
+  DEMO_CTA,
+  CHAT_CTA,
+  WHATSAPP_DISPLAY,
+  waConsult,
+  waLink,
+  TEACHER_PROMISE,
+} from "@/lib/whatsapp";
 import { LevelTestButton } from "@/components/LevelTestPromo";
 import { RATING } from "@/lib/rating";
 import { CONSULTATION } from "@/lib/consultation";
 import { courseFaqs } from "@/lib/course-seo";
 import { faqAnchor, moduleAnchor } from "@/lib/anchors";
-import { useFxList } from "@/hooks/use-intl-market";
 
 export type Module = { title: string; items: string[] };
 export type Project = { title: string; brief: string; deliverable: string };
@@ -53,8 +58,20 @@ export type NativeSection = {
   waMessage: string;
 };
 
+/** A short English section, e.g. Hindi and Bengali support in Communication Fundamentals. */
+export type SupportSection = {
+  /** Section id; old Hindi and Bengali course addresses redirect to it. */
+  anchor: string;
+  heading: string;
+  body: string;
+  points: string[];
+};
+
 export type CourseData = {
   slug: string;
+  /** Minimum level, shown in the first screen so beginners see it before anything else. */
+  entry?: string;
+  support?: SupportSection;
   /** Fee and package this course shares, when it is a variant of another course. */
   feeSlug?: FeeSlug;
   /** Native-language block; the page stays English-primary. */
@@ -89,80 +106,26 @@ export type CourseData = {
 };
 
 const RELATED_GUIDES: Record<string, { href: string; title: string; description: string }[]> = {
-  "spoken-english-bengali": [
+  "communication-fundamentals": [
     {
-      href: "/spoken-english-in-bengali",
-      title: "বাংলায় স্পোকেন ইংলিশ গাইড",
-      description: "Bengali-language guide: daily practice, common mistakes, fees.",
+      href: "/level-test",
+      title: "1-minute English level check",
+      description: "Check you are around A2 before you book. No sign-up.",
     },
     {
-      href: "/english-hindi-bengali-medium",
-      title: "Hindi- or Bengali-medium? You still belong here",
-      description: "Explain in your language when a concept stalls, then back to English.",
+      href: "/how-to-speak-english-fluently",
+      title: "How to speak English fluently",
+      description: "Speaking minutes, not 30-day ads. Drills plus when a live class helps.",
+    },
+    {
+      href: "/spoken-business-or-interactive-english",
+      title: "Which English class do I need?",
+      description: "Fundamentals, Intermediate or Interactive: pick the bottleneck, not all three.",
     },
     {
       href: "/spoken-english-classes-kolkata",
       title: "Spoken English classes in Kolkata",
       description: "Live online from our Kolkata office: slots, fees and Bengali-speaker errors.",
-    },
-    {
-      href: "/english-speaking-test-bengali",
-      title: "ইংরেজি বলার লেভেল টেস্ট",
-      description: "Free 1-minute self-check in Bengali: find your starting course.",
-    },
-    {
-      href: "/bolo",
-      title: "Bolo: daily practice app",
-      description: "Practice, Watch, Review: the daily part of every course.",
-    },
-  ],
-  "spoken-english-hindi": [
-    {
-      href: "/spoken-english-in-hindi",
-      title: "हिंदी में स्पोकन इंग्लिश गाइड",
-      description: "Hindi-language guide: fees, batch, how classes work.",
-    },
-    {
-      href: "/english-hindi-bengali-medium",
-      title: "Hindi- or Bengali-medium? You still belong here",
-      description: "Explain in your language when a concept stalls, then back to English.",
-    },
-    {
-      href: "/spoken-english-for-homemakers-india",
-      title: "Spoken English for homemakers",
-      description: "Learn from home around family time: slots, fee and what a class looks like.",
-    },
-    {
-      href: "/online-vs-offline-spoken-english-classes",
-      title: "Online vs offline spoken English classes",
-      description: "Commute, batch size and speaking time compared, with fees.",
-    },
-    {
-      href: "/bolo",
-      title: "Bolo: daily practice app",
-      description: "Practice, Watch, Review: the daily part of every course.",
-    },
-  ],
-  "spoken-english": [
-    {
-      href: "/spoken-english-for-beginners-india",
-      title: "Spoken English for beginners",
-      description: "Zero to a 2-minute turn. 6 months, ₹999/mo, around 6 learners.",
-    },
-    {
-      href: "/how-to-speak-english-fluently",
-      title: "How to speak English fluently",
-      description: "Minutes, not 30-day ads. Free drills plus when a paid seat helps.",
-    },
-    {
-      href: "/spoken-business-or-interactive-english",
-      title: "Which English class do I need?",
-      description: "Spoken, Interactive or Business: pick the bottleneck, not all three.",
-    },
-    {
-      href: "/english-hindi-bengali-medium",
-      title: "Hindi- or Bengali-medium? You still belong here",
-      description: "Explain in your language when a concept stalls, then back to English.",
     },
     {
       href: "/blog/5-speaking-habits-that-killed-my-hesitation",
@@ -179,7 +142,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
     {
       href: "/spoken-business-or-interactive-english",
-      title: "Basic, Intermediate or Interactive?",
+      title: "Fundamentals, Intermediate or Interactive?",
       description: "One test: can you finish a sentence, and does it come out right?",
     },
     {
@@ -254,9 +217,10 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
 };
 
 const TEACHER_NOTE: Record<string, string> = {
-  "spoken-english": "Same teacher every class. They hear you speak, and they remember your words.",
+  "communication-fundamentals":
+    "Same teacher every class. They hear you speak, and they remember your words.",
   "intermediate-english":
-    "Same teacher for all 4 months. They hear your tense slip in month 1 and check it is gone by month 4.",
+    "Same teacher every class. They hear your tense slip early on and check it is gone months later.",
   "interactive-speaking": "You talk every hour. Your teacher tracks hesitation week by week.",
 };
 
@@ -310,6 +274,31 @@ function NativeBlock({ native }: { native: NativeSection }) {
   );
 }
 
+function SupportBlock({ support }: { support: SupportSection }) {
+  return (
+    <section
+      id={support.anchor}
+      aria-labelledby={`${support.anchor}-heading`}
+      className="section scroll-mt-36 border-b border-border bg-bolo-mint/40"
+    >
+      <div className="container-x max-w-3xl">
+        <h2 id={`${support.anchor}-heading`} className="font-bold text-ink section-title">
+          {support.heading}
+        </h2>
+        <p className="mt-4 text-lg leading-relaxed text-ink/85">{support.body}</p>
+        <ul className="mt-5 flex flex-col gap-2">
+          {support.points.map((p) => (
+            <li key={p} className="flex items-start gap-2 text-ink/85">
+              <Icon name="check" size={18} className="mt-1 shrink-0 text-brand-deep" />
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /**
  * Jump-link click. Sections lower down render as they scroll into view, so a
  * far target (the FAQ) moves while the smooth scroll runs. Scroll once, then
@@ -333,43 +322,34 @@ export function CoursePage({
   /** Optional cross-sell shown above the syllabus; only pages that pass it change. */
   related?: ReactNode;
 }) {
-  useFxList();
-  const shownTagline = <FeeText text={data.tagline} />;
-  const shownLive = data.liveNote != null ? <FeeText text={data.liveNote} /> : null;
+  const shownTagline = data.tagline;
+  const shownLive = data.liveNote ?? null;
   const feeKey = data.feeSlug ?? data.slug;
   const teacherNote = TEACHER_NOTE[data.slug] ?? TEACHER_NOTE[feeKey];
   const educator = educatorForCourse(data.slug);
-  const waPrimary = data.waDemo ?? `Hi, I want a free consultation for ${data.title}.`;
-  const waSyllabus = `Hi, I want a free consultation for ${data.title} and the fees.`;
+  const waPrimary = data.waDemo ?? waConsult(data.title);
+  const waSyllabus = `Hi, I'd like the syllabus and batch timings for ${data.title}.`;
+  const facts = isPackageSlug(feeKey) ? LINEUP[feeKey] : null;
   const faqs = courseFaqs(data);
   const snapshot = (
     <SnapshotCard
       // Same one-line badge as the homepage; the batch detail is the first row.
       badge="Live · Enrolling Now"
       eyebrow="Course fee starts at"
-      headline={isIntlSlug(feeKey) ? feeHeadline(data.price, feeKey) : { big: data.price }}
-      subnote={
-        <>
-          {data.duration} ·{" "}
-          {isIntlSlug(feeKey) ? (
-            <FeePair inr="inclusive of taxes" usd={intlUnit()} />
-          ) : (
-            "inclusive of taxes"
-          )}
-        </>
-      }
+      headline={feeHeadline(data.price)}
+      subnote={<>{data.duration} · inclusive of taxes</>}
       rows={[
         {
           tone: "brand",
           icon: SnapIcons.people,
           big: data.snapshotBatchBig ?? "About 6 learners",
-          small: "in a live batch · up to 2 classes a week, 90 min",
+          small: `in a live batch · ${facts ? facts.format : "live classes"}`,
         },
         {
           tone: "indigo",
           icon: SnapIcons.calendar,
-          big: "Daily",
-          small: "practice in the Bolo app, with a streak",
+          big: "Bolo",
+          small: "practice library, whenever you want",
         },
         {
           tone: "violet",
@@ -378,7 +358,7 @@ export function CoursePage({
           small: "teacher review of your reading & speaking",
         },
       ]}
-      footer="Message Anytime · Replies 10am–midnight IST every day"
+      footer="Replies on WhatsApp 10am–midnight IST"
     />
   );
   return (
@@ -403,6 +383,11 @@ export function CoursePage({
                 {data.title}
               </h1>
             </div>
+            {data.entry && (
+              <p className="mt-4 max-w-2xl rounded-2xl border border-sunshine/60 bg-ink/40 px-4 py-3 text-base font-semibold text-cream">
+                {data.entry}
+              </p>
+            )}
             <div className="mt-5 space-y-3 text-sm">
               <div className="flex flex-wrap gap-3">
                 <span
@@ -410,7 +395,7 @@ export function CoursePage({
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sunshine text-ink font-bold"
                 >
                   <Icon name="rupee" size={14} className="lws-inr" />
-                  <FeeText text={data.price} />
+                  {data.price}
                 </span>
                 <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
                   <Icon name="clock" size={14} className="text-sage" />
@@ -455,20 +440,20 @@ export function CoursePage({
               >
                 ★ {RATING.value} · {RATING.count} {RATING.source} reviews
               </a>{" "}
-              · <FeeText text={TEACHER_PROMISE} />
+              · {TEACHER_PROMISE}
             </p>
             <p className="mt-5 text-lg text-white max-w-2xl">{shownTagline}</p>
             {teacherNote && <p className="mt-2 text-base text-white/90">{teacherNote}</p>}
             <p className="mt-3 text-sm text-white/90">
               {shownLive ??
-                "✓ 100% online live · ✓ About 6 in a batch · ✓ Flexible afternoon · evening · night slots · ✓ Kolkata, pan-India, now worldwide"}
+                "✓ Live online · ✓ About 6 in a batch · ✓ Evening batches · ✓ India only, fees in rupees"}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <DemoButton size="md" />
               <LevelTestButton />
             </div>
             <p className="mt-3 text-sm text-white/90">
-              <FeeText text={CONSULTATION.hook} /> WhatsApp{" "}
+              {CONSULTATION.hook} WhatsApp{" "}
               <a
                 href={waLink(waPrimary)}
                 className="font-semibold underline"
@@ -522,31 +507,7 @@ export function CoursePage({
 
       {data.native && <NativeBlock native={data.native} />}
 
-      {data.slug === "spoken-english" && (
-        <section
-          className="border-b border-border bg-bolo-mint/40 py-5"
-          aria-label="Also taught in Hindi and Bengali"
-        >
-          <div className="container-x flex flex-wrap items-center gap-3 text-sm md:text-base">
-            <span className="font-bold text-ink">Prefer help in your own language?</span>
-            <Link
-              to="/course-spoken-english-hindi"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-bold text-bolo-teal shadow-sm hover:underline"
-            >
-              Hindi to English <Icon name="arrow-right" size={16} />
-            </Link>
-            <Link
-              to="/course-spoken-english-bengali"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-bold text-bolo-teal shadow-sm hover:underline"
-            >
-              Bengali to English <Icon name="arrow-right" size={16} />
-            </Link>
-            <span className="text-ink/70">
-              Same course and fee — a teacher who speaks your language.
-            </span>
-          </div>
-        </section>
-      )}
+      {data.support && <SupportBlock support={data.support} />}
 
       {/* WHY WE'RE DIFFERENT — all-in-one at a low cost */}
       <WhyDifferent compact level={levelForCourse(feeKey)} />

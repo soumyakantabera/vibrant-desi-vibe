@@ -15,6 +15,10 @@ button says **Book a consultation**, not "Reserve a seat".
 | Consultation time on the site | None. Pages say "most days · 30 minutes · live with our founder, an English teacher"; the time is sent on WhatsApp. |
 | Real media and stories (teacher video, class clip, teacher photos, learner stories, office photos and hours) | Every block is built but stays hidden until its data is filled in one file (`src/lib/proof-media.ts`). No made-up stories, no stock photos. |
 | Working rhythm | One step at a time: commit, push, report counts and a 360 px phone screenshot, wait for approval. One pull request at the end so everything publishes together (main deploys to GitHub Pages). |
+| Basic Spoken English (retired, added 16 Dec) | Redirect, not a closed page. `/course-spoken-english` → Fundamentals; `/course-spoken-english-hindi` and `-bengali` → Fundamentals' "Hindi and Bengali support" section (`#hindi-bengali-support`); `/course-spoken-english-marathi` → Fundamentals directly. Current Basic learners finish their batches. Every internal link points at the new address; the old ones are out of the sitemap, llms files and the ChatGPT action. Done in step 1. |
+| The four beginner and medium articles | `/spoken-english-for-beginners-india`, `/spoken-english-in-hindi`, `/spoken-english-in-bengali` and `/english-hindi-bengali-medium` are **not** redirected. Each is rewritten or removed from Google (noindex) in steps 6 and 8. |
+| Lead quality from the old addresses | The redirects add `?via=basic\|hindi\|bengali\|marathi`; the WhatsApp message then ends "(Arrived through the old … page.)". For one month, admissions checks those leads. If they are still mostly beginners, the old addresses become noindexed "This course has closed" pages instead of redirects. Fundamentals shows its minimum level (around A2) in the first screen, and the self-check comes before anyone pays. |
+| Foreign prices (step 9) | Pulled into step 1, because the fee file could not drop Basic while the foreign list still keyed on it. Old `/<country>` links redirect to the plain page. |
 
 ## Facts every step uses
 
@@ -124,13 +128,13 @@ Files: `src/lib/cities.ts`, `states.ts`, `regional-*.ts`, `CityGuide.tsx`, `Regi
 - **Done when:** no price in any city title.
 
 ### 8. Closed and medium pages
-Files: `src/lib/medium-courses.ts`; routes for Basic (`course-spoken-english`), Hindi and Bengali courses and guides, the Hindi and Bengali tests, beginners, homemakers.
-- One shared "This course has closed" page: noindex, still crawlable, links to the level check. "Existing learners finish as promised."
+Files: Hindi and Bengali guides, the Hindi and Bengali tests, beginners, homemakers. (The Basic, Hindi and Bengali course routes and `medium-courses.ts` were already replaced by redirects in step 1.)
+- One shared "This course has closed" page: noindex, still crawlable, links to the level check. "Existing learners finish as promised." Also used for the old Basic addresses if the one-month lead check says so.
 - Out of the sitemap, the llms files and every internal link. Kept live for at least 3 months.
 - `child-protection.tsx` shortened to an 18+ policy; "15+" becomes 18+ everywhere.
 - **Done when:** none appear in the sitemap.
 
-### 9. Abroad
+### 9. Abroad (done in step 1)
 Files: `src/lib/intl-fees.ts`, `country.ts`, `CountryAuto.tsx`, `FeeText.tsx`, the `/eu` link.
 - Remove the foreign price list and local-currency swaps. India only, rupees only. `FeeText` becomes plain text.
 - **Done when:** no foreign currency on any page.

@@ -182,7 +182,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "If a small live batch is the category that fits, chat on WhatsApp.",
-    course: "/course-spoken-english",
+    course: "/course-communication-fundamentals",
     label: "See the Spoken English course",
   },
 ];

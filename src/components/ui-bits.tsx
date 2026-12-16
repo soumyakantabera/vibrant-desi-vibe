@@ -210,11 +210,11 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
           From Kolkata
         </p>
         <h2 className={`section-title mt-2 max-w-3xl font-display font-extrabold ${heading}`}>
-          Kolkata, pan-India, now worldwide.
+          From Kolkata, live across India.
         </h2>
         <p className={`mt-2 max-w-2xl text-sm md:text-base ${body}`}>
-          About 6 learners in a live batch. Same teacher. Afternoon, evening and night IST. India
-          fees stay the India price. Learners outside India join the same class.
+          About 6 learners in a live batch. Same teacher. Afternoon, evening and night IST. One fee
+          in rupees, the same in every city.
         </p>
         <p className={`mt-4 font-display text-[11px] font-bold uppercase tracking-wider ${label}`}>
           States

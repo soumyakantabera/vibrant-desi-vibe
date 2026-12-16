@@ -57,7 +57,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     {
       t: "cta",
       text: "Start from zero with a teacher who can explain in Hindi: ₹999/month, about 6 per batch, daily practice in Bolo.",
-      course: "/course-spoken-english-hindi",
+      course: "/course-communication-fundamentals",
       label: "Basic Spoken English — Hindi to English",
     },
     { t: "h2", text: "Who this is not" },
@@ -114,7 +114,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     { t: "h2", text: "Who this is not" },
     {
       t: "p",
-      text: "If you cannot yet build a full sentence out loud, start with [Basic Spoken English](/course-spoken-english) or [Intermediate Spoken English](/course-intermediate-english). We do not teach coding, and we do not promise placements.",
+      text: "If you cannot yet build a full sentence out loud, start with [Basic Spoken English](/course-communication-fundamentals) or [Intermediate Spoken English](/course-intermediate-english). We do not teach coding, and we do not promise placements.",
     },
   ],
   analyst: [
@@ -187,7 +187,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     { t: "h2", text: "Who this is not" },
     {
       t: "p",
-      text: "We do not teach reasoning, quant or the English section of the written paper, and no one can promise selection. If speaking a full sentence is still hard, start with [Basic Spoken English — Hindi to English](/course-spoken-english-hindi).",
+      text: "We do not teach reasoning, quant or the English section of the written paper, and no one can promise selection. If speaking a full sentence is still hard, start with [Basic Spoken English — Hindi to English](/course-communication-fundamentals).",
     },
   ],
   govt: [
@@ -219,7 +219,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     { t: "h2", text: "What we don't do" },
     {
       t: "p",
-      text: "We do not coach prelims, mains or any written paper, and we make no promise about selection. Hindi-medium? Build the base first with [Basic Spoken English — Hindi to English](/course-spoken-english-hindi).",
+      text: "We do not coach prelims, mains or any written paper, and we make no promise about selection. Hindi-medium? Build the base first with [Basic Spoken English — Hindi to English](/course-communication-fundamentals).",
     },
   ],
   campus: [

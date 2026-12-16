@@ -4007,8 +4007,3 @@ main h1 {
   }
 }
 
-/* Outside India only the admission tile shows (per-class maths is rupees).
-   Unlayered so it beats the grid-cols-3 utility. */
-html.lws-intl .gdpi .fee-tiles {
-  grid-template-columns: minmax(0, 15rem);
-}

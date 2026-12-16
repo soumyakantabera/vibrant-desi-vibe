@@ -7,8 +7,7 @@
  *
  * Booking is WhatsApp only: the button opens a prefilled request and the team
  * sends the slot and payment link. The written rule lives in the Terms
- * (#demo-session). Outside India the fee comes from the local list in
- * src/lib/intl-fees.ts (`demo`).
+ * (#demo-session).
  */
 export const DEMO_SESSION = {
   slug: "demo-session" as const,
@@ -49,6 +48,6 @@ export const DEMO_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Who can take the Demo Class?",
-    a: "Adults 15 and above, in India or outside India. If the learner is under 18, a parent or guardian books and pays. We do not run classes for children under 15.",
+    a: "Adults 18 and above, in India. We do not run classes for children.",
   },
 ];

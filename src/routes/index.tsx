@@ -33,16 +33,9 @@ import {
   WHATSAPP_DISPLAY,
   TEACHER_PROMISE,
 } from "@/lib/whatsapp";
-import { FeeText, MarketCopy, feeHeadline } from "@/components/FeeText";
-import { intlUnit } from "@/lib/intl-fees";
-import {
-  ConsultStrip,
-  LaunchOfferBand,
-  PackageStrip,
-  PricingGrid,
-} from "@/components/package/PackageSections";
+import { feeHeadline } from "@/lib/fees";
+import { ConsultStrip, PackageStrip, PricingGrid } from "@/components/package/PackageSections";
 import { GoogleProof, MarketGap } from "@/components/package/MarketSections";
-import { useFxList } from "@/hooks/use-intl-market";
 
 const heroSources = imageSources(IMG.heroClass);
 
@@ -81,7 +74,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  useFxList();
   return (
     <Layout
       waMessage="Hi, I'd like a free consultation for spoken English. Please send the booking link."
@@ -131,11 +123,8 @@ function Home() {
           <div className="hero-bob min-w-0 text-cream lg:col-start-1 lg:row-start-2">
             <p className="mt-3 max-w-xl text-base text-white md:text-lg">
               Real teachers. Small batches. The complete package from{" "}
-              <strong className="text-sunshine">
-                <FeeText text="₹999/mo" />
-              </strong>
-              <MarketCopy inr=", inclusive of taxes." usd={`. ${intlUnit()}.`} /> For everyone:
-              adults, professionals and graduates.
+              <strong className="text-sunshine">₹1,499/mo</strong>, inclusive of taxes. For
+              everyone: adults, professionals and graduates.
             </p>
             <div
               className="mt-5 flex flex-col sm:flex-row flex-wrap gap-3"
@@ -159,9 +148,7 @@ function Home() {
                 {DEMO_CTA}
               </WaButton>
             </div>
-            <p className="mt-3 text-sm font-semibold text-sunshine">
-              <FeeText text={TEACHER_PROMISE} />
-            </p>
+            <p className="mt-3 text-sm font-semibold text-sunshine">{TEACHER_PROMISE}</p>
             <div className="mt-4">
               <DemoButton className="w-full sm:w-auto justify-center" />
               <p className="mt-2 text-sm text-white/95">
@@ -194,7 +181,7 @@ function Home() {
             >
               {[
                 "7 years · about 6 a batch · pan-India & now worldwide",
-                "From ₹999/month, inclusive of taxes",
+                "From ₹1,499/month, inclusive of taxes",
                 "500+ Learners",
                 "Bolo app: daily practice + weekly teacher review",
               ].map((s) => (
@@ -203,7 +190,7 @@ function Home() {
                   className="snap-start shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20 whitespace-nowrap"
                 >
                   <Icon name="check" size={14} className="text-sage" />
-                  <FeeText text={s} />
+                  {s}
                 </span>
               ))}
             </div>
@@ -212,13 +199,8 @@ function Home() {
             <div className="relative w-full max-w-[28rem] lg:max-w-none">
               <SnapshotCard
                 eyebrow="Complete package from"
-                headline={feeHeadline("₹999/month", "spoken-english")}
-                subnote={
-                  <MarketCopy
-                    inr="Billed monthly · inclusive of taxes · no auto-debit"
-                    usd={`${intlUnit()} · billed monthly`}
-                  />
-                }
+                headline={feeHeadline("₹1,499/month")}
+                subnote="Billed monthly · inclusive of taxes · no auto-debit"
                 rows={[
                   {
                     tone: "brand",
@@ -245,7 +227,6 @@ function Home() {
         </div>
       </section>
 
-      <LaunchOfferBand />
       <PackageStrip />
 
       <CoverageStrip />
@@ -255,7 +236,7 @@ function Home() {
         <section id="pricing" className="section bg-cream scroll-mt-20" data-cta-location="pricing">
           <div className="container-x">
             <SectionHeader
-              eyebrow={<MarketCopy inr="What we teach · from ₹999/month" usd="What we teach" />}
+              eyebrow="What we teach · from ₹1,499/month"
               title="Choose the Goal You Need Now"
               subtitle="Three live courses for adults 15+, about 6 learners a batch, billed one month at a time — inclusive of taxes, plus the 1-month GDPI & interview course. Basic Spoken English is also taught Hindi to English and Bengali to English."
             />
@@ -277,12 +258,7 @@ function Home() {
               </p>
             </div>
             <div className="mt-7 text-center">
-              <p className="text-sm text-ink/75">
-                <MarketCopy
-                  inr="All prices are in INR and inclusive of taxes."
-                  usd={`These published figures are the international fee, in ${intlUnit()}, for learners outside India. They are the labeled fee, not a conversion of the India price.`}
-                />
-              </p>
+              <p className="text-sm text-ink/75">All prices are in INR and inclusive of taxes.</p>
               <PaymentTrust tone="light" align="center" className="mt-5" />
             </div>
           </div>
@@ -296,7 +272,7 @@ function Home() {
       </Deferred>
 
       <Deferred id="home-different">
-        {/* WHY WE'RE DIFFERENT — live class + app reel + all-in-one at ₹999 */}
+        {/* WHY WE'RE DIFFERENT — live class + app reel + all-in-one from ₹1,499 */}
         {/* The scored matrix in MarketGap below is the homepage comparison. */}
         <WhyDifferent table={false} />
 
@@ -327,7 +303,7 @@ function Home() {
               <GlassCard
                 icon="users"
                 title="Small Live Batches"
-                pricing={<FeeText text="About 6 learners · From ₹999/mo, inclusive of taxes" />}
+                pricing="About 6 learners · From ₹1,499/mo, inclusive of taxes"
               >
                 Scheduled English cohorts usually have around 6 learners. You practise with
                 classmates, speak in every class and receive corrections during the lesson.
@@ -343,7 +319,7 @@ function Home() {
                 {
                   n: 1,
                   lbl: "Choose Course",
-                  sub: "4 programmes · from ₹999/mo, inclusive of taxes",
+                  sub: "4 programmes · from ₹1,499/mo, inclusive of taxes",
                   c: "sunshine",
                 },
                 { n: 2, lbl: "Share Your Goal", sub: "We match you in 1 message", c: "coral" },
@@ -365,9 +341,7 @@ function Home() {
                     {s.n}
                   </div>
                   <div className="text-cream font-display font-bold mt-3">{s.lbl}</div>
-                  <div className="text-white/85 text-xs mt-1">
-                    <FeeText text={s.sub} />
-                  </div>
+                  <div className="text-white/85 text-xs mt-1">{s.sub}</div>
                 </div>
               ))}
             </Reveal>

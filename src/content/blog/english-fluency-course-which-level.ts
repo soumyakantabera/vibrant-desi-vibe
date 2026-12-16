@@ -56,7 +56,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "Building sentences",
-        "[Basic Spoken English](/course-spoken-english)",
+        "[Basic Spoken English](/course-communication-fundamentals)",
         "6 months · ₹999/month",
         "₹5,994",
       ],
@@ -82,7 +82,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "You pay one month at a time, with no EMI or auto-debit. If you think in Hindi or Bengali, Basic is also taught through [Hindi](/course-spoken-english-hindi) or [Bengali](/course-spoken-english-bengali) at the same fee.",
+    text: "You pay one month at a time, with no EMI or auto-debit. If you think in Hindi or Bengali, Basic is also taught through [Hindi](/course-communication-fundamentals) or [Bengali](/course-communication-fundamentals) at the same fee.",
   },
 
   { t: "h2", text: "Mistakes we see often" },

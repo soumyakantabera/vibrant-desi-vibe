@@ -15,14 +15,14 @@ export const MEDIUM_COURSE: Record<
   { path: string; label: string; line: string }
 > = {
   hindi: {
-    path: "/course-spoken-english-hindi",
-    label: "Basic Spoken English — Hindi to English",
-    line: "a Hindi-speaking teacher explains what does not land in Hindi, and you speak English in every class",
+    path: "/course-communication-fundamentals#hindi-bengali-support",
+    label: "Communication Fundamentals",
+    line: "taught in English; when an idea does not land, the teacher can explain it in Hindi, then you go back to speaking English",
   },
   english: {
-    path: "/course-spoken-english",
-    label: "Basic Spoken English",
-    line: "English-to-English teaching, with Hindi-medium and Bengali-medium batches available if you think in either language",
+    path: "/course-communication-fundamentals",
+    label: "Communication Fundamentals",
+    line: "taught in English, with Hindi or Bengali explanations when an idea does not land",
   },
 };
 
@@ -41,15 +41,15 @@ export function stateLocalFaqs(st: StateInfo): { q: string; a: string }[] {
   return [
     {
       q: `Is there a spoken English class near ${loc.areas[0]}, ${loc.city}?`,
-      a: `Learn With Smile has no classroom in ${loc.city}; our only office is in Kolkata. Learners from ${loc.areas.join(", ")} join the live online batch instead: about 6 learners, a real teacher, ₹999/month inclusive of taxes. No commute, and you keep the same teacher if you move.`,
+      a: `Learn With Smile has no classroom in ${loc.city}; our only office is in Kolkata. Learners from ${loc.areas.join(", ")} join the live online batch instead: about 6 learners, a real teacher, from ₹1,499/month inclusive of taxes. No commute, and you keep the same teacher if you move.`,
     },
     {
       q: `How much do spoken English classes cost in ${st.name}?`,
-      a: `Public listings in ${st.name} (November 2026): ${st.prices.map((x) => `${x.what}: ${x.range}`).join("; ")}. Learn With Smile's ${mc.label} is ₹999/month inclusive of taxes, with live classes, the Bolo practice app, video lessons and a weekly teacher review in the same fee.`,
+      a: `Public listings in ${st.name} (November 2026): ${st.prices.map((x) => `${x.what}: ${x.range}`).join("; ")}. Learn With Smile's ${mc.label} is ₹1,499/month inclusive of taxes, with 3 live classes a week, practice materials and a weekly teacher review in the same fee.`,
     },
     {
       q: `What are the class timings for learners in ${st.name}?`,
-      a: `Batches run in afternoon, evening and night slots (IST), so you can join after college or work from ${others.join(", ")} or anywhere else in ${st.name}. Basic Spoken English is 6 months, 1 hr 30 min a class, up to 2 classes a week, with daily practice in the Bolo app between classes.`,
+      a: `Batches run in afternoon, evening and night slots (IST), so you can join after college or work from ${others.join(", ")} or anywhere else in ${st.name}. Communication Fundamentals is 3 live classes a week of 60 minutes; Intermediate English Communication and Interactive Speaking are 2 a week of 90 minutes. Not daily.`,
     },
     {
       q: `Which language does the teacher explain in, for ${st.name}?`,

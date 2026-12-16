@@ -97,19 +97,19 @@ export const TEST_COPY: Record<TestLang, TestCopy> = {
     },
     rooms: {
       basic: {
-        fee: "₹999/month · 6 months",
-        why: "Sounds, sentence patterns and everyday vocabulary, with speaking in every class. Also taught through Hindi or Bengali.",
+        fee: "₹1,499/month · 3 live classes a week, 60 min",
+        why: "Sentence patterns, everyday vocabulary and longer answers, with speaking in every class. Hindi or Bengali explanations when an idea does not land.",
       },
       intermediate: {
-        fee: "₹1,999/month · 4 months",
+        fee: "₹1,999/month · 2 live classes a week, 90 min",
         why: "30 minutes of grammar and an hour of communication per class: tenses, flow, fewer fillers, longer answers.",
       },
       interactive: {
-        fee: "₹1,599/month · 3 months",
+        fee: "₹1,599/month · 2 live classes a week, 90 min",
         why: "Role-plays, meetings, client calls and presentations until speaking under pressure feels ordinary.",
       },
       interview: {
-        fee: "₹4,999 · 1 month",
+        fee: "₹4,999 · 13 classes in 4 weeks",
         why: "The 60-second intro, HR and panel rounds, group discussions, with 4 recorded mock interviews.",
       },
     },
@@ -171,19 +171,19 @@ export const TEST_COPY: Record<TestLang, TestCopy> = {
     },
     rooms: {
       basic: {
-        fee: "₹999/माह · 6 महीने",
-        why: "आवाज़ें, वाक्य-पैटर्न और रोज़ के शब्द — हर क्लास में बोलने की प्रैक्टिस। Hindi to English वर्शन में टीचर ज़रूरत पड़ने पर हिंदी में समझाती हैं।",
+        fee: "₹1,499/माह · हफ़्ते में 3 लाइव क्लास",
+        why: "आवाज़ें, वाक्य-पैटर्न और रोज़ के शब्द — हर क्लास में बोलने की प्रैक्टिस। ज़रूरत पड़ने पर टीचर हिंदी में समझाती हैं।",
       },
       intermediate: {
-        fee: "₹1,999/माह · 4 महीने",
+        fee: "₹1,999/माह · हफ़्ते में 2 लाइव क्लास",
         why: "हर क्लास में 30 मिनट grammar और 1 घंटा बातचीत: tense, flow, कम ‘umm’, लंबे जवाब।",
       },
       interactive: {
-        fee: "₹1,599/माह · 3 महीने",
+        fee: "₹1,599/माह · हफ़्ते में 2 लाइव क्लास",
         why: "रोल-प्ले, मीटिंग, क्लाइंट कॉल और प्रेज़ेंटेशन — जब तक दबाव में बोलना आम न लगने लगे।",
       },
       interview: {
-        fee: "₹4,999 · 1 महीना",
+        fee: "₹4,999 · 4 हफ़्तों में 13 क्लास",
         why: "60 सेकंड का परिचय, STAR जवाब, HR और पैनल राउंड, रिकॉर्ड किए गए मॉक इंटरव्यू।",
       },
     },
@@ -244,19 +244,19 @@ export const TEST_COPY: Record<TestLang, TestCopy> = {
     },
     rooms: {
       basic: {
-        fee: "₹999/মাস · 6 মাস",
+        fee: "₹1,499/মাস · সপ্তাহে 3টি লাইভ ক্লাস",
         why: "উচ্চারণ, বাক্যের প্যাটার্ন আর রোজকার শব্দ — প্রতি ক্লাসে বলার প্র্যাকটিস। দরকার হলে টিচার বাংলায় বুঝিয়ে দেন।",
       },
       intermediate: {
-        fee: "₹1,999/মাস · 4 মাস",
+        fee: "₹1,999/মাস · সপ্তাহে 2টি লাইভ ক্লাস",
         why: "প্রতি ক্লাসে 30 মিনিট grammar আর 1 ঘণ্টা কথাবার্তা: tense, flow, কম ‘umm’, লম্বা উত্তর।",
       },
       interactive: {
-        fee: "₹1,599/মাস · 3 মাস",
+        fee: "₹1,599/মাস · সপ্তাহে 2টি লাইভ ক্লাস",
         why: "রোল-প্লে, মিটিং, ক্লায়েন্ট কল আর প্রেজেন্টেশন — যতক্ষণ না চাপের মধ্যে বলা স্বাভাবিক লাগে।",
       },
       interview: {
-        fee: "₹4,999 · 1 মাস",
+        fee: "₹4,999 · 4 সপ্তাহে 13টি ক্লাস",
         why: "60 সেকেন্ডের পরিচয়, STAR উত্তর, HR আর প্যানেল রাউন্ড, রেকর্ড করা মক ইন্টারভিউ।",
       },
     },

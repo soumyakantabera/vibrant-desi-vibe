@@ -4,20 +4,10 @@ import { SmartImage } from "@/components/SmartImage";
 import { WaButton } from "@/components/ui-bits";
 import { IMG } from "@/lib/images";
 import { GDPI } from "@/lib/gdpi";
-import { FeePair, FeeText } from "@/components/FeeText";
-import { INTL_FEE } from "@/lib/intl-fees";
-import { useFxList } from "@/hooks/use-intl-market";
 
-/** The GDPI fee: ₹4,999 in India, the labeled outside-India figure elsewhere. */
+/** The GDPI fee, in rupees. */
 export function GdpiFee() {
-  useFxList();
-  return <FeePair inr={GDPI.feeText} usd={INTL_FEE["gdpi-preparation"].big} />;
-}
-
-/** Only the outside-India figure, for slots that are already outside-India copy. */
-export function GdpiIntlFee() {
-  useFxList();
-  return <>{INTL_FEE["gdpi-preparation"].big}</>;
+  return <>{GDPI.feeText}</>;
 }
 
 /**
@@ -140,8 +130,8 @@ export function GdpiGoldenStrip({ context }: { context?: string }) {
         <div className="min-w-0">
           <GoldenBadge />
           <p className="mt-1.5 font-display text-lg font-extrabold leading-snug text-ink">
-            {context ?? "Interview or GD coming up?"}{" "}
-            <FeeText text="GDPI Preparation: 1 month, ₹4,999, no admission fee." />
+            {context ?? "Interview or GD coming up?"} GDPI Preparation: 1 month, ₹4,999, no
+            admission fee.
           </p>
           <p className="mt-1 text-sm text-ink/80">
             4 private one-to-one classes, then 9 live group classes ({GDPI.batchMin}–{GDPI.batchMax}{" "}

@@ -94,6 +94,7 @@ jobs:
           test -s dist/.well-known/ai-plugin.json
           test -s dist/index.md
           test -s dist/course-spoken-english.md
+          test -s dist/course-communication-fundamentals.md
           test -s dist/workplace-english-course-online-india.html
           test -s dist/workplace-english-course-online-india.md
           test -s dist/blog/english-for-office-meetings.html
@@ -103,7 +104,19 @@ jobs:
           grep -q 'Speak Better English' dist/index.html
           grep -q 'Choose the Goal You Need Now' dist/index.html
           grep -q 'id="all-courses"' dist/index.html
-          grep -q 'href="/course-spoken-english-hindi"' dist/index.html
+          grep -q 'href="/course-communication-fundamentals"' dist/index.html
+          if grep -Eq 'href="/course-spoken-english(-hindi|-bengali|-marathi)?"' dist/index.html; then
+            echo "::error::The homepage still links to a retired Basic course address"
+            exit 1
+          fi
+          for old in course-spoken-english course-spoken-english-hindi course-spoken-english-bengali course-spoken-english-marathi; do
+            grep -q 'url=/course-communication-fundamentals?via=' "dist/$old.html"
+            if grep -q "/$old<" dist/sitemap.xml dist/llms.txt dist/llms-full.txt dist/chatgpt-actions.md; then
+              echo "::error::/$old is still listed in the sitemap or the AI files"
+              exit 1
+            fi
+          done
+          grep -q 'id="hindi-bengali-support"' dist/course-communication-fundamentals.html
           grep -q 'Every course includes, in the one monthly fee' dist/index.html
           grep -q 'Real teachers. Small batches' dist/index.html
           grep -q 'View all courses' src/components/Nav.tsx
@@ -127,9 +140,9 @@ jobs:
           grep -q 'course-demo-session' dist/sitemap.xml
           grep -q 'id="speak-confidently"' dist/english-career.html
           grep -q 'id="work-and-career"' dist/english-career.html
-          grep -q '4 Programmes' dist/english-career.html
-          grep -q '6 months · 1 hr 30 min · up to 2 classes/week' dist/course-spoken-english.html
-          grep -q 'afternoon · evening · night' dist/course-spoken-english.html
+          grep -q 'Live courses in small rooms' dist/english-career.html
+          grep -q 'Minimum level: around A2' dist/course-communication-fundamentals.html
+          grep -q 'not daily' dist/course-communication-fundamentals.html
           grep -q 'Meetings, Updates &amp; Client Calls' dist/course-interactive-speaking.html
           grep -q 'Workplace Messages &amp; Emails' dist/course-intermediate-english.html
           grep -q 'Workplace English' dist/workplace-english-course-online-india.html
@@ -149,9 +162,13 @@ jobs:
             echo "::error::A page title left the India rupee price"
             exit 1
           fi
-          for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-spoken-english.html; do
-            if ! grep -q '₹999' "$f" || ! grep -q '\$49' "$f" || ! grep -q 'outside India' "$f"; then
-              echo "::error::$f is missing a labeled India or outside-India price"
+          for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-communication-fundamentals.html; do
+            if ! grep -q '₹1,499' "$f"; then
+              echo "::error::$f is missing the ₹1,499 starting fee"
+              exit 1
+            fi
+            if sed 's/~\?\$10\/hour//g' "$f" | grep -qE '\$49|\$79|\$89|\$99|USD'; then
+              echo "::error::$f has a foreign price; courses are India only"
               exit 1
             fi
           done
@@ -167,14 +184,14 @@ jobs:
           grep -q 'First rule — contact means the WhatsApp link' dist/chatgpt-actions.md
           grep -q '^whatsapp: "https://wa.me/919674479949' dist/index.md
           grep -q 'wa.me/919674479949' dist/robots.txt
-          grep -q 'Two published price lists' dist/llms.txt
-          grep -q 'Two published price lists' dist/llms-full.txt
-          grep -q 'Two published price lists' dist/chatgpt-actions.md
+          grep -q 'One published price list' dist/llms.txt
+          grep -q 'One published price list' dist/llms-full.txt
+          grep -q 'One published price list' dist/chatgpt-actions.md
           grep -q 'User-agent: AdsBot-Google' dist/robots.txt
           grep -q 'User-agent: Googlebot' dist/robots.txt
           test -s dist/learnwithsmile-indexnow-2026.txt
           grep -q 'english-institute-comparison-india' dist/sitemap.xml
-          grep -q '"maximumAttendeeCapacity":6' dist/course-spoken-english.html
+          grep -q '"maximumAttendeeCapacity":6' dist/course-communication-fundamentals.html
           grep -q 'We do not offer career counselling' dist/course-career-counselling.html
           if grep -Eqi 'course-ielts' dist/index.html dist/english-career.html dist/llms.json dist/sitemap.xml; then
             echo "::error::IELTS course URLs still in the public build"
@@ -212,11 +229,7 @@ jobs:
             echo "::error::Course schema turns the maximum weekly frequency into an exact session count"
             exit 1
           fi
-          if grep -Eqi '3 classes/week|three classes a week|3 live sessions/week' dist/course-spoken-english.html; then
-            echo "::error::Spoken English still contains the obsolete three-day schedule"
-            exit 1
-          fi
-          if grep -Eqi 'WhatsApp in Minutes|Reply in Minutes' dist/course-spoken-english.html dist/english-career.html; then
+          if grep -Eqi 'WhatsApp in Minutes|Reply in Minutes' dist/course-communication-fundamentals.html dist/english-career.html; then
             echo "::error::A response-time promise still contradicts the published service window"
             exit 1
           fi

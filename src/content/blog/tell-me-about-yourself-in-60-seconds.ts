@@ -213,7 +213,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "Interview English is a module in Spoken English and Interactive Speaking. If the interview is the only freeze and you already talk, [GDPI & Interview Preparation](/course-gdpi-preparation) is the 2-month room: HR screens, STAR, recorded mocks, batch of about 6.",
-    course: "/course-spoken-english",
+    course: "/course-communication-fundamentals",
     label: "See Spoken English",
   },
 ];
