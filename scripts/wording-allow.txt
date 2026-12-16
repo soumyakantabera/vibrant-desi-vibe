@@ -1,0 +1,5 @@
+# Lines scripts/wording-check.sh does not count.
+# One rule per line: path:text. A hit is skipped when it is in that file and
+# its line contains the text. Add a rule only after reading the line in
+# context: honest limits, code comments, lesson examples, the consultation
+# subtitle and the FAQ answers on the consultation and level-check pages.
