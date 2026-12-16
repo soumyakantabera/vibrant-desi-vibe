@@ -6,7 +6,7 @@ export const COURSES: Record<string, CourseData> = {
     slug: "communication-fundamentals",
     title: "Communication Fundamentals",
     tagline:
-      "From the basics to speaking with confidence: a complete brush-up of grammar and everyday English, then speaking in every class. 3 live classes a week, 60 minutes each, about 6 learners, the same teacher. ₹1,499/month, inclusive of taxes.",
+      "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each, about 6 learners, the same teacher. ₹1,499/month, inclusive of taxes.",
     entry:
       "Starts with a complete brush-up of the basics, so you can join with a little English. You need to read simple English.",
     category: "Speak Confidently",
@@ -192,7 +192,7 @@ export const COURSES: Record<string, CourseData> = {
         "Topics come back every few weeks, harder each time, so you keep what you learn. Most learners need 4–6 months.",
     },
     metaDescription:
-      "From the basics to speaking with confidence: a complete brush-up, then speaking in every class. Live online, 3 classes a week, about 6 learners, the same teacher.",
+      "Brush up the basics, then speak in every class. Live online, 3 classes a week, about 6 learners, the same teacher.",
   },
   "intermediate-english": {
     slug: "intermediate-english",

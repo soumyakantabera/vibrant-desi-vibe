@@ -409,7 +409,7 @@ export const LADDER: { slug: string; step: string; who: string }[] = [
   {
     slug: "communication-fundamentals",
     step: "Start here",
-    who: "Understands English, stops after a sentence or two",
+    who: "Knows some English, needs the basics brushed up",
   },
   {
     slug: "intermediate-english",

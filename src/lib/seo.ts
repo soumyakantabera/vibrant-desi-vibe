@@ -682,7 +682,7 @@ export const CLUSTER_INTENT = {
   spoken: {
     intent: "commercial",
     funnel: "consider",
-    job: "Understands English, stops after a sentence or two. Wants a live teacher, 3 classes a week, ₹1,499/month. Not a complete beginner.",
+    job: "Knows some English, or learnt it and lost it; needs the basics brushed up and speaking practice. Wants a live teacher, 3 classes a week, ₹1,499/month.",
     land: "/course-communication-fundamentals",
     next: "Get Free Consultation",
   },
@@ -2021,7 +2021,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "communication-fundamentals": {
     title: "Communication Fundamentals | Live English, ₹1,499/mo",
     description:
-      "Live English from the basics up: a complete brush-up, then speaking in every class. 3 classes a week, 60 min, about 6 per batch. ₹1,499/month incl. taxes.",
+      "Brush up the basics, then speak in every class: live English for adults in India. 3 classes a week, 60 min, about 6 per batch. ₹1,499/month incl. taxes.",
     shortTitle: "Communication Fundamentals",
     keywords: [
       ...SPOKEN_KEYWORDS,
@@ -2038,14 +2038,6 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       {
         q: "What does Communication Fundamentals cost?",
         a: "₹1,499 per month, inclusive of taxes, paid one month at a time. That covers 3 live classes a week of 60 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. There is no material fee.",
-      },
-      {
-        q: "Can a complete beginner join Communication Fundamentals?",
-        a: "Not from zero. The course starts with a complete brush-up of the basics, so you can join with a little English. You need to read simple English; if you cannot yet, we tell you honestly after the spoken level check, before you pay anything.",
-      },
-      {
-        q: "Can the teacher explain in Hindi or Bengali?",
-        a: "Yes. When an idea does not land, the teacher can explain it in Hindi or Bengali, then you go back to speaking English. The course itself is taught in English, and there are no separate Hindi-medium or Bengali-medium batches.",
       },
       {
         q: "I feel embarrassed about my English. Will I be judged in class?",
@@ -2138,7 +2130,7 @@ for (const [slug, seo] of Object.entries(COURSE_SEO)) {
     ...(seo.extraFaqs ?? []),
     {
       q: `What practice comes with ${seo.shortTitle}?`,
-      a: `Bolo, the Learn With Smile practice app, at ${L.badge} level: ${path}, whenever you want; short video lessons such as ${videos}; and a weekly teacher review of the reading and speaking you send (this level focuses on ${L.review.tipLabel.toLowerCase()}). It is included in the course fee — ${ALL_IN_ONE.split(": ")[1] ?? ""}`,
+      a: `Bolo, the Learn With Smile practice app, at ${L.badge} level: ${path}, whenever you want; short video lessons such as ${videos}; and a weekly teacher review of the reading and speaking you send (this level focuses on ${L.review.tipLabel.toLowerCase()}). It is included in the course fee.`,
     },
     {
       q: `How do I pay for ${seo.shortTitle} — monthly, or upfront? Is there a refund?`,

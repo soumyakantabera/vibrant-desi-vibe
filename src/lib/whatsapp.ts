@@ -43,7 +43,9 @@ export const CHAT_MSG = "Hi, I'd like to know about your spoken English courses.
  * The facts line beside every WhatsApp button and under every fee: the fee,
  * the format and who it is for, before anyone taps.
  */
-export const TEACHER_PROMISE = `${FACTS_LINE} A teacher replies on WhatsApp within 24 hours.`;
+export const VOICE_NOTE_LINE =
+  "Or send a 2-minute voice note: a teacher reviews it in writing within 24 hours.";
+export const TEACHER_PROMISE = `${FACTS_LINE} ${VOICE_NOTE_LINE}`;
 
 /** Claims a learner should make in their own words, never in a prefill. */
 const CLAIMS = [

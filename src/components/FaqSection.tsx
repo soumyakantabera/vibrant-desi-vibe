@@ -21,7 +21,7 @@ export function FaqSection({
   faqs,
   eyebrow = "FAQs",
   title = "Questions People Actually Ask",
-  subtitle = "Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day.",
+  subtitle = "Straight answers. Message anytime; WhatsApp replies 10am–midnight IST.",
   waMessage = "Hi, I'd like a free consultation for spoken English. Please send the booking link.",
   className = "section bg-cream",
   callout = false,

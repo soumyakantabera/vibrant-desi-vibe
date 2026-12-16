@@ -72,7 +72,7 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     minLevel: null,
     stayShort: "4–6 months",
     formatShort: "3 × 60 min a week",
-    heroLine: "From the basics to speaking with confidence.",
+    heroLine: "Brush up the basics. Then speak in every class.",
     forWhom:
       "Adults who know some English, or learnt it at school and lost it, and want to speak it with confidence.",
     notFor:

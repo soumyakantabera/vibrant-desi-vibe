@@ -121,7 +121,7 @@ export function Footer({ image }: { image?: string }) {
             </Link>
             <span className="inline-flex items-center gap-2">
               <Icon name="clock" size={16} />
-              Message anytime · replies 10am–midnight IST every day
+              Message anytime · replies 10am–midnight IST
             </span>
             <Link
               to="/privacy"

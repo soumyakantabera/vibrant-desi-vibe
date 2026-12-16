@@ -49,7 +49,7 @@ export function SnapshotCard({
   headline,
   subnote,
   rows,
-  footer = "Message Anytime · Replies 10am–midnight IST every day",
+  footer = "Message Anytime · Replies 10am–midnight IST",
   // One rating, one source, sitewide — see RATING in src/lib/seo.ts.
   sticker = { top: RATING_DISPLAY, bottom: "Google" },
   week = false,

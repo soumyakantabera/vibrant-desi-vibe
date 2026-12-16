@@ -52,8 +52,12 @@ export function mentionsWhatsApp(faqs: Faq[]): boolean {
 
 /** Append the join FAQ unless the list is empty or already covers WhatsApp. */
 export function withJoinFaq<T extends Faq>(faqs: T[] | undefined, k: JoinFaqKind): T[] | undefined {
-  if (!faqs?.length || mentionsWhatsApp(faqs)) return faqs;
-  return [...faqs, joinFaq(k) as T];
+  // December 2026 wording plan: the "How do I join? WhatsApp" answer repeated
+  // on every page is removed, not reworded. The only "how to start" step is
+  // the level check, which every page already links. joinFaq() stays for the
+  // /how-to-join page.
+  void k;
+  return faqs;
 }
 
 /** Paths that are not about classes: no join question there. */

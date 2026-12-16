@@ -14,5 +14,4 @@ src/lib/courses.ts:Basic Spoken English closed to new learners
 src/lib/courses.ts:Already in a Basic Spoken English batch
 src/lib/courses.ts:switch language when you have to speak
 src/lib/level-test.ts:The free English speaking level self-check
-src/routes/index.tsx:No “fluent in 30 days”.
 src/lib/seo.ts:q: "Do you teach beginners?",

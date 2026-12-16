@@ -1,5 +1,6 @@
 import { Icon, type IconName } from "./Icon";
 import { FACT_BLOCKS } from "@/lib/positioning";
+import { VOICE_NOTE_LINE } from "@/lib/whatsapp";
 
 export type FactBlock = {
   icon: IconName;
@@ -33,7 +34,7 @@ export function FactBlocks({
   items?: readonly FactBlock[];
   tone?: "light" | "dark";
   className?: string;
-  /** Add the "a teacher replies within 24 hours" line under the blocks. */
+  /** Add the voice-note line (a written review within 24 hours) under the blocks. */
   reply?: boolean;
 }) {
   const dark = tone === "dark";
@@ -72,7 +73,7 @@ export function FactBlocks({
         <p
           className={`mt-2 flex items-center gap-1.5 text-xs font-semibold ${dark ? "text-white/85" : "text-ink/65"}`}
         >
-          <Icon name="clock" size={14} /> A teacher replies on WhatsApp within 24 hours.
+          <Icon name="mic" size={14} /> {VOICE_NOTE_LINE}
         </p>
       )}
     </div>

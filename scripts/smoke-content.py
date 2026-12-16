@@ -73,7 +73,7 @@ def common(path, htm, need_fit=True):
     c.append(("ask on whatsapp" in htm.lower(), "no 'Ask on WhatsApp' label"))
     if need_fit:
         c.append(('id="course-fit-check"' in htm, "no fit check"))
-        c.append(("A teacher replies on WhatsApp" in htm, "no teacher line"))
+        c.append(("a teacher reviews it in writing within 24 hours" in htm, "no voice-note line"))
         c.append(("Sounds like you?" in htm, "fit check heading missing"))
     c.append((f"<loc>{SITE}{path}</loc>" in sitemap or path == "/", "not in sitemap"))
     return c, blocks
@@ -123,7 +123,7 @@ for slug in ["communication-fundamentals", "intermediate-english", "interactive-
     hrefs = [html.unescape(h) for h in re.findall(r'href="(https://wa\.me/[^"]+)"', htm or "")]
     c.append((any("course%20consultation" in h for h in hrefs), "no course-consultation prefill"))
     c.append(("not daily" in (htm or ""), "no fee-and-commitment line under the buttons"))
-    c.append(("A teacher replies on WhatsApp" in (htm or ""), "no teacher line in hero"))
+    c.append(("a teacher reviews it in writing within 24 hours" in (htm or ""), "no voice-note line in hero"))
     c.append((any(b.get("@type") == "Course" for blk in blocks for b in walk(blk)), "no Course JSON-LD"))
     scenario(f"Prospect on course page {path}", c)
 
@@ -131,7 +131,7 @@ for slug in ["communication-fundamentals", "intermediate-english", "interactive-
 home = page("/")
 prices = [b.get("price") for blk in ld(home) for b in walk(blk) if "price" in b]
 scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (1499 in prices or "1499" in map(str, prices), "1499 missing"), (999 not in prices and "999" not in map(str, prices), f"retired 999 in OfferCatalog {prices}")])
-scenario("Homepage hero shows the teacher line", [("A teacher replies on WhatsApp" in home, "missing")])
+scenario("Homepage hero shows the voice-note line", [("a teacher reviews it in writing within 24 hours" in home, "missing")])
 fc = page("/free-consultation")
 scenario("Consultation page buttons use neutral wording", [("course%20consultation" in fc and "serious" not in fc, "old wording"), ("not a call centre" not in fc, "old line")])
 # Basic Spoken English retired (16 Dec 2026): its old addresses land on Fundamentals,

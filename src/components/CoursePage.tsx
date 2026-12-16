@@ -554,7 +554,11 @@ export function CoursePage({
               eyebrow="What You'll Achieve"
               eyebrowTone="sun"
               title={<>By the end, you'll be able to…</>}
-              subtitle="Real, measurable outcomes, not just lecture hours."
+              subtitle={
+                facts
+                  ? `What most learners can do after ${facts.stayShort}. A typical stay, not a promise.`
+                  : undefined
+              }
             />
             <ul className="grid sm:grid-cols-2 gap-3">
               {data.outcomes.map((o) => (
@@ -597,7 +601,7 @@ export function CoursePage({
             eyebrow="Curriculum"
             eyebrowTone="indigo"
             title={`Full ${data.title} Syllabus`}
-            subtitle="Every module is taught live, with hands-on activities, quizzes and feedback."
+            subtitle="Every module is taught live, and each one comes back later, harder, so you keep it."
           />
           <Reveal stagger className="grid md:grid-cols-2 gap-5">
             {data.modules.map((m, i) => (
@@ -717,7 +721,7 @@ export function CoursePage({
                 align="left"
                 eyebrow="FAQs"
                 title={`${data.title} — Questions & Answers`}
-                subtitle="Anything else? Message anytime: WhatsApp replies during 10am–midnight IST every day."
+                subtitle="Anything else? Message anytime: WhatsApp replies 10am–midnight IST."
               />
               <SmartImage
                 src={data.footerImage}

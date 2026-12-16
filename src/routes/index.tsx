@@ -117,7 +117,7 @@ function Hero() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-sage opacity-75 animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
             </span>{" "}
-            Live online · about 6 a batch
+            A teacher hears you before you join
           </span>
           <h1 className="mt-3 font-extrabold text-cream">
             {HEADLINE_LEAD} <span className="text-sunshine">{HEADLINE_FOCUS}</span>
@@ -239,7 +239,7 @@ function Courses() {
         <span className="eyebrow">Four courses, one ladder</span>
         <h2 className="section-title mt-3 max-w-2xl">Choose your course</h2>
         <p className="mt-2 text-sm font-semibold text-ink/70 md:text-base">
-          Start where your level is. Move up when you are ready.
+          A teacher tells you which step is yours before you join.
         </p>
         <ol id="all-courses" className="mt-8 grid gap-4 lg:grid-cols-4 lg:gap-5">
           {LINEUP_ORDER.map((slug, i) => {
@@ -331,7 +331,7 @@ const STEPS: { icon: IconName; title: string; sub: string; to?: string }[] = [
   {
     icon: "headset",
     title: "Consultation or voice note",
-    sub: "30 minutes live with a teacher, or a 2-minute voice note answered within 24 hours",
+    sub: "30 min live with our founder, an English teacher. Or a 2-minute voice note, reviewed within 24 hours.",
   },
   {
     icon: "users",
@@ -380,7 +380,7 @@ function HowItWorks() {
 const CLASS_LINES = [
   { big: "Many times", small: "you speak in every class, not once at the end" },
   { big: "About 6", small: "learners, so the teacher hears each of you" },
-  { big: "Topics return", small: "in later classes, so you keep what you learn" },
+  { big: "Topics come back", small: "every few weeks, so you keep what you learn" },
 ];
 
 function InsideClass() {
@@ -392,7 +392,7 @@ function InsideClass() {
       >
         <div>
           <span className="eyebrow eyebrow-white">Inside a class</span>
-          <h2 className="section-title mt-3 text-white">You talk. The teacher listens.</h2>
+          <h2 className="section-title mt-3 text-white">You speak. The teacher corrects you.</h2>
           <ul
             className={`mt-7 grid gap-px overflow-hidden rounded-2xl bg-white/15 ${clip ? "" : "md:grid-cols-3"}`}
           >
@@ -430,14 +430,14 @@ const VALUES: { title: string; means: string; proof: string; to: string }[] = [
   {
     title: "Honest from the first call",
     means:
-      "A teacher hears you before you pay and tells you if a course is not right for you yet. No “fluent in 30 days”.",
+      "A teacher hears you before you pay and tells you if a course is not right for you yet. Every course says how long most learners need.",
     proof: "The level check",
     to: "/english-speaking-level-test",
   },
   {
     title: "Respect for your time",
     means:
-      "Built around a working week: 2 or 3 classes, online, and topics that come back so nothing is wasted.",
+      "Built for students' and working adults' evenings: 2 or 3 classes a week, online, and topics that come back so nothing is wasted.",
     proof: "Class formats",
     to: "#all-courses",
   },
@@ -551,7 +551,7 @@ function Stories() {
 const TEACHER_LINE: Record<string, string> = {
   sunanda: "Lead educator · Intermediate English Communication",
   janvi: "Interactive Speaking",
-  aryakanya: "Spoken English in small batches",
+  aryakanya: "Co-educator",
   sneha: "Explains in Hindi or Bengali when you are stuck",
 };
 
@@ -562,7 +562,7 @@ function Teachers() {
       <div className="container-x">
         <span className="eyebrow eyebrow-indigo">Teachers</span>
         <h2 id="teachers-h" className="section-title mt-3">
-          The same teacher, all course long
+          The same teacher for your whole course
         </h2>
         <ul
           className={`mt-7 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 ${founder ? "lg:grid-cols-5" : ""}`}
@@ -646,9 +646,7 @@ function Included() {
             <strong className="block font-display text-5xl font-extrabold leading-none">
               {FROM_FEE.display}
             </strong>
-            <span className="mt-1 block font-semibold text-[#FFD479]">
-              a month, all-inclusive, taxes included
-            </span>
+            <span className="mt-1 block font-semibold text-[#FFD479]">a month, taxes included</span>
           </p>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">

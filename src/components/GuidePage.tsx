@@ -183,7 +183,7 @@ export function GuidePage({
           faqs={faqs}
           eyebrow="FAQs"
           title={faqTitle}
-          subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day."
+          subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST."
           waMessage={waMessage}
           callout
         />

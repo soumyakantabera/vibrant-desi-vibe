@@ -270,7 +270,7 @@ export function Nav() {
                 </a>
               </div>
               <p className="mt-2 text-center text-xs text-cream/85">
-                Message anytime · WhatsApp replies 10am–midnight IST every day
+                Message anytime · WhatsApp replies 10am–midnight IST
               </p>
             </div>
 
