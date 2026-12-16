@@ -124,7 +124,7 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
           <div className="mt-6" data-cta-location="hero">
-            <ConsultCta tone="dark" />
+            <ConsultCta tone="dark" levelTest />
           </div>
           <a
             href={RATING.readUrl}

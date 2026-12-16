@@ -1630,6 +1630,38 @@ html.js [data-viz="in"] .viz-draw {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
 }
+/* Second-row hero buttons: Check your level (saffron) and WhatsApp (green). */
+.btn.level-btn {
+  background: #ffd36b;
+  color: var(--ink);
+  border: 1.5px solid #ffd36b;
+  border-radius: 100vmax;
+}
+.btn.level-btn:hover {
+  background: #ffc53d;
+}
+.btn.wa-btn {
+  background: #0b6e3a;
+  color: #ffffff;
+  border: 1.5px solid #0b6e3a;
+  border-radius: 100vmax;
+}
+.btn.wa-btn:hover {
+  background: #095c31;
+}
+.btn.duo-btn {
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+}
+.hero-teal .btn.level-btn,
+.hero-teal .btn.level-btn * {
+  color: var(--ink);
+}
+.hero-teal .btn.wa-btn,
+.hero-teal .btn.wa-btn * {
+  color: #ffffff;
+}
 .hero-teal {
   color: #ffffff;
   background: #034a38;
@@ -4056,7 +4088,6 @@ main h1 {
     font-size: 4.75rem;
   }
 }
-
 
 /* Final call to action: a thin line joins the numbered consultation steps. */
 .consult-steps li:not(:last-child)::before {

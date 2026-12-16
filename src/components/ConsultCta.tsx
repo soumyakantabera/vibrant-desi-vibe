@@ -1,8 +1,10 @@
+import { Link } from "@tanstack/react-router";
 import { BrandIcon } from "./BrandIcon";
 import { FactBlocks } from "./FactBlocks";
 import { Icon } from "./Icon";
 import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref, consultHref } from "@/lib/whatsapp";
 import { usePageLabel } from "@/lib/use-page-label";
+import { LEVEL_TEST_PATH } from "@/lib/level-test";
 
 /**
  * The one call to action (December 2026). **Book a consultation** sells;
@@ -24,6 +26,7 @@ export function ConsultCta({
   align = "left",
   facts = true,
   factsText,
+  levelTest = false,
   className = "",
 }: {
   /** Page-specific consultation message, e.g. waConsult("Interactive Speaking"). */
@@ -36,6 +39,8 @@ export function ConsultCta({
   /** Show the facts line under the buttons. */
   facts?: boolean;
   factsText?: string;
+  /** Add a "Check your level" button beside WhatsApp (course heroes). */
+  levelTest?: boolean;
   className?: string;
 }) {
   const page = usePageLabel();
@@ -65,6 +70,15 @@ export function ConsultCta({
             {CONSULT_SUBTITLE}
           </p>
         </div>
+        {levelTest && (
+          <Link
+            to={LEVEL_TEST_PATH}
+            className="btn btn-lg level-btn hidden whitespace-nowrap sm:inline-flex"
+          >
+            <Icon name="chart" size={18} />
+            <span>Check your level</span>
+          </Link>
+        )}
         <a
           href={chatHref(chatMessage, page)}
           target="_blank"
@@ -76,17 +90,36 @@ export function ConsultCta({
           <span>{CHAT_CTA}</span>
         </a>
       </div>
-      <p className={`mt-2 sm:hidden ${center ? "" : "text-center"}`}>
-        <a
-          href={chatHref(chatMessage, page)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex min-h-[48px] items-center gap-1.5 px-2 text-[15px] font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-brand-deep"}`}
-          data-cta-goal="whatsapp_chat"
-        >
-          or ask on WhatsApp
-        </a>
-      </p>
+      {levelTest ? (
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:hidden">
+          <Link to={LEVEL_TEST_PATH} className="btn level-btn duo-btn">
+            <Icon name="chart" size={17} />
+            <span>Check level</span>
+          </Link>
+          <a
+            href={chatHref(chatMessage, page)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn wa-btn duo-btn"
+            data-cta-goal="whatsapp_chat"
+          >
+            <BrandIcon name="whatsapp" size={17} color="#ffffff" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      ) : (
+        <p className={`mt-2 sm:hidden ${center ? "" : "text-center"}`}>
+          <a
+            href={chatHref(chatMessage, page)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex min-h-[48px] items-center gap-1.5 px-2 text-[15px] font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-brand-deep"}`}
+            data-cta-goal="whatsapp_chat"
+          >
+            or ask on WhatsApp
+          </a>
+        </p>
+      )}
       {facts &&
         (factsText ? (
           <p

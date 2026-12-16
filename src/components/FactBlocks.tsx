@@ -20,6 +20,19 @@ const LIGHT_ICON = {
   indigo: "bg-indigo-pop text-white",
 } as const;
 
+/* On the green hero the tiles stay calm white glass; each fact's colour
+   shows only in its icon circle and a thin top edge. */
+const DARK_EDGE = {
+  sun: "border-t-[#FFD36B]",
+  brand: "border-t-[#FF9C86]",
+  indigo: "border-t-[#A9BCFF]",
+} as const;
+const DARK_ICON = {
+  sun: "bg-[#FFD36B] text-ink",
+  brand: "bg-[#FF9C86] text-ink",
+  indigo: "bg-[#A9BCFF] text-ink",
+} as const;
+
 /**
  * The facts (fee, format, who it is for) as three blocks instead of a
  * sentence. Light tone on white or paper; dark tone on the green hero.
@@ -45,12 +58,14 @@ export function FactBlocks({
           <li
             key={f.top}
             className={`flex min-w-0 flex-col gap-1.5 rounded-2xl border p-2.5 sm:flex-row sm:items-center sm:gap-2.5 sm:p-3 ${
-              dark ? "border-white/20 bg-white/10 text-white" : LIGHT[f.tone]
+              dark
+                ? `border-white/20 border-t-[3px] bg-white/10 text-white ${DARK_EDGE[f.tone]}`
+                : LIGHT[f.tone]
             }`}
           >
             <span
               className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${
-                dark ? "bg-white/15 text-sunshine" : LIGHT_ICON[f.tone]
+                dark ? DARK_ICON[f.tone] : LIGHT_ICON[f.tone]
               }`}
               aria-hidden="true"
             >
