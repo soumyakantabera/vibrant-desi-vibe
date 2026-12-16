@@ -49,18 +49,18 @@ export function ConsultCta({
   const sub = dark ? "text-white/85" : "text-ink/70";
   return (
     <div
-      className={`consult-cta w-full ${center ? "text-center" : ""} ${className}`}
+      className={`consult-cta w-full ${levelTest ? "max-w-2xl" : ""} ${center ? "text-center" : ""} ${className}`}
       data-consult-cta
     >
       <div
-        className={`flex flex-col gap-3 sm:flex-row sm:items-start ${center ? "sm:justify-center" : ""}`}
+        className={`flex flex-col gap-3 ${levelTest ? "" : "sm:flex-row sm:items-start"} ${center && !levelTest ? "sm:justify-center" : ""}`}
       >
-        <div className="w-full sm:w-auto">
+        <div className={levelTest ? "w-full" : "w-full sm:w-auto"}>
           <a
             href={consultHref(message, page)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-sun btn-lg consult-btn w-full sm:w-auto sm:min-w-[17rem]"
+            className={`btn btn-sun btn-lg consult-btn w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
             data-cta-goal="consultation"
           >
             <Icon name="compass" size={19} />
@@ -70,20 +70,11 @@ export function ConsultCta({
             {CONSULT_SUBTITLE}
           </p>
         </div>
-        {levelTest && (
-          <Link
-            to={LEVEL_TEST_PATH}
-            className="btn btn-lg level-btn hidden whitespace-nowrap sm:inline-flex"
-          >
-            <Icon name="chart" size={18} />
-            <span>Check your level</span>
-          </Link>
-        )}
         <a
           href={chatHref(chatMessage, page)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`btn btn-lg hidden whitespace-nowrap sm:inline-flex ${dark ? "wa-btn" : "btn-outline-wa"}`}
+          className={`btn btn-lg hidden whitespace-nowrap ${levelTest ? "" : "sm:inline-flex"} ${dark ? "wa-btn" : "btn-outline-wa"}`}
           data-cta-goal="whatsapp_chat"
         >
           <BrandIcon name="whatsapp" size={18} color={dark ? "#ffffff" : "#128C4A"} />
@@ -91,20 +82,22 @@ export function ConsultCta({
         </a>
       </div>
       {levelTest ? (
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:hidden">
-          <Link to={LEVEL_TEST_PATH} className="btn level-btn duo-btn">
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <Link to={LEVEL_TEST_PATH} className="btn level-btn duo-btn sm:min-h-[54px]">
             <Icon name="chart" size={17} />
-            <span>Check level</span>
+            <span className="sm:hidden">Check level</span>
+            <span className="hidden sm:inline">Check your level</span>
           </Link>
           <a
             href={chatHref(chatMessage, page)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn wa-btn duo-btn"
+            className="btn wa-btn duo-btn sm:min-h-[54px]"
             data-cta-goal="whatsapp_chat"
           >
             <BrandIcon name="whatsapp" size={17} color="#ffffff" />
-            <span>WhatsApp</span>
+            <span className="sm:hidden">WhatsApp</span>
+            <span className="hidden sm:inline">Ask on WhatsApp</span>
           </a>
         </div>
       ) : (
