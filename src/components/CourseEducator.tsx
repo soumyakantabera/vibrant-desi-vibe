@@ -88,3 +88,64 @@ export function CourseEducator({
     </section>
   );
 }
+
+/**
+ * A course taught by more than one educator (GDPI): one card each, lead
+ * educator first. One educator falls back to the full block above.
+ */
+export function CourseTeachers({
+  educators,
+  slug,
+  courseTitle,
+}: {
+  educators: Educator[];
+  slug: string;
+  courseTitle: string;
+}) {
+  if (educators.length === 1)
+    return <CourseEducator educator={educators[0]} slug={slug} courseTitle={courseTitle} />;
+  return (
+    <section className="section bg-brand-soft/30" id="educator" aria-labelledby="educator-heading">
+      <div className="container-x">
+        <SectionHeader
+          eyebrow={
+            <>
+              <Icon name="user" size={12} /> Your teachers
+            </>
+          }
+          eyebrowTone="indigo"
+          title={<span id="educator-heading">Who teaches {courseTitle}</span>}
+          subtitle="The same teachers for your whole batch."
+        />
+        <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+          {educators.map((e) => (
+            <li key={e.id} className="flex flex-col rounded-3xl border border-border bg-white p-5">
+              <SmartImage
+                src={e.image}
+                alt={`${e.name}, ${e.id === "sunanda" ? "Lead Educator" : "Co-Educator"} at Learn With Smile`}
+                ratio="1/1"
+                position="top"
+                className="w-24 rounded-2xl"
+                sizes="96px"
+              />
+              <h3 className="mt-3 font-display text-lg font-bold text-ink">{e.name}</h3>
+              <p className="text-sm font-semibold text-brand-deep">
+                {e.id === "sunanda" ? "Lead Educator" : "Co-Educator"}
+              </p>
+              <p className="mt-2 flex-1 text-[15px] leading-snug text-ink/85">
+                {e.sharedLine?.[slug] ?? e.headline}
+              </p>
+              <Link
+                to="/educator"
+                hash={e.id}
+                className="mt-3 inline-flex min-h-[48px] items-center gap-1 self-start font-display text-sm font-bold text-brand-deep hover:underline"
+              >
+                About {e.name.split(" ")[0]} <Icon name="arrow-right" size={15} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

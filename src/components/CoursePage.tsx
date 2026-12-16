@@ -423,12 +423,12 @@ export function CoursePage({
             <p className="mt-3 max-w-xl font-display text-lg font-bold text-sunshine md:text-xl">
               {facts?.heroLine ?? shownTagline}
             </p>
-            {facts?.minLevel && <LevelBar min={facts.minLevel} className="mt-5" />}
+            {facts?.minLevel && <LevelBar min={facts.minLevel} className="mt-3 md:mt-5" />}
             {facts && (
               <FactBlocks
                 tone="dark"
                 reply={false}
-                className="mt-4 max-w-xl"
+                className="mt-3 max-w-xl md:mt-4"
                 items={[
                   {
                     icon: "rupee",
@@ -451,7 +451,7 @@ export function CoursePage({
                 ]}
               />
             )}
-            <div id="fees" className="mt-6 max-w-xl" data-cta-location="hero">
+            <div id="fees" className="mt-5 max-w-xl md:mt-6" data-cta-location="hero">
               <ConsultCta message={waPrimary} tone="dark" facts={false} />
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90">

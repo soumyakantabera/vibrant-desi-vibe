@@ -11,6 +11,27 @@ type Band = (typeof BANDS)[number];
 export function LevelBar({ min, className = "" }: { min: Band; className?: string }) {
   const at = BANDS.indexOf(min);
   return (
+    <>
+      {/* Phones: one row, so the consultation button stays on the first screen (A/B, Dec 2026). */}
+      <div className={`flex flex-wrap items-center gap-x-3 text-sm md:hidden ${className}`}>
+        <span className="inline-flex min-h-[32px] items-center rounded-full bg-sunshine px-3 font-display font-extrabold text-ink">
+          {`Starts at ${min}`}
+        </span>
+        <span className="font-semibold text-white/85">Not a beginner course</span>
+        <Link
+          to="/english-speaking-level-test"
+          className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-sunshine underline underline-offset-4"
+        >
+          Check your level <Icon name="arrow-right" size={14} />
+        </Link>
+      </div>
+      <LevelBands min={min} at={at} className={`hidden md:block ${className}`} />
+    </>
+  );
+}
+
+function LevelBands({ min, at, className }: { min: Band; at: number; className: string }) {
+  return (
     <div className={`max-w-md ${className}`}>
       <p className="flex items-baseline justify-between gap-3 text-sm">
         <span className="font-display font-extrabold text-white">

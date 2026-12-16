@@ -262,7 +262,7 @@ function groupFeeLine(): string {
  * Figures that exist elsewhere in the codebase are derived, never retyped.
  */
 const KEY_FACTS = [
-  `${SITE_NAME}: live online English for Indian learners 15+. Founded ${FOUNDING_YEAR} (${yearsTeaching()} years). 500+ learners across 11 states. Lead educator: Sunanda Dey (Intermediate English), with co-educators Janvi B. (Interactive Speaking), Aryakanya H. (Basic Spoken English) and Sneha C. (Spoken English through Hindi and Bengali); each batch keeps the same teacher. ${RATING.value} out of 5 from ${RATING.count} ${RATING.source} reviews.`,
+  `${SITE_NAME}: live online English for Indian learners 15+. Founded ${FOUNDING_YEAR} (${yearsTeaching()} years). 500+ learners across 11 states. Lead educator: Sunanda Dey (Intermediate English Communication, GDPI & Interview Preparation), with co-educators Aryakanya H. (Communication Fundamentals, GDPI), Janvi B. (Interactive Speaking) and Sneha C. (GDPI & Interview Preparation); each batch keeps the same teacher. ${RATING.value} out of 5 from ${RATING.count} ${RATING.source} reviews.`,
   groupFeeLine(),
   "Format: 100% live with a named teacher — never pre-recorded as the class. Adult English batches of about 6 learners. Communication Fundamentals: 3 live classes a week, 60 minutes each. Interactive Speaking and Intermediate English Communication: 2 live classes a week, 90 minutes each. GDPI & Interview Preparation: 13 classes in 4 weeks. Not a daily class. Every class is recorded for revision. We do not offer career counselling. Learn With Smile does not issue a school certificate. IELTS scores are issued by the test board; we do not sell IELTS as a course.",
   `Slots: evening batches, Asia/Kolkata (IST). Classes are in English; in Communication Fundamentals the teacher can explain a word or grammar point in Hindi or Bengali when a learner is stuck. All courses live online, for learners in India only — same fee in every Indian state. Fees are in INR, inclusive of taxes.`,
@@ -1305,13 +1305,13 @@ export function buildLlmsJson(updated: string): string {
       url: abs("/educator"),
     },
     co_educators: [
-      { name: "Janvi B.", course: "Interactive Speaking", url: abs("/educator#janvi") },
-      { name: "Aryakanya H.", course: "Basic Spoken English", url: abs("/educator#aryakanya") },
       {
-        name: "Sneha C.",
-        course: "Basic Spoken English through Hindi and Bengali",
-        url: abs("/educator#sneha"),
+        name: "Aryakanya H.",
+        course: "Communication Fundamentals; GDPI & Interview Preparation",
+        url: abs("/educator#aryakanya"),
       },
+      { name: "Janvi B.", course: "Interactive Speaking", url: abs("/educator#janvi") },
+      { name: "Sneha C.", course: "GDPI & Interview Preparation", url: abs("/educator#sneha") },
     ],
     rating: { value: RATING.value, count: RATING.count, source: RATING.source },
     offer: {

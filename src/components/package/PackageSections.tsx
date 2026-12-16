@@ -1281,8 +1281,8 @@ export function ConsultStrip() {
           <strong className="block text-lg font-bold text-ink md:text-xl">
             Not sure which course? Talk to an English teacher before you join.
           </strong>
-          A live course consultation with our founder: speak for a minute, hear your level, and get
-          the course, batch and fee in writing on WhatsApp. Then you decide.
+          A live course consultation with an English teacher: speak for a minute, hear your level,
+          and get the course, batch and fee in writing on WhatsApp. Then you decide.
         </p>
       </div>
       <div className="flex shrink-0 flex-col items-start gap-1 md:items-center">

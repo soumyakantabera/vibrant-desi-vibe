@@ -16,10 +16,10 @@ import { SmartImage } from "@/components/SmartImage";
 import { CountUp, VizIn } from "@/components/viz/Viz";
 import { GdpiFee } from "@/components/gdpi/GdpiGolden";
 import { IMG } from "@/lib/images";
-import { CourseEducator } from "@/components/CourseEducator";
+import { CourseTeachers } from "@/components/CourseEducator";
 import { CourseAnswer, CourseLevelCta } from "@/components/course/CourseStory";
 import { COURSE_STORY } from "@/lib/course-story";
-import { EDUCATORS } from "@/lib/educators";
+import { educatorsForCourse } from "@/lib/educators";
 import { LINEUP } from "@/lib/fees";
 
 const G = LINEUP["gdpi-preparation"];
@@ -2589,7 +2589,11 @@ export function GdpiPage() {
         <Scorecard />
         <CountBack />
         <Counts />
-        <CourseEducator educator={EDUCATORS.sunanda} slug="gdpi-preparation" courseTitle={G.name} />
+        <CourseTeachers
+          educators={educatorsForCourse("gdpi-preparation")}
+          slug="gdpi-preparation"
+          courseTitle={G.name}
+        />
         <Fee />
         <Kit />
         <Syllabus />

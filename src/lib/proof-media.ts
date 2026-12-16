@@ -63,7 +63,7 @@ export const PROOF_MEDIA: {
   courseVideos: Partial<Record<string, ProofVideo>>;
   /** Snapshot 7: 3–4 learner stories with role, problem and result. */
   stories: LearnerStory[];
-  /** Snapshot 8: the founder, shown first among the teachers. */
+  /** Snapshot 8: the lead educator, shown first among the teachers. Never labelled "founder" on the page. */
   founder: Person | null;
 } = {
   teacherVideo: null,

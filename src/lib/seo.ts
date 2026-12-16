@@ -180,7 +180,7 @@ const HOME_FAQS: Faq[] = (() => {
     },
     {
       q: "Is the consultation free?",
-      a: "Yes. It is a 30-minute live course consultation with our founder, an English teacher, in a small group. You speak for about a minute and hear your level; the same day, your course, batch and fee come to you in writing on WhatsApp.",
+      a: "Yes. It is a 30-minute live course consultation with an English teacher, in a small group. You speak for about a minute and hear your level; the same day, your course, batch and fee come to you in writing on WhatsApp.",
     },
     {
       q: "How long will it take me?",
@@ -1017,7 +1017,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/educator",
     title: "Our English Teachers: Sunanda Dey & Co-Educators",
     description:
-      "Meet Learn With Smile's live English teachers: Sunanda Dey with Janvi B., Aryakanya H. and Sneha C. Same teacher, about 6 per batch, from ₹999/mo.",
+      "Meet Learn With Smile's live English teachers: Sunanda Dey with Aryakanya H., Janvi B. and Sneha C. Same teacher, about 6 per batch, from ₹1,499/month.",
     shortTitle: "Our Educators",
     keywords: [
       "sunanda dey english teacher",
@@ -1035,7 +1035,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     dateModified: "2026-11-24",
     changefreq: "monthly",
     summary:
-      "Educator profiles: lead educator Sunanda Dey (Intermediate English) and co-educators Janvi B. (Interactive Speaking), Aryakanya H. (Basic Spoken English) and Sneha C. (Spoken English through Hindi and Bengali). Each batch keeps the same teacher.",
+      "Educator profiles: lead educator Sunanda Dey (Intermediate English Communication, GDPI & Interview Preparation) and co-educators Aryakanya H. (Communication Fundamentals, GDPI), Janvi B. (Interactive Speaking) and Sneha C. (GDPI & Interview Preparation). Each batch keeps the same teacher.",
   },
 
   "/success-stories": {
