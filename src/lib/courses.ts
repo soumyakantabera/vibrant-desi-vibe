@@ -125,7 +125,7 @@ export const COURSES: Record<string, CourseData> = {
       points: [
         "The explanation is short; then you say the sentence again in English.",
         "The level check and the voice-note review are in English.",
-        "Basic Spoken English and the Hindi- and Bengali-medium courses have closed. Current learners finish their batches as promised.",
+        "Already in a Basic Spoken English batch? You finish it as promised, with the same teacher.",
       ],
     },
     visuals: {

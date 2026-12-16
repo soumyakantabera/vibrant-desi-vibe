@@ -57,7 +57,8 @@ export function withJoinFaq<T extends Faq>(faqs: T[] | undefined, k: JoinFaqKind
 }
 
 /** Paths that are not about classes: no join question there. */
-const NO_JOIN_FAQ = new Set(["/child-protection", "/privacy", "/terms", "/refunds"]);
+// The homepage carries exactly the six questions of the wording plan.
+const NO_JOIN_FAQ = new Set(["/", "/child-protection", "/privacy", "/terms", "/refunds"]);
 
 /** Which join question fits a page, from its path and short title. */
 export function joinKindForPage(path: string, shortTitle: string): JoinFaqKind | null {

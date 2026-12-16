@@ -101,8 +101,12 @@ jobs:
           test -s dist/blog/english-for-bpo-customer-support.html
           grep -q 'rel="canonical"' dist/index.html
           grep -q 'application/ld+json' dist/index.html
-          grep -q 'Speak Better English' dist/index.html
-          grep -q 'Choose the Goal You Need Now' dist/index.html
+          grep -q 'Speak confidently in' dist/index.html
+          if grep -q 'Practise Every Day' dist/index.html; then
+            echo "::error::The old daily-practice headline is back on the homepage"
+            exit 1
+          fi
+          grep -q 'Choose your course' dist/index.html
           grep -q 'id="all-courses"' dist/index.html
           grep -q 'href="/course-communication-fundamentals"' dist/index.html
           if grep -Eq 'href="/course-spoken-english(-hindi|-bengali|-marathi)?"' dist/index.html; then
@@ -117,8 +121,9 @@ jobs:
             fi
           done
           grep -q 'id="hindi-bengali-support"' dist/course-communication-fundamentals.html
-          grep -q 'Every course includes, in the one monthly fee' dist/index.html
-          grep -q 'Real teachers. Small batches' dist/index.html
+          grep -q 'What one monthly fee includes' dist/index.html
+          grep -q 'Not a beginner course' dist/index.html
+          grep -q 'Are classes daily?' dist/index.html
           grep -q 'View all courses' src/components/Nav.tsx
           grep -q 'const ENGLISH_COURSES' src/components/Nav.tsx
           grep -q 'rounded-2xl.*bg-white' src/routes/index.tsx

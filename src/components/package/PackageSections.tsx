@@ -12,6 +12,7 @@ import { BoloAppIcon } from "@/components/mascots/BoloAppIcon";
 import { SpeechBubble } from "@/components/mascots/SpeechBubble";
 import { useInView } from "@/components/mascots/useInView";
 import { BoloCourseCard } from "@/components/bolo/BoloSections";
+import { FeeBox } from "@/components/FeeBox";
 import { BOLO_LINES } from "@/lib/bolo";
 import { CONSULT_SUBTITLE, DEMO_CTA, DEMO_MSG, waConsult } from "@/lib/whatsapp";
 import { COURSE_FEE, type FeeSlug } from "@/lib/fees";
@@ -1344,23 +1345,8 @@ export function CourseIncluded({ slug }: { slug: FeeSlug }) {
   return (
     <section className="section bg-paper" id="included">
       <div className="container-x">
-        <Head
-          eyebrow="Included in your course"
-          title={`${fee.name}: the complete package`}
-          sub={`${fee.monthly}, inclusive of taxes: live classes, the Bolo practice library and the same teacher, all included.`}
-        />
-        <ul className="mb-5 flex flex-wrap gap-2 text-sm font-semibold text-ink">
-          {[
-            fee.format,
-            "About 6 learners",
-            "Bolo practice, whenever you want",
-            "Weekly teacher review",
-          ].map((f) => (
-            <li key={f} className="rounded-full border border-border bg-white px-3 py-1.5">
-              {f}
-            </li>
-          ))}
-        </ul>
+        <Head eyebrow="Fees & what's included" title={`${fee.name}: one monthly fee`} />
+        <FeeBox slug={slug} />
         <VizIn className="grid gap-4 md:grid-cols-2">
           {(
             [

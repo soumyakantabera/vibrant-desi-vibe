@@ -11,6 +11,9 @@ src/lib/fees.ts: * month at a time. Basic Spoken English and the Hindi- and Beng
 src/lib/courses.ts:Not a beginner course.
 src/lib/courses.ts:I am in a Basic Spoken English batch
 src/lib/courses.ts:Basic Spoken English closed to new learners
-src/lib/courses.ts:Basic Spoken English and the Hindi- and Bengali-medium courses have closed
+src/lib/courses.ts:Already in a Basic Spoken English batch
 src/lib/courses.ts:switch language when you have to speak
 src/lib/level-test.ts:The free English speaking level self-check
+src/routes/index.tsx:const NOT_FOR = ["Not a beginner course"
+src/routes/index.tsx:No “fluent in 30 days”.
+src/lib/seo.ts:q: "Do you teach beginners?",

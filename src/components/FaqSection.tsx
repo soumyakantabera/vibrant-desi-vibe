@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
-import { TEACHER_PROMISE } from "@/lib/whatsapp";
+import { CHAT_CTA, TEACHER_PROMISE } from "@/lib/whatsapp";
 import { Icon } from "@/components/Icon";
 import type { Faq } from "@/lib/seo";
 import { faqAnchor } from "@/lib/anchors";
@@ -91,14 +91,14 @@ export function FaqSection({
             </p>
             <p className="mt-1 text-sm leading-relaxed text-ink/80">{promise}</p>
             <WaButton message={waMessage} variant="wa" size="lg" className="btn-chunky mt-4 w-full">
-              Chat on WhatsApp
+              {CHAT_CTA}
             </WaButton>
           </div>
         ) : (
           <div className="mt-8 text-center" data-cta-location="faq">
             {cta ?? (
               <WaButton message={waMessage} variant="wa" size="lg">
-                Chat on WhatsApp
+                {CHAT_CTA}
               </WaButton>
             )}
             <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">{promise}</p>

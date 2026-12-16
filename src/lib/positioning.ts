@@ -18,6 +18,17 @@ export const ALL_IN_ONE =
 export const FACTS_LINE =
   "From ₹1,499/month · 2 or 3 live classes a week, not daily · for adults in India who already understand English.";
 
+/**
+ * The facts line as three blocks, for pages (FactBlocks). Same words as
+ * FACTS_LINE, split so the fee, the format and who it is for each read at a
+ * glance.
+ */
+export const FACT_BLOCKS = [
+  { icon: "rupee", tone: "sun", top: "From ₹1,499", sub: "a month, all-inclusive" },
+  { icon: "calendar", tone: "brand", top: "2 or 3 live classes", sub: "a week, not daily" },
+  { icon: "users", tone: "indigo", top: "Adults in India", sub: "who already understand English" },
+] as const;
+
 /** Short form for tight spaces (phone bar, cards). */
 export const ALL_IN_ONE_SHORT = "From ₹1,499/month · 2 or 3 live classes a week, not daily";
 
@@ -26,7 +37,9 @@ export const BOLO_LINE =
   "Practice materials and the Bolo app: practise whenever you want, with a weekly teacher review.";
 
 /** Homepage headline and subline. */
-export const HEADLINE = "Speak confidently in interviews, meetings and presentations.";
+export const HEADLINE_LEAD = "Speak confidently in";
+export const HEADLINE_FOCUS = "interviews, meetings and presentations.";
+export const HEADLINE = `${HEADLINE_LEAD} ${HEADLINE_FOCUS}`;
 export const SUBLINE = "Live online classes in small batches, with the same teacher.";
 
 /** "unknown": the provider does not publish it — we say so rather than guess. */
@@ -35,12 +48,8 @@ export type Mark = "yes" | "no" | "part" | "unknown";
 export type CompareRow = {
   what: string;
   examples: string;
-  daily: Mark;
-  dailyNote: string;
   teacher: Mark;
   teacherNote: string;
-  language: Mark;
-  languageNote: string;
   /** Pay one month at a time — no prepaid year, auto-renewal or loan. */
   billing: Mark;
   billingNote: string;
@@ -66,13 +75,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "Learn With Smile",
     examples: "live batch of about 6 + Bolo practice library",
-    daily: "part",
-    dailyNote: "Bolo practice library whenever you want, with a weekly teacher review",
     teacher: "yes",
     teacherNote: "Yes, about 6 learners, same teacher",
-    language: "part",
-    languageNote:
-      "English; in Communication Fundamentals the teacher can explain in Hindi or Bengali",
     billing: "yes",
     billingNote: "Yes, no auto-debit, no loans, refund in writing",
     price: "From ₹1,499/month",
@@ -81,12 +85,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "Josh Skills",
     examples: "recorded course app, Josh Talks",
-    daily: "part",
-    dailyNote: "Recorded video lessons",
     teacher: "part",
     teacherNote: "Optional live group sessions",
-    language: "yes",
-    languageNote: "Explained in 7 Indian languages",
     billing: "unknown",
     billingNote: "Terms not stated on the page we checked",
     price: "From ₹58/month (their page)",
@@ -99,12 +99,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "EngVarta",
     examples: "1:1 audio practice calls",
-    daily: "part",
-    dailyNote: "Only the calls you buy",
     teacher: "yes",
     teacherNote: "Yes, 1:1 calls of about 15 minutes",
-    language: "part",
-    languageNote: "Guides for Hindi and Marathi speakers; calls in English",
     billing: "part",
     billingNote: "Prepaid session plans; trial plan refundable (developer reply)",
     price: "₹2,700 for 25 sessions",
@@ -117,12 +113,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "Cambly",
     examples: "1:1 video with native-speaker tutors",
-    daily: "part",
-    dailyNote: "Only the lessons you book",
     teacher: "yes",
     teacherNote: "Yes, 1:1, tutor of your choice",
-    language: "no",
-    languageNote: "English only",
     billing: "part",
     billingNote: "Plans auto-renew until you turn renewal off",
     price: "₹5,999–₹10,999/month for 15–30 min a day",
@@ -135,12 +127,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "Preply",
     examples: "1:1 tutor marketplace",
-    daily: "part",
-    dailyNote: "Only the lessons you book",
     teacher: "yes",
     teacherNote: "Yes, 1:1, tutor you choose",
-    language: "part",
-    languageNote: "Depends on the tutor",
     billing: "part",
     billingNote: "28-day plan that renews on your saved card; no lock-in",
     price: "₹250–₹4,000 per lesson",
@@ -153,12 +141,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "italki",
     examples: "1:1 tutor marketplace",
-    daily: "part",
-    dailyNote: "Only the lessons you book",
     teacher: "yes",
     teacherNote: "Yes, 1:1, tutor you choose",
-    language: "part",
-    languageNote: "Depends on the tutor",
     billing: "yes",
     billingNote: "Pay per lesson with credits; refunds as credits",
     price: "₹250–₹4,000 per lesson",
@@ -168,12 +152,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "British Council",
     examples: "live online group courses",
-    daily: "part",
-    dailyNote: "Self-study material alongside classes",
     teacher: "yes",
     teacherNote: "Yes, live group classes",
-    language: "no",
-    languageNote: "English only",
     billing: "part",
     billingNote: "Paid per module, upfront",
     price: "₹8,900–₹10,350 per 15–22.5 hours",
@@ -186,12 +166,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "Duolingo · ELSA Speak",
     examples: "AI practice apps",
-    daily: "yes",
-    dailyNote: "Yes",
     teacher: "no",
     teacherNote: "No live teacher",
-    language: "part",
-    languageNote: "Duolingo teaches English from Hindi",
     billing: "part",
     billingNote: "Free tier, or a subscription that auto-renews",
     price: "₹300–₹1,200/month",
@@ -207,12 +183,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "PlanetSpark",
     examples: "luxury 1:1 for children 4–13",
-    daily: "unknown",
-    dailyNote: "Not stated on the page we checked",
     teacher: "yes",
     teacherNote: "Yes, live 1:1 classes",
-    language: "unknown",
-    languageNote: "Not stated on the page we checked",
     billing: "part",
     billingNote: "Course packages; unused classes refundable on request (their reply)",
     price: "₹13,000–₹65,000 per course",
@@ -225,12 +197,8 @@ export const DIFFERENT_ROWS: CompareRow[] = [
   {
     what: "City classrooms and chains",
     examples: "local institutes, national chains",
-    daily: "no",
-    dailyNote: "Worksheets only",
     teacher: "part",
     teacherNote: "Yes, in rooms of 25–40",
-    language: "part",
-    languageNote: "Rarely",
     billing: "part",
     billingNote: "Often several months paid upfront",
     price: "₹2,000–₹10,000/month",

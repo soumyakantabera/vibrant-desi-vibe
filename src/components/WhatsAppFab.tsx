@@ -1,99 +1,99 @@
-import {
-  CHAT_CTA,
-  CHAT_MSG,
-  DEMO_CTA,
-  DEMO_MSG,
-  consultRequest,
-  waLink,
-  withPageTag,
-} from "@/lib/whatsapp";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
-import { usePageLabel } from "@/lib/use-page-label";
 import { BrandIcon } from "./BrandIcon";
 import { Icon } from "./Icon";
+import { CONSULT_SUBTITLE_SHORT, DEMO_CTA, chatHref, consultHref } from "@/lib/whatsapp";
+import { usePageLabel } from "@/lib/use-page-label";
 
-/**
- * Pages whose first screen already shows the course fee keep both WhatsApp
- * buttons in the phone bar. Everywhere else (articles, guides, city and state
- * pages, the level test) the bar shows the fee and one chat button, so the
- * price is on screen before anyone taps. Added 29 Nov 2026 after chats from
- * article readers who had not seen the fee became most of the volume.
- */
-function showsFeeFirst(pathname: string): boolean {
-  const p = pathname.replace(/\/+$/, "") || "/";
-  return p.startsWith("/course-") || p === "/free-consultation";
-}
-
-/** Phone bottom bar: each label stays on one line (type scales 10.5–12px with the
- * screen, so it fits down to 320px wide); taps are 44px tall (WCAG 2.5.5). */
-const BAR_BTN =
-  "min-h-11 justify-center gap-1 whitespace-nowrap px-1.5 text-[clamp(10.5px,3.2vw,12px)]";
-
-/** A page's own first button in the phone bar, in place of the generic chat. */
+/** A page's own chat message for the WhatsApp icon (kept for existing callers). */
 export type FabChat = { label: string; message: string; goal: string };
 
+/**
+ * Phone sticky bar (December 2026): **Book a consultation** filling most of
+ * the width with "Free · 30 min" as its second line, and a square green
+ * WhatsApp icon beside it. No bar on computers, no floating bubble.
+ *
+ * The bar slides away while a consultation button (data-consult-cta) is on
+ * screen, so the hero and the final call to action are never doubled, and
+ * while a form field has focus, so it never hides what someone is typing.
+ */
 export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabChat }) {
   const page = usePageLabel();
-  // Select the boolean, not the path, so the bar re-renders only when it flips.
-  const feeFirst = useRouterState({ select: (st) => !showsFeeFirst(st.location.pathname) });
-  // Chat asks a question; the consultation button uses the page's own message
-  // (it usually names the course or city) as a booking-link request.
-  const whatsapp = waLink(withPageTag(chat?.message ?? CHAT_MSG, page));
-  const consult = waLink(withPageTag(message ? consultRequest(message) : DEMO_MSG, page));
+  const [ctaInView, setCtaInView] = useState(true);
+  const [typing, setTyping] = useState(false);
+
+  useEffect(() => {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) seen.add(e.target);
+          else seen.delete(e.target);
+        }
+        setCtaInView(seen.size > 0);
+      },
+      { threshold: 0.35 },
+    );
+    const watch = () => {
+      io.disconnect();
+      seen.clear();
+      const ctas = document.querySelectorAll("[data-consult-cta]");
+      ctas.forEach((el) => io.observe(el));
+      if (!ctas.length) setCtaInView(false);
+    };
+    watch();
+    // Client-side navigation swaps the page: watch the new buttons.
+    const mo = new MutationObserver(() => window.requestAnimationFrame(watch));
+    const main = document.getElementById("main-content");
+    if (main) mo.observe(main, { childList: true });
+    const field = (t: EventTarget | null) =>
+      t instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+    const onIn = (e: FocusEvent) => field(e.target) && setTyping(true);
+    const onOut = (e: FocusEvent) => field(e.target) && setTyping(false);
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
+    };
+  }, []);
+
+  const hidden = ctaInView || typing;
   return (
-    <>
+    <div
+      className="sticky-cta sm:hidden fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-ink/10 bg-white/95 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-18px_rgba(20,33,61,0.45)] backdrop-blur"
+      data-cta-location="sticky"
+      data-hidden={hidden ? "true" : "false"}
+      aria-hidden={hidden ? "true" : undefined}
+      role="region"
+      aria-label="Book a consultation"
+    >
       <a
-        href={whatsapp}
+        href={consultHref(message, page)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={CHAT_CTA}
-        className="fixed bottom-5 right-5 z-50 hidden sm:block"
-        data-cta-location="fab"
+        tabIndex={hidden ? -1 : undefined}
+        className="btn btn-sun min-h-[52px] flex-1 flex-col gap-0 px-3 py-1.5 leading-tight"
+        data-cta-goal="consultation"
       >
-        {/* Speech-bubble tail sits at the corner of the 24×24 mark, so the
-            glyph has to sit inside the inscribed square or the tail clips
-            the round. ~70% of the disc keeps the whole logo in the circle. */}
-        <span className="relative flex items-center justify-center overflow-hidden rounded-full bg-white shadow-2xl animate-wa-bob h-16 w-16 md:h-[68px] md:w-[68px] ring-[3px] ring-[#25D366]/35">
-          <BrandIcon name="whatsapp" size={42} className="md:!h-[46px] md:!w-[46px]" />
+        <span className="inline-flex items-center gap-1.5 text-[15px] font-bold">
+          <Icon name="compass" size={16} /> {DEMO_CTA}
         </span>
+        <span className="text-[11.5px] font-semibold opacity-90">{CONSULT_SUBTITLE_SHORT}</span>
       </a>
-
-      <div
-        className="sm:hidden fixed bottom-3 inset-x-2 z-50 grid grid-cols-2 gap-1.5 rounded-2xl bg-white p-1.5 shadow-2xl ring-1 ring-ink/10"
-        data-cta-location="sticky"
-        aria-label="Contact Learn With Smile"
+      <a
+        href={chatHref(chat?.message, page)}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={hidden ? -1 : undefined}
+        aria-label="WhatsApp"
+        className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-2xl bg-[#25D366] shadow-[0_8px_22px_-12px_rgba(5,59,30,0.65)]"
+        data-cta-goal={chat?.goal ?? "whatsapp_chat"}
       >
-        <a
-          href={whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`btn btn-wa btn-sm ${BAR_BTN}`}
-          data-cta-goal={chat?.goal ?? "whatsapp_chat"}
-        >
-          <BrandIcon name="whatsapp" size={14} color="#053b1e" /> {chat?.label ?? CHAT_CTA}
-        </a>
-        {feeFirst && !chat ? (
-          <Link
-            to="/english-class-fees-india"
-            className={`btn btn-ink btn-sm ${BAR_BTN}`}
-            data-cta-goal="fees_from_bar"
-          >
-            <span>From ₹1,499/mo · Fees</span>
-            <Icon name="caret-right" size={12} />
-          </Link>
-        ) : (
-          <a
-            href={consult}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`btn btn-sun btn-sm ${BAR_BTN}`}
-            data-cta-goal="free_consultation"
-          >
-            <Icon name="compass" size={14} /> {DEMO_CTA}
-          </a>
-        )}
-      </div>
-    </>
+        <BrandIcon name="whatsapp" size={28} color="#053b1e" />
+      </a>
+    </div>
   );
 }

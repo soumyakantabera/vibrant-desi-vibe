@@ -40,6 +40,14 @@ export type CourseFacts = {
   timeline: string;
   /** Rough level checked before joining. */
   entry: string;
+  /** Lowest CEFR band the course takes, for the level bar on its page. */
+  minLevel: "A2" | "B1";
+  /** Typical stay in a few words, for blocks ("4–6 months"). */
+  stayShort: string;
+  /** Format in a few words, for blocks ("3 × 60 min a week"). */
+  formatShort: string;
+  /** One short line under the course title (the page's preview line). */
+  heroLine: string;
   /** One line: who it is for. */
   forWhom: string;
   /** One line: who it is not for. */
@@ -60,6 +68,10 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     timeline:
       "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
     entry: "around A2: you make simple sentences, slowly, with long pauses",
+    minLevel: "A2",
+    stayShort: "4–6 months",
+    formatShort: "3 × 60 min a week",
+    heroLine: "You understand English. Now say it.",
     forWhom: "People who understand English but freeze when they have to speak it.",
     notFor:
       "People who cannot yet make simple sentences in English, school students, and anyone who wants a daily class.",
@@ -77,6 +89,10 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     timeline:
       "Most learners need 8–12 months to move from B1 to upper intermediate. The course is continuous, so you stay as long as you need.",
     entry: "around B1: you talk about familiar topics, with errors",
+    minLevel: "B1",
+    stayShort: "8–12 months",
+    formatShort: "2 × 90 min a week",
+    heroLine: "English that sounds finished at work.",
     forWhom:
       "Working adults and postgraduates who get by in English but make errors that hold them back in emails, meetings and interviews.",
     notFor: "Learners below B1 (start with Communication Fundamentals) and IELTS coaching.",
@@ -93,6 +109,10 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     stay: "3–6 months",
     timeline: "Most learners notice a real difference in 3–6 months of regular attendance.",
     entry: "around B1+ to B2: your grammar is mostly fine, but you freeze in real time",
+    minLevel: "B1",
+    stayShort: "3–6 months",
+    formatShort: "2 × 90 min a week",
+    heroLine: "Your English is fine. Make it work under pressure.",
     forWhom:
       "Job seekers, professionals on client calls and founders whose grammar is fine but who freeze, ramble or go silent under pressure.",
     notFor:
@@ -111,6 +131,10 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     stay: "1 month, before your interview or admission round",
     timeline: "One month, timed to end just before your interview or admission round.",
     entry: "around B1+, with an interview or admission date",
+    minLevel: "B1",
+    stayShort: "4 weeks",
+    formatShort: "13 classes in 4 weeks",
+    heroLine: "Walk into the panel having already done it.",
     forWhom:
       "MBA and higher-studies aspirants, and candidates with a job interview date in the next few weeks.",
     notFor: "Anyone without an interview or admission date, or below B1+.",

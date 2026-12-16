@@ -1,41 +1,20 @@
-import { DemoButton } from "@/components/DemoButton";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { Deferred } from "@/components/Deferred";
 import { FaqSection } from "@/components/FaqSection";
-import {
-  SectionHeader,
-  WaButton,
-  MottoBand,
-  GuidesStrip,
-  CoverageStrip,
-} from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
-import { BrandIcon } from "@/components/BrandIcon";
-import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
 import { SmartImage } from "@/components/SmartImage";
-import { Reveal } from "@/components/Reveal";
-import { PaymentTrust } from "@/components/PaymentTrust";
-import { CourseLadder } from "@/components/CourseVisuals";
-import { BoloSection } from "@/components/bolo/BoloSections";
-import { WhyDifferent } from "@/components/WhyDifferent";
-import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
+import { ConsultCta } from "@/components/ConsultCta";
+import { ProofVideo } from "@/components/ProofVideo";
+import { GoogleProof } from "@/components/package/MarketSections";
 import { IMG, imageSources } from "@/lib/images";
-import { RATING, RATING_DISPLAY, pageHead, PAGES } from "@/lib/seo";
-import { COURSES } from "@/lib/courses";
-import {
-  waLink,
-  withPageTag,
-  DEMO_CTA,
-  DEMO_MSG,
-  CHAT_CTA,
-  CHAT_MSG,
-  WHATSAPP_DISPLAY,
-  TEACHER_PROMISE,
-} from "@/lib/whatsapp";
-import { feeHeadline } from "@/lib/fees";
-import { ConsultStrip, PackageStrip, PricingGrid } from "@/components/package/PackageSections";
-import { GoogleProof, MarketGap } from "@/components/package/MarketSections";
+import { pageHead, PAGES } from "@/lib/seo";
+import { RATING } from "@/lib/rating";
+import { DEMO_MSG } from "@/lib/whatsapp";
+import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE } from "@/lib/positioning";
+import { LINEUP, LINEUP_ORDER, FROM_FEE, DEMO_FEE, type CourseFacts } from "@/lib/fees";
+import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
+import { PROOF_MEDIA } from "@/lib/proof-media";
 
 const heroSources = imageSources(IMG.heroClass);
 
@@ -47,16 +26,9 @@ export const Route = createFileRoute("/")({
       ...head,
       links: [
         ...head.links,
-        // The hero photo is the largest thing in the first screen, so start it
-        // downloading from the HTML rather than waiting for the bundle to
-        // render the <img> that asks for it.
-        //
-        // Preloads the AVIF, with `type`, because that is what <picture> in
-        // SmartImage will actually choose — preloading the JPEG would fetch
-        // 141 kB the page then never displays. A browser without AVIF support
-        // ignores a preload whose `type` it cannot decode and loads the WebP or
-        // JPEG through the normal path, so the fallback is a missed
-        // optimisation rather than a double download.
+        // The hero photo is the largest thing in the first screen: preload the
+        // AVIF that <picture> in SmartImage will choose. A browser without
+        // AVIF ignores a typed preload and loads the fallback normally.
         ...(heroSources.avif
           ? [
               {
@@ -73,481 +45,647 @@ export const Route = createFileRoute("/")({
   },
 });
 
+/*
+ * The homepage, top to bottom on a phone (wording cleanup, December 2026).
+ * Each block answers the visitor's next question: who is this for, what do I
+ * get, how does it work, can I trust it, what does it cost, what do I do now.
+ *
+ *  1 Hero            2 Who it is for     3 Choose your course
+ *  4 How it works    5 Inside a class    6 Our values
+ *  7 Proof           8 Teachers          9 What's included
+ * 10 FAQ            11 Final call to action (ConsultOffer, from Layout)
+ *
+ * Blocks with real media (teacher video, class clip, learner stories) read
+ * src/lib/proof-media.ts and are left out while their slot is empty.
+ */
 function Home() {
   return (
-    <Layout
-      waMessage="Hi, I'd like a free consultation for spoken English. Please send the booking link."
-      footerImage={IMG.graduation}
-    >
-      {/* HERO */}
-      <section className="hero-teal relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {/* The one image that is part of the first screen — fetched at high
-              priority; everything else on the page loads lazily. */}
-          <SmartImage
-            src={IMG.heroClass}
-            alt="Indian students in a live online class"
-            fill
-            priority
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 hero-veil" />
-        </div>
-        {/*
-          Three grid items in reading order: headline, the rest of the copy,
-          then the pricing card. Phones show them in that order (card below
-          the copy, as before); on desktop the copy shares the left column and
-          the card sits a little below the top of the right one, so it is
-          centred on the right of the first screen.
-        */}
-        <div className="container-x grid grid-cols-1 items-start pt-10 pb-10 md:pt-12 md:pb-12 lg:grid-cols-[1.3fr_1fr] lg:gap-x-10 lg:pt-14 lg:pb-14">
-          <div className="hero-bob min-w-0 text-cream lg:col-start-1 lg:row-start-1">
-            <span className="eyebrow eyebrow-white hero-eyebrow">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-sage opacity-75 animate-ping" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
-              </span>{" "}
-              <span>
-                Live online<span className="hidden sm:inline"> spoken English classes</span> · about
-                6 a batch · 7 years
-              </span>
-            </span>
-            <h1 className="mt-3 font-extrabold text-cream">
-              Speak Better English.
-              <br />
-              <span className="text-sunshine">Live Twice a Week.</span>
-              <br />
-              Practise Every Day.
-            </h1>
-          </div>
-          <div className="hero-bob min-w-0 text-cream lg:col-start-1 lg:row-start-2">
-            <p className="mt-3 max-w-xl text-base text-white md:text-lg">
-              Real teachers. Small batches. The complete package from{" "}
-              <strong className="text-sunshine">₹1,499/mo</strong>, inclusive of taxes. For
-              everyone: adults, professionals and graduates.
-            </p>
-            <div
-              className="mt-5 flex flex-col sm:flex-row flex-wrap gap-3"
-              data-cta-location="hero"
-            >
-              <WaButton
-                message={CHAT_MSG}
-                size="lg"
-                className="w-full sm:w-auto justify-center"
-                goal="whatsapp_chat"
-              >
-                {CHAT_CTA}
-              </WaButton>
-              <WaButton
-                message={DEMO_MSG}
-                variant="sun"
-                size="lg"
-                className="w-full sm:w-auto justify-center"
-                goal="free_consultation"
-              >
-                {DEMO_CTA}
-              </WaButton>
-            </div>
-            <p className="mt-3 text-sm font-semibold text-sunshine">{TEACHER_PROMISE}</p>
-            <div className="mt-4">
-              <DemoButton className="w-full sm:w-auto justify-center" />
-              <p className="mt-2 text-sm text-white/95">
-                Want to see a class first? One live class, adjusted in your fee if you join within
-                48 hours.{" "}
-                <Link to="/course-demo-session" className="font-semibold text-sunshine underline">
-                  How the Demo Class works
-                </Link>
-              </p>
-            </div>
-            <PaymentTrust tone="dark" className="mt-4" />
-            <p className="mt-3 min-h-[2.5rem] text-sm font-semibold text-white/95 sm:min-h-0">
-              WhatsApp{" "}
-              <a
-                href={waLink(withPageTag(CHAT_MSG, "Home"))}
-                className="underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {WHATSAPP_DISPLAY}
-              </a>{" "}
-              · replies 10am–midnight IST, every day
-            </p>
-            <div
-              data-swipe=""
-              tabIndex={0}
-              role="region"
-              aria-label="Key facts (scrolls sideways)"
-              className="mt-5 -mx-4 sm:mx-0 px-4 sm:px-0 flex sm:flex-wrap flex-nowrap overflow-x-auto sm:overflow-visible snap-x gap-2 sm:gap-3 text-sm text-white/95 no-scrollbar"
-            >
-              {[
-                "7 years · about 6 a batch · pan-India & now worldwide",
-                "From ₹1,499/month, inclusive of taxes",
-                "500+ Learners",
-                "Bolo app: daily practice + weekly teacher review",
-              ].map((s) => (
-                <span
-                  key={s}
-                  className="snap-start shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20 whitespace-nowrap"
-                >
-                  <Icon name="check" size={14} className="text-sage" />
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="mt-7 w-full min-w-0 flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-12 lg:block lg:self-start">
-            <div className="relative w-full max-w-[28rem] lg:max-w-none">
-              <SnapshotCard
-                eyebrow="Complete package from"
-                headline={feeHeadline("₹1,499/month")}
-                subnote="Billed monthly · inclusive of taxes · no auto-debit"
-                rows={[
-                  {
-                    tone: "brand",
-                    icon: SnapIcons.cap,
-                    big: "About 6 students",
-                    small: "in each live class, 90 min",
-                  },
-                  {
-                    tone: "indigo",
-                    icon: SnapIcons.calendar,
-                    big: "Daily",
-                    small: "Practice in the Bolo app, with a streak",
-                  },
-                  {
-                    tone: "violet",
-                    icon: SnapIcons.people,
-                    big: "Weekly",
-                    small: "Teacher review of your reading & speaking",
-                  },
-                ]}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <PackageStrip />
-
-      <CoverageStrip />
-
+    <Layout waMessage={DEMO_MSG} footerImage={IMG.graduation}>
+      <Hero />
+      <WhoFor />
       <Deferred id="home-courses">
-        {/* COURSES + FEES — one section: each course once, with its fee */}
-        <section id="pricing" className="section bg-cream scroll-mt-20" data-cta-location="pricing">
-          <div className="container-x">
-            <SectionHeader
-              eyebrow="What we teach · from ₹1,499/month"
-              title="Choose the Goal You Need Now"
-              subtitle="Three live courses for adults 15+, about 6 learners a batch, billed one month at a time — inclusive of taxes, plus the 1-month GDPI & interview course. Basic Spoken English is also taught Hindi to English and Bengali to English."
-            />
-            <PricingGrid />
-            {/* Golden course: the 1-month GDPI intensive, kept apart from the
-                monthly rooms above (own data in src/lib/gdpi.ts). */}
-            <div className="mt-10 md:mt-14" id="golden-course">
-              <GdpiGoldenCard goal="gdpi_golden_home" />
-            </div>
-            <ConsultStrip />
-            <div className="mt-6 text-center">
-              <DemoButton />
-              <p className="mt-2 text-sm text-ink/80">
-                See the teaching before you pay for a month: one live class, adjusted in your fee if
-                you join within 48 hours.{" "}
-                <Link to="/course-demo-session" className="font-semibold text-brand-deep underline">
-                  How it works
-                </Link>
-              </p>
-            </div>
-            <div className="mt-7 text-center">
-              <p className="text-sm text-ink/75">All prices are in INR and inclusive of taxes.</p>
-              <PaymentTrust tone="light" align="center" className="mt-5" />
-            </div>
-          </div>
-        </section>
-
-        <CourseLadder />
+        <Courses />
+        <HowItWorks />
       </Deferred>
-      <Deferred id="home-bolo">
-        {/* THE BOLO APP — practice, video lessons, weekly review */}
-        <BoloSection />
+      <Deferred id="home-class">
+        <InsideClass />
+        <Values />
       </Deferred>
-
-      <Deferred id="home-different">
-        {/* WHY WE'RE DIFFERENT — live class + app reel + all-in-one from ₹1,499 */}
-        {/* The scored matrix in MarketGap below is the homepage comparison. */}
-        <WhyDifferent table={false} />
-
-        <GuidesStrip />
-      </Deferred>
-
-      <Deferred id="home-how">
-        {/* HOW IT WORKS */}
-        <section className="hero-teal relative section overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <SmartImage src={IMG.liveClass} alt="Live online class in India" fill sizes="100vw" />
-            <div className="absolute inset-0 band-veil" />
-          </div>
-          <div className="container-x relative">
-            <SectionHeader
-              eyebrowTone="white"
-              eyebrow="The Process"
-              title={<span className="text-cream">How Live Classes Work</span>}
-              invert
-              subtitle={
-                <span className="text-white/90">
-                  One named teacher. Up to 2 classes a week. Every session live — never a recording
-                  as the class. Batches of about 6 learners mean you still get the mic.
-                </span>
-              }
-            />
-            <Reveal stagger className="grid md:grid-cols-2 gap-5 mb-12">
-              <GlassCard
-                icon="users"
-                title="Small Live Batches"
-                pricing="About 6 learners · From ₹1,499/mo, inclusive of taxes"
-              >
-                Scheduled English cohorts usually have around 6 learners. You practise with
-                classmates, speak in every class and receive corrections during the lesson.
-              </GlassCard>
-              <GlassCard icon="user" title="Direct Teacher Support" pricing="When Genuinely Needed">
-                Questions are answered during class. Outside class, a learner can contact the
-                teacher directly when genuine help is needed; this is not a scheduled 1:1 feedback
-                session.
-              </GlassCard>
-            </Reveal>
-            <Reveal stagger className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                {
-                  n: 1,
-                  lbl: "Choose Course",
-                  sub: "4 programmes · from ₹1,499/mo, inclusive of taxes",
-                  c: "sunshine",
-                },
-                { n: 2, lbl: "Share Your Goal", sub: "We match you in 1 message", c: "coral" },
-                { n: 3, lbl: "WhatsApp Us", sub: "Replies 10am–midnight IST every day", c: "wa" },
-                { n: 4, lbl: "Join a Class", sub: "About 6 per batch", c: "sage" },
-              ].map((s) => (
-                <div key={s.n} className="text-center">
-                  <div
-                    className={`mx-auto h-12 w-12 rounded-full flex items-center justify-center font-display font-extrabold text-lg ${
-                      s.c === "wa"
-                        ? "bg-wa text-ink"
-                        : s.c === "sunshine"
-                          ? "bg-sunshine text-ink"
-                          : s.c === "coral"
-                            ? "bg-coral text-ink"
-                            : "bg-sage text-ink"
-                    }`}
-                  >
-                    {s.n}
-                  </div>
-                  <div className="text-cream font-display font-bold mt-3">{s.lbl}</div>
-                  <div className="text-white/85 text-xs mt-1">{s.sub}</div>
-                </div>
-              ))}
-            </Reveal>
-            <div className="text-center mt-10">
-              <WaButton
-                message="Hi, I'd like a free consultation for spoken English. Please send the booking link."
-                variant="sun"
-                size="lg"
-              >
-                {DEMO_CTA}
-              </WaButton>
-            </div>
-          </div>
-        </section>
-
-        <MottoBand>
-          "Speak Better English. <em className="text-sunshine">Build Future Together.</em>"
-        </MottoBand>
-      </Deferred>
-
-      <Deferred id="home-market">
-        {/* GOOGLE RATING + PROOF */}
+      <Deferred id="home-proof">
+        <Stories />
         <GoogleProof />
-
-        {/* MARKET */}
-        <MarketGap />
+        <Teachers />
       </Deferred>
-
       <Deferred id="home-end">
-        {/* START TODAY */}
-        <section className="section bg-gradient-to-b from-cream to-brand-soft/40">
-          <div className="container-x">
-            <SectionHeader eyebrow="Enroll Today" title="Two Ways to Begin" />
-
-            <Reveal stagger className="grid md:grid-cols-2 gap-6">
-              <div className="rounded-3xl p-8 md:p-10 bg-brand-deep text-cream relative overflow-hidden">
-                <div className="absolute -top-10 -right-10 w-40 h-40 bg-wa/20 rounded-full blur-3xl" />
-                <div className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-white mb-4 shadow-md overflow-hidden">
-                  <BrandIcon name="whatsapp" size={36} />
-                </div>
-                <h3 className="text-cream text-2xl font-display font-extrabold mb-3">
-                  Chat on WhatsApp
-                </h3>
-                <p className="text-white/95 leading-relaxed mb-6">
-                  Tell us your goal in one message. We reply 10am–midnight IST every day and help
-                  you pick a course.
-                </p>
-                <WaButton message={CHAT_MSG} size="lg">
-                  {CHAT_CTA}
-                </WaButton>
-                <p className="text-xs text-white/80 mt-4">
-                  Message anytime · Replies 10am–midnight IST every day · Phone is a fallback
-                </p>
-              </div>
-              <a
-                href={waLink(withPageTag(DEMO_MSG, "home"))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative rounded-3xl overflow-hidden min-h-[320px] flex items-end group"
-                data-cta-goal="free_consultation"
-              >
-                <SmartImage
-                  src={IMG.womanLaptop}
-                  alt="Indian woman booking a class"
-                  fill
-                  imgClassName="transition duration-500 group-hover:scale-105"
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/70 to-ink/20" />
-                <div className="relative p-7 text-cream">
-                  <h3 className="text-cream text-2xl font-display font-extrabold mb-2 flex items-center gap-2">
-                    <Icon name="compass" size={22} /> {DEMO_CTA}
-                  </h3>
-                  <p className="text-cream/95 mb-4">
-                    Ready when you are. Message us your goal — we reply 10am–midnight IST every day
-                    with the course and fee that actually fit.
-                  </p>
-                  <span className="btn btn-sun btn-sm">
-                    <Icon name="compass" size={14} /> {DEMO_CTA}{" "}
-                    <Icon name="arrow-right" size={14} />
-                  </span>
-                </div>
-              </a>
-            </Reveal>
-            <PaymentTrust tone="light" align="center" className="mt-8" />
-          </div>
-        </section>
-
+        <Included />
         <FaqSection
           faqs={PAGES["/"].faqs ?? []}
-          eyebrow="Common Questions"
-          title="Your Questions, Answered Plainly"
-          subtitle="Fees, batch sizes, timelines and whether this actually works — answered plainly."
-          waMessage="Hi, I'd like a free consultation for spoken English. Please send the booking link."
+          eyebrow="Before you book"
+          title="Six questions people ask first"
+          subtitle={null}
+          waMessage={DEMO_MSG}
         />
-
-        {/* GOOGLE MAPS — KOLKATA OUTLET (compact) */}
-        <section className="py-12 pb-24 sm:pb-12 bg-white">
-          <div className="container-x max-w-4xl">
-            <div className="rounded-2xl overflow-hidden border border-border shadow-md bg-white grid md:grid-cols-[1fr_1.1fr]">
-              <div className="relative h-56 md:h-auto min-h-[220px] bg-brand-soft">
-                <iframe
-                  title="Learn With Smile — registered office, Kolkata"
-                  src="https://www.google.com/maps?q=75%2F2%2F4+Raja+Ram+Mohan+Roy+Road+Kolkata+700008&output=embed"
-                  className="absolute inset-0 w-full h-full"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
-              <div className="p-5 md:p-6 flex flex-col justify-center">
-                <span className="eyebrow eyebrow-indigo w-fit">
-                  <Icon name="globe" size={12} /> Live online across India · Office in Kolkata
-                </span>
-                <div className="font-display font-extrabold text-ink text-base mt-2 flex items-center gap-2">
-                  LEARN WITH SMILE
-                </div>
-                <p className="text-ink/85 text-sm mt-1">
-                  75/2/4, Raja Ram Mohan Roy Road, Kolkata — 700008
-                  <br />
-                  <span className="text-sunshine font-bold">
-                    {RATING_DISPLAY} ({RATING.count} {RATING.source} reviews)
-                  </span>{" "}
-                  · Registered office
-                </p>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  <a
-                    href="https://www.google.com/maps/dir/?api=1&destination=75%2F2%2F4+Raja+Ram+Mohan+Roy+Road+Kolkata+700008+India"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary btn-sm"
-                  >
-                    <Icon name="target" size={14} /> Directions
-                  </a>
-                  <a
-                    href={RATING.readUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-sun btn-sm"
-                  >
-                    <Icon name="star" size={14} /> Read our Google reviews
-                  </a>
-                  <a
-                    href={RATING.writeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline btn-sm"
-                  >
-                    Write a review
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </Deferred>
     </Layout>
   );
 }
 
-function GlassCard({
-  icon,
-  title,
-  pricing,
-  children,
-}: {
-  icon: IconName;
-  title: string;
-  pricing: React.ReactNode;
-  children: React.ReactNode;
-}) {
+/* 1 ─ Hero ─────────────────────────────────────────────────────────────── */
+
+function Hero() {
+  const video = PROOF_MEDIA.teacherVideo;
   return (
-    <div className="rounded-2xl p-6 bg-white/10 sm:backdrop-blur border border-cream/20">
-      <div className="h-12 w-12 rounded-xl bg-cream/15 text-sunshine flex items-center justify-center mb-3">
-        <Icon name={icon} size={24} />
+    <section className="hero-teal relative overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <SmartImage
+          src={IMG.heroClass}
+          alt="Learners in a live online class"
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 hero-veil" />
       </div>
-      <h3 className="text-cream text-xl font-display font-bold mb-2">{title}</h3>
-      <p className="text-white/95 text-[15px] leading-relaxed">{children}</p>
-      <p className="text-sunshine font-display font-bold mt-3">{pricing}</p>
-    </div>
+      <div
+        className={`container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-12 md:pb-14 ${
+          video ? "lg:grid-cols-[1.15fr_1fr] lg:gap-12" : ""
+        }`}
+      >
+        <div className="min-w-0 max-w-3xl text-cream">
+          <span className="eyebrow eyebrow-white hero-eyebrow">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-sage opacity-75 animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
+            </span>{" "}
+            Live online · about 6 a batch
+          </span>
+          <h1 className="mt-3 font-extrabold text-cream">
+            {HEADLINE_LEAD} <span className="text-sunshine">{HEADLINE_FOCUS}</span>
+          </h1>
+          <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
+          <div className="mt-6" data-cta-location="hero">
+            <ConsultCta tone="dark" />
+          </div>
+          <a
+            href={RATING.readUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/15"
+          >
+            <span className="flex text-sunshine" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Icon key={i} name="star" size={14} variant="fill" />
+              ))}
+            </span>
+            {`${RATING.value} from ${RATING.count} ${RATING.source} reviews`}
+          </a>
+        </div>
+        {video && <ProofVideo video={video} className="w-full" />}
+      </div>
+    </section>
   );
 }
 
-/* ---------- Hand-drawn pricing-card icons (consistent set) ----------
-   24x24 viewBox, currentColor strokes, stroke-width 1.75, rounded caps.
-   Built from scratch — no icon library used here. */
+/* 2 ─ Who it is for ───────────────────────────────────────────────────── */
 
-function IconFrame({ children, size = 24 }: { children: React.ReactNode; size?: number }) {
+const AUDIENCE: { icon: IconName; who: string; when: string; cls: string; ico: string }[] = [
+  {
+    icon: "school",
+    who: "Placement students",
+    when: "Group discussions and HR rounds",
+    cls: "bg-brand-soft",
+    ico: "text-brand",
+  },
+  {
+    icon: "target",
+    who: "Job seekers",
+    when: "Interviews in English",
+    cls: "bg-amber-soft",
+    ico: "text-[#B87700]",
+  },
+  {
+    icon: "messages",
+    who: "Working professionals",
+    when: "Meetings, calls and presentations",
+    cls: "bg-slate-soft",
+    ico: "text-indigo-pop",
+  },
+  {
+    icon: "rocket",
+    who: "Self-employed people",
+    when: "Clients, pitches and negotiations",
+    cls: "bg-terra-soft",
+    ico: "text-coral",
+  },
+];
+
+const NOT_FOR = ["Not a beginner course", "Not daily classes", "Not outside India"];
+
+function WhoFor() {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
+    <section className="bg-white py-12 md:py-16" aria-labelledby="who-for">
+      <div className="container-x">
+        <h2 id="who-for" className="section-title max-w-2xl">
+          Who it is for
+        </h2>
+        <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {AUDIENCE.map((a) => (
+            <li key={a.who} className={`relative overflow-hidden rounded-2xl p-4 md:p-5 ${a.cls}`}>
+              <Icon
+                name={a.icon}
+                size={56}
+                className={`pointer-events-none absolute -right-4 -bottom-4 opacity-[0.12] ${a.ico}`}
+              />
+              <Icon name={a.icon} size={22} className={a.ico} />
+              <strong className="mt-3 block font-display text-[15px] font-extrabold leading-tight text-ink md:text-lg">
+                {a.who}
+              </strong>
+              <span className="mt-1 block text-[13px] leading-snug text-ink/75 md:text-sm">
+                {a.when}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="What it is not">
+          {NOT_FOR.map((n) => (
+            <li
+              key={n}
+              className="inline-flex items-center gap-1.5 rounded-full border border-coral/35 bg-white px-3 py-1.5 text-[13px] font-bold text-[#A2402C]"
+            >
+              <Icon name="ban" size={14} /> {n}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
-// Small Batch — three figures clustered together
+/* 3 ─ Choose your course ──────────────────────────────────────────────── */
 
-// Workplace English — one speaker presenting an idea clearly
+/** Desktop: each card a step higher than the last, so the row reads as a ladder. */
+const RISE = ["lg:mt-24", "lg:mt-16", "lg:mt-8", "lg:mt-0"];
 
-// Small check used in feature lists
+function feeParts(c: CourseFacts): { big: string; small: string } {
+  return c.perWeek === null
+    ? { big: c.display, small: "once, all-inclusive" }
+    : { big: c.display, small: "a month, all-inclusive" };
+}
+
+function Courses() {
+  return (
+    <section id="pricing" className="section scroll-mt-20 bg-paper" data-cta-location="pricing">
+      <div className="container-x">
+        <span className="eyebrow">Four courses, one ladder</span>
+        <h2 className="section-title mt-3 max-w-2xl">Choose your course</h2>
+        <p className="mt-2 text-sm font-semibold text-ink/70 md:text-base">
+          Start where your level is. Move up when you are ready.
+        </p>
+        <ol id="all-courses" className="mt-8 grid gap-4 lg:grid-cols-4 lg:gap-5">
+          {LINEUP_ORDER.map((slug, i) => {
+            const c = LINEUP[slug];
+            const golden = slug === "gdpi-preparation";
+            const fee = feeParts(c);
+            return (
+              <li key={slug} className={`relative ${RISE[i]}`}>
+                <Link
+                  to={c.path}
+                  className={`group flex h-full flex-col rounded-2xl border-2 p-5 transition hover:-translate-y-0.5 hover:shadow-lg ${
+                    golden
+                      ? "border-sunshine bg-amber-soft"
+                      : "border-transparent bg-white shadow-sm"
+                  }`}
+                  {...(golden ? { "data-golden-course": "" } : {})}
+                >
+                  <span className="flex items-center justify-between gap-2">
+                    <span
+                      className={`grid h-9 w-9 place-items-center rounded-full font-display text-base font-extrabold ${
+                        golden ? "bg-sunshine text-ink" : "bg-brand text-white"
+                      }`}
+                    >
+                      <span className="sr-only">Step </span>
+                      {i + 1}
+                    </span>
+                    {golden ? (
+                      <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-sunshine">
+                        Golden course
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-deep">
+                        {`From ${c.minLevel}`}
+                      </span>
+                    )}
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-extrabold leading-snug text-ink">
+                    {c.name}
+                  </h3>
+                  <p className="mt-1 text-[15px] font-semibold leading-snug text-brand-deep">
+                    {c.heroLine}
+                  </p>
+                  <p className="mt-3 mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/75">
+                    <Icon name="calendar" size={15} /> {c.formatShort}
+                  </p>
+                  <span className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-2 border-t border-ink/10 pt-4">
+                    <span>
+                      <strong className="block font-display text-2xl font-extrabold leading-none text-ink">
+                        {fee.big}
+                      </strong>
+                      <span className="whitespace-nowrap text-xs font-semibold text-ink/65">
+                        {fee.small}
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-bold text-brand-deep group-hover:underline">
+                      See course <Icon name="arrow-right" size={15} />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink/70">
+          <span className="inline-flex items-center gap-1.5">
+            <Icon name="rupee" size={15} /> Fees in rupees, taxes included
+          </span>
+          <Link
+            to="/english-class-fees-india"
+            className="inline-flex min-h-[48px] items-center font-semibold text-brand-deep underline underline-offset-4"
+          >
+            Compare all fees
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* 4 ─ How it works ───────────────────────────────────────────────────── */
+
+const STEPS: { icon: IconName; title: string; sub: string; to?: string }[] = [
+  {
+    icon: "clipboard",
+    title: "1-minute self-check",
+    sub: "See your likely level on your phone",
+    to: "/english-speaking-level-test",
+  },
+  {
+    icon: "headset",
+    title: "Consultation or voice note",
+    sub: "30 minutes live with a teacher, or a 2-minute voice note answered within 24 hours",
+  },
+  {
+    icon: "users",
+    title: "Join your batch",
+    sub: "Your course, batch and fee come to you in writing on WhatsApp",
+  },
+];
+
+function HowItWorks() {
+  return (
+    <section className="bg-white py-12 md:py-16" aria-labelledby="how">
+      <div className="container-x">
+        <h2 id="how" className="section-title">
+          How it works
+        </h2>
+        <ol className="mt-7 grid gap-3 md:grid-cols-3 md:gap-5">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="flex gap-4 rounded-2xl bg-paper p-4 md:flex-col md:p-6">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-deep font-display text-xl font-extrabold text-[#FFD479]">
+                {i + 1}
+              </span>
+              <span className="min-w-0">
+                <strong className="flex items-center gap-2 font-display text-lg font-extrabold text-ink">
+                  <Icon name={s.icon} size={18} className="shrink-0 text-brand" /> {s.title}
+                </strong>
+                <span className="mt-1 block text-sm leading-snug text-ink/75">{s.sub}</span>
+                {s.to && (
+                  <Link
+                    to={s.to}
+                    className="inline-flex min-h-[48px] items-center gap-1 text-sm font-bold text-brand-deep underline underline-offset-4"
+                  >
+                    Check your level <Icon name="arrow-right" size={14} />
+                  </Link>
+                )}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* 5 ─ Inside a class ─────────────────────────────────────────────────── */
+
+const CLASS_LINES = [
+  { big: "Many times", small: "you speak in every class, not once at the end" },
+  { big: "About 6", small: "learners, so the teacher hears each of you" },
+  { big: "Topics return", small: "in later classes, so you keep what you learn" },
+];
+
+function InsideClass() {
+  const clip = PROOF_MEDIA.classClip;
+  return (
+    <section id="inside-a-class" className="scroll-mt-24 bg-ink py-12 text-white md:py-16">
+      <div
+        className={`container-x grid gap-8 ${clip ? "lg:grid-cols-[1fr_1.1fr] lg:items-center" : ""}`}
+      >
+        <div>
+          <span className="eyebrow eyebrow-white">Inside a class</span>
+          <h2 className="section-title mt-3 text-white">You talk. The teacher listens.</h2>
+          <ul
+            className={`mt-7 grid gap-px overflow-hidden rounded-2xl bg-white/15 ${clip ? "" : "md:grid-cols-3"}`}
+          >
+            {CLASS_LINES.map((l) => (
+              <li key={l.big} className="bg-ink p-5 md:p-6">
+                <strong className="block font-display text-3xl font-extrabold leading-none text-sunshine md:text-4xl">
+                  {l.big}
+                </strong>
+                <span className="mt-2 block text-[15px] leading-snug text-white/85">{l.small}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {clip && <ProofVideo video={clip} />}
+      </div>
+    </section>
+  );
+}
+
+/* 6 ─ Our values ─────────────────────────────────────────────────────── */
+
+const VALUES: { title: string; means: string; proof: string; to: string }[] = [
+  {
+    title: "Same teacher, small batch",
+    means: "Someone who knows your English and tracks your progress.",
+    proof: "Meet the teachers",
+    to: "#teachers",
+  },
+  {
+    title: "You speak, not just listen",
+    means: "Every class is built around your speaking time.",
+    proof: "Inside a class",
+    to: "#inside-a-class",
+  },
+  {
+    title: "Honest from the first call",
+    means:
+      "A teacher hears you before you pay and tells you if a course is not right for you yet. No “fluent in 30 days”.",
+    proof: "The level check",
+    to: "/english-speaking-level-test",
+  },
+  {
+    title: "Respect for your time",
+    means:
+      "Built around a working week: 2 or 3 classes, online, and topics that come back so nothing is wasted.",
+    proof: "Class formats",
+    to: "#all-courses",
+  },
+  {
+    title: "Fair, all-inclusive fees",
+    means: "One monthly fee, taxes included. No loans, no auto-debit, no hidden costs.",
+    proof: "The fees page",
+    to: "/english-class-fees-india",
+  },
+];
+
+function Values() {
+  return (
+    <section className="section bg-white" aria-labelledby="values">
+      <div className="container-x grid gap-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-14">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <span className="eyebrow eyebrow-sun">Our values</span>
+          <h2 id="values" className="section-title mt-3">
+            Five promises you can check
+          </h2>
+        </div>
+        <ol className="divide-y divide-ink/10 border-y border-ink/10">
+          {VALUES.map((v, i) => (
+            <li
+              key={v.title}
+              className="grid grid-cols-[2.75rem_1fr] gap-x-3 py-5 md:grid-cols-[5.5rem_1fr]"
+            >
+              <span
+                className="whitespace-nowrap font-display text-3xl font-extrabold leading-none text-brand md:text-5xl"
+                aria-hidden="true"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>
+                <strong className="block font-display text-lg font-extrabold text-ink md:text-xl">
+                  {v.title}
+                </strong>
+                <span className="mt-1 block text-[15px] leading-relaxed text-ink/75">
+                  {v.means}
+                </span>
+                <a
+                  href={v.to}
+                  className="inline-flex min-h-[48px] items-center gap-1 text-sm font-bold text-brand-deep underline underline-offset-4"
+                >
+                  <Icon name="check" size={14} /> {v.proof}
+                </a>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* 7 ─ Proof: learner stories (only when real ones exist) ─────────────── */
+
+function Stories() {
+  const stories = PROOF_MEDIA.stories.filter((s) => s.permission);
+  if (stories.length === 0) return null;
+  return (
+    <section className="section bg-brand-soft" aria-labelledby="stories">
+      <div className="container-x">
+        <span className="eyebrow">Learner stories</span>
+        <h2 id="stories" className="section-title mt-3">
+          Where they were stuck, and what changed
+        </h2>
+        <ul className="mt-7 grid gap-4 md:grid-cols-2">
+          {stories.map((s) => (
+            <li key={s.name} className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
+              <span className="flex items-center gap-3">
+                {s.photo && (
+                  <img
+                    src={s.photo}
+                    alt=""
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    className="h-12 w-12 rounded-full object-cover"
+                  />
+                )}
+                <span>
+                  <strong className="block font-display font-extrabold text-ink">{s.name}</strong>
+                  <span className="text-sm text-ink/70">{s.role}</span>
+                </span>
+              </span>
+              <dl className="mt-4 grid gap-2 text-[15px]">
+                <div className="rounded-xl bg-terra-soft px-3 py-2">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-[#A2402C]">
+                    Before
+                  </dt>
+                  <dd className="text-ink">{s.problem}</dd>
+                </div>
+                <div className="rounded-xl bg-brand-soft px-3 py-2">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-brand-deep">
+                    After
+                  </dt>
+                  <dd className="text-ink">{s.result}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* 8 ─ Teachers ───────────────────────────────────────────────────────── */
+
+const TEACHER_LINE: Record<string, string> = {
+  sunanda: "Lead educator · Intermediate English Communication",
+  janvi: "Interactive Speaking",
+  aryakanya: "Spoken English in small batches",
+  sneha: "Explains in Hindi or Bengali when you are stuck",
+};
+
+function Teachers() {
+  const founder = PROOF_MEDIA.founder;
+  return (
+    <section id="teachers" className="section scroll-mt-24 bg-white" aria-labelledby="teachers-h">
+      <div className="container-x">
+        <span className="eyebrow eyebrow-indigo">Teachers</span>
+        <h2 id="teachers-h" className="section-title mt-3">
+          The same teacher, all course long
+        </h2>
+        <ul
+          className={`mt-7 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 ${founder ? "lg:grid-cols-5" : ""}`}
+        >
+          {founder && (
+            <li>
+              <img
+                src={founder.photo}
+                alt={founder.name}
+                loading="lazy"
+                className="aspect-square w-full rounded-2xl object-cover"
+              />
+              <strong className="mt-3 block font-display font-extrabold text-ink">
+                {founder.name}
+              </strong>
+              <span className="block text-sm leading-snug text-ink/70">{founder.line}</span>
+            </li>
+          )}
+          {EDUCATOR_ORDER.map((id) => {
+            const e = EDUCATORS[id];
+            return (
+              <li key={id}>
+                <a href={educatorHref(e)} className="group block">
+                  <span className="block overflow-hidden rounded-2xl bg-paper">
+                    <SmartImage
+                      src={e.image}
+                      alt={e.name}
+                      ratio="1/1"
+                      sizes="(min-width: 1024px) 20vw, 45vw"
+                      imgClassName="transition duration-300 group-hover:scale-[1.03]"
+                    />
+                  </span>
+                  <strong className="mt-3 block font-display font-extrabold text-ink group-hover:underline">
+                    {e.name}
+                  </strong>
+                  <span className="block text-sm leading-snug text-ink/70">
+                    {TEACHER_LINE[id] ?? e.jobTitle}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* 9 ─ What's included ────────────────────────────────────────────────── */
+
+const INCLUDED: { icon: IconName; top: string; sub: string; to?: string }[] = [
+  { icon: "mic", top: "Live classes", sub: "2 or 3 a week, with the same teacher" },
+  { icon: "review", top: "Weekly teacher review", sub: "of your reading and speaking" },
+  {
+    icon: "book",
+    top: "Practice materials and the Bolo app",
+    sub: "whenever you want, between classes",
+  },
+  { icon: "shield", top: "Pay month by month", sub: "no auto-debit, no loan" },
+  {
+    icon: "play",
+    top: `${DEMO_FEE.display} Demo Class`,
+    sub: "adjusted in your fee if you join within 48 hours",
+    to: "/course-demo-session",
+  },
+];
+
+function Included() {
+  return (
+    <section className="section bg-paper" aria-labelledby="included">
+      <div className="container-x grid gap-4 lg:grid-cols-[1fr_1.6fr] lg:items-stretch lg:gap-5">
+        <div className="flex flex-col justify-between gap-5 rounded-3xl bg-brand-deep p-6 text-white md:p-8">
+          <div>
+            <span className="eyebrow eyebrow-white">What's included</span>
+            <h2 id="included" className="section-title mt-3 text-white">
+              What one monthly fee includes
+            </h2>
+          </div>
+          <p>
+            <span className="block text-sm font-semibold text-white/85">From</span>
+            <strong className="block font-display text-5xl font-extrabold leading-none">
+              {FROM_FEE.display}
+            </strong>
+            <span className="mt-1 block font-semibold text-[#FFD479]">
+              a month, all-inclusive, taxes included
+            </span>
+          </p>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {INCLUDED.map((it, n) => {
+            const body = (
+              <>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-deep">
+                  <Icon name={it.icon} size={19} />
+                </span>
+                <span className="min-w-0">
+                  <strong className="block font-display font-extrabold leading-snug text-ink">
+                    {it.top}
+                  </strong>
+                  <span className="block text-sm leading-snug text-ink/70">{it.sub}</span>
+                </span>
+              </>
+            );
+            return (
+              <li
+                key={it.top}
+                className={`rounded-2xl bg-white shadow-sm ${n === INCLUDED.length - 1 ? "sm:col-span-2" : ""}`}
+              >
+                {it.to ? (
+                  <Link
+                    to={it.to}
+                    className="flex h-full items-start gap-3 rounded-2xl p-4 hover:bg-brand-soft/40"
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <span className="flex h-full items-start gap-3 p-4">{body}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

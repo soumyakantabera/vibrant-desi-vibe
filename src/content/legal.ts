@@ -126,7 +126,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
         heading: "Cookies and browser storage",
         paragraphs: [
           "This website uses no analytics, advertising or tracking cookies, so it does not ask you to accept any. WhatsApp links on this site carry no tracking code — only a plain message that names the page you tapped from. If you arrive from an AI assistant such as ChatGPT or Copilot, that message also says so in plain words (for example “I found you through ChatGPT.”); you see it, and can edit it, before you send it.",
-          "It stores one small item in your browser: a note that you closed the cookie notice, so it does not show again. If you arrived from an AI assistant, or through an old course address of ours, it also keeps that assistant’s name or the old page’s name in this browser tab only (session storage, gone when you close the tab), so the WhatsApp message can say how you found us. Nothing is sent to us or anyone else until you send a WhatsApp message yourself. You can remove them by clearing this site’s data in your browser.",
+          "It keeps nothing in your browser after you leave. If you arrived from an AI assistant or a search engine, or through an old course address of ours, it keeps that source’s name in this browser tab only (session storage, gone when you close the tab), so the WhatsApp message can say how you found us. Nothing is sent to us or anyone else until you send a WhatsApp message yourself. You can remove them by clearing this site’s data in your browser.",
         ],
       },
       {

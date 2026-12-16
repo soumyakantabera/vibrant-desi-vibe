@@ -8,7 +8,6 @@ import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { WhatsAppFab, type FabChat } from "./WhatsAppFab";
 import { ConsultOffer } from "./ConsultOffer";
-import { CookieNote } from "./CookieNote";
 import { CONSULTATION } from "@/lib/consultation";
 
 export function Layout({
@@ -43,7 +42,6 @@ export function Layout({
       <WhatsAppFab message={waMessage} chat={fabChat} />
       <AiArrival />
       <WaSourceTag />
-      <CookieNote />
     </div>
   );
 }

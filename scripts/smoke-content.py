@@ -70,7 +70,7 @@ def common(path, htm, need_fit=True):
     c.append((len(hrefs) > 0, "no WhatsApp link"))
     # Since 29 Nov 2026 prefills are neutral: no link may claim commitment for the learner.
     c.append((not any(re.search(r"serious|I'm%20in|I%27m%20in|can%20do%20two%20live", h) for h in hrefs), "a WhatsApp prefill claims commitment for the learner"))
-    c.append(("Chat on WhatsApp" in htm, "no 'Chat on WhatsApp' label"))
+    c.append(("ask on whatsapp" in htm.lower(), "no 'Ask on WhatsApp' label"))
     if need_fit:
         c.append(('id="course-fit-check"' in htm, "no fit check"))
         c.append(("A teacher replies on WhatsApp" in htm, "no teacher line"))

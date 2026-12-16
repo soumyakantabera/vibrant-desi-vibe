@@ -25,17 +25,11 @@ import {
   type CourseVisuals,
 } from "@/components/CourseVisuals";
 import { feeHeadline } from "@/lib/fees";
-import {
-  DEMO_CTA,
-  CHAT_CTA,
-  WHATSAPP_DISPLAY,
-  waConsult,
-  waLink,
-  TEACHER_PROMISE,
-} from "@/lib/whatsapp";
-import { LevelTestButton } from "@/components/LevelTestPromo";
+import { ConsultCta } from "@/components/ConsultCta";
+import { FactBlocks } from "@/components/FactBlocks";
+import { LevelBar } from "@/components/LevelBar";
+import { waConsult } from "@/lib/whatsapp";
 import { RATING } from "@/lib/rating";
-import { CONSULTATION } from "@/lib/consultation";
 import { courseFaqs } from "@/lib/course-seo";
 import { faqAnchor, moduleAnchor } from "@/lib/anchors";
 
@@ -279,21 +273,71 @@ function SupportBlock({ support }: { support: SupportSection }) {
     <section
       id={support.anchor}
       aria-labelledby={`${support.anchor}-heading`}
-      className="section scroll-mt-36 border-b border-border bg-bolo-mint/40"
+      className="section scroll-mt-32 border-b border-border bg-bolo-mint/40"
     >
-      <div className="container-x max-w-3xl">
-        <h2 id={`${support.anchor}-heading`} className="font-bold text-ink section-title">
-          {support.heading}
-        </h2>
-        <p className="mt-4 text-lg leading-relaxed text-ink/85">{support.body}</p>
-        <ul className="mt-5 flex flex-col gap-2">
-          {support.points.map((p) => (
-            <li key={p} className="flex items-start gap-2 text-ink/85">
-              <Icon name="check" size={18} className="mt-1 shrink-0 text-brand-deep" />
-              <span>{p}</span>
-            </li>
-          ))}
-        </ul>
+      <div className="container-x grid max-w-5xl gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
+        <div>
+          <h2 id={`${support.anchor}-heading`} className="section-title font-bold text-ink">
+            {support.heading}
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-ink/85 md:text-lg">{support.body}</p>
+        </div>
+        <div>
+          <ol className="grid grid-cols-3 gap-2" aria-label="How Hindi and Bengali help works">
+            {[
+              {
+                tag: "EN",
+                label: "You speak",
+                sub: "and get stuck",
+                cls: "bg-white border-border",
+              },
+              {
+                tag: "हिं · বাং",
+                label: "Teacher explains",
+                sub: "one short line",
+                cls: "bg-amber-soft border-sunshine/45",
+              },
+              {
+                tag: "EN",
+                label: "You say it again",
+                sub: "in English",
+                cls: "bg-brand-soft border-brand/25",
+              },
+            ].map((st, i) => (
+              <li
+                key={st.label}
+                className={`relative flex flex-col items-center rounded-2xl border p-3 text-center ${st.cls}`}
+              >
+                <span
+                  className="font-display text-lg font-extrabold text-ink"
+                  lang={i === 1 ? "hi" : "en"}
+                >
+                  {st.tag}
+                </span>
+                <strong className="mt-1 font-display text-[13px] font-extrabold leading-tight text-ink">
+                  {st.label}
+                </strong>
+                <span className="text-[11.5px] text-ink/70">{st.sub}</span>
+                {i < 2 && (
+                  <span
+                    className="absolute -right-2 top-1/2 z-10 grid h-5 w-5 -translate-y-1/2 place-items-center rounded-full bg-ink text-white"
+                    aria-hidden="true"
+                  >
+                    <Icon name="arrow-right" size={11} />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+          <ul className="mt-4 flex flex-col gap-2">
+            {support.points.slice(1).map((p) => (
+              <li key={p} className="flex items-start gap-2 text-sm text-ink/85">
+                <Icon name="check" size={17} className="mt-0.5 shrink-0 text-brand-deep" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -323,7 +367,6 @@ export function CoursePage({
   related?: ReactNode;
 }) {
   const shownTagline = data.tagline;
-  const shownLive = data.liveNote ?? null;
   const feeKey = data.feeSlug ?? data.slug;
   const teacherNote = TEACHER_NOTE[data.slug] ?? TEACHER_NOTE[feeKey];
   const educator = educatorForCourse(data.slug);
@@ -348,14 +391,16 @@ export function CoursePage({
         {
           tone: "indigo",
           icon: SnapIcons.calendar,
-          big: "Bolo",
-          small: "practice library, whenever you want",
+          big: facts?.stayShort ?? "Month by month",
+          small: facts
+            ? "is what most learners need. A typical stay, not a promise"
+            : "pay one month at a time",
         },
         {
           tone: "violet",
           icon: SnapIcons.cap,
           big: "Weekly",
-          small: "teacher review of your reading & speaking",
+          small: "teacher review, plus the Bolo practice library",
         },
       ]}
       footer="Replies on WhatsApp 10am–midnight IST"
@@ -370,101 +415,64 @@ export function CoursePage({
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-start">
-          <div className="hero-bob text-cream">
+          <div className="hero-bob min-w-0 text-cream">
             <Link
               to="/english-career"
-              className="text-sunshine font-display font-semibold text-sm inline-flex items-center gap-1 hover:underline"
+              className="inline-flex min-h-[48px] items-center gap-1 font-display text-sm font-semibold text-sunshine hover:underline"
             >
-              <Icon name="arrow-right" size={14} className="rotate-180" /> {data.category}
+              <Icon name="arrow-right" size={14} className="rotate-180" /> All courses
             </Link>
-            <div className="mt-3 flex items-start gap-2">
-              <Icon name={data.icon} size={36} className="mt-1 shrink-0 text-sunshine" />
-              <h1 className="text-4xl md:text-6xl font-extrabold text-cream leading-[1.05]">
-                {data.title}
-              </h1>
-            </div>
-            {data.entry && (
-              <p className="mt-4 max-w-2xl rounded-2xl border border-sunshine/60 bg-ink/40 px-4 py-3 text-base font-semibold text-cream">
-                {data.entry}
-              </p>
+            <h1 className="mt-1 text-[2.35rem] font-extrabold leading-[1.04] text-cream md:text-6xl">
+              {data.title}
+            </h1>
+            <p className="mt-3 max-w-xl font-display text-lg font-bold text-sunshine md:text-xl">
+              {facts?.heroLine ?? shownTagline}
+            </p>
+            {facts && <LevelBar min={facts.minLevel} className="mt-5" />}
+            {facts && (
+              <FactBlocks
+                tone="dark"
+                reply={false}
+                className="mt-4 max-w-xl"
+                items={[
+                  {
+                    icon: "rupee",
+                    tone: "sun",
+                    top: facts.display,
+                    sub: facts.perWeek === null ? "once, all-inclusive" : "a month, all-inclusive",
+                  },
+                  {
+                    icon: "calendar",
+                    tone: "brand",
+                    top: facts.formatShort,
+                    sub: "live, not daily",
+                  },
+                  {
+                    icon: "users",
+                    tone: "indigo",
+                    top: "About 6",
+                    sub: "in a batch, same teacher",
+                  },
+                ]}
+              />
             )}
-            <div className="mt-5 space-y-3 text-sm">
-              <div className="flex flex-wrap gap-3">
-                <span
-                  id="fees"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sunshine text-ink font-bold"
-                >
-                  <Icon name="rupee" size={14} className="lws-inr" />
-                  {data.price}
-                </span>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
-                  <Icon name="clock" size={14} className="text-sage" />
-                  {data.duration}
-                </span>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
-                  <Icon name="users" size={14} className="text-sage" />
-                  {data.format}
-                </span>
-              </div>
-              {(data.durationQualifier || data.continueNote) && (
-                <div className="flex flex-wrap gap-3">
-                  {data.durationQualifier && (
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
-                      <Icon name="compass" size={14} className="text-sage" />
-                      {data.durationQualifier}
-                    </span>
-                  )}
-                  {data.continueNote && (
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
-                      <Icon name="refresh" size={14} className="text-sage" />
-                      {data.continueNote}
-                    </span>
-                  )}
-                </div>
-              )}
+            <div id="fees" className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta message={waPrimary} tone="dark" facts={false} />
             </div>
-            <div className="mt-6 flex flex-wrap gap-3" data-cta-location="hero">
-              <WaButton message={waPrimary} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <WaButton message={waPrimary} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
-            </div>
-            <p className="mt-3 text-sm text-white/95">
+            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90">
               <a
                 href={RATING.readUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-sunshine hover:underline"
+                className="inline-flex min-h-[48px] items-center gap-1.5 font-semibold text-sunshine hover:underline"
               >
-                ★ {RATING.value} · {RATING.count} {RATING.source} reviews
-              </a>{" "}
-              · {TEACHER_PROMISE}
-            </p>
-            <p className="mt-5 text-lg text-white max-w-2xl">{shownTagline}</p>
-            {teacherNote && <p className="mt-2 text-base text-white/90">{teacherNote}</p>}
-            <p className="mt-3 text-sm text-white/90">
-              {shownLive ??
-                "✓ Live online · ✓ About 6 in a batch · ✓ Evening batches · ✓ India only, fees in rupees"}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <DemoButton size="md" />
-              <LevelTestButton />
-            </div>
-            <p className="mt-3 text-sm text-white/90">
-              {CONSULTATION.hook} WhatsApp{" "}
-              <a
-                href={waLink(waPrimary)}
-                className="font-semibold underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {WHATSAPP_DISPLAY}
+                <Icon name="star" size={15} /> {RATING.value} · {RATING.count} {RATING.source}{" "}
+                reviews
               </a>
-              .
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="clock" size={15} /> A teacher replies on WhatsApp within 24 hours.
+              </span>
             </p>
-            <PaymentTrust tone="dark" className="mt-4" />
           </div>
           <div className="hidden lg:block relative">{snapshot}</div>
         </div>
@@ -490,7 +498,7 @@ export function CoursePage({
                 key={l.href}
                 href={l.href}
                 onClick={(e) => jumpTo(e, l.href)}
-                className="shrink-0 rounded-full border border-border px-3.5 py-1.5 text-ink/85 hover:border-brand hover:text-brand"
+                className="inline-flex min-h-[48px] shrink-0 items-center rounded-full border border-border px-3.5 text-ink/85 hover:border-brand hover:text-brand sm:min-h-[40px]"
               >
                 {l.label}
               </a>
@@ -502,6 +510,25 @@ export function CoursePage({
       <section className="hero-light lg:hidden bg-paper py-8">
         <div className="container-x flex justify-center">
           <div className="relative w-full max-w-[28rem]">{snapshot}</div>
+        </div>
+      </section>
+
+      {/* Teacher note, the paid Demo Class and payment terms: out of the hero,
+          so its first screen is the level, the facts and one button. */}
+      <section className="border-b border-border bg-white py-6">
+        <div className="container-x flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          {teacherNote && (
+            <p className="flex max-w-xl items-start gap-3 text-sm text-ink/85 md:text-base">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-deep">
+                <Icon name="teacher" size={18} />
+              </span>
+              <span className="pt-1.5">{teacherNote}</span>
+            </p>
+          )}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <DemoButton size="md" />
+            <PaymentTrust className="sm:ml-2" />
+          </div>
         </div>
       </section>
 
@@ -542,12 +569,7 @@ export function CoursePage({
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <WaButton message={waPrimary} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
-              <DemoButton />
-            </div>
+            <ConsultCta message={waPrimary} facts={false} className="mt-6" />
           </div>
         </div>
       </section>

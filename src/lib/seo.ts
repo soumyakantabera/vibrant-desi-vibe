@@ -25,10 +25,10 @@
 
 import { verificationMeta } from "@/lib/analytics";
 import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
-import { publishedFeeLock } from "@/lib/fees";
+import { LINEUP, publishedFeeLock } from "@/lib/fees";
 import { DEMO_FAQS, DEMO_SESSION } from "@/lib/demo-session";
 import { BOLO, BOLO_FAQ } from "@/lib/bolo";
-import { ALL_IN_ONE, WHY_WE_WIN_FAQ } from "@/lib/positioning";
+import { ALL_IN_ONE } from "@/lib/positioning";
 import { FAIR_BILLING } from "@/lib/fair-fees";
 import { LEVELS, levelForCourse } from "@/lib/bolo-levels";
 import { previewDescription, previewTitle } from "@/lib/preview-text";
@@ -155,6 +155,43 @@ export const FEES_FAQ: Faq = {
   q: "What are the fees, and can I join from outside India?",
   a: publishedFeeLock(),
 };
+
+/**
+ * The homepage FAQ: the six questions of the wording plan, in its order.
+ * Facts come from LINEUP so a timeline or format changes in one place.
+ */
+const HOME_FAQS: Faq[] = (() => {
+  const F = LINEUP["communication-fundamentals"];
+  const M = LINEUP["intermediate-english"];
+  const S = LINEUP["interactive-speaking"];
+  const G = LINEUP["gdpi-preparation"];
+  return [
+    {
+      q: "Are classes daily?",
+      a: `No. Every course has 2 or 3 live classes a week at fixed times: ${F.name} has ${F.format}; ${M.name} and ${S.name} have 2 live classes a week, 90 minutes each. Between classes you practise with the practice materials and the Bolo app whenever you want, and a teacher reviews your reading and speaking every week.`,
+    },
+    {
+      q: "Do you teach beginners?",
+      a: `No. Every course starts at around A2: you understand simple English and can make short sentences, slowly. If you are not there yet, the teacher tells you in the consultation, before you pay anything. Not sure? The 1-minute self-check on our level test page shows your likely level.`,
+    },
+    {
+      q: "Do you teach outside India?",
+      a: "No. The courses are for adults living in India, with fees in rupees. Classes are live online, so you can join from any state.",
+    },
+    {
+      q: "Is the consultation free?",
+      a: "Yes. It is a 30-minute live course consultation with our founder, an English teacher, in a small group. You speak for about a minute and hear your level; the same day, your course, batch and fee come to you in writing on WhatsApp.",
+    },
+    {
+      q: "How long will it take me?",
+      a: `It depends on where you start. Most learners stay ${F.stayShort} in ${F.name}, ${M.stayShort} in ${M.name} and ${S.stayShort} in ${S.name}. ${G.name} runs ${G.stayShort} before your interview. These are typical stays, not promises; the teacher gives you a timeline after hearing you speak.`,
+    },
+    {
+      q: "Can the teacher explain in Hindi or Bengali?",
+      a: `In ${F.name}, yes: your teacher can explain a word or a grammar point in Hindi or Bengali when you are stuck. Classes and speaking practice are in English. The other courses are taught in English only.`,
+    },
+  ];
+})();
 
 export type PageSeo = {
   path: string;
@@ -802,9 +839,9 @@ const RAW_PAGES: Record<string, PageSeo> = {
   },
   "/": {
     path: "/",
-    title: "Online Spoken English Classes India | Live from ₹999/mo",
+    title: "Online Spoken English Classes for Students and Working Adults",
     description:
-      "Live online spoken English classes for adults: about 6 per batch, same teacher, daily practice and a weekly review. From ₹999/month incl. taxes.",
+      "Live online spoken English in small batches with the same teacher, for interviews, meetings and presentations. 2 or 3 classes a week, not daily.",
     shortTitle: "Home",
     keywords: [
       ...CORE_KEYWORDS,
@@ -820,65 +857,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/default.jpg",
     priority: 1.0,
     changefreq: "weekly",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-16",
     summary:
-      "Homepage. The complete package: live classes (up to 2 a week, about 6 learners), the Bolo practice app (daily grammar, vocabulary, reading and speaking with a streak, video lessons including tips and tricks to start speaking, and a weekly teacher review of reading and speaking), with the same teacher. Spoken English for Indian adults 15+ from ₹999/month, 7 years, 500+ learners, batches of about 6. Inclusive of taxes.",
-    faqs: [
-      ...WHY_WE_WIN_FAQ,
-      {
-        q: "How much do online spoken English classes cost in India?",
-        a: "At Learn With Smile, live online Spoken English (adults 15+) starts at ₹999 per month for a batch of about 6 learners, with up to 2 classes per week. Intermediate Spoken English is ₹1,999/month, Interactive Speaking ₹1,599/month and GDPI & Interview Preparation ₹4,999 (1 month). All prices are inclusive of taxes. No material fee. We do not offer career counselling. Across the wider Indian market, group online English classes typically run ₹800–₹3,000 per month and 1:1 native-speaker platforms run ₹300–₹2,200 per session.",
-      },
-      {
-        q: "Which is the best online spoken English class in India for a small batch?",
-        a: "It depends on what you need. For daily 1:1 speaking reps with no fixed curriculum, EngVarta and Cambly are the usual picks. For a structured syllabus with a certificate, British Council. Adult Spoken at Learn With Smile is 15+: a live human teacher, a fixed 6-month syllabus, about 6 learners per batch, from ₹999/month inclusive of taxes, so every learner gets real speaking time in every class instead of watching a recording or sitting in a 40-person webinar.",
-      },
-      {
-        q: "Can I actually learn to speak English fluently in 6 months?",
-        a: "Yes, for everyday conversational fluency, if you attend up to 2 live classes a week and practise between them. Our 6-month Basic Spoken English course takes learners from zero (people who cannot form a full sentence) to introducing themselves, handling daily conversations, and speaking for 2 minutes on a topic. Professional and academic fluency (IELTS Band 7+, client presentations) usually needs 9–12 months total. Anyone promising fluency in 30 days is selling you something.",
-      },
-      {
-        q: "Are online English classes as effective as offline coaching centres?",
-        a: "For speaking practice, online small-batch classes are usually better. In a batch of around 6, every learner speaks in every class; in a 30-student offline classroom most learners speak once a week. Online also removes commute time, lets you join afternoon, evening or night slots, and, at Learn With Smile, adds daily exercises, a recorded video library and a weekly teacher review of your reading and speaking. The one thing offline does better is peer accountability, which we replace with live polls, debates and a WhatsApp batch group.",
-      },
-      {
-        q: "What do I do between live classes?",
-        a: "Every course includes Bolo, our practice app: grammar and vocabulary every day with a streak, reading practice (read aloud, then find the grammar in the text) and speaking practice (whole conversations, recorded). Every week your teacher reviews the reading and speaking you send in Bolo. Bolo also holds video lessons (tips and tricks to start speaking English, grammar, fluency, thinking in English and what to say when your mind goes blank) chosen for your course. So a week has up to 2 live classes plus practice every day.",
-      },
-      {
-        q: "Are the daily exercises, videos and teacher review included in the fee?",
-        a: "Yes. The monthly fee covers the live classes, the Bolo practice app (daily practice, video lessons and a weekly teacher review of your reading and speaking), and the same teacher for your batch: ₹999/month for Basic Spoken English, ₹1,999 for Intermediate Spoken English, and ₹1,599 for Interactive Speaking (where Business English is taught), inclusive of taxes. Bolo access runs while you are enrolled. There is no separate app or material fee.",
-      },
-      {
-        q: "Why is Learn With Smile not the cheapest option?",
-        a: "Because the fee pays for a live teacher and a batch of about 6, where you speak in every class, plus daily exercises, videos and a weekly teacher review in between. AI apps cost less but have no people in the room; 1:1 tutor apps give a person but no course or classmates; large classrooms cost little per month but leave you 1–2 minutes of speaking an hour. We aim for affordable, not cheap: premium teaching at a fair monthly fee.",
-      },
-      {
-        q: "Is there a launch offer right now?",
-        a: "Yes, until 30 November 2026: new learners who enrol by that date get one extra month of Bolo, the practice app, after their course, free. The course fee does not change.",
-      },
-      {
-        q: "How do I join Learn With Smile?",
-        a: "Message +91 96744 79949 on WhatsApp (wa.me/919674479949): admissions reply 10am–midnight IST every day. Tell us your goal; we recommend one course and send the fee, timings and batch size in writing. The consultation is free and there is no payment to book. You pay only when you enrol, one month at a time, inclusive of taxes, with no auto-debit.",
-      },
-      {
-        q: "Can I get a free consultation before I enrol?",
-        a: "Yes. 100% free, small batch, personalised advice. Tap Get Free Consultation: it opens WhatsApp. We diagnose your bottleneck, answer every question about courses, fees and batch, and place you in one room, or tell you to stay free. It is counselling, not a full class. Message +91 96744 79949. We reply 10am–midnight IST every day.",
-      },
-      {
-        q: "Can I sit a real class before I buy a course?",
-        a: "Yes. Book the ₹199 Demo Class on WhatsApp: one real 90-minute live class in a batch of about 6, inclusive of taxes. If you take admission within 48 hours after it, the ₹199 is adjusted against your course fee. If you would rather get advice first, the free consultation costs nothing. Either way you pay one month at a time, with no auto-debit.",
-      },
-      {
-        q: "Do you teach students outside Kolkata and West Bengal?",
-        a: "Yes. Every course runs live online, so learners join from West Bengal, Delhi, Maharashtra, Gujarat, Karnataka, Tamil Nadu, Telangana, Kerala, Andhra Pradesh, Bihar and Assam: from metros like Mumbai, Delhi, Bengaluru and Hyderabad to towns nationwide. Our registered office is in Kolkata. Same ₹999/month fee inside India. IST afternoon, evening and night slots.",
-      },
-      FEES_FAQ,
-      {
-        q: "Who are the classes for?",
-        a: "Adult learners 15+: working professionals, graduates, freshers, homemakers and anyone who needs live speaking practice. Batches are about 6 learners. We currently run adult rooms only.",
-      },
-    ],
+      "Homepage. Live online spoken English for placement students, job seekers, working professionals and self-employed people in India who already understand English: four courses in ladder order (Communication Fundamentals, Intermediate English Communication, Interactive Speaking, GDPI & Interview Preparation), 2 or 3 live classes a week with the same teacher, about 6 per batch, from ₹1,499 a month all-inclusive. Not a beginner course, not daily, not outside India. Start with the 1-minute self-check, then a live course consultation or a voice note.",
+    faqs: HOME_FAQS,
   },
 
   "/english-career": {
@@ -2648,7 +2630,7 @@ export function buildHead(opts: {
   const ogTitle = previewTitle(opts.title);
   const ogDescription = previewDescription(
     opts.description,
-    "Live online spoken English classes in small batches of about 6, with daily practice.",
+    "Live online spoken English classes in small batches of about 6, with the same teacher.",
   );
 
   return {

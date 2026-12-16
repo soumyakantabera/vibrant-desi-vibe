@@ -103,6 +103,20 @@ export function waLink(message: string) {
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(neutral(message))}`;
 }
 
+/**
+ * Where every Book a consultation button goes. Until /course-consultation
+ * exists (step 5 of the December 2026 plan) it opens WhatsApp with the
+ * filter-question prefill; then this one function changes.
+ */
+export function consultHref(message?: string, pageLabel?: string): string {
+  return waLink(withPageTag(message ? consultRequest(message) : DEMO_MSG, pageLabel));
+}
+
+/** The quieter second option beside every consultation button. */
+export function chatHref(message?: string, pageLabel?: string): string {
+  return waLink(withPageTag(message ? chatRequest(message) : CHAT_MSG, pageLabel));
+}
+
 /** Identical to waLink; kept for existing imports. */
 export function waDirect(message: string) {
   return waLink(message);

@@ -964,6 +964,39 @@ section > .container-x {
   .btn-ghost-white:hover {
     background: rgba(255, 255, 255, 0.12);
   }
+  /* Book a consultation: the one selling button. At least 52 px tall on a
+     phone (cleanup doc, December 2026). */
+  .btn.consult-btn {
+    min-height: 56px;
+    font-size: 1.06rem;
+    letter-spacing: 0.005em;
+  }
+  /* Ask on WhatsApp beside it on computers: outlined, so it stays second. */
+  .btn-outline-wa {
+    background: #fff;
+    color: #0b6b39;
+    border: 2px solid #25d366;
+  }
+  .btn-outline-wa:hover {
+    background: #eafbf1;
+  }
+  /* Phone sticky bar: slides in only while no consultation button is on
+     screen; never covers a focused form field. */
+  .sticky-cta {
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+  .sticky-cta[data-hidden="true"] {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticky-cta {
+      transition: none;
+    }
+  }
   /* Light-fill buttons must keep dark text even inside dark sections, where the
      contrast safety-net (higher specificity) would otherwise flip it to light
      and leave it unreadable on yellow/coral. Neither changes text on hover. */
@@ -2021,15 +2054,20 @@ main h1 {
 
 /* --------------------------------------------------------- phone touch ---
    On phones every FAQ question and every standalone small link or chip is
-   at least 40px tall, so a thumb hits it first time. Desktop is unchanged.
-   (Links inside running text are exempt, as WCAG allows.) */
+   at least 48px tall, so a thumb hits it first time (the wording plan's
+   phone check). Desktop is unchanged. Links inside running text are exempt,
+   as WCAG allows. */
 @media (max-width: 639px) {
   main summary {
-    min-height: 2.5rem;
+    min-height: 3rem;
     padding-block: 0.4rem;
   }
-  main a.inline-flex:not(.btn) {
-    min-height: 2.5rem;
+  main a.inline-flex:not(.btn),
+  footer a.inline-flex:not(.btn) {
+    min-height: 3rem;
+  }
+  .btn-sm {
+    min-height: 48px;
   }
 }
 
@@ -4007,3 +4045,14 @@ main h1 {
   }
 }
 
+
+/* Final call to action: a thin line joins the numbered consultation steps. */
+.consult-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 1.125rem;
+  top: 2.25rem;
+  bottom: -1rem;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}

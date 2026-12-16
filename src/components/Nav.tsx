@@ -3,7 +3,7 @@ import { useEffect, useState, useRef, type ReactNode } from "react";
 import { Logo } from "./Logo";
 import { Icon, type IconName } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
-import { CHAT_CTA, CHAT_MSG, waLink, withPageTag } from "@/lib/whatsapp";
+import { CHAT_CTA, CHAT_MSG, DEMO_CTA, consultHref, waLink, withPageTag } from "@/lib/whatsapp";
 import { pageLabel } from "@/lib/use-page-label";
 import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
 
@@ -56,6 +56,7 @@ export function Nav() {
   const [coursesOpen, setCoursesOpen] = useState(false);
   const { location } = useRouterState();
   const chat = waLink(withPageTag(CHAT_MSG, pageLabel(location.pathname)));
+  const consult = consultHref(undefined, pageLabel(location.pathname));
   const dropRef = useRef<HTMLDivElement>(null);
   // Hover opens the Courses menu. A mouse user's click on the same button
   // lands a moment later — without this it toggled the menu straight back shut.
@@ -188,16 +189,27 @@ export function Nav() {
 
           {/* Right side */}
           <div className="flex items-center gap-2">
+            {/* Computers: Book a consultation sells, WhatsApp is the quieter
+                second option. Phones use the sticky bar instead. */}
+            <a
+              href={consult}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden shrink-0 whitespace-nowrap xl:inline-flex btn btn-sun btn-sm"
+              data-cta-goal="consultation"
+            >
+              <Icon name="compass" size={16} /> {DEMO_CTA}
+            </a>
             <a
               href={chat}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex btn btn-wa btn-sm shadow-md hover:shadow-lg"
+              className="hidden sm:inline-flex btn btn-outline-wa btn-sm"
               data-cta-goal="whatsapp_chat"
+              aria-label={CHAT_CTA}
             >
-              <BrandIcon name="whatsapp" size={17} color="#053b1e" />
-              <span className="hidden md:inline lg:hidden xl:inline">{CHAT_CTA}</span>
-              <span className="md:hidden lg:inline xl:hidden">WhatsApp</span>
+              <BrandIcon name="whatsapp" size={17} color="#128C4A" />
+              <span className="hidden md:inline lg:hidden 2xl:inline">{CHAT_CTA}</span>
             </a>
             <button
               type="button"

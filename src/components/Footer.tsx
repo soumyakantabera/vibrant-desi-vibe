@@ -4,7 +4,14 @@ import { Icon } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
 import { SmartImage } from "./SmartImage";
 import { PaymentTrust } from "./PaymentTrust";
-import { CALL_LINK, CHAT_MSG, WHATSAPP_DISPLAY, waLink, withPageTag } from "@/lib/whatsapp";
+import {
+  CALL_LINK,
+  CHAT_CTA,
+  CHAT_MSG,
+  WHATSAPP_DISPLAY,
+  waLink,
+  withPageTag,
+} from "@/lib/whatsapp";
 import { pageLabel } from "@/lib/use-page-label";
 import { IMG } from "@/lib/images";
 import { CONTACT } from "@/lib/seo";
@@ -79,7 +86,7 @@ export function Footer({ image }: { image?: string }) {
               rel="noopener noreferrer"
               className="btn btn-wa btn-sm w-full"
             >
-              <BrandIcon name="whatsapp" size={18} color="#053b1e" /> Chat on WhatsApp
+              <BrandIcon name="whatsapp" size={18} color="#053b1e" /> {CHAT_CTA}
             </a>
           </div>
           <FooterCol title="Tracks" items={[...TRACKS, ...COMPANY.slice(0, 2)]} />
@@ -102,14 +109,28 @@ export function Footer({ image }: { image?: string }) {
               <Icon name="mail" size={16} />
               {CONTACT.email}
             </a>
-            <span className="inline-flex items-center gap-2">
-              <Icon name="globe" size={16} />
-              Office in Kolkata · live online across India · about 6 a batch
-            </span>
+            <Link
+              to="/spoken-english-classes-kolkata"
+              className="inline-flex items-start gap-2 py-2 hover:text-sunshine sm:py-0"
+            >
+              <Icon name="home" size={16} className="mt-0.5 shrink-0" />
+              <span>
+                Office in Kolkata: {CONTACT.street}, {CONTACT.locality} {CONTACT.postalCode}.
+                Classes are live online.
+              </span>
+            </Link>
             <span className="inline-flex items-center gap-2">
               <Icon name="clock" size={16} />
               Message anytime · replies 10am–midnight IST every day
             </span>
+            <Link
+              to="/privacy"
+              hash="cookies"
+              className="inline-flex items-center gap-2 py-2 hover:text-sunshine sm:py-0"
+            >
+              <Icon name="shield" size={16} />
+              No tracking cookies
+            </Link>
           </div>
           <div className="flex flex-wrap md:justify-end gap-4">
             {COMPANY.map((c) => (
@@ -159,26 +180,30 @@ export function Footer({ image }: { image?: string }) {
                 India, and solely owned by Webify Bharat India.
               </p>
             ) : null}
-            <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
-              <Link to="/privacy" className="hover:text-sunshine">
+            <p className="flex flex-wrap gap-x-4 pt-1 sm:gap-y-1">
+              <Link to="/privacy" className="inline-flex items-center hover:text-sunshine">
                 Privacy
               </Link>
-              <Link to="/terms" className="hover:text-sunshine">
+              <Link to="/terms" className="inline-flex items-center hover:text-sunshine">
                 Terms
               </Link>
-              <Link to="/refunds" className="hover:text-sunshine">
+              <Link to="/refunds" className="inline-flex items-center hover:text-sunshine">
                 Refunds
               </Link>
-              <Link to="/child-protection" className="hover:text-sunshine">
+              <Link to="/child-protection" className="inline-flex items-center hover:text-sunshine">
                 Child protection
               </Link>
-              <Link to="/privacy" hash="grievance-officer" className="hover:text-sunshine">
+              <Link
+                to="/privacy"
+                hash="grievance-officer"
+                className="inline-flex items-center hover:text-sunshine"
+              >
                 Grievance Officer
               </Link>
             </p>
           </div>
           <p className="font-display font-semibold text-cream/90">
-            Real teacher · Chat on WhatsApp
+            Real teachers · Ask on WhatsApp
           </p>
         </div>
       </div>

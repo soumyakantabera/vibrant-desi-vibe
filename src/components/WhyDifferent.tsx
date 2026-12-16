@@ -22,7 +22,7 @@ import {
  */
 
 const WA =
-  "Hi, I want daily English practice with a live teacher. Please share the course and fee.";
+  "Hi, I want spoken English practice with a live teacher. Please share the course and fee.";
 
 /** What one monthly fee buys — the all-in-one stack. */
 const STACK: {
@@ -35,13 +35,13 @@ const STACK: {
     tone: "bg-brand",
     icon: "users",
     title: "Live classes",
-    body: "Up to 2 a week · 90 min · about 6 learners",
+    body: "2 or 3 a week · about 6 learners · same teacher",
   },
   {
     tone: "bg-bolo-teal",
     icon: "pen",
-    title: "Bolo daily practice",
-    body: "Grammar, words, reading, speaking: with a streak",
+    title: "Practice materials and the Bolo app",
+    body: "Grammar, words, reading, speaking: whenever you want",
   },
   {
     tone: "bg-[#B35F00]",
@@ -176,8 +176,8 @@ export function WhyDifferent({
             Why we're different
           </span>
           <h2 id="why-different-title" className="section-title mt-3 font-bold text-ink">
-            Daily practice, a live teacher and your own language,{" "}
-            <span className="text-brand">from ₹999/month</span>
+            A live teacher who corrects you,{" "}
+            <span className="text-brand">in a batch of about 6</span>
           </h2>
           <p className="mt-3 text-base text-ink/80 md:text-lg">{ALL_IN_ONE}</p>
         </div>
@@ -198,13 +198,7 @@ export function WhyDifferent({
                       What you can buy
                     </th>
                     <th scope="col" className="px-5 py-3">
-                      Daily practice
-                    </th>
-                    <th scope="col" className="px-5 py-3">
                       Live teacher who corrects you
-                    </th>
-                    <th scope="col" className="px-5 py-3">
-                      Taught in your language
                     </th>
                     <th scope="col" className="px-5 py-3">
                       Pay one month at a time
@@ -236,13 +230,7 @@ export function WhyDifferent({
                         <span className="text-xs font-normal text-ink/60">{r.examples}</span>
                       </th>
                       <td className="px-5 py-4 text-ink/85">
-                        <Cell mark={r.daily} note={r.dailyNote} />
-                      </td>
-                      <td className="px-5 py-4 text-ink/85">
                         <Cell mark={r.teacher} note={r.teacherNote} />
-                      </td>
-                      <td className="px-5 py-4 text-ink/85">
-                        <Cell mark={r.language} note={r.languageNote} />
                       </td>
                       <td className="px-5 py-4 text-ink/85">
                         <Cell mark={r.billing} note={r.billingNote} />
@@ -274,9 +262,7 @@ export function WhyDifferent({
                     <span className="ml-auto text-sm">{r.price}</span>
                   </p>
                   <div className="mt-2 grid gap-1.5 text-sm text-ink/80">
-                    <Cell mark={r.daily} note={`Daily practice: ${r.dailyNote}`} />
                     <Cell mark={r.teacher} note={`Teacher: ${r.teacherNote}`} />
-                    <Cell mark={r.language} note={`Your language: ${r.languageNote}`} />
                     <Cell mark={r.billing} note={`How you pay: ${r.billingNote}`} />
                   </div>
                 </li>
