@@ -80,8 +80,8 @@ function Page() {
         <div className="container-x">
           <h2 className="mb-2 section-title">Learn With Smile fees, side by side</h2>
           <p className="mb-6 max-w-3xl text-ink/80">
-            Every monthly fee includes live classes, the Bolo practice app — daily practice, video
-            lessons and a weekly teacher review — and the same teacher.
+            Every monthly fee includes live classes with the same teacher, practice materials and
+            the Bolo app to practise whenever you want, and a weekly teacher review.
           </p>
           <PricingGrid />
           {/* The 1-month GDPI & interview course: one fee, kept apart from the monthly courses. */}

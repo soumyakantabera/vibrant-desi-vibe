@@ -6,7 +6,7 @@
  * Illustrations with sample content: every use is captioned as such.
  */
 
-export type BoloLevel = "basic" | "intermediate" | "interactive" | "business" | "interview";
+export type BoloLevel = "fundamentals" | "intermediate" | "interactive" | "business" | "interview";
 
 export type LevelContent = {
   badge: string;
@@ -29,9 +29,9 @@ export type LevelContent = {
 };
 
 export const LEVELS: Record<BoloLevel, LevelContent> = {
-  basic: {
-    badge: "Basic",
-    greet: "Aaj ka practice ready hai!",
+  fundamentals: {
+    badge: "Fundamentals",
+    greet: "Practice ready hai! One quick set?",
     nodes: [
       { label: "Vocabulary", icon: "vocab" },
       { label: "Grammar", icon: "grammar" },
@@ -64,7 +64,7 @@ export const LEVELS: Record<BoloLevel, LevelContent> = {
   },
   intermediate: {
     badge: "Intermediate",
-    greet: "Today: conditionals + a 90-second talk.",
+    greet: "New set: conditionals + a 90-second talk.",
     nodes: [
       { label: "Connectors", icon: "vocab" },
       { label: "Conditionals", icon: "grammar" },
@@ -167,7 +167,7 @@ export const LEVELS: Record<BoloLevel, LevelContent> = {
   },
   interview: {
     badge: "Interview",
-    greet: "Mock round today: tell me about yourself.",
+    greet: "Mock round: tell me about yourself.",
     nodes: [
       { label: "60-sec intro", icon: "user" },
       { label: "Best opening", icon: "messages" },
@@ -208,5 +208,5 @@ export const LEVELS: Record<BoloLevel, LevelContent> = {
 export function levelForCourse(slug: string): BoloLevel {
   if (slug === "intermediate-english") return "intermediate";
   if (slug === "interactive-speaking") return "interactive";
-  return "basic";
+  return "fundamentals";
 }

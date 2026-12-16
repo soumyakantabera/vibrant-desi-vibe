@@ -9,16 +9,14 @@ import { BOLO_LINES, type BoloTabKey } from "@/lib/bolo";
 
 /**
  * A drawn, working mock-up of the Bolo app on a phone. Teal app chrome on
- * white, chunky "press" buttons, a streak and a lesson path — app-casual on
+ * white, chunky "press" buttons, this week's sets and a lesson path — app-casual on
  * purpose, so a student reads it as an app at a glance.
  *
  * It is an illustration, not the product: the sample sentence, notes and
  * video titles are examples, and the caption under every use says so.
  */
 
-const LevelCtx = createContext<LevelContent>(LEVELS.basic);
-
-const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
+const LevelCtx = createContext<LevelContent>(LEVELS.fundamentals);
 
 type Practice = "home" | "quiz";
 
@@ -28,13 +26,13 @@ export function BoloPhone({
   onTab,
   interactive = true,
   autoplay = false,
-  level = "basic",
+  level = "fundamentals",
   className = "",
   label = "Bolo app preview",
 }: {
-  /** Play a scripted demo on a loop (the "app reel"): tap, answer, streak, tabs. */
+  /** Play a scripted demo on a loop (the "app reel"): tap, answer, weekly sets, tabs. */
   autoplay?: boolean;
-  /** Course level the screens show (Basic, Intermediate, Interactive…). */
+  /** Course level the screens show (Fundamentals, Intermediate, Interactive…). */
   level?: BoloLevel;
   initial?: BoloTabKey;
   /** Controlled tab, for sections that switch the phone from outside. */
@@ -51,7 +49,7 @@ export function BoloPhone({
     onTab?.(t);
   };
   const [view, setView] = useState<Practice>("home");
-  const [streak, setStreak] = useState(12);
+  const [sets, setSets] = useState(2);
   const [grammarDone, setGrammarDone] = useState(false);
   const [ref, motion] = useInView<HTMLDivElement>();
   const [paused, setPaused] = useState(false);
@@ -68,7 +66,7 @@ export function BoloPhone({
       answer: LEVELS[level].quiz.answer,
       setTab: setInner,
       setView,
-      setStreak,
+      setSets,
       setGrammarDone,
       setQuizPick,
       setQuizChecked,
@@ -81,7 +79,7 @@ export function BoloPhone({
   const finishQuiz = (correct: boolean) => {
     if (correct && !grammarDone) {
       setGrammarDone(true);
-      setStreak((s) => s + 1);
+      setSets((n) => n + 1);
     }
     setView("home");
   };
@@ -126,12 +124,12 @@ export function BoloPhone({
             </span>
           </span>
           <span
-            className="flex items-center gap-1.5 rounded-full bg-[#FFF4E0] px-2.5 py-1 text-sm font-extrabold text-[#9A4F00]"
-            aria-label={`${streak}-day streak`}
+            className="flex items-center gap-1.5 rounded-full bg-bolo-mint px-2.5 py-1 text-sm font-extrabold text-bolo-teal"
+            aria-label={`${sets} practice sets this week`}
           >
-            <Flame size={16} />
-            <span key={streak} className={streak > 12 ? "m-pop inline-block" : undefined}>
-              {streak}
+            <SetTick size={16} />
+            <span key={sets} className={sets > 2 ? "m-pop inline-block" : undefined}>
+              {sets}
             </span>
           </span>
         </div>
@@ -141,7 +139,7 @@ export function BoloPhone({
           <div className="relative min-h-0 flex-1 overflow-hidden">
             {tab === "practice" && view === "home" && (
               <PracticeHome
-                streak={streak}
+                sets={sets}
                 grammarDone={grammarDone}
                 onStart={() => interactive && setView("quiz")}
               />
@@ -222,7 +220,7 @@ type ReelSetters = {
   answer: string;
   setTab: (t: BoloTabKey) => void;
   setView: (v: Practice) => void;
-  setStreak: (n: number) => void;
+  setSets: (n: number) => void;
   setGrammarDone: (b: boolean) => void;
   setQuizPick: (p: string | null) => void;
   setQuizChecked: (b: boolean) => void;
@@ -239,7 +237,7 @@ const REEL: { ms: number; finger: { x: number; y: number }; apply: (s: ReelSette
     apply: (s) => {
       s.setTab("practice");
       s.setView("home");
-      s.setStreak(12);
+      s.setSets(2);
       s.setGrammarDone(false);
       s.setQuizPick(null);
       s.setQuizChecked(false);
@@ -254,7 +252,7 @@ const REEL: { ms: number; finger: { x: number; y: number }; apply: (s: ReelSette
     apply: (s) => {
       s.setView("home");
       s.setGrammarDone(true);
-      s.setStreak(13);
+      s.setSets(3);
       s.setQuizPick(null);
       s.setQuizChecked(false);
     },
@@ -265,16 +263,18 @@ const REEL: { ms: number; finger: { x: number; y: number }; apply: (s: ReelSette
 
 /* --------------------------------------------------------------- pieces */
 
-function Flame({ size = 18 }: { size?: number }) {
+/** A finished practice set: a tick in a rounded square. */
+function SetTick({ size = 18, tick = "#fff" }: { size?: number; tick?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="bolo-flame">
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="currentColor" />
       <path
-        d="M12 2 C13 6 18 8 18 14 C18 18 15.3 21 12 21 C8.7 21 6 18 6 14.5 C6 11.5 8 10 9 8 C9.5 10 10.5 11 11.5 11 C11 8 11 5 12 2 Z"
-        fill="#F2A40F"
-      />
-      <path
-        d="M12 11 C12.5 13 15 14 15 16.5 C15 18.4 13.7 19.5 12 19.5 C10.3 19.5 9 18.4 9 16.6 C9 15 10.4 14 11 13 C11.3 14 11.8 14.3 12.3 14.3 C12 13.2 11.8 12.2 12 11 Z"
-        fill="#FFD27A"
+        d="M7.5 12.5 L10.5 15.5 L16.5 9"
+        fill="none"
+        stroke={tick}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -305,11 +305,11 @@ function Bubble({ children, tone = "teal" }: { children: ReactNode; tone?: "teal
 /* ------------------------------------------------------------- practice */
 
 function PracticeHome({
-  streak,
+  sets,
   grammarDone,
   onStart,
 }: {
-  streak: number;
+  sets: number;
   grammarDone: boolean;
   onStart: () => void;
 }) {
@@ -336,7 +336,6 @@ function PracticeHome({
               : "next",
     }));
 
-  const doneToday = grammarDone ? 6 : 5;
   return (
     <Screen>
       <div className="flex items-start gap-2">
@@ -348,7 +347,7 @@ function PracticeHome({
           animated
         />
         <div className="pt-1">
-          <Bubble>{grammarDone ? BOLO_LINES.streak : L.greet}</Bubble>
+          <Bubble>{grammarDone ? BOLO_LINES.done : L.greet}</Bubble>
         </div>
       </div>
 
@@ -356,40 +355,23 @@ function PracticeHome({
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-[15px] font-extrabold">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-white/15">
-              <Flame size={20} />
+              <SetTick size={20} tick="#0a7c73" />
             </span>
-            {streak}-day streak
+            {sets} sets this week
           </span>
-          <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10.5px] font-bold">
-            This week
+          <span className="whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10.5px] font-bold text-bolo-teal">
+            Review: Fri
           </span>
         </div>
-        <ol className="mt-2 grid grid-cols-7 gap-1" aria-label="Days practised this week">
-          {DAYS.map((d, i) => {
-            const done = i < doneToday;
-            const today = i === 5;
-            return (
-              <li key={i} className="flex flex-col items-center gap-1">
-                <span className="text-[10px] font-bold text-white/80">{d}</span>
-                <span
-                  className={`grid h-6 w-6 place-items-center rounded-full text-[11px] font-black ${done ? "bg-white text-bolo-teal" : today ? "border-2 border-dashed border-white/80" : "bg-white/15"}`}
-                >
-                  {done ? "✓" : ""}
-                  <span className="sr-only">{done ? "practised" : "not yet"}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+        <p className="mt-1.5 text-[11.5px] font-semibold leading-snug text-white/90">
+          Practise whenever you want. Your teacher reviews what you send on Friday.
+        </p>
       </div>
 
       <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/70">
-        Today's practice
+        Your practice path
       </p>
-      <ol
-        className="relative flex flex-col items-center gap-1.5"
-        aria-label="Today's practice path"
-      >
+      <ol className="relative flex flex-col items-center gap-1.5" aria-label="Your practice path">
         {nodes.map((n) => (
           <li key={n.label} className={`relative flex items-center gap-2 ${n.x}`}>
             <span
@@ -408,7 +390,7 @@ function PracticeHome({
               )}
             </span>
             <span
-              className={`text-[12px] font-extrabold ${n.state === "next" ? "text-ink/45" : "text-ink"}`}
+              className={`text-[12px] font-extrabold ${n.state === "next" ? "text-ink/65" : "text-ink"}`}
             >
               {n.label}
               {n.state === "now" && (

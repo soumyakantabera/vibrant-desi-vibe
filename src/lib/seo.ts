@@ -911,9 +911,9 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/bolo": {
     path: "/bolo",
-    title: "Bolo App | Daily English Practice With a Streak",
+    title: "Bolo App: English Practice Whenever You Want, With Teacher Review",
     description:
-      "Bolo, the Learn With Smile practice app: daily grammar, vocabulary, reading and speaking with a streak, video lessons and weekly teacher review. In every course fee.",
+      "Bolo, the Learn With Smile practice app: grammar, vocabulary, reading and speaking sets whenever you want, video lessons, weekly teacher review. In every course fee.",
     shortTitle: "Bolo app",
     keywords: [
       "bolo english practice app",
@@ -923,16 +923,15 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "english practice between classes",
       "app where teacher reviews my english speaking",
       "bolo app demo",
-      "try bolo app free",
-      "free english practice app demo india",
-      "english practice app free trial",
+      "self-paced english practice app with teacher review",
+      "english speaking practice app with weekly feedback",
     ],
     ogImage: "/og/bolo.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-11-24",
+    dateModified: "2026-12-16",
     summary:
-      "Bolo is the Learn With Smile practice app (our learner portal app; Bolo means “speak!” in Hindi). Three tabs: Practice. Daily grammar, vocabulary, reading and recorded speaking with a daily streak; Watch. Video lessons picked for the course; Review. A weekly teacher review of the reading and speaking the learner sends. Only our teachers hear the recordings. Included in every course fee from ₹999/month, inclusive of taxes; login details come on WhatsApp after admission. Free demo, no payment: https://bolo.learnwithsmile.app/demo. Mascots: Bolo, a rose-ringed parakeet, and Mithu, a scarlet macaw.",
+      "Bolo is the Learn With Smile practice app (our learner portal app; Bolo means “speak!” in Hindi). Three tabs: Practice. Grammar, vocabulary, reading and recorded speaking sets the learner does whenever they want (self-paced material, not a class); Watch. Video lessons picked for the course; Review. A weekly teacher review of the reading and speaking the learner sends. Only our teachers hear the recordings. Included in every course fee from ₹1,499/month, inclusive of taxes; login details come on WhatsApp after admission. Demo, no payment: https://bolo.learnwithsmile.app/demo. Mascots: Bolo, a rose-ringed parakeet, and Mithu, a scarlet macaw.",
     faqs: BOLO_FAQ,
   },
 
@@ -2373,7 +2372,7 @@ export function consultationServiceLd() {
   };
 }
 
-/** Bolo, the practice app. The offer is the free public demo; the full app comes with a course. */
+/** Bolo, the practice app. The offer is the public demo (no payment); the full app comes with a course. */
 export function boloAppLd() {
   return {
     "@context": "https://schema.org",
@@ -2395,7 +2394,7 @@ export function boloAppLd() {
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
       description:
-        "Free demo of the Bolo practice app, no payment. The full app comes with every paid course.",
+        "Demo of the Bolo practice app, no payment. The full app comes with every paid course.",
     },
   };
 }

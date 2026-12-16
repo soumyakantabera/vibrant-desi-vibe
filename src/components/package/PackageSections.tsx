@@ -203,11 +203,15 @@ export function PackageBand({ title }: { title?: string }) {
 
 export function PackageStrip({ bare = false }: { bare?: boolean }) {
   const items: { key: PartKey; title: string; body: string }[] = [
-    { key: "live", title: "Live classes", body: "Up to 2 a week · 90 min · about 6 learners." },
+    {
+      key: "live",
+      title: "Live classes",
+      body: "2 or 3 a week · about 6 learners · same teacher.",
+    },
     {
       key: "portal",
       title: "Practice",
-      body: "Daily grammar, vocabulary, reading, speaking: with a streak.",
+      body: "Grammar, vocabulary, reading and speaking sets in Bolo, whenever you want.",
     },
     {
       key: "videos",
@@ -347,7 +351,7 @@ export function WeekStrip() {
               Not “just 2 classes”. <span className="text-brand">English every day.</span>
             </>
           }
-          sub="Two live classes build the habit. Bolo keeps it going every day with a streak, and every week your teacher reviews your reading and speaking, so nothing fades between classes."
+          sub="The live classes build the habit. Between them, practise in Bolo whenever you want, and every week your teacher reviews your reading and speaking, so nothing fades between classes."
         />
         {!still && (
           <div className="mb-3 flex justify-end">
@@ -516,8 +520,8 @@ const LOOP: { tone: Tone; icon: IconName; title: string; body: string }[] = [
   {
     tone: "teal",
     icon: "pen",
-    title: "Practise daily",
-    body: "Grammar and vocabulary every day in Bolo: keep the streak.",
+    title: "Practise in Bolo",
+    body: "Grammar and vocabulary sets in Bolo, whenever you want.",
   },
   {
     tone: "amber",

@@ -64,7 +64,7 @@ const STACK: {
 ];
 
 const COURSE_NAME: Record<BoloLevel, string> = {
-  basic: "Communication Fundamentals",
+  fundamentals: "Communication Fundamentals",
   intermediate: "Intermediate English Communication",
   interactive: "Interactive Speaking",
   business: "Business English",
@@ -154,7 +154,7 @@ export function WhyDifferent({
   compact = false,
   visuals = true,
   table = true,
-  level = "basic",
+  level = "fundamentals",
 }: {
   /**
    * The named-provider table and its mobile cards. Off on the homepage, which

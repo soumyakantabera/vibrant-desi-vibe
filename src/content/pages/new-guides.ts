@@ -726,7 +726,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "After you join" },
       {
         t: "p",
-        text: "Your login for **Bolo**, the practice app, arrives on WhatsApp after admission: daily grammar and vocabulary with a streak, reading and speaking practice, video lessons, and a weekly teacher review. Then your first live class. See [what happens in one class](/what-happens-in-a-live-english-class).",
+        text: "Your login for **Bolo**, the practice app, arrives on WhatsApp after admission: grammar and vocabulary sets you do whenever you want, reading and speaking practice, video lessons, and a weekly teacher review. Then your first live class. See [what happens in one class](/what-happens-in-a-live-english-class).",
       },
     ],
   },
@@ -798,7 +798,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "**Bolo · Practice:** grammar and vocabulary every day with a streak, plus reading and speaking practice.",
+          "**Bolo · Practice:** grammar and vocabulary sets whenever you want, plus reading and speaking practice.",
           "**Bolo · Watch:** video lessons chosen for your course. Tips to start speaking, grammar, fluency, what to do when your mind goes blank.",
           "**Bolo · Review:** every week your teacher reviews the reading and speaking you send.",
           "**Recordings:** every live class is recorded for revision. A missed class can be rescheduled within the same week if a seat is free.",

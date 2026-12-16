@@ -73,8 +73,8 @@ export function BoloSection() {
             }
             title={
               <>
-                Meet Bolo. <span className="text-bolo-teal">English every day,</span> not just on
-                class days.
+                Meet Bolo. <span className="text-bolo-teal">Practise whenever you want,</span>{" "}
+                between classes.
               </>
             }
             sub={`${BOLO.oneLine.replace("Bolo is the Learn With Smile practice app: ", "Bolo holds ")}`}
@@ -131,7 +131,7 @@ export function BoloSection() {
 }
 
 /**
- * "Try Bolo free": the public Bolo demo (BOLO.demoUrl). Opens in a new tab.
+ * "Try the Bolo demo": the public Bolo demo (BOLO.demoUrl). Opens in a new tab.
  * The full app still comes with a paid course; copy says "try", not "free app".
  */
 export function TryBoloButton({
@@ -170,16 +170,17 @@ export function BoloHero() {
             <BoloAppIcon size={20} /> The Learn With Smile practice app
           </p>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] text-ink md:text-6xl">
-            Bolo — <span className="text-bolo-teal">a little English every day,</span> between your
+            Bolo — <span className="text-bolo-teal">practise whenever you want,</span> between your
             live classes.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-ink/80">
-            {BOLO.meaning} Daily practice with a streak, video lessons picked for your course, and a
-            weekly review from your teacher — in one app, included in every course fee.
+            {BOLO.meaning} Practice sets, video lessons picked for your course, and a weekly review
+            from your teacher, in one app included in every course fee. It is self-paced material,
+            not a class.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {[
-              "Daily streak",
+              "Self-paced, no timetable",
               "Practice · Watch · Review",
               "Only our teachers hear you",
               "No extra fee",
@@ -199,11 +200,11 @@ export function BoloHero() {
               Ask about Bolo on WhatsApp
             </WaButton>
             <Link to="/free-consultation" className="btn btn-outline btn-lg">
-              Get a free consultation
+              Book a consultation
             </Link>
           </div>
           <p className="mt-3 text-sm font-semibold text-ink/70">
-            Try the Bolo demo free, with no payment. The full app comes with every paid course.
+            The Bolo demo needs no payment. The full app comes with every paid course.
           </p>
           <div className="mt-8 hidden items-end gap-1 md:flex">
             <BoloParrot pose="wave" size={120} decorative animated />
@@ -317,7 +318,10 @@ export function BoloTryIt() {
             {[
               ["Tap “Start grammar”", "Your next practice is the orange circle on the path."],
               ["Pick a word", "Choose the word that fits the sentence."],
-              ["Check", "Right answer keeps your streak going. Wrong answer shows the rule."],
+              [
+                "Check",
+                "A right answer counts towards this week's sets. A wrong one shows the rule.",
+              ],
             ].map(([t, b], i) => (
               <li
                 key={t}
@@ -346,7 +350,7 @@ export function BoloTryIt() {
 }
 
 const LEVEL_TABS: { level: BoloLevel; label: string; course: string }[] = [
-  { level: "basic", label: "Fundamentals", course: "Communication Fundamentals" },
+  { level: "fundamentals", label: "Fundamentals", course: "Communication Fundamentals" },
   { level: "intermediate", label: "Intermediate", course: "Intermediate English Communication" },
   { level: "interactive", label: "Interactive", course: "Interactive Speaking" },
 ];
@@ -364,7 +368,7 @@ export function BoloLevels() {
             tone="teal"
             eyebrow="Bolo at your level"
             title="Same app — practice set for your course"
-            sub="Basic learners build sentences; Intermediate works on conditionals and 90-second talks; Interactive keeps conversations going; Business and Interview practise the real lines you need."
+            sub="Fundamentals learners build sentences; Intermediate works on conditionals and 90-second talks; Interactive keeps conversations going; Business and Interview practise the real lines you need."
           />
           <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Choose a level">
             {LEVEL_TABS.map((t) => (
@@ -385,7 +389,7 @@ export function BoloLevels() {
             </p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               <li className="text-sm text-ink/85">
-                <strong className="block text-ink">Today's path</strong>
+                <strong className="block text-ink">Your practice path</strong>
                 {L.nodes.map((n) => n.label).join(" → ")}
               </li>
               <li className="text-sm text-ink/85">
@@ -608,7 +612,7 @@ export function BoloMention({ className = "" }: { className?: string }) {
       <span className="min-w-0 flex-1">
         <strong className="block text-sm font-extrabold text-ink">Bolo app included</strong>
         <span className="text-xs text-ink/70 sm:text-sm">
-          Daily practice with a streak, video lessons, weekly teacher review
+          Practise whenever you want, with a weekly teacher review
         </span>
       </span>
       <Icon name="arrow-right" size={18} className="shrink-0 text-bolo-teal" />

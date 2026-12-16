@@ -92,7 +92,7 @@ export function stateBody(st: StateInfo): ArticleBody {
         "No commute and no parking: join from home, hostel or office.",
         "Afternoon, evening and night IST slots: fits shifts and college timings.",
         "Batch of about 6, so you speak more than in a 25–40 seat classroom.",
-        "Daily practice in the Bolo app and a weekly teacher review: classrooms send worksheets.",
+        "Practice in the Bolo app whenever you want, and a weekly teacher review: classrooms send worksheets.",
       ],
     },
     { t: "h2", text: "Cities our learners join from" },

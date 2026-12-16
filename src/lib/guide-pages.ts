@@ -659,7 +659,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What do I do between classes?",
-        a: "Practise in Bolo, the Learn With Smile app: daily grammar and vocabulary with a streak, reading and speaking practice, and video lessons chosen for your course. Every week your teacher reviews the reading and speaking you send. It is included in the monthly fee.",
+        a: "Practise in Bolo, the Learn With Smile app, whenever you want: grammar and vocabulary sets, reading and speaking practice, and video lessons chosen for your course. Every week your teacher reviews the reading and speaking you send. It is included in the monthly fee.",
       },
     ],
   },
