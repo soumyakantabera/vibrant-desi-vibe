@@ -6,9 +6,9 @@ export const COURSES: Record<string, CourseData> = {
     slug: "communication-fundamentals",
     title: "Communication Fundamentals",
     tagline:
-      "For people who understand English but freeze when they speak. 3 live classes a week, 60 minutes each, about 6 learners, the same teacher. ₹1,499/month, inclusive of taxes.",
+      "From the basics to speaking with confidence: a complete brush-up of grammar and everyday English, then speaking in every class. 3 live classes a week, 60 minutes each, about 6 learners, the same teacher. ₹1,499/month, inclusive of taxes.",
     entry:
-      "Minimum level: around A2. You already understand English and can make simple sentences, even slowly. Not a beginner course.",
+      "Starts with a complete brush-up of the basics, so you can join with a little English. You need to read simple English.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "mic",
@@ -89,11 +89,11 @@ export const COURSES: Record<string, CourseData> = {
     faqs: [
       {
         q: "Who is Communication Fundamentals for?",
-        a: "For adults in India who understand English (you read it, write it and follow a meeting) but go silent, translate in your head or switch language when you have to speak. You should already be able to make simple sentences, even slowly. It is not a beginner course.",
+        a: "For adults in India who know some English, or learnt it at school and lost it, and want to speak it. The course starts with a complete brush-up of the basics (grammar, everyday words, sentence patterns), then you speak in every class. You need to be able to read simple English.",
       },
       {
-        q: "I cannot make simple sentences in English yet. Can I join?",
-        a: "Not yet. Our courses start one step above that. Take the 1-minute self-check: if it shows you are starting out, we point you to starter guides and you can check again in 2–3 months.",
+        q: "I only know a little English. Can I join?",
+        a: "Yes. Communication Fundamentals starts with a complete brush-up of the basics, so you can join with a little English. It does not start from zero: if you cannot read simple English yet, the teacher will tell you in the consultation, before you pay anything.",
       },
       {
         q: "Are the classes daily?",
@@ -105,7 +105,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "How long will it take me?",
-        a: "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping. Full B1 takes longer. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
+        a: "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping; starting from the basics takes longer. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
       },
       {
         q: "I am in a Basic Spoken English batch. What happens to me?",
@@ -117,7 +117,7 @@ export const COURSES: Record<string, CourseData> = {
       },
     ],
     prerequisites:
-      "You understand English and can make simple sentences, even slowly (around CEFR A2). For adults 18+.",
+      "You can read simple English. The course brushes up the basics from the start. For adults 18+.",
     support: {
       anchor: "hindi-bengali-support",
       heading: "Hindi and Bengali support",
@@ -192,7 +192,7 @@ export const COURSES: Record<string, CourseData> = {
         "Topics come back every few weeks, harder each time, so you keep what you learn. Most learners need 4–6 months.",
     },
     metaDescription:
-      "For people who understand English but freeze when they speak. Live online, 3 classes a week, about 6 learners, the same teacher.",
+      "From the basics to speaking with confidence: a complete brush-up, then speaking in every class. Live online, 3 classes a week, about 6 learners, the same teacher.",
   },
   "intermediate-english": {
     slug: "intermediate-english",
@@ -212,7 +212,7 @@ export const COURSES: Record<string, CourseData> = {
     liveNote:
       "✓ Live online · ✓ In English · ✓ 30 min grammar + 1 hr communication · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     prerequisites:
-      "You already talk about familiar topics in English, with errors (around CEFR B1). If you understand English but freeze when you speak, start with Communication Fundamentals.",
+      "You already talk about familiar topics in English, with errors (around CEFR B1). If you cannot yet talk about familiar topics, start with Communication Fundamentals.",
     outcomes: [
       "Use all 8 parts of speech, tenses and articles correctly while you talk",
       "Speak for 60–90 seconds on a random topic with fewer fillers (um, ah, like)",

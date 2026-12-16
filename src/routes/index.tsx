@@ -179,7 +179,7 @@ const AUDIENCE: { icon: IconName; who: string; when: string; cls: string; ico: s
   },
 ];
 
-const NOT_FOR = ["Not a beginner course", "Not daily classes", "Not outside India"];
+const NOT_FOR = ["Not daily classes", "Not outside India"];
 
 function WhoFor() {
   return (
@@ -272,7 +272,7 @@ function Courses() {
                       </span>
                     ) : (
                       <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-deep">
-                        {`From ${c.minLevel}`}
+                        {c.minLevel ? `From ${c.minLevel}` : "Basics brush-up"}
                       </span>
                     )}
                   </span>

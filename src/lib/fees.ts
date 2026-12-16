@@ -41,7 +41,7 @@ export type CourseFacts = {
   /** Rough level checked before joining. */
   entry: string;
   /** Lowest CEFR band the course takes, for the level bar on its page. */
-  minLevel: "A2" | "B1";
+  minLevel: "B1" | null;
   /** Typical stay in a few words, for blocks ("4–6 months"). */
   stayShort: string;
   /** Format in a few words, for blocks ("3 × 60 min a week"). */
@@ -66,15 +66,17 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     perWeek: 3,
     stay: "4–6 months, then Intermediate English Communication",
     timeline:
-      "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
-    entry: "around A2: you make simple sentences, slowly, with long pauses",
-    minLevel: "A2",
+      "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping; starting from the basics takes longer.",
+    entry:
+      "any level, from a little English: the course starts with a complete brush-up of the basics",
+    minLevel: null,
     stayShort: "4–6 months",
     formatShort: "3 × 60 min a week",
-    heroLine: "You understand English. Now say it.",
-    forWhom: "People who understand English but freeze when they have to speak it.",
+    heroLine: "From the basics to speaking with confidence.",
+    forWhom:
+      "Adults who know some English, or learnt it at school and lost it, and want to speak it with confidence.",
     notFor:
-      "People who cannot yet make simple sentences in English, school students, and anyone who wants a daily class.",
+      "People who cannot read simple English yet, school students, and anyone who wants a daily class.",
   },
   "intermediate-english": {
     slug: "intermediate-english",

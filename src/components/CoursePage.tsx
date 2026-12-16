@@ -104,7 +104,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     {
       href: "/level-test",
       title: "1-minute English level check",
-      description: "Check you are around A2 before you book. No sign-up.",
+      description: "See where you would start before you book. No sign-up.",
     },
     {
       href: "/how-to-speak-english-fluently",
@@ -428,7 +428,7 @@ export function CoursePage({
             <p className="mt-3 max-w-xl font-display text-lg font-bold text-sunshine md:text-xl">
               {facts?.heroLine ?? shownTagline}
             </p>
-            {facts && <LevelBar min={facts.minLevel} className="mt-5" />}
+            {facts?.minLevel && <LevelBar min={facts.minLevel} className="mt-5" />}
             {facts && (
               <FactBlocks
                 tone="dark"

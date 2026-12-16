@@ -155,7 +155,7 @@ export const CONSULTATION_BOTTLENECKS: {
 }[] = [
   {
     icon: "mic",
-    ifThis: "You understand English well, but freeze and translate in your head when you speak",
+    ifThis: "You know some English, or learnt it and lost it, and freeze when you speak",
     weName: "Speaking in full sentences is the gap",
     weRecommend: `${F.name}: ${F.monthly}, 3 live classes a week`,
     href: F.path,
@@ -305,7 +305,7 @@ export const CONSULTATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do you decide which course I should take?",
-    a: `From how you speak, not from a brochure. Understand English but freeze when you speak → ${F.name} (${F.monthly}, 3 live classes a week). Talk about familiar topics with errors → ${M.name} (${M.monthly}, 2 a week). Grammar fine, freeze under pressure → ${S.name} (${S.monthly}, 2 a week). Interview or admission round within weeks → ${G.name} (${G.display}, 13 classes in 4 weeks). If you cannot yet make simple sentences, we say “not yet” and point you to starter guides.`,
+    a: `From how you speak, not from a brochure. Know some English but need the basics again, or freeze when you speak → ${F.name} (${F.monthly}, 3 live classes a week). Talk about familiar topics with errors → ${M.name} (${M.monthly}, 2 a week). Grammar fine, freeze under pressure → ${S.name} (${S.monthly}, 2 a week). Interview or admission round within weeks → ${G.name} (${G.display}, 13 classes in 4 weeks). If you cannot yet make simple sentences, we say “not yet” and point you to starter guides.`,
   },
   {
     q: "Is the consultation a class or a demo?",

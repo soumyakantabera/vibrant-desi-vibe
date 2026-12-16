@@ -12,11 +12,11 @@ import { FAIR_BILLING } from "@/lib/fair-fees";
 
 /** The one sentence. Never edit it in one place only. */
 export const ALL_IN_ONE =
-  "Learn With Smile runs live online English courses in India for college students, job seekers and working adults who already understand English: batches of about 6, the same teacher, two or three live classes a week, and a spoken level check before you join. It is not a daily class and not a beginner course. Fees start at ₹1,499 a month.";
+  "Learn With Smile runs live online English courses in India for college students, job seekers and working adults who want to speak English, not just read it: batches of about 6, the same teacher, two or three live classes a week, and a spoken level check before you join. It is not a daily class. Communication Fundamentals starts with a complete brush-up of the basics. Fees start at ₹1,499 a month.";
 
 /** The facts line beside every WhatsApp button and under the fee. */
 export const FACTS_LINE =
-  "From ₹1,499/month · 2 or 3 live classes a week, not daily · for adults in India who already understand English.";
+  "From ₹1,499/month · 2 or 3 live classes a week, not daily · for adults in India who want to speak English, not just read it.";
 
 /**
  * The facts line as three blocks, for pages (FactBlocks). Same words as
@@ -26,7 +26,12 @@ export const FACTS_LINE =
 export const FACT_BLOCKS = [
   { icon: "rupee", tone: "sun", top: "From ₹1,499", sub: "a month, all-inclusive" },
   { icon: "calendar", tone: "brand", top: "2 or 3 live classes", sub: "a week, not daily" },
-  { icon: "users", tone: "indigo", top: "Adults in India", sub: "who already understand English" },
+  {
+    icon: "users",
+    tone: "indigo",
+    top: "Adults in India",
+    sub: "who want to speak, not just read",
+  },
 ] as const;
 
 /** Short form for tight spaces (phone bar, cards). */

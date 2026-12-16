@@ -172,7 +172,7 @@ const HOME_FAQS: Faq[] = (() => {
     },
     {
       q: "Do you teach beginners?",
-      a: `No. Every course starts at around A2: you understand simple English and can make short sentences, slowly. If you are not there yet, the teacher tells you in the consultation, before you pay anything. Not sure? The 1-minute self-check on our level test page shows your likely level.`,
+      a: `Yes, in ${F.name}, but not from zero. It starts with a complete brush-up of the basics, so you can join with a little English. If you cannot read simple English yet, the teacher tells you in the consultation, before you pay anything. The other courses start at around B1.`,
     },
     {
       q: "Do you teach outside India?",
@@ -859,7 +859,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "weekly",
     dateModified: "2026-12-16",
     summary:
-      "Homepage. Live online spoken English for placement students, job seekers, working professionals and self-employed people in India who already understand English: four courses in ladder order (Communication Fundamentals, Intermediate English Communication, Interactive Speaking, GDPI & Interview Preparation), 2 or 3 live classes a week with the same teacher, about 6 per batch, from ₹1,499 a month all-inclusive. Not a beginner course, not daily, not outside India. Start with the 1-minute self-check, then a live course consultation or a voice note.",
+      "Homepage. Live online spoken English for placement students, job seekers, working professionals and self-employed people in India who want to speak English, not just read it: four courses in ladder order (Communication Fundamentals, Intermediate English Communication, Interactive Speaking, GDPI & Interview Preparation), 2 or 3 live classes a week with the same teacher, about 6 per batch, from ₹1,499 a month all-inclusive. Not daily, not outside India; Communication Fundamentals starts with a complete brush-up of the basics. Start with the 1-minute self-check, then a live course consultation or a voice note.",
     faqs: HOME_FAQS,
   },
 
@@ -2021,7 +2021,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "communication-fundamentals": {
     title: "Communication Fundamentals | Live English, ₹1,499/mo",
     description:
-      "Live English for adults who understand English but stop after a sentence or two. 3 classes a week, 60 min, about 6 per batch. ₹1,499/month incl. taxes.",
+      "Live English from the basics up: a complete brush-up, then speaking in every class. 3 classes a week, 60 min, about 6 per batch. ₹1,499/month incl. taxes.",
     shortTitle: "Communication Fundamentals",
     keywords: [
       ...SPOKEN_KEYWORDS,
@@ -2033,7 +2033,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/spoken-english.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For adults 18+ who understand simple English but stop after a sentence or two when they speak. Minimum level: around A2. Not a beginner course and not daily. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
+      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For adults 18+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English. Not daily. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
     extraFaqs: [
       {
         q: "What does Communication Fundamentals cost?",
@@ -2041,7 +2041,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       },
       {
         q: "Can a complete beginner join Communication Fundamentals?",
-        a: "No. You need around A2 level: you understand simple English and can say a few sentences about yourself, even with mistakes. If you cannot yet do that, we will tell you honestly after the spoken level check, before you pay anything.",
+        a: "Not from zero. The course starts with a complete brush-up of the basics, so you can join with a little English. You need to read simple English; if you cannot yet, we tell you honestly after the spoken level check, before you pay anything.",
       },
       {
         q: "Can the teacher explain in Hindi or Bengali?",

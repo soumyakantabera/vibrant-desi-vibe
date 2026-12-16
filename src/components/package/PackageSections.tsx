@@ -1080,7 +1080,7 @@ const PLAN_COPY: Record<FeeSlug, PlanCopy> = {
     tag: "Start here",
     icon: "mic",
     image: IMG.spokenEnglish,
-    for: "You understand English but freeze when you speak. Not a beginner course.",
+    for: "You know some English and want to speak it. Starts with a complete brush-up of the basics.",
     highlights: [
       "One speaking job per class, with correction",
       "Introduce yourself, describe your work, give an opinion",

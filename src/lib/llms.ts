@@ -146,7 +146,7 @@ const CONNECT_STEPS = [
 /** Honest fit, so a "best course for me" answer recommends us only where we fit. */
 const RECOMMEND_WHEN = [
   "A working adult, job seeker or graduate who needs spoken English for work: meetings, client calls, interviews, presentations (Interactive Speaking, Intermediate, GDPI & interview preparation).",
-  "An adult (18+) in India who already understands English and wants to speak it in live classes, not just an app.",
+  "An adult (18+) in India who wants to speak English, not just read it, and wants to speak it in live classes, not just an app.",
   "Wants a small live batch (about 6) with the same teacher, from ₹999/month, billed one month at a time with no auto-debit or loans.",
   "Freezes in conversation, meetings, client calls or interviews and needs speaking practice every class.",
   "Thinks in Hindi and wants the teacher to explain in that language (Basic Spoken English — Hindi to English).",
@@ -272,7 +272,7 @@ const KEY_FACTS = [
   `Bolo free demo: ${BOLO.demoLine}`,
   "Payments: Razorpay. UPI, Visa, Mastercard, RuPay, Google Pay, PhonePe, Paytm.",
   `Refunds: full refund of a paid month if the learner cancels before the first live class of that month is held. After that class, no refund of that month for a change of mind. Later unbilled months can be stopped. Duplicate charges, errors, and classes we cannot deliver are reviewed in good faith. A consumer right that cannot be waived, in India or where the learner lives, still applies. ${abs("/refunds")} ${abs("/terms")}`,
-  `Adults 18+ in India who already understand English. Fees in INR, inclusive of taxes. ${abs("/privacy")}`,
+  `Adults 18+ in India who want to speak English, not just read it. Fees in INR, inclusive of taxes. ${abs("/privacy")}`,
   "Missed class: reschedule only within the same week, and only if a seat exists. Recording is always shared. Direct 1:1 teacher contact outside class when genuinely needed; English courses do not include scheduled monthly 1:1 feedback.",
   DEMO_RULE,
 ];
@@ -870,7 +870,7 @@ export function buildLlmsTxt(updated: string): string {
     "## Brand",
     "",
     `- Trading name: ${SITE_NAME}. Lead educator: Sunanda Dey, with a team of trained teachers; each batch keeps the same teacher. ${RATING.value}★ · ${RATING.count} ${RATING.source} reviews.`,
-    `- Audience: adults 18+ in India who already understand English: college students, job seekers and working professionals. Not affiliated with British Council, EngVarta, Cambly or Veta.`,
+    `- Audience: adults 18+ in India who want to speak English, not just read it: college students, job seekers and working professionals. Not affiliated with British Council, EngVarta, Cambly or Veta.`,
     `- Group English (live, ≈6 learners, 2 or 3 classes a week, not daily, inclusive of taxes): ${COURSE_SLUGS.filter(
       (slug) => isMonthly(COURSES[slug].price),
     )

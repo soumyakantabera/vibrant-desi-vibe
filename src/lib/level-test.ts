@@ -96,7 +96,7 @@ const ROOMS: Record<LevelRoomId, LevelRoom> = {
     path: "/course-communication-fundamentals",
     title: "Communication Fundamentals",
     fee: "₹1,499/month · 3 live classes a week, 60 min",
-    why: "Sentence patterns, everyday vocabulary and longer answers, with speaking in every class. Hindi or Bengali explanations when an idea does not land.",
+    why: "A complete brush-up of the basics, then sentence patterns, everyday vocabulary and longer answers, with speaking in every class. Hindi or Bengali explanations when an idea does not land.",
   },
   intermediate: {
     id: "intermediate",

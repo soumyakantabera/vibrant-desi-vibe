@@ -19,6 +19,9 @@ button says **Book a consultation**, not "Reserve a seat".
 | The four beginner and medium articles | `/spoken-english-for-beginners-india`, `/spoken-english-in-hindi`, `/spoken-english-in-bengali` and `/english-hindi-bengali-medium` are **not** redirected. Each is rewritten or removed from Google (noindex) in steps 6 and 8. |
 | Lead quality from the old addresses | The redirects add `?via=basic\|hindi\|bengali\|marathi`; the WhatsApp message then ends "(Arrived through the old … page.)". For one month, admissions checks those leads. If they are still mostly beginners, the old addresses become noindexed "This course has closed" pages instead of redirects. Fundamentals shows its minimum level (around A2) in the first screen, and the self-check comes before anyone pays. |
 | Foreign prices (step 9) | Pulled into step 1, because the fee file could not drop Basic while the foreign list still keyed on it. Old `/<country>` links redirect to the plain page. |
+| Communication Fundamentals level (added 16 Dec, after step 2) | The course takes learners from A1, with a complete brush-up of the basics, and its page names no minimum level (no level bar, no "around A2"). It is not from zero: someone who cannot read simple English yet hears so in the consultation. "Not a beginner course" is dropped site-wide; the homepage FAQ answers "Do you teach beginners?" with "Yes, in Communication Fundamentals, but not from zero". The other three courses keep "around B1". |
+| Audience line (added 16 Dec) | "who already understand English" becomes "who want to speak English, not just read it" in the facts line, fact blocks, the one sentence and the AI files. Fundamentals' preview line becomes "From the basics to speaking with confidence." |
+| Beginner searches (own call, 16 Dec) | Because Fundamentals now honestly serves beginners who are not starting from zero, `/spoken-english-for-beginners-india` is rewritten in steps 6–10 to point to Fundamentals (not noindexed), and "spoken english for beginners" stays a target keyword for that page only. Leads from it are still checked through the `?via=` note for one month. |
 
 ## Facts every step uses
 
@@ -32,8 +35,8 @@ These come from the course and fee files once step 1 is done. No page types them
 | GDPI & Interview Preparation | `/course-gdpi-preparation` (kept) | 13 classes in 4 weeks: 4 × 60 min one-to-one, then 9 × 90 min in a group | ₹4,999 once | 1 month |
 
 - Demo Class: ₹199, adjusted in the fee if the learner joins within 48 hours. Never "free demo".
-- Everyone: adults 18+, in India, who already understand English. About 6 per batch, same teacher, spiral curriculum.
-- Facts line: "From ₹1,499/month · 2 or 3 live classes a week, not daily · for adults in India who already understand English."
+- Everyone: adults 18+, in India, who want to speak English, not just read it. Fundamentals starts with a complete brush-up of the basics (from A1, not from zero). About 6 per batch, same teacher, spiral curriculum.
+- Facts line: "From ₹1,499/month · 2 or 3 live classes a week, not daily · for adults in India who want to speak English, not just read it."
 - Bolo: "Practice materials and the Bolo app: practise whenever you want, with a weekly teacher review."
 - Office: 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Classes are online only.
 
@@ -103,11 +106,11 @@ Files: new `src/routes/course-consultation.tsx`, `free-consultation.tsx` (become
 - `/course-consultation`: what you get, who it is for, the self-check embedded, then WhatsApp with the answers filled in. "Is it free? Yes, there is no charge" in the FAQ only.
 - Level test, 7 taps: 4 can-do questions, goal (4 options), deadline (4), fixed classes (yes / not right now). Seven stars.
 - Screens 0–9 as the cleanup doc describes. Bolo is the host (wave → talk/listen → think → read → mic → think/cheer); Mithu enters once on the result (review, explain, nod or clap by band). Bolo's oops pose appears if fixed classes is "Not right now".
-- Results by band: A1 → starter guides, no consultation; A2 → Fundamentals; B1 → Intermediate; B1+–B2 → Interactive, or GDPI if the goal is interviews and the deadline is within a month. Buttons: Book a consultation · Send a voice note · Ask on WhatsApp.
+- Results by band: A1 and A2 → Fundamentals (A1: "you start with the brush-up"; someone who cannot read the questions is not a result, the consultation handles it); B1 → Intermediate; B1+–B2 → Interactive, or GDPI if the goal is interviews and the deadline is within a month. Buttons: Book a consultation · Send a voice note · Ask on WhatsApp.
 - Motion: CSS transform and opacity only, about 200 ms card slide, one pulse on the tapped answer, 600 ms meter fill, one star burst on A2+ results. Nothing loops. With reduced motion on, everything appears instantly. No emoji, no sound, no typed-out text. Focus moves to each new question.
 - English only: `level-test-i18n.ts` loses Hindi and Bengali; the two test pages close in step 8.
 - The prerendered short answer stays above the test.
-- Small print on every result: "Around A2 means a rough level, not a certificate. There is no charge for the consultation or the voice-note review."
+- Small print on every result: "Your band is a rough level, not a certificate. There is no charge for the consultation or the voice-note review."
 - **Done when:** all four result screens and the "Not right now" path work by touch and keyboard at 360 px, and the WhatsApp text matches the doc.
 
 ### 6. Guides and blogs

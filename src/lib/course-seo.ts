@@ -134,7 +134,9 @@ export function courseSeo(d: CourseData) {
       inLanguage: d.native ? `${d.native.lang}-IN` : "en-IN",
       ...(d.native ? { availableLanguage: [`${d.native.lang}-IN`, "en-IN"] } : {}),
       educationalLevel:
-        (d.feeSlug ?? d.slug) === "communication-fundamentals" ? "Elementary (A2)" : "Intermediate",
+        (d.feeSlug ?? d.slug) === "communication-fundamentals"
+          ? "Beginner to elementary"
+          : "Intermediate",
       ...(d.prerequisites ? { coursePrerequisites: d.prerequisites } : {}),
       typicalAgeRange: "18+",
       teaches: d.outcomes,

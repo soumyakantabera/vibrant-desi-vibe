@@ -80,15 +80,15 @@ function Page() {
               Speak Better English. <span className="text-sunshine">Master In-Demand Skills.</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-white">
-              Three live courses for adults who already understand English: Communication
-              Fundamentals, Intermediate English Communication and Interactive Speaking, plus the
-              4-week GDPI & Interview Preparation course. Business English (meetings, calls and
-              emails) is taught inside Interactive Speaking and Intermediate. From ₹1,499/month,
-              inclusive of taxes.
+              Three live courses for adults who want to speak English, not just read it:
+              Communication Fundamentals, Intermediate English Communication and Interactive
+              Speaking, plus the 4-week GDPI & Interview Preparation course. Business English
+              (meetings, calls and emails) is taught inside Interactive Speaking and Intermediate.
+              From ₹1,499/month, inclusive of taxes.
             </p>
             <p className="mt-3 text-sm text-white/90 max-w-2xl">
               For adults 18+: about 6 learners, the same teacher, 2 or 3 live classes a week. Not
-              daily, and not a beginner course.
+              daily. Communication Fundamentals starts with a complete brush-up of the basics.
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-display font-bold">
               {COURSE_CATEGORIES.flatMap((g) => [...g.slugs]).map((slug) => {
