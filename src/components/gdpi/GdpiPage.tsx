@@ -9,6 +9,7 @@ import {
 import { Layout } from "@/components/Layout";
 import { Icon, type IconName } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
+import { ConsultCta } from "@/components/ConsultCta";
 import { FaqSection } from "@/components/FaqSection";
 import { usePhone } from "@/hooks/use-phone";
 import { PaymentTrust } from "@/components/PaymentTrust";
@@ -25,7 +26,7 @@ import { CONSULTATION_PATH } from "@/lib/consultation";
 
 const G = LINEUP["gdpi-preparation"];
 import { faqAnchor } from "@/lib/anchors";
-import { DEMO_CTA, WHATSAPP_DISPLAY, waLink } from "@/lib/whatsapp";
+import { DEMO_CTA, waLink } from "@/lib/whatsapp";
 import {
   CLASS_KIND,
   GDPI,
@@ -273,20 +274,22 @@ function Hero() {
               </li>
             ))}
           </ul>
-          <div className="mt-7 flex flex-wrap gap-3" data-cta-location="hero">
-            <CurriculumCtas />
+          {/* Same button set as every course hero: Book (with its subtitle),
+              then Check level and WhatsApp. The curriculum ask is a text link. */}
+          <div className="mt-7" data-cta-location="hero">
+            <ConsultCta message={GDPI.waMessage} tone="dark" facts={false} levelTest />
           </div>
-          <p className="mt-3 text-sm text-white/90">
-            Or WhatsApp{" "}
+          <p className="mt-4 text-sm text-white/90">
             <a
-              href={waLink(GDPI.waMessage)}
+              href={waLink(GDPI.waCurriculum)}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-sunshine underline"
+              data-cta-goal="gdpi_curriculum"
             >
-              {WHATSAPP_DISPLAY}
+              {GDPI.curriculumCta}
             </a>{" "}
-            · replies 10am–midnight IST · no sales calls
+            on WhatsApp · replies 10am–midnight IST · no sales calls
           </p>
           <PaymentTrust tone="dark" className="mt-4" />
         </div>
