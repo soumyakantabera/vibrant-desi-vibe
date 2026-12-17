@@ -1632,32 +1632,32 @@ html.js [data-viz="in"] .viz-draw {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
 }
-/* Hero tiles and blocks: the theme's tile colours at --tint-mix strength
-   (65%), mixed over the hero's deep teal (#023428) rather than over the
-   photo, so faces and objects in the photo never show behind the text.
-   Vibrant, but a step deeper than the solid buttons, which stay loudest.
-   White text is 7:1 or better on all four at 65%; keep it at 85% or below.
+/* Hero tiles and blocks: the theme's tile colours at --tint-mix (50%)
+   opacity, so the hero photo shows through, with a light blur behind them
+   so faces and objects in the photo never break up the text. White text
+   stays 5:1 or better even over the brightest part of the phone veil.
+   Buttons stay 100% solid, so they still read as the things to tap.
    .tint-* = level bands, the "Starts at" label and consultation pills;
    .fact-tile = the fee / format / batch tiles (src/components/FactBlocks.tsx),
    locked with !important because dark bands (.bg-brand-deep li / span /
    strong) force their own text colour. */
 :root {
-  --tint-mix: 65%;
+  --tint-mix: 50%;
 }
 .tint-saffron,
 .fact-tile.fact-saffron {
-  background: color-mix(in srgb, var(--tile-saffron) var(--tint-mix), #023428);
+  background: color-mix(in srgb, var(--tile-saffron) var(--tint-mix), transparent);
 }
 .tint-red,
 .fact-tile.fact-red {
-  background: color-mix(in srgb, var(--tile-red) var(--tint-mix), #023428);
+  background: color-mix(in srgb, var(--tile-red) var(--tint-mix), transparent);
 }
 .tint-blue,
 .fact-tile.fact-blue {
-  background: color-mix(in srgb, var(--tile-blue) var(--tint-mix), #023428);
+  background: color-mix(in srgb, var(--tile-blue) var(--tint-mix), transparent);
 }
 .tint-violet {
-  background: color-mix(in srgb, var(--tile-violet) var(--tint-mix), #023428);
+  background: color-mix(in srgb, var(--tile-violet) var(--tint-mix), transparent);
 }
 .tint-saffron,
 .tint-red,
@@ -1665,7 +1665,9 @@ html.js [data-viz="in"] .viz-draw {
 .tint-violet,
 .fact-tile {
   color: #ffffff !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .fact-tile strong,
 .fact-tile span:not([class*="bg-"]) {
