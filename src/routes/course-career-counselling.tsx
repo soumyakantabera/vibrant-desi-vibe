@@ -29,7 +29,7 @@ function Retired() {
           <h1 className="text-3xl text-ink md:text-5xl">We do not offer career counselling.</h1>
           <p className="mt-4 text-lg leading-relaxed text-ink/85">
             The live rooms are Spoken English, Interactive Speaking, Business English and Interview
-            Preparation. From ₹999/month, inclusive of taxes.
+            Preparation. From ₹1,499/month, inclusive of taxes.
           </p>
           <Link to="/english-career" className="btn btn-primary mt-6">
             See the courses

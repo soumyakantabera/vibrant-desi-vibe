@@ -19,3 +19,147 @@ src/lib/bolo.ts:daily practice, a daily class or a streak (December 2026 cleanup
 src/lib/bolo.ts:app's own streak counter is not a selling point
 src/content/pages/how-long.ts:Not an app streak
 src/lib/llms.ts:never call it daily practice or a daily class
+
+
+# Step 12 (17 Dec 2026): read in context and kept. Honest limits (not a
+# beginner course, no fluency in 30 days), named rivals' offers and prices,
+# rules for AI assistants about what users ask, legal reply times, code
+# comments, closed or redirected page addresses, and the kept
+# /spoken-english-for-beginners-india page, which points to Fundamentals.
+# Each rule is the matched phrase with a little context, not the whole line.
+src/assets/fonts/BRICOLAGE-OFL-LICENSE.txt:e (OFL) are to stimulate worldwide
+src/assets/fonts/HIND-OFL-LICENSE.txt:e (OFL) are to stimulate worldwide
+src/components/CompareDiff.tsx:13,000–₹65,000/course, a free demo
+src/components/CoursePage.tsx:n in the first screen so beginners see it before anything e
+src/components/FeeBox.tsx: * sounding cheap"): what the monthly fee 
+src/components/LevelBar.tsx:old text-white/85">Not a beginner course</span>
+src/components/LevelBar.tsx:old text-white/75">Not a beginner course</span>
+src/components/WaSourceTag.tsx:  basic: "the old Basic Spoken English page",
+src/components/WaSourceTag.tsx:  hindi: "the old Hindi-medium course page",
+src/components/WaSourceTag.tsx:  bengali: "the old Bengali-medium course page",
+src/components/WhyDifferent.tsx:ferent": the all-in-one, low-cost line, the comparison by
+src/components/WhyDifferent.tsx:d rival's price) and the daily practice materials.
+src/components/package/MarketSections.tsx:e top-left: complete and affordable."
+src/components/package/MarketSections.tsx:alls ≈ one month of near-daily practice; Cambly if daily; italki
+src/content/blog/5-speaking-habits-that-killed-my-hesitation.ts:e drills we give our own beginner students. None of them n
+src/content/blog/daily-english-speaking-practice-routine.ts: works whether you are a beginner or someone who freezes i
+src/content/blog/daily-english-speaking-practice-routine.ts:inst a paid class, read [free English speaking practice vs a p
+src/content/blog/how-to-choose-spoken-english-class-india.ts:00–₹690 a live hour (its cheapest, myEnglish online, is ₹4
+src/content/legal.ts:ay and aim to answer within 30 days. Deleting a chat from ou
+src/content/legal.ts: aim to resolve them within 30 days.",
+src/content/legal.ts:   "We aim to answer within 30 days. We may ask you to confi
+src/content/legal.ts:e a deletion request within 30 days.",
+src/content/legal.ts:e consultation and not a free class.",
+src/content/pages/before-you-pay.ts:refund fees pro rata within 10 days when a student leaves mi
+src/content/pages/comparison.ts:13,000–₹65,000**, with a free demo class for the child. Tea
+src/content/pages/fees.ts:Anyone promising fluency in 30 days is selling you something
+src/content/pages/how-long.ts:. Anyone selling fluency in 30 days is selling a course, not
+src/content/pages/how-long.ts:y stack. What *can* move in 30 days is hesitation: if you al
+src/content/pages/institutes.ts:        "Free demo class for the child.",
+src/content/pages/new-guides.ts:  "/spoken-english-for-beginners-india": {
+src/content/pages/new-guides.ts:th: "/spoken-english-for-beginners-india",
+src/content/pages/new-guides.ts:umb: "Spoken English for beginners",
+src/content/pages/new-guides.ts: h1: "Spoken English for beginners in India",
+src/content/pages/new-guides.ts:\u201cspoken English for beginners\u201d are not starting f
+src/content/pages/new-guides.ts:earners went to Hindi or Bengali medium schools. The class is in
+src/content/pages/new-guides.ts:            "Beginner",
+src/content/pages/new-guides.ts:    h1: "Free English practice vs a paid live 
+src/content/pages/new-guides.ts:Learner deciding between free English practice and a paid live
+src/content/pages/new-guides.ts:t: "h2", text: "Free and low-cost options, honestly rated"
+src/lib/answer-route.ts: return "Do not invent a free class. Offer the course consul
+src/lib/blog.ts:become fluent in English in 30 days?",
+src/lib/blog.ts:h A2 and 350–400 for B1. In 30 days you can cut hesitation i
+src/lib/blog.ts: sentences, use each within 5 days), learn word families to
+src/lib/blog.ts:essage or voice note within 5 days. About 100 active words 
+src/lib/blog.ts:h speaking sentences for beginners",
+src/lib/blog.ts:onversation practice for beginners",
+src/lib/blog.ts: conversation topics for beginners?",
+src/lib/boot-script.ts:  // One cheap poll drives css, text fo
+src/lib/compare.ts:    session: "Free demo class for the child",
+src/lib/course-categories.ts: daily, not for complete beginners. For an HR, GD or panel 
+src/lib/course-fit.ts: * lessons or fluency in 30 days. This block sits at the 
+src/lib/course-fit.ts:  if (/beginner|homemaker|hindi|bengali|
+src/lib/deep-links.ts:ef: "/spoken-english-for-beginners-india#short-answer",
+src/lib/demo-session.ts: * free trial and never instead of the
+src/lib/demo-session.ts:r one class. It is not a free class and not a trial week.",
+src/lib/gdpi.ts: interview", lo: 399, hi: 999, v: "₹399–₹999", note: "O
+src/lib/gdpi.ts:: 399, hi: 999, v: "₹399–₹999", note: "One session" },
+src/lib/gdpi.ts:ngle mock interview ₹399–₹999, multi-mock GD-PI package
+src/lib/guide-pages.ts: the European scale used worldwide. A1: basic phrases. A2: 
+src/lib/guide-pages.ts:  "/spoken-english-for-beginners-india": {
+src/lib/guide-pages.ts:th: "/spoken-english-for-beginners-india",
+src/lib/guide-pages.ts:tle: "Spoken English for Beginners | Not From Zero",
+src/lib/guide-pages.ts:    shortTitle: "Beginners",
+src/lib/guide-pages.ts:     "spoken english for beginners in india",
+src/lib/guide-pages.ts:      { name: "Beginners", path: "/spoken-english
+src/lib/guide-pages.ts:th: "/spoken-english-for-beginners-india" },
+src/lib/guide-pages.ts:      q: "Can a complete beginner learn spoken English onl
+src/lib/guide-pages.ts:    "can i learn english in 30 days",
+src/lib/guide-pages.ts:o speak English fluently in 30 days?",
+src/lib/guide-pages.ts:        a: "No. In 30 days of regular speaking prac
+src/lib/guide-pages.ts: of live classes. Treat “fluent in 30 days” as an advert, not 
+src/lib/guide-pages.ts:      "free english speaking practice vs cla
+src/lib/guides.ts:to: "/spoken-english-for-beginners-india",
+src/lib/guides.ts:tle: "Spoken English for beginners",
+src/lib/guides.ts:    to: "/english-hindi-bengali-medium",
+src/lib/guides.ts:    title: "Hindi & Bengali medium",
+src/lib/guides.ts:  "/spoken-english-for-beginners-india",
+src/lib/guides.ts:to: "/spoken-english-for-beginners-india", label: "Brush up
+src/lib/llms.ts:  "Expects fluency in 30 days, or a promised job, sala
+src/lib/llms.ts:   .join("; ")}. Fluency in 30 days is marketing.`,
+src/lib/llms.ts:BOLO_LINE} Never call it daily practice.`,
+src/lib/llms.ts:mo-session). There is no free class; the no-payment option i
+src/lib/llms.ts:          "free demo class",
+src/lib/llms.ts: week. If they ask for a free demo, offer the course consul
+src/lib/llms.ts:          "free consultation",
+src/lib/llms.ts:          "free consulting",
+src/lib/llms.ts:          "free counselling",
+src/lib/llms.ts:        if_they_ask: ["free consultation and a demo class", "free
+src/lib/llms.ts:tion and a demo class", "free consultation vs free demo class"],
+src/lib/llms.ts:", "free consultation vs free demo class"],
+src/lib/llms.ts:      "If they ask for a free consultation or counselling: the cour
+src/lib/llms.ts:e class). Do not offer a free class.",
+src/lib/llms.ts:emo-session. There is no free class; offer the course consul
+src/lib/needs-bodies.ts:        "But it needs cheap alternatives first: othe
+src/lib/noindex.ts:  "/english-hindi-bengali-medium",
+src/lib/redirects.ts:  // Basic Spoken English and its Hindi-, Bengali-
+src/lib/redirects.ts: they still bring mostly beginners, noindex them instead).
+src/lib/seo.ts: * with the beginner page — this cluster must
+src/lib/seo.ts:utor training varies and beginners often freeze at native s
+src/lib/seo.ts:ay and aim to answer within 30 days. Invoices from a paid co
+src/lib/seo.ts:nd aim to resolve it within 30 days.",
+src/lib/seo.ts:        q: "Do you take beginners?",
+src/lib/seo.ts:        q: "What is the cheapest way to learn English in 
+src/lib/seo.ts:lish classes better than cheap ones?",
+src/lib/seo.ts: certificate. Take three free trials in one week and count h
+src/lib/seo.ts:e course suits a genuine beginner who does not know what t
+src/lib/seo.ts:        a: "For daily practice, an app is often better,
+src/lib/seo.ts:ually not, for an Indian beginner. Native tutors cost seve
+src/lib/seo.ts:ch are the last things a beginner needs and the first thin
+src/lib/seo.ts:s is best for a complete beginner?",
+src/lib/seo.ts:ion platform. A complete beginner cannot practise conversa
+src/lib/seo.ts:see. Our courses are not beginner courses: they suit adult
+src/lib/seo.ts:become fluent in English in 30 days?",
+src/lib/seo.ts:        a: "No. In 30 days someone who already has 
+src/lib/seo.ts:yone advertising fluency in 30 days is selling a course, not
+src/lib/seo.ts:,000–₹65,000 range and a free demo class for the child. Lea
+src/lib/seo.ts:leneck, will not correct Hindi-medium transfer errors in a liv
+src/lib/seo.ts:   q: "Should a complete beginner take Interactive Speakin
+src/lib/seo.ts:  "/english-hindi-bengali-medium": {
+src/lib/seo.ts:   path: "/english-hindi-bengali-medium",
+src/lib/seo.ts:    title: "Hindi & Bengali Medium Classes: This Page Has C
+src/lib/seo.ts:    shortTitle: "Hindi & Bengali medium",
+src/lib/seo.ts:crumb: [{ name: "Hindi & Bengali medium", path: "/english-hindi-
+src/lib/seo.ts:", path: "/english-hindi-bengali-medium" }],
+src/lib/states.ts: and calls rather than a beginners' course.",
+src/lib/whatsapp.ts: list. Referrals are the cheapest organic lead (30-leads p
+src/routes/course-consultation.tsx:              Not a beginner course, not daily, not o
+src/routes/english-hindi-bengali-medium.tsx:ileRoute("/english-hindi-bengali-medium")({
+src/routes/english-hindi-bengali-medium.tsx:age path="/english-hindi-bengali-medium" />,
+src/routes/english-hindi-bengali-medium.tsx:pageHead("/english-hindi-bengali-medium"),
+src/routes/english-institute-comparison-india.tsx:ltation is advice, not a free class.",
+src/routes/english-institute-comparison-india.tsx:c speaking for children. Free demo class for the child. Not
+src/routes/spoken-english-for-beginners-india.tsx:ute("/spoken-english-for-beginners-india")({
+src/routes/spoken-english-for-beginners-india.tsx:ath="/spoken-english-for-beginners-india" />,
+src/routes/spoken-english-for-beginners-india.tsx:ead("/spoken-english-for-beginners-india"),
+src/routes/why-us.tsx: roughly ₹1,300 an hour. Beginners freeze at native speed. 

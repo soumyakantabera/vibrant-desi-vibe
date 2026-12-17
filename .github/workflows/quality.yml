@@ -62,6 +62,9 @@ jobs:
           }
           NODE
 
+      - name: Wording check (December 2026 cleanup)
+        run: bash scripts/wording-check.sh
+
       - name: Build and prerender every public page
         env:
           BASE_PATH: /

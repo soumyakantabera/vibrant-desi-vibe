@@ -269,7 +269,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/how-to-speak-english-fluently",
     title: "How to speak English fluently",
-    sub: "Fluency is speaking minutes, not 30-day ads. A 6-month map from zero.",
+    sub: "Fluency is speaking minutes, not 30-day ads. A month-by-month map.",
     icon: "record_voice_over",
     color: "indigo",
     group: "choose",
@@ -357,7 +357,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/english-for-it-professionals-india",
     title: "English for IT professionals",
-    sub: "Standups, tickets, client calls. Same IST batches. Workplace ₹2,499/mo.",
+    sub: "Standups, tickets, client calls. Same IST batches. Intermediate ₹1,999/mo.",
     icon: "computer",
     color: "brand",
     group: "work",
@@ -413,7 +413,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-for-homemakers-india",
     title: "Daytime batches (closed)",
-    sub: "Daytime IST batches. From shops to school meetings. ₹999/mo.",
+    sub: "Daytime IST batches. From shops to school meetings. ₹1,499/mo.",
     icon: "diversity_3",
     color: "coral",
     group: "audience",

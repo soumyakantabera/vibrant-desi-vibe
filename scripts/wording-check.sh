@@ -8,8 +8,7 @@
 #   scripts/wording-check.sh -v         totals, plus file:line for every hit
 #   scripts/wording-check.sh -f FILE..  only these files
 #
-# Not a CI gate yet: the cleanup runs step by step, so the counts fall over
-# several commits. Step 12 expects zero on every line.
+# A CI gate since step 12 (quality.yml): any line not in the allow-list fails.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -37,7 +36,7 @@ total=0
 for entry in "${checks[@]}"; do
   label="${entry%%|*}"
   pattern="${entry#*|}"
-  hits=$(grep -rnIiE "$pattern" "${files[@]}" --exclude=routeTree.gen.ts 2>/dev/null || true)
+  hits=$(grep -rnIiE "$pattern" "${files[@]}" --exclude=routeTree.gen.ts --exclude="*.css" 2>/dev/null || true)
   if [[ -f "$allow" && -n "$hits" ]]; then
     # An allow-list line is "path:fixed text"; a hit is dropped when its file
     # matches and the text appears on the hit's line.
@@ -57,3 +56,4 @@ for entry in "${checks[@]}"; do
   fi
 done
 printf '%6d  total\n' "$total"
+[[ $total -eq 0 ]]

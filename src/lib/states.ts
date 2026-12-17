@@ -178,7 +178,6 @@ export const STATES: StateInfo[] = [
       "spoken english classes lucknow online",
       "spoken english classes uttar pradesh",
       "english speaking course noida online",
-      "hindi medium english speaking class up",
       "english speaking class kanpur online",
     ],
   },
@@ -231,7 +230,6 @@ export const STATES: StateInfo[] = [
       "spoken english classes patna online",
       "spoken english classes bihar",
       "english speaking course in hindi bihar",
-      "hindi medium english class patna",
     ],
   },
   {
@@ -352,7 +350,6 @@ export const STATES: StateInfo[] = [
       "spoken english classes indore online",
       "spoken english classes bhopal",
       "english speaking course madhya pradesh",
-      "hindi medium english speaking class indore",
     ],
   },
   {
@@ -403,7 +400,6 @@ export const STATES: StateInfo[] = [
       "spoken english classes jaipur online",
       "spoken english classes rajasthan",
       "english speaking course kota students",
-      "hindi medium english speaking class jaipur",
     ],
   },
   {
@@ -575,7 +571,6 @@ export const STATES: StateInfo[] = [
       "spoken english classes ranchi online",
       "spoken english classes jamshedpur",
       "english speaking course jharkhand",
-      "hindi medium english class ranchi",
     ],
   },
   {

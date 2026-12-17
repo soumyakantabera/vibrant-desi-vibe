@@ -312,7 +312,7 @@ export const CITIES: CityRecord[] = [
           "**GIFT City and finance roles:** meetings with overseas teams. See [English for client calls](/english-for-client-calls-india).",
         ],
       },
-      { t: "h2", text: "Gujarati or Hindi medium" },
+      { t: "h2", text: "Went to a Gujarati or Hindi school?" },
       {
         t: "p",
         text: "Gujarati is not used as a bridge language. Most Ahmedabad learners are comfortable in Hindi, and in [Communication Fundamentals](/course-communication-fundamentals) the teacher can explain stuck concepts in Hindi before moving you back to English.",

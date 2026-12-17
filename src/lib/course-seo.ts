@@ -130,13 +130,12 @@ export function courseSeo(d: CourseData) {
       description: extra?.description ?? d.metaDescription,
       url,
       image: [abs(ogImage)],
-      // The teaching language: Hindi/Bengali-medium courses are taught in that
-      // language with English practice; the page itself stays en-IN.
+      // Courses are taught in English; the page itself stays en-IN.
       inLanguage: d.native ? `${d.native.lang}-IN` : "en-IN",
       ...(d.native ? { availableLanguage: [`${d.native.lang}-IN`, "en-IN"] } : {}),
       educationalLevel:
         (d.feeSlug ?? d.slug) === "communication-fundamentals"
-          ? "Beginner to elementary"
+          ? "Elementary (A1–A2)"
           : "Intermediate",
       ...(d.prerequisites ? { coursePrerequisites: d.prerequisites } : {}),
       typicalAgeRange: "18+",

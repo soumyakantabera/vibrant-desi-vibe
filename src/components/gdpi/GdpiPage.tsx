@@ -193,7 +193,7 @@ function PassCard() {
 
 /**
  * The page's paired buttons: ask for the full curriculum on WhatsApp, then
- * book the free consultation. Replaces a generic "Chat on WhatsApp".
+ * book the course consultation. Replaces a generic "Chat on WhatsApp".
  */
 function CurriculumCtas({ block = false }: { block?: boolean }) {
   const w = block ? "w-full" : "";
@@ -1719,7 +1719,7 @@ function Counts() {
               marked rounds + 4 hours one-to-one
             </p>
             <p className="text-sm font-semibold text-white/90">
-              In 30 days · ₹4,999 · no admission fee
+              13 classes in 4 weeks · ₹4,999 · no admission fee
             </p>
           </div>
           <div className="count-bar relative z-10 mt-3" aria-hidden="true">

@@ -35,7 +35,7 @@ export const Route = createFileRoute("/why-us")({
               {
                 "@type": "ListItem",
                 position: 1,
-                name: "₹999/month live teaching, inclusive of taxes",
+                name: "₹1,499/month live teaching, inclusive of taxes",
               },
               {
                 "@type": "ListItem",
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/why-us")({
               {
                 "@type": "ListItem",
                 position: 4,
-                name: "500+ learners across 11 Indian states from ₹999/month",
+                name: "500+ learners across 11 Indian states from ₹1,499/month",
               },
             ],
           }),
@@ -82,21 +82,21 @@ const MARKET = [
     icon: "trophy" as const,
     tag: "Brand-name groups",
     title: "Curriculum. Limited talking.",
-    body: "Structured CEFR groups, often 8–12. British Council India lists classroom modules at ₹8,900–₹9,900 for 22.5 hours and online credit packs from ₹10,350 for 15 hours. Real curriculum. We train speaking from ₹999/mo, inclusive of taxes. Sit IELTS with the test board when a visa or university form actually asks — we do not sell that paper.",
+    body: "Structured CEFR groups, often 8–12. British Council India lists classroom modules at ₹8,900–₹9,900 for 22.5 hours and online credit packs from ₹10,350 for 15 hours. Real curriculum. We train speaking from ₹1,499/mo, inclusive of taxes. Sit IELTS with the test board when a visa or university form actually asks — we do not sell that paper.",
     stat: "₹8,900+ / 22.5 hrs",
   },
   {
     color: "brand" as const,
     icon: "smile" as const,
     tag: "Learn With Smile",
-    title: "₹999/mo. 7 years. 500+.",
+    title: "₹1,499/mo. 7 years. 500+.",
     body: `${RATING_DISPLAY} on ${RATING.source} (${RATING.count} reviews). Named teacher, 7 years, 500+ learners. Inclusive of taxes. Batches have about 6 learners so you actually speak.`,
-    stat: "From ₹999/mo · inclusive of taxes",
+    stat: "From ₹1,499/mo · inclusive of taxes",
   },
 ];
 
 function Page() {
-  const wa = "Hi, I want a free consultation for spoken English at Learn With Smile.";
+  const wa = "Hi, I want a course consultation for spoken English at Learn With Smile.";
   return (
     <Layout waMessage={wa} footerImage={IMG.liveClass}>
       <section className="hero-teal relative overflow-hidden">
@@ -121,7 +121,7 @@ function Page() {
             </h1>
             <p className="mt-5 text-base text-white md:text-lg">
               A teacher who knows your name. 500+ learners, 7 years, about 6 in a batch. You speak
-              every class. Kolkata, pan-India, now worldwide. From ₹999/mo, inclusive of taxes.
+              every class. Kolkata and live online across India. From ₹1,499/mo, inclusive of taxes.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <WaButton message={wa} variant="wa" size="lg">
@@ -226,7 +226,7 @@ function Page() {
           <FeatureCard icon="play" color="brand" title="100% Live, Always">
             Real teacher, real time, real Q&A. No passive video sold as a class.
           </FeatureCard>
-          <FeatureCard icon="rupee" color="sunshine" title="From ₹999/mo, inclusive of taxes">
+          <FeatureCard icon="rupee" color="sunshine" title="From ₹1,499/mo, inclusive of taxes">
             No material fee. Monthly UPI.
           </FeatureCard>
           <FeatureCard icon="star" color="coral" title={`${RATING_DISPLAY} ${RATING.source}`}>
@@ -264,8 +264,8 @@ function Page() {
         faqs={PAGES["/why-us"].faqs ?? []}
         eyebrow="Why Us FAQs"
         title="How We Teach — Questions Answered"
-        subtitle="₹999/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6."
-        waMessage="Hi, I want a free consultation to know how your spoken English classes work."
+        subtitle="₹1,499/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6."
+        waMessage="Hi, I want a course consultation to know how your spoken English classes work."
       />
 
       <section className="hero-light section bg-paper">
@@ -280,7 +280,7 @@ function Page() {
           <div className="text-cream">
             <h2 className="text-cream section-title">Ready to start?</h2>
             <p className="mt-3 text-white/95">
-              Chat on WhatsApp. 7 years, 500+ learners, from ₹999/mo, inclusive of taxes.
+              Chat on WhatsApp. 7 years, 500+ learners, from ₹1,499/mo, inclusive of taxes.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <WaButton message={wa} variant="wa" size="lg">

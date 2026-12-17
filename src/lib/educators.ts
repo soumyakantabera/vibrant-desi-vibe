@@ -218,7 +218,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
     background: [
       "Trained in the Learn With Smile live-class method",
       "Fluent in English, Hindi and Bengali",
-      "Works with learners from Hindi- and Bengali-medium schools",
+      "Works with learners from Hindi and Bengali schools",
       "Mentored by lead educator Sunanda Dey",
     ],
     focus: [

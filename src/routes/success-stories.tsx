@@ -19,7 +19,7 @@ const STORIES = [
     name: "Neha Patel",
     detail: "Business English · Tax Analyst, Ahmedabad",
     waMessage:
-      "Hi, I saw Neha's story and I want a free consultation for meetings and client-call English.",
+      "Hi, I saw Neha's story and I want a course consultation for meetings and client-call English.",
   },
   {
     quote:
@@ -27,14 +27,15 @@ const STORIES = [
     name: "Rohan Deshpande",
     detail: "Business English · Chartered Accountant, Mumbai",
     waMessage:
-      "Hi, I saw Rohan's story and I want a free consultation for meetings and client-call English.",
+      "Hi, I saw Rohan's story and I want a course consultation for meetings and client-call English.",
   },
   {
     quote:
       "I knew the argument in Telugu. Bengaluru clients wanted it in English. Three months later I brief in both.",
     name: "Kavya Reddy",
     detail: "Spoken English · Advocate, Hyderabad",
-    waMessage: "Hi, I saw Kavya's story and I want a free consultation for Basic Spoken English.",
+    waMessage:
+      "Hi, I saw Kavya's story and I want a course consultation for Communication Fundamentals.",
   },
   {
     quote:
@@ -42,14 +43,15 @@ const STORIES = [
     name: "Ananya Iyer",
     detail: "Interactive Speaking · Data Analyst, Bengaluru",
     waMessage:
-      "Hi, I saw Ananya's story and I want a free consultation for Interactive Speaking Class.",
+      "Hi, I saw Ananya's story and I want a course consultation for Interactive Speaking Class.",
   },
   {
     quote:
       "The promotion board was in English. Mock interviews, live, around six learners. I got the Assistant Manager seat.",
     name: "Vikram Singh",
     detail: "Spoken English · Bank Asst. Manager, Delhi",
-    waMessage: "Hi, I saw Vikram's story and I want a free consultation for Basic Spoken English.",
+    waMessage:
+      "Hi, I saw Vikram's story and I want a course consultation for Communication Fundamentals.",
   },
   {
     quote:
@@ -57,14 +59,14 @@ const STORIES = [
     name: "Aditya Nair",
     detail: "Business English · BI Analyst, Pune",
     waMessage:
-      "Hi, I saw Aditya's story and I want a free consultation for meetings and client-call English.",
+      "Hi, I saw Aditya's story and I want a course consultation for meetings and client-call English.",
   },
 ];
 
 function Page() {
   return (
     <Layout
-      waMessage="Hi, I read the success stories and I want a free consultation for spoken English."
+      waMessage="Hi, I read the success stories and I want a course consultation for spoken English."
       footerImage={IMG.graduation}
     >
       <section className="hero-teal relative">
@@ -107,7 +109,7 @@ function Page() {
         eyebrow="Results FAQs"
         title="Do Online English Classes Actually Change Careers?"
         subtitle="What our learners achieved, and what English can and cannot do for you."
-        waMessage="Hi, I read the success stories and I want a free consultation for spoken English."
+        waMessage="Hi, I read the success stories and I want a course consultation for spoken English."
       />
 
       <section className="section bg-brand-soft/40">
@@ -118,14 +120,14 @@ function Page() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">
             <WaButton
-              message="Hi, I'd like a free consultation for spoken English. Please send the booking link."
+              message="Hi, I'd like a course consultation for spoken English. Please send the booking link."
               variant="sun"
               size="lg"
             >
-              Get Free Consultation
+              Book a consultation
             </WaButton>
             <WaButton
-              message="Hi, I want a free consultation to choose my spoken English course."
+              message="Hi, I want a course consultation to choose my spoken English course."
               variant="wa"
               size="lg"
             >

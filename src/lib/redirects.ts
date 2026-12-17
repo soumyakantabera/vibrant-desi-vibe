@@ -8,7 +8,7 @@ import { RETIRED_CITY_PATHS, RETIRED_CITY_REDIRECT, RETIRED_CITY_TARGET } from "
  * Old paths stay out of ALL_PATHS, the sitemap and the llms files.
  */
 export const REDIRECTS: Record<string, string> = {
-  // The free consultation is counselling, not a class; the URL said "demo".
+  // The course consultation is advice, not a class; the URL said "demo".
   // Moved October 2026.
   "/book-free-demo": "/course-consultation",
   // The consultation page took the self-check and a new name in December

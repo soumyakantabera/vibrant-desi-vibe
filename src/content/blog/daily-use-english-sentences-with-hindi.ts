@@ -210,7 +210,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "These six account for a large share of the corrections our teachers make in the first month of [Basic Spoken English](/course-communication-fundamentals). Fix them once, out loud, and many sentences on this page start sounding natural on their own.",
+    text: "These six account for a large share of the corrections our teachers make in the first month of [Communication Fundamentals](/course-communication-fundamentals). Fix them once, out loud, and many sentences on this page start sounding natural on their own.",
   },
 
   { t: "h2", text: "How to practise these sentences in 10 minutes a day" },

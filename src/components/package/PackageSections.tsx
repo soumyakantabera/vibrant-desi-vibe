@@ -186,7 +186,7 @@ export function PackageBand({ title }: { title?: string }) {
             One fee · the complete package
           </p>
           <h2 className="mt-2 font-extrabold text-ink section-title">
-            {title ?? <>Live classes, the Bolo app and the same teacher, from ₹999/month.</>}
+            {title ?? <>Live classes, the Bolo app and the same teacher, from ₹1,499/month.</>}
           </h2>
         </div>
         <Link

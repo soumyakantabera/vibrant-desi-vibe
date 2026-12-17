@@ -107,7 +107,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "Course",
-        "Interactive Speaking (meetings, calls, presentations); emails and tone in Intermediate Spoken English",
+        "Interactive Speaking (meetings, calls, presentations); emails and tone in Intermediate English Communication",
       ],
       ["Duration", "3 months"],
       ["Frequency", "Up to 2 class days per week"],

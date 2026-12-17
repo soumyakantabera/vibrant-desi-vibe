@@ -201,7 +201,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
         a: "Yes, if the room is small enough that you speak every hour and someone corrects the same error until it goes. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; most learners stay 4–6 months. 30-day fluency is marketing.",
       },
       {
-        q: "I studied in a Hindi or Bengali medium school. Can I still join?",
+        q: "I studied in a Hindi or Bengali school. Can I still join?",
         a: "Yes. Most of our learners did. The class is English; when a concept stalls the teacher explains in Hindi or Bengali, then you go back to English. That support is part of Communication Fundamentals.",
       },
       {
@@ -250,7 +250,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What is the fee for the intermediate course at Learn With Smile?",
-        a: "Intermediate Spoken English is ₹1,999 per month, inclusive of taxes, for 4 months: up to 2 live classes a week of 90 minutes, about 6 learners. Each class is 30 minutes of grammar and 1 hour of communication. The course is extendable.",
+        a: "Intermediate English Communication is ₹1,999 per month, inclusive of taxes, usually for 8–12 months: 2 live classes a week of 90 minutes, about 6 learners. Each class is 30 minutes of grammar and 1 hour of communication. The course is extendable.",
       },
       {
         q: "Is an intermediate course the same as an advanced spoken English course?",
@@ -280,7 +280,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Speak fluently", path: "/how-to-speak-english-fluently" },
     ],
     summary:
-      "How to speak English fluently: speaking minutes, a 6-month map from zero, and five drills that cost nothing. Paid class only if you need a syllabus and a seat.",
+      "How to speak English fluently: speaking minutes, a month-by-month map, and five drills that cost nothing. Paid class only if you need a syllabus and a seat.",
     faqs: [
       {
         q: "How can I speak English fluently?",
@@ -386,7 +386,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
   "/is-learn-with-smile-genuine": {
     path: "/is-learn-with-smile-genuine",
     title: "Is Learn With Smile Genuine? Reviews, Fees, Refunds",
-    description: `Registered in Kolkata (GSTIN), 7 years, ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. Monthly billing, no auto-debit, refund rule in writing. From ₹999/mo.`,
+    description: `Registered in Kolkata (GSTIN), 7 years, ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. Monthly billing, no auto-debit, refund rule in writing. From ₹1,499/mo.`,
     shortTitle: "Is it genuine?",
     keywords: [
       "is learn with smile genuine",
@@ -595,7 +595,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     faqs: [
       {
         q: "How much does IELTS coaching cost in India in 2026?",
-        a: "Full IELTS courses typically run ₹8,000–₹35,000, with large-institute classrooms at the higher end and 20–40 students per batch. The IELTS exam fee is separate: ₹19,000 since April 2026, paid to IDP, the IELTS provider in India. Learn With Smile does not sell IELTS as a course. If you cannot yet hold a conversation, start with Spoken English at ₹999/month.",
+        a: "Full IELTS courses typically run ₹8,000–₹35,000, with large-institute classrooms at the higher end and 20–40 students per batch. The IELTS exam fee is separate: ₹19,000 since April 2026, paid to IDP, the IELTS provider in India. Learn With Smile does not sell IELTS as a course. If you cannot yet hold a conversation, start with Spoken English at ₹1,499/month.",
       },
       {
         q: "Does IELTS coaching guarantee Band 7?",

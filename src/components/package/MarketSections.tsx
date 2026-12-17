@@ -99,7 +99,7 @@ const BRANDS: Brand[] = [
     name: "Learn With Smile",
     short: "LWS",
     tone: "green",
-    fee: "₹999–₹1,999/mo, tax incl.",
+    fee: "₹1,499–₹1,999/mo, tax incl.",
     us: true,
   },
   {
@@ -162,7 +162,7 @@ const SCORE = BRANDS.map((_, bi) =>
 
 /** Typical monthly spend, ₹ (assumptions are printed under the chart). */
 const SPEND: [number, number][] = [
-  [999, 2499],
+  [1499, 1999],
   [2700, 2700],
   [8000, 15000],
   [2000, 32000],
@@ -245,7 +245,7 @@ function PositionChart() {
           fill="var(--tile-green)"
           data-chart-label
         >
-          THE GAP · complete + affordable
+          THE GAP · complete, ₹1,499–₹1,999
         </text>
         {[0, 2, 4, 6, 8].map((s) => (
           <g key={s}>
@@ -465,7 +465,7 @@ const GAP_TILES: { tone: Deep; icon: IconName; who: string; gets: string; misses
     tone: "slate",
     icon: "computer",
     who: "AI apps",
-    gets: "Cheap daily practice",
+    gets: "Practice at any hour",
     misses: "No people, no pressure, no teacher review",
   },
   {

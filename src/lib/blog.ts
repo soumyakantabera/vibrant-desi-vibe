@@ -302,7 +302,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "Does Learn With Smile teach public speaking?",
-        a: "Not as a separate course. Presentations with Q&A are part of Interactive Speaking (3 months, ₹1,599/month, inclusive of taxes), and Intermediate Spoken English ends with a 2–3 minute presentation.",
+        a: "Not as a separate course. Presentations with Q&A are part of Interactive Speaking (3 months, ₹1,599/month, inclusive of taxes), and Intermediate English Communication ends with a 2–3 minute presentation.",
       },
     ],
   },

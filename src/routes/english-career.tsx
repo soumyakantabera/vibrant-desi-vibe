@@ -63,7 +63,7 @@ export const Route = createFileRoute("/english-career")({
 });
 
 function Page() {
-  const wa = "Hi, I want a free consultation for English and Career.";
+  const wa = "Hi, I want a course consultation for English and Career.";
   return (
     <Layout waMessage={wa} footerImage={IMG.groupClass}>
       <section className="hero-teal relative overflow-hidden">
@@ -275,7 +275,7 @@ function Page() {
         eyebrow="Course FAQs"
         title="Choosing Between Our Courses"
         subtitle="Fundamentals, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
-        waMessage="Hi, I want a free consultation to choose my spoken English course."
+        waMessage="Hi, I want a course consultation to choose my spoken English course."
       />
 
       <section className="hero-light section bg-paper">

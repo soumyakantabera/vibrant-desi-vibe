@@ -48,7 +48,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What a working week can look like" },
   {
     t: "p",
-    text: "Two live hours. Ten to fifteen minutes a day: one voice note, one status update said out loud, one sentence reused from class. That is enough. More than that and people quit. [How long fluency takes](/how-long-to-learn-spoken-english) if you want the 6-month clock.",
+    text: "Two live hours. Ten to fifteen minutes a day: one voice note, one status update said out loud, one sentence reused from class. That is enough. More than that and people quit. [How long fluency takes](/how-long-to-learn-spoken-english) if you want the month-by-month map.",
   },
   {
     t: "p",

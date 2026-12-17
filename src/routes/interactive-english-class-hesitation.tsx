@@ -59,7 +59,7 @@ function Page() {
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="Freeze and interactive class"
-      waMessage="Hi, I freeze when I speak and I want a free consultation for Interactive Speaking Class."
+      waMessage="Hi, I freeze when I speak and I want a course consultation for Interactive Speaking Class."
       ctaTitle="Count how many times you speak"
       ctaBody="One Interactive hour. About 6 learners."
     />

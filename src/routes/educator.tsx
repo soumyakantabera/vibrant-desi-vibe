@@ -133,7 +133,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
 function Page() {
   return (
     <Layout
-      waMessage="Hi, I want a free consultation with Sunanda for spoken English."
+      waMessage="Hi, I want a course consultation with Sunanda for spoken English."
       footerImage={IMG.teacherWoman}
     >
       <section className="hero-teal relative">
@@ -237,7 +237,7 @@ function Page() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">
             <WaButton
-              message="Hi, I want a free consultation with Sunanda for spoken English."
+              message="Hi, I want a course consultation with Sunanda for spoken English."
               variant="wa"
               size="lg"
             >

@@ -86,7 +86,7 @@ export const ANSWER_PAGES: { label: string; href: string }[] = [
     href: "/what-happens-in-a-live-english-class#short-answer",
   },
   {
-    label: "Spoken English for beginners, from zero",
+    label: "Brush up the basics, not from zero",
     href: "/spoken-english-for-beginners-india#short-answer",
   },
   { label: "Which class do I need?", href: "/spoken-business-or-interactive-english" },

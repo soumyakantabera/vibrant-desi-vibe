@@ -16,7 +16,7 @@ export const Route = createFileRoute("/founder")({
 
 function Page() {
   return (
-    <Layout waMessage="Hi, I want a free consultation with Sunanda for spoken English.">
+    <Layout waMessage="Hi, I want a course consultation with Sunanda for spoken English.">
       <Navigate to="/educator" replace />
       <section className="section">
         <div className="container-x max-w-xl py-16">

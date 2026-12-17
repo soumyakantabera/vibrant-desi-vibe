@@ -37,7 +37,7 @@ export const NEEDS: Record<NeedKey, Need> = {
     label: "BPO / voice process",
     title: "English for BPO Jobs | Voice Round & Versant Prep",
     description:
-      "What the BPO voice round and Versant/SVAR spoken tests check, how to practise for them, and which live class fits. From ₹999/month, about 6 per batch.",
+      "What the BPO voice round and Versant/SVAR spoken tests check, how to practise for them, and which live class fits. From ₹1,499/month, about 6 per batch.",
     h1: "English for BPO and voice-process jobs",
     eyebrow: "Jobs · BPO / voice process",
     standfirst:
@@ -57,7 +57,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       "voice and accent training online india",
     ],
     summary:
-      "Guide: English for BPO / voice-process jobs in India. Versant (Pearson, AI-scored, ~15–20 minutes) and SHL SVAR spoken tests appear early in many voice hiring processes, then HR, operations and client rounds. Practise sentence clarity, listen-and-repeat, and customer-call structure. Learn With Smile: Basic Spoken English ₹999/month (also taught through Hindi or Bengali), Interactive Speaking ₹1,599/month. No job guarantee.",
+      "Guide: English for BPO / voice-process jobs in India. Versant (Pearson, AI-scored, ~15–20 minutes) and SHL SVAR spoken tests appear early in many voice hiring processes, then HR, operations and client rounds. Practise sentence clarity, listen-and-repeat, and customer-call structure. Learn With Smile: Communication Fundamentals ₹1,499/month (3 live classes a week), Interactive Speaking ₹1,599/month. No job guarantee.",
     waMessage:
       "Hi, I am preparing for a BPO / voice-process job. Which English course should I take?",
     faqs: [
@@ -66,8 +66,8 @@ export const NEEDS: Record<NeedKey, Need> = {
         a: "Many voice-process employers use an AI-scored spoken test (Pearson's Versant or SHL's SVAR are common) usually early in the process, before HR and operations rounds. Companies rarely publish which test or cut-off they use, so the safest preparation is real speaking practice: reading aloud, listen-and-repeat, short answers and customer-call role-plays.",
       },
       {
-        q: "Can I prepare for a BPO job if I studied in Hindi or Bengali medium?",
-        a: "Yes. Learn With Smile's Basic Spoken English is also taught Hindi to English and Bengali to English: a teacher who speaks your language explains what does not land, and you speak English in every class. ₹999/month, about 6 learners, daily practice in the Bolo app. Message us on WhatsApp for a free consultation.",
+        q: "Can I prepare for a BPO job if I studied in a Hindi or Bengali school?",
+        a: "Yes, if you understand English when you read or hear it. Communication Fundamentals is taught in English, and the teacher can explain a hard point in Hindi or Bengali when needed. ₹1,499/month, 3 live classes a week, about 6 learners, practice in the Bolo app between classes. Take the 1-minute level check, then book a course consultation.",
       },
       {
         q: "Do you guarantee a BPO job?",
@@ -167,7 +167,7 @@ export const NEEDS: Record<NeedKey, Need> = {
     standfirst:
       "We do not teach the written exam. We help with the part after it: speaking calmly to a panel. In English, if that is the language you choose.",
     shortAnswer:
-      "IBPS publishes no rule forcing English in the PO interview; candidates report answering in English or Hindi. If you choose English, practise a 60-second introduction, 'why banking', and current-affairs answers out loud. GDPI & Interview Preparation (₹4,999, 1 month) does this live; if basic sentences are hard, start with Basic Spoken English — Hindi to English (₹999/month).",
+      "IBPS publishes no rule forcing English in the PO interview; candidates report answering in English or Hindi. If you choose English, practise a 60-second introduction, 'why banking', and current-affairs answers out loud. GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) does this live; if basic sentences are hard, start with Communication Fundamentals (₹1,499/month).",
     course: { path: "/course-gdpi-preparation", name: "GDPI & Interview Preparation" },
     keywords: [
       "bank po interview english preparation",
@@ -177,7 +177,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       "english speaking for bank exam interview",
     ],
     summary:
-      "Guide: English for bank PO interviews. IBPS publishes no language clause for the interview and candidates report using English or Hindi; if you choose English, practise a 60-second introduction, 'why banking' and current-affairs answers aloud. Learn With Smile does not teach the written exam. GDPI & Interview Preparation ₹4,999 (1 month); Basic Spoken English — Hindi to English ₹999/month.",
+      "Guide: English for bank PO interviews. IBPS publishes no language clause for the interview and candidates report using English or Hindi; if you choose English, practise a 60-second introduction, 'why banking' and current-affairs answers aloud. Learn With Smile does not teach the written exam. GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks); Communication Fundamentals ₹1,499/month.",
     waMessage:
       "Hi, I have a bank PO interview coming up and want to practise answering in English.",
     faqs: [
@@ -211,7 +211,6 @@ export const NEEDS: Record<NeedKey, Need> = {
       "personality test english speaking practice",
       "state psc interview english",
       "government job interview english tips",
-      "hindi medium upsc interview english",
     ],
     summary:
       "Guide: English for government job interviews in India. UPSC lets candidates choose the interview language (English, Hindi or an Eighth Schedule language, with an interpreter); state PSCs set their own rules; SSC removed interviews for non-gazetted posts from 2016. If you choose English, practise calm, structured answers aloud. Learn With Smile GDPI & Interview Preparation ₹4,999 (1 month); no written-exam coaching.",
@@ -234,14 +233,14 @@ export const NEEDS: Record<NeedKey, Need> = {
     label: "Campus placements & higher studies",
     title: "English for Campus Placements | GD, HR & Admissions",
     description:
-      "Group discussions, HR rounds and admission interviews test spoken English. What to practise, and which course fits: from ₹999/month, about 6 per batch.",
+      "Group discussions, HR rounds and admission interviews test spoken English. What to practise, and which course fits: from ₹1,499/month, about 6 per batch.",
     h1: "English for campus placements and higher studies",
     eyebrow: "Students · placements / admissions",
     standfirst:
       "Group discussion, HR round, admission interview: three places where students who know the answer still lose because the words don't come out.",
     shortAnswer:
-      "Placements test spoken English in group discussions, communication assessments and HR rounds; higher-studies admissions add interviews. Practise entering a GD, a 60-second introduction and 'why this course'. Intermediate Spoken English (₹1,999/month) builds flow; GDPI & Interview Preparation (₹4,999, 1 month) targets the interview; Basic Spoken English (₹999/month) starts from zero.",
-    course: { path: "/course-intermediate-english", name: "Intermediate Spoken English" },
+      "Placements test spoken English in group discussions, communication assessments and HR rounds; higher-studies admissions add interviews. Practise entering a GD, a 60-second introduction and 'why this course'. Intermediate English Communication (₹1,999/month) builds flow; GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) targets the interview; Communication Fundamentals (₹1,499/month) brushes up the basics.",
+    course: { path: "/course-intermediate-english", name: "Intermediate English Communication" },
     keywords: [
       "english for campus placement",
       "group discussion english tips",
@@ -250,17 +249,17 @@ export const NEEDS: Record<NeedKey, Need> = {
       "spoken english for college students online",
     ],
     summary:
-      "Guide: English for campus placements and higher-studies admissions. Group discussions, communication assessments, HR rounds and admission interviews. Practise entering a GD, a 60-second introduction and 'why this course'. Learn With Smile: Basic Spoken English ₹999/month (also taught through Hindi or Bengali), Intermediate Spoken English ₹1,999/month, GDPI & Interview Preparation ₹4,999 (1 month).",
+      "Guide: English for campus placements and higher-studies admissions. Group discussions, communication assessments, HR rounds and admission interviews. Practise entering a GD, a 60-second introduction and 'why this course'. Learn With Smile: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999/month, GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks).",
     waMessage:
       "Hi, I am a student preparing for placements / admission interviews. Which English course fits?",
     faqs: [
       {
         q: "How can college students improve English for placements?",
-        a: "Speak every day, not just read: a 60-second introduction, one group-discussion point and one HR answer, said out loud and recorded. Learn With Smile courses include the Bolo app for daily practice and a weekly teacher review; Intermediate Spoken English (₹1,999/month) builds flow, GDPI & Interview Preparation (₹4,999, 1 month) targets the interview.",
+        a: "Speak out loud between classes, not just read: a 60-second introduction, one group-discussion point and one HR answer, said out loud and recorded. Learn With Smile courses include the Bolo app for practice between classes and a weekly teacher review; Intermediate English Communication (₹1,999/month) builds flow, GDPI & Interview Preparation (₹4,999, 1 month) targets the interview.",
       },
       {
-        q: "I studied in Hindi or Bengali medium. Am I behind for placements?",
-        a: "You are behind on practice, not on ability. Basic Spoken English — Hindi to English or Bengali to English (₹999/month) starts from zero with a teacher who speaks your language.",
+        q: "I studied in a Hindi or Bengali school. Am I behind for placements?",
+        a: "You are behind on practice, not on ability. Communication Fundamentals (₹1,499/month, 3 live classes a week) brushes up the basics and gets you speaking in full sentences; the teacher can explain in Hindi or Bengali when needed.",
       },
     ],
   },
