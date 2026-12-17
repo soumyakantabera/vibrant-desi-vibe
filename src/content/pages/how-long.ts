@@ -109,7 +109,7 @@ export const body: ArticleBody = [
     items: [
       "Need a **recognised exam score** for a visa or university: that is IELTS (or similar). Sit it with IDP, the IELTS provider in India, when the form asks. We do not sell IELTS as a course.",
       "Need **1:1 reps every day** and already speak. EngVarta-style sessions, not a batch that meets 2 or 3 times a week.",
-      "The learner is **under 18**: PlanetSpark or a similar kids and teens platform. Our batches are adults only.",
+      "The learner is **under 16**: PlanetSpark or a similar kids and teens platform. Our batches are for learners 16+.",
       "Need **Band 7 writing** more than speaking: use a dedicated exam coach, not a spoken English course.",
     ],
   },

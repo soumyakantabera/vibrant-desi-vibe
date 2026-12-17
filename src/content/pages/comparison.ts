@@ -89,7 +89,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "**If the learner is a child, use one of these rather than us.** PlanetSpark is the named kids 1:1 in this market: public speaking and English, typically ages 4–13, course bundles often **₹13,000–₹65,000**, with a free demo class for the child. Teaching children is a different skill: parent reporting, short attention, safeguarding. Our classes are for adults 18+. Putting a nine-year-old into an adult batch of around 6 wastes your money. Judge kids platforms on the individual teacher and the trial, and be sceptical of long prepaid packages.",
+    text: "**If the learner is a child, use one of these rather than us.** PlanetSpark is the named kids 1:1 in this market: public speaking and English, typically ages 4–13, course bundles often **₹13,000–₹65,000**, with a free demo class for the child. Teaching children is a different skill: parent reporting, short attention, safeguarding. Our classes are for learners 16+. Putting a nine-year-old into an adult batch of around 6 wastes your money. Judge kids platforms on the individual teacher and the trial, and be sceptical of long prepaid packages.",
   },
 
   { t: "h3", text: "4. Established institutions" },

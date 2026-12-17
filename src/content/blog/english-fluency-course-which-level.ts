@@ -98,7 +98,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Who this is not for" },
   {
     t: "p",
-    text: "Anyone under 18, anyone who needs an exam score or certificate, anyone who wants 1:1 lessons or a daily class, anyone outside India, and anyone who cannot keep 2 or 3 fixed live classes a week for at least two months.",
+    text: "Anyone under 16, anyone who needs an exam score or certificate, anyone who wants 1:1 lessons or a daily class, anyone outside India, and anyone who cannot keep 2 or 3 fixed live classes a week for at least two months.",
   },
   {
     t: "cta",

@@ -11,7 +11,7 @@ import { COMPARE_BLURB, COMPARE_REVISED_LABEL } from "@/lib/compare";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: `**We sell one of the rows.** Learn With Smile is a live online English school for adults 18+ in India, from ₹1,499/month inclusive of taxes. **${COMPARE_BLURB}** This page is a fit-guide, not a ranking.`,
+    text: `**We sell one of the rows.** Learn With Smile is a live online English school for learners 16+ in India, from ₹1,499/month inclusive of taxes. **${COMPARE_BLURB}** This page is a fit-guide, not a ranking.`,
   },
   {
     t: "p",
@@ -27,7 +27,7 @@ export const body: ArticleBody = [
       [
         "Learn With Smile (us)",
         "₹1,499–₹1,999/mo inclusive of taxes",
-        "Adults 18+. Live ≈6. Named teacher. No material fee.",
+        "Learners 16+. Live ≈6. Named teacher. No material fee.",
         "Live course consultation, no charge. Not a class.",
       ],
       [

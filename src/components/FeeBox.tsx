@@ -51,7 +51,7 @@ export function FeeBox({ slug }: { slug: FeeSlug }) {
         <ConsultCta
           message={waConsult(c.name)}
           className="mt-4"
-          factsText={`${perWeek} live classes a week · for adults in India who want to speak English, not just read it`}
+          factsText={`${perWeek} live classes a week · for learners in India who want to speak English, not just read it`}
         />
       </div>
     </div>

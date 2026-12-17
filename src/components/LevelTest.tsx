@@ -273,7 +273,7 @@ function Intro({ s }: { s: TestState }) {
           <span className="text-[#0a5c55]">Then hear it from a teacher.</span>
         </h3>
         <p className="mt-2 text-sm text-ink/75">
-          For adults in India who already understand English.
+          For learners in India who already understand English.
         </p>
         <button
           type="button"

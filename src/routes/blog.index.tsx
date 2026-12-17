@@ -92,8 +92,8 @@ function Page() {
             Choose the right course, <span className="text-sunshine">then practise</span>
           </h1>
           <p className="mt-5 text-lg text-white">
-            Guides for adults choosing an English course: which one fits, what it costs and what it
-            asks of you. Written by the teachers who run the live classes.
+            Guides for learners choosing an English course: which one fits, what it costs and what
+            it asks of you. Written by the teachers who run the live classes.
           </p>
         </div>
       </section>

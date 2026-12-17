@@ -449,7 +449,7 @@ export function CourseLadder({ highlight }: { highlight?: string }) {
           eyebrow="The English Ladder"
           eyebrowTone="indigo"
           title={<span id="ladder-title">Find your step, then the format and fee</span>}
-          subtitle="Live rooms for adults 18+ who want to speak English, not just read it, about 6 learners each. 2 or 3 classes a week."
+          subtitle="Live rooms for learners 16+ who want to speak English, not just read it, about 6 learners each. 2 or 3 classes a week."
         />
         <ol className="max-w-4xl mx-auto space-y-3">
           {rows.map((r, i) => {

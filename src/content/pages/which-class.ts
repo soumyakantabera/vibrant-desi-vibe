@@ -11,7 +11,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Most people buy the wrong class because the internet sells “English” as one product. It is four different gaps, and each has its own course. This page is the picker. All four are live online, 2 or 3 classes a week, for adults in India who already understand English.",
+    text: "Most people buy the wrong class because the internet sells “English” as one product. It is four different gaps, and each has its own course. This page is the picker. All four are live online, 2 or 3 classes a week, for learners in India who already understand English.",
   },
 
   { t: "h2", text: "The four courses, in one table" },
@@ -57,7 +57,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Communication Fundamentals: when building sentences is the gap" },
   {
     t: "p",
-    text: "Communication Fundamentals starts with a complete brush-up of the basics, then sentence patterns, everyday and work vocabulary, and longer answers. It is for adults who learnt English at school and lost it, people who read more than they speak, and anyone who still translates in their head. Most learners stay 4–6 months, then move to Intermediate. You speak in every class, in a batch of around 6, and the teacher can explain a word or grammar point in Hindi or Bengali when you are stuck. See [how long it takes](/how-long-to-learn-spoken-english) and Kavya’s story on [real results](/success-stories).",
+    text: "Communication Fundamentals starts with a complete brush-up of the basics, then sentence patterns, everyday and work vocabulary, and longer answers. It is for learners who learnt English at school and lost it, people who read more than they speak, and anyone who still translates in their head. Most learners stay 4–6 months, then move to Intermediate. You speak in every class, in a batch of around 6, and the teacher can explain a word or grammar point in Hindi or Bengali when you are stuck. See [how long it takes](/how-long-to-learn-spoken-english) and Kavya’s story on [real results](/success-stories).",
   },
 
   { t: "h2", text: "Interactive English: when freeze is the gap" },

@@ -91,7 +91,7 @@ export const LEVEL_BANDS: LevelBand[] = [
     cefr: "around A1",
     headline: "Not yet. Our live classes would move too fast for you right now.",
     meaning:
-      "Our courses are for adults who already understand English and cannot speak it yet. Read and listen to simple English for a few weeks, then take this check again. You can also send a voice note and a teacher will tell you honestly where you stand.",
+      "Our courses are for learners who already understand English and cannot speak it yet. Read and listen to simple English for a few weeks, then take this check again. You can also send a voice note and a teacher will tell you honestly where you stand.",
   },
   {
     id: "a2",

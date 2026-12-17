@@ -67,8 +67,8 @@ export const FIT_DEMANDS = [
 
 /** Who should not message us for a course. */
 export const FIT_NOT_FOR = [
-  "Under 18s. Batches are adults only.",
-  "Anyone who cannot read simple English yet. If the level check says \"not yet\", a teacher tells you where to start before you pay.",
+  "Under 16s. Batches are for learners 16+.",
+  'Anyone who cannot read simple English yet. If the level check says "not yet", a teacher tells you where to start before you pay.',
   "Anyone after an IELTS score or a certificate.",
   "Anyone who wants 1:1 lessons or a classroom.",
   "Anyone hoping for fluency in a few weeks.",

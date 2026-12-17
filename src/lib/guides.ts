@@ -85,7 +85,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-after-class-12",
     title: "Spoken English after Class 12",
-    sub: "What to work on before college starts. Adults 18+",
+    sub: "What to work on before college starts. Learners 16+",
     icon: "school",
     color: "indigo",
     group: "audience",
@@ -93,7 +93,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/college-admission-interview-english",
     title: "College admission interviews in English",
-    sub: "BBA, BMS, Hotel Management and more. Adults 18+",
+    sub: "BBA, BMS, Hotel Management and more. Learners 16+",
     icon: "school",
     color: "indigo",
     group: "jobs",
@@ -101,7 +101,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/first-year-college-english",
     title: "First year at college in English",
-    sub: "Presentations, group projects, speaking up. Adults 18+",
+    sub: "Presentations, group projects, speaking up. Learners 16+",
     icon: "mic",
     color: "indigo",
     group: "audience",
@@ -109,7 +109,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/first-job-interview-after-12th",
     title: "First job interview after 12th",
-    sub: "Answers in English. Adults 18+",
+    sub: "Answers in English. Learners 16+",
     icon: "headset",
     color: "indigo",
     group: "jobs",

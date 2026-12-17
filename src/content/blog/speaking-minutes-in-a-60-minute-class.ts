@@ -80,7 +80,7 @@ export const body: ArticleBody = [
     items: [
       "You need a **certificate**: buy the badge, not the mic.",
       "You already speak and only need **reps**, every day, with no plan. Buy 1:1 sessions.",
-      "The learner is **under 18**: buy a kids or teens platform. Our batches are adults only.",
+      "The learner is **under 16**: buy a kids or teens platform. Our batches are for learners 16+.",
     ],
   },
 ];

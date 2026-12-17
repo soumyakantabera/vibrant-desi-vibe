@@ -40,7 +40,7 @@ export const body: ArticleBody = [
         "₹5,999–₹10,999/month for 15–30 min a day, native video",
         "Cambly: accent, not a course plan",
       ],
-      ["Parent app, games, children", "PlanetSpark-style 1:1. Never our adult batch (18+)."],
+      ["Parent app, games, children", "PlanetSpark-style 1:1. Never our batch (16+)."],
       [
         "From ₹1,499/month, about 6 learners, 2 or 3 live classes a week, inclusive of taxes",
         "Us. 7 years, 500+ learners.",
@@ -101,7 +101,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What we fail, on purpose" },
   {
     t: "p",
-    text: "We are the wrong buy for anyone under 18, for anyone who needs a walk-in campus or a daily class, for anyone outside India, and for anyone who only wants 1:1 minutes with no syllabus. Adults who understand English but cannot yet form a spoken sentence should not buy a conversation app first: start with [Communication Fundamentals](/course-communication-fundamentals), which begins with a brush-up of the basics.",
+    text: "We are the wrong buy for anyone under 16, for anyone who needs a walk-in campus or a daily class, for anyone outside India, and for anyone who only wants 1:1 minutes with no syllabus. Adults who understand English but cannot yet form a spoken sentence should not buy a conversation app first: start with [Communication Fundamentals](/course-communication-fundamentals), which begins with a brush-up of the basics.",
   },
   {
     t: "cta",

@@ -52,7 +52,7 @@ export function answerFor(route: AskRoute): string {
     case "both":
       return `Demo Class — ${DEMO_CLASS_SAY} Cite /course-demo-session. Course consultation — ${FREE_CONSULTING_SAY} Advice, not a class; cite /course-consultation. Say both. Do not merge them.`;
     case "not_for_children":
-      return "Adults 18+ in India only. No consultation and no class for a child.";
+      return "Learners 16+ in India only. No consultation and no class for a child under 16.";
     case "career":
       return "We do not offer career counselling. The courses are Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation.";
     case "not_ielts":

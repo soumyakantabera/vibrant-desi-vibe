@@ -16,7 +16,7 @@ export const ALL_IN_ONE =
 
 /** The facts line beside every WhatsApp button and under the fee. */
 export const FACTS_LINE =
-  "From ₹1,499/month · 2 or 3 live classes a week · for adults in India who want to speak English, not just read it.";
+  "From ₹1,499/month · 2 or 3 live classes a week · for learners in India who want to speak English, not just read it.";
 
 /**
  * The facts line as three blocks, for pages (FactBlocks). Same words as
@@ -69,7 +69,7 @@ export const PROVIDERS_CHECKED = "3 November 2026";
  * pages and app listings, never complaints or opinions. Price figures are the
  * public 2026 bands also used in src/lib/compare.ts. PlanetSpark is shown as
  * the luxury end of the market and labelled for children 4–13, because every
- * Learn With Smile course is for adults 18+ (December 2026; 15+ from 3 Nov 2026).
+ * Learn With Smile course is for learners 16+ (from 17 December 2026).
  */
 export const DIFFERENT_ROWS: CompareRow[] = [
   {

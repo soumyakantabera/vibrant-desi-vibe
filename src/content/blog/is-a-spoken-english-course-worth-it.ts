@@ -57,7 +57,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "Anyone under 18. Our batches are adults only.",
+      "Anyone under 16. Our batches are for learners 16+.",
       "Anyone who needs an IELTS, PTE or TOEFL score, or a certificate.",
       "Anyone who wants 1:1 lessons, a daily class or a classroom to walk into, and anyone outside India.",
       "Anyone looking for a promised job. We do not promise jobs, salaries or bands.",

@@ -61,7 +61,7 @@ const FACTS: [IconName, string][] = [
   ["computer", "Classes live online"],
   ["calendar", "2 or 3 a week"],
   ["rupee", "From ₹1,499 a month, all-inclusive"],
-  ["user", "Adults 18+"],
+  ["user", "Learners 16+"],
   ["star", `${RATING.value} from ${RATING.count} ${RATING.source} reviews`],
 ];
 

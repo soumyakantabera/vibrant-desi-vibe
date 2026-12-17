@@ -285,7 +285,7 @@ export function WhyDifferent({
               ))}{" "}
               Prices are typical 2026 bands in India. City classrooms: local listings. PlanetSpark
               teaches children 4–13 and is shown as the luxury end of the market; every Learn With
-              Smile course is for adults 18+.
+              Smile course is for learners 16+.
             </p>
             <TrademarkNotice className="mt-2" />
           </>

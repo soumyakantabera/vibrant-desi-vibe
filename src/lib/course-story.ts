@@ -39,8 +39,8 @@ const G = LINEUP["gdpi-preparation"];
 
 export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
   "communication-fundamentals": {
-    searchLine: "Spoken English for adults who want to speak, not just read",
-    answer: `${F.name} is for adults in India who know some English and want to speak it: it starts with a complete brush-up of the basics, then you speak in every class. It runs live online, ${F.format}, in a batch of about 6 with the same teacher.`,
+    searchLine: "Spoken English for learners who want to speak, not just read",
+    answer: `${F.name} is for learners in India who know some English and want to speak it: it starts with a complete brush-up of the basics, then you speak in every class. It runs live online, ${F.format}, in a batch of about 6 with the same teacher.`,
     person:
       "A final-year student or a young professional who reads English and follows a meeting, or someone who learnt English at school and stopped using it.",
     moment: "Asked to speak, they translate in their head, lose the sentence halfway and go quiet.",
@@ -52,7 +52,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     ],
     notForYou: [
       "You cannot read simple English yet",
-      "You are under 18 or still in school",
+      "You are under 16",
       "You want a class every day",
       `Your grammar is fine and you only freeze under pressure: take ${S.name}`,
     ],
@@ -90,7 +90,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     notForYou: [
       `You are still building simple sentences: start with ${F.name}`,
       "You want IELTS coaching",
-      "You are under 18 or still in school",
+      "You are under 16",
       "You want a class every day",
     ],
     inClass: [
@@ -163,7 +163,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     notForYou: [
       `You have no date yet: take ${S.name}`,
       `You are still building sentences: start with ${F.name}`,
-      "You are under 18 or still in school",
+      "You are under 16",
     ],
     inClass: [
       {

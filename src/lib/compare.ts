@@ -37,7 +37,7 @@ export type MarketRow = {
 
 /**
  * Online 2026 comparison. Public bands only — confirm on their site.
- * PlanetSpark is kids 4–13. We are adults 18+.
+ * PlanetSpark is kids 4–13. We are learners 16+.
  */
 export const MARKET_COMPARE: readonly MarketRow[] = [
   {
@@ -45,7 +45,7 @@ export const MARKET_COMPARE: readonly MarketRow[] = [
     us: true,
     fee: `From ${FROM_FEE.monthly}, tax incl.`,
     extra: "Named teacher. No material fee.",
-    batch: "≈6 live · 2 or 3 a week · adults 18+",
+    batch: "≈6 live · 2 or 3 a week · learners 16+",
     session: "Live course consultation, no charge. Not a class.",
     tone: "us",
   },
@@ -107,4 +107,4 @@ export const MARKET_COMPARE: readonly MarketRow[] = [
   },
 ] as const;
 
-export const COMPARE_BLURB = `Updated ${COMPARE_REVISED_LABEL}. Online 2026 fee bands: confirm on their site before you pay. We sell one of the rows. PlanetSpark is for children. We are adults 18+.`;
+export const COMPARE_BLURB = `Updated ${COMPARE_REVISED_LABEL}. Online 2026 fee bands: confirm on their site before you pay. We sell one of the rows. PlanetSpark is for children. We are learners 16+.`;

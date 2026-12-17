@@ -1,11 +1,11 @@
 /*
- * Four guides for adults 18+ who have finished Class 12 (December 2026).
- *
- * Audience rule, true on every page: written to the student, never to
- * parents; nothing for school students, board exams or under-18s. Each guide
- * opens with "For adults 18+ who have finished Class 12." and carries the
- * "I'm in Class 12 or under 18" FAQ, which matches /child-protection, /terms
- * and the "Not for you if: under 18 or still in school" lines on the courses.
+ * Four guides for learners 16+ who are in Class 11 or 12, or have finished it
+ * (December 2026). Written to the student, never to parents; a parent or
+ * guardian appears only where admission and consent are needed under 18. Each
+ * guide opens with "For learners 16+, in Class 11 or 12 or past it." and
+ * carries the two age FAQs, which match /child-protection, /terms and the
+ * "Not for you if: under 16" lines on the course pages. No page teaches school
+ * subjects or coaches for board exams.
  *
  * The five slips in each guide are the patterns teachers should confirm
  * against their own classes before the page goes out. Replace any that do not
@@ -15,12 +15,18 @@ import type { PageSeo } from "@/lib/seo";
 import type { GuideView } from "@/content/pages/new-guides";
 import { IMG } from "@/lib/images";
 
-const AUDIENCE = "For adults 18+ who have finished Class 12. Not a beginner course.";
+const AUDIENCE = "For learners 16+, in Class 11 or 12 or past it. Not a beginner course.";
 
-const UNDER_18_FAQ = {
-  q: "I'm in Class 12 or under 18. Can I join?",
-  a: "Not yet. Our batches are for adults 18+. Book a consultation after you turn 18 and finish your exams.",
-};
+const UNDER_AGE_FAQS = [
+  {
+    q: "I'm 16 or 17 and still in school. Can I join?",
+    a: "Yes, from 16. A parent or guardian completes admission and consent. Choose a batch time you can attend every week. We do not teach school subjects or coach for board exams.",
+  },
+  {
+    q: "I'm under 16. Can I join?",
+    a: "Not yet. Our batches are for learners 16+. Book a consultation after you turn 16.",
+  },
+];
 
 const dateModified = "2026-12-17";
 
@@ -31,7 +37,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
     path: "/spoken-english-after-class-12",
     title: "Spoken English After Class 12: Before College Starts",
     description:
-      "For adults 18+ who have finished Class 12 and understand English but struggle to speak it. Live online classes in small batches with the same teacher.",
+      "For learners 16+ in Class 11–12 or past it who understand English but struggle to speak it. Live online classes in small batches with the same teacher.",
     shortTitle: "Spoken English after Class 12",
     keywords: [
       "spoken english after 12th",
@@ -48,7 +54,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
     ],
     ogDescription: "Speak up before your first week at college.",
     summary:
-      "Guide for adults 18+ who have finished Class 12 and understand English but cannot yet speak it: what to work on in the weeks before college, five slips teachers hear, and one exercise. Leads to Communication Fundamentals. Not for under-18s or anyone still in school.",
+      "Guide for learners 16+ in Class 11–12 or past it and understand English but cannot yet speak it: what to work on in the weeks before college, five slips teachers hear, and one exercise. Leads to Communication Fundamentals. Not for under-16s.",
     faqs: [
       {
         q: "Do I need to know a lot of English before I join?",
@@ -62,14 +68,14 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
         q: "How often are the classes?",
         a: "Three live classes a week at fixed times, not daily, in a batch of about 6 learners with the same teacher.",
       },
-      UNDER_18_FAQ,
+      ...UNDER_AGE_FAQS,
     ],
   },
   "/college-admission-interview-english": {
     path: "/college-admission-interview-english",
     title: "Admission Interviews in English: BBA, BMS, Hotel Management",
     description:
-      "For adults 18+ who have finished Class 12 and face an admission interview or group discussion in English. Four weeks of live practice, about 6 learners.",
+      "For learners 16+ in Class 11–12 or past it who face an admission interview or group discussion in English. Four weeks of live practice, about 6 learners.",
     shortTitle: "College admission interviews in English",
     keywords: [
       "college admission interview english",
@@ -89,7 +95,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
     ],
     ogDescription: "Say why this course, in your own words, in English.",
     summary:
-      "Guide for adults 18+ who have finished Class 12 and have a college admission interview or group discussion for BBA, BMS, Hotel Management or a similar programme: the questions, five slips teachers hear, and one exercise. Leads to GDPI & Interview Preparation. Not for under-18s.",
+      "Guide for learners 16+ in Class 11–12 or past it and have a college admission interview or group discussion for BBA, BMS, Hotel Management or a similar programme: the questions, five slips teachers hear, and one exercise. Leads to GDPI & Interview Preparation. Not for under-16s.",
     faqs: [
       {
         q: "Which colleges ask for an interview or group discussion?",
@@ -107,14 +113,14 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
         q: "How often are the classes?",
         a: "13 live classes in 4 weeks, not daily, with about 6 learners in a batch.",
       },
-      UNDER_18_FAQ,
+      ...UNDER_AGE_FAQS,
     ],
   },
   "/first-year-college-english": {
     path: "/first-year-college-english",
     title: "First Year at College in English: Speaking Up in Class",
     description:
-      "For adults 18+ in their first year of college who understand English but go quiet when they have to present or join a group project. Live online, small batches.",
+      "For learners 16+ in their first year of college who understand English but go quiet when they present or join a group project. Live online, small batches.",
     shortTitle: "First year at college in English",
     keywords: [
       "english for first year college students",
@@ -131,7 +137,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
     ],
     ogDescription: "Present, discuss and ask questions in English.",
     summary:
-      "Guide for adults 18+ in their first year of college: presenting, group projects and speaking up in class. Five slips teachers hear and one exercise. Leads to Communication Fundamentals; the level check points some learners to Interactive Speaking instead. Not for under-18s.",
+      "Guide for learners 16+ in their first year of college: presenting, group projects and speaking up in class. Five slips teachers hear and one exercise. Leads to Communication Fundamentals; the level check points some learners to Interactive Speaking instead. Not for under-16s.",
     faqs: [
       {
         q: "My college classes are in English and I stay silent. Is this for me?",
@@ -145,14 +151,14 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
         q: "How often are the classes?",
         a: "Three live classes a week at fixed times, not daily, with about 6 learners and the same teacher. Afternoon, evening and night batches run on IST.",
       },
-      UNDER_18_FAQ,
+      ...UNDER_AGE_FAQS,
     ],
   },
   "/first-job-interview-after-12th": {
     path: "/first-job-interview-after-12th",
     title: "First Job Interview After 12th: Answers in English",
     description:
-      "For adults 18+ who have finished Class 12 and are going for a first job interview in English. Live online practice with the same teacher, in small batches.",
+      "For learners 16+ in Class 11–12 or past it who are going for a first job interview in English. Live online practice with the same teacher, in small batches.",
     shortTitle: "First job interview after 12th",
     keywords: [
       "first job interview after 12th",
@@ -169,7 +175,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
     ],
     ogDescription: "Answer the first questions clearly, in English.",
     summary:
-      "Guide for adults 18+ who have finished Class 12 and are going for a first job interview in English: the usual questions, five slips teachers hear and one exercise. Leads to Interactive Speaking. We do not place anyone in a job or guarantee one. Not for under-18s.",
+      "Guide for learners 16+ in Class 11–12 or past it and are going for a first job interview in English: the usual questions, five slips teachers hear and one exercise. Leads to Interactive Speaking. We do not place anyone in a job or guarantee one. Not for under-16s.",
     faqs: [
       {
         q: "Do you find me a job?",
@@ -187,7 +193,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
         q: "How often are the classes?",
         a: "Two live classes a week of 90 minutes, not daily, in a batch of about 6 learners.",
       },
-      UNDER_18_FAQ,
+      ...UNDER_AGE_FAQS,
     ],
   },
 };
@@ -205,11 +211,11 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
     h1Accent: "what to work on before college starts",
     standfirst: `${AUDIENCE} You can read English and follow a class. This guide is for the gap between that and saying what you think out loud.`,
     shortAnswer:
-      "For adults 18+ who have finished Class 12. Most of us were taught to read and write English for an exam, and almost never to speak it. In the weeks before college, short speaking sessions that someone corrects matter more than more reading. Communication Fundamentals is a live course for adults who understand English but cannot speak it yet.",
+      "For learners 16+, in Class 11 or 12 or past it. Most of us were taught to read and write English for an exam, and almost never to speak it. In the weeks before college, short speaking sessions that someone corrects matter more than more reading. Communication Fundamentals is a live course for adults who understand English but cannot speak it yet.",
     image: IMG.heroClass,
-    alt: "Adult learners speaking in a live online English class",
+    alt: "Learners speaking in a live online English class",
     waMessage:
-      "Hi, I've finished Class 12 and I'm over 18. I understand English but find it hard to speak. I'd like a course consultation for Communication Fundamentals.",
+      "Hi, I'm 16 or older and in or past Class 12. I understand English but find it hard to speak. I'd like a course consultation for Communication Fundamentals.",
     ctaTitle: "Understand English but cannot speak it yet?",
     ctaBody: "Take the level check, then book a consultation.",
     faqTitle: "After Class 12: questions",
@@ -256,7 +262,7 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Is this the right course for you?" },
       {
         t: "p",
-        text: '[Communication Fundamentals](/course-communication-fundamentals) is for adults who understand English and cannot speak it yet. If you cannot read simple English, the [level check](/english-speaking-level-test) says "not yet" and tells you where to start instead. A teacher hears you in the consultation before you pay anything.',
+        text: '[Communication Fundamentals](/course-communication-fundamentals) is for learners who understand English and cannot speak it yet. If you cannot read simple English, the [level check](/english-speaking-level-test) says "not yet" and tells you where to start instead. A teacher hears you in the consultation before you pay anything.',
       },
       { t: "cta", course: "/course-communication-fundamentals" },
     ],
@@ -270,11 +276,11 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
     h1Accent: "BBA, BMS, Hotel Management and more",
     standfirst: `${AUDIENCE} If a college you applied to asks for an interview or a group discussion, the round is spoken English, not an exam paper.`,
     shortAnswer:
-      "For adults 18+ who have finished Class 12. Some colleges hold a personal interview or a group discussion for programmes such as BBA, BMS and Hotel Management. The panel is usually listening for a clear introduction, a reason for choosing the course, and how you handle a discussion. GDPI & Interview Preparation trains those rounds in live classes of about 6 learners.",
+      "For learners 16+, in Class 11 or 12 or past it. Some colleges hold a personal interview or a group discussion for programmes such as BBA, BMS and Hotel Management. The panel is usually listening for a clear introduction, a reason for choosing the course, and how you handle a discussion. GDPI & Interview Preparation trains those rounds in live classes of about 6 learners.",
     image: IMG.interview,
     alt: "A mock interview panel in a live online class",
     waMessage:
-      "Hi, I've finished Class 12 and I'm over 18. I have a college admission interview or group discussion coming up. I'd like a course consultation for GDPI & Interview Preparation. My date: ___.",
+      "Hi, I'm 16 or older and in or past Class 12. I have a college admission interview or group discussion coming up. I'd like a course consultation for GDPI & Interview Preparation. My date: ___.",
     ctaTitle: "Admission interview coming up?",
     ctaBody: "Take the level check, then book a consultation.",
     faqTitle: "College admission interviews: questions",
@@ -320,7 +326,7 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Is this the right course for you?" },
       {
         t: "p",
-        text: '[GDPI & Interview Preparation](/course-gdpi-preparation) is for adults who already speak English and have an interview or discussion in the next few weeks. It does not get you into a college; admission is the college\'s decision. If you cannot yet speak in full sentences, take the [level check](/english-speaking-level-test) first. "Not yet" is a real answer, and you hear it before you pay.',
+        text: '[GDPI & Interview Preparation](/course-gdpi-preparation) is for learners who already speak English and have an interview or discussion in the next few weeks. It does not get you into a college; admission is the college\'s decision. If you cannot yet speak in full sentences, take the [level check](/english-speaking-level-test) first. "Not yet" is a real answer, and you hear it before you pay.',
       },
       { t: "cta", course: "/course-gdpi-preparation" },
     ],
@@ -334,11 +340,11 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
     h1Accent: "presentations, group projects and speaking up in class",
     standfirst: `${AUDIENCE} You follow the lecture. The hard part is saying something in it.`,
     shortAnswer:
-      "For adults 18+ who have finished Class 12. In the first year of college you present, work in groups and are asked questions in English, often with people you have just met. Each of those is a speaking skill you can practise. Communication Fundamentals is a live course of about 6 learners for adults who understand English but cannot speak it yet.",
+      "For learners 16+, in Class 11 or 12 or past it. In the first year of college you present, work in groups and are asked questions in English, often with people you have just met. Each of those is a speaking skill you can practise. Communication Fundamentals is a live course of about 6 learners for adults who understand English but cannot speak it yet.",
     image: IMG.groupClass,
     alt: "Learners in a live online English class",
     waMessage:
-      "Hi, I'm over 18 and starting my first year of college. I understand English but go quiet when I have to present or speak in class. I'd like a course consultation for Communication Fundamentals.",
+      "Hi, I'm 16 or older and starting my first year of college. I understand English but go quiet when I have to present or speak in class. I'd like a course consultation for Communication Fundamentals.",
     ctaTitle: "Quiet in class?",
     ctaBody: "Take the level check, then book a consultation.",
     faqTitle: "First year at college: questions",
@@ -382,7 +388,7 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Is this the right course for you?" },
       {
         t: "p",
-        text: "[Communication Fundamentals](/course-communication-fundamentals) is for adults who understand English and cannot speak it yet. If you already speak but freeze in front of a group, the [level check](/english-speaking-level-test) may point you to a different course, and a teacher confirms it in the consultation. We do not teach your college subjects or coach for exams.",
+        text: "[Communication Fundamentals](/course-communication-fundamentals) is for learners who understand English and cannot speak it yet. If you already speak but freeze in front of a group, the [level check](/english-speaking-level-test) may point you to a different course, and a teacher confirms it in the consultation. We do not teach your college subjects or coach for exams.",
       },
       { t: "cta", course: "/course-communication-fundamentals" },
     ],
@@ -396,11 +402,11 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
     h1Accent: "answers in English",
     standfirst: `${AUDIENCE} Interviewers for a first job do not expect a work history. They listen for clear answers.`,
     shortAnswer:
-      "For adults 18+ who have finished Class 12. A first-job interview in English usually starts with introducing yourself, why you want the job, and whether you can work the hours. You can practise all of it out loud. Interactive Speaking is a live course of about 6 learners for people who can put sentences together and freeze under pressure. We do not place anyone in a job.",
+      "For learners 16+, in Class 11 or 12 or past it. A first-job interview in English usually starts with introducing yourself, why you want the job, and whether you can work the hours. You can practise all of it out loud. Interactive Speaking is a live course of about 6 learners for people who can put sentences together and freeze under pressure. We do not place anyone in a job.",
     image: IMG.interview,
     alt: "A mock interview in a live online class",
     waMessage:
-      "Hi, I've finished Class 12 and I'm over 18. I have a first job interview in English coming up. I'd like a course consultation for Interactive Speaking. My interview date: ___.",
+      "Hi, I'm 16 or older and in or past Class 12. I have a first job interview in English coming up. I'd like a course consultation for Interactive Speaking. My interview date: ___.",
     ctaTitle: "First interview coming up?",
     ctaBody: "Take the level check, then book a consultation.",
     faqTitle: "First job interview: questions",
@@ -437,7 +443,7 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
         label: "The four-sentence introduction",
         lines: [
           "1. My name is ___ and I live in ___.",
-          "2. I finished Class 12 in ___ with ___ as my subjects.",
+          "2. I am in Class 12 (or finished it in ___) with ___ as my subjects.",
           "3. Since then I have ___ (a task, a job, a course, helping someone).",
           "4. I'd like this job because ___.",
           "Say it out loud five times. Each time, change one word so it sounds like you and not like a script.",
@@ -446,7 +452,7 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Is this the right course for you?" },
       {
         t: "p",
-        text: '[Interactive Speaking](/course-interactive-speaking) is for adults whose English is mostly fine and who freeze, ramble or go silent under pressure. If you cannot yet put sentences together, the [level check](/english-speaking-level-test) says "not yet" and a teacher tells you where to start. We do not find jobs for anyone or promise one.',
+        text: '[Interactive Speaking](/course-interactive-speaking) is for learners whose English is mostly fine and who freeze, ramble or go silent under pressure. If you cannot yet put sentences together, the [level check](/english-speaking-level-test) says "not yet" and a teacher tells you where to start. We do not find jobs for anyone or promise one.',
       },
       { t: "cta", course: "/course-interactive-speaking" },
     ],

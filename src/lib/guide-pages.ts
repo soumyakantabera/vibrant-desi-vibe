@@ -117,14 +117,14 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/spoken-english-in-hindi",
     title: "Spoken English in Hindi: This Page Has Closed",
     description:
-      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
+      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
     shortTitle: "Spoken English in Hindi",
     ogImage: "/og/spoken-english.jpg",
     priority: 0.1,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
     breadcrumb: [{ name: "Spoken English in Hindi", path: "/spoken-english-in-hindi" }],
   },
   // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
@@ -132,14 +132,14 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/spoken-english-in-bengali",
     title: "Spoken English in Bengali: This Page Has Closed",
     description:
-      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
+      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
     shortTitle: "Spoken English in Bengali",
     ogImage: "/og/spoken-english.jpg",
     priority: 0.1,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
     breadcrumb: [{ name: "Spoken English in Bengali", path: "/spoken-english-in-bengali" }],
   },
   "/guides": {
@@ -237,11 +237,11 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Beginners", path: "/spoken-english-for-beginners-india" },
     ],
     summary:
-      "Spoken English for adults who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. Most learners stay 4–6 months. Hindi and Bengali support inside the course.",
+      "Spoken English for learners who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. Most learners stay 4–6 months. Hindi and Bengali support inside the course.",
     faqs: [
       {
         q: "Can a complete beginner learn spoken English online in India?",
-        a: 'Not with us. Communication Fundamentals is for adults who understand English but cannot speak it yet; if you cannot read simple English, the level check says "not yet" before you pay. For that stage a small room where you speak every hour helps. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; most learners stay 4–6 months. 30-day fluency is marketing.',
+        a: 'Not with us. Communication Fundamentals is for learners who understand English but cannot speak it yet; if you cannot read simple English, the level check says "not yet" before you pay. For that stage a small room where you speak every hour helps. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; most learners stay 4–6 months. 30-day fluency is marketing.',
       },
       {
         q: "I studied in a Hindi or Bengali school. Can I still join?",
@@ -396,14 +396,14 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/spoken-english-for-homemakers-india",
     title: "Daytime Batches: This Page Has Closed",
     description:
-      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
+      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
     shortTitle: "Closed page",
     ogImage: "/og/spoken-english.jpg",
     priority: 0.1,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
     breadcrumb: [{ name: "Closed page", path: "/spoken-english-for-homemakers-india" }],
   },
   "/answers": {
@@ -446,11 +446,11 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Guides", path: "/guides" },
       { name: "Is it genuine?", path: "/is-learn-with-smile-genuine" },
     ],
-    summary: `Is Learn With Smile genuine? A registered sole proprietorship in Kolkata (GSTIN 19CFGPD7931C1ZL), teaching live online spoken English for 7 years to 500+ adult learners, rated ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. Monthly billing through Razorpay, no auto-debit or loans, and a written refund rule.`,
+    summary: `Is Learn With Smile genuine? A registered sole proprietorship in Kolkata (GSTIN 19CFGPD7931C1ZL), teaching live online spoken English for 7 years to 500+ learners, rated ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. Monthly billing through Razorpay, no auto-debit or loans, and a written refund rule.`,
     faqs: [
       {
         q: "Is Learn With Smile a real, registered institute?",
-        a: "Yes. Learn With Smile is LEARN WITH SMILE SOLE PROPRIETORSHIP, GSTIN 19CFGPD7931C1ZL, registered at 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008. It has taught live online spoken English for 7 years to 500+ adult learners. There is one office (Kolkata); classes are live online.",
+        a: "Yes. Learn With Smile is LEARN WITH SMILE SOLE PROPRIETORSHIP, GSTIN 19CFGPD7931C1ZL, registered at 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008. It has taught live online spoken English for 7 years to 500+ learners. There is one office (Kolkata); classes are live online.",
       },
       {
         q: "Where can I read Learn With Smile reviews?",
@@ -496,7 +496,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What do I need for the online class?",
-        a: "A phone or laptop with a working microphone, a stable internet connection and a quiet place for 90 minutes. Classes run live online on IST. Learners must be 15 or older; for a learner under 18, a parent or guardian completes admission.",
+        a: "A phone or laptop with a working microphone, a stable internet connection and a quiet place for 90 minutes. Classes run live online on IST. Learners must be 16 or older; for a learner under 18, a parent or guardian completes admission.",
       },
       {
         q: "How do I pay the fee?",
