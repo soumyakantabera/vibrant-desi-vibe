@@ -971,14 +971,14 @@ section > .container-x {
     font-size: 1.06rem;
     letter-spacing: 0.005em;
   }
-  /* Ask on WhatsApp beside it on computers: outlined, so it stays second. */
+  /* Ask on WhatsApp beside it on computers: the same WhatsApp green as every chat button, no border. */
   .btn-outline-wa {
-    background: #fff;
-    color: #0b6b39;
-    border: 2px solid #25d366;
+    background: #25d366;
+    color: #053b1e;
+    border: 0;
   }
   .btn-outline-wa:hover {
-    background: #eafbf1;
+    background: #1ebe5b;
   }
   /* Phone sticky bar: slides in only while no consultation button is on
      screen; never covers a focused form field. */
@@ -1649,13 +1649,13 @@ html.js [data-viz="in"] .viz-draw {
   background: #e58f05;
 }
 .btn.wa-btn {
-  background: #0b6e3a;
-  color: #ffffff;
+  background: #25d366;
+  color: #053b1e;
   border: 0;
   border-radius: 100vmax;
 }
 .btn.wa-btn:hover {
-  background: #095c31;
+  background: #1ebe5b;
 }
 .btn.duo-btn {
   min-height: 48px;
@@ -1668,7 +1668,7 @@ html.js [data-viz="in"] .viz-draw {
 }
 .hero-teal .btn.wa-btn,
 .hero-teal .btn.wa-btn * {
-  color: #ffffff;
+  color: #053b1e;
 }
 .hero-teal {
   color: #ffffff;
