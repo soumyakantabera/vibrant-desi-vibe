@@ -19,14 +19,14 @@ export const FACTS_LINE =
   "From ₹1,499/month · 2 or 3 live classes a week · for learners in India who want to speak English, not just read it.";
 
 /**
- * The facts line as three blocks, for pages (FactBlocks). Same words as
- * FACTS_LINE, split so the fee, the format and who it is for each read at a
- * glance.
+ * The facts line as three blocks, for pages (FactBlocks). Quality first:
+ * the small batch and the same teacher lead, the fee comes last as a plain
+ * fact, never as the headline (December 2026). Same words as ALL_IN_ONE.
  */
 export const FACT_BLOCKS = [
-  { icon: "rupee", tone: "sun", top: "From ₹1,499", sub: "a month, all-inclusive" },
-  { icon: "calendar", tone: "brand", top: "2 or 3 live classes", sub: "a week" },
-  { icon: "users", tone: "indigo", top: "Adults in India", sub: "who want to speak" },
+  { icon: "users", tone: "indigo", top: "Batches of about 6", sub: "you speak in every class" },
+  { icon: "teacher", tone: "brand", top: "The same teacher", sub: "2 or 3 live classes a week" },
+  { icon: "rupee", tone: "sun", top: "From ₹1,499/month", sub: "all-inclusive, paid monthly" },
 ] as const;
 
 /** Short form for tight spaces (phone bar, cards). */

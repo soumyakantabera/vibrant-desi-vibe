@@ -60,28 +60,28 @@ export function FactBlocks({
   const dark = tone === "dark";
   return (
     <div className={className}>
-      <ul className="grid grid-cols-3 gap-2" aria-label="Fee, format and who it is for">
+      <ul className="grid grid-cols-3 gap-2" aria-label="Batch, teacher and fee">
         {items.map((f) => (
           <li
             key={f.top}
-            className={`flex min-w-0 flex-col gap-1.5 shape-tile border p-2.5 sm:flex-row sm:items-center sm:gap-2.5 sm:p-3 ${
+            className={`flex min-w-0 flex-col gap-1 shape-tile border p-2 sm:flex-row sm:items-center sm:gap-2 sm:px-2.5 sm:py-2 ${
               dark ? `border-transparent ${DARK[f.tone]}` : LIGHT[f.tone]
             }`}
           >
             <span
-              className={`grid h-8 w-8 shrink-0 place-items-center label-shape ${
+              className={`grid h-7 w-7 shrink-0 place-items-center label-shape ${
                 dark ? DARK_ICON[f.tone] : LIGHT_ICON[f.tone]
               }`}
               aria-hidden="true"
             >
-              <Icon name={f.icon} size={17} />
+              <Icon name={f.icon} size={15} />
             </span>
             <span className="min-w-0">
-              <strong className="block font-display text-[13px] font-extrabold leading-tight sm:text-sm">
+              <strong className="block font-display text-[12.5px] font-extrabold leading-tight sm:text-[13px]">
                 {f.top}
               </strong>
               <span
-                className={`block text-[11.5px] leading-snug sm:text-xs ${dark ? DARK_SUB[f.tone] : "opacity-85"}`}
+                className={`block text-[11px] leading-snug sm:text-[11.5px] ${dark ? DARK_SUB[f.tone] : "opacity-85"}`}
               >
                 {f.sub}
               </span>

@@ -89,23 +89,37 @@ export function ConsultCta({
         <p className={`mt-2 text-center text-[13px] font-semibold ${sub}`}>{dates}</p>
       )}
       {levelTest && (
-        <div className={`mt-3 rounded-2xl p-3 ${dark ? "bg-white/10" : "bg-brand-soft"}`}>
-          <p className={`text-sm font-display font-bold ${dark ? "text-white" : "text-ink"}`}>
+        <div
+          className={`mt-3 rounded-2xl p-2.5 sm:p-3 ${dark ? "quick-check" : "border border-sunshine/50 bg-amber-soft"}`}
+        >
+          <p
+            className={`text-[13px] font-display font-bold leading-snug sm:text-sm ${dark ? "text-white" : "text-ink"}`}
+          >
             Can you {LEVEL_QUESTIONS[0].charAt(0).toLowerCase()}
             {LEVEL_QUESTIONS[0].slice(1).replace(/\.$/, "?")}
           </p>
-          <div className="mt-2 grid grid-cols-3 gap-2">
+          <div className="mt-2 grid grid-cols-3 gap-1.5 sm:gap-2">
             {LEVEL_OPTIONS.map((o) => (
               <a
                 key={o.points}
                 href={`${LEVEL_TEST_PATH}?q1=${o.points}#level-test`}
-                className="btn level-btn duo-btn min-h-[48px] justify-center text-center text-sm"
+                className={`btn qc-btn qc-${o.points} min-h-[44px] justify-center px-2 text-center text-[13px]`}
                 data-cta-goal="hero_quick_check"
               >
                 {o.label}
               </a>
             ))}
           </div>
+          <Link
+            to={LEVEL_TEST_PATH}
+            hash="level-test"
+            className="btn qc-full mt-2 min-h-[44px] w-full justify-center text-[13px]"
+            data-cta-goal="level_test"
+          >
+            <Icon name="target" size={16} />
+            <span>Take the full level test</span>
+            <span className="font-semibold opacity-70">· 1 min, 7 taps</span>
+          </Link>
         </div>
       )}
       {levelTest ? (
