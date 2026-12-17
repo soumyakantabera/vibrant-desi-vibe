@@ -263,10 +263,7 @@ function Hero() {
               { n: "9", l: "group HR, GD & panel classes", c: "g-gd", t: "text-white" },
               { n: "6–8", l: "learners per batch", c: "g-pi", t: "text-white" },
             ].map((s) => (
-              <li
-                key={s.l}
-                className={`rounded-2xl px-3 py-3 ring-1 ring-white/25 shadow-[0_20px_40px_-24px_rgba(0,0,0,.7)] ${s.c}`}
-              >
+              <li key={s.l} className={`rounded-2xl px-3 py-3 ${s.c}`}>
                 <span className={`brut-num block text-3xl md:text-4xl ${s.t}`}>{s.n}</span>
                 <span className={`mt-1 block text-xs md:text-sm font-semibold leading-snug ${s.t}`}>
                   {s.l}
