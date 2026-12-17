@@ -60,7 +60,7 @@ src/content/pages/new-guides.ts:  "/spoken-english-for-beginners-india": {
 src/content/pages/new-guides.ts:th: "/spoken-english-for-beginners-india",
 src/content/pages/new-guides.ts:umb: "Spoken English for beginners",
 src/content/pages/new-guides.ts: h1: "Spoken English for beginners in India",
-src/content/pages/new-guides.ts:\u201cspoken English for beginners\u201d are not starting f
+src/content/pages/new-guides.ts:spoken English for beginners
 src/content/pages/new-guides.ts:earners went to Hindi or Bengali medium schools. The class is in
 src/content/pages/new-guides.ts:            "Beginner",
 src/content/pages/new-guides.ts:    h1: "Free English practice vs a paid live 
