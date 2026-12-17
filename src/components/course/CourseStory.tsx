@@ -298,7 +298,7 @@ export function CourseLevelCta({ slug, waMessage }: { slug: CourseSlug; waMessag
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row lg:justify-end">
             <Link
               to={LEVEL_TEST_PATH}
-              className="btn btn-primary btn-lg w-full sm:w-auto"
+              className="btn btn-sun btn-lg w-full sm:w-auto"
               data-cta-goal="level_check"
             >
               <Icon name="target" size={19} /> Check your level

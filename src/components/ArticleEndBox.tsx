@@ -41,7 +41,7 @@ export function ArticleEndBox({
         <Link
           to={CONSULTATION_PATH}
           hash="level-test"
-          className="btn btn-primary btn-lg consult-btn w-full"
+          className="btn btn-sun btn-lg consult-btn w-full"
           data-cta-goal="consultation"
         >
           <Icon name="compass" size={19} />

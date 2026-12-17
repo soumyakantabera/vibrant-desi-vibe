@@ -840,24 +840,15 @@ section > .container-x {
     font-size: 0.85rem;
     min-height: 40px;
   }
-  /* ---- Button colour system (December 2026) ----
-     Buttons are bold, 100% solid pills with a shadow; tiles (fee, format,
-     batch, level bands, pills) are information: amber, rose and blue at 65%
-     opacity, no shadow, so they keep their colour but never look like a tap
-     target.
-       Blue  (.btn-primary)       the page's main action: Book a consultation,
-                                  Start, Next. White text 5.5:1.
-       Green (.btn-wa)            WhatsApp only, with the WhatsApp mark.
-       Outline (.btn-outline)     any other option. Ink on light surfaces,
-                                  white on dark ones (.level-btn, ghost-white).
-     .btn-sun is kept as an alias of .btn-primary for older markup. */
+  /* Primary CTA: deepened green lifts white-text contrast to ~6.3:1 (was 5.2:1)
+     while staying in the brand-green family. */
   .btn-primary {
-    background: var(--indigo-pop);
+    background: var(--brand);
     color: #fff;
-    box-shadow: 0 10px 24px -12px rgba(47, 91, 234, 0.55);
+    box-shadow: 0 10px 24px -12px rgba(4, 129, 91, 0.55);
   }
   .btn-primary:hover {
-    background: #2449c4;
+    background: #036a4b;
   }
   .btn-primary,
   .btn-primary:link,
@@ -888,7 +879,7 @@ section > .container-x {
     -webkit-text-fill-color: #053b1e !important;
     border: 0;
   }
-  /* Alias of .btn-primary (royal blue). */
+  /* Consultation CTA: royal blue reads as trust (was mustard, which read cheap). */
   .btn-sun {
     background: var(--indigo-pop);
     color: #fff;
@@ -925,24 +916,14 @@ section > .container-x {
     background: #ffb51f;
     box-shadow: 0 14px 28px -12px rgba(178, 112, 0, 0.7);
   }
-  /* Secondary option: outline only, never a fill, so it never competes with
-     the blue main action or reads as a WhatsApp button. */
   .btn-outline {
     background: transparent;
-    color: var(--ink);
-    border: 2px solid rgba(20, 33, 61, 0.55);
+    color: var(--brand-deep);
+    border: 2px solid var(--brand);
   }
   .btn-outline:hover {
-    background: rgba(20, 33, 61, 0.06);
-    border-color: var(--ink);
-  }
-  :is(.hero-teal, .bg-brand, .bg-brand-deep, .bg-ink) .btn-outline {
+    background: var(--brand);
     color: #fff;
-    border-color: rgba(255, 255, 255, 0.75);
-  }
-  :is(.hero-teal, .bg-brand, .bg-brand-deep, .bg-ink) .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: #fff;
   }
   .btn-white {
     background: #fff;
@@ -1117,14 +1098,8 @@ button.btn.btn-chunky.btn-wa {
   box-shadow: 0 5px 0 0 #128c7e;
 }
 a.btn.btn-chunky.btn-sun,
-button.btn.btn-chunky.btn-sun,
-a.btn.btn-chunky.btn-primary,
-button.btn.btn-chunky.btn-primary {
+button.btn.btn-chunky.btn-sun {
   box-shadow: 0 5px 0 0 #1d3fae;
-}
-a.btn.btn-chunky.btn-outline,
-button.btn.btn-chunky.btn-outline {
-  box-shadow: 0 5px 0 0 rgba(20, 33, 61, 0.25);
 }
 a.btn.btn-chunky:hover,
 button.btn.btn-chunky:hover {
@@ -1656,45 +1631,37 @@ html.js [data-viz="in"] .viz-draw {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
 }
-/* Hero fact tiles (src/components/FactBlocks.tsx): each in its theme colour
-   at 65% opacity, so the hero shows through and they read as information,
-   while buttons stay 100% solid pills with a shadow. White text stays above
-   6.5:1 on all three over the teal hero. Locked with !important because
-   dark bands (.bg-brand-deep li / span / strong) also set text colour. */
+/* Hero fact tiles (src/components/FactBlocks.tsx): the theme's tile colours
+   at 65% opacity with white text (5:1 or better over the teal hero). Locked
+   with !important because dark bands (.bg-brand-deep li / span / strong)
+   force their own text colour. */
 .fact-tile {
   color: #ffffff !important;
 }
-.fact-tile.fact-sun {
-  background: rgba(179, 95, 0, 0.65);
+.fact-tile.fact-saffron {
+  background: color-mix(in srgb, var(--tile-saffron) 65%, transparent);
 }
-.fact-tile.fact-rose {
-  background: rgba(214, 26, 69, 0.65);
+.fact-tile.fact-red {
+  background: color-mix(in srgb, var(--tile-red) 65%, transparent);
 }
-.fact-tile.fact-sky {
-  background: rgba(37, 99, 235, 0.65);
+.fact-tile.fact-blue {
+  background: color-mix(in srgb, var(--tile-blue) 65%, transparent);
 }
 .fact-tile strong,
 .fact-tile span:not([class*="bg-"]) {
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
 }
-/* Second-row hero buttons: Check your level (a white outline, the secondary
-   style on dark heroes) and WhatsApp (green). Neither shares a colour with the
-   fact tiles above, so tiles read as information and these read as buttons. */
+/* Second-row hero buttons: Check your level (the theme's sunshine, ink text)
+   and WhatsApp (WhatsApp green). */
 .btn.level-btn {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: var(--sunshine);
+  color: var(--ink);
+  border: 0;
   border-radius: 100vmax;
 }
 .btn.level-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: #ffffff;
-}
-.hero-light .btn.level-btn,
-.hero-light .btn.level-btn * {
-  color: var(--ink);
-  border-color: rgba(20, 33, 61, 0.55);
+  background: #ffb51f;
 }
 .btn.wa-btn {
   background: #25d366;
@@ -1712,7 +1679,7 @@ html.js [data-viz="in"] .viz-draw {
 }
 .hero-teal .btn.level-btn,
 .hero-teal .btn.level-btn * {
-  color: #ffffff;
+  color: var(--ink);
 }
 .hero-teal .btn.wa-btn,
 .hero-teal .btn.wa-btn * {

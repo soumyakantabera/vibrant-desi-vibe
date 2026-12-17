@@ -66,8 +66,8 @@ function Page() {
             {CONSULTATION.pills.map((pill, i) => (
               <li
                 key={pill}
-                className={`rounded-lg px-3 py-1.5 text-xs font-display font-extrabold text-white ${
-                  ["bg-[#d61a45]/65", "bg-[#2563eb]/65", "bg-[#b35f00]/65", "bg-[#7a5af0]/65"][
+                className={`rounded-full px-3 py-1.5 text-xs font-display font-extrabold text-white ${
+                  ["bg-tile-red/65", "bg-tile-blue/65", "bg-tile-saffron/65", "bg-tile-violet/65"][
                     i % 4
                   ]
                 }`}
@@ -79,7 +79,7 @@ function Page() {
           <div className="mt-6 max-w-md" data-consult-cta>
             <a
               href="#level-test"
-              className="btn btn-primary btn-lg consult-btn w-full"
+              className="btn btn-sun btn-lg consult-btn w-full"
               data-cta-goal="consultation"
             >
               <Icon name="compass" size={19} />
@@ -202,7 +202,7 @@ function Page() {
         title="Questions about the consultation"
         subtitle="WhatsApp replies 10am–midnight IST."
         cta={
-          <a href="#level-test" className="btn btn-primary btn-lg" data-cta-goal="consultation">
+          <a href="#level-test" className="btn btn-sun btn-lg" data-cta-goal="consultation">
             <Icon name="compass" size={18} /> <span>{DEMO_CTA}</span>
           </a>
         }

@@ -20,15 +20,14 @@ const LIGHT_ICON = {
   indigo: "bg-indigo-pop text-white",
 } as const;
 
-/* On dark sections each fact is a tile in its theme colour at 65% opacity
-   (saffron fee, rose format, blue batch) with white text and the icon on a
-   white chip. Buttons are 100% solid pills, so tiles keep their colour but
-   never look like something to tap. Colours live in styles.css (.fact-tile)
-   because dark bands force their own text colour on li, span and strong. */
+/* On dark sections each fact is a flat tile in the theme's tile colours
+   (--tile-saffron fee, --tile-red format, --tile-blue batch) at 65% opacity,
+   white text, icon on a white chip. Colours are set in styles.css
+   (.fact-tile) because dark bands force their own text colour. */
 const DARK = {
-  sun: "fact-tile fact-sun",
-  brand: "fact-tile fact-rose",
-  indigo: "fact-tile fact-sky",
+  sun: "fact-tile fact-saffron",
+  brand: "fact-tile fact-red",
+  indigo: "fact-tile fact-blue",
 } as const;
 const DARK_SUB = {
   sun: "opacity-90",
@@ -36,9 +35,9 @@ const DARK_SUB = {
   indigo: "opacity-90",
 } as const;
 const DARK_ICON = {
-  sun: "bg-white/90 text-[#b35f00]",
-  brand: "bg-white/90 text-[#d61a45]",
-  indigo: "bg-white/90 text-[#2563eb]",
+  sun: "bg-white/90 text-tile-saffron",
+  brand: "bg-white/90 text-tile-red",
+  indigo: "bg-white/90 text-tile-blue",
 } as const;
 
 /**

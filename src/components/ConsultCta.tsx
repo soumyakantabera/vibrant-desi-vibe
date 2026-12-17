@@ -59,7 +59,7 @@ export function ConsultCta({
           <Link
             to={CONSULTATION_PATH}
             hash="level-test"
-            className={`btn btn-primary btn-lg consult-btn w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
+            className={`btn btn-sun btn-lg consult-btn w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
             data-cta-goal="consultation"
           >
             <Icon name="compass" size={19} />
@@ -144,7 +144,7 @@ export function ConsultButton({
     <Link
       to={CONSULTATION_PATH}
       hash="level-test"
-      className={`btn btn-primary ${size === "lg" ? "btn-lg" : ""} consult-btn ${className}`}
+      className={`btn btn-sun ${size === "lg" ? "btn-lg" : ""} consult-btn ${className}`}
       data-cta-goal="consultation"
     >
       <Icon name="compass" size={size === "lg" ? 19 : 16} />

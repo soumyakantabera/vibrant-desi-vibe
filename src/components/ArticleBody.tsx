@@ -98,7 +98,7 @@ export function FeeStrip() {
         {`Live online classes 2 or 3 times a week, not daily, about 6 per batch, the same teacher. From ${FROM_FEE.monthly}, inclusive of taxes.`}
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <Link to="/english-class-fees-india" className="btn btn-primary btn-chunky w-full">
+        <Link to="/english-class-fees-india" className="btn btn-sun btn-chunky w-full">
           See courses and fees <Icon name="arrow-right" size={16} />
         </Link>
         <Link to="/english-speaking-level-test" className="btn btn-outline btn-chunky w-full">
