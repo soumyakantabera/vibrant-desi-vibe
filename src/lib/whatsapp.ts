@@ -22,9 +22,9 @@ export const ARRIVAL_KEY = "lws-ai-source";
  */
 export const DEMO_CTA = "Book a consultation";
 /** Small text under every Book a consultation button. The only place "Free" appears. */
-export const CONSULT_SUBTITLE = "Free · 30 minutes · live with an English teacher";
+export const CONSULT_SUBTITLE = "Free · live with an English teacher";
 /** Second line inside the phone sticky-bar button. */
-export const CONSULT_SUBTITLE_SHORT = "Free · 30 min";
+export const CONSULT_SUBTITLE_SHORT = "Free · with a teacher";
 /** Same SVG on every Book a consultation button — never a letter or ligature. */
 export const CONSULT_ICON = "compass" as const;
 export const CHAT_CTA = "Ask on WhatsApp";

@@ -37,6 +37,9 @@ export const REDIRECTS: Record<string, string> = {
   // 1-month GDPI course teaches the same HR round (intro, strengths, why us)
   // plus GD and panel interviews, so its reach moves there.
   "/course-interview-preparation": "/course-gdpi-preparation",
+  // Two Delhi pages competed for the same searches. December 2026: the Delhi
+  // NCR page (Delhi, Gurugram, Noida) is the one kept.
+  "/spoken-english-classes-delhi": "/spoken-english-classes-delhi-ncr",
   ...Object.fromEntries(
     RETIRED_CITY_PATHS.map((from) => [from, RETIRED_CITY_TARGET[from] ?? RETIRED_CITY_REDIRECT]),
   ),
@@ -51,4 +54,5 @@ export const MOVED_MARKDOWN = [
   "/book-free-demo",
   "/free-consultation",
   "/course-spoken-english",
+  "/spoken-english-classes-delhi",
 ] as const;

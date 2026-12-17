@@ -51,6 +51,21 @@ export type Person = {
   photo: string;
 };
 
+/** The Kolkata office, shown on /spoken-english-classes-kolkata only when filled. */
+export type OfficeVisit = {
+  /** "/media/office-sign.jpg": the office with the sign visible. */
+  photo: string;
+  photoAlt: string;
+  /** Hours someone is really there, e.g. "Mon–Sat, 11am–7pm". Never class times. */
+  hours: string;
+  /** "Opposite …", "Next to …". */
+  landmark: string;
+  /** One or two lines on getting there (metro, bus). */
+  directions: string;
+  /** Google Maps link to the Business Profile pin. */
+  mapUrl: string;
+};
+
 export const PROOF_MEDIA: {
   /** Snapshot 1: a 45-second teacher video beside the hero. */
   teacherVideo: ProofVideo | null;
@@ -65,10 +80,19 @@ export const PROOF_MEDIA: {
   stories: LearnerStory[];
   /** Snapshot 8: the lead educator, shown first among the teachers. Never labelled "founder" on the page. */
   founder: Person | null;
+  /** Kolkata page: a 60–90 second teacher video filmed at the office. */
+  kolkataVideo: ProofVideo | null;
+  /** Kolkata page: office photo, real hours, landmark and map. */
+  office: OfficeVisit | null;
+  /** Kolkata page: 2–3 stories from Kolkata learners (area in the role line). */
+  kolkataStories: LearnerStory[];
 } = {
   teacherVideo: null,
   classClip: null,
   courseVideos: {},
   stories: [],
   founder: null,
+  kolkataVideo: null,
+  office: null,
+  kolkataStories: [],
 };

@@ -38,8 +38,7 @@ export function ConsultOffer({
               {CONSULTATION.headline}
             </h2>
             <p className="mt-2 max-w-xl text-sm text-white/85 md:text-base">
-              With {CONSULTATION.ledBy}. {CONSULTATION.length}, {CONSULTATION.schedule}, in a small
-              group.
+              With {CONSULTATION.ledBy}, {CONSULTATION.schedule}, in a small group.
             </p>
             <ol className="consult-steps mt-6 space-y-4">
               {CONSULTATION_PROOF.map((card, i) => (

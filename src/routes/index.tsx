@@ -331,7 +331,7 @@ const STEPS: { icon: IconName; title: string; sub: string; to?: string }[] = [
   {
     icon: "headset",
     title: "Consultation or voice note",
-    sub: "30 min live with an English teacher. Or a 2-minute voice note, reviewed within 24 hours.",
+    sub: "Live with an English teacher. Or a 2-minute voice note, reviewed within 24 hours.",
   },
   {
     icon: "users",

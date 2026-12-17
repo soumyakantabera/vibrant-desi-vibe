@@ -22,7 +22,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "**How it works.** Every class is live online, in a batch of about six, so you join from home. Our registered office is at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008, and the team is Kolkata-based. If you think in Bengali, [Basic Spoken English — Bengali to English](/course-communication-fundamentals) is the same course and fee, taught by a Bengali-speaking teacher.",
+    text: "**How it works.** Every class is live online, in a batch of about six, so you join from home. Our office is at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008, and the team is Kolkata-based. The office is for meeting us; classes are online.",
   },
 
   { t: "h2", text: "Why Kolkata learners choose online" },
@@ -32,7 +32,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "A spoken English course runs up to two classes a week for three to six months. If you live in Behala or Dum Dum and a centre is in Gariahat or Sector V, a trip can take 45 to 90 minutes each way: twice a week for six months, that is roughly 75 to 155 hours on the road, more time than you will spend in class.",
+    text: "A spoken English course runs two or three classes a week for several months. If you live in Behala or Dum Dum and a centre is in Gariahat or Sector V, a trip can take 45 to 90 minutes each way: three times a week for five months, that is well over 100 hours on the road, more time than you will spend in class.",
   },
   {
     t: "p",
@@ -48,9 +48,9 @@ export const body: ArticleBody = [
     rows: [
       ["Students per batch", "25–40", "About 6"],
       ["Your speaking time in a 60-min class", "1–2 minutes", "8–10 minutes"],
-      ["Commute, up to twice a week", "45–90 min each way", "None"],
+      ["Commute, 2 or 3 times a week", "45–90 min each way", "None"],
       ["Class recordings", "Rarely", "Every class"],
-      ["Fee", "₹1,500–₹6,000 for 3 months", "₹999/month, inclusive of taxes"],
+      ["Fee", "₹1,500–₹6,000 for 3 months", "From ₹1,499/month, inclusive of taxes"],
     ],
   },
   {
@@ -69,7 +69,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "This is worth being direct about, because a lot of institutes advertise a strict English-only classroom as a feature. For a genuine beginner it is not a feature. An English-only room produces silence: the learner does not understand the explanation, cannot ask why in English, and so stops asking. Silence is the one thing a speaking class cannot afford.",
+    text: "This is worth being direct about, because a lot of institutes advertise a strict English-only classroom as a feature. For someone still building sentences it is not a feature. An English-only room produces silence: the learner does not understand the explanation, cannot ask why in English, and so stops asking. Silence is the one thing a speaking class cannot afford.",
   },
   {
     t: "p",
@@ -77,7 +77,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "As your level rises, the first-language explanations stop being needed. That is the point of them. If you would rather start with a teacher who explains in Bengali from day one, take [Basic Spoken English — Bengali to English](/course-communication-fundamentals): same course and fee, ₹999/month.",
+    text: "As your level rises, the first-language explanations stop being needed. That is the point of them. This Bengali support is part of [Communication Fundamentals](/course-communication-fundamentals); the class itself is in English.",
   },
 
   { t: "h2", text: "What Kolkata learners are usually preparing for" },
@@ -99,7 +99,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Kolkata has a large voice and back-office sector, and the ceiling in it is well known: back-office work pays less than client-facing work and the jump requires evidence, not just accent training. We wrote a full month-by-month plan for that move, [BPO to client-facing role](/blog/bpo-to-client-facing-role-roadmap), and the honest short version is that it takes about six months and the pay rise arrives at the move after this one.",
+    text: "Kolkata has a large voice and back-office sector, and the ceiling in it is well known: back-office work pays less than client-facing work and the jump requires evidence, not just accent training. We wrote a full month-by-month plan for that move, [BPO to client-facing role](/blog/bpo-to-client-facing-role-roadmap), and the honest short version is that it takes months, and the pay rise arrives at the move after this one.",
   },
   {
     t: "h3",
@@ -107,7 +107,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Kolkata sends a lot of students to Canada, Australia and the UK. Writing is almost always the bottleneck, not Listening or Reading. We do not sell IELTS as a course. Sit that paper with IDP, the IELTS provider in India, when a form asks. Until then, practise speaking in [Spoken English](/course-communication-fundamentals). The free [IELTS Band 7 four-paragraph template](/blog/band-7-writing-4-paragraph-template) is still useful as structure.",
+    text: "Kolkata sends a lot of students to Canada, Australia and the UK. Writing is almost always the bottleneck, not Listening or Reading. We do not sell IELTS as a course. Sit that paper with IDP, the IELTS provider in India, when a form asks. Until then, practise speaking in [Communication Fundamentals](/course-communication-fundamentals) or [Intermediate English Communication](/course-intermediate-english), which also covers writing.",
   },
   {
     t: "h3",
@@ -115,11 +115,11 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Group discussion and HR rounds fail more candidates than aptitude tests do, and both are speaking problems. Interview English (60-second intro, STAR, salary talk) is practised inside [Spoken English](/course-communication-fundamentals) and [Interactive Speaking](/course-interactive-speaking).",
+    text: "Group discussion and HR rounds fail more candidates than aptitude tests do, and both are speaking problems. [GDPI & Interview Preparation](/course-gdpi-preparation) is 13 classes in the 4 weeks before your placement or MBA interview; interview English is also practised inside [Interactive Speaking](/course-interactive-speaking).",
   },
   {
     t: "p",
-    text: "If you are starting from further back than any of these (you read English fine but cannot hold a five-minute conversation), start with [Basic Spoken English](/course-communication-fundamentals), or its [Bengali to English](/course-communication-fundamentals) version if you want explanations in Bengali, and come back to the specialised course afterwards.",
+    text: "If you are starting from further back than any of these (you read English fine but cannot hold a five-minute conversation), start with [Communication Fundamentals](/course-communication-fundamentals), where the teacher can explain in Bengali when you are stuck, and come back to the specialised course afterwards.",
   },
 
   { t: "h2", text: "Fees" },
@@ -127,29 +127,40 @@ export const body: ArticleBody = [
     t: "table",
     caption:
       "Same fees for a learner in Kolkata as anywhere else in India. There is no local pricing.",
-    head: ["Course", "Duration", "Fee"],
+    head: ["Course", "Classes", "Fee"],
     rows: [
-      ["Basic Spoken English", "6 months · up to 2 classes/week", "₹999/month"],
       [
-        "[Basic Spoken English — Bengali to English](/course-communication-fundamentals)",
-        "6 months · up to 2 classes/week · Bengali-speaking teacher",
-        "₹999/month",
+        "[Communication Fundamentals](/course-communication-fundamentals)",
+        "3 × 60 min a week · most stay 4–6 months · Bengali help when stuck",
+        "₹1,499/month",
       ],
-      ["Intermediate Spoken English", "4 months · up to 2 classes/week", "₹1,999/month"],
-      ["Interactive Speaking", "3 months · up to 2 classes/week", "₹1,599/month"],
-      ["GDPI & Interview Preparation", "1 month · 4 private + 9 group classes", "₹4,999"],
+      [
+        "[Intermediate English Communication](/course-intermediate-english)",
+        "2 × 90 min a week · 8–12 months",
+        "₹1,999/month",
+      ],
+      [
+        "[Interactive Speaking](/course-interactive-speaking)",
+        "2 × 90 min a week · 3–6 months",
+        "₹1,599/month",
+      ],
+      [
+        "[GDPI & Interview Preparation](/course-gdpi-preparation)",
+        "13 classes in 4 weeks · 4 private + 9 group",
+        "₹4,999",
+      ],
     ],
   },
   {
     t: "p",
-    text: `All figures are inclusive of taxes. ${admissionCaption()} Chat on WhatsApp to book one.`,
+    text: `All figures are inclusive of taxes. ${admissionCaption()} Book a consultation to hear which one fits.`,
   },
 
   { t: "h2", text: "Batch timings" },
   {
     t: "ul",
     items: [
-      "**Afternoon**: homemakers, students and anyone on a late shift",
+      "**Afternoon**: college students and anyone on a late shift",
       "**Evening**: after office, the usual choice for working professionals",
       "**Night**: for Sector V and BPO staff whose shifts run late",
     ],
@@ -167,10 +178,9 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "**You want people around you.** A physical classroom gives you peers you actually see, and for some learners that is what keeps them turning up. We use live polls, debates and a WhatsApp batch group instead, and it is not the same thing.",
+      "**You want people around you.** A physical classroom gives you peers you actually see, and for some learners that is what keeps them turning up. We use debates, role-plays and mock interviews instead, and it is not the same thing.",
       "**Your internet is unreliable.** A speaking class where the audio drops is worse than no class. If your connection cannot hold a video call for an hour, fix that first or choose a classroom.",
-      "**You need a recognised certificate.** We do not currently issue one. If a visa, a university or an HR checklist requires a credential, go to an established institution and expect to pay considerably more: that fee buys the certificate, not better teaching.",
-      "**The learner is a child.** Our classes are built for learners from about 15 upwards. Teaching a nine-year-old is a different profession.",
+      "**The learner is under 18.** Our batches are for adults 18+. Teaching a nine-year-old is a different profession.",
     ],
   },
   {

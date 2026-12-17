@@ -6,7 +6,7 @@ import { BEFORE_YOU_PAY_PATH, FAIR_BILLING } from "@/lib/fair-fees";
 
 const UPDATED = "2026-09-22";
 /** City pages (and the Hindi/Bengali guides) last changed — the shared fee table gained Intermediate. */
-const CITY_UPDATED = "2026-10-30";
+const CITY_UPDATED = "2026-12-17";
 
 const NEW_GUIDES: Record<string, PageSeo> = {
   [LEVEL_TEST_PATH]: {
@@ -724,7 +724,6 @@ const NEW_GUIDES: Record<string, PageSeo> = {
 function cityAliases(city: (typeof CITIES)[number]): string[] {
   const slug = city.slug;
   if (slug === "bengaluru") return ["bangalore"];
-  if (slug === "delhi") return ["delhi ncr", "gurgaon", "noida", "gurugram"];
   if (slug === "mumbai") return ["thane", "navi mumbai"];
   return [];
 }
@@ -741,13 +740,9 @@ function cityPage(city: (typeof CITIES)[number]): PageSeo {
       `spoken english classes ${name}`,
       `spoken english classes in ${name} online`,
       `english speaking course ${name} fees`,
-      `free consultation spoken english ${name}`,
-      `free counselling spoken english ${name}`,
-      `free consulting spoken english ${name}`,
-      ...aliases.flatMap((a) => [
-        `spoken english classes ${a} online`,
-        `free consultation spoken english ${a}`,
-      ]),
+      `spoken english for interviews ${name}`,
+      `english for working professionals ${name}`,
+      ...aliases.map((a) => `spoken english classes ${a} online`),
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.75,
@@ -757,7 +752,7 @@ function cityPage(city: (typeof CITIES)[number]): PageSeo {
       { name: "Guides", path: "/guides" },
       { name: city.name, path: city.path },
     ],
-    summary: `Live online Spoken English for ${city.name}, ${city.state}. ₹999/month inclusive of taxes, about 6 learners, IST batches. Office in Kolkata, not a local campus.`,
+    summary: `Live online spoken English for students and working adults in ${city.name}, ${city.state}: interviews, meetings and presentations. About 6 learners, the same teacher, 2 or 3 classes a week, from ₹1,499/month inclusive of taxes. Our office is in Kolkata; all classes are live online.`,
     faqs: cityFaqs(city),
   };
 }

@@ -67,7 +67,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Online vs a city classroom" },
   {
     t: "p",
-    text: "Add commute. [Online vs offline](/online-vs-offline-spoken-english-classes) and the city pages ([Mumbai](/spoken-english-classes-mumbai), [Delhi](/spoken-english-classes-delhi), [Bengaluru](/spoken-english-classes-bengaluru)) do that math in local terms. A 90-minute local each way for 2 minutes on the mic is the expensive class, whatever the brochure says.",
+    text: "Add commute. [Online vs offline](/online-vs-offline-spoken-english-classes) and the city pages ([Mumbai](/spoken-english-classes-mumbai), [Delhi](/spoken-english-classes-delhi-ncr), [Bengaluru](/spoken-english-classes-bengaluru)) do that math in local terms. A 90-minute local each way for 2 minutes on the mic is the expensive class, whatever the brochure says.",
   },
   {
     t: "cta",

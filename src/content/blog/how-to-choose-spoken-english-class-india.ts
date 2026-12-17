@@ -66,7 +66,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Ours is a 30-minute live course consultation with an English teacher, in a small group, after a 1-minute self-check. Each person speaks for about a minute and hears their level. The same day you get, in writing on WhatsApp: one course (or an honest “not yet”), the batch and the fee, and answers to every question you brought. You will not get 8–10 minutes on a mic. That is the paid batch of around 6. Full walk-through: [the course consultation](/course-consultation).",
+    text: "Ours is a live course consultation with an English teacher, in a small group, after a 1-minute self-check. Each person speaks for about a minute and hears their level. The same day you get, in writing on WhatsApp: one course (or an honest “not yet”), the batch and the fee, and answers to every question you brought. You will not get 8–10 minutes on a mic. That is the paid batch of around 6. Full walk-through: [the course consultation](/course-consultation).",
   },
   {
     t: "table",

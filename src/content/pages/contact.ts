@@ -14,7 +14,10 @@ export const body: ArticleBody = [
       ["WhatsApp (preferred)", "+91 96744 79949, 10am to midnight IST, every day"],
       ["Phone", "+91 96744 79949, if WhatsApp is not possible"],
       ["Email", "info@learnwithsmile.app"],
-      ["Registered office", "75/2/4, Raja Ram Mohan Roy Road, Kolkata, West Bengal 700008, India"],
+      [
+        "Registered office",
+        "75/2/4, Raja Ram Mohan Roy Road, Kolkata, West Bengal 700008, India ([Kolkata page](/spoken-english-classes-kolkata))",
+      ],
       ["Legal name and GSTIN", "LEARN WITH SMILE SOLE PROPRIETORSHIP · 19CFGPD7931C1ZL"],
     ],
   },

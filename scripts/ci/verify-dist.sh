@@ -158,13 +158,15 @@ grep -q 'how-to-improve-communication-skills-in-english' dist/llms.json || { ech
 
 # Noindexed pages (December 2026, src/lib/noindex.ts): live and crawlable, but
 # marked noindex and absent from the sitemap and the llms files.
-for p in blog/daily-use-english-sentences-with-hindi blog/daily-english-speaking-practice-routine blog/band-7-writing-4-paragraph-template ielts-coaching-fees-india; do
+for p in blog/daily-use-english-sentences-with-hindi blog/daily-english-speaking-practice-routine blog/band-7-writing-4-paragraph-template ielts-coaching-fees-india spoken-english-classes-maharashtra spoken-english-classes-uttar-pradesh spoken-english-classes-bihar spoken-english-classes-madhya-pradesh spoken-english-classes-rajasthan spoken-english-classes-karnataka spoken-english-classes-telangana spoken-english-classes-jharkhand spoken-english-classes-gujarat spoken-english-classes-tamil-nadu spoken-english-classes-assam spoken-english-classes-ahmedabad spoken-english-classes-patna spoken-english-classes-jaipur spoken-english-classes-lucknow; do
   test -s "dist/$p.html" || { echo "::error::missing dist/$p.html"; exit 1; }
   grep -q 'name="robots" content="noindex, follow"' "dist/$p.html" || { echo "::error::$p is not noindexed"; exit 1; }
   for f in sitemap.xml llms.txt llms.json; do
     if grep -q "/$p[<)\"]" "dist/$f"; then echo "::error::$p still in $f"; exit 1; fi
   done
 done
+# /spoken-english-classes-delhi moved to Delhi NCR in December 2026.
+grep -q 'url=/spoken-english-classes-delhi-ncr' dist/spoken-english-classes-delhi.html || { echo "::error::Delhi redirect missing"; exit 1; }
 if grep -q 'Disallow: /blog/daily\|Disallow: /ielts' dist/robots.txt; then echo "::error::robots.txt blocks a noindexed page"; exit 1; fi
 
 # ChatGPT GPT Instructions field accepts 8,000 characters.
@@ -175,7 +177,9 @@ fi
 cmp -s dist/chatgpt-actions.md dist/.well-known/chatgpt-actions.md || { echo "::error::.well-known/chatgpt-actions.md out of sync"; exit 1; }
 
 # Free level test and the city pages restored in November 2026.
-for p in english-speaking-level-test course-consultation spoken-english-classes-pune spoken-english-classes-chennai spoken-english-classes-ahmedabad spoken-english-classes-patna spoken-english-classes-jaipur spoken-english-classes-lucknow; do
+# Ahmedabad, Patna, Jaipur and Lucknow left search in December 2026 (noindex
+# check below); the seven wave-1 city pages stay in the sitemap.
+for p in english-speaking-level-test course-consultation spoken-english-classes-kolkata spoken-english-classes-delhi-ncr spoken-english-classes-mumbai spoken-english-classes-bengaluru spoken-english-classes-hyderabad spoken-english-classes-pune spoken-english-classes-chennai; do
   test -s "dist/$p.html" || { echo "::error::missing dist/$p.html"; exit 1; }
   grep -q "/$p<" dist/sitemap.xml || { echo "::error::$p not in sitemap"; exit 1; }
   grep -q '"FAQPage"' "dist/$p.html" || { echo "::error::$p has no FAQPage"; exit 1; }

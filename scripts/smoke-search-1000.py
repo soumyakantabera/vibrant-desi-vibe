@@ -71,7 +71,7 @@ MED_PATH = {
 # state page links to it (state ↔ city cross-links, no competing pages).
 CITY_PAGE = {
     "Mumbai": "/spoken-english-classes-mumbai",
-    "Delhi": "/spoken-english-classes-delhi",
+    "Delhi": "/spoken-english-classes-delhi-ncr",
     "Bengaluru": "/spoken-english-classes-bengaluru",
     "Hyderabad": "/spoken-english-classes-hyderabad",
     "Pune": "/spoken-english-classes-pune",

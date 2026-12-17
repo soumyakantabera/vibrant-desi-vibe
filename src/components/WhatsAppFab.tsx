@@ -12,7 +12,7 @@ export type FabChat = { label: string; message: string; goal: string };
 
 /**
  * Phone sticky bar (December 2026): **Book a consultation** filling most of
- * the width with "Free · 30 min" as its second line, and a square green
+ * the width with "Free · with a teacher" as its second line, and a square green
  * WhatsApp icon beside it. No bar on computers, no floating bubble.
  *
  * The bar slides away while a consultation button (data-consult-cta) is on

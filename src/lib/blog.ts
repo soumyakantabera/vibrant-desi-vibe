@@ -608,7 +608,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "What should a course consultation actually give me?",
-        a: "Your level from a teacher who heard you speak, one course recommendation with batch and fee in writing, and answers to your questions. Learn With Smile’s live course consultation is 30 minutes with an English teacher in a small group, after a 1-minute self-check; it is not a class, and there is no charge. Details: https://www.learnwithsmile.app/course-consultation",
+        a: "Your level from a teacher who heard you speak, one course recommendation with batch and fee in writing, and answers to your questions. Learn With Smile’s live course consultation is live with an English teacher in a small group, after a 1-minute self-check; it is not a class, and there is no charge. Details: https://www.learnwithsmile.app/course-consultation",
       },
     ],
     howTo: {

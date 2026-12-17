@@ -181,7 +181,7 @@ const HOME_FAQS: Faq[] = (() => {
     },
     {
       q: "Is the consultation free?",
-      a: "Yes. It is a 30-minute live course consultation with an English teacher, in a small group. You speak for about a minute and hear your level; the same day, your course, batch and fee come to you in writing on WhatsApp.",
+      a: "Yes. It is a live course consultation with an English teacher, in a small group. You speak for about a minute and hear your level; the same day, your course, batch and fee come to you in writing on WhatsApp.",
     },
     {
       q: "How long will it take me?",
@@ -1117,7 +1117,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: CONSULTATION_PATH,
     title: "Course Consultation: Talk to an English Teacher Before You Join",
     description:
-      "Take the 1-minute level check, then a 30-minute live consultation with an English teacher: hear your level and get your course, batch and fee in writing.",
+      "Take the 1-minute level check, then a live consultation with an English teacher: hear your level and get your course, batch and fee in writing.",
     ogDescription: "Hear your level from a teacher. Then pick one course.",
     shortTitle: "Course consultation",
     keywords: [
@@ -1135,7 +1135,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "weekly",
     dateModified: "2026-12-17",
     summary:
-      "Live course consultation: take the 1-minute self-check (7 taps), then join a 30-minute live group session with an English teacher, held most days. Each person speaks for about a minute and hears their level; the same day, their course, batch and fee come in writing on WhatsApp. Can't attend live? Send a 2-minute voice note for a teacher's review within 24 hours. No charge. Not a class: to sit in one real class, book the ₹199 Demo Class (/course-demo-session).",
+      "Live course consultation: take the 1-minute self-check (7 taps), then join a live group session with an English teacher, held most days. Each person speaks for about a minute and hears their level; the same day, their course, batch and fee come in writing on WhatsApp. Can't attend live? Send a 2-minute voice note for a teacher's review within 24 hours. No charge. Not a class: to sit in one real class, book the ₹199 Demo Class (/course-demo-session).",
     faqs: CONSULTATION_FAQS,
     howTo: {
       name: CONSULTATION_HOWTO.name,
@@ -1342,9 +1342,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/spoken-english-classes-kolkata": {
     path: "/spoken-english-classes-kolkata",
-    title: "Spoken English Classes Kolkata | Live Online, ₹999",
+    title: "Spoken English Classes in Kolkata for Students and Professionals",
     description:
-      "Live online spoken English for Kolkata learners, from a Kolkata-based team. ₹999/month, about 6 per batch, flexible afternoon, evening and night timings.",
+      "Live online spoken English for Kolkata students and working adults, from a team with an office on Raja Ram Mohan Roy Road. 2 or 3 classes a week, not daily.",
+    ogDescription: "Kolkata's spoken English class, live online, with an office you can visit.",
     shortTitle: "Spoken English Classes in Kolkata",
     keywords: [
       "spoken english classes kolkata",
@@ -1355,43 +1356,43 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "english classes salt lake kolkata",
       "spoken english class gariahat",
       "online english classes kolkata working professionals",
-      "spoken english in bengali kolkata",
-      "bengali to english speaking course kolkata",
+      "spoken english for campus placements kolkata",
+      "interview english classes kolkata",
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-11-22",
+    dateModified: "2026-12-17",
     summary:
-      "Kolkata page. Live online Spoken English for Kolkata learners: why a small online batch beats a commute to Gariahat or Salt Lake, Bengali and Hindi support, Basic Spoken English — Bengali to English (/course-communication-fundamentals) with a Bengali-speaking teacher, flexible afternoon/evening/night timings, and the same ₹999/month fee as everywhere else.",
+      "Kolkata page. Live online spoken English for Kolkata students and working adults (campus placements, IT and office jobs, client calls), from a Kolkata team with an office at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Classes are online; the office is for meeting the team. 2 or 3 live classes a week, not daily; about 6 learners; adults 18+; from ₹1,499/month inclusive of taxes, the same fee as everywhere in India. In Communication Fundamentals the teacher can explain in Bengali when you are stuck.",
     faqs: [
       {
-        q: "Where in Kolkata are your spoken English classes held?",
-        a: "Live online: you join from home, in a batch of about 6. Our registered office is at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008, and the team is Kolkata-based. Timings are flexible: afternoon, evening and night.",
+        q: "Can I visit the office in Kolkata?",
+        a: "Yes. Our office is at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Message us on WhatsApp first so someone is there to meet you. A visit is for meeting the team, asking about batches and paying; classes are not held there.",
       },
       {
-        q: "How much do spoken English classes cost in Kolkata?",
-        a: "Offline coaching centres in Kolkata generally charge somewhere between ₹1,500 and ₹6,000 for a 3-month spoken English course, usually in batches of 25–40 students. Learn With Smile charges ₹999 per month for Basic Spoken English in a batch of about 6 learners, inclusive of taxes. There is no local pricing.",
+        q: "Are classes held at the Kolkata office?",
+        a: "No. Every class is live online, in a batch of about 6, so you join from home, college or work. You skip the 45–90 minutes each way that a Gariahat or Salt Lake centre can cost.",
       },
       {
-        q: "Can the teacher explain in Bengali or Hindi if I don't understand?",
-        a: "Yes. Instruction is in English and all practice stays in English, but when a concept is not landing the teacher will explain it in Bengali or Hindi and then go back to English. This matters: a strictly English-only classroom produces silence from genuine beginners, and silence is the one thing a speaking class cannot afford. As your level rises the first-language explanations naturally stop being needed. If you want a teacher who explains in Bengali from the first class, choose Basic Spoken English — Bengali to English.",
+        q: "Can the teacher explain in Bengali?",
+        a: "Yes, in Communication Fundamentals, when you are stuck. The class is in English and all practice stays in English; when a tense, an article or a preposition is not landing, the teacher can explain it in Bengali and then go straight back to English.",
       },
       {
-        q: "Is there a spoken English course taught in Bengali for Kolkata learners?",
-        a: "Yes. Basic Spoken English — Bengali to English is the same 6-month Basic Spoken English course, taught live online by a Bengali-speaking teacher in a batch of about 6. Hard grammar and vocabulary are explained in Bengali; the speaking practice is in English, and the share of English grows month by month. ₹999/month inclusive of taxes, with daily practice in the Bolo app and a weekly teacher review.",
+        q: "Are the classes daily?",
+        a: "No. Communication Fundamentals has 3 live classes a week of 60 minutes. Intermediate English Communication and Interactive Speaking have 2 a week of 90 minutes. GDPI & Interview Preparation is 13 classes in 4 weeks. You practise in the Bolo app between classes, whenever it suits you.",
+      },
+      {
+        q: "Do you take beginners?",
+        a: "We take adults 18+ who understand English but cannot yet speak it comfortably. Communication Fundamentals starts with a complete brush-up of the basics, then builds full sentences. If you cannot read simple English yet, we will tell you honestly in the consultation that another class suits you better first.",
+      },
+      {
+        q: "Is the fee the same in Kolkata as in other cities?",
+        a: "Yes. There is no local pricing. Communication Fundamentals is ₹1,499/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month and GDPI & Interview Preparation ₹4,999 for 4 weeks, all inclusive of taxes. Offline centres in Kolkata generally charge ₹1,500–₹6,000 for a 3-month course in batches of 25–40.",
       },
       {
         q: "What batch timings do you run for people working in Sector V or Salt Lake?",
         a: "Afternoon, evening and night batches. Sector V and New Town shifts often run late, so night batches suit many IT and BPO staff. Every class is recorded, so a missed session because of a release or an escalation does not set you back a week.",
-      },
-      {
-        q: "Is an online class actually better than joining a coaching centre in Kolkata?",
-        a: "For speaking practice, usually yes, and the reason is arithmetic. A Kolkata coaching centre running 25–40 students per batch cannot give each learner more than a minute or two of speaking per class. An online batch of around 6 gives each learner roughly 8–10 minutes, and you skip the 45–90 minutes each way that a Gariahat or Salt Lake centre can cost. What a big centre does better is a large peer group in one room.",
-      },
-      {
-        q: "Do you prepare Kolkata students for job interviews too?",
-        a: "Yes. GDPI & Interview Preparation is a 1-month course, ₹4,999 inclusive of taxes: 4 private classes, then a live batch of 6–8: HR screens, 60-second intro, STAR, panel, salary, recorded mocks. Spoken and Interactive still practise interview English inside those rooms. Business English for meetings and client calls after you have the job is taught in Interactive Speaking, ₹1,599/month. We do not sell IELTS as a course.",
       },
     ],
   },
@@ -1669,7 +1670,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Can a teacher choose the course for me?",
-        a: "Yes. That is what the live course consultation is for. Take the 1-minute level check, then join a 30-minute session with an English teacher in a small group. You speak for about a minute, hear your level, and get one course with the batch and fee in writing the same day, or an honest “not yet”. It is not a class, and there is no charge. Apps like EngVarta skip this step; exam shops use it to sell IELTS.",
+        a: "Yes. That is what the live course consultation is for. Take the 1-minute level check, then join a session with an English teacher in a small group. You speak for about a minute, hear your level, and get one course with the batch and fee in writing the same day, or an honest “not yet”. It is not a class, and there is no charge. Apps like EngVarta skip this step; exam shops use it to sell IELTS.",
       },
     ],
   },

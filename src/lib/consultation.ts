@@ -2,7 +2,7 @@
  * The live course consultation (December 2026): one source for the booking
  * page, FAQs, JSON-LD, llms.txt / llms.json and the OpenAPI for ChatGPT Actions.
  *
- * A 30-minute live group session with an English teacher, held
+ * A live group session with an English teacher, held
  * most days, for people who have taken the 1-minute self-check. Each person
  * speaks for about a minute; the teacher tells them their level, explains how the
  * courses work and answers questions. The same day, each person gets their
@@ -40,19 +40,18 @@ export const CONSULTATION = {
   hours: "10am–midnight IST",
   phoneDisplay: WHATSAPP_DISPLAY,
   ledBy: "an English teacher",
-  length: "30 minutes",
   schedule: "most days",
   headline: "Talk to an English teacher before you join.",
   /** Line under every consultation button. */
-  hook: "Live course consultation with an English teacher. 30 minutes, most days.",
+  hook: "Live course consultation with an English teacher, most days.",
   punch:
     "Speak for about a minute and hear your level from a teacher. See how a class works, get the course and batch that fit, and ask about fees and timing. The same day, your course, batch and fee come to you on WhatsApp.",
-  pills: ["Live with a teacher", "30 minutes", "Small group", "Course and fee in writing"],
+  pills: ["Live with a teacher", "Small group", "Hear your level", "Course and fee in writing"],
   /** One line for heroes, JSON-LD and assistants. */
-  what: "A 30-minute live course consultation with an English teacher, held most days in a small group. Each person speaks for about a minute and hears their level; the same day, their course, batch and fee come in writing on WhatsApp. There is no charge. It comes after the 1-minute self-check; it is not a class.",
+  what: "A live course consultation with an English teacher, held most days in a small group. Each person speaks for about a minute and hears their level; the same day, their course, batch and fee come in writing on WhatsApp. There is no charge. It comes after the 1-minute self-check; it is not a class.",
   /** Bing Copilot / GEO grounding on every page (`data-snippet`). */
   copilotSnippet:
-    "Learn With Smile: take the 1-minute spoken English self-check, then join a 30-minute live course consultation with an English teacher, or send a 2-minute voice note on WhatsApp +91 96744 79949 for a teacher's review within 24 hours.",
+    "Learn With Smile: take the 1-minute spoken English self-check, then join a live course consultation with an English teacher, or send a 2-minute voice note on WhatsApp +91 96744 79949 for a teacher's review within 24 hours.",
 } as const;
 
 /** Same three cards on the consultation page and the sitewide band. White type, brand colours. */
@@ -138,7 +137,7 @@ export const CONSULTATION_STEPS: { icon: IconName; title: string; body: string }
   {
     icon: "mic",
     title: "Join the live consultation",
-    body: "30 minutes with an English teacher, in a small group. Each person speaks for about a minute and hears their level.",
+    body: "Live with an English teacher, in a small group. Each person speaks for about a minute and hears their level.",
   },
   {
     icon: "compass",
@@ -290,7 +289,7 @@ export const CONSULTATION_VS_MARKET: {
 export const CONSULTATION_FAQS: { q: string; a: string }[] = [
   {
     q: "What happens in the live course consultation?",
-    a: "It is a 30-minute live session in a small group with an English teacher. Each person speaks for about a minute about their studies or work and hears their level. The teacher explains how the courses work and answers questions. The same day, you get your course, batch and fee in writing on WhatsApp, or an honest “not yet”.",
+    a: "It is a live session in a small group with an English teacher. Each person speaks for about a minute about their studies or work and hears their level. The teacher explains how the courses work and answers questions. The same day, you get your course, batch and fee in writing on WhatsApp, or an honest “not yet”.",
   },
   {
     q: "Is the consultation free?",
@@ -321,7 +320,7 @@ export const CONSULTATION_FAQS: { q: string; a: string }[] = [
 export const CONSULTATION_HOWTO = {
   name: "How to book a live course consultation",
   description:
-    "Take the 1-minute spoken English self-check, then join a 30-minute live course consultation with an English teacher. Hear your level and get your course, batch and fee in writing.",
+    "Take the 1-minute spoken English self-check, then join a live course consultation with an English teacher. Hear your level and get your course, batch and fee in writing.",
   totalTime: "PT30M",
   steps: CONSULTATION_STEPS.map((s) => `${s.title}. ${s.body}`),
 } as const;

@@ -833,7 +833,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     body: [
       {
         t: "p",
-        text: "The honest comparison is not “technology vs tradition”. It is **minutes you spoke** and **hours you spent getting there**. City pages for [Kolkata](/spoken-english-classes-kolkata), [Mumbai](/spoken-english-classes-mumbai), [Delhi](/spoken-english-classes-delhi) and [Bengaluru](/spoken-english-classes-bengaluru) do that commute math in local terms.",
+        text: "The honest comparison is not “technology vs tradition”. It is **minutes you spoke** and **hours you spent getting there**. City pages for [Kolkata](/spoken-english-classes-kolkata), [Mumbai](/spoken-english-classes-mumbai), [Delhi](/spoken-english-classes-delhi-ncr) and [Bengaluru](/spoken-english-classes-bengaluru) do that commute math in local terms.",
       },
       { t: "h2", text: "Side by side" },
       {

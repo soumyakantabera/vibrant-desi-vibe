@@ -36,7 +36,6 @@ import { Route as SpokenEnglishClassesJaipurRouteImport } from './routes/spoken-
 import { Route as SpokenEnglishClassesHyderabadRouteImport } from './routes/spoken-english-classes-hyderabad'
 import { Route as SpokenEnglishClassesGujaratRouteImport } from './routes/spoken-english-classes-gujarat'
 import { Route as SpokenEnglishClassesDelhiNcrRouteImport } from './routes/spoken-english-classes-delhi-ncr'
-import { Route as SpokenEnglishClassesDelhiRouteImport } from './routes/spoken-english-classes-delhi'
 import { Route as SpokenEnglishClassesChennaiRouteImport } from './routes/spoken-english-classes-chennai'
 import { Route as SpokenEnglishClassesBiharRouteImport } from './routes/spoken-english-classes-bihar'
 import { Route as SpokenEnglishClassesBengaluruRouteImport } from './routes/spoken-english-classes-bengaluru'
@@ -246,12 +245,6 @@ const SpokenEnglishClassesDelhiNcrRoute =
   SpokenEnglishClassesDelhiNcrRouteImport.update({
     id: '/spoken-english-classes-delhi-ncr',
     path: '/spoken-english-classes-delhi-ncr',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SpokenEnglishClassesDelhiRoute =
-  SpokenEnglishClassesDelhiRouteImport.update({
-    id: '/spoken-english-classes-delhi',
-    path: '/spoken-english-classes-delhi',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SpokenEnglishClassesChennaiRoute =
@@ -601,7 +594,6 @@ export interface FileRoutesByFullPath {
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
-  '/spoken-english-classes-delhi': typeof SpokenEnglishClassesDelhiRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
@@ -684,7 +676,6 @@ export interface FileRoutesByTo {
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
-  '/spoken-english-classes-delhi': typeof SpokenEnglishClassesDelhiRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
@@ -768,7 +759,6 @@ export interface FileRoutesById {
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
-  '/spoken-english-classes-delhi': typeof SpokenEnglishClassesDelhiRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
@@ -853,7 +843,6 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-bengaluru'
     | '/spoken-english-classes-bihar'
     | '/spoken-english-classes-chennai'
-    | '/spoken-english-classes-delhi'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
     | '/spoken-english-classes-hyderabad'
@@ -936,7 +925,6 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-bengaluru'
     | '/spoken-english-classes-bihar'
     | '/spoken-english-classes-chennai'
-    | '/spoken-english-classes-delhi'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
     | '/spoken-english-classes-hyderabad'
@@ -1019,7 +1007,6 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-bengaluru'
     | '/spoken-english-classes-bihar'
     | '/spoken-english-classes-chennai'
-    | '/spoken-english-classes-delhi'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
     | '/spoken-english-classes-hyderabad'
@@ -1103,7 +1090,6 @@ export interface RootRouteChildren {
   SpokenEnglishClassesBengaluruRoute: typeof SpokenEnglishClassesBengaluruRoute
   SpokenEnglishClassesBiharRoute: typeof SpokenEnglishClassesBiharRoute
   SpokenEnglishClassesChennaiRoute: typeof SpokenEnglishClassesChennaiRoute
-  SpokenEnglishClassesDelhiRoute: typeof SpokenEnglishClassesDelhiRoute
   SpokenEnglishClassesDelhiNcrRoute: typeof SpokenEnglishClassesDelhiNcrRoute
   SpokenEnglishClassesGujaratRoute: typeof SpokenEnglishClassesGujaratRoute
   SpokenEnglishClassesHyderabadRoute: typeof SpokenEnglishClassesHyderabadRoute
@@ -1324,13 +1310,6 @@ declare module '@tanstack/react-router' {
       path: '/spoken-english-classes-delhi-ncr'
       fullPath: '/spoken-english-classes-delhi-ncr'
       preLoaderRoute: typeof SpokenEnglishClassesDelhiNcrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/spoken-english-classes-delhi': {
-      id: '/spoken-english-classes-delhi'
-      path: '/spoken-english-classes-delhi'
-      fullPath: '/spoken-english-classes-delhi'
-      preLoaderRoute: typeof SpokenEnglishClassesDelhiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spoken-english-classes-chennai': {
@@ -1766,7 +1745,6 @@ const rootRouteChildren: RootRouteChildren = {
   SpokenEnglishClassesBengaluruRoute: SpokenEnglishClassesBengaluruRoute,
   SpokenEnglishClassesBiharRoute: SpokenEnglishClassesBiharRoute,
   SpokenEnglishClassesChennaiRoute: SpokenEnglishClassesChennaiRoute,
-  SpokenEnglishClassesDelhiRoute: SpokenEnglishClassesDelhiRoute,
   SpokenEnglishClassesDelhiNcrRoute: SpokenEnglishClassesDelhiNcrRoute,
   SpokenEnglishClassesGujaratRoute: SpokenEnglishClassesGujaratRoute,
   SpokenEnglishClassesHyderabadRoute: SpokenEnglishClassesHyderabadRoute,

@@ -13,7 +13,6 @@ import { CITY_PATHS } from "@/lib/cities";
 /** States whose biggest city already has its own city page. */
 const CITY_PAGE: Record<string, { name: string; path: string }> = {
   maharashtra: { name: "Mumbai", path: "/spoken-english-classes-mumbai" },
-  "delhi-ncr": { name: "Delhi", path: "/spoken-english-classes-delhi" },
   karnataka: { name: "Bengaluru", path: "/spoken-english-classes-bengaluru" },
   telangana: { name: "Hyderabad", path: "/spoken-english-classes-hyderabad" },
 };
@@ -57,7 +56,7 @@ export function stateBody(st: StateInfo): ArticleBody {
         ...st.prices.map((p) => [p.what, p.range]),
         [
           "**Learn With Smile**: live batch of about 6 + Bolo app + weekly review + same teacher",
-          "**₹999/month** (Basic Spoken English)",
+          "**₹1,499/month** (Communication Fundamentals, 3 classes a week)",
         ],
       ],
     },
@@ -76,7 +75,7 @@ export function stateBody(st: StateInfo): ArticleBody {
     { t: "h2", text: `Searching for "spoken English classes near me" in ${st.name}?` },
     {
       t: "p",
-      text: `If you are in ${st.localities.flatMap((l) => l.areas.slice(0, 2).map((a) => `${a} (${l.city})`)).join(", ")} or nearby, you do not need a classroom down the road. We have **no branch** in ${st.name} — classes are live online, so the time you would spend travelling becomes speaking time, and the teacher stays the same even if you move.`,
+      text: `If you are in ${st.localities.flatMap((l) => l.areas.slice(0, 2).map((a) => `${a} (${l.city})`)).join(", ")} or nearby, you do not need a classroom down the road. Our office is in Kolkata; all classes are live online, so the time you would spend travelling becomes speaking time, and the teacher stays the same even if you move.`,
     },
     {
       t: "table",
@@ -103,9 +102,8 @@ export function stateBody(st: StateInfo): ArticleBody {
       t: "ul",
       items: [
         `Local classroom or online batch? [Online vs offline spoken English classes](/online-vs-offline-spoken-english-classes) compares commute, batch size and speaking time.`,
-        `Practising free on apps and YouTube? [Free practice vs a paid live class](/free-english-speaking-practice-vs-paid-class) says when free is enough.`,
+        `Practising on apps, AI chat and YouTube? [Free practice vs a paid live class](/free-english-speaking-practice-vs-paid-class) says when that is enough.`,
         `Just out of college in ${st.name}? [Spoken English for freshers](/spoken-english-for-freshers-india) covers interviews and the first job.`,
-        `Learning at home around family work? [Spoken English for homemakers](/spoken-english-for-homemakers-india).`,
         `About to pay anyone? Run the [10 checks before you pay](/before-you-pay-spoken-english-course): months upfront, loans, auto-debit, refund in writing.`,
         ...(st.languages.includes("Bengali")
           ? [

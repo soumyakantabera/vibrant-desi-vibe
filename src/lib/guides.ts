@@ -1,3 +1,4 @@
+import { isNoindex } from "@/lib/noindex";
 import type { IconName } from "@/components/Icon";
 
 export type GuideGroup = "choose" | "money" | "work" | "jobs" | "audience" | "state" | "city";
@@ -34,18 +35,13 @@ export const GUIDE_GROUPS: { id: GuideGroup; title: string; blurb: string }[] = 
     blurb: "BPO, IT, analyst, bank PO, government interviews, placements — what gets tested.",
   },
   {
-    id: "state",
-    title: "States",
-    blurb: "Local jobs, local prices, your language — live online from anywhere.",
-  },
-  {
     id: "city",
     title: "Cities",
     blurb: "Same live online batch. Local commute math. IST timings.",
   },
 ];
 
-export const GUIDE_CARDS: GuideCard[] = [
+const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/before-you-pay-spoken-english-course",
     title: "Before you pay: 10 checks",
@@ -463,7 +459,7 @@ export const GUIDE_CARDS: GuideCard[] = [
     group: "city",
   },
   {
-    to: "/spoken-english-classes-delhi",
+    to: "/spoken-english-classes-delhi-ncr",
     title: "Delhi NCR",
     sub: "Gurgaon, Noida, Delhi. IST batches. No ring-road commute for class.",
     icon: "location_on",
@@ -487,6 +483,15 @@ export const GUIDE_CARDS: GuideCard[] = [
     group: "city",
   },
 ];
+
+/**
+ * Cards on the guides hub: noindexed pages (src/lib/noindex.ts) are left out,
+ * so the hub only links to pages that are in search. State pages went in
+ * December 2026; Delhi NCR stays as a city.
+ */
+export const GUIDE_CARDS: GuideCard[] = ALL_GUIDE_CARDS.filter(
+  (g) => g.group !== "state" && !isNoindex(g.to),
+);
 
 /** Homepage strip — the converting ten, not the whole catalogue. */
 export const FEATURED_GUIDE_PATHS = [
@@ -520,6 +525,5 @@ export const FOOTER_GUIDES = [
   { to: "/english-for-bpo-jobs-india", label: "English for BPO jobs" },
   { to: "/english-for-software-engineers-india", label: "English for IT jobs" },
   { to: "/english-for-bank-po-interview", label: "Bank PO interview English" },
-  { to: "/spoken-english-classes-maharashtra", label: "Maharashtra" },
-  { to: "/spoken-english-classes-uttar-pradesh", label: "Uttar Pradesh (Hindi medium)" },
+  { to: "/spoken-english-classes-kolkata", label: "Office in Kolkata" },
 ];

@@ -103,17 +103,17 @@ export const STATES: StateInfo[] = [
     ],
     faqs: [
       {
-        q: "Is there a spoken English class in Maharashtra for beginners?",
-        a: "Yes. Learn With Smile's Basic Spoken English is taught live online in a batch of about 6 and starts from zero. 6 months, ₹999/month inclusive of taxes, with daily practice in the Bolo app. Attend from Pune, Mumbai, Nagpur, Nashik or anywhere. Message us on WhatsApp.",
+        q: "Is there a spoken English class in Maharashtra if I understand English but cannot speak it?",
+        a: "Yes. Learn With Smile's Communication Fundamentals is taught live online in a batch of about 6 and starts with a brush-up of the basics. 3 live classes a week, ₹1,499/month inclusive of taxes, with practice in the Bolo app whenever you want. Attend from Pune, Mumbai, Nagpur, Nashik or anywhere. Message us on WhatsApp.",
       },
       {
         q: "What do spoken English classes cost in Pune or Mumbai?",
-        a: "Public listings we checked in November 2026 show offline classes at roughly ₹3,000–₹10,000 a month in tier-2 cities, live online chain courses from about ₹7,500, and premium brands at ₹8,900–₹10,350 per 15–22.5 hours in Mumbai. Learn With Smile is ₹999/month for Basic Spoken English, including live classes, the Bolo practice app and a weekly teacher review.",
+        a: "Public listings we checked in November 2026 show offline classes at roughly ₹3,000–₹10,000 a month in tier-2 cities, live online chain courses from about ₹7,500, and premium brands at ₹8,900–₹10,350 per 15–22.5 hours in Mumbai. Learn With Smile is ₹1,499/month for Communication Fundamentals, including live classes, the Bolo practice app and a weekly teacher review.",
       },
     ],
     title: "Spoken English Classes in Maharashtra | Live Online",
     description:
-      "Live online spoken English for Pune, Nagpur, Nashik and all of Maharashtra: live small batches of about 6, ₹999/month incl. taxes.",
+      "Live online spoken English for Pune, Nagpur, Nashik and all of Maharashtra: live small batches of about 6, ₹1,499/month incl. taxes.",
     keywords: [
       "spoken english classes maharashtra",
       "spoken english classes pune online",
@@ -164,16 +164,16 @@ export const STATES: StateInfo[] = [
     faqs: [
       {
         q: "Is there a live spoken English class in Hindi for UP learners?",
-        a: "Yes. Basic Spoken English — Hindi to English is taught live online by a Hindi-speaking teacher, about 6 learners per batch, 6 months, ₹999/month inclusive of taxes, with daily practice in the Bolo app. Learners join from Lucknow, Noida, Kanpur, Varanasi, Prayagraj and across UP. Message us on WhatsApp.",
+        a: "Yes. Communication Fundamentals (with Hindi help) is taught live online by a Hindi-speaking teacher, about 6 learners per batch, 3 classes a week, ₹1,499/month inclusive of taxes, with practice in the Bolo app whenever you want. Learners join from Lucknow, Noida, Kanpur, Varanasi, Prayagraj and across UP. Message us on WhatsApp.",
       },
       {
         q: "Which English course helps for Noida BPO jobs?",
-        a: "If you cannot yet hold a simple conversation, start with Basic Spoken English — Hindi to English (₹999/month). If you speak but freeze, Interactive Speaking (₹1,599/month). Our guide to BPO English explains the voice round and spoken tests.",
+        a: "If you cannot yet hold a simple conversation, start with Communication Fundamentals (with Hindi help) (₹1,499/month). If you speak but freeze, Interactive Speaking (₹1,599/month). Our guide to BPO English explains the voice round and spoken tests.",
       },
     ],
-    title: "Spoken English Classes in Uttar Pradesh | Hindi Medium",
+    title: "Spoken English Classes in Uttar Pradesh | Live Online",
     description:
-      "Live online spoken English for Lucknow, Noida, Kanpur and all of UP: taught by a Hindi-speaking teacher, about 6 per batch, daily practice app, ₹999/month.",
+      "Live online spoken English for Lucknow, Noida, Kanpur and all of UP: taught by a Hindi-speaking teacher, about 6 per batch, Bolo practice app, ₹1,499/month.",
     keywords: [
       "spoken english classes lucknow online",
       "spoken english classes uttar pradesh",
@@ -197,7 +197,7 @@ export const STATES: StateInfo[] = [
     languages: "Hindi, Bhojpuri, Maithili, Magahi, Urdu, English",
     medium: "hindi",
     intro:
-      "Many learners from Bihar move to Delhi, Pune or Bengaluru for work, where English is the neutral language at the office. Searching in Hindi for a live Hindi-medium English class in Patna returned no institute at all in our research, only recorded courses.",
+      "Many learners from Bihar move to Delhi, Pune or Bengaluru for work, where English is the neutral language at the office. Searching in Hindi for a live English class with Hindi help in Patna returned no institute at all in our research, only recorded courses.",
     hubs: [
       { need: "govt", where: "Patna's UPSC / BPSC aspirants" },
       { need: "bank", where: "Bank PO and clerk aspirants statewide" },
@@ -212,21 +212,21 @@ export const STATES: StateInfo[] = [
     facts: [
       "The British Council surveyed 1,949 people in Patna, Bhojpur and West Champaran on English as aspiration and status.",
       "Bengaluru is the main hub for interstate workers in Karnataka, most from Bihar, Jharkhand and four other states.",
-      "Hindi-medium learners here are the exact audience for a Hindi-medium English class.",
+      "Learners here who think in Hindi get Hindi help inside Communication Fundamentals.",
     ],
     faqs: [
       {
         q: "Is there a spoken English class in Hindi for Bihar students?",
-        a: "Yes. Basic Spoken English — Hindi to English is taught live online by a Hindi-speaking teacher: about 6 learners, 6 months, ₹999/month inclusive of taxes, with daily Bolo practice and a weekly teacher review. Join from Patna, Gaya, Muzaffarpur or wherever you work. Message us on WhatsApp.",
+        a: "Yes. Communication Fundamentals (with Hindi help) is taught live online by a Hindi-speaking teacher: about 6 learners, 3 classes a week, ₹1,499/month inclusive of taxes, with Bolo practice and a weekly teacher review. Join from Patna, Gaya, Muzaffarpur or wherever you work. Message us on WhatsApp.",
       },
       {
         q: "I'm moving from Bihar to Delhi or Bengaluru for work. Which course?",
-        a: "Start with Basic Spoken English — Hindi to English if full sentences are hard; Interactive Speaking (₹1,599/month) if you already speak and need meetings and calls. Classes are online, so you keep the same teacher when you move.",
+        a: "Start with Communication Fundamentals (with Hindi help) if full sentences are hard; Interactive Speaking (₹1,599/month) if you already speak and need meetings and calls. Classes are online, so you keep the same teacher when you move.",
       },
     ],
-    title: "Spoken English Classes in Bihar | Hindi Medium, Live",
+    title: "Spoken English Classes in Bihar | Live Online",
     description:
-      "Live online spoken English for Patna, Gaya, Muzaffarpur and all of Bihar. Hindi-speaking teacher, about 6 per batch, daily Bolo app practice, ₹999/month.",
+      "Live online spoken English for Patna, Gaya, Muzaffarpur and all of Bihar. Hindi-speaking teacher, about 6 per batch, Bolo app practice, ₹1,499/month.",
     keywords: [
       "spoken english classes patna online",
       "spoken english classes bihar",
@@ -283,17 +283,20 @@ export const STATES: StateInfo[] = [
     faqs: [
       {
         q: "Which spoken English class suits working professionals in Delhi NCR?",
-        a: "Learn With Smile runs live online batches of about 6 in afternoon, evening and night IST slots, plus the Bolo app for daily practice between classes. Interactive Speaking (₹1,599/month) for meetings and calls; Basic Spoken English — Hindi to English (₹999/month) if you are starting out.",
+        a: "Learn With Smile runs live online batches of about 6 in afternoon, evening and night IST slots, plus the Bolo app for practice between classes. Interactive Speaking (₹1,599/month) for meetings and calls; Communication Fundamentals (with Hindi help) (₹1,499/month) if you are starting out.",
       },
       {
-        q: "Is there a Hindi-medium spoken English class in Delhi?",
-        a: "Yes, Basic Spoken English — Hindi to English, taught live online by a Hindi-speaking teacher, ₹999/month inclusive of taxes. You attend from anywhere in NCR; no commute.",
+        q: "Can the teacher explain in Hindi in Delhi?",
+        a: "Yes, in Communication Fundamentals, when you are stuck; the class stays in English. 3 live classes a week, ₹1,499/month inclusive of taxes. You attend from anywhere in NCR; no commute.",
       },
     ],
-    title: "Spoken English Classes in Noida, Gurugram & NCR",
+    title: "Spoken English for Interviews and Work in Delhi NCR | Live Online",
     description:
-      "Live online spoken English for Noida, Gurugram, Ghaziabad and Faridabad: Hindi-speaking teacher, night slots, about 6 per batch, ₹999/month incl. taxes.",
+      "Live online classes for students and working adults in Delhi, Gurugram and Noida: interviews, meetings and presentations. Evening and night slots.",
+    updated: "2026-12-17",
     keywords: [
+      "spoken english classes delhi",
+      "spoken english for interviews delhi ncr",
       "spoken english classes noida",
       "english speaking course gurugram",
       "spoken english classes ghaziabad online",
@@ -330,21 +333,21 @@ export const STATES: StateInfo[] = [
     ],
     facts: [
       "Jabalpur centres mostly teach grammar in Hindi for written exams, with little conversation practice (local guide, 2026).",
-      "Hindi-dominant daily life makes practice partners rare: daily app practice fills that gap.",
+      "Hindi-dominant daily life makes practice partners rare: Bolo practice between classes fills that gap.",
     ],
     faqs: [
       {
-        q: "Is there a Hindi-medium spoken English class for Indore or Bhopal?",
-        a: "Yes. Basic Spoken English — Hindi to English is taught live online by a Hindi-speaking teacher: about 6 learners, ₹999/month inclusive of taxes, daily practice in the Bolo app. Join from Indore, Bhopal, Gwalior, Jabalpur or anywhere in MP.",
+        q: "Can the teacher explain in Hindi for Indore or Bhopal?",
+        a: "Yes. Communication Fundamentals (with Hindi help) is taught live online by a Hindi-speaking teacher: about 6 learners, ₹1,499/month inclusive of taxes, practice in the Bolo app whenever you want. Join from Indore, Bhopal, Gwalior, Jabalpur or anywhere in MP.",
       },
       {
         q: "I know grammar from exam prep but can't speak. Which course?",
-        a: "If basic sentences work, Intermediate Spoken English (₹1,999/month, 30 min grammar + 1 hr speaking every class). If you freeze, Interactive Speaking (₹1,599/month). If full sentences are hard, Basic Spoken English — Hindi to English.",
+        a: "If basic sentences work, Intermediate English Communication (₹1,999/month, 2 classes a week: 30 min grammar + 1 hr speaking). If you freeze, Interactive Speaking (₹1,599/month). If full sentences are hard, Communication Fundamentals (with Hindi help).",
       },
     ],
-    title: "Spoken English Classes in Madhya Pradesh | Hindi Medium",
+    title: "Spoken English Classes in Madhya Pradesh | Live Online",
     description:
-      "Live online spoken English for Indore, Bhopal, Gwalior and Jabalpur, with speaking in every class. Hindi-speaking teacher, about 6 per batch, ₹999/month.",
+      "Live online spoken English for Indore, Bhopal, Gwalior and Jabalpur, with speaking in every class. Hindi-speaking teacher, about 6 per batch, ₹1,499/month.",
     keywords: [
       "spoken english classes indore online",
       "spoken english classes bhopal",
@@ -370,7 +373,7 @@ export const STATES: StateInfo[] = [
     languages: "Hindi, Rajasthani, English",
     medium: "hindi",
     intro:
-      "Rajasthan's learners are often told an app is 'best for Hindi-medium beginners', then find it teaches only in English. Our Hindi-medium course has a Hindi-speaking teacher who explains when you are stuck.",
+      "Rajasthan's learners are often told an app is 'best for Hindi speakers', then find it teaches only in English. In Communication Fundamentals our teacher can explain in Hindi when you are stuck.",
     hubs: [
       { need: "campus", where: "Kota and Jaipur students, placements and admission interviews" },
       { need: "govt", where: "RPSC and UPSC aspirants in Jaipur" },
@@ -385,17 +388,17 @@ export const STATES: StateInfo[] = [
     ],
     facts: [
       "Kota's student population makes admission-interview and placement English a real need.",
-      "Local listings are mostly offline; live online Hindi-medium options were scarce in our research.",
+      "Local listings are mostly offline; live online Hindi helps were scarce in our research.",
     ],
     faqs: [
       {
         q: "Is there a live English speaking class in Hindi for Jaipur?",
-        a: "Yes. Basic Spoken English — Hindi to English: a Hindi-speaking teacher, about 6 learners, live online, ₹999/month inclusive of taxes, daily Bolo practice. Join from Jaipur, Jodhpur, Kota, Udaipur or anywhere.",
+        a: "Yes. Communication Fundamentals (with Hindi help): a Hindi-speaking teacher, about 6 learners, live online, ₹1,499/month inclusive of taxes, Bolo practice. Join from Jaipur, Jodhpur, Kota, Udaipur or anywhere.",
       },
     ],
-    title: "Spoken English Classes in Rajasthan | Hindi Medium",
+    title: "Spoken English Classes in Rajasthan | Live Online",
     description:
-      "Live online spoken English for Jaipur, Jodhpur, Kota and Udaipur: Hindi-speaking teacher, about 6 per batch, Bolo app practice, ₹999/month incl. taxes.",
+      "Live online spoken English for Jaipur, Jodhpur, Kota and Udaipur: Hindi-speaking teacher, about 6 per batch, Bolo app practice, ₹1,499/month incl. taxes.",
     keywords: [
       "spoken english classes jaipur online",
       "spoken english classes rajasthan",
@@ -446,21 +449,21 @@ export const STATES: StateInfo[] = [
     facts: [
       "About 44% of Bengaluru's population are migrants (Census 2011).",
       "GCC fresher drives test English communication in the first round.",
-      "Hindi-speaking newcomers can take the Hindi-medium course and keep the same teacher online.",
+      "Hindi-speaking newcomers get Hindi help in Communication Fundamentals and keep the same teacher online.",
     ],
     faqs: [
       {
         q: "Which English course helps for Bengaluru GCC and IT interviews?",
-        a: "Interactive Speaking (3 months, ₹1,599/month) for standups, demos and client calls; GDPI & Interview Preparation (1 month, ₹4,999) for the interview itself. Live online batches of about 6, with the Bolo app for daily practice.",
+        a: "Interactive Speaking (₹1,599/month) for standups, demos and client calls; GDPI & Interview Preparation (13 classes in 4 weeks, ₹4,999) for the interview itself. Live online batches of about 6, with the Bolo app for practice between classes.",
       },
       {
-        q: "I moved to Bengaluru from a Hindi-speaking state. Is there a Hindi-medium option?",
-        a: "Yes, Basic Spoken English — Hindi to English, taught by a Hindi-speaking teacher, ₹999/month inclusive of taxes.",
+        q: "I moved to Bengaluru from a Hindi-speaking state. Is there a Hindi help?",
+        a: "Yes: in Communication Fundamentals the teacher can explain in Hindi when you are stuck, ₹1,499/month inclusive of taxes.",
       },
     ],
     title: "Spoken English Classes in Karnataka | Mysuru & Mangaluru",
     description:
-      "Live online spoken English across Karnataka: Mysuru, Mangaluru, Hubballi, Belagavi. Interviews and client calls, about 6 per batch, ₹999/month incl. taxes.",
+      "Live online spoken English across Karnataka: Mysuru, Mangaluru, Hubballi, Belagavi. Interviews and client calls, about 6 per batch, ₹1,499/month incl. taxes.",
     keywords: [
       "spoken english classes karnataka",
       "spoken english classes mysore online",
@@ -493,7 +496,7 @@ export const STATES: StateInfo[] = [
     languages: "Telugu, Urdu, Hindi, English",
     medium: "english",
     intro:
-      "Hyderabad's IT and GCC jobs test English early, and a large share of the city speaks Hindi or Urdu at home. In our research no Hyderabad seller offered a live Hindi-medium course; ours is taught by a Hindi-speaking teacher.",
+      "Hyderabad's IT and GCC jobs test English early, and a large share of the city speaks Hindi or Urdu at home. In our research no Hyderabad seller offered a live course with Hindi help; ours does, inside Communication Fundamentals.",
     hubs: [
       { need: "it", where: "HITEC City, Gachibowli and Financial District GCCs" },
       { need: "analyst", where: "Hyderabad analytics and pharma-tech firms" },
@@ -512,12 +515,12 @@ export const STATES: StateInfo[] = [
     faqs: [
       {
         q: "Which spoken English course is best for Hyderabad IT freshers?",
-        a: "If you can talk but freeze in interviews, GDPI & Interview Preparation (₹4,999, 1 month). For standups and client calls, Interactive Speaking (₹1,599/month). Starting from zero, Basic Spoken English (₹999/month): also taught Hindi to English. All live online, about 6 per batch, Bolo app included.",
+        a: "If you can talk but freeze in interviews, GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks). For standups and client calls, Interactive Speaking (₹1,599/month). Still building full sentences? Communication Fundamentals (₹1,499/month), with Hindi help when you are stuck. All live online, about 6 per batch, Bolo app included.",
       },
     ],
     title: "Spoken English Classes in Telangana | Warangal & Karimnagar",
     description:
-      "Live online spoken English across Telangana: Warangal, Karimnagar, Secunderabad and beyond. Hindi-medium option, about 6 per batch, ₹999/month incl. taxes.",
+      "Live online spoken English across Telangana: Warangal, Karimnagar, Secunderabad and beyond. Hindi help, about 6 per batch, ₹1,499/month incl. taxes.",
     keywords: [
       "spoken english classes telangana",
       "english speaking course warangal online",
@@ -557,17 +560,17 @@ export const STATES: StateInfo[] = [
     ],
     facts: [
       "Bihar and Jharkhand together send over a lakh workers to Tamil Nadu alone, and many more to Bengaluru.",
-      "Bilingual (Hindi + English) live batches from big exam brands exist but are exam-focused, not daily speaking.",
+      "Bilingual (Hindi + English) live batches from big exam brands exist but are exam-focused, not speaking practice.",
     ],
     faqs: [
       {
-        q: "Is there a Hindi-medium spoken English class for Ranchi or Jamshedpur?",
-        a: "Yes. Basic Spoken English — Hindi to English is taught live online by a Hindi-speaking teacher: about 6 learners, ₹999/month inclusive of taxes, daily practice in the Bolo app.",
+        q: "Can the teacher explain in Hindi for Ranchi or Jamshedpur?",
+        a: "Yes. Communication Fundamentals (with Hindi help) is taught live online by a Hindi-speaking teacher: about 6 learners, ₹1,499/month inclusive of taxes, practice in the Bolo app whenever you want.",
       },
     ],
-    title: "Spoken English Classes in Jharkhand | Hindi Medium",
+    title: "Spoken English Classes in Jharkhand | Live Online",
     description:
-      "Live online spoken English for Ranchi, Jamshedpur, Dhanbad and Bokaro: Hindi-speaking teacher, about 6 per batch, daily practice in the Bolo app, ₹999/month.",
+      "Live online spoken English for Ranchi, Jamshedpur, Dhanbad and Bokaro: Hindi help when you are stuck, about 6 per batch, from ₹1,499/month.",
     keywords: [
       "spoken english classes ranchi online",
       "spoken english classes jamshedpur",
@@ -593,7 +596,7 @@ export const STATES: StateInfo[] = [
     languages: "Gujarati, Hindi, English",
     medium: "english",
     intro:
-      "Gujarat's spoken-English market is mostly classroom chains. Surat's textile markets run in Gujarati and Hindi; for Hindi-speaking workers and anyone short on time, a live online batch with daily app practice is the easier fit.",
+      "Gujarat's spoken-English market is mostly classroom chains. Surat's textile markets run in Gujarati and Hindi; for Hindi-speaking workers and anyone short on time, a live online batch with app practice is the easier fit.",
     hubs: [
       { need: "bpo", where: "Ahmedabad and Vadodara processes" },
       { need: "it", where: "GIFT City and Ahmedabad IT parks" },
@@ -608,17 +611,17 @@ export const STATES: StateInfo[] = [
     ],
     facts: [
       "Gujarati is a mother tongue for about 5.5 crore people (Census 2011).",
-      "Surat's markets run in Gujarati and Hindi, so a Hindi-medium course fits many workers there.",
+      "Surat's markets run in Gujarati and Hindi, so Hindi help in class suits many workers there.",
     ],
     faqs: [
       {
         q: "Is there an online spoken English class for Ahmedabad or Surat?",
-        a: "Yes. Learn With Smile teaches live online in batches of about 6, in afternoon, evening and night IST slots. Basic Spoken English is ₹999/month (also taught Hindi to English), with daily practice in the Bolo app and a weekly teacher review.",
+        a: "Yes. Learn With Smile teaches live online in batches of about 6, in afternoon, evening and night IST slots. Communication Fundamentals is ₹1,499/month (with Hindi help when you are stuck), with practice in the Bolo app whenever you want and a weekly teacher review.",
       },
     ],
     title: "Spoken English Classes in Gujarat | Live Online",
     description:
-      "Live online spoken English for Ahmedabad, Surat, Vadodara and Rajkot. About 6 per batch, Hindi-medium option, daily Bolo practice, ₹999/month incl. taxes.",
+      "Live online spoken English for Ahmedabad, Surat, Vadodara and Rajkot. About 6 per batch, Hindi help, Bolo practice, ₹1,499/month incl. taxes.",
     keywords: [
       "spoken english classes ahmedabad online",
       "spoken english classes surat online",
@@ -666,21 +669,21 @@ export const STATES: StateInfo[] = [
     facts: [
       "Tamil is a mother tongue for about 6.9 crore people (Census 2011).",
       "Tamil-medium spoken English is already offered by other institutes; we do not teach in Tamil, and we say so.",
-      "Even in Chennai an institute sells English taught through Hindi (₹3,800 a month), so Hindi-speaking learners here have a real choice; our Hindi-to-English course is ₹999 a month.",
+      "Even in Chennai an institute sells English taught through Hindi (₹3,800 a month), so Hindi-speaking learners here have a real choice; Communication Fundamentals, with Hindi help, is ₹1,499 a month.",
     ],
     faqs: [
       {
         q: "Do you teach spoken English in Tamil?",
-        a: "No. Learn With Smile teaches in English, with Hindi explanations in the Hindi-to-English course. If you need concepts explained in Tamil, a Tamil-medium institute will suit you better. If you already read English and freeze when you speak it, our live online batch of about 6 is built for that: ₹999/month inclusive of taxes for Basic Spoken English, ₹1,599/month for Interactive Speaking (meetings, client calls, interviews).",
+        a: "No. Learn With Smile teaches in English, with Hindi explanations in Communication Fundamentals when you are stuck. If you need concepts explained in Tamil, a Tamil-medium institute will suit you better. If you already read English and freeze when you speak it, our live online batch of about 6 is built for that: ₹1,499/month inclusive of taxes for Communication Fundamentals, ₹1,599/month for Interactive Speaking (meetings, client calls, interviews).",
       },
       {
         q: "Is there an online spoken English class for Chennai or Coimbatore IT jobs?",
-        a: "Yes. Interactive Speaking (3 months, ₹1,599/month) practises standups, status updates, client calls and interview rounds live, in afternoon, evening and night IST slots that fit around shifts on OMR or in Coimbatore. Every class is recorded for revision, and Bolo gives daily practice between classes.",
+        a: "Yes. Interactive Speaking (₹1,599/month) practises standups, status updates, client calls and interview rounds live, in afternoon, evening and night IST slots that fit around shifts on OMR or in Coimbatore. Every class is recorded for revision, and Bolo gives practice between classes.",
       },
     ],
     title: "Spoken English Classes in Tamil Nadu | Live Online",
     description:
-      "Live online spoken English for Chennai, Coimbatore, Madurai and Trichy: batch of about 6, IT and interview speaking, daily Bolo practice, from ₹999/mo.",
+      "Live online spoken English for Chennai, Coimbatore, Madurai and Trichy: batch of about 6, IT and interview speaking, Bolo practice, from ₹1,499/mo.",
     keywords: [
       "spoken english classes chennai online",
       "spoken english classes coimbatore online",
@@ -723,22 +726,22 @@ export const STATES: StateInfo[] = [
     ],
     facts: [
       "Bengali is widely spoken in the Barak Valley (Silchar) and in Tripura; our teachers can bridge briefly in Bengali or Hindi.",
-      "In Meghalaya, Mizoram and Nagaland English is already a school and official language, so learners there usually need speaking practice, not a beginners' course.",
+      "In Meghalaya, Mizoram and Nagaland English is already a school and official language, so learners there usually need speaking practice, not a basics course.",
       "Classes run on IST like everywhere in India; afternoon, evening and night slots fit an early North-East working day.",
     ],
     faqs: [
       {
         q: "Is there an online spoken English class for Guwahati?",
-        a: "Yes. Learn With Smile teaches live online in batches of about 6: there is no classroom in Guwahati; our only office is in Kolkata. Basic Spoken English is ₹999/month inclusive of taxes, with daily practice in the Bolo app and a weekly teacher review. Our teachers can bridge in Bengali or Hindi when a concept does not land.",
+        a: "Yes. Learn With Smile teaches live online in batches of about 6: there is no classroom in Guwahati; our only office is in Kolkata. Communication Fundamentals is ₹1,499/month inclusive of taxes, with practice in the Bolo app whenever you want and a weekly teacher review. Our teachers can bridge in Bengali or Hindi when a concept does not land.",
       },
       {
         q: "Can learners from Tripura, Manipur or Meghalaya join?",
-        a: "Yes, from anywhere in India: the class is the same live online batch. For Bengali speakers in Tripura and the Barak Valley, Basic Spoken English — Bengali to English is the same course and fee, taught by a Bengali-speaking teacher who explains in Bengali when something does not land; the speaking itself is in English. If you already speak English at school or work, Interactive Speaking (3 months, ₹1,599/month) is speaking practice for interviews, meetings and calls rather than a beginners' course.",
+        a: "Yes, from anywhere in India: the class is the same live online batch. For Bengali speakers in Tripura and the Barak Valley, Communication Fundamentals is the same course and fee, and the teacher can explain in Bengali when something does not land; the speaking itself is in English. If you already speak English at school or work, Interactive Speaking (₹1,599/month) is speaking practice for interviews, meetings and calls rather than a beginners' course.",
       },
     ],
     title: "Spoken English Classes in Assam & North-East | Online",
     description:
-      "Live online spoken English for Guwahati, Dibrugarh, Silchar, Agartala and Imphal: batch of about 6, Bengali/Hindi help, from ₹999/mo incl. taxes.",
+      "Live online spoken English for Guwahati, Dibrugarh, Silchar, Agartala and Imphal: batch of about 6, Bengali/Hindi help, from ₹1,499/mo incl. taxes.",
     keywords: [
       "spoken english classes guwahati online",
       "english speaking course assam",

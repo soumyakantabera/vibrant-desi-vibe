@@ -16,6 +16,25 @@ export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   "/blog/daily-english-speaking-practice-routine",
   "/blog/band-7-writing-4-paragraph-template",
   "/ielts-coaching-fees-india",
+  // Step 7: state pages and the four wave-2 cities. One office (Kolkata) and
+  // live online classes make these near-duplicates of each other; the seven
+  // wave-1 cities (Kolkata, Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune,
+  // Chennai) stay in search.
+  "/spoken-english-classes-maharashtra",
+  "/spoken-english-classes-uttar-pradesh",
+  "/spoken-english-classes-bihar",
+  "/spoken-english-classes-madhya-pradesh",
+  "/spoken-english-classes-rajasthan",
+  "/spoken-english-classes-karnataka",
+  "/spoken-english-classes-telangana",
+  "/spoken-english-classes-jharkhand",
+  "/spoken-english-classes-gujarat",
+  "/spoken-english-classes-tamil-nadu",
+  "/spoken-english-classes-assam",
+  "/spoken-english-classes-patna",
+  "/spoken-english-classes-lucknow",
+  "/spoken-english-classes-jaipur",
+  "/spoken-english-classes-ahmedabad",
 ]);
 
 /** True for a path (with or without a #hash or ?query) that is kept out of search. */

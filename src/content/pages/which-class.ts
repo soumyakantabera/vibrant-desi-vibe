@@ -91,7 +91,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "How the course consultation places you: vs a pitch" },
   {
     t: "p",
-    text: "This page is the picker you can run yourself, and the [1-minute level check](/english-speaking-level-test) does the scoring for you. The [live course consultation](/course-consultation) is the same picker with a teacher listening: 30 minutes, in a small group, on your actual goal, not a counsellor pitch for a course you did not ask for.",
+    text: "This page is the picker you can run yourself, and the [1-minute level check](/english-speaking-level-test) does the scoring for you. The [live course consultation](/course-consultation) is the same picker with a teacher listening, in a small group, on your actual goal, not a counsellor pitch for a course you did not ask for.",
   },
   {
     t: "ul",
