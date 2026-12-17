@@ -19,6 +19,7 @@ import { Route as SpokenEnglishInBengaliRouteImport } from './routes/spoken-engl
 import { Route as SpokenEnglishForHomemakersIndiaRouteImport } from './routes/spoken-english-for-homemakers-india'
 import { Route as SpokenEnglishForFreshersIndiaRouteImport } from './routes/spoken-english-for-freshers-india'
 import { Route as SpokenEnglishForBeginnersIndiaRouteImport } from './routes/spoken-english-for-beginners-india'
+import { Route as AfterCatResultGdPiPreparationRouteImport } from './routes/after-cat-result-gd-pi-preparation'
 import { Route as SpokenEnglishClassesUttarPradeshRouteImport } from './routes/spoken-english-classes-uttar-pradesh'
 import { Route as SpokenEnglishClassesTelanganaRouteImport } from './routes/spoken-english-classes-telangana'
 import { Route as SpokenEnglishClassesTamilNaduRouteImport } from './routes/spoken-english-classes-tamil-nadu'
@@ -143,6 +144,12 @@ const SpokenEnglishForBeginnersIndiaRoute =
   SpokenEnglishForBeginnersIndiaRouteImport.update({
     id: '/spoken-english-for-beginners-india',
     path: '/spoken-english-for-beginners-india',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AfterCatResultGdPiPreparationRoute =
+  AfterCatResultGdPiPreparationRouteImport.update({
+    id: '/after-cat-result-gd-pi-preparation',
+    path: '/after-cat-result-gd-pi-preparation',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SpokenEnglishClassesUttarPradeshRoute =
@@ -612,6 +619,7 @@ export interface FileRoutesByFullPath {
   '/spoken-english-classes-telangana': typeof SpokenEnglishClassesTelanganaRoute
   '/spoken-english-classes-uttar-pradesh': typeof SpokenEnglishClassesUttarPradeshRoute
   '/spoken-english-for-beginners-india': typeof SpokenEnglishForBeginnersIndiaRoute
+  '/after-cat-result-gd-pi-preparation': typeof AfterCatResultGdPiPreparationRoute
   '/spoken-english-for-freshers-india': typeof SpokenEnglishForFreshersIndiaRoute
   '/spoken-english-for-homemakers-india': typeof SpokenEnglishForHomemakersIndiaRoute
   '/spoken-english-in-bengali': typeof SpokenEnglishInBengaliRoute
@@ -694,6 +702,7 @@ export interface FileRoutesByTo {
   '/spoken-english-classes-telangana': typeof SpokenEnglishClassesTelanganaRoute
   '/spoken-english-classes-uttar-pradesh': typeof SpokenEnglishClassesUttarPradeshRoute
   '/spoken-english-for-beginners-india': typeof SpokenEnglishForBeginnersIndiaRoute
+  '/after-cat-result-gd-pi-preparation': typeof AfterCatResultGdPiPreparationRoute
   '/spoken-english-for-freshers-india': typeof SpokenEnglishForFreshersIndiaRoute
   '/spoken-english-for-homemakers-india': typeof SpokenEnglishForHomemakersIndiaRoute
   '/spoken-english-in-bengali': typeof SpokenEnglishInBengaliRoute
@@ -777,6 +786,7 @@ export interface FileRoutesById {
   '/spoken-english-classes-telangana': typeof SpokenEnglishClassesTelanganaRoute
   '/spoken-english-classes-uttar-pradesh': typeof SpokenEnglishClassesUttarPradeshRoute
   '/spoken-english-for-beginners-india': typeof SpokenEnglishForBeginnersIndiaRoute
+  '/after-cat-result-gd-pi-preparation': typeof AfterCatResultGdPiPreparationRoute
   '/spoken-english-for-freshers-india': typeof SpokenEnglishForFreshersIndiaRoute
   '/spoken-english-for-homemakers-india': typeof SpokenEnglishForHomemakersIndiaRoute
   '/spoken-english-in-bengali': typeof SpokenEnglishInBengaliRoute
@@ -861,6 +871,7 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-telangana'
     | '/spoken-english-classes-uttar-pradesh'
     | '/spoken-english-for-beginners-india'
+    | '/after-cat-result-gd-pi-preparation'
     | '/spoken-english-for-freshers-india'
     | '/spoken-english-for-homemakers-india'
     | '/spoken-english-in-bengali'
@@ -943,6 +954,7 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-telangana'
     | '/spoken-english-classes-uttar-pradesh'
     | '/spoken-english-for-beginners-india'
+    | '/after-cat-result-gd-pi-preparation'
     | '/spoken-english-for-freshers-india'
     | '/spoken-english-for-homemakers-india'
     | '/spoken-english-in-bengali'
@@ -1025,6 +1037,7 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-telangana'
     | '/spoken-english-classes-uttar-pradesh'
     | '/spoken-english-for-beginners-india'
+    | '/after-cat-result-gd-pi-preparation'
     | '/spoken-english-for-freshers-india'
     | '/spoken-english-for-homemakers-india'
     | '/spoken-english-in-bengali'
@@ -1108,6 +1121,7 @@ export interface RootRouteChildren {
   SpokenEnglishClassesTelanganaRoute: typeof SpokenEnglishClassesTelanganaRoute
   SpokenEnglishClassesUttarPradeshRoute: typeof SpokenEnglishClassesUttarPradeshRoute
   SpokenEnglishForBeginnersIndiaRoute: typeof SpokenEnglishForBeginnersIndiaRoute
+  AfterCatResultGdPiPreparationRoute: typeof AfterCatResultGdPiPreparationRoute
   SpokenEnglishForFreshersIndiaRoute: typeof SpokenEnglishForFreshersIndiaRoute
   SpokenEnglishForHomemakersIndiaRoute: typeof SpokenEnglishForHomemakersIndiaRoute
   SpokenEnglishInBengaliRoute: typeof SpokenEnglishInBengaliRoute
@@ -1191,6 +1205,13 @@ declare module '@tanstack/react-router' {
       path: '/spoken-english-for-beginners-india'
       fullPath: '/spoken-english-for-beginners-india'
       preLoaderRoute: typeof SpokenEnglishForBeginnersIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/after-cat-result-gd-pi-preparation': {
+      id: '/after-cat-result-gd-pi-preparation'
+      path: '/after-cat-result-gd-pi-preparation'
+      fullPath: '/after-cat-result-gd-pi-preparation'
+      preLoaderRoute: typeof AfterCatResultGdPiPreparationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spoken-english-classes-uttar-pradesh': {
@@ -1764,6 +1785,7 @@ const rootRouteChildren: RootRouteChildren = {
   SpokenEnglishClassesTelanganaRoute: SpokenEnglishClassesTelanganaRoute,
   SpokenEnglishClassesUttarPradeshRoute: SpokenEnglishClassesUttarPradeshRoute,
   SpokenEnglishForBeginnersIndiaRoute: SpokenEnglishForBeginnersIndiaRoute,
+  AfterCatResultGdPiPreparationRoute: AfterCatResultGdPiPreparationRoute,
   SpokenEnglishForFreshersIndiaRoute: SpokenEnglishForFreshersIndiaRoute,
   SpokenEnglishForHomemakersIndiaRoute: SpokenEnglishForHomemakersIndiaRoute,
   SpokenEnglishInBengaliRoute: SpokenEnglishInBengaliRoute,

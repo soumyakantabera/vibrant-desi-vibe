@@ -174,6 +174,47 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
     ],
   },
+  "/after-cat-result-gd-pi-preparation": {
+    path: "/after-cat-result-gd-pi-preparation",
+    title: "After Your CAT Result: GD and Interview Preparation in English",
+    description:
+      "CAT result out? A calendar for the weeks before group discussion and personal interview calls, and the English problems to fix first. Live online, about 6 learners.",
+    shortTitle: "After your CAT result",
+    keywords: [
+      "cat result next steps",
+      "gd pi preparation after cat result",
+      "mba interview preparation english",
+      "group discussion preparation for mba",
+    ],
+    ogImage: "/og/spoken-english.jpg",
+    priority: 0.8,
+    changefreq: "monthly",
+    dateModified: "2026-12-17",
+    breadcrumb: [
+      { name: "Guides", path: "/guides" },
+      { name: "After your CAT result", path: "/after-cat-result-gd-pi-preparation" },
+    ],
+    summary:
+      "What to do between a CAT result and the GD and interview rounds, for candidates who already speak English and want to do it well under pressure. GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999, about 6 learners. It trains speaking in the rounds, not CAT scores or exam content. Check the official result date with the exam body.",
+    faqs: [
+      {
+        q: "When should I start GD and interview preparation?",
+        a: "Before the calls arrive. Shortlists and interview dates usually follow a result within weeks, and four weeks of practice does not fit into the gap between a call and a date. Start when the result is out, or earlier.",
+      },
+      {
+        q: "Do you coach for CAT?",
+        a: "No. We do not teach aptitude, quant or verbal content. GDPI & Interview Preparation trains how you speak in the group discussion and the personal interview: your introduction, your answers, and holding your place in a discussion.",
+      },
+      {
+        q: "Who is GDPI & Interview Preparation for?",
+        a: "Adults who already speak English and have a group discussion or interview within the next few weeks. If you freeze or lose your words even in simple conversation, start with Interactive Speaking or Communication Fundamentals first. The level check tells you which.",
+      },
+      {
+        q: "What does it cost and how long is it?",
+        a: "₹4,999 inclusive of taxes for 13 classes in 4 weeks, in a batch of about 6 learners. Check the level check first; a teacher hears you before you pay.",
+      },
+    ],
+  },
   "/spoken-english-for-beginners-india": {
     path: "/spoken-english-for-beginners-india",
     title: "Understand English but Cannot Speak It? | Fundamentals",

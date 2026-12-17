@@ -4,6 +4,8 @@ import { FactBlocks } from "./FactBlocks";
 import { Icon } from "./Icon";
 import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref } from "@/lib/whatsapp";
 import { CONSULTATION_PATH } from "@/lib/consultation";
+import { LEVEL_OPTIONS, LEVEL_QUESTIONS, LEVEL_TEST_PATH } from "@/lib/level-test";
+import { nextDatesLine } from "@/lib/batch-dates";
 import { usePageLabel } from "@/lib/use-page-label";
 
 /**
@@ -26,6 +28,7 @@ export function ConsultCta({
   facts = true,
   factsText,
   levelTest = false,
+  courseSlug,
   className = "",
 }: {
   /** Page-specific consultation message, e.g. waConsult("Interactive Speaking"). */
@@ -40,12 +43,15 @@ export function ConsultCta({
   factsText?: string;
   /** Add a "Check your level" button beside WhatsApp (course heroes). */
   levelTest?: boolean;
+  /** Course slug, so the hero can show that course's next batch date. */
+  courseSlug?: string;
   className?: string;
 }) {
   const page = usePageLabel();
   const dark = tone === "dark";
   const center = align === "center";
   const sub = dark ? "text-white/85" : "text-ink/70";
+  const dates = nextDatesLine(courseSlug);
   return (
     <div
       className={`consult-cta w-full ${levelTest ? "max-w-2xl" : ""} ${center ? "text-center" : ""} ${className}`}
@@ -79,6 +85,29 @@ export function ConsultCta({
           <span>{CHAT_CTA}</span>
         </a>
       </div>
+      {levelTest && dates && (
+        <p className={`mt-2 text-center text-[13px] font-semibold ${sub}`}>{dates}</p>
+      )}
+      {levelTest && (
+        <div className={`mt-3 rounded-2xl p-3 ${dark ? "bg-white/10" : "bg-brand-soft"}`}>
+          <p className={`text-sm font-display font-bold ${dark ? "text-white" : "text-ink"}`}>
+            Can you {LEVEL_QUESTIONS[0].charAt(0).toLowerCase()}
+            {LEVEL_QUESTIONS[0].slice(1).replace(/\.$/, "?")}
+          </p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {LEVEL_OPTIONS.map((o) => (
+              <a
+                key={o.points}
+                href={`${LEVEL_TEST_PATH}?q1=${o.points}#level-test`}
+                className="btn level-btn duo-btn min-h-[48px] justify-center text-center text-sm"
+                data-cta-goal="hero_quick_check"
+              >
+                {o.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
       {levelTest ? (
         <p className={`mt-2 ${center ? "" : "text-center"}`}>
           <a

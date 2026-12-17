@@ -121,6 +121,16 @@ function useTest() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
+  // The hero's one-tap question: /english-speaking-level-test?q1=0|1|2 records
+  // the first answer and opens question 2.
+  useEffect(() => {
+    const q1 = new URLSearchParams(window.location.search).get("q1");
+    if (q1 !== "0" && q1 !== "1" && q1 !== "2") return;
+    setAnswers((prev) => prev.map((a, j) => (j === 0 ? Number(q1) : a)));
+    setStep(2);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Each new screen: focus its heading (screen readers announce it) and bring
   // the card back into view if the page scrolled away.
   useEffect(() => {

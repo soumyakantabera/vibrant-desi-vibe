@@ -423,6 +423,7 @@ export function CoursePage({
                 tone="dark"
                 facts={false}
                 levelTest
+                courseSlug={feeKey}
               />
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90">

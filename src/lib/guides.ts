@@ -75,6 +75,14 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
     group: "jobs",
   },
   {
+    to: "/after-cat-result-gd-pi-preparation",
+    title: "After your CAT result",
+    sub: "GD and interview preparation in English, before the calls",
+    icon: "school",
+    color: "indigo",
+    group: "jobs",
+  },
+  {
     to: "/english-for-bank-po-interview",
     title: "Bank PO interview English",
     sub: "If you choose English: three answers to practise",
