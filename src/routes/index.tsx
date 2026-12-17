@@ -6,13 +6,21 @@ import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
 import { ConsultCta } from "@/components/ConsultCta";
 import { ProofVideo } from "@/components/ProofVideo";
+import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
 import { GoogleProof } from "@/components/package/MarketSections";
 import { IMG, imageSources } from "@/lib/images";
 import { pageHead, PAGES } from "@/lib/seo";
 import { RATING } from "@/lib/rating";
 import { DEMO_MSG } from "@/lib/whatsapp";
 import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE } from "@/lib/positioning";
-import { LINEUP, LINEUP_ORDER, FROM_FEE, DEMO_FEE, type CourseFacts } from "@/lib/fees";
+import {
+  LINEUP,
+  LINEUP_ORDER,
+  FROM_FEE,
+  DEMO_FEE,
+  feeHeadline,
+  type CourseFacts,
+} from "@/lib/fees";
 import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 
@@ -108,7 +116,7 @@ function Hero() {
       </div>
       <div
         className={`container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-12 md:pb-14 ${
-          video ? "lg:grid-cols-[1.15fr_1fr] lg:gap-12" : ""
+          video ? "lg:grid-cols-[1.15fr_1fr] lg:gap-12" : "xl:grid-cols-[1.3fr_1fr] xl:gap-12"
         }`}
       >
         <div className="min-w-0 max-w-3xl text-cream">
@@ -140,9 +148,50 @@ function Hero() {
             {`${RATING.value} from ${RATING.count} ${RATING.source} reviews`}
           </a>
         </div>
-        {video && <ProofVideo video={video} className="w-full" />}
+        {video ? (
+          <ProofVideo video={video} className="w-full" />
+        ) : (
+          // Until the teacher video is in, the right half of a wide screen shows
+          // the fee snapshot (the same card as the course pages) instead of
+          // empty photo. Shown from 1280px: narrower, it squeezes the fact tiles,
+          // and on phones the hero is already a full screen.
+          <HeroSnapshot className="hidden xl:block" />
+        )}
       </div>
     </section>
+  );
+}
+
+/** The hero's fee card. Rows add to the fact tiles beside it rather than repeat them. */
+function HeroSnapshot({ className }: { className?: string }) {
+  return (
+    <SnapshotCard
+      className={className}
+      eyebrow="Course fee starts at"
+      headline={feeHeadline(FROM_FEE.monthly)}
+      subnote="Billed monthly · inclusive of taxes"
+      rows={[
+        {
+          tone: "brand",
+          icon: SnapIcons.people,
+          big: "About 6 learners",
+          small: "in a live batch, with the same teacher",
+        },
+        {
+          tone: "indigo",
+          icon: SnapIcons.calendar,
+          big: "Month by month",
+          small: "pay one month at a time",
+        },
+        {
+          tone: "violet",
+          icon: SnapIcons.cap,
+          big: "Weekly",
+          small: "teacher review, plus the Bolo practice library",
+        },
+      ]}
+      footer="Replies on WhatsApp 10am–midnight IST"
+    />
   );
 }
 
