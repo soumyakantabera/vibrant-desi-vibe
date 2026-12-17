@@ -21,8 +21,8 @@ const LIGHT_ICON = {
 } as const;
 
 /* On dark sections each fact is a flat tile in the theme's tile colours
-   (--tile-saffron fee, --tile-red format, --tile-blue batch) at 65% opacity,
-   white text, icon on a white chip. Colours are set in styles.css
+   (--tile-saffron fee, --tile-red format, --tile-blue batch) at 65% over the
+   hero's deep teal, white text, icon on a white chip. Colours are set in styles.css
    (.fact-tile) because dark bands force their own text colour. */
 const DARK = {
   sun: "fact-tile fact-saffron",
@@ -30,9 +30,9 @@ const DARK = {
   indigo: "fact-tile fact-blue",
 } as const;
 const DARK_SUB = {
-  sun: "opacity-90",
-  brand: "opacity-90",
-  indigo: "opacity-90",
+  sun: "font-semibold",
+  brand: "font-semibold",
+  indigo: "font-semibold",
 } as const;
 const DARK_ICON = {
   sun: "bg-white/90 text-tile-saffron",

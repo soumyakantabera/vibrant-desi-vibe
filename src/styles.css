@@ -1631,21 +1631,36 @@ html.js [data-viz="in"] .viz-draw {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
 }
-/* Hero fact tiles (src/components/FactBlocks.tsx): the theme's tile colours
-   at 65% opacity with white text (5:1 or better over the teal hero). Locked
-   with !important because dark bands (.bg-brand-deep li / span / strong)
-   force their own text colour. */
+/* Hero tiles and blocks: the theme's tile colours at 65%, mixed over the
+   hero's deep teal (#023428) rather than over the photo, so faces and
+   objects in the photo no longer show through behind the text. White text
+   is 7:1 or better on all four.
+   .tint-* = level bands, the "Starts at" label and consultation pills;
+   .fact-tile = the fee / format / batch tiles (src/components/FactBlocks.tsx),
+   locked with !important because dark bands (.bg-brand-deep li / span /
+   strong) force their own text colour. */
+.tint-saffron,
+.fact-tile.fact-saffron {
+  background: color-mix(in srgb, var(--tile-saffron) 65%, #023428);
+}
+.tint-red,
+.fact-tile.fact-red {
+  background: color-mix(in srgb, var(--tile-red) 65%, #023428);
+}
+.tint-blue,
+.fact-tile.fact-blue {
+  background: color-mix(in srgb, var(--tile-blue) 65%, #023428);
+}
+.tint-violet {
+  background: color-mix(in srgb, var(--tile-violet) 65%, #023428);
+}
+.tint-saffron,
+.tint-red,
+.tint-blue,
+.tint-violet,
 .fact-tile {
   color: #ffffff !important;
-}
-.fact-tile.fact-saffron {
-  background: color-mix(in srgb, var(--tile-saffron) 65%, transparent);
-}
-.fact-tile.fact-red {
-  background: color-mix(in srgb, var(--tile-red) 65%, transparent);
-}
-.fact-tile.fact-blue {
-  background: color-mix(in srgb, var(--tile-blue) 65%, transparent);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .fact-tile strong,
 .fact-tile span:not([class*="bg-"]) {
