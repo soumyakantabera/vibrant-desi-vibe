@@ -66,13 +66,8 @@ function Page() {
             {CONSULTATION.pills.map((pill, i) => (
               <li
                 key={pill}
-                className={`rounded-full px-3 py-1.5 text-xs font-display font-extrabold ${
-                  [
-                    "bg-[#D61A45] text-white",
-                    "bg-[#2563EB] text-white",
-                    "fact-ink bg-[#F59E0B]",
-                    "bg-white text-ink",
-                  ][i % 4]
+                className={`label-shape px-3 py-1.5 text-xs font-display font-extrabold ${
+                  ["tint-red", "tint-blue", "tint-saffron", "tint-violet"][i % 4]
                 }`}
               >
                 <span>{pill}</span>

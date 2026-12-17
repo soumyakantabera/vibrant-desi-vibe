@@ -12,7 +12,7 @@ import { LEVEL_TEST_PATH } from "@/lib/level-test";
  * WhatsApp is the quieter second option.
  *
  * Phone: a full-width button at least 52 px tall, "Free · live with an English teacher" under it, then "or ask on WhatsApp" as a text link.
- * Computer: the same button and subtitle, with Ask on WhatsApp as an outlined
+ * Computer: the same button and subtitle, with Ask on WhatsApp as a green
  * button beside it. The facts line follows, so the fee and format are read
  * before anyone taps.
  *

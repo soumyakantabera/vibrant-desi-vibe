@@ -1,6 +1,6 @@
 const BANDS = ["A1", "A2", "B1", "B2", "C1"] as const;
-/** Bands above the minimum, in the fact tiles' rose and blue. */
-const ABOVE = ["bg-[#D61A45]", "bg-[#2563EB]", "bg-[#7C3AED]"] as const;
+/** Bands above the minimum: the theme's tile colours at 85% (.tint-*), like the fact tiles. */
+const ABOVE = ["tint-red", "tint-blue", "tint-violet"] as const;
 type Band = (typeof BANDS)[number];
 
 /**
@@ -14,7 +14,7 @@ export function LevelBar({ min, className = "" }: { min: Band; className?: strin
       {/* Phones: one row, so the consultation button stays on the first screen (A/B, Dec 2026).
           The hero's "Check level" button sits under it. */}
       <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-sm md:hidden ${className}`}>
-        <span className="inline-flex min-h-[32px] items-center rounded-full bg-sunshine px-3 font-display font-extrabold text-ink">
+        <span className="inline-flex min-h-[32px] items-center label-shape tint-saffron px-3 font-display font-extrabold">
           {`Starts at ${min}`}
         </span>
         <span className="font-semibold text-white/85">Not a beginner course</span>
@@ -43,11 +43,11 @@ function LevelBands({ min, at, className }: { min: Band; at: number; className: 
           return (
             <li
               key={b}
-              className={`relative flex h-9 items-center justify-center rounded-lg font-display text-sm font-extrabold ${
+              className={`relative flex h-9 items-center justify-center label-shape font-display text-sm font-extrabold ${
                 below
                   ? "bg-white/8 text-white/40 line-through decoration-white/40"
                   : start
-                    ? "bg-sunshine text-ink"
+                    ? "tint-saffron ring-2 ring-sunshine ring-inset"
                     : `${ABOVE[i - at - 1] ?? ABOVE[ABOVE.length - 1]} text-white`
               }`}
               aria-label={below ? `${b}: below the minimum` : start ? `${b}: minimum` : b}

@@ -20,22 +20,24 @@ const LIGHT_ICON = {
   indigo: "bg-indigo-pop text-white",
 } as const;
 
-/* On dark sections each fact is a flat, solid tile (no border, no gradient)
-   in a professional, vibrant set: amber fee, rose format, blue batch. */
+/* On dark sections each fact is a flat tile in the theme's tile colours
+   (--tile-saffron fee, --tile-red format, --tile-blue batch) at 85% over the
+   hero's deep teal, white text, icon on a white chip. Colours are set in styles.css
+   (.fact-tile) because dark bands force their own text colour. */
 const DARK = {
-  sun: "fact-ink bg-[#F59E0B]",
-  brand: "bg-[#D61A45] text-white",
-  indigo: "bg-[#2563EB] text-white",
+  sun: "fact-tile fact-saffron",
+  brand: "fact-tile fact-red",
+  indigo: "fact-tile fact-blue",
 } as const;
 const DARK_SUB = {
-  sun: "",
-  brand: "text-white",
-  indigo: "text-white",
+  sun: "font-semibold",
+  brand: "font-semibold",
+  indigo: "font-semibold",
 } as const;
 const DARK_ICON = {
-  sun: "bg-white/90 text-[#B45309]",
-  brand: "bg-white/90 text-[#D61A45]",
-  indigo: "bg-white/90 text-[#2563EB]",
+  sun: "bg-white/90 text-tile-saffron",
+  brand: "bg-white/90 text-tile-red",
+  indigo: "bg-white/90 text-tile-blue",
 } as const;
 
 /**
@@ -62,12 +64,12 @@ export function FactBlocks({
         {items.map((f) => (
           <li
             key={f.top}
-            className={`flex min-w-0 flex-col gap-1.5 rounded-2xl border p-2.5 sm:flex-row sm:items-center sm:gap-2.5 sm:p-3 ${
+            className={`flex min-w-0 flex-col gap-1.5 shape-tile border p-2.5 sm:flex-row sm:items-center sm:gap-2.5 sm:p-3 ${
               dark ? `border-transparent ${DARK[f.tone]}` : LIGHT[f.tone]
             }`}
           >
             <span
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${
+              className={`grid h-8 w-8 shrink-0 place-items-center label-shape ${
                 dark ? DARK_ICON[f.tone] : LIGHT_ICON[f.tone]
               }`}
               aria-hidden="true"

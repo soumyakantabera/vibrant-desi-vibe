@@ -179,7 +179,7 @@ function Page() {
               tone: "bg-tile-saffron",
             },
           ].map((s) => (
-            <div key={s.label} className={`${s.tone} rounded-2xl p-5 text-white md:p-6`}>
+            <div key={s.label} className={`${s.tone} shape-tile p-5 text-white md:p-6`}>
               <p className="font-display text-4xl font-extrabold leading-none text-white md:text-5xl">
                 {s.num}
               </p>

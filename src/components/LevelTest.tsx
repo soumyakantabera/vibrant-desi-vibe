@@ -226,7 +226,7 @@ export function LevelTest({ className = "" }: { className?: string }) {
         >
           1-minute level check
         </h2>
-        <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-xs font-display font-extrabold text-[#0a5c55]">
+        <span className="shrink-0 whitespace-nowrap label-shape bg-white px-2.5 py-1 text-xs font-display font-extrabold text-[#0a5c55]">
           7 taps
         </span>
       </div>

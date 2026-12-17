@@ -212,7 +212,7 @@ function CurriculumCtas({ block = false }: { block?: boolean }) {
       </Link>
       <WaButton
         message={GDPI.waCurriculum}
-        variant="outline"
+        variant="wa"
         size="lg"
         className={w}
         goal="gdpi_curriculum"
@@ -263,7 +263,7 @@ function Hero() {
               { n: "9", l: "group HR, GD & panel classes", c: "stat-coral" },
               { n: "6–8", l: "learners per batch", c: "stat-sky" },
             ].map((s) => (
-              <li key={s.l} className={`gdpi-stat rounded-2xl px-3 py-3 ${s.c}`}>
+              <li key={s.l} className={`gdpi-stat shape-tile px-3 py-3 ${s.c}`}>
                 <span className="brut-num block text-3xl md:text-4xl">{s.n}</span>
                 <span className="mt-1 block text-xs md:text-sm font-semibold leading-snug text-ink/80">
                   {s.l}
@@ -407,7 +407,7 @@ function Legend() {
       {(Object.keys(CLASS_KIND) as ClassKind[]).map((k) => (
         <li
           key={k}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-ink shadow-sm"
+          className="inline-flex items-center gap-2 label-shape border border-border bg-white px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-ink shadow-sm"
         >
           <span className={`inline-block h-3.5 w-3.5 rounded-full ${KIND_STYLE[k].fill}`} />
           {CLASS_KIND[k].label}
@@ -578,7 +578,7 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
                       {num}
                     </span>
                     <div className="relative flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+                      <span className="inline-flex items-center gap-1.5 label-shape bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                         <Icon name={s.icon} size={13} />
                         {CLASS_KIND[c.kind].short}
                       </span>
@@ -605,7 +605,7 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider ${s.fill} ${s.text}`}
+                        className={`inline-flex items-center gap-1.5 label-shape px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider ${s.fill} ${s.text}`}
                       >
                         <Icon name={s.icon} size={13} />
                         Class {num}
@@ -1065,7 +1065,7 @@ function Tracks() {
                     sizes="(min-width: 768px) 33vw, 100vw"
                   />
                   <span aria-hidden="true" className={`absolute inset-0 ${t.veil}`} />
-                  <span className="relative inline-flex self-start rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+                  <span className="relative inline-flex self-start label-shape bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                     {t.tag}
                   </span>
                   <h3
@@ -2211,7 +2211,7 @@ function Fee() {
                     GDPI Preparation · paid once
                   </p>
                 </div>
-                <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-sm">
+                <span className="label-shape bg-white/20 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-sm">
                   1 month · 13 classes
                 </span>
               </div>
@@ -2299,7 +2299,7 @@ function Kit() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
               <span aria-hidden="true" className="absolute inset-0 veil-green" />
-              <span className="relative inline-flex self-start rounded-full bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
+              <span className="relative inline-flex self-start label-shape bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                 Your interview folder
               </span>
               <p className="relative mt-3 font-display text-2xl md:text-3xl font-extrabold leading-tight text-white">
@@ -2396,7 +2396,7 @@ function WeekClasses({ w }: { w: Week }) {
               ))}
             </ul>
             <p className="mt-auto pt-3 text-sm font-bold text-ink">
-              <span className="mr-1 rounded-full g-private px-2 py-0.5 text-xs uppercase tracking-wider">
+              <span className="mr-1 label-shape g-private px-2 py-0.5 text-xs uppercase tracking-wider">
                 Output
               </span>
               {c.output}

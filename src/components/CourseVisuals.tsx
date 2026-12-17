@@ -149,7 +149,7 @@ export function ClassSplit({ title, visuals }: { title: string; visuals: CourseV
             {[...visuals.medium, ...visuals.facts].map((f) => (
               <li
                 key={f}
-                className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-brand-deep"
+                className="inline-flex items-center gap-1.5 label-shape bg-brand-soft px-3 py-1.5 text-brand-deep"
               >
                 <Icon name="check" size={14} /> {f}
               </li>
@@ -406,7 +406,7 @@ function ChipBand({
         {items.map((item) => (
           <li
             key={item}
-            className={`rounded-full px-3 py-1 text-sm font-semibold ${
+            className={`label-shape px-3 py-1 text-sm font-semibold ${
               dark ? "bg-white/10 text-white" : "bg-white text-ink border border-indigo-pop/20"
             }`}
           >
@@ -478,7 +478,7 @@ export function CourseLadder({ highlight }: { highlight?: string }) {
                     <div className="text-xs text-ink/75">{r.who}</div>
                   </div>
                   <div className="col-span-2 md:col-span-1">
-                    <div className="rounded-full bg-brand-soft/60 px-3 py-1.5 text-xs font-display font-bold text-brand-deep">
+                    <div className="label-shape bg-brand-soft/60 px-3 py-1.5 text-xs font-display font-bold text-brand-deep">
                       {facts
                         ? `${facts.perWeek} live classes a week · most stay ${facts.stay}`
                         : r.course.duration}
