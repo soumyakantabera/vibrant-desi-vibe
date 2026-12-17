@@ -76,7 +76,7 @@ export function ConsultCta({
           className={`btn btn-lg hidden whitespace-nowrap ${levelTest ? "" : "sm:inline-flex"} ${dark ? "wa-btn" : "btn-outline-wa"}`}
           data-cta-goal="whatsapp_chat"
         >
-          <BrandIcon name="whatsapp" size={18} color={dark ? "#ffffff" : "#128C4A"} />
+          <BrandIcon name="whatsapp" size={18} color="#053b1e" />
           <span>{CHAT_CTA}</span>
         </a>
       </div>
@@ -94,7 +94,7 @@ export function ConsultCta({
             className="btn wa-btn duo-btn sm:min-h-[54px]"
             data-cta-goal="whatsapp_chat"
           >
-            <BrandIcon name="whatsapp" size={17} color="#ffffff" />
+            <BrandIcon name="whatsapp" size={17} color="#053b1e" />
             <span className="sm:hidden">WhatsApp</span>
             <span className="hidden sm:inline">Ask on WhatsApp</span>
           </a>

@@ -971,14 +971,14 @@ section > .container-x {
     font-size: 1.06rem;
     letter-spacing: 0.005em;
   }
-  /* Ask on WhatsApp beside it on computers: outlined, so it stays second. */
+  /* Ask on WhatsApp beside it on computers: the same WhatsApp green as every chat button, no border. */
   .btn-outline-wa {
-    background: #fff;
-    color: #0b6b39;
-    border: 2px solid #25d366;
+    background: #25d366;
+    color: #053b1e;
+    border: 0;
   }
   .btn-outline-wa:hover {
-    background: #eafbf1;
+    background: #1ebe5b;
   }
   /* Phone sticky bar: slides in only while no consultation button is on
      screen; never covers a focused form field. */
@@ -1649,13 +1649,13 @@ html.js [data-viz="in"] .viz-draw {
   background: #e58f05;
 }
 .btn.wa-btn {
-  background: #0b6e3a;
-  color: #ffffff;
+  background: #25d366;
+  color: #053b1e;
   border: 0;
   border-radius: 100vmax;
 }
 .btn.wa-btn:hover {
-  background: #095c31;
+  background: #1ebe5b;
 }
 .btn.duo-btn {
   min-height: 48px;
@@ -1668,7 +1668,7 @@ html.js [data-viz="in"] .viz-draw {
 }
 .hero-teal .btn.wa-btn,
 .hero-teal .btn.wa-btn * {
-  color: #ffffff;
+  color: #053b1e;
 }
 .hero-teal {
   color: #ffffff;
@@ -2370,26 +2370,34 @@ main h1 {
     -webkit-text-fill-color: transparent;
   }
   /* Class-type fills: one gradient per type, used in every infographic. */
+  /* GDPI fills: flat colours, no stripes or gradients, same amber and blue as
+     the course-page fact tiles. */
+  /* GDPI hero stats: soft flat tints with a strong number, so they read as facts, not as the buttons below. */
+  .gdpi .gdpi-stat { color: var(--ink); }
+  .gdpi .stat-sun { background: #fff1c7; }
+  .gdpi .stat-sun .brut-num { color: #9a5100; }
+  .gdpi .stat-coral { background: #ffe0d6; }
+  .gdpi .stat-coral .brut-num { color: #b4322a; }
+  .gdpi .stat-sky { background: #dde8ff; }
+  .gdpi .stat-sky .brut-num { color: #1d4ed8; }
   .gdpi .g-private {
-    background:
-      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 10px),
-      linear-gradient(140deg, #ffd166 0%, #f2a40f 55%, #e8920a 100%);
+    background: #f59e0b;
     color: var(--ink);
   }
   .gdpi .g-gd {
-    background: linear-gradient(140deg, #04815b 0%, #047551 50%, #0b7f73 100%);
+    background: #047551;
     color: #fff;
   }
   .gdpi .g-pi {
-    background: linear-gradient(140deg, #3d6bf2 0%, #2f5bea 50%, #2449c4 100%);
+    background: #2563eb;
     color: #fff;
   }
   .gdpi .g-wat {
-    background: linear-gradient(140deg, #a85900 0%, #9a5100 50%, #874600 100%);
+    background: #9a5100;
     color: #fff;
   }
   .gdpi .g-mock {
-    background: linear-gradient(140deg, #f6a58f 0%, #ee8a72 45%, #e8735b 100%);
+    background: #ee8a72;
     color: var(--ink);
   }
   .gdpi .g-tile {
