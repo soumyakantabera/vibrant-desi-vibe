@@ -1,5 +1,5 @@
 const BANDS = ["A1", "A2", "B1", "B2", "C1"] as const;
-/** Bands above the minimum: the theme's tile colours at 85% (.tint-*), like the fact tiles. */
+/** Bands above the minimum: the theme's tile colours at 50% (.tint-*), like the fact tiles. */
 const ABOVE = ["tint-red", "tint-blue", "tint-violet"] as const;
 type Band = (typeof BANDS)[number];
 
