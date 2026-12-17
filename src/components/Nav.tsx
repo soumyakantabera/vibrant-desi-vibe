@@ -13,8 +13,8 @@ type NavItem = {
   label: string;
   icon?: IconName;
   desc?: ReactNode;
-  /** Desktop bar only from xl up — keeps the 1024px header on one line. */
-  wideOnly?: boolean;
+  /** Phone menu only: left out of the desktop bar (still in the footer). */
+  menuOnly?: boolean;
 };
 
 const MAIN: NavItem[] = [
@@ -22,9 +22,9 @@ const MAIN: NavItem[] = [
   { to: "/why-us", label: "Why Us" },
   { to: "/bolo", label: "Bolo app" },
   { to: "/guides", label: "Guides" },
-  { to: "/success-stories", label: "Stories" },
-  { to: "/educator", label: "Educator", wideOnly: true },
-  { to: "/blog", label: "Blog" },
+  { to: "/success-stories", label: "Stories", menuOnly: true },
+  { to: "/educator", label: "Educator" },
+  { to: "/blog", label: "Blog", menuOnly: true },
 ];
 
 const COURSE_ICON: Record<CourseSlug, IconName> = {
@@ -175,16 +175,13 @@ export function Nav() {
               )}
             </div>
 
-            {MAIN.slice(1).map((l) => (
-              <NavLinkPill
-                key={l.to}
-                to={l.to}
-                active={isActive(l.to)}
-                className={l.wideOnly ? "hidden xl:inline-flex" : ""}
-              >
-                {l.label}
-              </NavLinkPill>
-            ))}
+            {MAIN.slice(1)
+              .filter((l) => !l.menuOnly)
+              .map((l) => (
+                <NavLinkPill key={l.to} to={l.to} active={isActive(l.to)}>
+                  {l.label}
+                </NavLinkPill>
+              ))}
           </nav>
 
           {/* Right side */}
@@ -207,8 +204,8 @@ export function Nav() {
               data-cta-goal="whatsapp_chat"
               aria-label={CHAT_CTA}
             >
+              {/* Logo only: the label is for screen readers (aria-label). */}
               <BrandIcon name="whatsapp" size={17} color="#128C4A" />
-              <span className="hidden md:inline lg:hidden 2xl:inline">{CHAT_CTA}</span>
             </a>
             <button
               type="button"
