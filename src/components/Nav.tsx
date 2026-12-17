@@ -5,6 +5,7 @@ import { Icon, type IconName } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
 import { CHAT_CTA, CHAT_MSG, DEMO_CTA, waLink, withPageTag } from "@/lib/whatsapp";
 import { CONSULTATION_PATH } from "@/lib/consultation";
+import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { pageLabel } from "@/lib/use-page-label";
 import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
 
@@ -13,18 +14,20 @@ type NavItem = {
   label: string;
   icon?: IconName;
   desc?: ReactNode;
-  /** Desktop bar only from xl up — keeps the 1024px header on one line. */
-  wideOnly?: boolean;
+  /** Phone menu only: left out of the desktop bar (still in the footer). */
+  menuOnly?: boolean;
 };
 
 const MAIN: NavItem[] = [
   { to: "/", label: "Home" },
+  // Sits right after the Courses menu in the desktop bar.
+  { to: LEVEL_TEST_PATH, label: "Level test" },
   { to: "/why-us", label: "Why Us" },
   { to: "/bolo", label: "Bolo app" },
   { to: "/guides", label: "Guides" },
-  { to: "/success-stories", label: "Stories" },
-  { to: "/educator", label: "Educator", wideOnly: true },
-  { to: "/blog", label: "Blog" },
+  { to: "/success-stories", label: "Stories", menuOnly: true },
+  { to: "/educator", label: "Educator" },
+  { to: "/blog", label: "Blog", menuOnly: true },
 ];
 
 const COURSE_ICON: Record<CourseSlug, IconName> = {
@@ -175,16 +178,13 @@ export function Nav() {
               )}
             </div>
 
-            {MAIN.slice(1).map((l) => (
-              <NavLinkPill
-                key={l.to}
-                to={l.to}
-                active={isActive(l.to)}
-                className={l.wideOnly ? "hidden xl:inline-flex" : ""}
-              >
-                {l.label}
-              </NavLinkPill>
-            ))}
+            {MAIN.slice(1)
+              .filter((l) => !l.menuOnly)
+              .map((l) => (
+                <NavLinkPill key={l.to} to={l.to} active={isActive(l.to)}>
+                  {l.label}
+                </NavLinkPill>
+              ))}
           </nav>
 
           {/* Right side */}
@@ -203,12 +203,12 @@ export function Nav() {
               href={chat}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex btn btn-outline-wa btn-sm"
+              className="hidden sm:inline-flex btn btn-outline-wa btn-sm px-3 py-0"
               data-cta-goal="whatsapp_chat"
               aria-label={CHAT_CTA}
             >
-              <BrandIcon name="whatsapp" size={17} color="#128C4A" />
-              <span className="hidden md:inline lg:hidden 2xl:inline">{CHAT_CTA}</span>
+              {/* Logo only, drawn in white on the green: the label is for screen readers (aria-label). */}
+              <BrandIcon name="whatsapp" size={22} color="#ffffff" />
             </a>
             <button
               type="button"
