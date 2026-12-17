@@ -40,7 +40,7 @@ const G = LINEUP["gdpi-preparation"];
 export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
   "communication-fundamentals": {
     searchLine: "Spoken English for adults who want to speak, not just read",
-    answer: `${F.name} is for adults in India who know some English and want to speak it: it starts with a complete brush-up of the basics, then you speak in every class. It runs live online, ${F.format}, not daily, in a batch of about 6 with the same teacher.`,
+    answer: `${F.name} is for adults in India who know some English and want to speak it: it starts with a complete brush-up of the basics, then you speak in every class. It runs live online, ${F.format}, in a batch of about 6 with the same teacher.`,
     person:
       "A final-year student or a young professional who reads English and follows a meeting, or someone who learnt English at school and stopped using it.",
     moment: "Asked to speak, they translate in their head, lose the sentence halfway and go quiet.",
@@ -77,7 +77,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
   },
   "intermediate-english": {
     searchLine: "All four skills for working adults, towards upper intermediate",
-    answer: `${M.name} is for working adults and postgraduates at around B1 whose English gets by but has errors that hold them back in emails, meetings and interviews. It runs live online, ${M.format}, not daily, in a batch of about 6 with the same teacher.`,
+    answer: `${M.name} is for working adults and postgraduates at around B1 whose English gets by but has errors that hold them back in emails, meetings and interviews. It runs live online, ${M.format}, in a batch of about 6 with the same teacher.`,
     person: "A working professional or postgraduate who gets by in English at work or college.",
     moment:
       "The email goes out with a tense slip, the meeting point comes out flat, and the better role goes to someone who sounds finished.",
@@ -114,7 +114,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
   },
   "interactive-speaking": {
     searchLine: "Spoken English for interviews, meetings and group discussions",
-    answer: `${S.name} is for job seekers and working adults whose grammar is mostly fine but who freeze, ramble or go silent under pressure. It runs live online, ${S.format}, not daily: timed turns, group discussions, mock meetings and interview rounds in a batch of about 6.`,
+    answer: `${S.name} is for job seekers and working adults whose grammar is mostly fine but who freeze, ramble or go silent under pressure. It runs live online, ${S.format}: timed turns, group discussions, mock meetings and interview rounds in a batch of about 6.`,
     person:
       "A job seeker, a professional on client calls, or a founder pitching, whose English is fine on paper.",
     moment: "Then the panel asks a follow-up, the client pushes back, and the words stop coming.",

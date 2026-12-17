@@ -16,7 +16,7 @@ export const ALL_IN_ONE =
 
 /** The facts line beside every WhatsApp button and under the fee. */
 export const FACTS_LINE =
-  "From ₹1,499/month · 2 or 3 live classes a week, not daily · for adults in India who want to speak English, not just read it.";
+  "From ₹1,499/month · 2 or 3 live classes a week · for adults in India who want to speak English, not just read it.";
 
 /**
  * The facts line as three blocks, for pages (FactBlocks). Same words as
@@ -25,12 +25,12 @@ export const FACTS_LINE =
  */
 export const FACT_BLOCKS = [
   { icon: "rupee", tone: "sun", top: "From ₹1,499", sub: "a month, all-inclusive" },
-  { icon: "calendar", tone: "brand", top: "2 or 3 live classes", sub: "a week, not daily" },
+  { icon: "calendar", tone: "brand", top: "2 or 3 live classes", sub: "a week" },
   { icon: "users", tone: "indigo", top: "Adults in India", sub: "who want to speak" },
 ] as const;
 
 /** Short form for tight spaces (phone bar, cards). */
-export const ALL_IN_ONE_SHORT = "From ₹1,499/month · 2 or 3 live classes a week, not daily";
+export const ALL_IN_ONE_SHORT = "From ₹1,499/month · 2 or 3 live classes a week";
 
 /** How Bolo is described everywhere. Never "daily practice". */
 export const BOLO_LINE =

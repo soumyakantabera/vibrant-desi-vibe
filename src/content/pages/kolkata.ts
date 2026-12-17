@@ -103,14 +103,6 @@ export const body: ArticleBody = [
   },
   {
     t: "h3",
-    text: "Study-abroad exams",
-  },
-  {
-    t: "p",
-    text: "Kolkata sends a lot of students to Canada, Australia and the UK. Writing is almost always the bottleneck, not Listening or Reading. We do not sell IELTS as a course. Sit that paper with IDP, the IELTS provider in India, when a form asks. Until then, practise speaking in [Communication Fundamentals](/course-communication-fundamentals) or [Intermediate English Communication](/course-intermediate-english), which also covers writing.",
-  },
-  {
-    t: "h3",
     text: "Campus placements",
   },
   {

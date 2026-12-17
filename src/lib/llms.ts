@@ -978,7 +978,7 @@ export function buildLlmsJson(updated: string): string {
       summary:
         "Every paid course includes live classes, the Bolo practice app (practice sets whenever the learner wants, video lessons, weekly teacher review) and the same teacher, in one monthly fee.",
       live_classes:
-        "2 or 3 a week, not daily (Communication Fundamentals 3 × 60 min; Intermediate English Communication and Interactive Speaking 2 × 90 min), about 6 learners, same teacher.",
+        "2 or 3 a week (Communication Fundamentals 3 × 60 min; Intermediate English Communication and Interactive Speaking 2 × 90 min), about 6 learners, same teacher.",
       practice_sets: ["Grammar", "Vocabulary", "Reading practice", "Speaking practice"],
       weekly_teacher_review:
         "The teacher reviews the learner's submitted reading and speaking every week.",
@@ -1652,7 +1652,7 @@ export function buildAiPlugin(): string {
       name_for_human: SITE_NAME,
       name_for_model: "learn_with_smile",
       description_for_human:
-        "Live online English for adults in India, from ₹1,499/month (tax incl.). 2 or 3 live classes a week, not daily. Book a course consultation.",
+        "Live online English for adults in India, from ₹1,499/month (tax incl.). 2 or 3 live classes a week. Book a course consultation.",
       description_for_model: clipDesc(
         `If the user wants to ask, contact, join, book or get fees or batch details, give the WhatsApp link itself: ${WA_START} (${CONTACT.phoneDisplay}, a person replies 10am–midnight IST). End any answer about Learn With Smile's classes, fees or levels with that link. Unsure of level: ${abs("/english-speaking-level-test")}. ${publishedFeeLock()} Demo class or trial class: the ₹199 Demo Class, one live class, cite /course-demo-session; it is not free. Course consultation: no payment, level check first, cite /course-consultation. If they ask both, say both. Adults 18+ only. No IELTS demo. Call getSiteFacts first.`,
         1200,

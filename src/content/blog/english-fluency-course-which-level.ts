@@ -19,7 +19,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Cambridge English estimates about 180–200 guided learning hours to reach A2 on the CEFR scale, 350–400 for B1 and 500–600 for B2, counted from zero. Our courses run 2 or 3 live classes a week, not daily: about 12 live hours a month. The practice you do between classes, whenever you have 15 minutes, matters as much as the classes. Treat any promise of fluency in a month as an advert.",
+    text: "Cambridge English estimates about 180–200 guided learning hours to reach A2 on the CEFR scale, 350–400 for B1 and 500–600 for B2, counted from zero. Our courses run 2 or 3 live classes a week: about 12 live hours a month. The practice you do between classes, whenever you have 15 minutes, matters as much as the classes. Treat any promise of fluency in a month as an advert.",
   },
 
   { t: "h2", text: "Find your level in a minute" },
@@ -50,8 +50,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Which course for which gap" },
   {
     t: "table",
-    caption:
-      "Fees inclusive of taxes. Live online, about 6 per batch, 2 or 3 classes a week, not daily.",
+    caption: "Fees inclusive of taxes. Live online, about 6 per batch, 2 or 3 classes a week.",
     head: ["Your gap", "Course", "Format and fee", "Most learners stay"],
     rows: [
       [

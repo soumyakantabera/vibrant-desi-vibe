@@ -21,7 +21,7 @@ export const COURSES: Record<string, CourseData> = {
     format: "Live batch · about 6 learners",
     price: "₹1,499/month",
     liveNote:
-      "✓ Live online · ✓ Classes in English · ✓ 3 classes a week, not daily · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
+      "✓ Live online · ✓ Classes in English · ✓ 3 classes a week · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     outcomes: [
       "Introduce yourself and talk about your studies or work in full sentences",
       "Describe your day, your work and your plans without losing the sentence halfway",
@@ -140,7 +140,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Pronunciation", icon: "mic" },
       ],
       medium: ["In English", "Hindi or Bengali help when stuck"],
-      facts: ["3 classes a week, not daily", "About 6 learners", "Same teacher", "Evening batches"],
+      facts: ["3 classes a week", "About 6 learners", "Same teacher", "Evening batches"],
       roadmap: [
         {
           from: 1,
@@ -317,12 +317,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Reading", icon: "book" },
       ],
       medium: ["In English"],
-      facts: [
-        "2 classes a week, not daily",
-        "About 6 learners",
-        "Continuous course",
-        "Evening batches",
-      ],
+      facts: ["2 classes a week", "About 6 learners", "Continuous course", "Evening batches"],
       roadmap: [
         {
           from: 1,
@@ -565,7 +560,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Listening", icon: "headset" },
       ],
       medium: ["In English"],
-      facts: ["2 classes a week, not daily", "About 6 learners", "Evening batches"],
+      facts: ["2 classes a week", "About 6 learners", "Evening batches"],
       roadmap: [
         {
           from: 1,

@@ -799,7 +799,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/",
     title: "Online Spoken English Classes for Students and Working Adults",
     description:
-      "Live online spoken English in small batches with the same teacher, for interviews, meetings and presentations. 2 or 3 classes a week, not daily.",
+      "Live online spoken English in small batches with the same teacher, for interviews, meetings and presentations. 2 or 3 classes a week.",
     shortTitle: "Home",
     keywords: [
       ...CORE_KEYWORDS,
@@ -1285,7 +1285,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/spoken-english-classes-kolkata",
     title: "Spoken English Classes in Kolkata for Students and Professionals",
     description:
-      "Live online spoken English for Kolkata students and working adults, from a team with an office on Raja Ram Mohan Roy Road. 2 or 3 classes a week, not daily.",
+      "Live online spoken English for Kolkata students and working adults, from a team with an office on Raja Ram Mohan Roy Road. 2 or 3 classes a week.",
     ogDescription: "Kolkata's spoken English class, live online, with an office you can visit.",
     shortTitle: "Spoken English Classes in Kolkata",
     keywords: [
@@ -1305,7 +1305,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "monthly",
     dateModified: "2026-12-17",
     summary:
-      "Kolkata page. Live online spoken English for Kolkata students and working adults (campus placements, IT and office jobs, client calls), from a Kolkata team with an office at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Classes are online; the office is for meeting the team. 2 or 3 live classes a week, not daily; about 6 learners; adults 18+; from ₹1,499/month inclusive of taxes, the same fee as everywhere in India. In Communication Fundamentals the teacher can explain in Bengali when you are stuck.",
+      "Kolkata page. Live online spoken English for Kolkata students and working adults (campus placements, IT and office jobs, client calls), from a Kolkata team with an office at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Classes are online; the office is for meeting the team. 2 or 3 live classes a week; about 6 learners; adults 18+; from ₹1,499/month inclusive of taxes, the same fee as everywhere in India. In Communication Fundamentals the teacher can explain in Bengali when you are stuck.",
     faqs: [
       {
         q: "Can I visit the office in Kolkata?",
@@ -1388,7 +1388,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/best-online-spoken-english-classes-india": {
     path: "/best-online-spoken-english-classes-india",
-    title: "Best Spoken English Online India | From ₹1,499",
+    title: "Best Online Spoken English Classes in India, Compared",
     description:
       "An honest comparison of the main online spoken English options in India, who each one actually suits, what they cost, and where we fit in among them.",
     shortTitle: "Best Online Spoken English Classes, Compared",
@@ -1498,7 +1498,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     dateModified: "2026-12-17",
     changefreq: "monthly",
     summary:
-      "Time-to-speaking guide for adults in India who already understand English. Full spoken sentences about work or studies: 4–6 months in Communication Fundamentals (3 × 60 min a week, ₹1,499/month). Around B1 to upper intermediate: 8–12 months in Intermediate English Communication (₹1,999/month). Speaking under pressure: 3–6 months in Interactive Speaking (₹1,599/month). Speaking minutes matter more than calendar months. Batch of around 6, 2 or 3 live classes a week, not daily.",
+      "Time-to-speaking guide for adults in India who already understand English. Full spoken sentences about work or studies: 4–6 months in Communication Fundamentals (3 × 60 min a week, ₹1,499/month). Around B1 to upper intermediate: 8–12 months in Intermediate English Communication (₹1,999/month). Speaking under pressure: 3–6 months in Interactive Speaking (₹1,599/month). Speaking minutes matter more than calendar months. Batch of around 6, 2 or 3 live classes a week.",
     faqs: [
       {
         q: "How long does it take to learn to speak English?",
@@ -1743,7 +1743,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/course-business-english",
     title: "Business English Course Online for Working Adults in India",
     description:
-      "Live Business English for meetings, client calls, stand-ups and emails: 2 classes a week, not daily, about 6 per batch, the same teacher. From ₹1,599/month.",
+      "Live Business English for meetings, client calls, stand-ups and emails: 2 classes a week, about 6 per batch, the same teacher. From ₹1,599/month.",
     ogDescription: "English for meetings, client calls and emails, live in small batches.",
     shortTitle: "Business English",
     // Commercial intent for "business english course". The Interactive
@@ -1970,7 +1970,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/spoken-english.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For adults 18+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English. Not daily. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
+      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For adults 18+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
     extraFaqs: [
       {
         q: "What does Communication Fundamentals cost?",
@@ -1995,7 +1995,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/intermediate-english.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week, not daily. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. The course is continuous: most learners need 8–12 months to move from B1 to upper intermediate.",
+      "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. The course is continuous: most learners need 8–12 months to move from B1 to upper intermediate.",
     extraFaqs: [
       {
         q: "What does Intermediate English Communication cost?",
@@ -2015,7 +2015,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/interactive-speaking.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. Most learners notice a real difference in 3–6 months.",
+      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. Most learners notice a real difference in 3–6 months.",
     extraFaqs: [
       {
         q: "How do I stop freezing when I speak English under pressure?",

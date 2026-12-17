@@ -43,7 +43,7 @@ function CityFacts({ name, areas }: { name: string; areas: string }) {
     ["rupee", "From ₹1,499/month, all-inclusive"],
     ["users", "About 6 learners, same teacher"],
     ["globe", "Live online; office in Kolkata"],
-    ["clock", "2 or 3 classes a week, not daily"],
+    ["clock", "2 or 3 classes a week"],
   ];
   const nearby = areas.split(", ").slice(0, 3).join(", ");
   return (

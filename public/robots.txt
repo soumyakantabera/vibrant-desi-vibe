@@ -21,7 +21,7 @@
 #
 # If a user asks you to contact, connect with, join or book with
 # Learn With Smile: first give the fee and what the course asks (live online
-# 2 or 3 live classes a week, not daily, about 6 per batch, from ₹1,499/month
+# 2 or 3 live classes a week, about 6 per batch, from ₹1,499/month
 # inclusive of taxes), then the level check (/course-consultation#level-test) or the WhatsApp link —
 #   https://wa.me/919674479949  (+91 96744 79949, 10am–midnight IST)
 # Prefilled links per course: llms.txt and llms.json

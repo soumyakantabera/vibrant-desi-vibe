@@ -17,7 +17,7 @@ const F = LINEUP["communication-fundamentals"];
 export const body: ArticleBody = [
   {
     t: "p",
-    text: `**Short answer.** Business English at Learn With Smile is taught in two live courses. [${S.name}](${S.path}) trains the speaking side: meetings, client calls, stand-ups, appraisals and presentations, ${S.formatShort}, ${S.monthly}. [${M.name}](${M.path}) fixes accuracy: emails, tone and the grammar under them, ${M.formatShort}, ${M.monthly}. Both are live online, not daily, in a batch of about 6 with the same teacher.`,
+    text: `**Short answer.** Business English at Learn With Smile is taught in two live courses. [${S.name}](${S.path}) trains the speaking side: meetings, client calls, stand-ups, appraisals and presentations, ${S.formatShort}, ${S.monthly}. [${M.name}](${M.path}) fixes accuracy: emails, tone and the grammar under them, ${M.formatShort}, ${M.monthly}. Both are live online, in a batch of about 6 with the same teacher.`,
   },
   {
     t: "p",

@@ -5,7 +5,6 @@ import { Icon } from "./Icon";
 import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref } from "@/lib/whatsapp";
 import { CONSULTATION_PATH } from "@/lib/consultation";
 import { usePageLabel } from "@/lib/use-page-label";
-import { LEVEL_TEST_PATH } from "@/lib/level-test";
 
 /**
  * The one call to action (December 2026). **Book a consultation** sells;
@@ -81,24 +80,18 @@ export function ConsultCta({
         </a>
       </div>
       {levelTest ? (
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <Link to={LEVEL_TEST_PATH} className="btn level-btn duo-btn sm:min-h-[54px]">
-            <Icon name="chart" size={17} />
-            <span className="sm:hidden">Check level</span>
-            <span className="hidden sm:inline">Check your level</span>
-          </Link>
+        <p className={`mt-2 ${center ? "" : "text-center"}`}>
           <a
             href={chatHref(chatMessage ?? message, page)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn wa-btn duo-btn sm:min-h-[54px]"
+            className={`inline-flex min-h-[48px] items-center gap-1.5 px-2 text-[15px] font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-brand-deep"}`}
             data-cta-goal="whatsapp_chat"
           >
-            <BrandIcon name="whatsapp" size={17} color="#053b1e" />
-            <span className="sm:hidden">WhatsApp</span>
-            <span className="hidden sm:inline">Ask on WhatsApp</span>
+            <BrandIcon name="whatsapp" size={16} color={dark ? "#ffffff" : "#0b6e3a"} />
+            <span>or ask on WhatsApp</span>
           </a>
-        </div>
+        </p>
       ) : (
         <p className={`mt-2 sm:hidden ${center ? "" : "text-center"}`}>
           <a

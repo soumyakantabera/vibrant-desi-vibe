@@ -59,7 +59,7 @@ export const Route = createFileRoute("/spoken-english-classes-kolkata")({
 const FACTS: [IconName, string][] = [
   ["location_on", "Office: 75/2/4 Raja Ram Mohan Roy Road"],
   ["computer", "Classes live online"],
-  ["calendar", "2 or 3 a week, not daily"],
+  ["calendar", "2 or 3 a week"],
   ["rupee", "From ₹1,499 a month, all-inclusive"],
   ["user", "Adults 18+"],
   ["star", `${RATING.value} from ${RATING.count} ${RATING.source} reviews`],

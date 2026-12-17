@@ -11,7 +11,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Most people buy the wrong class because the internet sells “English” as one product. It is four different gaps, and each has its own course. This page is the picker. All four are live online, 2 or 3 classes a week, not daily, for adults in India who already understand English.",
+    text: "Most people buy the wrong class because the internet sells “English” as one product. It is four different gaps, and each has its own course. This page is the picker. All four are live online, 2 or 3 classes a week, for adults in India who already understand English.",
   },
 
   { t: "h2", text: "The four courses, in one table" },
