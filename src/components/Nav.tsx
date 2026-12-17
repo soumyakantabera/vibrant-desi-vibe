@@ -203,12 +203,12 @@ export function Nav() {
               href={chat}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex btn btn-outline-wa btn-sm"
+              className="hidden sm:inline-flex btn btn-outline-wa btn-sm px-3 py-0"
               data-cta-goal="whatsapp_chat"
               aria-label={CHAT_CTA}
             >
               {/* Logo only, drawn in white on the green: the label is for screen readers (aria-label). */}
-              <BrandIcon name="whatsapp" size={17} color="#ffffff" />
+              <BrandIcon name="whatsapp" size={22} color="#ffffff" />
             </a>
             <button
               type="button"
