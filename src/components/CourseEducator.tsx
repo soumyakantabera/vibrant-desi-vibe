@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { ConsultButton } from "@/components/ConsultCta";
 import { Icon } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
-import { SectionHeader, WaButton } from "@/components/ui-bits";
-import { DEMO_CTA } from "@/lib/whatsapp";
+import { SectionHeader } from "@/components/ui-bits";
 import type { Educator } from "@/lib/educators";
 
 /**
@@ -76,9 +76,7 @@ export function CourseEducator({
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <WaButton message={e.waMessage} variant="sun" size="md">
-              {DEMO_CTA}
-            </WaButton>
+            <ConsultButton size="md" />
             <Link to="/educator" hash={e.id} className="btn btn-outline">
               About {firstName} <Icon name="arrow-right" size={16} />
             </Link>

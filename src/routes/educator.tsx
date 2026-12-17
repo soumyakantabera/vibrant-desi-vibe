@@ -1,4 +1,5 @@
 import { FROM_FEE } from "@/lib/fees";
+import { ConsultButton } from "@/components/ConsultCta";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import {
@@ -13,7 +14,7 @@ import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
-import { CHAT_CTA, DEMO_CTA, DEMO_MSG } from "@/lib/whatsapp";
+import { CHAT_CTA } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/educator")({
   component: Page,
@@ -122,7 +123,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
 
         <div className="mt-5">
           <WaButton message={e.waMessage} variant="wa" size="md">
-            {lead ? CHAT_CTA : DEMO_CTA}
+            {CHAT_CTA}
           </WaButton>
         </div>
       </div>
@@ -243,9 +244,7 @@ function Page() {
             >
               {CHAT_CTA}
             </WaButton>
-            <WaButton message={DEMO_MSG} variant="sun" size="lg">
-              {DEMO_CTA}
-            </WaButton>
+            <ConsultButton size="lg" />
           </div>
         </div>
       </section>

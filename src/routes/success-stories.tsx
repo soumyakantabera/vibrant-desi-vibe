@@ -1,3 +1,4 @@
+import { ConsultButton } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { PAGES, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
@@ -119,13 +120,7 @@ function Page() {
             Tell us your goal — we'll match you to the right course.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">
-            <WaButton
-              message="Hi, I'd like a course consultation for spoken English. Please send the booking link."
-              variant="sun"
-              size="lg"
-            >
-              Book a consultation
-            </WaButton>
+            <ConsultButton size="lg" />
             <WaButton
               message="Hi, I want a course consultation to choose my spoken English course."
               variant="wa"

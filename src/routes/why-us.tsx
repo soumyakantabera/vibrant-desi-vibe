@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ConsultButton } from "@/components/ConsultCta";
 import { PAGES, RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
@@ -14,7 +15,7 @@ import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
 import { BoloMention } from "@/components/bolo/BoloSections";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
-import { CHAT_CTA, CHAT_MSG, DEMO_CTA, DEMO_MSG } from "@/lib/whatsapp";
+import { CHAT_CTA, CHAT_MSG } from "@/lib/whatsapp";
 import { feeHeadline } from "@/lib/fees";
 
 export const Route = createFileRoute("/why-us")({
@@ -127,9 +128,7 @@ function Page() {
               <WaButton message={wa} variant="wa" size="lg">
                 {CHAT_CTA}
               </WaButton>
-              <WaButton message={wa} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
+              <ConsultButton size="lg" />
               <Link to="/english-institute-comparison-india" className="btn btn-white btn-lg">
                 Compare the market
               </Link>
@@ -152,8 +151,8 @@ function Page() {
                   {
                     tone: "indigo",
                     icon: SnapIcons.refresh,
-                    big: "Free",
-                    small: "Consultation on WhatsApp",
+                    big: "1 min",
+                    small: "Level check, then a teacher hears you",
                   },
                   {
                     tone: "coral",
@@ -286,9 +285,7 @@ function Page() {
               <WaButton message={wa} variant="wa" size="lg">
                 {CHAT_CTA}
               </WaButton>
-              <WaButton message={wa} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
+              <ConsultButton size="lg" />
               <Link to="/english-class-fees-india" className="btn btn-ghost-white">
                 See fees in India
               </Link>

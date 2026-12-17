@@ -128,3 +128,27 @@ export function ConsultCta({
     </div>
   );
 }
+
+/**
+ * A lone Book a consultation button for rows that already carry their own
+ * WhatsApp button. Like every Book button, it goes through the level check.
+ */
+export function ConsultButton({
+  size = "lg",
+  className = "",
+}: {
+  size?: "md" | "lg";
+  className?: string;
+}) {
+  return (
+    <Link
+      to={CONSULTATION_PATH}
+      hash="level-test"
+      className={`btn btn-sun ${size === "lg" ? "btn-lg" : ""} consult-btn ${className}`}
+      data-cta-goal="consultation"
+    >
+      <Icon name="compass" size={size === "lg" ? 19 : 16} />
+      <span>{DEMO_CTA}</span>
+    </Link>
+  );
+}

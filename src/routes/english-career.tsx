@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ConsultButton } from "@/components/ConsultCta";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
@@ -14,7 +15,7 @@ import { PaymentTrust } from "@/components/PaymentTrust";
 import { CourseLadder } from "@/components/CourseVisuals";
 import { PAGES, abs, pageHead, COURSE_SEO } from "@/lib/seo";
 import { COURSE_CATEGORIES, type CourseSlug } from "@/lib/course-categories";
-import { CHAT_CTA, DEMO_CTA } from "@/lib/whatsapp";
+import { CHAT_CTA } from "@/lib/whatsapp";
 import { feeHeadline } from "@/lib/fees";
 import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
 import { GDPI } from "@/lib/gdpi";
@@ -114,9 +115,7 @@ function Page() {
               <WaButton message={wa} variant="wa" size="lg">
                 {CHAT_CTA}
               </WaButton>
-              <WaButton message={wa} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
+              <ConsultButton size="lg" />
               <LevelTestButton />
             </div>
             <PaymentTrust tone="dark" className="mt-4" />
@@ -296,9 +295,7 @@ function Page() {
               <WaButton message={wa} variant="wa" size="lg">
                 {CHAT_CTA}
               </WaButton>
-              <WaButton message={wa} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
+              <ConsultButton size="lg" />
             </div>
             <PaymentTrust tone="light" className="mt-5" />
           </div>

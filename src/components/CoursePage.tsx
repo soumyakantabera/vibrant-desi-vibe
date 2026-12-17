@@ -99,7 +99,7 @@ export type CourseData = {
 const RELATED_GUIDES: Record<string, { href: string; title: string; description: string }[]> = {
   "communication-fundamentals": [
     {
-      href: "/level-test",
+      href: "/english-speaking-level-test",
       title: "1-minute English level check",
       description: "See where you would start before you book. No sign-up.",
     },

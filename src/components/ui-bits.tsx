@@ -12,6 +12,7 @@ import {
   withPageTag,
 } from "@/lib/whatsapp";
 import { usePageLabel } from "@/lib/use-page-label";
+import { isNoindex } from "@/lib/noindex";
 import { COVERAGE_CITIES, COVERAGE_STATES } from "@/lib/seo";
 import { FEATURED_GUIDES } from "@/lib/guides";
 import { CITY_PATHS, CITY_STATE_PATHS, EXTRA_STATE_CHIPS, STATE_PAGE_PATHS } from "@/lib/cities";
@@ -221,7 +222,9 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {[...COVERAGE_STATES, ...EXTRA_STATE_CHIPS].map((state, i) => {
-            const href = STATE_PAGE_PATHS[state];
+            const page = STATE_PAGE_PATHS[state];
+            // Noindexed state pages stay reachable by address but are not linked here.
+            const href = page && !isNoindex(page) ? page : undefined;
             const cls = `inline-flex rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[i % CITY_TONES.length]}`;
             return href ? (
               <Link key={state} to={href} className={`${cls} hover:underline`}>
@@ -239,7 +242,8 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {COVERAGE_CITIES.map((city, i) => {
-            const href = CITY_PATHS[city] ?? CITY_STATE_PATHS[city];
+            const page = CITY_PATHS[city] ?? CITY_STATE_PATHS[city];
+            const href = page && !isNoindex(page) ? page : undefined;
             const cls = `inline-flex rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[(i + 1) % CITY_TONES.length]}`;
             return href ? (
               <Link key={city} to={href} className={`${cls} hover:underline`}>

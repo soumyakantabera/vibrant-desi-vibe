@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { ConsultButton } from "@/components/ConsultCta";
 import { Link } from "@tanstack/react-router";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
@@ -14,7 +15,7 @@ import { useInView } from "@/components/mascots/useInView";
 import { BoloCourseCard } from "@/components/bolo/BoloSections";
 import { FeeBox } from "@/components/FeeBox";
 import { BOLO_LINES } from "@/lib/bolo";
-import { CONSULT_SUBTITLE, DEMO_CTA, DEMO_MSG, waConsult } from "@/lib/whatsapp";
+import { CONSULT_SUBTITLE, waConsult } from "@/lib/whatsapp";
 import { COURSE_FEE, type FeeSlug } from "@/lib/fees";
 import {
   COURSE_PACKAGE,
@@ -1290,9 +1291,7 @@ export function ConsultStrip() {
         </p>
       </div>
       <div className="flex shrink-0 flex-col items-start gap-1 md:items-center">
-        <WaButton message={DEMO_MSG} variant="primary">
-          {DEMO_CTA}
-        </WaButton>
+        <ConsultButton size="md" />
         <span className="text-xs text-ink/70">{CONSULT_SUBTITLE}</span>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { ConsultButton } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
@@ -193,13 +194,7 @@ function Page() {
           <h2 className="section-title">Ready to learn the smile way?</h2>
           <p className="mt-3 text-ink/85 max-w-xl mx-auto">Chat on WhatsApp.</p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">
-            <WaButton
-              message="Hi, I read About Us and I want a course consultation for spoken English."
-              variant="sun"
-              size="lg"
-            >
-              Book a consultation
-            </WaButton>
+            <ConsultButton size="lg" />
             <WaButton
               message="Hi, I want a course consultation to choose my spoken English course."
               variant="wa"
