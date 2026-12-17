@@ -126,7 +126,9 @@ function Page() {
             Live online classes in small batches, with the same teacher, from a Kolkata team you can
             meet.
           </p>
-          <ConsultCta tone="dark" chatMessage={WA} facts={false} levelTest />
+          <div className="mt-7">
+            <ConsultCta tone="dark" chatMessage={WA} facts={false} levelTest />
+          </div>
         </div>
       </section>
 
@@ -350,7 +352,9 @@ function Page() {
         <div className="absolute inset-0 z-0 cta-wash" />
         <div className="container-x max-w-2xl text-center text-cream">
           <h2 className="section-title text-cream">Talk to a teacher before you join</h2>
-          <ConsultCta tone="dark" align="center" chatMessage={WA} facts={false} />
+          <div className="mt-6">
+            <ConsultCta tone="dark" align="center" chatMessage={WA} facts={false} />
+          </div>
           <p className="mt-6 text-sm text-white/90">Office: {ADDRESS}. Classes are live online.</p>
         </div>
       </section>

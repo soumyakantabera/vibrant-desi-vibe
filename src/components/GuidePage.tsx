@@ -120,11 +120,11 @@ export function GuidePage({
               {heroCta.label} <Icon name="arrow-right" size={18} className="rotate-90" />
             </a>
           ) : (
-            <div lang="en-IN">
+            <div lang="en-IN" className="mt-7">
               <div data-cta-location="hero">
                 <ConsultCta tone="dark" chatMessage={waMessage} facts={false} levelTest />
               </div>
-              <p className="mt-3 text-sm text-white/95">
+              <p className="mt-5 text-sm text-white/95">
                 <a
                   href={RATING.readUrl}
                   target="_blank"
