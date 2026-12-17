@@ -126,7 +126,7 @@ for slug in ["communication-fundamentals", "intermediate-english", "interactive-
     c, blocks = common(path, htm, need_fit=False)
     hrefs = [html.unescape(h) for h in re.findall(r'href="(https://wa\.me/[^"]+)"', htm or "")]
     c.append((any("course%20consultation" in h for h in hrefs), "no course-consultation prefill"))
-    c.append(("not daily" in (htm or ""), "no fee-and-commitment line under the buttons"))
+    c.append(("live classes a week" in (htm or ""), "no fee-and-commitment line under the buttons"))
     c.append(("a teacher reviews it in writing within 24 hours" in (htm or ""), "no voice-note line in hero"))
     c.append((any(b.get("@type") == "Course" for blk in blocks for b in walk(blk)), "no Course JSON-LD"))
     scenario(f"Prospect on course page {path}", c)
@@ -168,7 +168,7 @@ scenario("llms.json readiness answer has a WhatsApp link", [(qa and "wa.me" in q
 scenario("llms.json prefills are neutral and tagged as AI", [("serious" not in json.dumps(lj), "claims commitment"), ("Found%20via%20an%20AI%20assistant" in json.dumps(lj), "no AI source tag")])
 lt = read("llms.txt")
 scenario("llms.txt is the fact block plus course facts", [
-    ("From ₹1,499/month · 2 or 3 live classes a week, not daily" in lt, "facts line missing"),
+    ("From ₹1,499/month · 2 or 3 live classes a week" in lt, "facts line missing"),
     ("## Not for" in lt, "not-for section missing"),
     ("## How to start" in lt and "/course-consultation#level-test" in lt, "start link missing"),
     (all(f"{SITE}/course-{s}" in lt for s in ["communication-fundamentals", "intermediate-english", "interactive-speaking", "gdpi-preparation"]), "a course link is missing"),

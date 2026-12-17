@@ -1,3 +1,4 @@
+import { CLASS_12_VIEWS } from "@/content/pages/class-12-guides";
 import type { ArticleBody } from "@/content/blog/blocks";
 import { IMG } from "@/lib/images";
 import { RATING } from "@/lib/rating";
@@ -20,6 +21,7 @@ export type GuideView = {
 };
 
 export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
+  ...CLASS_12_VIEWS,
   "/after-cat-result-gd-pi-preparation": {
     path: "/after-cat-result-gd-pi-preparation",
     eyebrow: "GD and interview preparation",

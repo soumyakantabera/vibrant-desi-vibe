@@ -59,7 +59,7 @@ export function fitRow(slug: FitCourseSlug): FitRow {
 
 /** What every room asks of the learner. Same for all four. */
 export const FIT_DEMANDS = [
-  "Two or three live classes a week, at a fixed time. Not daily.",
+  "Two or three live classes a week, at a fixed time.",
   "A little practice between classes, with a weekly teacher review.",
   "Speaking up in front of about 5 others, mistakes and all.",
   "Paying monthly and staying as long as you need. The course is continuous.",

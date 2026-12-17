@@ -1957,7 +1957,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     // who understand English but cannot speak it yet.
     title: "Communication Fundamentals: Speak the English You Already Know",
     description:
-      "For adults who understand English but cannot speak it yet. Speaking in every class, with a short brush-up where you need it. 3 live classes a week, about 6 learners.",
+      "For adults who understand English but cannot speak it yet. Speaking in every class, with a brush-up where needed. 3 live classes a week, about 6 learners.",
     ogDescription: "You know some English. Now say it.",
     shortTitle: "Communication Fundamentals",
     keywords: [

@@ -76,6 +76,8 @@ export const PROOF_MEDIA: {
    * teacher of that course, about 45 seconds, saying who it is for.
    */
   courseVideos: Partial<Record<string, ProofVideo>>;
+  /** Class 12 guides, keyed by path: a 3–5 minute teacher video. VideoObject markup is added only once a slot is filled. */
+  guideVideos: Partial<Record<string, ProofVideo>>;
   /** Snapshot 7: 3–4 learner stories with role, problem and result. */
   stories: LearnerStory[];
   /** Snapshot 8: the lead educator, shown first among the teachers. Never labelled "founder" on the page. */
@@ -90,6 +92,7 @@ export const PROOF_MEDIA: {
   teacherVideo: null,
   classClip: null,
   courseVideos: {},
+  guideVideos: {},
   stories: [],
   founder: null,
   kolkataVideo: null,

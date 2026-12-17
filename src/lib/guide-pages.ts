@@ -1,3 +1,4 @@
+import { CLASS_12_SEO } from "@/content/pages/class-12-guides";
 import type { PageSeo } from "@/lib/seo";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { RATING } from "@/lib/rating";
@@ -9,6 +10,7 @@ const UPDATED = "2026-09-22";
 const CITY_UPDATED = "2026-12-17";
 
 const NEW_GUIDES: Record<string, PageSeo> = {
+  ...CLASS_12_SEO,
   [LEVEL_TEST_PATH]: {
     path: LEVEL_TEST_PATH,
     title: "Spoken English Level Check: A Teacher Reviews Your Speaking",
@@ -178,7 +180,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/after-cat-result-gd-pi-preparation",
     title: "After Your CAT Result: GD and Interview Preparation in English",
     description:
-      "CAT result out? A calendar for the weeks before group discussion and personal interview calls, and the English problems to fix first. Live online, about 6 learners.",
+      "CAT result out? A calendar for the weeks before GD and interview calls, and the English problems to fix first. Live online, about 6 learners.",
     shortTitle: "After your CAT result",
     keywords: [
       "cat result next steps",
