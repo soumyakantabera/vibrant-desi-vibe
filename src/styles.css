@@ -2372,6 +2372,14 @@ main h1 {
   /* Class-type fills: one gradient per type, used in every infographic. */
   /* GDPI fills: flat colours, no stripes or gradients, same amber and blue as
      the course-page fact tiles. */
+  /* GDPI hero stats: soft flat tints with a strong number, so they read as facts, not as the buttons below. */
+  .gdpi .gdpi-stat { color: var(--ink); }
+  .gdpi .stat-sun { background: #fff1c7; }
+  .gdpi .stat-sun .brut-num { color: #9a5100; }
+  .gdpi .stat-coral { background: #ffe0d6; }
+  .gdpi .stat-coral .brut-num { color: #b4322a; }
+  .gdpi .stat-sky { background: #dde8ff; }
+  .gdpi .stat-sky .brut-num { color: #1d4ed8; }
   .gdpi .g-private {
     background: #f59e0b;
     color: var(--ink);

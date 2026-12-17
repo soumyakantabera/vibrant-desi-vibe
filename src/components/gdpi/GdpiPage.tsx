@@ -259,13 +259,13 @@ function Hero() {
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
-              { n: "4", l: "private 1:1 classes", c: "g-private", t: "text-ink" },
-              { n: "9", l: "group HR, GD & panel classes", c: "g-gd", t: "text-white" },
-              { n: "6–8", l: "learners per batch", c: "g-pi", t: "text-white" },
+              { n: "4", l: "private 1:1 classes", c: "stat-sun" },
+              { n: "9", l: "group HR, GD & panel classes", c: "stat-coral" },
+              { n: "6–8", l: "learners per batch", c: "stat-sky" },
             ].map((s) => (
-              <li key={s.l} className={`rounded-2xl px-3 py-3 ${s.c}`}>
-                <span className={`brut-num block text-3xl md:text-4xl ${s.t}`}>{s.n}</span>
-                <span className={`mt-1 block text-xs md:text-sm font-semibold leading-snug ${s.t}`}>
+              <li key={s.l} className={`gdpi-stat rounded-2xl px-3 py-3 ${s.c}`}>
+                <span className="brut-num block text-3xl md:text-4xl">{s.n}</span>
+                <span className="mt-1 block text-xs md:text-sm font-semibold leading-snug text-ink/80">
                   {s.l}
                 </span>
               </li>
