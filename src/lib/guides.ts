@@ -412,7 +412,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   },
   {
     to: "/spoken-english-for-homemakers-india",
-    title: "Spoken English for homemakers",
+    title: "Daytime batches (closed)",
     sub: "Daytime IST batches. From shops to school meetings. ₹999/mo.",
     icon: "diversity_3",
     color: "coral",

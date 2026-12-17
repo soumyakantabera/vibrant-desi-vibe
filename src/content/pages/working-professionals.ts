@@ -18,11 +18,7 @@ export const body: ArticleBody = [
       "Typical IST windows. Exact batch times are confirmed on WhatsApp after the consultation.",
     head: ["Slot", "Who it usually fits", "What to pick"],
     rows: [
-      [
-        "Afternoon",
-        "Shift workers before a late shift, homemakers, students",
-        "Spoken or Interactive",
-      ],
+      ["Afternoon", "Shift workers before a late shift, students", "Spoken or Interactive"],
       ["Evening", "Standard office end", "Interactive Speaking if meetings are the gap"],
       [
         "Night",

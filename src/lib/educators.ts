@@ -69,7 +69,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       "gdpi-preparation":
         "Works on the English inside your answers, so they come out accurate and complete, not just fast.",
     },
-    bio: "Sunanda Dey is the lead educator at Learn With Smile and teaches the Intermediate English Course herself. Over 7+ years of live online teaching she has trained 500+ learners across India, from college students and homemakers to working professionals preparing for promotions and client calls. Her intermediate batches fix the errors that basic courses leave behind: tense slips, article and preposition mistakes, translated sentences and the long pauses that cost marks in interviews. She also trains and guides every co-educator on the team, so each batch is taught the same way. Having learnt French and Italian herself, she knows how a second language feels from the learner's side.",
+    bio: "Sunanda Dey is the lead educator at Learn With Smile and teaches the Intermediate English Course herself. Over 7+ years of live online teaching she has trained 500+ learners across India, from college students to working professionals preparing for promotions and client calls. Her intermediate batches fix the errors that basic courses leave behind: tense slips, article and preposition mistakes, translated sentences and the long pauses that cost marks in interviews. She also trains and guides every co-educator on the team, so each batch is taught the same way. Having learnt French and Italian herself, she knows how a second language feels from the learner's side.",
     background: [
       "7+ years teaching live online English and career development",
       "Global platform experience in diverse international environments",

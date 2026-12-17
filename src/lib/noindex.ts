@@ -35,7 +35,7 @@ export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   "/spoken-english-classes-jaipur",
   "/spoken-english-classes-ahmedabad",
   // Step 8: closed offers (Hindi- and Bengali-language guides, the medium
-  // page, homemaker batches). Each renders <ClosedPage>; keep them live until
+  // page, daytime batches). Each renders <ClosedPage>; keep them live until
   // at least March 2027.
   "/spoken-english-in-hindi",
   "/spoken-english-in-bengali",

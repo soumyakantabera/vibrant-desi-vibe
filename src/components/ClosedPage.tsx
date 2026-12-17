@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { ConsultCta } from "@/components/ConsultCta";
 import { Icon, type IconName } from "@/components/Icon";
-import { PAGES } from "@/lib/seo";
 import { tone } from "@/lib/tones";
 
 const WA = "Hi, I found an old Learn With Smile page and I'd like to book a consultation.";
@@ -33,20 +32,19 @@ const NEXT: { icon: IconName; title: string; line: string; to: string; hash?: st
 
 /**
  * One page for every address whose offer closed in December 2026 (the Hindi,
- * Bengali, medium and homemaker pages). Each path is in NOINDEX_PATHS: the
+ * Bengali, medium and daytime-batch pages). Each path is in NOINDEX_PATHS: the
  * page still opens for anyone holding the link and stays crawlable, so search
  * engines see `noindex, follow`; it is out of the sitemap, the llms files and
  * every internal link. Keep live until at least March 2027.
  */
-export function ClosedPage({ path }: { path: string }) {
-  const page = PAGES[path];
+// `path` is kept so each route names its address; the page itself is the same.
+export function ClosedPage(_props: { path: string }) {
   return (
     <Layout waMessage={WA}>
       <section className="hero-teal relative">
         <div className="container-x pt-10 pb-12 md:py-20 text-cream">
           <div className="max-w-3xl">
-            <span className="eyebrow eyebrow-white">{page.shortTitle}</span>
-            <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
+            <h1 className="text-3xl md:text-5xl text-cream leading-[1.1]">
               This page has <span className="text-sunshine">closed</span>
             </h1>
             <p className="mt-5 text-lg text-white/95">

@@ -579,7 +579,6 @@ export const SEMANTIC_KEYWORDS = [
   "english conversation class to remove hesitation",
   "nervous while speaking english class",
   // audience aliases
-  "spoken english for housewives india",
   "spoken english for working women india",
   "english class for graduates india",
   "english for campus placements india",
@@ -728,7 +727,7 @@ export const CLUSTER_INTENT = {
   audience: {
     intent: "informational",
     funnel: "aware",
-    job: "Sees themselves (fresher, homemaker, IT, BPO) and wants a page that names that life.",
+    job: "Sees themselves (fresher, IT, BPO) and wants a page that names that life.",
     land: "/guides",
     next: "Get Free Consultation",
   },
@@ -750,7 +749,7 @@ export const CLUSTER_INTENT = {
   semantic: {
     intent: "mixed",
     funnel: "consider",
-    job: "Same need, different words (tuition, counseling, housewives, Calcutta). Route to the matching product cluster.",
+    job: "Same need, different words (tuition, counseling, Calcutta). Route to the matching product cluster.",
     land: "/course-consultation",
     next: "Get Free Consultation",
   },

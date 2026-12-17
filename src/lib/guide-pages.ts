@@ -350,17 +350,17 @@ const NEW_GUIDES: Record<string, PageSeo> = {
   // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
   "/spoken-english-for-homemakers-india": {
     path: "/spoken-english-for-homemakers-india",
-    title: "Spoken English for Homemakers: This Page Has Closed",
+    title: "Daytime Batches: This Page Has Closed",
     description:
       "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
-    shortTitle: "Homemakers",
+    shortTitle: "Closed page",
     ogImage: "/og/spoken-english.jpg",
     priority: 0.1,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     keywords: [],
     summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
-    breadcrumb: [{ name: "Homemakers", path: "/spoken-english-for-homemakers-india" }],
+    breadcrumb: [{ name: "Closed page", path: "/spoken-english-for-homemakers-india" }],
   },
   "/answers": {
     path: "/answers",
