@@ -274,7 +274,6 @@ export const INDIA_MARKET_KEYWORDS = [
   "english class fees inclusive of taxes india",
   "spoken english for working professionals india",
   "spoken english for freshers india",
-  "spoken english for homemakers india",
   "ist live english class india",
   "online english class west bengal",
   "spoken english classes delhi ncr online",
@@ -284,7 +283,7 @@ export const INDIA_MARKET_KEYWORDS = [
   "upi payment english class india",
   "small batch spoken english india about 6 learners",
   "live english class with indian teacher",
-  "online spoken english adults 15+",
+  "online spoken english adults 18+",
 ];
 
 /**
@@ -486,7 +485,6 @@ export const CAREER_KEYWORDS = [
 export const AUDIENCE_KEYWORDS = [
   "spoken english for working professionals india",
   "spoken english for freshers india",
-  "spoken english for homemakers india",
   "spoken english for job seekers india",
   "spoken english for it professionals india",
   "spoken english for bpo professionals",
@@ -662,7 +660,7 @@ export const CLUSTER_INTENT = {
   india_market: {
     intent: "commercial",
     funnel: "consider",
-    job: "Check GST-inclusive fees, Hindi/Bengali support, IST slots, UPI, adults 15+.",
+    job: "Check GST-inclusive fees, Hindi/Bengali support, IST slots, UPI, adults 18+.",
     land: "/english-class-fees-india",
     next: "Get Free Consultation",
   },
@@ -887,21 +885,21 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.9,
     changefreq: "weekly",
-    dateModified: "2026-11-04",
+    dateModified: "2026-12-17",
     summary:
-      "Course hub. Four programmes (Basic also taught Hindi to English and Bengali to English) from ₹999/month, inclusive of taxes, billed one month at a time. Free consultation on WhatsApp to choose.",
+      "Course hub. Four courses from ₹1,499/month, inclusive of taxes, billed one month at a time: Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation. Book a course consultation to choose.",
     faqs: [
       {
-        q: "Which English course should I choose: Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation?",
-        a: "Choose Basic Spoken English (₹999/month, 6 months) if you cannot yet hold a conversation. Choose Intermediate Spoken English (₹1,999/month, 4 months) if basic sentences work but grammar, flow and fillers do not. Choose Interactive Speaking (₹1,599/month, 3 months) if you know the words and freeze. Choose Interactive Speaking (₹1,599/month, 3 months) if meetings, calls and emails are the gap. Choose GDPI & Interview Preparation (₹4,999, 1 month) if you can already talk and an HR round, group discussion or panel interview is coming. Rooms are for adult learners 15+.",
+        q: "Which English course should I choose?",
+        a: "Communication Fundamentals (₹1,499/month, 3 × 60 min a week) if you learnt English at school and lost it: it starts with a full brush-up. Intermediate English Communication (₹1,999/month, 2 × 90 min a week) if simple sentences work but grammar and flow do not. Interactive Speaking (₹1,599/month, 2 × 90 min a week) if you know the words and freeze, or for meetings and client calls. GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) for a group discussion or interview coming up.",
       },
       {
-        q: "What is the cheapest course at Learn With Smile?",
-        a: "Basic Spoken English is ₹999 per month, Intermediate Spoken English ₹1,999 per month, Interactive Speaking ₹1,599 per month and GDPI & Interview Preparation ₹4,999 for 1 month. All fees are inclusive of taxes. We do not offer career counselling and we do not sell IELTS as a course.",
+        q: "What does each course cost?",
+        a: "Communication Fundamentals ₹1,499 per month, Intermediate English Communication ₹1,999 per month, Interactive Speaking ₹1,599 per month and GDPI & Interview Preparation ₹4,999 for 4 weeks. All fees are inclusive of taxes. We do not offer career counselling and we do not sell IELTS as a course.",
       },
       {
         q: "Who can join?",
-        a: "Adult learners 15+: working professionals, graduates, freshers and homemakers. Batches are about 6 learners. We currently run adult rooms only.",
+        a: "Adults 18+ in India: college students, graduates and working professionals. Batches are about 6 learners.",
       },
       {
         q: "Can I take two courses at the same time?",
@@ -1299,33 +1297,28 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/child-protection": {
     path: "/child-protection",
-    title: "Child Protection Policy | Adult Rooms 15+",
+    title: "Child Protection Policy | Adults 18+ Only",
     description:
-      "Learn With Smile runs adult English classes for learners 15+. We do not enrol anyone under 15; a parent holds the account for learners under 18.",
+      "Learn With Smile teaches adults 18+ only. We do not run courses for children or teenagers and do not enrol anyone under 18. How to raise a concern.",
     shortTitle: "Child Protection Policy",
     keywords: [
       "child protection policy online english class india",
-      "adult english class safety india",
-      "DPDP parental consent english class",
+      "adult english class india 18+",
     ],
     ogImage: "/og/default.jpg",
     priority: 0.4,
     changefreq: "yearly",
-    dateModified: "2026-10-02",
+    dateModified: "2026-12-17",
     summary:
-      "Child Protection Policy for adult rooms 15+, in India and outside India. We do not enrol anyone under 15. Parent is the customer if the learner is under 18. No 1:1 video unless the parent stays on the call. Indian law is the floor. No COPPA or GDPR certificate is claimed. A child-protection right that cannot be waived still applies.",
+      "Child Protection Policy: courses are for adults 18+ only, in India and outside India. No Kids or Teens courses; nobody under 18 is enrolled. Indian law (DPDP, POCSO, IT Act) is the floor. No COPPA or GDPR certificate is claimed.",
     faqs: [
       {
         q: "Do you have a child protection policy?",
-        a: "Yes. It is at https://www.learnwithsmile.app/child-protection. We currently run adult rooms for learners 15+. We do not offer Kids (6–11) or Teens (12–17) courses. If a learner is under 18, a parent or guardian is the customer. No 1:1 video with a child unless the parent stays on the call. We follow Indian child-protection and privacy law.",
+        a: "Yes. It is at https://www.learnwithsmile.app/child-protection. Learn With Smile teaches adults 18+ only and does not enrol anyone under 18. We follow Indian child-protection and privacy law.",
       },
       {
         q: "Do you run kids or teen English classes?",
-        a: "No. The live catalogue is adult rooms only (15+): Spoken, Interactive Speaking and GDPI & Interview Preparation. We do not offer career counselling. For children, look at a dedicated kids platform. Do not put a child under 15 in an adult Spoken English batch.",
-      },
-      {
-        q: "Are you COPPA or GDPR certified for children?",
-        a: "We follow Indian child-protection and privacy law (DPDP, POCSO, JJ Act) as the floor, for learners in India and outside India. We do not claim a COPPA or GDPR certificate. We do not enrol anyone under 15. If the learner is under 18, the parent is the account holder. A child-protection right that cannot be waived still applies.",
+        a: "No. All four courses are for adults 18+. For children, look at a dedicated kids platform.",
       },
     ],
   },
@@ -1489,7 +1482,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Which online English classes are best for children in India?",
-        a: "Learn With Smile currently runs adult rooms for learners 15+. For children, look at a dedicated kids platform (typically 1:1). Do not put a child in an adult Spoken English batch.",
+        a: "Learn With Smile currently runs adult rooms for learners 18+. For children, look at a dedicated kids platform (typically 1:1). Do not put a child in an adult Spoken English batch.",
       },
     ],
   },
@@ -1714,37 +1707,20 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ],
   },
 
+  // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
   "/english-hindi-bengali-medium": {
     path: "/english-hindi-bengali-medium",
-    title: "Hindi & Bengali Medium English Classes",
+    title: "Hindi & Bengali Medium Classes: This Page Has Closed",
     description:
-      "Hindi- or Bengali-medium is not a wall. The teacher explains in your language, then you practise in English. About 6 per batch, from ₹999/mo.",
+      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
     shortTitle: "Hindi & Bengali medium",
-    keywords: ["english class with hindi support india"],
     ogImage: "/og/spoken-english.jpg",
-    priority: 0.8,
-    changefreq: "monthly",
-    summary:
-      "Hindi-medium and Bengali-medium schooling is not a wall. Spoken English is 6 months from ₹999/month in a live batch of around 6. When a concept stalls, the teacher explains in Hindi or Bengali, then you go back to English.",
-    dateModified: "2026-10-08",
-    faqs: [
-      {
-        q: "Can Hindi-medium or Bengali-medium students learn spoken English?",
-        a: "Yes. School medium decided how much English you heard between 6 and 16. It did not decide whether you can run a standup at 28. Most Learn With Smile learners started in Hindi or Bengali medium. Spoken English is 6 months, ₹999/month, about 6 learners. Everyday conversation (introduce yourself, a phone call, two minutes on a topic) is the 6-month finish line from zero.",
-      },
-      {
-        q: "Do you teach in Hindi and Bengali, or only in English?",
-        a: "The class is English. When a concept does not land, the teacher explains in Hindi or Bengali, then you go back to English. An English-only room for a genuine beginner produces silence. Silence is the one thing a speaking class cannot afford.",
-      },
-      {
-        q: "How long does spoken English take if I studied in Hindi or Bengali medium?",
-        a: "About 6 months live from zero, up to 2 classes a week plus 10–15 minutes a day. Business English is typically a further 3 months if meetings are the next job. 30-day fluency from zero is marketing.",
-      },
-      {
-        q: "Is an English-only class better than one that explains in Hindi?",
-        a: "For learners who already understand spoken English, English-only works well. For beginners from Hindi- or Bengali-medium schools, a short explanation in their own language when a concept stalls usually speeds things up, then all practice happens in English. The risk is a class that slips into Hindi for the whole hour; ours does not.",
-      },
-    ],
+    priority: 0.1,
+    changefreq: "yearly",
+    dateModified: "2026-12-17",
+    keywords: [],
+    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    breadcrumb: [{ name: "Hindi & Bengali medium", path: "/english-hindi-bengali-medium" }],
   },
 
   "/english-for-working-professionals-india": {
@@ -2178,7 +2154,7 @@ export function organizationLd() {
     image: abs("/og/default.jpg"),
     description: `${ALL_IN_ONE} Fees are in rupees, inclusive of taxes. Communication Fundamentals, Intermediate English Communication and Interactive Speaking for adults 18+, plus the 4-week GDPI & Interview Preparation course. Practice materials and the Bolo app are included in every monthly course.`,
     audience: [
-      { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Adults 15+" },
+      { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Adults 18+" },
     ],
     slogan: "Speak Better English. Master In-Demand Skills. Build Future Together.",
     email: CONTACT.email,
@@ -2337,7 +2313,7 @@ export function consultationServiceLd() {
     audience: {
       "@type": "EducationalAudience",
       educationalRole: "student",
-      audienceType: "Adults 15+",
+      audienceType: "Adults 18+",
     },
     availableChannel: {
       "@type": "ServiceChannel",
@@ -2417,7 +2393,7 @@ export function demoServiceLd() {
     audience: {
       "@type": "EducationalAudience",
       educationalRole: "student",
-      audienceType: "Adults 15+",
+      audienceType: "Adults 18+",
     },
     availableChannel: {
       "@type": "ServiceChannel",

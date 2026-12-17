@@ -109,95 +109,35 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
     ],
   },
-  // Written in Hindi and Bengali for learners who search in their own language.
-  // `lang` sets hreflang, og:locale and inLanguage for these two only.
+  // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
   "/spoken-english-in-hindi": {
     path: "/spoken-english-in-hindi",
-    lang: "hi-IN",
-    title: "Spoken English in Hindi | English Bolna Kaise Sikhe",
+    title: "Spoken English in Hindi: This Page Has Closed",
     description:
-      "English बोलना कैसे सीखें: रोज़ 15 मिनट की प्रैक्टिस, हिंदी बोलने वालों की आम गलतियाँ और 6 महीने का असली प्लान। लाइव क्लास ₹999/माह से।",
+      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
     shortTitle: "Spoken English in Hindi",
-    keywords: [
-      "spoken english in hindi",
-      "english bolna kaise sikhe",
-      "english speaking course in hindi",
-      "english sikhne ka tarika",
-      "hindi se english bolna sikhe",
-      "english बोलना कैसे सीखें",
-    ],
     ogImage: "/og/spoken-english.jpg",
-    priority: 0.7,
-    changefreq: "monthly",
-    dateModified: CITY_UPDATED,
-    breadcrumb: [
-      { name: "Guides", path: "/guides" },
-      { name: "Spoken English in Hindi", path: "/spoken-english-in-hindi" },
-    ],
-    summary:
-      "Hindi-language guide to learning spoken English: realistic timeline (about 6 months from zero), a 15-minute daily routine, common mistakes Hindi speakers make, and when a live class helps. Classes from ₹999/month inclusive of taxes.",
-    faqs: [
-      {
-        q: "English बोलना सीखने में कितना समय लगता है?",
-        a: "बिल्कुल शुरू से रोज़मर्रा की बातचीत तक आम तौर पर करीब 6 महीने लगते हैं — अगर हफ़्ते में 2 लाइव क्लास हों और रोज़ थोड़ी प्रैक्टिस। ऑफ़िस की English अक्सर 3 महीने और। 30 दिन में फ़्लुएंसी का दावा विज्ञापन है।",
-      },
-      {
-        q: "क्या हिंदी-मीडियम से पढ़े लोग English बोलना सीख सकते हैं?",
-        a: "हाँ। स्कूल की भाषा ने तय किया कि आपने कितनी English सुनी, यह नहीं कि आप बोल सकते हैं या नहीं। Learn With Smile की क्लास English में होती है; कोई बात अटके तो टीचर हिंदी में समझाती हैं, फिर वापस English।",
-      },
-      {
-        q: "Learn With Smile की फ़ीस कितनी है?",
-        a: "Basic Spoken English ₹999/माह (6 महीने), Intermediate Spoken English ₹1,999/माह (4 महीने), Interactive Speaking ₹1,599/माह (मीटिंग और कॉल भी), GDPI & Interview Preparation ₹4,999 (1 महीना) — सभी टैक्स सहित, करीब 6 लोगों का लाइव बैच। फ़्री सलाह WhatsApp पर मिलती है — यह क्लास नहीं, सलाह है। फ़ीस हर महीने, कोई ऑटो-डेबिट नहीं।",
-      },
-      {
-        q: "क्या घर पर बिना क्लास के English बोलना सीख सकते हैं?",
-        a: "शुरुआत तो हाँ — रोज़ ज़ोर से बोलना, रिकॉर्ड करना और शैडोइंग बहुत मदद करते हैं। पर अपनी गलतियाँ खुद पकड़ना मुश्किल है, और असली बातचीत का दबाव अकेले नहीं बनता। अगर 3–4 हफ़्ते बाद भी अटकते हैं, तो छोटा लाइव बैच मदद करता है।",
-      },
-    ],
+    priority: 0.1,
+    changefreq: "yearly",
+    dateModified: "2026-12-17",
+    keywords: [],
+    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    breadcrumb: [{ name: "Spoken English in Hindi", path: "/spoken-english-in-hindi" }],
   },
+  // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
   "/spoken-english-in-bengali": {
     path: "/spoken-english-in-bengali",
-    lang: "bn-IN",
-    title: "Spoken English in Bengali | English Bolte Shikhun",
+    title: "Spoken English in Bengali: This Page Has Closed",
     description:
-      "ইংরেজি বলতে শিখুন: রোজ 15 মিনিটের প্র্যাকটিস, বাঙালিদের কমন ভুল আর 6 মাসের সত্যিকারের প্ল্যান। কলকাতা থেকে লাইভ ক্লাস, ₹999/মাস থেকে।",
+      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
     shortTitle: "Spoken English in Bengali",
-    keywords: [
-      "spoken english in bengali",
-      "english bolte shikhun",
-      "bengali to english speaking course",
-      "spoken english class kolkata bengali",
-      "bangla theke english bola",
-      "ইংরেজি বলতে শিখুন",
-    ],
     ogImage: "/og/spoken-english.jpg",
-    priority: 0.7,
-    changefreq: "monthly",
-    dateModified: CITY_UPDATED,
-    breadcrumb: [
-      { name: "Guides", path: "/guides" },
-      { name: "Spoken English in Bengali", path: "/spoken-english-in-bengali" },
-    ],
-    summary:
-      "Bengali-language guide to learning spoken English: realistic timeline (about 6 months from zero), a 15-minute daily routine, common mistakes Bengali speakers make (he/she, v/bh, s/sh), and when a live class helps. Taught from Kolkata, from ₹999/month inclusive of taxes.",
-    faqs: [
-      {
-        q: "ইংরেজি বলতে শিখতে কত সময় লাগে?",
-        a: "একদম গোড়া থেকে রোজকার কথাবার্তা পর্যন্ত সাধারণত প্রায় 6 মাস লাগে — যদি সপ্তাহে 2টো লাইভ ক্লাস আর রোজ একটু প্র্যাকটিস থাকে। অফিসের ইংরেজির জন্য প্রায়ই আরও 3 মাস। 30 দিনে ফ্লুয়েন্সির দাবিটা শুধুই বিজ্ঞাপন।",
-      },
-      {
-        q: "বাংলা মিডিয়ামে পড়লে কি ইংরেজি বলা শেখা যায়?",
-        a: "হ্যাঁ। স্কুলের মাধ্যম ঠিক করেছে আপনি কতটা ইংরেজি শুনেছেন, আপনি বলতে পারবেন কিনা তা নয়। Learn With Smile-এর ক্লাস ইংরেজিতে হয়; কিছু না বুঝলে টিচার বাংলায় বুঝিয়ে দেন, তারপর আবার ইংরেজিতে।",
-      },
-      {
-        q: "Learn With Smile-এর ফি কত?",
-        a: "Basic Spoken English ₹999/মাস (6 মাস), Intermediate Spoken English ₹1,999/মাস (4 মাস), Interactive Speaking ₹1,599/মাস (মিটিং আর কলও), GDPI & Interview Preparation ₹4,999 (1 মাস) — সবই ট্যাক্স সহ, প্রায় 6 জনের লাইভ ব্যাচ। ফ্রি পরামর্শ WhatsApp-এ — এটা ক্লাস নয়, পরামর্শ। ফি মাসে মাসে, কোনো অটো-ডেবিট নেই।",
-      },
-      {
-        q: "ক্লাস কি কলকাতায় সামনাসামনি হয়?",
-        a: "না। সব ক্লাস লাইভ অনলাইন। আমাদের টিচার কলকাতা থেকে পড়ান, আর কলকাতায় একটা অফিস আছে যেখানে আগে থেকে সময় নিয়ে দেখা করা যায় — কিন্তু সেটা ক্লাসরুম নয়।",
-      },
-    ],
+    priority: 0.1,
+    changefreq: "yearly",
+    dateModified: "2026-12-17",
+    keywords: [],
+    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    breadcrumb: [{ name: "Spoken English in Bengali", path: "/spoken-english-in-bengali" }],
   },
   "/guides": {
     path: "/guides",
@@ -407,41 +347,20 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
     ],
   },
+  // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
   "/spoken-english-for-homemakers-india": {
     path: "/spoken-english-for-homemakers-india",
-    title: "Spoken English for Homemakers | From ₹999",
+    title: "Spoken English for Homemakers: This Page Has Closed",
     description:
-      "Daytime IST batches for homemakers: shops, school meetings, a voice of your own. 6 months, ₹999/month inclusive of taxes, around 6 learners. Live. Kolkata.",
+      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
     shortTitle: "Homemakers",
-    keywords: [
-      "spoken english for housewives india",
-      "spoken english for homemakers online",
-      "english speaking classes for ladies india",
-    ],
     ogImage: "/og/spoken-english.jpg",
-    priority: 0.8,
-    changefreq: "monthly",
-    dateModified: "2026-10-08",
-    breadcrumb: [
-      { name: "Guides", path: "/guides" },
-      { name: "Homemakers", path: "/spoken-english-for-homemakers-india" },
-    ],
-    summary:
-      "Homemakers and housewives: live Spoken English in daytime IST batches, around 6 learners, ₹999/month inclusive of taxes. Not a kids class, not a certificate mill.",
-    faqs: [
-      {
-        q: "Are there spoken English classes for homemakers in India?",
-        a: "Yes. Learn With Smile runs live IST afternoon batches that homemakers actually attend. Basic Spoken English is 6 months, ₹999/month inclusive of taxes, about 6 learners. The class is for adults 15+, not children.",
-      },
-      {
-        q: "I have been out of work for years. Is it too late?",
-        a: "No. School medium and a career gap decide how much English you heard, not whether you can take a school meeting or a shop conversation in 6 months of live practice. We do not promise a job at the end.",
-      },
-      {
-        q: "Is it too late to learn spoken English at 40 or 50?",
-        a: "No. Adults can learn to speak a new language at any age; what changes is time and confidence, not ability. Short, regular practice and a small batch where mistakes are normal matter more than age. Learn With Smile classes are for adults 18+ in India, with afternoon and evening batches.",
-      },
-    ],
+    priority: 0.1,
+    changefreq: "yearly",
+    dateModified: "2026-12-17",
+    keywords: [],
+    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    breadcrumb: [{ name: "Homemakers", path: "/spoken-english-for-homemakers-india" }],
   },
   "/answers": {
     path: "/answers",

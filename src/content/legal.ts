@@ -192,9 +192,9 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Children and young people",
         paragraphs: [
-          "Adult rooms are for learners aged 15 and above.",
+          "Adult rooms are for learners aged 18 and above.",
           "If the learner is under 18, a parent or guardian must complete enrolment and payment and is the person we message on WhatsApp. Under the Digital Personal Data Protection Act, 2023, we treat that parent or guardian as the person who consents to our use of the child’s information for running the class. We do not use children’s data to show ads. We do not publish children’s photos or class recordings.",
-          "We do not claim a COPPA, GDPR or children’s-privacy certificate. Learners outside India may enrol. Adult rooms are for ages 15 and above. We do not knowingly collect personal information from anyone under 13, and we do not enrol anyone under 15. If the learner is 15, 16 or 17, a parent or guardian must enrol and is the person we message, in India or outside India. If we learn that we collected a child’s information without the right consent, we delete it where we reasonably can. Indian law applies to how we run the school. A child-protection or privacy right in the child’s own country that cannot be waived still applies. The operating rules are at https://www.learnwithsmile.app/child-protection.",
+          "We do not claim a COPPA, GDPR or children’s-privacy certificate. Learners outside India may enrol. Adult rooms are for ages 18 and above. We do not knowingly collect personal information from anyone under 13, and we do not enrol anyone under 18. If the learner is 15, 16 or 17, a parent or guardian must enrol and is the person we message, in India or outside India. If we learn that we collected a child’s information without the right consent, we delete it where we reasonably can. Indian law applies to how we run the school. A child-protection or privacy right in the child’s own country that cannot be waived still applies. The operating rules are at https://www.learnwithsmile.app/child-protection.",
         ],
       },
       {
@@ -238,7 +238,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Eligibility",
         paragraphs: [
-          "Adult English rooms are for learners aged 15 and above, in India and outside India. We do not currently run Kids or Teens courses. Classes are live online and run on India Standard Time.",
+          "Adult English rooms are for learners aged 18 and above, in India and outside India. We do not currently run Kids or Teens courses. Classes are live online and run on India Standard Time.",
           "Fees published in search results, guides and these policies are India pricing, in Indian Rupees, inclusive of taxes. Those published figures are for learners in India. A learner outside India is not charged that figure. The fee that applies is the one shown for them in the browser and confirmed in writing on WhatsApp before they pay. We do not change that confirmed fee for the same paid period.",
           "If the learner is under 18, a parent or guardian must agree to these terms, complete payment, and remain the account holder we message. You are responsible for a working internet connection, a device with a microphone, and joining at the scheduled IST time.",
         ],
@@ -433,97 +433,42 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
     eyebrow: "Child protection",
     h1: "Child Protection Policy",
     standfirst:
-      "Learn With Smile currently runs adult English rooms for learners aged 15 and above. We do not offer Kids (6–11) or Teens (12–17) courses. These are operating rules for anyone under 18 in an adult room — not a government seal or a foreign children’s-privacy certificate.",
-    updated: LEGAL_UPDATED,
+      "Learn With Smile teaches adults 18+ only. We do not run courses for children or teenagers, and we do not enrol anyone under 18.",
+    updated: "2026-12-17",
     sections: [
       {
-        heading: "What this page is — and is not",
+        heading: "Adults 18+ only",
         paragraphs: [
-          "This policy describes how we place, teach, message and record learners under 18 in our live online rooms. It sits next to our Privacy Policy, Terms of Use and Refunds page. Those four pages together are the written rules.",
-          "We are a live online English school in Kolkata, not a child-welfare authority, counsellor or hospital. We do not claim a safeguarding certificate, an NCPCR licence, a COPPA seal, a GDPR children’s-privacy badge, or any other official stamp. We still follow the rules below for every learner under 18, in India or outside India.",
+          "Every course (Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation) is for learners aged 18 and above, in India and outside India.",
+          "We do not run Kids or Teens courses and we do not place anyone under 18 in a batch. For children, look at a dedicated kids platform.",
+          "Learners who joined before December 2026 under the earlier 15+ rule finish their batch as promised, with a parent or guardian on the enrolment.",
         ],
       },
       {
-        heading: "Adult rooms only",
+        heading: "If we learn a learner is under 18",
         paragraphs: [
-          "The live catalogue is Spoken English, Interactive Speaking and GDPI & Interview Preparation. We do not offer career counselling. All of those rooms are for learners 15+.",
-          "We do not currently run Spoken English for Kids or Spoken English for Teens. A child under 15 is not placed in an adult batch. For children, look at a dedicated kids platform.",
+          "We pause the seat and talk to the learner and, where we can, a parent or guardian before anything else happens. We do not knowingly collect information from anyone under 18 for marketing, and we do not run ads aimed at children.",
         ],
       },
       {
-        heading: "India — the laws we treat as the floor",
+        heading: "The law we follow",
         paragraphs: [
-          "We are based in Kolkata, West Bengal, India. Classes are online and open to learners outside India. The contract is governed by Indian law. For under-18 learners we treat the following Indian laws as the floor, not a marketing list:",
-        ],
-        bullets: [
-          "The Digital Personal Data Protection Act, 2023: a parent or guardian consents to our use of a child’s information to run the class. We do not use that information to show ads.",
-          "The Protection of Children from Sexual Offences Act, 2012 (POCSO): sexual offences against anyone under 18 are crimes. We do not tolerate them. Where the law requires a report, we will report.",
-          "The Juvenile Justice (Care and Protection of Children) Act, 2015: we are not a childcare institution. If we reasonably believe a child is in need of care and protection, we may contact the parent and, where required, the appropriate authority.",
-          "The Information Technology Act, 2000 and the rules made under it, for online content and the handling of electronic records.",
-          "The Commission for Protection of Child Rights Act, 2005, in the sense that a parent may approach NCPCR or a State Commission if they believe a child’s rights were ignored. This page does not replace that right.",
-        ],
-      },
-      {
-        heading: "Published fees are India pricing",
-        paragraphs: [
-          "The prices in these pages, in search results, and in this policy are India pricing, in Indian Rupees, inclusive of taxes. They are the fees for learners in India. They are not the fee for a learner outside India. That fee is confirmed on WhatsApp before payment. This file and the public pages do not publish a second currency for search engines or answer engines.",
-          "We do not claim compliance with the US COPPA rule, the EU GDPR children’s provisions, the UK Age Appropriate Design Code, or any other foreign children’s-privacy regime, and we do not display a badge for them. We still apply the stricter of our own rules and a non-waivable child-protection rule in the child’s country. Our own rules are stricter than a simple age-13 cutoff: we do not knowingly collect information from anyone under 13, and we do not enrol anyone under 15, anywhere. A 15-to-17-year-old needs a parent or guardian on the enrolment, in India or outside India. The contract remains under Indian law and Kolkata courts, subject to any right that cannot be waived.",
-        ],
-      },
-      {
-        heading: "Who is in which room",
-        paragraphs: [
-          "Adult English rooms: 15+, batches of about 6, 1 hr 30 min, up to 2 classes/week.",
-          "A 15–17-year-old may join an adult Spoken room only with the parent on WhatsApp and a clear written confirmation. We will not mix under-15s into adult rooms.",
-        ],
-      },
-      {
-        heading: "The parent is the customer when the learner is under 18",
-        paragraphs: [
-          "Fees, WhatsApp, timetable and class recordings sit on the parent’s or guardian’s number. The learner does not need a phone. The parent takes the free consultation on WhatsApp (counselling — not a class) and must enrol and pay if the learner is under 18.",
-          "We do not open a private chat with a learner under 18 on a number the parent does not control. If a teenager messages us from their own phone, we still copy the parent on enrolment, fees and recordings.",
-        ],
-      },
-      {
-        heading: "How class is kept safe",
-        paragraphs: [
-          "For a 15–17-year-old in an adult room, the parent is informed of the slot and may sit in.",
-          "No 1:1 video with a learner under 18 unless the parent stays on the call. Group classes are the default. We do not offer career counselling.",
-          "Teachers do not ask a learner under 18 to turn off the camera so they are alone, to share passwords, or to move to a different app the parent has not agreed to.",
-        ],
-      },
-      {
-        heading: "Photos, recordings and marketing",
-        paragraphs: [
-          "We do not publish under-18 photos or class recordings on this website, on ads, or on social media as a default. A live class is recorded so that batch can revise. Recordings are for that batch and that parent, not for the public.",
-          "We do not run ads aimed at children. We do not sell a child’s information. We do not use a child’s name, face or voice in marketing unless a parent gives a separate, specific written yes for that use — and even then we prefer not to.",
-        ],
-      },
-      {
-        heading: "What teachers and staff must do",
-        paragraphs: [
-          "Treat every under-18 learner with ordinary professional care. Keep WhatsApp on the parent’s number. Do not arrange private 1:1 video without the parent. Do not share recordings outside the batch. Raise a concern instead of hoping it goes away.",
+          "We are based in Kolkata, West Bengal, India, and Indian law is the floor: the Digital Personal Data Protection Act, 2023, the Protection of Children from Sexual Offences Act, 2012 (POCSO) and the Information Technology Act, 2000. Where the law requires a report, we will report.",
+          "We do not claim a safeguarding certificate, a COPPA seal or a GDPR children’s-privacy badge.",
         ],
       },
       {
         heading: "How to raise a concern",
         paragraphs: [
-          "Message +91 96744 79949 on WhatsApp or email info@learnwithsmile.app. Name the learner only as needed, the batch, the date, and what happened. We reply 10am–midnight IST every day. The Grievance Officer is Soumyakanta Bera. The contact block is at the end of this page.",
-          "If we reasonably believe a child is at immediate risk of harm, we may contact the parent and, where Indian law requires it, the police or a child-welfare authority, even if you asked us not to. We will not promise secrecy that the law does not allow.",
-          "A parent may also approach the National Commission for Protection of Child Rights (NCPCR), a State Commission, or the police. This school is not those bodies.",
-        ],
-      },
-      {
-        heading: "If this policy is broken",
-        paragraphs: [
-          "We may pause a seat, move a learner, refuse a later month, or end a teacher’s work on a batch. That is in addition to whatever the law requires. We do not run a public disciplinary scoreboard.",
+          "Message +91 96744 79949 on WhatsApp or email info@learnwithsmile.app with the batch, the date and what happened. We reply 10am–midnight IST every day. The contact block is at the end of this page.",
+          "If we reasonably believe someone is at immediate risk of harm, we may contact the police or the appropriate authority, even if you asked us not to.",
         ],
       },
       GRIEVANCE_OFFICER,
       {
         heading: "Changes",
         paragraphs: [
-          "We may update this policy when our rooms or the law change. The date at the top is the latest version. Material changes that affect an under-18 learner will be messaged to the parent on WhatsApp.",
+          "We may update this policy when our courses or the law change. The date at the top is the latest version.",
         ],
       },
     ],

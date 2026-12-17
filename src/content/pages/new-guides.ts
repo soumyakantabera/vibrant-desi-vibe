@@ -503,121 +503,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
     ],
   },
-  "/spoken-english-for-homemakers-india": {
-    path: "/spoken-english-for-homemakers-india",
-    eyebrow: "Homemakers",
-    breadcrumb: "Spoken English for homemakers",
-    h1: "Spoken English for homemakers",
-    h1Accent: "A voice for shops, school, yourself",
-    standfirst:
-      "Afternoon and evening IST batches. 6 months, ₹999/month inclusive of taxes, about 6 learners. Adults 15+. Not a children’s class. Not a certificate mill.",
-    shortAnswer:
-      "Homemakers join the same Spoken English room as everyone else: afternoon and evening IST, around 6 learners, ₹999/month inclusive of taxes. School medium and a career gap are not a wall.",
-    image: IMG.girlReading,
-    alt: "Homemaker practising spoken English at home on a laptop",
-    waMessage:
-      "Hi, I am a homemaker and I want a free consultation for daytime Basic Spoken English.",
-    ctaTitle: "Join an afternoon or evening batch",
-    ctaBody: "Tell us your window. We reply 10am–midnight IST every day. The consultation is free.",
-    faqTitle: "Homemakers: questions",
-    body: [
-      {
-        t: "p",
-        text: "The search is often “spoken English for housewives”. The need is ordinary: a shop, a school meeting, a bank call, a relative who switched to English. You do not need a corporate deck. You need **sentences you will say this week**.",
-      },
-      { t: "h2", text: "What the 6 months is for" },
-      {
-        t: "ul",
-        items: [
-          "Introduce yourself without shrinking.",
-          "Ask for a price, a date, a next step.",
-          "Speak for two minutes on a topic you chose.",
-          "Take a school or society meeting without going silent.",
-        ],
-      },
-      {
-        t: "p",
-        text: "If work meetings and client calls are the next job, that is [Business English](/workplace-english-course-online-india) after this room, not instead of it.",
-      },
-      { t: "h2", text: "Timings that actually fit" },
-      {
-        t: "p",
-        text: "Afternoon batches while the house is quiet, and evening batches. Every class is recorded, so a missed hour is revision, not a lost week. The class is live: the recording is not the class. [Working professionals](/english-for-working-professionals-india) use the evening slot; homemakers usually take morning.",
-      },
-      { t: "h2", text: "School medium, career gap, age" },
-      {
-        t: "p",
-        text: "Hindi-medium, Bengali-medium, a decade at home: none of these is a wall. They are the starting point. We explain in Hindi or Bengali when a concept stalls, then go back to English. Adults 15+. Under-14s need a children’s platform: we will say so.",
-      },
-      { t: "h2", text: "Sentences for this week, not a textbook" },
-      {
-        t: "example",
-        label: "Parent–teacher meeting",
-        lines: [
-          "Good morning, ma'am. I'm Aarav's mother.",
-          "Could you tell me how he is doing in maths?",
-          "What can I practise with him at home?",
-          "Thank you. May I message you if I have a question?",
-        ],
-      },
-      {
-        t: "example",
-        label: "At the doctor's",
-        lines: [
-          "My daughter has had a fever since last night.",
-          "It's about 101 degrees, and she's eating less.",
-          "How many times a day should she take this?",
-          "Should we come back if it doesn't go down?",
-        ],
-      },
-      {
-        t: "example",
-        label: "Bank or customer-care call",
-        lines: [
-          "I'm calling about my account ending 4521.",
-          "₹2,000 was deducted twice on Monday.",
-          "Could you tell me when it will be refunded?",
-          "Can I have a reference number, please?",
-        ],
-      },
-      { t: "h2", text: "Options homemakers usually consider" },
-      {
-        t: "table",
-        head: ["Option", "Good for", "Where it falls short"],
-        rows: [
-          [
-            "Duolingo-style apps",
-            "A daily habit, vocabulary",
-            "Very little real speaking; easy to drop",
-          ],
-          [
-            "YouTube teachers in Hindi or Bengali",
-            "Clear explanations in your language, free",
-            "You listen, but you don't speak back",
-          ],
-          [
-            "Neighbourhood spoken English centre",
-            "Getting out, meeting people",
-            "Fixed timings, travel, often large batches",
-          ],
-          [
-            "1:1 online tutor",
-            "Flexible timing",
-            "Higher cost per hour; quality depends on the tutor",
-          ],
-          [
-            "Learn With Smile Spoken English",
-            "Afternoon or evening live batch of about 6; explanations in Hindi or Bengali when needed",
-            "6 months, ₹999/month; needs a phone or laptop and a quiet hour",
-          ],
-        ],
-      },
-      {
-        t: "cta",
-        course: "/course-consultation",
-      },
-    ],
-  },
+
   "/is-learn-with-smile-genuine": {
     path: "/is-learn-with-smile-genuine",
     eyebrow: "Before you trust us",
@@ -672,7 +558,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           "No school or government certificate.",
           "No job, salary or fluency guarantee.",
           "No IELTS course: IELTS scores come from the test board.",
-          "No classes for children under 15.",
+          "No classes for anyone under 18.",
           "No career counselling.",
         ],
       },

@@ -39,6 +39,7 @@ export function LegalPage({ path }: { path: LegalDoc["path"] }) {
                 day: "numeric",
                 month: "long",
                 year: "numeric",
+                timeZone: "Asia/Kolkata",
               })}
             </time>
           </p>

@@ -8,8 +8,7 @@
  *   - loses its internal links: an article link to it renders as plain text.
  * The pages themselves still open for anyone holding the link.
  *
- * The Hindi, Bengali, medium, beginner and homemaker pages join this list (or
- * close) in step 8. Kept free of Vite-only imports.
+ * Kept free of Vite-only imports.
  */
 export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   "/blog/daily-use-english-sentences-with-hindi",
@@ -35,6 +34,13 @@ export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   "/spoken-english-classes-lucknow",
   "/spoken-english-classes-jaipur",
   "/spoken-english-classes-ahmedabad",
+  // Step 8: closed offers (Hindi- and Bengali-language guides, the medium
+  // page, homemaker batches). Each renders <ClosedPage>; keep them live until
+  // at least March 2027.
+  "/spoken-english-in-hindi",
+  "/spoken-english-in-bengali",
+  "/english-hindi-bengali-medium",
+  "/spoken-english-for-homemakers-india",
 ]);
 
 /** True for a path (with or without a #hash or ?query) that is kept out of search. */

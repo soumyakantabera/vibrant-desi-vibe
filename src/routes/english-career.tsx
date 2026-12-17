@@ -136,7 +136,7 @@ function Page() {
                     tone: "brand",
                     icon: SnapIcons.book,
                     big: "4 programmes",
-                    small: "Adults 15+ · live rooms",
+                    small: "Adults 18+ · live rooms",
                   },
                   {
                     tone: "indigo",

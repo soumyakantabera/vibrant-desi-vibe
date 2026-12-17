@@ -85,8 +85,6 @@ export const ANSWER_PAGES: { label: string; href: string }[] = [
     label: "What happens in one live class?",
     href: "/what-happens-in-a-live-english-class#short-answer",
   },
-  { label: "Spoken English in Hindi (हिंदी)", href: "/spoken-english-in-hindi" },
-  { label: "Spoken English in Bengali (বাংলা)", href: "/spoken-english-in-bengali" },
   {
     label: "Spoken English for beginners, from zero",
     href: "/spoken-english-for-beginners-india#short-answer",

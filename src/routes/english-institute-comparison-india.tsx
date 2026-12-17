@@ -192,7 +192,7 @@ function Page() {
             Who each online institute is actually for
           </h2>
           <p className="mt-3 max-w-3xl text-ink/80">
-            Not a ranking. Public 2026 bands. PlanetSpark is children. We are adults 15+. Confirm on
+            Not a ranking. Public 2026 bands. PlanetSpark is children. We are adults 18+. Confirm on
             their site before you pay.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
