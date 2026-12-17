@@ -176,7 +176,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
   },
   "/spoken-english-for-beginners-india": {
     path: "/spoken-english-for-beginners-india",
-    title: "Spoken English for Beginners | Not From Zero",
+    title: "Understand English but Cannot Speak It? | Fundamentals",
     description:
       "Understand English but cannot speak it? Brush up the basics, then full sentences. 3 live classes a week, about 6 learners, ₹1,499/month. Hindi, Bengali support.",
     shortTitle: "Beginners",
@@ -198,7 +198,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     faqs: [
       {
         q: "Can a complete beginner learn spoken English online in India?",
-        a: "Yes, if the room is small enough that you speak every hour and someone corrects the same error until it goes. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; most learners stay 4–6 months. 30-day fluency is marketing.",
+        a: 'Not with us. Communication Fundamentals is for adults who understand English but cannot speak it yet; if you cannot read simple English, the level check says "not yet" before you pay. For that stage a small room where you speak every hour helps. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; most learners stay 4–6 months. 30-day fluency is marketing.',
       },
       {
         q: "I studied in a Hindi or Bengali school. Can I still join?",
@@ -206,7 +206,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What will I be able to do after 6 months?",
-        a: "Everyday conversation from zero: introduce yourself, shops, a phone call, two minutes on a topic. Workplace meetings are a later room, not this one. Exam bands are a different paper. Results vary with how often you actually speak.",
+        a: "Everyday conversation: introduce yourself, shops, a phone call, two minutes on a topic. Workplace meetings are a later room, not this one. Exam bands are a different paper. Results vary with how often you actually speak.",
       },
       {
         q: "Should I start with an app or a live class?",

@@ -221,11 +221,6 @@ export const CITIES: CityRecord[] = [
           "**Students and freshers:** the 60-second introduction and the HR round. See [campus placement English](/english-for-campus-placements-india).",
         ],
       },
-      { t: "h2", text: "Studied in Marathi medium? Start from zero" },
-      {
-        t: "p",
-        text: "Many Pune learners studied in Marathi medium schools and understand far more English than they can say. [Communication Fundamentals](/course-communication-fundamentals) brushes up the basics, then builds full sentences with a teacher who slows down until each idea lands. The teacher can explain in Hindi when you are stuck; Marathi is not used.",
-      },
     ],
     localFaqs: [
       {

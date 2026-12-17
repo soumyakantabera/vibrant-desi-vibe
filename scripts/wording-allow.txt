@@ -163,3 +163,10 @@ src/routes/spoken-english-for-beginners-india.tsx:ute("/spoken-english-for-begin
 src/routes/spoken-english-for-beginners-india.tsx:ath="/spoken-english-for-beginners-india" />,
 src/routes/spoken-english-for-beginners-india.tsx:ead("/spoken-english-for-beginners-india"),
 src/routes/why-us.tsx: roughly ₹1,300 an hour. Beginners freeze at native speed. 
+# December 2026 audit: the one answer to "do you teach beginners?"
+src/lib/seo.ts:a: `Not complete beginners.
+src/lib/seo.ts:// December 2026 audit: not complete beginners.
+src/lib/noindex.ts:answered "yes" to complete beginners
+src/lib/noindex.ts:"/spoken-english-for-beginners-india",
+src/lib/courses.ts:Not for complete beginners.
+src/lib/courses.ts:a: "Not complete beginners.

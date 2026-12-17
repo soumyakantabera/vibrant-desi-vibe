@@ -13,7 +13,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 verbose=0
-files=(src public/robots.txt)
+files=(src public/robots.txt index.html)
 if [[ "${1:-}" == "-v" ]]; then verbose=1; shift; fi
 if [[ "${1:-}" == "-f" ]]; then shift; files=("$@"); fi
 

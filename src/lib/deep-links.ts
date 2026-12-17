@@ -85,10 +85,6 @@ export const ANSWER_PAGES: { label: string; href: string }[] = [
     label: "What happens in one live class?",
     href: "/what-happens-in-a-live-english-class#short-answer",
   },
-  {
-    label: "Brush up the basics, not from zero",
-    href: "/spoken-english-for-beginners-india#short-answer",
-  },
   { label: "Which class do I need?", href: "/spoken-business-or-interactive-english" },
   { label: "Fees, compared", href: "/english-class-fees-india#our-fees-in-full" },
   {

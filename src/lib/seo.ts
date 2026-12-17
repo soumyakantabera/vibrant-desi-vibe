@@ -173,7 +173,7 @@ const HOME_FAQS: Faq[] = (() => {
     },
     {
       q: "Do you teach beginners?",
-      a: `Yes, in ${F.name}, but not from zero. It starts with a complete brush-up of the basics, so you can join with a little English. If you cannot read simple English yet, the teacher tells you in the consultation, before you pay anything. The other courses start at around B1.`,
+      a: `Not complete beginners. ${F.name} is for adults who understand English but cannot speak it yet. If you cannot read simple English, the level check and the teacher will tell you "not yet" before you pay anything. The other courses start at around B1.`,
     },
     {
       q: "Do you teach outside India?",
@@ -1953,11 +1953,11 @@ const INR_MONTHLY_FEE: Record<string, number> = {
 
 export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "communication-fundamentals": {
-    // The wording plan's "Speak English Without Freezing" assumed learners who
-    // already understand English; Fundamentals now takes A1 with a brush-up.
-    title: "Communication Fundamentals: Spoken English Basics, Live Online",
+    // December 2026 audit: not complete beginners. Fundamentals is for adults
+    // who understand English but cannot speak it yet.
+    title: "Communication Fundamentals: Speak the English You Already Know",
     description:
-      "For adults who know some English and want to speak it: a brush-up of the basics, then speaking in every class. 3 live classes a week, about 6 learners.",
+      "For adults who understand English but cannot speak it yet. Speaking in every class, with a short brush-up where you need it. 3 live classes a week, about 6 learners.",
     ogDescription: "You know some English. Now say it.",
     shortTitle: "Communication Fundamentals",
     keywords: [

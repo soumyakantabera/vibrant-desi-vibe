@@ -8,7 +8,7 @@ export const COURSES: Record<string, CourseData> = {
     tagline:
       "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each, about 6 learners, the same teacher. ₹1,499/month, inclusive of taxes.",
     entry:
-      "Starts with a complete brush-up of the basics, so you can join with a little English. You need to read simple English.",
+      "For adults who understand English but cannot speak it yet. You need to read simple English. Not for complete beginners.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "mic",
@@ -93,7 +93,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "I only know a little English. Can I join?",
-        a: "Yes. Communication Fundamentals starts with a complete brush-up of the basics, so you can join with a little English. It does not start from zero: if you cannot read simple English yet, the teacher will tell you in the consultation, before you pay anything.",
+        a: 'Not complete beginners. Communication Fundamentals is for adults who understand English but cannot speak it yet. If you cannot read simple English, the level check and the teacher will tell you "not yet" before you pay anything.',
       },
       {
         q: "Are the classes daily?",
@@ -113,7 +113,7 @@ export const COURSES: Record<string, CourseData> = {
       },
     ],
     prerequisites:
-      "You can read simple English. The course brushes up the basics from the start. For adults 18+.",
+      "You can read simple English and understand it when you hear it. For adults 18+.",
     support: {
       anchor: "hindi-bengali-support",
       heading: "Hindi and Bengali support",

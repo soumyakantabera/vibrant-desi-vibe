@@ -20,6 +20,7 @@ import {
   bandFor,
   levelMessage,
   roomFor,
+  NOT_YET_GUIDE,
   type LevelBandId,
   type LevelDeadline,
   type LevelGoal,
@@ -493,6 +494,8 @@ function Result({ s }: { s: TestState }) {
   const band = bandFor(s.score);
   const look = BAND_LOOK[band.id];
   const room = roomFor(s.score, goal, deadline);
+  const notYet = room === null;
+  const canBook = !notYet && fixed;
   const t = tone(look.tone);
   const idx = LEVEL_BANDS.findIndex((b) => b.id === band.id);
   const answers = { score: s.score, goal, deadline, fixed };
@@ -575,7 +578,7 @@ function Result({ s }: { s: TestState }) {
 
       <div className={`mt-4 rounded-2xl p-4 ${t.soft}`}>
         <p className={`text-xs font-display font-extrabold uppercase tracking-[0.14em] ${t.text}`}>
-          Start with
+          {notYet ? "Read first" : "Start with"}
         </p>
         <p className="mt-1 flex items-center gap-2 font-display font-extrabold text-ink">
           <span
@@ -585,30 +588,32 @@ function Result({ s }: { s: TestState }) {
             <Icon name="school" size={17} />
           </span>
           <Link
-            to={room.path}
+            to={room ? room.path : NOT_YET_GUIDE.path}
             className="inline-flex min-h-[44px] items-center underline decoration-2 underline-offset-4"
           >
-            {room.title}
+            {room ? room.title : NOT_YET_GUIDE.title}
           </Link>
         </p>
-        <p className="mt-2 text-sm font-display font-bold text-ink">{room.fee}</p>
+        {room && <p className="mt-2 text-sm font-display font-bold text-ink">{room.fee}</p>}
       </div>
 
       <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-        <a
-          href={consult}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary btn-lg justify-center"
-          data-cta-goal="level_test_consultation"
-        >
-          <Icon name="compass" size={18} /> <span>{DEMO_CTA}</span>
-        </a>
+        {canBook && (
+          <a
+            href={consult}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-lg justify-center"
+            data-cta-goal="level_test_consultation"
+          >
+            <Icon name="compass" size={18} /> <span>{DEMO_CTA}</span>
+          </a>
+        )}
         <a
           href={voice}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-outline btn-lg justify-center"
+          className={`btn btn-lg justify-center ${canBook ? "btn-outline" : "btn-primary"}`}
           data-cta-goal="level_test_voice_note"
         >
           <Icon name="mic" size={18} /> <span>Send a voice note</span>

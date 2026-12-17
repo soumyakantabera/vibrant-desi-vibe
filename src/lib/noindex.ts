@@ -15,6 +15,8 @@ export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   "/blog/daily-english-speaking-practice-routine",
   "/blog/band-7-writing-4-paragraph-template",
   "/ielts-coaching-fees-india",
+  // December 2026 audit: it answered "yes" to complete beginners.
+  "/spoken-english-for-beginners-india",
   // Step 7: state pages and the four wave-2 cities. One office (Kolkata) and
   // live online classes make these near-duplicates of each other; the seven
   // wave-1 cities (Kolkata, Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune,
