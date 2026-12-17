@@ -210,7 +210,7 @@ function WhoFor() {
           {NOT_FOR.map((n) => (
             <li
               key={n}
-              className="inline-flex items-center gap-1.5 rounded-full border border-coral/35 bg-white px-3 py-1.5 text-[13px] font-bold text-[#A2402C]"
+              className="inline-flex items-center gap-1.5 label-shape border border-coral/35 bg-white px-3 py-1.5 text-[13px] font-bold text-[#A2402C]"
             >
               <Icon name="ban" size={14} /> {n}
             </li>

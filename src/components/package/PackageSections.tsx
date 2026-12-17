@@ -126,7 +126,7 @@ export function Chip({
 export function Eyebrow({ children, tone = "green" }: { children: ReactNode; tone?: Tone }) {
   return (
     <span
-      className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] ${T[tone].soft} ${T[tone].text}`}
+      className={`inline-flex w-fit items-center gap-2 label-shape px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] ${T[tone].soft} ${T[tone].text}`}
     >
       {children}
     </span>
@@ -233,7 +233,7 @@ export function PackageStrip({ bare = false }: { bare?: boolean }) {
         <div className="mb-2 hidden grid-cols-5 gap-3 lg:grid" aria-hidden="true">
           <div className="col-span-3 col-start-2 flex items-center gap-3">
             <span className="h-3 flex-1 rounded-tl-xl border-l-2 border-t-2 border-bolo-teal/50" />
-            <span className="inline-flex items-center gap-2 rounded-full bg-bolo-mint px-3 py-1 text-sm font-extrabold text-bolo-teal">
+            <span className="inline-flex items-center gap-2 label-shape bg-bolo-mint px-3 py-1 text-sm font-extrabold text-bolo-teal">
               <BoloAppIcon size={20} /> All in the Bolo app
             </span>
             <span className="h-3 flex-1 rounded-tr-xl border-r-2 border-t-2 border-bolo-teal/50" />
@@ -864,7 +864,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
                 <div className={`relative h-40 overflow-hidden ${T[tone].deep}`}>
                   <VideoArt title={v.title} accent={TONE_HEX[tone]} />
                   <span
-                    className={`absolute left-4 top-4 rounded-full bg-white px-2.5 py-1 text-xs font-bold ${T[tone].text}`}
+                    className={`absolute left-4 top-4 label-shape bg-white px-2.5 py-1 text-xs font-bold ${T[tone].text}`}
                   >
                     {v.cat}
                   </span>
@@ -881,7 +881,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
                     {v.tags.map((g) => (
                       <li
                         key={g}
-                        className="rounded-full bg-paper px-2.5 py-1 text-xs font-semibold text-ink/75"
+                        className="label-shape bg-paper px-2.5 py-1 text-xs font-semibold text-ink/75"
                       >
                         {g}
                       </li>
@@ -1180,7 +1180,7 @@ export function PricingGrid() {
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white shadow-[0_10px_24px_-12px_rgba(0,0,0,.55)]">
                     <Icon name={copy.icon} size={26} className={T[copy.tone].text} />
                   </span>
-                  <span className="rounded-full bg-white/95 px-3 py-1 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
+                  <span className="label-shape bg-white/95 px-3 py-1 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
                     {copy.tag}
                   </span>
                 </div>

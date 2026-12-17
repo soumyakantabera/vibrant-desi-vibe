@@ -14,7 +14,7 @@ export function LevelBar({ min, className = "" }: { min: Band; className?: strin
       {/* Phones: one row, so the consultation button stays on the first screen (A/B, Dec 2026).
           The hero's "Check level" button sits under it. */}
       <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-sm md:hidden ${className}`}>
-        <span className="inline-flex min-h-[32px] items-center rounded-full tint-saffron px-3 font-display font-extrabold">
+        <span className="inline-flex min-h-[32px] items-center label-shape tint-saffron px-3 font-display font-extrabold">
           {`Starts at ${min}`}
         </span>
         <span className="font-semibold text-white/85">Not a beginner course</span>
@@ -43,7 +43,7 @@ function LevelBands({ min, at, className }: { min: Band; at: number; className: 
           return (
             <li
               key={b}
-              className={`relative flex h-9 items-center justify-center rounded-lg font-display text-sm font-extrabold ${
+              className={`relative flex h-9 items-center justify-center label-shape font-display text-sm font-extrabold ${
                 below
                   ? "bg-white/8 text-white/40 line-through decoration-white/40"
                   : start

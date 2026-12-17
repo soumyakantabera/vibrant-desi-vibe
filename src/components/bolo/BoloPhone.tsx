@@ -124,7 +124,7 @@ export function BoloPhone({
             </span>
           </span>
           <span
-            className="flex items-center gap-1.5 rounded-full bg-bolo-mint px-2.5 py-1 text-sm font-extrabold text-bolo-teal"
+            className="flex items-center gap-1.5 label-shape bg-bolo-mint px-2.5 py-1 text-sm font-extrabold text-bolo-teal"
             aria-label={`${sets} practice sets this week`}
           >
             <SetTick size={16} />
@@ -359,7 +359,7 @@ function PracticeHome({
             </span>
             {sets} sets this week
           </span>
-          <span className="whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10.5px] font-bold text-bolo-teal">
+          <span className="whitespace-nowrap label-shape bg-white px-2 py-0.5 text-[10.5px] font-bold text-bolo-teal">
             Review: Fri
           </span>
         </div>
@@ -576,7 +576,7 @@ function WatchScreen() {
             aria-hidden="true"
             className="absolute -bottom-10 right-4 h-24 w-24 rounded-full bg-white/10"
           />
-          <span className="absolute left-3 top-3 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-bolo-teal">
+          <span className="absolute left-3 top-3 label-shape bg-white px-2 py-0.5 text-[10px] font-extrabold text-bolo-teal">
             Continue watching
           </span>
           <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-bolo-teal shadow-[0_8px_18px_-8px_rgba(0,0,0,.5)]">
@@ -633,7 +633,7 @@ function ReviewScreen() {
           <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#4E3470]">
             From your teacher · this week
           </span>
-          <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-extrabold text-white">
+          <span className="label-shape bg-brand px-2 py-0.5 text-[10px] font-extrabold text-white">
             Reviewed
           </span>
         </div>

@@ -97,7 +97,7 @@ function Page() {
                 return (
                   <span
                     key={slug}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 border border-cream/20 px-2.5 py-1 text-white"
+                    className="inline-flex items-center gap-1.5 label-shape bg-cream/10 border border-cream/20 px-2.5 py-1 text-white"
                   >
                     {c.title} · {c.price}
                   </span>
@@ -105,7 +105,7 @@ function Page() {
               })}
               <Link
                 to="/course-gdpi-preparation"
-                className="gold-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1"
+                className="gold-chip inline-flex items-center gap-1.5 label-shape px-2.5 py-1"
               >
                 ★ GDPI Preparation · ₹4,999 for 4 weeks
               </Link>

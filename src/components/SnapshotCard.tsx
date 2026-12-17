@@ -69,7 +69,7 @@ export function SnapshotCard({
           <div className="flex items-center justify-between gap-2 min-[380px]:gap-3">
             {badge && (
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full ${badge.length <= 24 ? "shrink-0 whitespace-nowrap" : "min-w-0"} bg-brand-soft px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-brand-deep min-[380px]:gap-2 min-[380px]:px-3 min-[380px]:text-[11px] min-[380px]:tracking-wider sm:tracking-widest`}
+                className={`inline-flex items-center gap-1.5 label-shape ${badge.length <= 24 ? "shrink-0 whitespace-nowrap" : "min-w-0"} bg-brand-soft px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-brand-deep min-[380px]:gap-2 min-[380px]:px-3 min-[380px]:text-[11px] min-[380px]:tracking-wider sm:tracking-widest`}
               >
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-wa opacity-70" />
@@ -80,7 +80,7 @@ export function SnapshotCard({
             )}
             {sticker && (
               <span
-                className="snap-pop inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-sunshine px-2.5 py-1.5 text-sm font-extrabold text-ink shadow-[0_10px_22px_-12px_rgba(242,164,15,.9)] min-[380px]:px-3"
+                className="snap-pop inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap label-shape bg-sunshine px-2.5 py-1.5 text-sm font-extrabold text-ink shadow-[0_10px_22px_-12px_rgba(242,164,15,.9)] min-[380px]:px-3"
                 style={delay(500)}
               >
                 {sticker.top}

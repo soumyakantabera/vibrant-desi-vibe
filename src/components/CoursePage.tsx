@@ -218,7 +218,7 @@ function NativeBlock({ native }: { native: NativeSection }) {
     >
       <div className="container-x grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
         <div>
-          <span className="inline-flex items-center rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-bolo-teal">
+          <span className="inline-flex items-center label-shape bg-white px-3 py-1.5 text-xs font-extrabold text-bolo-teal">
             {native.label}
           </span>
           <h2 id="native-heading" className="mt-3 font-bold text-ink section-title">

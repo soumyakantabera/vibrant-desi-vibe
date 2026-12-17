@@ -166,7 +166,7 @@ export function BoloHero() {
       />
       <div className="container-x relative grid items-center gap-10 pt-8 pb-12 md:py-20 lg:grid-cols-[1.1fr_auto] lg:gap-14">
         <div ref={ref} data-motion={motion ? "on" : "off"} className="hero-bob">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-bolo-teal shadow-[0_6px_18px_-12px_rgba(10,124,115,.6)]">
+          <p className="inline-flex items-center gap-2 label-shape bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-bolo-teal shadow-[0_6px_18px_-12px_rgba(10,124,115,.6)]">
             <BoloAppIcon size={20} /> The Learn With Smile practice app
           </p>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] text-ink md:text-6xl">
@@ -187,7 +187,7 @@ export function BoloHero() {
             ].map((p) => (
               <li
                 key={p}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE6E0] bg-white px-3 py-1.5 text-sm font-bold text-ink"
+                className="inline-flex items-center gap-1.5 label-shape border border-[#BFE6E0] bg-white px-3 py-1.5 text-sm font-bold text-ink"
               >
                 <Icon name="check" size={16} className="text-bolo-teal" />
                 {p}
@@ -584,7 +584,7 @@ export function BoloCourseCard({ slug }: { slug: FeeSlug }) {
           {BOLO_TABS.map((t) => (
             <li
               key={t.key}
-              className={`inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 ${T[TAB_TONE[t.key]].text}`}
+              className={`inline-flex items-center gap-1.5 label-shape bg-white px-3 py-1 ${T[TAB_TONE[t.key]].text}`}
             >
               <Icon name={t.icon} size={15} /> {t.label}
             </li>

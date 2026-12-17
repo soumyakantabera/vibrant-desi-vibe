@@ -25,7 +25,7 @@ const DEEP: Record<Deep, { bg: string; text: string; hex: string }> = {
 function Eyebrow({ children, tone }: { children: ReactNode; tone: Deep }) {
   return (
     <span
-      className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white ${DEEP[tone].bg}`}
+      className={`inline-flex w-fit items-center gap-2 label-shape px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white ${DEEP[tone].bg}`}
     >
       {children}
     </span>

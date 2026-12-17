@@ -64,12 +64,12 @@ export function FactBlocks({
         {items.map((f) => (
           <li
             key={f.top}
-            className={`flex min-w-0 flex-col gap-1.5 rounded-2xl border p-2.5 sm:flex-row sm:items-center sm:gap-2.5 sm:p-3 ${
+            className={`flex min-w-0 flex-col gap-1.5 shape-tile border p-2.5 sm:flex-row sm:items-center sm:gap-2.5 sm:p-3 ${
               dark ? `border-transparent ${DARK[f.tone]}` : LIGHT[f.tone]
             }`}
           >
             <span
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${
+              className={`grid h-8 w-8 shrink-0 place-items-center label-shape ${
                 dark ? DARK_ICON[f.tone] : LIGHT_ICON[f.tone]
               }`}
               aria-hidden="true"
