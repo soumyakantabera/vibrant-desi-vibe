@@ -538,7 +538,7 @@ function QuizScreen({
 
 /* ---------------------------------------------------------------- watch */
 
-const VIDEO_TONES = ["bg-bolo-teal", "bg-[#2F5BEA]", "bg-[#7A5AF0]", "bg-[#B35F00]"];
+const VIDEO_TONES = ["bg-bolo-teal", "bg-[#2F5BEA]", "bg-[#7A5AF0]", "bg-tile-saffron"];
 
 function WatchScreen() {
   const L = useContext(LevelCtx);

@@ -44,7 +44,7 @@ const STACK: {
     body: "Grammar, words, reading, speaking: whenever you want",
   },
   {
-    tone: "bg-[#B35F00]",
+    tone: "bg-tile-saffron",
     icon: "play",
     title: "Video lessons",
     body: "Tips to start speaking, grammar, fluency",

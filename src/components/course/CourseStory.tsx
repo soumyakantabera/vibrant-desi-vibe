@@ -168,7 +168,7 @@ export function CourseInClass({ slug, children }: { slug: CourseSlug; children?:
   const s = COURSE_STORY[slug];
   const c = LINEUP[slug];
   const clip = PROOF_MEDIA.classClip;
-  const tones = ["bg-brand", "bg-indigo-pop", "bg-[#B35F00]"];
+  const tones = ["bg-brand", "bg-indigo-pop", "bg-tile-saffron"];
   return (
     <section className="section" id="in-class" aria-labelledby="in-class-title">
       <div className="container-x">

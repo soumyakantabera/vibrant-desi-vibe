@@ -19,7 +19,7 @@ const TILES: Tile[] = [
   { name: "Priya", initials: "P", hue: "#7A5AF0" },
   { name: "Rahul", initials: "R", hue: "#2F5BEA" },
   { name: "Sneha", initials: "S", hue: "#CC3A55" },
-  { name: "Aman", initials: "A", hue: "#B35F00" },
+  { name: "Aman", initials: "A", hue: "#C84B00" },
   { name: "Kavita", initials: "K", hue: "#04815B" },
 ];
 

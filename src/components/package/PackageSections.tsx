@@ -769,7 +769,7 @@ const CAT_TONE: Tone[] = ["amber", "blue", "teal", "plum", "green", "terra"];
 const TONE_HEX: Record<Tone, string> = {
   green: "#04815b",
   blue: "#2f5bea",
-  amber: "#b35f00",
+  amber: "#c84b00",
   plum: "#7a5af0",
   teal: "#0b7f73",
   terra: "#cc3a55",

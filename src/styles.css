@@ -311,10 +311,11 @@
   --teal: #0b7f73;
   --teal-soft: #e3f4f1;
 
-  /* Solid tiles: darker, vibrant shades. White text passes AA on all six. */
+  /* Solid tiles: darker, vibrant shades. White text passes AA on all six.
+     Saffron is a clear orange (#c84b00, 4.7:1), not the old burnt #b35f00. */
   --tile-green: #04815b;
   --tile-blue: #2f5bea;
-  --tile-saffron: #b35f00;
+  --tile-saffron: #c84b00;
   --tile-violet: #7a5af0;
   --tile-teal: #0b7f73;
   --tile-red: #cc3a55;
