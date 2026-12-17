@@ -79,11 +79,11 @@ export const NEEDS: Record<NeedKey, Need> = {
   it: {
     key: "it",
     path: "/english-for-software-engineers-india",
-    label: "Software / IT and GCC jobs",
-    title: "English for Software Engineers | Interviews & Standups",
+    label: "IT professionals, software engineers and GCC jobs",
+    title: "English for IT Professionals and Software Engineers",
     description:
       "IT and GCC hiring tests your English in the communication round and when you explain your project. Practise standups, demos and HR answers live, 6 per batch.",
-    h1: "English for software engineers and IT freshers",
+    h1: "English for IT professionals and software engineers",
     eyebrow: "Jobs · software / IT / GCC",
     standfirst:
       "IT services and global capability centres check English early: in a communication round and in how you explain your own project. Then you use it every day in standups.",

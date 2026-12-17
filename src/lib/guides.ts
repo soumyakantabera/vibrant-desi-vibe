@@ -363,14 +363,6 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
     group: "work",
   },
   {
-    to: "/english-for-it-professionals-india",
-    title: "English for IT professionals",
-    sub: "Standups, tickets, client calls. Same IST batches. Intermediate ₹1,999/mo.",
-    icon: "computer",
-    color: "brand",
-    group: "work",
-  },
-  {
     to: "/english-for-client-calls-india",
     title: "Client-call English",
     sub: "Names, numbers, next step — clarity, not a fake accent.",

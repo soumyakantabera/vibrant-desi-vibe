@@ -27,6 +27,9 @@ export const REDIRECTS: Record<string, string> = {
   // WhatsApp message, so lead quality from these addresses can be checked for
   // a month (if they still bring mostly beginners, noindex them instead).
   // Current Basic learners finish their batches as promised.
+  // December 2026 audit: the IT professionals and software engineers pages
+  // shared over half their wording; they are one page now.
+  "/english-for-it-professionals-india": "/english-for-software-engineers-india",
   "/course-spoken-english": "/course-communication-fundamentals?via=basic",
   "/course-spoken-english-hindi":
     "/course-communication-fundamentals?via=hindi#hindi-bengali-support",

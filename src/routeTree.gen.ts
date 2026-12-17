@@ -62,7 +62,6 @@ import { Route as EnglishHindiBengaliMediumRouteImport } from './routes/english-
 import { Route as EnglishForWorkingProfessionalsIndiaRouteImport } from './routes/english-for-working-professionals-india'
 import { Route as EnglishForSoftwareEngineersIndiaRouteImport } from './routes/english-for-software-engineers-india'
 import { Route as EnglishForPresentationsIndiaRouteImport } from './routes/english-for-presentations-india'
-import { Route as EnglishForItProfessionalsIndiaRouteImport } from './routes/english-for-it-professionals-india'
 import { Route as EnglishForGovernmentJobInterviewRouteImport } from './routes/english-for-government-job-interview'
 import { Route as EnglishForDataAnalystsIndiaRouteImport } from './routes/english-for-data-analysts-india'
 import { Route as EnglishForClientCallsIndiaRouteImport } from './routes/english-for-client-calls-india'
@@ -397,12 +396,6 @@ const EnglishForPresentationsIndiaRoute =
     path: '/english-for-presentations-india',
     getParentRoute: () => rootRouteImport,
   } as any)
-const EnglishForItProfessionalsIndiaRoute =
-  EnglishForItProfessionalsIndiaRouteImport.update({
-    id: '/english-for-it-professionals-india',
-    path: '/english-for-it-professionals-india',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const EnglishForGovernmentJobInterviewRoute =
   EnglishForGovernmentJobInterviewRouteImport.update({
     id: '/english-for-government-job-interview',
@@ -575,7 +568,6 @@ export interface FileRoutesByFullPath {
   '/english-for-client-calls-india': typeof EnglishForClientCallsIndiaRoute
   '/english-for-data-analysts-india': typeof EnglishForDataAnalystsIndiaRoute
   '/english-for-government-job-interview': typeof EnglishForGovernmentJobInterviewRoute
-  '/english-for-it-professionals-india': typeof EnglishForItProfessionalsIndiaRoute
   '/english-for-presentations-india': typeof EnglishForPresentationsIndiaRoute
   '/english-for-software-engineers-india': typeof EnglishForSoftwareEngineersIndiaRoute
   '/english-for-working-professionals-india': typeof EnglishForWorkingProfessionalsIndiaRoute
@@ -658,7 +650,6 @@ export interface FileRoutesByTo {
   '/english-for-client-calls-india': typeof EnglishForClientCallsIndiaRoute
   '/english-for-data-analysts-india': typeof EnglishForDataAnalystsIndiaRoute
   '/english-for-government-job-interview': typeof EnglishForGovernmentJobInterviewRoute
-  '/english-for-it-professionals-india': typeof EnglishForItProfessionalsIndiaRoute
   '/english-for-presentations-india': typeof EnglishForPresentationsIndiaRoute
   '/english-for-software-engineers-india': typeof EnglishForSoftwareEngineersIndiaRoute
   '/english-for-working-professionals-india': typeof EnglishForWorkingProfessionalsIndiaRoute
@@ -742,7 +733,6 @@ export interface FileRoutesById {
   '/english-for-client-calls-india': typeof EnglishForClientCallsIndiaRoute
   '/english-for-data-analysts-india': typeof EnglishForDataAnalystsIndiaRoute
   '/english-for-government-job-interview': typeof EnglishForGovernmentJobInterviewRoute
-  '/english-for-it-professionals-india': typeof EnglishForItProfessionalsIndiaRoute
   '/english-for-presentations-india': typeof EnglishForPresentationsIndiaRoute
   '/english-for-software-engineers-india': typeof EnglishForSoftwareEngineersIndiaRoute
   '/english-for-working-professionals-india': typeof EnglishForWorkingProfessionalsIndiaRoute
@@ -827,7 +817,6 @@ export interface FileRouteTypes {
     | '/english-for-client-calls-india'
     | '/english-for-data-analysts-india'
     | '/english-for-government-job-interview'
-    | '/english-for-it-professionals-india'
     | '/english-for-presentations-india'
     | '/english-for-software-engineers-india'
     | '/english-for-working-professionals-india'
@@ -910,7 +899,6 @@ export interface FileRouteTypes {
     | '/english-for-client-calls-india'
     | '/english-for-data-analysts-india'
     | '/english-for-government-job-interview'
-    | '/english-for-it-professionals-india'
     | '/english-for-presentations-india'
     | '/english-for-software-engineers-india'
     | '/english-for-working-professionals-india'
@@ -993,7 +981,6 @@ export interface FileRouteTypes {
     | '/english-for-client-calls-india'
     | '/english-for-data-analysts-india'
     | '/english-for-government-job-interview'
-    | '/english-for-it-professionals-india'
     | '/english-for-presentations-india'
     | '/english-for-software-engineers-india'
     | '/english-for-working-professionals-india'
@@ -1077,7 +1064,6 @@ export interface RootRouteChildren {
   EnglishForClientCallsIndiaRoute: typeof EnglishForClientCallsIndiaRoute
   EnglishForDataAnalystsIndiaRoute: typeof EnglishForDataAnalystsIndiaRoute
   EnglishForGovernmentJobInterviewRoute: typeof EnglishForGovernmentJobInterviewRoute
-  EnglishForItProfessionalsIndiaRoute: typeof EnglishForItProfessionalsIndiaRoute
   EnglishForPresentationsIndiaRoute: typeof EnglishForPresentationsIndiaRoute
   EnglishForSoftwareEngineersIndiaRoute: typeof EnglishForSoftwareEngineersIndiaRoute
   EnglishForWorkingProfessionalsIndiaRoute: typeof EnglishForWorkingProfessionalsIndiaRoute
@@ -1508,13 +1494,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnglishForPresentationsIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/english-for-it-professionals-india': {
-      id: '/english-for-it-professionals-india'
-      path: '/english-for-it-professionals-india'
-      fullPath: '/english-for-it-professionals-india'
-      preLoaderRoute: typeof EnglishForItProfessionalsIndiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/english-for-government-job-interview': {
       id: '/english-for-government-job-interview'
       path: '/english-for-government-job-interview'
@@ -1734,7 +1713,6 @@ const rootRouteChildren: RootRouteChildren = {
   EnglishForClientCallsIndiaRoute: EnglishForClientCallsIndiaRoute,
   EnglishForDataAnalystsIndiaRoute: EnglishForDataAnalystsIndiaRoute,
   EnglishForGovernmentJobInterviewRoute: EnglishForGovernmentJobInterviewRoute,
-  EnglishForItProfessionalsIndiaRoute: EnglishForItProfessionalsIndiaRoute,
   EnglishForPresentationsIndiaRoute: EnglishForPresentationsIndiaRoute,
   EnglishForSoftwareEngineersIndiaRoute: EnglishForSoftwareEngineersIndiaRoute,
   EnglishForWorkingProfessionalsIndiaRoute:

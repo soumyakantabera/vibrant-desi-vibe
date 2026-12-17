@@ -21,6 +21,12 @@ export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   // live online classes make these near-duplicates of each other; the seven
   // wave-1 cities (Kolkata, Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune,
   // Chennai) stay in search.
+  // December 2026 audit: Hyderabad, Chennai and Bengaluru shared about 70% of
+  // their wording with Pune and Mumbai. Out of search until each has its own
+  // local material; Delhi NCR, Mumbai, Pune and Kolkata stay.
+  "/spoken-english-classes-hyderabad",
+  "/spoken-english-classes-chennai",
+  "/spoken-english-classes-bengaluru",
   "/spoken-english-classes-maharashtra",
   "/spoken-english-classes-uttar-pradesh",
   "/spoken-english-classes-bihar",

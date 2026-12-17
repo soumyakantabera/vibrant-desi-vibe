@@ -216,7 +216,7 @@ export const CITIES: CityRecord[] = [
       {
         t: "ul",
         items: [
-          "**IT services:** status updates, client calls with US or European teams, and the appraisal conversation. See [English for IT professionals](/english-for-it-professionals-india).",
+          "**IT services:** status updates, client calls with US or European teams, and the appraisal conversation. See [English for IT professionals](/english-for-software-engineers-india).",
           "**Automotive and manufacturing:** explain a delay, a defect or a shift handover clearly to a manager or an auditor. Short sentences, the right numbers.",
           "**Students and freshers:** the 60-second introduction and the HR round. See [campus placement English](/english-for-campus-placements-india).",
         ],
@@ -557,7 +557,7 @@ export function cityFaqs(city: CityRecord): Faq[] {
   return [
     {
       q: `Where in ${city.name} are your spoken English classes held?`,
-      a: `Our office is in Kolkata; all classes are live online. Learners join from ${city.neighborhoods}, with afternoon, evening and night batches on IST.`,
+      a: `Our office is in Kolkata; all classes are live online. Learners join from anywhere in ${city.name}, with afternoon, evening and night batches on IST.`,
     },
     {
       q: `How much do spoken English classes cost in ${city.name}?`,

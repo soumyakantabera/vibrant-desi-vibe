@@ -648,38 +648,6 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
     ],
   },
-  "/english-for-it-professionals-india": {
-    path: "/english-for-it-professionals-india",
-    title: "Spoken English for IT Professionals India",
-    description:
-      "Standups, tickets, client calls for Indian IT. Interactive Speaking ₹1,599/mo or Fundamentals ₹1,499/mo, around 6 learners, inclusive of taxes. Live IST.",
-    shortTitle: "IT professionals",
-    keywords: [
-      "english for it professionals india",
-      "spoken english for software engineers",
-      "standup english for developers",
-    ],
-    ogImage: "/og/business-english.jpg",
-    priority: 0.8,
-    changefreq: "monthly",
-    dateModified: "2026-12-17",
-    breadcrumb: [
-      { name: "Guides", path: "/guides" },
-      { name: "IT professionals", path: "/english-for-it-professionals-india" },
-    ],
-    summary:
-      "IT and GCC English: standups, tickets, client calls. Spoken first if you cannot chat; Workplace if the meeting is the freeze. No promotion guarantee.",
-    faqs: [
-      {
-        q: "Which English course is best for IT professionals in India?",
-        a: "If full sentences are still the gap, Communication Fundamentals (₹1,499/month, 3 classes a week). If chat is fine and standups, tickets or clients go silent, Interactive Speaking (₹1,599/month, usually 3–6 months). Both live, about 6 learners, inclusive of taxes. We do not guarantee a promotion.",
-      },
-      {
-        q: "Is Toastmasters or a course better for IT professionals?",
-        a: "They do different jobs. Toastmasters is good for prepared speaking (presentations and confidence in front of a group) with feedback from fellow members. A Business English course drills unprepared work English (standups, client calls, clarifying and pushing back) with a teacher correcting the same errors every week. Many people do both. If calls and standups are the problem, start with the course.",
-      },
-    ],
-  },
 };
 
 function cityAliases(city: (typeof CITIES)[number]): string[] {
