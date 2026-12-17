@@ -8,7 +8,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { SmartImage } from "@/components/SmartImage";
 import { ConsultCta } from "@/components/ConsultCta";
 import { RATING } from "@/lib/rating";
-import { TEACHER_PROMISE } from "@/lib/whatsapp";
+import { TeacherPromise } from "@/components/TeacherPromise";
 import { CourseFitCheck } from "@/components/CourseFitCheck";
 import { Icon } from "@/components/Icon";
 import { articleToc, type ArticleBody as ArticleBlocks } from "@/content/blog/blocks";
@@ -133,7 +133,7 @@ export function GuidePage({
                 >
                   ★ {RATING.value} · {RATING.count} {RATING.source} reviews
                 </a>{" "}
-                · {TEACHER_PROMISE}
+                · <TeacherPromise />
               </p>
             </div>
           )}

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { CHAT_CTA, TEACHER_PROMISE } from "@/lib/whatsapp";
 import { Icon } from "@/components/Icon";
+import { TeacherPromise } from "@/components/TeacherPromise";
 import type { Faq } from "@/lib/seo";
 import { faqAnchor } from "@/lib/anchors";
 import { usePhone } from "@/hooks/use-phone";
@@ -83,13 +84,15 @@ export function FaqSection({
         </div>
         {callout ? (
           <div
-            className="mx-auto mt-10 max-w-2xl rounded-2xl border-2 border-sunshine/50 bg-amber-soft p-5 md:p-6"
+            className="mx-auto mt-10 max-w-2xl rounded-2xl bg-amber-soft p-5 md:p-6"
             data-cta-location="faq"
           >
             <p className="font-display font-extrabold leading-snug text-ink">
               Still have a question?
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-ink/80">{promise}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink/80">
+              {promise === TEACHER_PROMISE ? <TeacherPromise /> : promise}
+            </p>
             <WaButton message={waMessage} variant="wa" size="lg" className="btn-chunky mt-4 w-full">
               {CHAT_CTA}
             </WaButton>
@@ -101,7 +104,9 @@ export function FaqSection({
                 {CHAT_CTA}
               </WaButton>
             )}
-            <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">{promise}</p>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">
+              {promise === TEACHER_PROMISE ? <TeacherPromise /> : promise}
+            </p>
           </div>
         )}
       </div>

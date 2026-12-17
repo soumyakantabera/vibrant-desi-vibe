@@ -31,7 +31,7 @@ import { BOLO, BOLO_FAQ } from "@/lib/bolo";
 import { ALL_IN_ONE } from "@/lib/positioning";
 import { FAIR_BILLING } from "@/lib/fair-fees";
 import { LEVELS, levelForCourse } from "@/lib/bolo-levels";
-import { previewDescription, previewTitle } from "@/lib/preview-text";
+import { previewDescription, previewShort, previewTitle } from "@/lib/preview-text";
 import { EXTRA_PAGES } from "@/lib/guide-pages";
 import { joinKindForPage, withJoinFaq } from "@/lib/join-faq";
 import { isNoindex } from "@/lib/noindex";
@@ -2597,9 +2597,11 @@ export function buildHead(opts: {
   // Link previews name no fee: a preview can't tell where the link was pasted
   // (src/lib/preview-text.ts). Search keeps the rupee title and description.
   const ogTitle = previewTitle(opts.title);
-  const ogDescription = previewDescription(
-    opts.ogDescription ?? opts.description,
-    "Live online spoken English classes in small batches of about 6, with the same teacher.",
+  const ogDescription = previewShort(
+    previewDescription(
+      opts.ogDescription ?? opts.description,
+      "Live online spoken English classes in small batches of about 6, with the same teacher.",
+    ),
   );
 
   return {

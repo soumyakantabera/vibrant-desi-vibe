@@ -14,6 +14,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     title: "Spoken English Level Check: A Teacher Reviews Your Speaking",
     description:
       "A 1-minute self-check, then a live consultation or a 2-minute voice note reviewed by a teacher within 24 hours. Get your level and the course that fits.",
+    ogDescription: "Check your spoken English level in 1 minute, no sign-up.",
     shortTitle: "Spoken English level check",
     keywords: [
       "english speaking test",
@@ -654,6 +655,8 @@ function cityPage(city: (typeof CITIES)[number]): PageSeo {
     path: city.path,
     title: city.title,
     description: city.description,
+    // Link preview (under 80 characters): the person, the city, live online.
+    ogDescription: `Live online classes for students and working adults in ${city.name}.`,
     shortTitle: city.name,
     keywords: [
       `spoken english classes ${name}`,

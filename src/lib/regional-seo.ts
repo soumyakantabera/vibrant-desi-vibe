@@ -67,6 +67,7 @@ function stateSeo(st: StateInfo): PageSeo {
     path: st.path,
     title: st.title,
     description: st.description,
+    ogDescription: `Live online classes for students and working adults in ${st.name}.`,
     shortTitle: `Spoken English in ${st.name}`,
     keywords: [
       ...st.keywords,

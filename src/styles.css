@@ -1011,7 +1011,8 @@ section > .container-x {
     background: #fff;
     border-radius: 1.1rem;
     padding: 1.1rem;
-    border: 1px solid #d4ded7;
+    /* No borders (December 2026 design rule): the shadow separates the card. */
+    border: 0;
     box-shadow:
       0 2px 4px rgba(14, 36, 22, 0.05),
       0 14px 34px -22px rgba(8, 70, 51, 0.35);

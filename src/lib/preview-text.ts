@@ -57,8 +57,35 @@ export function previewDescription(text: string, fallback: string): string {
   return result || fallback;
 }
 
-/** Title: drop the price from each " | " part, and parts left empty. */
+/**
+ * WhatsApp shows about two lines under a link (December 2026 strategy: under
+ * about 80 characters). Keep the whole line when it fits; else the first
+ * sentence; else the first sentence cut at its last clause break that fits.
+ * Only a sentence with no usable break is cut at a word, with an ellipsis.
+ */
+export const PREVIEW_MAX = 80;
+export function previewShort(text: string, max = PREVIEW_MAX): string {
+  const t = text.trim();
+  if (t.length <= max) return t;
+  const first = t.split(/(?<!\bincl\.)(?<=[.?!।])\s+/u)[0];
+  if (first.length <= max) return first;
+  const breaks = [...first.matchAll(/(?:,|:|;| —| –)\s/gu)]
+    .map((m) => m.index ?? 0)
+    .filter((i) => i >= 35 && i <= max - 1);
+  if (breaks.length) return `${first.slice(0, breaks[breaks.length - 1]).trim()}.`;
+  const cut = first.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,:;\s]+$/, "")}…`;
+}
+
+/** The brand is in og:site_name; the preview title is the page's own name. */
+const BRAND_PART = /^Learn With Smile$/i;
+
+/** Title: drop the brand part, the price from each " | " part, and parts left empty. */
 export function previewTitle(title: string): string {
+  const parts = title.split(" | ");
+  if (parts.length > 1 && parts.some((p) => BRAND_PART.test(p.trim()))) {
+    title = parts.filter((p) => !BRAND_PART.test(p.trim())).join(" | ");
+  }
   if (!title.includes("₹")) return title;
   return title
     .split(" | ")

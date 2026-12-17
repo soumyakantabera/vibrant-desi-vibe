@@ -64,6 +64,8 @@ Only add a reward (for example a fee discount for both) if you decide to fund on
 
 - The voice-note line ("Or send a 2-minute voice note…") is now a WhatsApp link wherever it appears (fact blocks under heroes, course pages). It is the lowest-effort first message on the site.
 - The level-check result has a "Send this check to a friend" button that opens WhatsApp to the learner's own contacts with the level-check link. Shares are not tagged as leads.
+- The same voice-note sentence is tappable in the FAQ "Still have a question?" box and in every guide hero.
+- WhatsApp link previews are shorter (under about 80 characters), carry no price and no brand repeat in the title, so a shared link reads cleanly in a chat. City pages say "Live online classes for students and working adults in {city}."; the level check says "Check your spoken English level in 1 minute, no sign-up."
 - Every first message already carries its page, and the AI assistant when there is one, so the daily tally can be done from WhatsApp alone. No tracking scripts or campaign tags are added to the site (the build forbids them).
 
 ## What not to do to reach 30
