@@ -5,6 +5,7 @@ import { Icon, type IconName } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
 import { CHAT_CTA, CHAT_MSG, DEMO_CTA, waLink, withPageTag } from "@/lib/whatsapp";
 import { CONSULTATION_PATH } from "@/lib/consultation";
+import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { pageLabel } from "@/lib/use-page-label";
 import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
 
@@ -19,6 +20,8 @@ type NavItem = {
 
 const MAIN: NavItem[] = [
   { to: "/", label: "Home" },
+  // Sits right after the Courses menu in the desktop bar.
+  { to: LEVEL_TEST_PATH, label: "Level test" },
   { to: "/why-us", label: "Why Us" },
   { to: "/bolo", label: "Bolo app" },
   { to: "/guides", label: "Guides" },
