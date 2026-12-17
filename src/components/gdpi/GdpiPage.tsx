@@ -277,7 +277,13 @@ function Hero() {
           {/* Same button set as every course hero: Book (with its subtitle),
               then Check level and WhatsApp. The curriculum ask is a text link. */}
           <div className="mt-7" data-cta-location="hero">
-            <ConsultCta message={GDPI.waMessage} tone="dark" facts={false} levelTest />
+            <ConsultCta
+              message={GDPI.waMessage}
+              chatMessage={GDPI.waMessage}
+              tone="dark"
+              facts={false}
+              levelTest
+            />
           </div>
           <p className="mt-4 text-sm text-white/90">
             <a

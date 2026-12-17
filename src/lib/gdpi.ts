@@ -28,7 +28,8 @@ export const GDPI = {
   liveHours: 17.5,
   waMessage:
     "Hi, I'd like to join a course consultation for GDPI & Interview Preparation. My interview or admission date: ___. My goal: ___.",
-  waSeat: "Hi, I want to book a seat in the next GDPI Preparation batch (₹4,999, 1 month).",
+  waSeat:
+    "Hi, I want to book a seat in the next GDPI Preparation batch (₹4,999, 13 classes in 4 weeks).",
   waCurriculum:
     "Hi, please send me the full GDPI Preparation curriculum: all 13 classes, week by week.",
   curriculumCta: "Get the full curriculum",

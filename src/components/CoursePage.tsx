@@ -452,7 +452,13 @@ export function CoursePage({
               />
             )}
             <div id="fees" className="mt-5 max-w-xl md:mt-6" data-cta-location="hero">
-              <ConsultCta message={waPrimary} tone="dark" facts={false} levelTest />
+              <ConsultCta
+                message={waPrimary}
+                chatMessage={waPrimary}
+                tone="dark"
+                facts={false}
+                levelTest
+              />
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90">
               <a
@@ -611,7 +617,12 @@ export function CoursePage({
                 </li>
               ))}
             </ul>
-            <ConsultCta message={waPrimary} facts={false} className="mt-6" />
+            <ConsultCta
+              message={waPrimary}
+              chatMessage={waPrimary}
+              facts={false}
+              className="mt-6"
+            />
           </div>
         </div>
       </section>
