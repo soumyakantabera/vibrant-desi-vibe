@@ -20,24 +20,25 @@ const LIGHT_ICON = {
   indigo: "bg-indigo-pop text-white",
 } as const;
 
-/* On dark sections each fact is a frosted tile: a faint white surface with
-   white text, and the colour only in the small icon chip. Tiles are
-   information, so they never take a button's solid fill (blue, WhatsApp
-   green) and can't be mistaken for something to tap. */
+/* On dark sections each fact is a tile in its theme colour at 65% opacity
+   (saffron fee, rose format, blue batch) with white text and the icon on a
+   white chip. Buttons are 100% solid pills, so tiles keep their colour but
+   never look like something to tap. Colours live in styles.css (.fact-tile)
+   because dark bands force their own text colour on li, span and strong. */
 const DARK = {
-  sun: "bg-white/10 text-white",
-  brand: "bg-white/10 text-white",
-  indigo: "bg-white/10 text-white",
+  sun: "fact-tile fact-sun",
+  brand: "fact-tile fact-rose",
+  indigo: "fact-tile fact-sky",
 } as const;
 const DARK_SUB = {
-  sun: "text-white/80",
-  brand: "text-white/80",
-  indigo: "text-white/80",
+  sun: "opacity-90",
+  brand: "opacity-90",
+  indigo: "opacity-90",
 } as const;
 const DARK_ICON = {
-  sun: "bg-sunshine text-ink",
-  brand: "bg-[#ffb4a6] text-ink",
-  indigo: "bg-[#b9caff] text-ink",
+  sun: "bg-white/90 text-[#b35f00]",
+  brand: "bg-white/90 text-[#d61a45]",
+  indigo: "bg-white/90 text-[#2563eb]",
 } as const;
 
 /**

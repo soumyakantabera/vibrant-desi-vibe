@@ -841,9 +841,10 @@ section > .container-x {
     min-height: 40px;
   }
   /* ---- Button colour system (December 2026) ----
-     Buttons are solid pills; tiles (fee, format, batch, level bands, pills)
-     are information and never use these fills, so a tap target is always
-     obvious.
+     Buttons are bold, 100% solid pills with a shadow; tiles (fee, format,
+     batch, level bands, pills) are information: amber, rose and blue at 65%
+     opacity, no shadow, so they keep their colour but never look like a tap
+     target.
        Blue  (.btn-primary)       the page's main action: Book a consultation,
                                   Start, Next. White text 5.5:1.
        Green (.btn-wa)            WhatsApp only, with the WhatsApp mark.
@@ -1654,6 +1655,28 @@ html.js [data-viz="in"] .viz-draw {
   .hero-veil {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
+}
+/* Hero fact tiles (src/components/FactBlocks.tsx): each in its theme colour
+   at 65% opacity, so the hero shows through and they read as information,
+   while buttons stay 100% solid pills with a shadow. White text stays above
+   6.5:1 on all three over the teal hero. Locked with !important because
+   dark bands (.bg-brand-deep li / span / strong) also set text colour. */
+.fact-tile {
+  color: #ffffff !important;
+}
+.fact-tile.fact-sun {
+  background: rgba(179, 95, 0, 0.65);
+}
+.fact-tile.fact-rose {
+  background: rgba(214, 26, 69, 0.65);
+}
+.fact-tile.fact-sky {
+  background: rgba(37, 99, 235, 0.65);
+}
+.fact-tile strong,
+.fact-tile span:not([class*="bg-"]) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 /* Second-row hero buttons: Check your level (a white outline, the secondary
    style on dark heroes) and WhatsApp (green). Neither shares a colour with the

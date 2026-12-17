@@ -63,10 +63,14 @@ function Page() {
             Talk to an English teacher <span className="text-sunshine">before you join.</span>
           </h1>
           <ul className="mt-4 flex flex-wrap gap-2">
-            {CONSULTATION.pills.map((pill) => (
+            {CONSULTATION.pills.map((pill, i) => (
               <li
                 key={pill}
-                className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-display font-extrabold text-white"
+                className={`rounded-lg px-3 py-1.5 text-xs font-display font-extrabold text-white ${
+                  ["bg-[#d61a45]/65", "bg-[#2563eb]/65", "bg-[#b35f00]/65", "bg-[#7a5af0]/65"][
+                    i % 4
+                  ]
+                }`}
               >
                 <span>{pill}</span>
               </li>
