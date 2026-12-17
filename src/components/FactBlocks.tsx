@@ -1,6 +1,6 @@
 import { Icon, type IconName } from "./Icon";
 import { FACT_BLOCKS } from "@/lib/positioning";
-import { VOICE_NOTE_LINE } from "@/lib/whatsapp";
+import { VOICE_NOTE_LINE, voiceHref } from "@/lib/whatsapp";
 
 export type FactBlock = {
   icon: IconName;
@@ -88,11 +88,15 @@ export function FactBlocks({
         ))}
       </ul>
       {reply && (
-        <p
-          className={`mt-2 flex items-center gap-1.5 text-xs font-semibold ${dark ? "text-white/85" : "text-ink/65"}`}
+        <a
+          href={voiceHref()}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta-goal="voice_note"
+          className={`mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold underline underline-offset-4 ${dark ? "text-white/90" : "text-ink/75"}`}
         >
           <Icon name="mic" size={14} /> {VOICE_NOTE_LINE}
-        </p>
+        </a>
       )}
     </div>
   );

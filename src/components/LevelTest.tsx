@@ -26,7 +26,14 @@ import {
 } from "@/lib/level-test";
 import { tone } from "@/lib/tones";
 import { usePageLabel } from "@/lib/use-page-label";
-import { CHAT_CTA, DEMO_CTA, chatHref, waLink, withPageTag } from "@/lib/whatsapp";
+import {
+  CHAT_CTA,
+  DEMO_CTA,
+  SHARE_LEVEL_HREF,
+  chatHref,
+  waLink,
+  withPageTag,
+} from "@/lib/whatsapp";
 
 /**
  * The 1-minute level check (December 2026), English only. Bolo the parakeet
@@ -620,6 +627,15 @@ function Result({ s }: { s: TestState }) {
         </a>
       </p>
       <p className="mt-1 text-xs text-ink/70">{LEVEL_SMALL_PRINT}</p>
+      <a
+        href={SHARE_LEVEL_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-brand-soft px-4 text-sm font-display font-bold text-ink"
+        data-cta-goal="level_test_share"
+      >
+        <BrandIcon name="whatsapp" size={16} color="#0b6e3a" /> Send this check to a friend
+      </a>
       <button
         type="button"
         onClick={s.restart}

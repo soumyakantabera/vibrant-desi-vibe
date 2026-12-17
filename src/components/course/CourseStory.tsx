@@ -9,7 +9,7 @@ import { LINEUP, type CourseSlug } from "@/lib/fees";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 import { usePageLabel } from "@/lib/use-page-label";
-import { CHAT_CTA, VOICE_NOTE_LINE, chatHref } from "@/lib/whatsapp";
+import { CHAT_CTA, VOICE_NOTE_LINE, chatHref, voiceHref } from "@/lib/whatsapp";
 
 /**
  * The course-page template's own blocks, in order (strategy, "Template for
@@ -283,7 +283,15 @@ export function CourseLevelCta({ slug, waMessage }: { slug: CourseSlug; waMessag
               </li>
               <li className="flex items-start gap-2">
                 <Icon name="mic" size={17} className="mt-0.5 shrink-0 text-[#8A4B00]" />
-                {VOICE_NOTE_LINE}
+                <a
+                  href={voiceHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-goal="voice_note"
+                  className="underline underline-offset-4"
+                >
+                  {VOICE_NOTE_LINE}
+                </a>
               </li>
             </ul>
           </div>

@@ -72,6 +72,8 @@ export function WaSourceTag() {
         return;
       }
       if (!WA_HOSTS.has(url.hostname)) return;
+      // A share to a friend (wa.me/?text=) has no number: leave it untagged.
+      if (url.pathname === "/" || url.pathname === "") return;
       let text = url.searchParams.get("text") ?? "";
       if (!text) return;
       if (!HAS_PAGE_TAG.test(text)) text += ` (From the ${label.current} page.)`;

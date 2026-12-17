@@ -14,7 +14,7 @@ export const ARRIVAL_KEY = "lws-ai-source";
  * Primary conversion labels (December 2026 reset).
  *
  * One button sells: "Book a consultation", the live course consultation with
- * our founder, an English teacher. "Free" appears only in the small subtitle
+ * an English teacher. "Free" appears only in the small subtitle
  * under it (CONSULT_SUBTITLE), never in the button, a headline or a title.
  * WhatsApp stays everywhere as the quieter second option.
  *
@@ -46,6 +46,23 @@ export const CHAT_MSG = "Hi, I'd like to know about your spoken English courses.
 export const VOICE_NOTE_LINE =
   "Or send a 2-minute voice note: a teacher reviews it in writing within 24 hours.";
 export const TEACHER_PROMISE = `${FACTS_LINE} ${VOICE_NOTE_LINE}`;
+/**
+ * The lowest-effort first message on the site (30-leads plan, December 2026):
+ * the voice-note line is a link everywhere it appears. The page tag is added
+ * when the link is tapped (<WaSourceTag>).
+ */
+export const VOICE_NOTE_MSG =
+  "Hi, I'd like a teacher to review my spoken English. I'll send a 2-minute voice note.";
+export function voiceHref(pageLabel?: string): string {
+  return waLink(withPageTag(VOICE_NOTE_MSG, pageLabel));
+}
+/**
+ * A share to a friend, not to us: wa.me with no number opens the learner's own
+ * contact list. Referrals are the cheapest organic lead (30-leads plan).
+ */
+export const SHARE_LEVEL_TEXT =
+  "Check your spoken English level in 1 minute, no sign-up: https://www.learnwithsmile.app/english-speaking-level-test";
+export const SHARE_LEVEL_HREF = `https://wa.me/?text=${encodeURIComponent(SHARE_LEVEL_TEXT)}`;
 
 /** Claims a learner should make in their own words, never in a prefill. */
 const CLAIMS = [
