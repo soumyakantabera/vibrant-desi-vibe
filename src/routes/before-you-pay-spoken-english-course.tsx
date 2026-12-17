@@ -59,9 +59,9 @@ function Page() {
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="Paying for an English course — questions"
-      waMessage="Hi, before I pay I'd like the course, the fee and the refund rule in writing. Please send me the free consultation link."
+      waMessage="Hi, before I pay I'd like the course, the fee and the refund rule in writing. I'd like to book a course consultation."
       ctaTitle="Ask us all ten before you pay"
-      ctaBody="Free consultation on WhatsApp: the course, the fee and the refund rule in writing. One month at a time, no auto-debit, no loans."
+      ctaBody="Book a course consultation: the course, the fee and the refund rule in writing. One month at a time, no auto-debit, no loans."
     />
   );
 }

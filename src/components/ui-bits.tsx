@@ -12,6 +12,7 @@ import {
   withPageTag,
 } from "@/lib/whatsapp";
 import { usePageLabel } from "@/lib/use-page-label";
+import { isNoindex } from "@/lib/noindex";
 import { COVERAGE_CITIES, COVERAGE_STATES } from "@/lib/seo";
 import { FEATURED_GUIDES } from "@/lib/guides";
 import { CITY_PATHS, CITY_STATE_PATHS, EXTRA_STATE_CHIPS, STATE_PAGE_PATHS } from "@/lib/cities";
@@ -125,7 +126,7 @@ export const SITE_GUIDES = FEATURED_GUIDES;
 export function GuidesStrip({
   eyebrow = "Guides",
   title = "Numbers in the open",
-  subtitle = "What the free consultation is, which class you need, fees, how long it takes — then join if the room fits.",
+  subtitle = "What the course consultation is, which class you need, fees, how long it takes — then join if the room fits.",
 }: {
   eyebrow?: string;
   title?: string;
@@ -210,18 +211,20 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
           From Kolkata
         </p>
         <h2 className={`section-title mt-2 max-w-3xl font-display font-extrabold ${heading}`}>
-          Kolkata, pan-India, now worldwide.
+          From Kolkata, live across India.
         </h2>
         <p className={`mt-2 max-w-2xl text-sm md:text-base ${body}`}>
-          About 6 learners in a live batch. Same teacher. Afternoon, evening and night IST. India
-          fees stay the India price. Learners outside India join the same class.
+          About 6 learners in a live batch. Same teacher. Afternoon, evening and night IST. One fee
+          in rupees, the same in every city.
         </p>
         <p className={`mt-4 font-display text-[11px] font-bold uppercase tracking-wider ${label}`}>
           States
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {[...COVERAGE_STATES, ...EXTRA_STATE_CHIPS].map((state, i) => {
-            const href = STATE_PAGE_PATHS[state];
+            const page = STATE_PAGE_PATHS[state];
+            // Noindexed state pages stay reachable by address but are not linked here.
+            const href = page && !isNoindex(page) ? page : undefined;
             const cls = `inline-flex rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[i % CITY_TONES.length]}`;
             return href ? (
               <Link key={state} to={href} className={`${cls} hover:underline`}>
@@ -239,7 +242,8 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {COVERAGE_CITIES.map((city, i) => {
-            const href = CITY_PATHS[city] ?? CITY_STATE_PATHS[city];
+            const page = CITY_PATHS[city] ?? CITY_STATE_PATHS[city];
+            const href = page && !isNoindex(page) ? page : undefined;
             const cls = `inline-flex rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[(i + 1) % CITY_TONES.length]}`;
             return href ? (
               <Link key={city} to={href} className={`${cls} hover:underline`}>

@@ -11,7 +11,7 @@ import { COMPARE_BLURB, COMPARE_REVISED_LABEL } from "@/lib/compare";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: `**We sell one of the rows.** Learn With Smile is a live online English school from ₹999/month, inclusive of taxes. **${COMPARE_BLURB}** This page is a fit-guide, not a ranking.`,
+    text: `**We sell one of the rows.** Learn With Smile is a live online English school for adults 18+ in India, from ₹1,499/month inclusive of taxes. **${COMPARE_BLURB}** This page is a fit-guide, not a ranking.`,
   },
   {
     t: "p",
@@ -22,18 +22,18 @@ export const body: ArticleBody = [
   {
     t: "table",
     caption: `Public online ranges checked ${COMPARE_REVISED_LABEL}. Confirm on their site. ${admissionCaption()}`,
-    head: ["Institute", "From fee", "Who it is for", "Free session"],
+    head: ["Institute", "From fee", "Who it is for", "Before you pay"],
     rows: [
       [
         "Learn With Smile (us)",
-        "₹999–₹1,999/mo inclusive of taxes",
-        "Adults 15+. Live ≈6. Named teacher. No material fee.",
-        "Free consultation. Not a class.",
+        "₹1,499–₹1,999/mo inclusive of taxes",
+        "Adults 18+. Live ≈6. Named teacher. No material fee.",
+        "Live course consultation, no charge. Not a class.",
       ],
       [
         "EngVarta",
         "₹2,700 / 25 × 15-min (~₹108)",
-        "Adults who already speak and need daily 1:1 reps. No 6-month map.",
+        "Adults who already speak and need daily 1:1 reps. No course map.",
         "You talk. No counselling.",
       ],
       [
@@ -76,7 +76,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "**PlanetSpark is not a rival for our adult room.** It is a kids 1:1 public-speaking product (typically 4–13). If the learner is a child, use PlanetSpark or a kids platform, not us. If the learner is 15+, PlanetSpark is the wrong buy and we are one of the adult options.",
+    text: "**PlanetSpark is not a rival for our adult room.** It is a kids 1:1 public-speaking product (typically 4–13). If the learner is a child, use PlanetSpark or a kids platform, not us. If the learner is an adult, PlanetSpark is the wrong buy and we are one of the adult options.",
   },
 
   { t: "h2", text: "Our fees, so the row is not a slogan" },
@@ -85,10 +85,10 @@ export const body: ArticleBody = [
     caption: admissionCaption(),
     head: ["Course", "Duration", "Fee"],
     rows: [
-      ["Basic Spoken English", "6 months", "₹999/month"],
-      ["Intermediate Spoken English", "4 months", "₹1,999/month"],
-      ["Interactive Speaking", "3 months", "₹1,599/month"],
-      ["GDPI & Interview Preparation", "1 month", "₹4,999 (one fee)"],
+      ["Communication Fundamentals", "3 × 60 min a week; most stay 4–6 months", "₹1,499/month"],
+      ["Intermediate English Communication", "2 × 90 min a week; 8–12 months", "₹1,999/month"],
+      ["Interactive Speaking", "2 × 90 min a week; 3–6 months", "₹1,599/month"],
+      ["GDPI & Interview Preparation", "13 classes in 4 weeks", "₹4,999 (one fee)"],
     ],
   },
   {
@@ -120,7 +120,7 @@ export const body: ArticleBody = [
       ["Typical offline franchise / city classroom", "25–40", "1–2 minutes"],
       ["British Council-style group", "8–12", "4–6 minutes"],
       ["Learn With Smile English batch", "About 6 learners", "About 8–10 minutes"],
-      ["EngVarta / Cambly 1:1", "1", "15–50 minutes, no 6-month map"],
+      ["EngVarta / Cambly 1:1", "1", "15–50 minutes, no course map"],
     ],
   },
   {
@@ -142,23 +142,21 @@ export const body: ArticleBody = [
     t: "ul",
     items: [
       "A visa, university or some HR forms ask for **IELTS** (or similar). That score comes from the test board, not from any school. We do not sell IELTS as a course. Sit the paper when the form asks.",
-      "A **brand-name CEFR module** (₹8,900–₹10,350 for 15–22.5 hours on its India pricing pages) is a different product: you are buying that classroom and syllabus. We train speaking from ₹999/month, inclusive of taxes.",
-      "You want **daily 1:1** and already speak. An app like EngVarta is cheaper per talking minute. Use it as reps. Use us for the 6-month map.",
+      "A **brand-name CEFR module** (₹8,900–₹10,350 for 15–22.5 hours on its India pricing pages) is a different product: you are buying that classroom and syllabus. We train speaking from ₹1,499/month, inclusive of taxes.",
+      "You want **daily 1:1** and already speak. An app like EngVarta is cheaper per talking minute. Use it as reps. Use us for the course map and live correction.",
       "The student is a **child**: a kids platform, not an adult batch of around 6.",
       "You want a **walk-in classroom** in Barrackpore or Salt Lake: a franchise centre is the product. Our classes are online.",
     ],
   },
 
-  { t: "h2", text: "Their free session vs ours" },
+  { t: "h2", text: "Their first session vs ours" },
   {
     t: "p",
-    text: "The first hour you spend with an institute is the tell. EngVarta has no counselling: you pick a 15-minute call. Cambly matches you with an available tutor. British Council sells a CEFR module. A city classroom seats you in 25–40. Exam shops focus on IELTS. [Our consultation](/free-consultation) is a small batch with personalised advice: we name the bottleneck, answer every query, and place you in one course, or tell you to stay free. You will not sit a full class for free. That is the paid room of around 6.",
+    text: "The first hour you spend with an institute is the tell. EngVarta has no counselling: you pick a 15-minute call. Cambly matches you with an available tutor. British Council sells a CEFR module. A city classroom seats you in 25–40. Exam shops focus on IELTS. [Our consultation](/course-consultation) is a small batch with personalised advice: we name the bottleneck, answer every query, and place you in one course, or tell you honestly that you do not need a course yet. The consultation is advice, not a sample class: classes are the paid room of around 6.",
   },
 
   {
     t: "cta",
-    text: "Compare us in a consultation, not a packed room. We name the bottleneck, print the cap (≈6), and put the fee in writing. From ₹999/mo, inclusive of taxes. 500+ learners, 7 years.",
-    course: "/free-consultation",
-    label: "Get Free Consultation",
+    course: "/course-consultation",
   },
 ];

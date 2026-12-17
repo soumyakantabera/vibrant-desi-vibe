@@ -34,7 +34,7 @@ export const body: ArticleBody = [
     head: ["If you are…", "The format that usually fits"],
     rows: [
       [
-        "An absolute beginner who cannot form a full sentence",
+        "Someone who cannot yet form a full sentence",
         "A structured live course with a small batch. Not an app.",
       ],
       [
@@ -51,7 +51,7 @@ export const body: ArticleBody = [
       ],
       [
         "A parent looking for a child 6–11 or a teen 12–17",
-        "A dedicated kids platform, or a 1:1 kids brand. Not the adult ₹999 batch.",
+        "A dedicated kids platform, or a 1:1 kids brand. Not an adult batch.",
       ],
       [
         "Someone who needs a certificate for a visa or HR",
@@ -69,7 +69,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Genuinely good for one thing: getting reps in when your problem is hesitation rather than knowledge. Weak for beginners, because the format assumes you already have something to say. The failure mode is practising what you can already say for six months.",
+    text: "Genuinely good for one thing: getting reps in when your problem is hesitation rather than knowledge. Weak if you are still building sentences, because the format assumes you already have something to say. The failure mode is practising what you can already say for six months.",
   },
 
   { t: "h3", text: "2. Native-speaker video platforms" },
@@ -79,7 +79,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "The premium buys accent and idiom, which are the last things a beginner needs and the first things the marketing sells. There is also a specific disadvantage early on: a native tutor cannot explain a tense in Bengali or Hindi when the English explanation is not landing, and cannot predict which errors your first language produces. Worth it once you are already fluent and specifically want to sound different.",
+    text: "The premium buys accent and idiom, which are the last things a new speaker needs and the first things the marketing sells. There is also a specific disadvantage early on: a native tutor cannot explain a tense in Bengali or Hindi when the English explanation is not landing, and cannot predict which errors your first language produces. Worth it once you are already fluent and specifically want to sound different.",
   },
 
   { t: "h3", text: "3. Children's platforms" },
@@ -89,7 +89,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "**If the learner is under about 14, use one of these rather than us.** PlanetSpark is the named kids 1:1 in this market: public speaking and English, typically ages 4–13, course bundles often **₹13,000–₹65,000**, with a free demo class for the child. Teaching children is a different skill: parent reporting, short attention, safeguarding. Our classes are 15+. Putting a nine-year-old into an adult batch of around 6 wastes your money. Judge kids platforms on the individual teacher and the trial, and be sceptical of long prepaid packages.",
+    text: "**If the learner is a child, use one of these rather than us.** PlanetSpark is the named kids 1:1 in this market: public speaking and English, typically ages 4–13, course bundles often **₹13,000–₹65,000**, with a free demo class for the child. Teaching children is a different skill: parent reporting, short attention, safeguarding. Our classes are for adults 18+. Putting a nine-year-old into an adult batch of around 6 wastes your money. Judge kids platforms on the individual teacher and the trial, and be sceptical of long prepaid packages.",
   },
 
   { t: "h3", text: "4. Established institutions" },
@@ -119,7 +119,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Cheap, live, and honest about what it is if the provider tells you the batch size. You will speak once or twice a week. That is a reasonable trade if your goal is grammar and comprehension rather than fluency, and a poor one if you came to stop freezing mid-sentence.",
+    text: "Low fee, live, and honest about what it is if the provider tells you the batch size. You will speak once or twice a week. That is a reasonable trade if your goal is grammar and comprehension rather than fluency, and a poor one if you came to stop freezing mid-sentence.",
   },
 
   { t: "h3", text: "7. AI conversation apps" },
@@ -152,7 +152,7 @@ export const body: ArticleBody = [
     items: [
       "**A fixed syllabus**: you want somebody to decide what you study next, in what order.",
       "**Real speaking time**: about 6 learners per batch, so you speak in every class and get corrected by name.",
-      "**An Indian budget**: ₹999–₹1,999 a month, inclusive of taxes, billed monthly with no lock-in.",
+      "**An Indian budget**: ₹1,499–₹1,999 a month, inclusive of taxes, billed monthly with no lock-in.",
     ],
   },
   {
@@ -169,7 +169,7 @@ export const body: ArticleBody = [
     t: "ol",
     items: [
       "Pick three options from different categories above: say one app, one small batch, one large batch.",
-      "Take the free trial or consultation of each in the same week, while your impressions are comparable. Ask what the free session **is**: a class you speak in, a pitch, or counselling. Ours is counselling: we name the bottleneck and put the fee in writing. You will not get 8 minutes on a mic with us until you enrol.",
+      "Take the trial or consultation of each in the same week, while your impressions are comparable. Ask what that first session **is**: a class you speak in, a pitch, or advice. Ours is a course consultation: we name the bottleneck and put the fee in writing. You will not get 8 minutes on a mic with us until you enrol.",
       "In each one, count how many minutes **you** spoke. Not the teacher, not the class. You.",
       "Ask each provider one question: what is the actual batch size, not the maximum?",
       "Then pick, and give it three months before judging it. Nothing in language learning shows results in three weeks.",
@@ -181,8 +181,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "If a small live batch is the category that fits, chat on WhatsApp.",
-    course: "/course-spoken-english",
-    label: "See the Spoken English course",
+    course: "/course-communication-fundamentals",
   },
 ];

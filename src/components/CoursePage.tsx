@@ -1,38 +1,35 @@
 import type { ReactNode } from "react";
-import { DemoButton } from "@/components/DemoButton";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
-import { TestimonialSlider, type Testimonial } from "@/components/TestimonialSlider";
 import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
 import { SmartImage } from "@/components/SmartImage";
 import { Reveal } from "@/components/Reveal";
 import { CourseIncluded } from "@/components/package/PackageSections";
-import { WhyDifferent } from "@/components/WhyDifferent";
 import { CourseEducator } from "@/components/CourseEducator";
-import { educatorForCourse } from "@/lib/educators";
-import { levelForCourse } from "@/lib/bolo-levels";
-import { COURSE_FEE, type FeeSlug } from "@/lib/fees";
+import { EDUCATORS, educatorForCourse } from "@/lib/educators";
+import { COURSE_STORY } from "@/lib/course-story";
+import {
+  CourseAnswer,
+  CourseFit,
+  CourseInClass,
+  CourseLevelCta,
+  CourseStories,
+  CourseTimeline,
+} from "@/components/course/CourseStory";
+import { COURSE_FEE, LINEUP, type CourseSlug, type FeeSlug } from "@/lib/fees";
 
 const isPackageSlug = (slug: string): slug is FeeSlug => slug in COURSE_FEE;
-import { PaymentTrust } from "@/components/PaymentTrust";
-import {
-  ClassSplit,
-  CourseLadder,
-  CoverageMap,
-  Roadmap,
-  type CourseVisuals,
-} from "@/components/CourseVisuals";
-import { intlUnit, isIntlSlug } from "@/lib/intl-fees";
-import { FeePair, FeeText, feeHeadline } from "@/components/FeeText";
-import { DEMO_CTA, CHAT_CTA, WHATSAPP_DISPLAY, waLink, TEACHER_PROMISE } from "@/lib/whatsapp";
-import { LevelTestButton } from "@/components/LevelTestPromo";
+import { CourseLadder, Roadmap, type CourseVisuals } from "@/components/CourseVisuals";
+import { feeHeadline } from "@/lib/fees";
+import { ConsultCta } from "@/components/ConsultCta";
+import { FactBlocks } from "@/components/FactBlocks";
+import { LevelBar } from "@/components/LevelBar";
+import { waConsult } from "@/lib/whatsapp";
 import { RATING } from "@/lib/rating";
-import { CONSULTATION } from "@/lib/consultation";
 import { courseFaqs } from "@/lib/course-seo";
 import { faqAnchor, moduleAnchor } from "@/lib/anchors";
-import { useFxList } from "@/hooks/use-intl-market";
 
 export type Module = { title: string; items: string[] };
 export type Project = { title: string; brief: string; deliverable: string };
@@ -53,8 +50,20 @@ export type NativeSection = {
   waMessage: string;
 };
 
+/** A short English section, e.g. Hindi and Bengali support in Communication Fundamentals. */
+export type SupportSection = {
+  /** Section id; old Hindi and Bengali course addresses redirect to it. */
+  anchor: string;
+  heading: string;
+  body: string;
+  points: string[];
+};
+
 export type CourseData = {
   slug: string;
+  /** Minimum level, shown in the first screen so beginners see it before anything else. */
+  entry?: string;
+  support?: SupportSection;
   /** Fee and package this course shares, when it is a variant of another course. */
   feeSlug?: FeeSlug;
   /** Native-language block; the page stays English-primary. */
@@ -80,7 +89,6 @@ export type CourseData = {
   modules: Module[];
   projects?: Project[];
   faqs?: { q: string; a: string }[];
-  testimonials?: Testimonial[];
   /** Class split, month-by-month roadmap and coverage map. */
   visuals?: CourseVisuals;
   /** Who should already be able to do what before joining (Course.coursePrerequisites). */
@@ -89,80 +97,26 @@ export type CourseData = {
 };
 
 const RELATED_GUIDES: Record<string, { href: string; title: string; description: string }[]> = {
-  "spoken-english-bengali": [
+  "communication-fundamentals": [
     {
-      href: "/spoken-english-in-bengali",
-      title: "বাংলায় স্পোকেন ইংলিশ গাইড",
-      description: "Bengali-language guide: daily practice, common mistakes, fees.",
+      href: "/english-speaking-level-test",
+      title: "1-minute English level check",
+      description: "See where you would start before you book. No sign-up.",
     },
     {
-      href: "/english-hindi-bengali-medium",
-      title: "Hindi- or Bengali-medium? You still belong here",
-      description: "Explain in your language when a concept stalls, then back to English.",
+      href: "/how-to-speak-english-fluently",
+      title: "How to speak English fluently",
+      description: "Speaking minutes, not 30-day ads. Drills plus when a live class helps.",
+    },
+    {
+      href: "/spoken-business-or-interactive-english",
+      title: "Which English class do I need?",
+      description: "Fundamentals, Intermediate or Interactive: pick the bottleneck, not all three.",
     },
     {
       href: "/spoken-english-classes-kolkata",
       title: "Spoken English classes in Kolkata",
       description: "Live online from our Kolkata office: slots, fees and Bengali-speaker errors.",
-    },
-    {
-      href: "/english-speaking-test-bengali",
-      title: "ইংরেজি বলার লেভেল টেস্ট",
-      description: "Free 1-minute self-check in Bengali: find your starting course.",
-    },
-    {
-      href: "/bolo",
-      title: "Bolo: daily practice app",
-      description: "Practice, Watch, Review: the daily part of every course.",
-    },
-  ],
-  "spoken-english-hindi": [
-    {
-      href: "/spoken-english-in-hindi",
-      title: "हिंदी में स्पोकन इंग्लिश गाइड",
-      description: "Hindi-language guide: fees, batch, how classes work.",
-    },
-    {
-      href: "/english-hindi-bengali-medium",
-      title: "Hindi- or Bengali-medium? You still belong here",
-      description: "Explain in your language when a concept stalls, then back to English.",
-    },
-    {
-      href: "/spoken-english-for-homemakers-india",
-      title: "Spoken English for homemakers",
-      description: "Learn from home around family time: slots, fee and what a class looks like.",
-    },
-    {
-      href: "/online-vs-offline-spoken-english-classes",
-      title: "Online vs offline spoken English classes",
-      description: "Commute, batch size and speaking time compared, with fees.",
-    },
-    {
-      href: "/bolo",
-      title: "Bolo: daily practice app",
-      description: "Practice, Watch, Review: the daily part of every course.",
-    },
-  ],
-  "spoken-english": [
-    {
-      href: "/spoken-english-for-beginners-india",
-      title: "Spoken English for beginners",
-      description: "Zero to a 2-minute turn. 6 months, ₹999/mo, around 6 learners.",
-    },
-    {
-      href: "/how-to-speak-english-fluently",
-      title: "How to speak English fluently",
-      description: "Minutes, not 30-day ads. Free drills plus when a paid seat helps.",
-    },
-    {
-      href: "/spoken-business-or-interactive-english",
-      title: "Which English class do I need?",
-      description: "Spoken, Interactive or Business: pick the bottleneck, not all three.",
-    },
-    {
-      href: "/english-hindi-bengali-medium",
-      title: "Hindi- or Bengali-medium? You still belong here",
-      description: "Explain in your language when a concept stalls, then back to English.",
     },
     {
       href: "/blog/5-speaking-habits-that-killed-my-hesitation",
@@ -179,7 +133,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
     {
       href: "/spoken-business-or-interactive-english",
-      title: "Basic, Intermediate or Interactive?",
+      title: "Fundamentals, Intermediate or Interactive?",
       description: "One test: can you finish a sentence, and does it come out right?",
     },
     {
@@ -253,13 +207,6 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
   ],
 };
 
-const TEACHER_NOTE: Record<string, string> = {
-  "spoken-english": "Same teacher every class. They hear you speak, and they remember your words.",
-  "intermediate-english":
-    "Same teacher for all 4 months. They hear your tense slip in month 1 and check it is gone by month 4.",
-  "interactive-speaking": "You talk every hour. Your teacher tracks hesitation week by week.",
-};
-
 /** The learner's-language block: short, real text, marked with its own lang. */
 function NativeBlock({ native }: { native: NativeSection }) {
   return (
@@ -310,6 +257,81 @@ function NativeBlock({ native }: { native: NativeSection }) {
   );
 }
 
+function SupportBlock({ support }: { support: SupportSection }) {
+  return (
+    <section
+      id={support.anchor}
+      aria-labelledby={`${support.anchor}-heading`}
+      className="section scroll-mt-32 border-b border-border bg-bolo-mint/40"
+    >
+      <div className="container-x grid max-w-5xl gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
+        <div>
+          <h2 id={`${support.anchor}-heading`} className="section-title font-bold text-ink">
+            {support.heading}
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-ink/85 md:text-lg">{support.body}</p>
+        </div>
+        <div>
+          <ol className="grid grid-cols-3 gap-2" aria-label="How Hindi and Bengali help works">
+            {[
+              {
+                tag: "EN",
+                label: "You speak",
+                sub: "and get stuck",
+                cls: "bg-white border-border",
+              },
+              {
+                tag: "हिं · বাং",
+                label: "Teacher explains",
+                sub: "one short line",
+                cls: "bg-amber-soft border-sunshine/45",
+              },
+              {
+                tag: "EN",
+                label: "You say it again",
+                sub: "in English",
+                cls: "bg-brand-soft border-brand/25",
+              },
+            ].map((st, i) => (
+              <li
+                key={st.label}
+                className={`relative flex flex-col items-center rounded-2xl border p-3 text-center ${st.cls}`}
+              >
+                <span
+                  className="font-display text-lg font-extrabold text-ink"
+                  lang={i === 1 ? "hi" : "en"}
+                >
+                  {st.tag}
+                </span>
+                <strong className="mt-1 font-display text-[13px] font-extrabold leading-tight text-ink">
+                  {st.label}
+                </strong>
+                <span className="text-[11.5px] text-ink/70">{st.sub}</span>
+                {i < 2 && (
+                  <span
+                    className="absolute -right-2 top-1/2 z-10 grid h-5 w-5 -translate-y-1/2 place-items-center rounded-full bg-ink text-white"
+                    aria-hidden="true"
+                  >
+                    <Icon name="arrow-right" size={11} />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+          <ul className="mt-4 flex flex-col gap-2">
+            {support.points.slice(1).map((p) => (
+              <li key={p} className="flex items-start gap-2 text-sm text-ink/85">
+                <Icon name="check" size={17} className="mt-0.5 shrink-0 text-brand-deep" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /**
  * Jump-link click. Sections lower down render as they scroll into view, so a
  * far target (the FAQ) moves while the smooth scroll runs. Scroll once, then
@@ -333,52 +355,45 @@ export function CoursePage({
   /** Optional cross-sell shown above the syllabus; only pages that pass it change. */
   related?: ReactNode;
 }) {
-  useFxList();
-  const shownTagline = <FeeText text={data.tagline} />;
-  const shownLive = data.liveNote != null ? <FeeText text={data.liveNote} /> : null;
+  const shownTagline = data.tagline;
   const feeKey = data.feeSlug ?? data.slug;
-  const teacherNote = TEACHER_NOTE[data.slug] ?? TEACHER_NOTE[feeKey];
-  const educator = educatorForCourse(data.slug);
-  const waPrimary = data.waDemo ?? `Hi, I want a free consultation for ${data.title}.`;
-  const waSyllabus = `Hi, I want a free consultation for ${data.title} and the fees.`;
+  const story = feeKey in COURSE_STORY ? COURSE_STORY[feeKey as CourseSlug] : null;
+  // The course's own teacher; a course with none assigned shows the lead educator.
+  const teacher = educatorForCourse(data.slug) ?? (story ? EDUCATORS.sunanda : undefined);
+  const waPrimary = data.waDemo ?? waConsult(data.title);
+  const waSyllabus = `Hi, I'd like the syllabus and batch timings for ${data.title}.`;
+  const facts = isPackageSlug(feeKey) ? LINEUP[feeKey] : null;
   const faqs = courseFaqs(data);
   const snapshot = (
     <SnapshotCard
       // Same one-line badge as the homepage; the batch detail is the first row.
       badge="Live · Enrolling Now"
       eyebrow="Course fee starts at"
-      headline={isIntlSlug(feeKey) ? feeHeadline(data.price, feeKey) : { big: data.price }}
-      subnote={
-        <>
-          {data.duration} ·{" "}
-          {isIntlSlug(feeKey) ? (
-            <FeePair inr="inclusive of taxes" usd={intlUnit()} />
-          ) : (
-            "inclusive of taxes"
-          )}
-        </>
-      }
+      headline={feeHeadline(data.price)}
+      subnote={<>{data.duration} · inclusive of taxes</>}
       rows={[
         {
           tone: "brand",
           icon: SnapIcons.people,
           big: data.snapshotBatchBig ?? "About 6 learners",
-          small: "in a live batch · up to 2 classes a week, 90 min",
+          small: `in a live batch · ${facts ? facts.format : "live classes"}`,
         },
         {
           tone: "indigo",
           icon: SnapIcons.calendar,
-          big: "Daily",
-          small: "practice in the Bolo app, with a streak",
+          big: facts?.stayShort ?? "Month by month",
+          small: facts
+            ? "is what most learners need. A typical stay, not a promise"
+            : "pay one month at a time",
         },
         {
           tone: "violet",
           icon: SnapIcons.cap,
           big: "Weekly",
-          small: "teacher review of your reading & speaking",
+          small: "teacher review, plus the Bolo practice library",
         },
       ]}
-      footer="Message Anytime · Replies 10am–midnight IST every day"
+      footer="Replies on WhatsApp 10am–midnight IST"
     />
   );
   return (
@@ -390,96 +405,69 @@ export function CoursePage({
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-start">
-          <div className="hero-bob text-cream">
+          <div className="hero-bob min-w-0 text-cream">
             <Link
               to="/english-career"
-              className="text-sunshine font-display font-semibold text-sm inline-flex items-center gap-1 hover:underline"
+              className="inline-flex min-h-[48px] items-center gap-1 font-display text-sm font-semibold text-sunshine hover:underline"
             >
-              <Icon name="arrow-right" size={14} className="rotate-180" /> {data.category}
+              <Icon name="arrow-right" size={14} className="rotate-180" /> All courses
             </Link>
-            <div className="mt-3 flex items-start gap-2">
-              <Icon name={data.icon} size={36} className="mt-1 shrink-0 text-sunshine" />
-              <h1 className="text-4xl md:text-6xl font-extrabold text-cream leading-[1.05]">
-                {data.title}
-              </h1>
-            </div>
-            <div className="mt-5 space-y-3 text-sm">
-              <div className="flex flex-wrap gap-3">
-                <span
-                  id="fees"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sunshine text-ink font-bold"
-                >
-                  <Icon name="rupee" size={14} className="lws-inr" />
-                  <FeeText text={data.price} />
+            <h1 className="mt-1 text-[2.35rem] font-extrabold leading-[1.04] text-cream md:text-6xl">
+              {data.title}
+              {story && (
+                <span className="mt-2 block font-display text-lg font-bold leading-snug text-white md:text-2xl">
+                  {story.searchLine}
                 </span>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
-                  <Icon name="clock" size={14} className="text-sage" />
-                  {data.duration}
-                </span>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
-                  <Icon name="users" size={14} className="text-sage" />
-                  {data.format}
-                </span>
-              </div>
-              {(data.durationQualifier || data.continueNote) && (
-                <div className="flex flex-wrap gap-3">
-                  {data.durationQualifier && (
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
-                      <Icon name="compass" size={14} className="text-sage" />
-                      {data.durationQualifier}
-                    </span>
-                  )}
-                  {data.continueNote && (
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 border border-cream/20">
-                      <Icon name="refresh" size={14} className="text-sage" />
-                      {data.continueNote}
-                    </span>
-                  )}
-                </div>
               )}
+            </h1>
+            <p className="mt-3 max-w-xl font-display text-lg font-bold text-sunshine md:text-xl">
+              {facts?.heroLine ?? shownTagline}
+            </p>
+            {facts?.minLevel && <LevelBar min={facts.minLevel} className="mt-3 md:mt-5" />}
+            {facts && (
+              <FactBlocks
+                tone="dark"
+                reply={false}
+                className="mt-3 max-w-xl md:mt-4"
+                items={[
+                  {
+                    icon: "rupee",
+                    tone: "sun",
+                    top: facts.display,
+                    sub: facts.perWeek === null ? "once, all-inclusive" : "a month, all-inclusive",
+                  },
+                  {
+                    icon: "calendar",
+                    tone: "brand",
+                    top: facts.formatShort,
+                    sub: "live, not daily",
+                  },
+                  {
+                    icon: "users",
+                    tone: "indigo",
+                    top: "About 6",
+                    sub: "in a batch, same teacher",
+                  },
+                ]}
+              />
+            )}
+            <div id="fees" className="mt-5 max-w-xl md:mt-6" data-cta-location="hero">
+              <ConsultCta message={waPrimary} tone="dark" facts={false} levelTest />
             </div>
-            <div className="mt-6 flex flex-wrap gap-3" data-cta-location="hero">
-              <WaButton message={waPrimary} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <WaButton message={waPrimary} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
-            </div>
-            <p className="mt-3 text-sm text-white/95">
+            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90">
               <a
                 href={RATING.readUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-sunshine hover:underline"
+                className="inline-flex min-h-[48px] items-center gap-1.5 font-semibold text-sunshine hover:underline"
               >
-                ★ {RATING.value} · {RATING.count} {RATING.source} reviews
-              </a>{" "}
-              · <FeeText text={TEACHER_PROMISE} />
-            </p>
-            <p className="mt-5 text-lg text-white max-w-2xl">{shownTagline}</p>
-            {teacherNote && <p className="mt-2 text-base text-white/90">{teacherNote}</p>}
-            <p className="mt-3 text-sm text-white/90">
-              {shownLive ??
-                "✓ 100% online live · ✓ About 6 in a batch · ✓ Flexible afternoon · evening · night slots · ✓ Kolkata, pan-India, now worldwide"}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <DemoButton size="md" />
-              <LevelTestButton />
-            </div>
-            <p className="mt-3 text-sm text-white/90">
-              <FeeText text={CONSULTATION.hook} /> WhatsApp{" "}
-              <a
-                href={waLink(waPrimary)}
-                className="font-semibold underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {WHATSAPP_DISPLAY}
+                <Icon name="star" size={15} /> {RATING.value} · {RATING.count} {RATING.source}{" "}
+                reviews
               </a>
-              .
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="clock" size={15} /> A teacher replies on WhatsApp within 24 hours.
+              </span>
             </p>
-            <PaymentTrust tone="dark" className="mt-4" />
           </div>
           <div className="hidden lg:block relative">{snapshot}</div>
         </div>
@@ -493,10 +481,11 @@ export function CoursePage({
       >
         <div className="container-x flex gap-2 overflow-x-auto py-2.5 text-sm font-display font-bold no-scrollbar">
           {[
-            isPackageSlug(feeKey) && { href: "#included", label: "Fees & what's included" },
-            { href: "#syllabus", label: "What you'll learn" },
-            { href: "#outcomes", label: "Outcomes" },
-            data.testimonials?.length ? { href: "#stories", label: "Reviews" } : null,
+            story && { href: "#for-you", label: "For you?" },
+            story && { href: "#in-class", label: "In a class" },
+            data.visuals && { href: "#roadmap", label: "Timeline" },
+            isPackageSlug(feeKey) && { href: "#included", label: "Fees" },
+            { href: "#syllabus", label: "Syllabus" },
             faqs.length > 0 && { href: "#faq", label: "FAQ" },
           ]
             .filter((l): l is { href: string; label: string } => Boolean(l))
@@ -505,7 +494,7 @@ export function CoursePage({
                 key={l.href}
                 href={l.href}
                 onClick={(e) => jumpTo(e, l.href)}
-                className="shrink-0 rounded-full border border-border px-3.5 py-1.5 text-ink/85 hover:border-brand hover:text-brand"
+                className="inline-flex min-h-[48px] shrink-0 items-center rounded-full border border-border px-3.5 text-ink/85 hover:border-brand hover:text-brand sm:min-h-[40px]"
               >
                 {l.label}
               </a>
@@ -513,99 +502,26 @@ export function CoursePage({
         </div>
       </nav>
 
-      {/* Mobile snapshot card */}
-      <section className="hero-light lg:hidden bg-paper py-8">
-        <div className="container-x flex justify-center">
-          <div className="relative w-full max-w-[28rem]">{snapshot}</div>
-        </div>
-      </section>
-
-      {data.native && <NativeBlock native={data.native} />}
-
-      {data.slug === "spoken-english" && (
-        <section
-          className="border-b border-border bg-bolo-mint/40 py-5"
-          aria-label="Also taught in Hindi and Bengali"
-        >
-          <div className="container-x flex flex-wrap items-center gap-3 text-sm md:text-base">
-            <span className="font-bold text-ink">Prefer help in your own language?</span>
-            <Link
-              to="/course-spoken-english-hindi"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-bold text-bolo-teal shadow-sm hover:underline"
-            >
-              Hindi to English <Icon name="arrow-right" size={16} />
-            </Link>
-            <Link
-              to="/course-spoken-english-bengali"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-bold text-bolo-teal shadow-sm hover:underline"
-            >
-              Bengali to English <Icon name="arrow-right" size={16} />
-            </Link>
-            <span className="text-ink/70">
-              Same course and fee — a teacher who speaks your language.
-            </span>
+      {/* The template (strategy, "Template for every course page"): answer,
+          for you / not for you, inside a class, honest timeline, teacher,
+          stories, fee box, FAQ, check your level. */}
+      {story ? (
+        <CourseAnswer slug={feeKey as CourseSlug} />
+      ) : (
+        <section className="hero-light lg:hidden bg-paper py-8">
+          <div className="container-x flex justify-center">
+            <div className="relative w-full max-w-[28rem]">{snapshot}</div>
           </div>
         </section>
       )}
 
-      {/* WHY WE'RE DIFFERENT — all-in-one at a low cost */}
-      <WhyDifferent compact level={levelForCourse(feeKey)} />
+      {data.native && <NativeBlock native={data.native} />}
 
-      {/* OUTCOMES */}
-      <section className="section" id="outcomes">
-        <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
-          <SmartImage
-            src={data.midImage}
-            alt={`${data.title} outcomes`}
-            className="rounded-3xl shadow-lg h-[360px] w-full"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-          <div>
-            <SectionHeader
-              align="left"
-              eyebrow="What You'll Achieve"
-              eyebrowTone="sun"
-              title={<>By the end, you'll be able to…</>}
-              subtitle="Real, measurable outcomes, not just lecture hours."
-            />
-            <ul className="grid sm:grid-cols-2 gap-3">
-              {data.outcomes.map((o) => (
-                <li
-                  key={o}
-                  className="flex items-start gap-3 p-4 bg-white rounded-xl border border-border"
-                >
-                  <span className="mt-0.5 h-6 w-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
-                    <Icon name="check" size={14} />
-                  </span>
-                  <span className="text-ink/85 text-sm leading-relaxed">{o}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <WaButton message={waPrimary} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
-              <DemoButton />
-            </div>
-          </div>
-        </div>
-      </section>
+      {story && <CourseFit slug={feeKey as CourseSlug} />}
 
-      {data.visuals && (
-        <>
-          <ClassSplit title={data.title} visuals={data.visuals} />
-          <Roadmap title={data.title} visuals={data.visuals} />
-          <CoverageMap title={data.title} visuals={data.visuals} />
-        </>
-      )}
+      {data.support && <SupportBlock support={data.support} />}
 
-      {/* MEET YOUR EDUCATOR — the named teacher of this course */}
-      {educator && <CourseEducator educator={educator} slug={data.slug} />}
-
-      {/* COMPLETE PACKAGE — live classes + Bolo + same teacher */}
-      {isPackageSlug(feeKey) && <CourseIncluded slug={feeKey} />}
-
-      {related && <div className="container-x py-8 md:py-10">{related}</div>}
+      {story && <CourseInClass slug={feeKey as CourseSlug} />}
 
       {/* CURRICULUM */}
       <section className="section bg-brand-soft/40" id="syllabus">
@@ -614,7 +530,7 @@ export function CoursePage({
             eyebrow="Curriculum"
             eyebrowTone="indigo"
             title={`Full ${data.title} Syllabus`}
-            subtitle="Every module is taught live, with hands-on activities, quizzes and feedback."
+            subtitle="Every module is taught live, and each one comes back later, harder, so you keep it."
           />
           <Reveal stagger className="grid md:grid-cols-2 gap-5">
             {data.modules.map((m, i) => (
@@ -653,6 +569,63 @@ export function CoursePage({
         </div>
       </section>
 
+      {data.visuals && (
+        <Roadmap
+          title={data.title}
+          visuals={data.visuals}
+          lead={story ? <CourseTimeline slug={feeKey as CourseSlug} /> : undefined}
+        />
+      )}
+
+      {/* OUTCOMES */}
+      <section className="section" id="outcomes">
+        <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
+          <SmartImage
+            src={data.midImage}
+            alt={`${data.title} outcomes`}
+            className="rounded-3xl shadow-lg h-[360px] w-full"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+          />
+          <div>
+            <SectionHeader
+              align="left"
+              eyebrow="What You'll Achieve"
+              eyebrowTone="sun"
+              title={<>By the end, you'll be able to…</>}
+              subtitle={
+                facts
+                  ? `What most learners can do after ${facts.stayShort}. A typical stay, not a promise.`
+                  : undefined
+              }
+            />
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {data.outcomes.map((o) => (
+                <li
+                  key={o}
+                  className="flex items-start gap-3 p-4 bg-white rounded-xl border border-border"
+                >
+                  <span className="mt-0.5 h-6 w-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
+                    <Icon name="check" size={14} />
+                  </span>
+                  <span className="text-ink/85 text-sm leading-relaxed">{o}</span>
+                </li>
+              ))}
+            </ul>
+            <ConsultCta message={waPrimary} facts={false} className="mt-6" />
+          </div>
+        </div>
+      </section>
+
+      {/* The teacher, named, with a photo. */}
+      {teacher && <CourseEducator educator={teacher} slug={data.slug} courseTitle={data.title} />}
+
+      {story && <CourseStories slug={feeKey as CourseSlug} />}
+
+      {/* Fee box: what the fee includes, the fee, then Book a consultation. */}
+      {isPackageSlug(feeKey) && <CourseIncluded slug={feeKey} />}
+
+      {related && <div className="container-x py-8 md:py-10">{related}</div>}
+
       <CourseLadder highlight={feeKey} />
 
       {data.projects && data.projects.length > 0 && (
@@ -687,27 +660,14 @@ export function CoursePage({
         </section>
       )}
 
-      {data.testimonials && data.testimonials.length > 0 && (
-        <section className="section" id="stories">
-          <div className="container-x">
-            <SectionHeader
-              eyebrow="Student Stories"
-              eyebrowTone="coral"
-              title="Real Results from Real Learners"
-            />
-            <TestimonialSlider items={data.testimonials} />
-          </div>
-        </section>
-      )}
-
       {(RELATED_GUIDES[data.slug]?.length ?? 0) > 0 && (
         <section className="section bg-brand-soft/30" id="guides">
           <div className="container-x">
             <SectionHeader
-              eyebrow="Free Learning Guides"
+              eyebrow="Guides"
               eyebrowTone="indigo"
               title={`Practise ${data.title} Between Classes`}
-              subtitle="Use these practical lessons before your consultation or between live sessions."
+              subtitle="Short lessons to read before your consultation or between classes."
             />
             <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
               {RELATED_GUIDES[data.slug].map((guide) => (
@@ -734,7 +694,7 @@ export function CoursePage({
                 align="left"
                 eyebrow="FAQs"
                 title={`${data.title} — Questions & Answers`}
-                subtitle="Anything else? Message anytime: WhatsApp replies during 10am–midnight IST every day."
+                subtitle="Anything else? Message anytime: WhatsApp replies 10am–midnight IST."
               />
               <SmartImage
                 src={data.footerImage}
@@ -763,6 +723,8 @@ export function CoursePage({
           </div>
         </section>
       )}
+
+      {story && <CourseLevelCta slug={feeKey as CourseSlug} waMessage={waPrimary} />}
     </Layout>
   );
 }

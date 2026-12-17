@@ -320,7 +320,7 @@
   --tile-red: #cc3a55;
   --gold: #d4a23c;
 
-  /* Bolo app (Nov 2026): teal app chrome on white, parrot green, streak flame.
+  /* Bolo app (Nov 2026): teal app chrome on white, parrot green, amber accents.
      White on teal 5.07:1, white on teal-deep 6.46:1, teal on mint 4.52:1. */
   --bolo-teal: #0a7c73;
   --bolo-teal-deep: #086a62;
@@ -964,6 +964,39 @@ section > .container-x {
   .btn-ghost-white:hover {
     background: rgba(255, 255, 255, 0.12);
   }
+  /* Book a consultation: the one selling button. At least 52 px tall on a
+     phone (cleanup doc, December 2026). */
+  .btn.consult-btn {
+    min-height: 56px;
+    font-size: 1.06rem;
+    letter-spacing: 0.005em;
+  }
+  /* Ask on WhatsApp beside it on computers: outlined, so it stays second. */
+  .btn-outline-wa {
+    background: #fff;
+    color: #0b6b39;
+    border: 2px solid #25d366;
+  }
+  .btn-outline-wa:hover {
+    background: #eafbf1;
+  }
+  /* Phone sticky bar: slides in only while no consultation button is on
+     screen; never covers a focused form field. */
+  .sticky-cta {
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+  .sticky-cta[data-hidden="true"] {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticky-cta {
+      transition: none;
+    }
+  }
   /* Light-fill buttons must keep dark text even inside dark sections, where the
      contrast safety-net (higher specificity) would otherwise flip it to light
      and leave it unreadable on yellow/coral. Neither changes text on hover. */
@@ -978,7 +1011,8 @@ section > .container-x {
     background: #fff;
     border-radius: 1.1rem;
     padding: 1.1rem;
-    border: 1px solid #d4ded7;
+    /* No borders (December 2026 design rule): the shadow separates the card. */
+    border: 0;
     box-shadow:
       0 2px 4px rgba(14, 36, 22, 0.05),
       0 14px 34px -22px rgba(8, 70, 51, 0.35);
@@ -1597,6 +1631,44 @@ html.js [data-viz="in"] .viz-draw {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
 }
+/* Dark text on the amber fact tile, wherever the tile sits (dark bands force
+   white text on li and span). */
+.fact-ink > span:last-child,
+.fact-ink > span:last-child * {
+  color: #1c1917 !important;
+}
+/* Second-row hero buttons: Check your level (saffron) and WhatsApp (green). */
+.btn.level-btn {
+  background: #ffd36b;
+  color: var(--ink);
+  border: 1.5px solid #ffd36b;
+  border-radius: 100vmax;
+}
+.btn.level-btn:hover {
+  background: #ffc53d;
+}
+.btn.wa-btn {
+  background: #0b6e3a;
+  color: #ffffff;
+  border: 1.5px solid #0b6e3a;
+  border-radius: 100vmax;
+}
+.btn.wa-btn:hover {
+  background: #095c31;
+}
+.btn.duo-btn {
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+}
+.hero-teal .btn.level-btn,
+.hero-teal .btn.level-btn * {
+  color: var(--ink);
+}
+.hero-teal .btn.wa-btn,
+.hero-teal .btn.wa-btn * {
+  color: #ffffff;
+}
 .hero-teal {
   color: #ffffff;
   background: #034a38;
@@ -2021,15 +2093,20 @@ main h1 {
 
 /* --------------------------------------------------------- phone touch ---
    On phones every FAQ question and every standalone small link or chip is
-   at least 40px tall, so a thumb hits it first time. Desktop is unchanged.
-   (Links inside running text are exempt, as WCAG allows.) */
+   at least 48px tall, so a thumb hits it first time (the wording plan's
+   phone check). Desktop is unchanged. Links inside running text are exempt,
+   as WCAG allows. */
 @media (max-width: 639px) {
   main summary {
-    min-height: 2.5rem;
+    min-height: 3rem;
     padding-block: 0.4rem;
   }
-  main a.inline-flex:not(.btn) {
-    min-height: 2.5rem;
+  main a.inline-flex:not(.btn),
+  footer a.inline-flex:not(.btn) {
+    min-height: 3rem;
+  }
+  .btn-sm {
+    min-height: 48px;
   }
 }
 
@@ -3042,6 +3119,18 @@ main h1 {
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* Dark tiles inside light sections (the course page's "typical stay" card):
+   same escape as the golden card, so their text stays light. */
+.dark-tile p {
+  color: #fff;
+}
+.dark-tile p.text-white\/85 {
+  color: rgba(255, 255, 255, 0.85);
+}
+.dark-tile p.text-\[\#FFD479\] {
+  color: #ffd479;
+}
+
 /* GDPI page: counts, round matrix, market chart (layered so utilities win). */
 @layer components {
   /* ---- Counts: coloured tiles with a big ghost icon. */
@@ -4007,8 +4096,93 @@ main h1 {
   }
 }
 
-/* Outside India only the admission tile shows (per-class maths is rupees).
-   Unlayered so it beats the grid-cols-3 utility. */
-html.lws-intl .gdpi .fee-tiles {
-  grid-template-columns: minmax(0, 15rem);
+/* Final call to action: a thin line joins the numbered consultation steps. */
+.consult-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 1.125rem;
+  top: 2.25rem;
+  bottom: -1rem;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ------------------------------------------------ level check (Dec 2026) ---
+   One movement per step change, transform and opacity only. Nothing loops.
+   Reduced motion: everything appears at once and the star burst is not drawn.
+   No confetti: the mascots' confetti groups stay hidden inside the test. */
+.lt .m-confetti,
+.lt .m-clap-burst {
+  display: none;
+}
+.lt-meter-fill {
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lt-step {
+    animation: lt-step 200ms var(--ease-pro) both;
+  }
+  .lt-pulse {
+    animation: lt-pulse 240ms ease-out 1;
+  }
+  .lt-meter-fill {
+    animation: lt-meter 600ms var(--ease-pro) both;
+  }
+  .lt-enter {
+    animation: lt-enter 320ms var(--ease-pro) 600ms both;
+  }
+  .lt-burst > span {
+    animation: lt-burst 420ms ease-out 650ms both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-burst {
+    display: none;
+  }
+}
+@keyframes lt-step {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lt-pulse {
+  50% {
+    transform: scale(1.025);
+  }
+}
+@keyframes lt-meter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes lt-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lt-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1);
+  }
 }

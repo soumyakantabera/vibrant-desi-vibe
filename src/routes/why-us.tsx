@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ConsultButton } from "@/components/ConsultCta";
 import { PAGES, RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
@@ -14,10 +15,8 @@ import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
 import { BoloMention } from "@/components/bolo/BoloSections";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
-import { CHAT_CTA, CHAT_MSG, DEMO_CTA, DEMO_MSG } from "@/lib/whatsapp";
-import { FeeText, MarketCopy, feeHeadline } from "@/components/FeeText";
-import { intlUnit } from "@/lib/intl-fees";
-import { useFxList } from "@/hooks/use-intl-market";
+import { CHAT_CTA, CHAT_MSG } from "@/lib/whatsapp";
+import { feeHeadline } from "@/lib/fees";
 
 export const Route = createFileRoute("/why-us")({
   component: Page,
@@ -37,7 +36,7 @@ export const Route = createFileRoute("/why-us")({
               {
                 "@type": "ListItem",
                 position: 1,
-                name: "₹999/month live teaching, inclusive of taxes",
+                name: "₹1,499/month live teaching, inclusive of taxes",
               },
               {
                 "@type": "ListItem",
@@ -52,7 +51,7 @@ export const Route = createFileRoute("/why-us")({
               {
                 "@type": "ListItem",
                 position: 4,
-                name: "500+ learners across 11 Indian states from ₹999/month",
+                name: "500+ learners across 11 Indian states from ₹1,499/month",
               },
             ],
           }),
@@ -84,22 +83,21 @@ const MARKET = [
     icon: "trophy" as const,
     tag: "Brand-name groups",
     title: "Curriculum. Limited talking.",
-    body: "Structured CEFR groups, often 8–12. British Council India lists classroom modules at ₹8,900–₹9,900 for 22.5 hours and online credit packs from ₹10,350 for 15 hours. Real curriculum. We train speaking from ₹999/mo, inclusive of taxes. Sit IELTS with the test board when a visa or university form actually asks — we do not sell that paper.",
+    body: "Structured CEFR groups, often 8–12. British Council India lists classroom modules at ₹8,900–₹9,900 for 22.5 hours and online credit packs from ₹10,350 for 15 hours. Real curriculum. We train speaking from ₹1,499/mo, inclusive of taxes. Sit IELTS with the test board when a visa or university form actually asks — we do not sell that paper.",
     stat: "₹8,900+ / 22.5 hrs",
   },
   {
     color: "brand" as const,
     icon: "smile" as const,
     tag: "Learn With Smile",
-    title: "₹999/mo. 7 years. 500+.",
+    title: "₹1,499/mo. 7 years. 500+.",
     body: `${RATING_DISPLAY} on ${RATING.source} (${RATING.count} reviews). Named teacher, 7 years, 500+ learners. Inclusive of taxes. Batches have about 6 learners so you actually speak.`,
-    stat: "From ₹999/mo · inclusive of taxes",
+    stat: "From ₹1,499/mo · inclusive of taxes",
   },
 ];
 
 function Page() {
-  useFxList();
-  const wa = "Hi, I want a free consultation for spoken English at Learn With Smile.";
+  const wa = "Hi, I want a course consultation for spoken English at Learn With Smile.";
   return (
     <Layout waMessage={wa} footerImage={IMG.liveClass}>
       <section className="hero-teal relative overflow-hidden">
@@ -124,16 +122,13 @@ function Page() {
             </h1>
             <p className="mt-5 text-base text-white md:text-lg">
               A teacher who knows your name. 500+ learners, 7 years, about 6 in a batch. You speak
-              every class. Kolkata, pan-India, now worldwide.{" "}
-              <FeeText text="From ₹999/mo, inclusive of taxes." />
+              every class. Kolkata and live online across India. From ₹1,499/mo, inclusive of taxes.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <WaButton message={wa} variant="wa" size="lg">
                 {CHAT_CTA}
               </WaButton>
-              <WaButton message={wa} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
+              <ConsultButton size="lg" />
               <Link to="/english-institute-comparison-india" className="btn btn-white btn-lg">
                 Compare the market
               </Link>
@@ -144,13 +139,8 @@ function Page() {
               <SnapshotCard
                 badge={`Why ${RATING.count} Google reviews`}
                 eyebrow="What you actually get"
-                headline={feeHeadline("₹999/mo", "spoken-english")}
-                subnote={
-                  <MarketCopy
-                    inr="inclusive of taxes · Kolkata-born · heard across India"
-                    usd={`${intlUnit()} · international fee`}
-                  />
-                }
+                headline={feeHeadline("₹1,499/month")}
+                subnote="inclusive of taxes · Kolkata-born · heard across India"
                 rows={[
                   {
                     tone: "brand",
@@ -161,8 +151,8 @@ function Page() {
                   {
                     tone: "indigo",
                     icon: SnapIcons.refresh,
-                    big: "Free",
-                    small: "Consultation on WhatsApp",
+                    big: "1 min",
+                    small: "Level check, then a teacher hears you",
                   },
                   {
                     tone: "coral",
@@ -194,13 +184,13 @@ function Page() {
                 key={m.tag}
                 className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl"
               >
-                <FeatureCard icon={m.icon} color={m.color} title={<FeeText text={m.title} />}>
+                <FeatureCard icon={m.icon} color={m.color} title={m.title}>
                   <span className="mb-2 block text-xs font-display font-bold uppercase tracking-wider text-ink/60">
                     {m.tag}
                   </span>
-                  <FeeText text={m.body} />
+                  {m.body}
                   <span className="mt-3 block font-display text-sm font-extrabold text-ink">
-                    <FeeText text={m.stat} />
+                    {m.stat}
                   </span>
                 </FeatureCard>
               </article>
@@ -235,15 +225,8 @@ function Page() {
           <FeatureCard icon="play" color="brand" title="100% Live, Always">
             Real teacher, real time, real Q&A. No passive video sold as a class.
           </FeatureCard>
-          <FeatureCard
-            icon="rupee"
-            color="sunshine"
-            title={<FeeText text="From ₹999/mo, inclusive of taxes" />}
-          >
-            <MarketCopy
-              inr="No material fee. Monthly UPI."
-              usd={`No material fee. Billed monthly in ${intlUnit()}.`}
-            />
+          <FeatureCard icon="rupee" color="sunshine" title="From ₹1,499/mo, inclusive of taxes">
+            No material fee. Monthly UPI.
           </FeatureCard>
           <FeatureCard icon="star" color="coral" title={`${RATING_DISPLAY} ${RATING.source}`}>
             {RATING.count} reviews. Named outcomes on Success Stories — not a guaranteed job.
@@ -280,10 +263,8 @@ function Page() {
         faqs={PAGES["/why-us"].faqs ?? []}
         eyebrow="Why Us FAQs"
         title="How We Teach — Questions Answered"
-        subtitle={
-          <FeeText text="₹999/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6." />
-        }
-        waMessage="Hi, I want a free consultation to know how your spoken English classes work."
+        subtitle="₹1,499/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6."
+        waMessage="Hi, I want a course consultation to know how your spoken English classes work."
       />
 
       <section className="hero-light section bg-paper">
@@ -298,15 +279,13 @@ function Page() {
           <div className="text-cream">
             <h2 className="text-cream section-title">Ready to start?</h2>
             <p className="mt-3 text-white/95">
-              <FeeText text="Chat on WhatsApp. 7 years, 500+ learners, from ₹999/mo, inclusive of taxes." />
+              Chat on WhatsApp. 7 years, 500+ learners, from ₹1,499/mo, inclusive of taxes.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <WaButton message={wa} variant="wa" size="lg">
                 {CHAT_CTA}
               </WaButton>
-              <WaButton message={wa} variant="sun" size="lg">
-                {DEMO_CTA}
-              </WaButton>
+              <ConsultButton size="lg" />
               <Link to="/english-class-fees-india" className="btn btn-ghost-white">
                 See fees in India
               </Link>

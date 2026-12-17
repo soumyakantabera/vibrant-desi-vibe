@@ -1,5 +1,4 @@
-import { COUNTRY_CODES, TZ_TO_COUNTRY } from "./country";
-import { BOT_UA, fxBootData } from "./intl-fees";
+import { OLD_COUNTRY_CODES } from "./old-country-codes";
 
 /**
  * The boot gate: the few lines that decide when the site is allowed to appear.
@@ -100,6 +99,7 @@ const FADE_MS = 380;
 
 const BOOT_SCRIPT_SOURCE = `(function () {
   var d = document, root = d.documentElement, w = window;
+  var OLD_CC = " ${OLD_COUNTRY_CODES.join(" ").toLowerCase()} ";
   if (w.__lwsBoot) return; // index.html and the SSR shell both carry this
 
   // Class flags. React treats <html> as an element it owns and drops classes
@@ -120,114 +120,15 @@ const BOOT_SCRIPT_SOURCE = `(function () {
   };
   apply();
 
-  // Country link: /gb, /us, /eu, /in, or /gb/<page>. Store the country (locked:
-  // location detection will not replace it, see src/lib/country.ts). For
-  // people the prefix stays in the address bar and src/router.tsx serves the
-  // app under it, so every link on the site keeps /gb and a URL can be copied
-  // as it is. Crawlers get the prefix dropped and see the plain India URL.
-  var CC = " ${COUNTRY_CODES.join(" ").toLowerCase()} ";
-  var urlIso = "";
+  // Old country links (/gb, /us, /eu, /gb/<page> …) from before December
+  // 2026, when the site showed fees for other countries. Courses are India
+  // only now: drop the prefix and show the plain page, keeping query and hash.
   try {
     var lp = /^[/]([A-Za-z]{2})([/].*)?$/.exec(w.location.pathname);
-    if (lp && CC.indexOf(" " + lp[1].toLowerCase() + " ") >= 0) {
-      urlIso = lp[1].toUpperCase();
-      var crawler = false;
-      try {
-        crawler = !!(w.navigator && w.navigator.webdriver) || ${BOT_UA}.test((w.navigator && w.navigator.userAgent) || "");
-      } catch (e3) {}
-      if (crawler) {
-        w.history.replaceState(w.history.state, "", (lp[2] || "/") + w.location.search + w.location.hash);
-      } else {
-        w.__lwsCountryBase = "/" + lp[1].toLowerCase();
-        if (lp[1] !== lp[1].toLowerCase()) {
-          w.history.replaceState(w.history.state, "", w.__lwsCountryBase + (lp[2] || "") + w.location.search + w.location.hash);
-        }
-      }
-      w.localStorage.setItem("lws.country.v1", JSON.stringify({ iso2: urlIso, source: "url" }));
+    if (lp && OLD_CC.indexOf(" " + lp[1].toLowerCase() + " ") >= 0) {
+      w.location.replace((lp[2] || "/") + w.location.search + w.location.hash);
     }
   } catch (e) {}
-  if (w.MutationObserver) {
-    new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ["class"] });
-  }
-
-  // Fee market. Both labels are already in the HTML. This class is set before
-  // the body is parsed, so the first paint — including the paint under the
-  // veil — shows the right one. React will try to strip classes it did not
-  // render; the name stays in flags, and the observer puts it back.
-  var TZ = ${JSON.stringify(TZ_TO_COUNTRY)};
-  var bot = false;
-  try {
-    bot = !!(w.navigator && w.navigator.webdriver) || ${BOT_UA}.test((w.navigator && w.navigator.userAgent) || "");
-  } catch (e) {}
-  var readIso = function () {
-    if (urlIso) return urlIso;
-    try {
-      var raw = w.localStorage.getItem("lws.country.v1");
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        // A country link, or last visit's IP lookup. Not the old footer picker.
-        var src = parsed && parsed.source;
-        var stored = (src === "url" || src === "ip") && parsed.iso2 ? String(parsed.iso2).toUpperCase() : "";
-        if (/^[A-Z]{2}$/.test(stored)) return stored;
-      }
-    } catch (e) {}
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      if (TZ[tz]) return TZ[tz];
-    } catch (e2) {}
-    return "IN";
-  };
-  // Local-currency fee list. The prerendered HTML carries the default
-  // outside-India list; for a country with its own list, the figures inside
-  // .lws-usd are rewritten once the body is parsed (or when main.tsx asks,
-  // just before React copies the page), and stay hidden until then. React
-  // renders the same list itself after that (src/lib/intl-fees.ts).
-  var FX = ${JSON.stringify(fxBootData())};
-  var fc = function (a) { return String.fromCharCode.apply(String, a); };
-  var fxKey = function () {
-    var m = w.__lwsMarket;
-    return (m && m.intl && FX.c[m.iso2]) || "";
-  };
-  var fxDone = "";
-  var rewriteFx = function () {
-    var key = fxKey();
-    var L = key && FX.l[key];
-    if (L && !fxDone && d.body) {
-      fxDone = key;
-      var dm = fc(FX.d.m).split("").map(function (ch) { return "[" + ch + "]"; }).join("");
-      var lm = fc(L.m) + (L.s ? " " : "");
-      var map = { "0": "0" };
-      for (var k = 0; k < FX.d.f.length; k++) map[FX.d.f[k]] = L.f[k];
-      var re = new RegExp("(^|[^A-Za-z])" + dm + "(" + FX.d.f.join("|") + "|0)(?![0-9,])|(^|[^A-Za-z])" + fc(FX.d.c) + "(?![A-Za-z])", "g");
-      var lc = fc(L.c);
-      var spans = d.querySelectorAll(".lws-usd");
-      for (var a = 0; a < spans.length; a++) {
-        var walker = d.createTreeWalker(spans[a], 4, null);
-        var node;
-        while ((node = walker.nextNode())) {
-          var before = node.nodeValue;
-          var after = before.replace(re, function (all, pre, num, pre2) {
-            return num !== undefined && num !== "" ? pre + lm + map[num] : (pre2 || "") + lc;
-          });
-          if (after !== before) node.nodeValue = after;
-        }
-      }
-    }
-    raise("lws-fx-live");
-  };
-  var applyMarket = function (iso2) {
-    var iso = String(iso2 || "IN").toUpperCase();
-    var intl = !bot && iso !== "IN";
-    if (intl) raise("lws-intl");
-    else drop("lws-intl");
-    w.__lwsMarket.iso2 = iso;
-    w.__lwsMarket.intl = intl;
-    if (fxKey()) raise("lws-fx");
-    else drop("lws-fx");
-  };
-  w.__lwsMarket = { iso2: "IN", intl: false, set: function (iso2) { applyMarket(iso2); }, fx: rewriteFx };
-  applyMarket(readIso());
-  d.addEventListener("DOMContentLoaded", function () { if (!w.__lwsFxReact) rewriteFx(); });
 
   var t0 = Date.now(), done = false;
   var need = { css: false, fonts: false, media: false };
@@ -393,11 +294,6 @@ html.js.booting.app-ready::before { opacity: 0; pointer-events: none; }
 @media print {
   html.js.booting body { opacity: 1; }
   html.js.booting::before { display: none; }
-}
-
-.lws-usd { display: none !important; }
-html.lws-intl .lws-inr { display: none !important; }
-html.lws-intl .lws-usd { display: inline !important; }
-html.lws-fx:not(.lws-fx-live) .lws-usd { visibility: hidden; }`;
+}`;
 
 export const BOOT_CSS = compactCss(BOOT_CSS_SOURCE);

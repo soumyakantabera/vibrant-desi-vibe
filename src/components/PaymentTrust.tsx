@@ -51,7 +51,7 @@ export function PaymentTrust({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Secured by Razorpay"
-          className="inline-flex min-h-11 shrink-0 items-center"
+          className="inline-flex min-h-[48px] shrink-0 items-center"
         >
           <img
             src={withBasePath("/payments/razorpay-secured.png")}

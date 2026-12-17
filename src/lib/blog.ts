@@ -21,6 +21,7 @@
  */
 
 import { withJoinFaq } from "@/lib/join-faq";
+import { isNoindex } from "@/lib/noindex";
 
 export type BlogPost = {
   /** URL segment: /blog/<slug>. */
@@ -105,19 +106,19 @@ const DECISION_POSTS: BlogPost[] = [
     title: "Is a Spoken English Course Worth It? 7 Checks Before You Pay",
     seoTitle: "Is a Spoken English Course Worth It? 7-Point Check",
     description:
-      "Seven checks before you pay for a spoken English course: one goal, two fixed slots a week, daily practice, the full course and its fee. Who should wait.",
+      "Seven checks before you pay for a spoken English course: one goal, 2 or 3 fixed classes a week, practice between them, the months and the fee. Who should wait.",
     excerpt:
-      "Whether a course pays off depends on the hours you can give it. Seven checks to run before paying anyone, with each course's total fee.",
+      "Whether a course pays off depends on the hours you can give it. Seven checks to run before paying anyone, with each course's monthly fee.",
     tag: "Guides",
     img: "womanLaptop",
     imgAlt: "Adult learner planning a weekly study schedule on a laptop",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-11-26",
+    dateModified: "2026-12-17",
     readingTime: 3,
-    wordCount: 505,
+    wordCount: 576,
     relatedCourses: [
-      "/course-spoken-english",
+      "/course-communication-fundamentals",
       "/course-intermediate-english",
       "/course-interactive-speaking",
       "/course-gdpi-preparation",
@@ -130,20 +131,20 @@ const DECISION_POSTS: BlogPost[] = [
       "how many hours to learn english speaking",
     ],
     shortAnswer:
-      "It is worth it if you have one clear goal, can keep two 90-minute live classes a week, practise 15–20 minutes on other days, and can pay for the whole course (₹4,797–₹7,996 in total here, inclusive of taxes). If three of the seven checks fail, wait.",
+      "It is worth it if you have one clear goal, can attend 2 or 3 fixed live classes a week for months, practise 15–20 minutes between classes, and can pay month by month (from ₹1,499/month here, inclusive of taxes). If three of the seven checks fail, wait.",
     sources: [SRC.niti, SRC.ets, SRC.cambridgeHours],
     faqs: [
       {
         q: "Is a spoken English course worth the money?",
-        a: "Yes, if you have one clear goal, can attend live classes twice a week for the whole course, and practise in between. Cambridge English estimates about 180–200 guided hours to reach A2 and 350–400 for B1, so the hours you put in matter more than the brand.",
+        a: "Yes, if you have one clear goal, can attend 2 or 3 fixed live classes a week for months, and practise in between. Cambridge English estimates about 180–200 guided hours to reach A2 and 350–400 for B1, so the hours you put in matter more than the brand.",
       },
       {
         q: "How much does a full course cost at Learn With Smile?",
-        a: "Inclusive of taxes and paid monthly: Basic Spoken English ₹5,994 over 6 months, Intermediate ₹7,996 over 4 months, Interactive Speaking ₹4,797 over 3 months and GDPI & Interview Preparation ₹4,999 for 1 month. No EMI or auto-debit.",
+        a: "Inclusive of taxes and paid monthly: Communication Fundamentals ₹1,499/month (most stay 4–6 months), Intermediate English Communication ₹1,999/month (8–12 months), Interactive Speaking ₹1,599/month (3–6 months), and GDPI & Interview Preparation ₹4,999 once for 13 classes in 4 weeks. No EMI or auto-debit.",
       },
       {
         q: "Who should not join a spoken English course yet?",
-        a: "Anyone who cannot keep two fixed live slots a week, anyone expecting fluency in 30 days, and anyone who has not tried 15 minutes of daily practice. Try free daily practice for 3–4 weeks first; if you keep it up, you are ready.",
+        a: "Anyone who cannot attend 2 or 3 fixed live classes a week, anyone expecting fluency in a month, and anyone who has never practised on their own. Record yourself for 2 minutes, three times a week, for 3–4 weeks first; if you keep it up, you are ready.",
       },
     ],
   },
@@ -160,11 +161,11 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Adult learner speaking during a live online English class",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-11-26",
+    dateModified: "2026-12-17",
     readingTime: 3,
-    wordCount: 518,
+    wordCount: 560,
     relatedCourses: [
-      "/course-spoken-english",
+      "/course-communication-fundamentals",
       "/course-intermediate-english",
       "/course-interactive-speaking",
     ],
@@ -176,12 +177,12 @@ const DECISION_POSTS: BlogPost[] = [
       "which english course should i take",
     ],
     shortAnswer:
-      "Can't build sentences: Basic Spoken English (₹999/month, 6 months). Errors and fillers: Intermediate (₹1,999/month, 4 months). Know it but freeze: Interactive Speaking (₹1,599/month, 3 months). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 1 month).",
+      "Can't build sentences yet: Communication Fundamentals (₹1,499/month, 3 × 60 min a week, starting with a brush-up). Errors and fillers: Intermediate English Communication (₹1,999/month, 2 × 90 min a week). Know it but freeze: Interactive Speaking (₹1,599/month, 2 × 90 min a week). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks).",
     sources: [SRC.cambridgeHours],
     faqs: [
       {
         q: "Which English fluency course should I take?",
-        a: "Match it to your gap. If you can't introduce yourself for 30 seconds, take Basic Spoken English. If you speak with errors and fillers, take Intermediate. If you know the English and freeze in meetings or calls, take Interactive Speaking. If only interviews go wrong, take GDPI & Interview Preparation.",
+        a: "Match it to your gap. If you can't introduce yourself for 30 seconds, take Communication Fundamentals, which starts with a brush-up of the basics. If you speak with errors and fillers, take Intermediate English Communication. If you know the English and freeze in meetings or calls, take Interactive Speaking. If only interviews go wrong and the interview is near, take GDPI & Interview Preparation.",
       },
       {
         q: "What is the difference between fluency and accuracy?",
@@ -189,7 +190,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "Can I become fluent in English in 30 days?",
-        a: "Not from zero. Cambridge English estimates about 180–200 guided hours to reach A2 and 350–400 for B1. In 30 days you can cut hesitation if you already know some English.",
+        a: "No. Cambridge English estimates about 180–200 guided hours to reach A2 and 350–400 for B1. In 30 days you can cut hesitation if you already know some English.",
       },
     ],
   },
@@ -206,10 +207,10 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Small group of adults in a live online English class",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-11-26",
+    dateModified: "2026-12-17",
     readingTime: 2,
-    wordCount: 404,
-    relatedCourses: ["/course-interactive-speaking", "/course-spoken-english"],
+    wordCount: 382,
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
     keywords: [
       "english tutor online",
       "online english tutor india",
@@ -243,10 +244,10 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Learner comparing an online English course with a live class",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-11-26",
+    dateModified: "2026-12-17",
     readingTime: 3,
     wordCount: 547,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "best english speaking course online",
       "coursera english speaking course",
@@ -265,7 +266,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "Is the Rapidex English Speaking Course book enough?",
-        a: "It is a cheap, useful source of sentence patterns, especially for Hindi speakers. A book cannot make you speak aloud or correct you, so pair it with daily speaking practice or a live class.",
+        a: "It is a low-priced, useful source of sentence patterns, especially for Hindi speakers. A book cannot make you speak aloud or correct you, so pair it with regular speaking practice or a live class.",
       },
     ],
   },
@@ -281,9 +282,9 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Professional presenting to colleagues in a meeting",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-11-26",
+    dateModified: "2026-12-17",
     readingTime: 2,
-    wordCount: 434,
+    wordCount: 408,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
     keywords: [
       "public speaking course",
@@ -301,7 +302,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "Does Learn With Smile teach public speaking?",
-        a: "Not as a separate course. Presentations with Q&A are part of Interactive Speaking (3 months, ₹1,599/month, inclusive of taxes), and Intermediate Spoken English ends with a 2–3 minute presentation.",
+        a: "Not as a separate course. Presentations with Q&A are part of Interactive Speaking (3 months, ₹1,599/month, inclusive of taxes), and Intermediate English Communication ends with a 2–3 minute presentation.",
       },
     ],
   },
@@ -323,9 +324,9 @@ const RAW_POSTS: BlogPost[] = [
     author: "Sunanda Dey",
     datePublished: "2026-11-16",
     dateModified: "2026-11-16",
-    readingTime: 5,
-    wordCount: 838,
-    relatedCourses: ["/course-interactive-speaking", "/course-spoken-english"],
+    readingTime: 4,
+    wordCount: 784,
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
     keywords: [
       "how to improve communication skills",
       "how to improve communication skills in english",
@@ -351,7 +352,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a course to improve communication skills in English?",
-        a: "Learn With Smile’s Interactive Speaking (3 months, ₹1,599/month inclusive of taxes, about 6 learners, live online) practises meetings, calls, presentations and polite disagreement. If everyday English is still hard, Basic Spoken English (₹999/month) comes first.",
+        a: "Learn With Smile’s Interactive Speaking (2 live classes a week, ₹1,599/month inclusive of taxes, about 6 learners) practises meetings, calls, presentations and polite disagreement. If full sentences are still hard, Communication Fundamentals (₹1,499/month) comes first.",
       },
     ],
     howTo: {
@@ -382,8 +383,8 @@ const RAW_POSTS: BlogPost[] = [
     datePublished: "2026-11-16",
     dateModified: "2026-11-16",
     readingTime: 4,
-    wordCount: 765,
-    relatedCourses: ["/course-spoken-english", "/course-intermediate-english"],
+    wordCount: 704,
+    relatedCourses: ["/course-communication-fundamentals", "/course-intermediate-english"],
     keywords: [
       "how to improve english vocabulary",
       "how to improve vocabulary for speaking english",
@@ -425,7 +426,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-11-15",
     readingTime: 8,
     wordCount: 1582,
-    relatedCourses: ["/course-spoken-english-hindi", "/course-spoken-english"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-communication-fundamentals"],
     keywords: [
       "daily use english sentences",
       "daily use english sentences with hindi",
@@ -452,7 +453,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a spoken English course taught in Hindi?",
-        a: "Yes. Learn With Smile’s Basic Spoken English — Hindi to English has a Hindi-speaking teacher who explains in Hindi when a concept stalls, then moves you back to English. It is 6 months, ₹999/month inclusive of taxes, live online in a batch of about 6 learners.",
+        a: "The class is in English, with support in Hindi. In Learn With Smile’s Communication Fundamentals the teacher can explain in Hindi when a concept stalls, then moves you back to English. 3 live classes a week, ₹1,499/month inclusive of taxes, in a batch of about 6 learners.",
       },
     ],
     howTo: {
@@ -482,9 +483,9 @@ const RAW_POSTS: BlogPost[] = [
     author: "Sunanda Dey",
     datePublished: "2026-11-15",
     dateModified: "2026-11-15",
-    readingTime: 5,
-    wordCount: 889,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    readingTime: 4,
+    wordCount: 834,
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "daily english speaking practice",
       "english speaking practice",
@@ -541,9 +542,9 @@ const RAW_POSTS: BlogPost[] = [
     author: "Sunanda Dey",
     datePublished: "2026-11-15",
     dateModified: "2026-11-15",
-    readingTime: 6,
-    wordCount: 1146,
-    relatedCourses: ["/course-interactive-speaking", "/course-spoken-english"],
+    readingTime: 5,
+    wordCount: 1089,
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
     keywords: [
       "english conversation practice",
       "english conversation practice for beginners",
@@ -576,38 +577,38 @@ const RAW_POSTS: BlogPost[] = [
     description:
       "Ten checks before you pay for an English class in India: batch size, speaking minutes, GST, named teacher, months upfront, loans, auto-debit and refunds.",
     excerpt:
-      "Cap, minutes, GST, named teacher, free session, reviews, certificate, months upfront, loans and auto-debit, refund in writing. Run them on us too.",
+      "Cap, minutes, GST, named teacher, the session before you pay, reviews, certificate, months upfront, loans and auto-debit, refund in writing. Run them on us too.",
     tag: "Guides",
     img: "speaking",
     imgAlt: "Adult learner comparing online English class options on a laptop",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-11-03",
-    readingTime: 8,
-    wordCount: 1047,
-    relatedCourses: ["/course-spoken-english"],
+    dateModified: "2026-12-17",
+    readingTime: 6,
+    wordCount: 1152,
+    relatedCourses: ["/course-communication-fundamentals"],
     keywords: [
       "how to choose spoken english class india",
       "best spoken english institute checks",
       "spoken english batch size india",
-      "free english consultation vs demo class",
+      "english course consultation vs demo class",
       "engvarta vs british council vs small batch",
       "which english course consultation",
     ],
     shortAnswer:
-      "Ask seven things: batch cap, speaking minutes, GST, named teacher, what the free session actually is (class, pitch, or counselling), review patterns, and certificate vs speaking. Run them on us too.",
+      "Ask seven things: batch cap, speaking minutes, GST, named teacher, what the session before you pay actually is (a class, a pitch, or a teacher who hears you), review patterns, and certificate vs speaking. Run them on us too.",
     faqs: [
       {
         q: "How do I choose a spoken English class in India?",
-        a: "Ignore star ratings until you have a batch number. Ask how many learners usually join, how many minutes you will speak in 60 minutes, whether GST is included, who the teacher is, and what the free session actually is — a class, a counsellor pitch, or counselling that diagnoses your bottleneck. Certificate vs speaking is a different buy: visas need an exam score; Indian interviews hear you talk.",
+        a: "Ignore star ratings until you have a batch number. Ask how many learners usually join, how many minutes you will speak in 60 minutes, whether GST is included, who the teacher is, and what the session before you pay actually is: a class, a counsellor pitch, or a teacher who hears you and names your gap. Certificate vs speaking is a different buy: visas need an exam score; Indian interviews hear you talk.",
       },
       {
         q: "What batch size is small enough to actually speak?",
         a: "Around 6 learners in a 60-minute class gives you roughly 8–10 minutes on the mic. A room of 25–40 often gives 1–2 minutes, sometimes once a week. If a provider will not print a cap, assume the room is crowded.",
       },
       {
-        q: "What should a free English consultation actually give me?",
-        a: "A named diagnosis of your bottleneck, one course recommendation with fee and slot in writing, and answers to your questions. Learn With Smile’s session is counselling, not a class — unlike a counsellor pitch or 15 minutes of app talk. Details: https://www.learnwithsmile.app/free-consultation",
+        q: "What should a course consultation actually give me?",
+        a: "Your level from a teacher who heard you speak, one course recommendation with batch and fee in writing, and answers to your questions. Learn With Smile’s live course consultation is live with an English teacher in a small group, after a 1-minute self-check; it is not a class, and there is no charge. Details: https://www.learnwithsmile.app/course-consultation",
       },
     ],
     howTo: {
@@ -620,7 +621,7 @@ const RAW_POSTS: BlogPost[] = [
         "Divide about 40 speaking minutes by that headcount.",
         "Ask whether the fee is inclusive of GST and whether there is lock-in.",
         "Ask for the named teacher who will remember your errors next week.",
-        "Ask what the free session actually is — a class, a pitch, or counselling that diagnoses your bottleneck.",
+        "Ask what the first session actually is — a class, a pitch, or a consultation that diagnoses your bottleneck.",
         "Read 3-star Google reviews for batch size, fees and I never spoke.",
         "Decide if you need a recognised exam score or a voice for interviews.",
       ],
@@ -631,29 +632,29 @@ const RAW_POSTS: BlogPost[] = [
     title: "Spoken English or IELTS? Which Course Fits in 2 Minutes",
     seoTitle: "Spoken English or IELTS? Pick in 2 Minutes",
     description:
-      "Spoken English ₹999/mo, 6 months. Workplace ₹2,499/mo. A 2-minute picker so you do not buy Band 7 coaching when you still cannot hold a call.",
+      "Speaking course or IELTS? A 2-minute picker so you do not buy Band 7 coaching when you still cannot hold a call. Fees, timelines and who each one fits.",
     excerpt: "Different clocks, different fees. Buy the course that matches the bottleneck.",
     tag: "Spoken English",
     img: "ielts",
     imgAlt: "Learner choosing between spoken English practice and IELTS writing",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-09-21",
+    dateModified: "2026-12-17",
     readingTime: 5,
     wordCount: 577,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "spoken english or ielts",
       "ielts vs spoken english course india",
       "which english course should i take",
-      "free consultation choose english course",
+      "course consultation choose english course",
     ],
     shortAnswer:
       "Cannot hold a call → Spoken English. Freeze with the words you already have → Interactive. Meetings and clients → Workplace. Visa or university form → IELTS. Do not buy Band 7 coaching when you still cannot finish a sentence.",
     faqs: [
       {
         q: "Should I take Spoken English or IELTS first?",
-        a: "If you cannot finish a sentence on a phone call, start with Spoken English (6 months, ₹999/month, about 6 learners). If a university, visa or HR form asks for a band, sit IELTS with the test board — we do not sell that paper. Most Indian job interviews hear you speak; they do not ask for an IELTS PDF.",
+        a: "If you cannot finish a sentence on a phone call, start with Communication Fundamentals (3 live classes a week, ₹1,499/month, about 6 learners). If a university, visa or HR form asks for a band, sit IELTS with the test board — we do not sell that paper. Most Indian job interviews hear you speak; they do not ask for an IELTS PDF.",
       },
       {
         q: "Is IELTS useful for a job in India?",
@@ -673,10 +674,10 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Small live English class where every learner gets a turn to speak",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-09-11",
+    dateModified: "2026-12-17",
     readingTime: 6,
     wordCount: 612,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "speaking minutes in english class",
       "small batch vs 30 student english class",
@@ -691,7 +692,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Are 1:1 apps better for speaking minutes?",
-        a: "Yes, on minutes per day — EngVarta-style 15-minute calls win that unit. They do not replace a 6-month map if you cannot yet form a sentence. Minutes plus a syllabus is a different product from minutes alone.",
+        a: "Yes, on minutes per day — EngVarta-style 15-minute calls win that unit. They do not replace a course plan if you cannot yet form a sentence. Minutes plus a syllabus is a different product from minutes alone.",
       },
     ],
   },
@@ -708,7 +709,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Indian professional speaking during an online office meeting",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-09-02",
+    dateModified: "2026-12-17",
     readingTime: 6,
     wordCount: 950,
     relatedCourses: ["/course-interactive-speaking"],
@@ -742,27 +743,27 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Customer support professional speaking with a client online",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-09-02",
+    dateModified: "2026-12-17",
     readingTime: 6,
     wordCount: 977,
-    relatedCourses: ["/course-interactive-speaking", "/course-spoken-english"],
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
   },
   {
     slug: "5-speaking-habits-that-killed-my-hesitation",
     title: "5 Speaking Habits That Killed My Hesitation",
     seoTitle: "5 Speaking Habits That Beat English Hesitation",
     description:
-      "Five small daily speaking habits that remove hesitation in about a month. No apps, no expensive course — just the drills we give our own beginner students.",
+      "Five small speaking habits that remove hesitation in about a month. No apps, no expensive course — just the drills we give every new batch.",
     excerpt: "The smallest daily ritual that built my fluency — no apps, no expensive courses.",
     tag: "Spoken English",
     img: "girlReading",
     imgAlt: "Indian student practising English speaking aloud at a desk",
     author: "Sunanda Dey",
     datePublished: "2026-08-18",
-    dateModified: "2026-08-18",
+    dateModified: "2026-12-17",
     readingTime: 8,
-    wordCount: 1654,
-    relatedCourses: ["/course-spoken-english", "/course-interactive-speaking"],
+    wordCount: 1560,
+    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
   },
   {
     slug: "band-7-writing-4-paragraph-template",
@@ -780,7 +781,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-08-20",
     readingTime: 7,
     wordCount: 1381,
-    relatedCourses: ["/course-spoken-english"],
+    relatedCourses: ["/course-communication-fundamentals"],
     shortAnswer:
       "Four paragraphs, 260–280 words, 40 minutes. Task Response and Coherence are half the marks and they are organisation, not vocabulary.",
     howTo: {
@@ -843,7 +844,7 @@ const RAW_POSTS: BlogPost[] = [
     readingTime: 8,
     wordCount: 1584,
     relatedCourses: [
-      "/course-spoken-english",
+      "/course-communication-fundamentals",
       "/course-interactive-speaking",
       "/course-gdpi-preparation",
     ],
@@ -887,7 +888,7 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-08-27",
     readingTime: 9,
     wordCount: 1837,
-    relatedCourses: ["/course-gdpi-preparation", "/course-spoken-english"],
+    relatedCourses: ["/course-gdpi-preparation", "/course-communication-fundamentals"],
     keywords: [
       "bpo to client facing role",
       "bpo to client facing english",
@@ -914,7 +915,9 @@ export const getPostBySlug = (slug: string): BlogPost | undefined =>
 
 /** Newest first — the order /blog lists them in. */
 export const getPostsSorted = (): BlogPost[] =>
-  [...BLOG_POSTS].sort((a, b) => b.datePublished.localeCompare(a.datePublished));
+  BLOG_POSTS.filter((p) => !isNoindex(`/blog/${p.slug}`)).sort((a, b) =>
+    b.datePublished.localeCompare(a.datePublished),
+  );
 
 /**
  * Up to `limit` other posts sharing this post's tag, falling back to the most

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { ConsultButton } from "@/components/ConsultCta";
 import { Link } from "@tanstack/react-router";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
 import { IMG } from "@/lib/images";
 import { SwipeHint, WaButton } from "@/components/ui-bits";
 import { VideoArt } from "@/components/package/VideoArt";
-import { FeePair, FeeText, MarketCopy } from "@/components/FeeText";
 import { CountUp, LineDuo, VizIn } from "@/components/viz/Viz";
 import { BoloParrot } from "@/components/mascots/BoloParrot";
 import { MithuMacaw } from "@/components/mascots/MithuMacaw";
@@ -13,15 +13,10 @@ import { BoloAppIcon } from "@/components/mascots/BoloAppIcon";
 import { SpeechBubble } from "@/components/mascots/SpeechBubble";
 import { useInView } from "@/components/mascots/useInView";
 import { BoloCourseCard } from "@/components/bolo/BoloSections";
+import { FeeBox } from "@/components/FeeBox";
 import { BOLO_LINES } from "@/lib/bolo";
-import { INTL_FEE, intlUnit } from "@/lib/intl-fees";
-import {
-  COURSE_FEE,
-  LAUNCH_OFFER,
-  launchOfferActive,
-  launchOfferDaysLeft,
-  type FeeSlug,
-} from "@/lib/fees";
+import { CONSULT_SUBTITLE, waConsult } from "@/lib/whatsapp";
+import { COURSE_FEE, type FeeSlug } from "@/lib/fees";
 import {
   COURSE_PACKAGE,
   MARKET_COLUMNS,
@@ -34,7 +29,6 @@ import {
   type PartKey,
   type VideoCourse,
 } from "@/lib/package";
-import { useFxList } from "@/hooks/use-intl-market";
 
 /* ------------------------------------------------------------ tokens */
 
@@ -178,61 +172,6 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-/* ------------------------------------------------------------- offer band */
-
-export function LaunchOfferBand() {
-  const [visible, setVisible] = useState(() => launchOfferActive());
-  const [days, setDays] = useState<number | null>(null);
-  useEffect(() => {
-    if (!launchOfferActive()) {
-      setVisible(false);
-      return;
-    }
-    setDays(launchOfferDaysLeft());
-  }, []);
-  if (!visible) return null;
-  return (
-    <section className="bg-white py-4" aria-label="Launch offer">
-      <div className="container-x">
-        <div className="flex flex-col gap-4 rounded-3xl border border-[#EAD9B6] bg-amber-soft p-4 md:flex-row md:items-center md:justify-between md:px-6">
-          <div className="flex items-start gap-4">
-            <span className="peek-up -mb-4 -mt-8 hidden shrink-0 sm:block" aria-hidden="true">
-              <BoloParrot pose="cheer" size={64} perch={false} decorative />
-            </span>
-            <span className="sm:hidden">
-              <Chip tone="amber" icon="spark" />
-            </span>
-            <p className="text-sm text-ink/80 md:text-base">
-              <strong className="block text-base font-bold text-ink md:text-lg">
-                {LAUNCH_OFFER.headline}
-              </strong>
-              For new learners who enrol by {LAUNCH_OFFER.endsLabel}. The course fee stays the same.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="inline-flex min-w-[5.5rem] flex-col items-center rounded-2xl bg-ink px-3 py-1.5">
-              <span className="text-xl font-extrabold leading-tight">
-                {days === null ? "30 Nov" : days}
-              </span>
-              <span className="text-[0.65rem] font-bold uppercase tracking-wider">
-                {days === null ? "last day" : days === 1 ? "day left" : "days left"}
-              </span>
-            </span>
-            <WaButton
-              message="Hi, I want to join with the launch offer (one extra month of the Bolo app). Please share the next batch."
-              variant="primary"
-              size="sm"
-              goal="launch_offer"
-            >
-              Claim on WhatsApp
-            </WaButton>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------ five-part strip */
 
 /**
@@ -248,11 +187,7 @@ export function PackageBand({ title }: { title?: string }) {
             One fee · the complete package
           </p>
           <h2 className="mt-2 font-extrabold text-ink section-title">
-            {title ?? (
-              <>
-                Live classes, the Bolo app and the same teacher, from <FeeText text="₹999/month" />.
-              </>
-            )}
+            {title ?? <>Live classes, the Bolo app and the same teacher, from ₹1,499/month.</>}
           </h2>
         </div>
         <Link
@@ -269,11 +204,15 @@ export function PackageBand({ title }: { title?: string }) {
 
 export function PackageStrip({ bare = false }: { bare?: boolean }) {
   const items: { key: PartKey; title: string; body: string }[] = [
-    { key: "live", title: "Live classes", body: "Up to 2 a week · 90 min · about 6 learners." },
+    {
+      key: "live",
+      title: "Live classes",
+      body: "2 or 3 a week · about 6 learners · same teacher.",
+    },
     {
       key: "portal",
       title: "Practice",
-      body: "Daily grammar, vocabulary, reading, speaking: with a streak.",
+      body: "Grammar, vocabulary, reading and speaking sets in Bolo, whenever you want.",
     },
     {
       key: "videos",
@@ -413,7 +352,7 @@ export function WeekStrip() {
               Not “just 2 classes”. <span className="text-brand">English every day.</span>
             </>
           }
-          sub="Two live classes build the habit. Bolo keeps it going every day with a streak, and every week your teacher reviews your reading and speaking, so nothing fades between classes."
+          sub="The live classes build the habit. Between them, practise in Bolo whenever you want, and every week your teacher reviews your reading and speaking, so nothing fades between classes."
         />
         {!still && (
           <div className="mb-3 flex justify-end">
@@ -582,8 +521,8 @@ const LOOP: { tone: Tone; icon: IconName; title: string; body: string }[] = [
   {
     tone: "teal",
     icon: "pen",
-    title: "Practise daily",
-    body: "Grammar and vocabulary every day in Bolo: keep the streak.",
+    title: "Practise in Bolo",
+    body: "Grammar and vocabulary sets in Bolo, whenever you want.",
   },
   {
     tone: "amber",
@@ -821,7 +760,7 @@ export function TipsTiles() {
 
 const VIDEO_TABS: ("All" | VideoCourse)[] = [
   "All",
-  "Spoken English",
+  "Fundamentals",
   "Intermediate",
   "Interactive Speaking",
 ];
@@ -990,7 +929,6 @@ function MarkIcon({ m }: { m: Mark }) {
 }
 
 export function MarketCompare() {
-  useFxList();
   return (
     <section className="section bg-paper" id="compare">
       <div className="container-x">
@@ -1105,14 +1043,7 @@ export function MarketCompare() {
                     key={ci}
                     className={`p-4 font-semibold ${ci === 3 ? "bg-brand-soft/70 text-brand-deep" : "text-ink/80"}`}
                   >
-                    {ci === 3 ? (
-                      <MarketCopy
-                        inr={<FeeText text={p} />}
-                        usd={`From ${INTL_FEE["spoken-english"].display}`}
-                      />
-                    ) : (
-                      <MarketCopy inr={p} usd="Varies" />
-                    )}
+                    {p}
                   </td>
                 ))}
               </tr>
@@ -1130,7 +1061,11 @@ export function MarketCompare() {
 
 /* --------------------------------------------------------------- pricing */
 
-const PLAN_ORDER: FeeSlug[] = ["spoken-english", "intermediate-english", "interactive-speaking"];
+const PLAN_ORDER: FeeSlug[] = [
+  "communication-fundamentals",
+  "intermediate-english",
+  "interactive-speaking",
+];
 
 type PlanCopy = {
   /** Step on the ladder — the card's headline tag. */
@@ -1143,33 +1078,27 @@ type PlanCopy = {
   path: string;
   popular?: boolean;
   tone: Tone;
-  /** Same course taught through another language. */
-  mediums?: { label: string; path: string }[];
 };
 
 const PLAN_COPY: Record<FeeSlug, PlanCopy> = {
-  "spoken-english": {
+  "communication-fundamentals": {
     tag: "Start here",
     icon: "mic",
     image: IMG.spokenEnglish,
-    for: "Cannot finish a sentence yet? Speak from zero: daily talk first.",
+    for: "You know some English and want to speak it. Starts with a complete brush-up of the basics.",
     highlights: [
-      "2,000+ everyday words, corrected live",
-      "Introduce yourself and answer HR questions out loud",
-      "30 min grammar + 1 hr speaking, every class",
+      "One speaking job per class, with correction",
+      "Introduce yourself, describe your work, give an opinion",
+      "Hindi or Bengali explanations when you're stuck",
     ],
-    path: "/course-spoken-english",
+    path: "/course-communication-fundamentals",
     tone: "green",
-    mediums: [
-      { label: "Hindi", path: "/course-spoken-english-hindi" },
-      { label: "Bengali", path: "/course-spoken-english-bengali" },
-    ],
   },
   "intermediate-english": {
     tag: "Level up",
     icon: "trend",
     image: IMG.speaking,
-    for: "Basic sentences work: make them correct, connected and work-ready.",
+    for: "You talk about familiar topics with errors: make your English accurate and work-ready.",
     highlights: [
       "Tenses, connectors and modals inside real speech",
       "Debates and 2–3 minute talks with fewer fillers",
@@ -1200,7 +1129,12 @@ const PLAN_INCLUDES: { tone: Tone; icon: IconName; text: string; short: string }
     text: "Live classes · about 6 learners",
     short: "Live · ~6 a batch",
   },
-  { tone: "teal", icon: "pen", text: "Bolo app: daily practice + streak", short: "Daily practice" },
+  {
+    tone: "teal",
+    icon: "pen",
+    text: "Bolo practice library, whenever you want",
+    short: "Bolo practice",
+  },
   {
     tone: "amber",
     icon: "video",
@@ -1211,20 +1145,9 @@ const PLAN_INCLUDES: { tone: Tone; icon: IconName; text: string; short: string }
   { tone: "terra", icon: "teacher", text: "Same teacher, all course", short: "Same teacher" },
 ];
 
-export function PricingGrid({ showOffer = true }: { showOffer?: boolean }) {
-  useFxList();
-  const [offer, setOffer] = useState(() => showOffer && launchOfferActive());
-  useEffect(() => {
-    if (!launchOfferActive()) setOffer(false);
-  }, []);
+export function PricingGrid() {
   return (
     <>
-      {offer && (
-        <p className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full bg-amber-soft px-3.5 py-1.5 text-xs font-bold text-[#6A4A10] sm:px-4 sm:py-2 sm:text-sm">
-          <Icon name="spark" size={16} />
-          {LAUNCH_OFFER.short} on every course · enrol by 30 Nov
-        </p>
-      )}
       <VizIn id="all-courses" className="phone-swipe grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PLAN_ORDER.map((slug, i) => {
           const fee = COURSE_FEE[slug];
@@ -1266,25 +1189,16 @@ export function PricingGrid({ showOffer = true }: { showOffer?: boolean }) {
                     {fee.name}
                   </Link>
                 </h3>
-                <p className="mt-1 text-xs font-bold text-white/95">
-                  {fee.months} months · up to 2 live classes a week
-                </p>
+                <p className="mt-1 text-xs font-bold text-white/95">{fee.format}</p>
               </div>
 
               <div className="flex flex-1 flex-col gap-3 p-5">
                 <p className="text-sm leading-snug text-ink/80 xl:min-h-[4rem]">{copy.for}</p>
                 <p className="text-4xl font-extrabold tracking-tight text-ink">
-                  <FeePair inr={fee.display} usd={INTL_FEE[slug].big} />
-                  <span className="text-base font-semibold text-ink/60">
-                    <FeePair inr="/month" usd={INTL_FEE[slug].suffix} />
-                  </span>
+                  {fee.display}
+                  <span className="text-base font-semibold text-ink/60">/month</span>
                 </p>
-                <p className="-mt-2 text-xs text-ink/60">
-                  <MarketCopy
-                    inr="Inclusive of taxes · billed monthly"
-                    usd={`${intlUnit()} · billed monthly`}
-                  />
-                </p>
+                <p className="-mt-2 text-xs text-ink/60">Inclusive of taxes · billed monthly</p>
                 <ul className="flex flex-col gap-2 border-t border-border pt-3 text-sm text-ink/85">
                   {copy.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2">
@@ -1297,23 +1211,9 @@ export function PricingGrid({ showOffer = true }: { showOffer?: boolean }) {
                     </li>
                   ))}
                 </ul>
-                {copy.mediums && (
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-ink/70">
-                    <span className="font-semibold">Also taught in</span>
-                    {copy.mediums.map((m) => (
-                      <Link
-                        key={m.path}
-                        to={m.path}
-                        className="inline-flex min-h-8 items-center rounded-full border border-brand/25 bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-deep transition hover:border-brand/50"
-                      >
-                        {m.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
                 <div className="mt-auto flex flex-col gap-2 pt-1">
                   <WaButton
-                    message={`Hi, I want to join ${fee.name}. Please share the next batch and fee.`}
+                    message={waConsult(fee.name)}
                     variant="wa"
                     size="sm"
                     className="w-full justify-center"
@@ -1376,7 +1276,7 @@ export function PricingGrid({ showOffer = true }: { showOffer?: boolean }) {
   );
 }
 
-/** Undecided path under the price cards: the free consultation (not a class). */
+/** Undecided path under the price cards: the live course consultation (not a class). */
 export function ConsultStrip() {
   return (
     <div className="mt-5 flex flex-col gap-4 rounded-3xl border border-border bg-terra-soft p-6 md:flex-row md:items-center md:justify-between md:p-7">
@@ -1384,19 +1284,16 @@ export function ConsultStrip() {
         <Chip tone="terra" icon="compass" />
         <p className="text-ink/80">
           <strong className="block text-lg font-bold text-ink md:text-xl">
-            Not sure which course? Start with a free consultation.
+            Not sure which course? Talk to an English teacher before you join.
           </strong>
-          No payment. We hear your goal, name the gap and put the course and fee in writing on
-          WhatsApp. Advice, not a class. Then you decide.
+          A live course consultation with an English teacher: speak for a minute, hear your level,
+          and get the course, batch and fee in writing on WhatsApp. Then you decide.
         </p>
       </div>
-      <WaButton
-        message="Hi, I want a free consultation to choose my spoken English course."
-        variant="primary"
-        className="shrink-0"
-      >
-        Get Free Consultation
-      </WaButton>
+      <div className="flex shrink-0 flex-col items-start gap-1 md:items-center">
+        <ConsultButton size="md" />
+        <span className="text-xs text-ink/70">{CONSULT_SUBTITLE}</span>
+      </div>
     </div>
   );
 }
@@ -1405,7 +1302,7 @@ export function ConsultStrip() {
 
 function CourseGuideLink({ slug }: { slug: FeeSlug }) {
   const cls = "font-bold text-brand-deep underline underline-offset-4 hover:text-brand";
-  if (slug === "spoken-english")
+  if (slug === "communication-fundamentals")
     return (
       <Link to="/how-to-speak-english-fluently" className={cls}>
         How to speak English fluently: the guide
@@ -1445,35 +1342,14 @@ export function BoloEmpty() {
 }
 
 export function CourseIncluded({ slug }: { slug: FeeSlug }) {
-  useFxList();
   const pkg = COURSE_PACKAGE[slug];
   const fee = COURSE_FEE[slug];
   const topics = VIDEO_TOPICS.filter((v) => v.tags.includes(pkg.videoTag)).slice(0, 4);
   return (
     <section className="section bg-paper" id="included">
       <div className="container-x">
-        <Head
-          eyebrow="Included in your course"
-          title={`${fee.name}: the complete package`}
-          sub={
-            <MarketCopy
-              inr={`${fee.monthly}, inclusive of taxes: live classes, the Bolo practice app and the same teacher, all included.`}
-              usd={`${INTL_FEE[slug].display} for live classes, the Bolo practice app and the same teacher.`}
-            />
-          }
-        />
-        <ul className="mb-5 flex flex-wrap gap-2 text-sm font-semibold text-ink">
-          {[
-            `${fee.months} months · up to 2 classes/week`,
-            "1 hr 30 min per class",
-            "About 6 learners",
-            "Bolo: daily practice + weekly review",
-          ].map((f) => (
-            <li key={f} className="rounded-full border border-border bg-white px-3 py-1.5">
-              {f}
-            </li>
-          ))}
-        </ul>
+        <Head eyebrow="Fees & what's included" title={`${fee.name}: one monthly fee`} />
+        <FeeBox slug={slug} />
         <VizIn className="grid gap-4 md:grid-cols-2">
           {(
             [

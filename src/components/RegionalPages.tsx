@@ -15,21 +15,20 @@ export function StatePage({ slug }: { slug: string }) {
       breadcrumb={`Spoken English in ${st.name}`}
       h1={
         <>
-          Spoken English for <span className="text-sunshine">{st.name}</span>: live online, about 6
-          learners
+          Spoken English for interviews and work in <span className="text-sunshine">{st.name}</span>
         </>
       }
-      standfirst={`${st.cities.slice(0, 4).join(", ")} and the rest of ${st.name}: live classes, daily practice in the Bolo app and a weekly teacher review. From ₹999/month, inclusive of taxes.`}
-      shortAnswer={`${st.intro} From ₹999/month, inclusive of taxes.`}
+      standfirst={`Live online classes for students and working adults in ${st.cities.slice(0, 3).join(", ")} and the rest of ${st.name}: interviews, meetings and presentations. Small batches, the same teacher.`}
+      shortAnswer={`${st.intro} Our office is in Kolkata; all classes are live online, from ₹1,499/month inclusive of taxes.`}
       heroImage={IMG.groupClass}
       heroAlt={`Learners from ${st.name} in a live online English class`}
       lastUpdated={page?.dateModified}
       body={stateBody(st)}
       faqs={page?.faqs ?? []}
       faqTitle={`Questions about spoken English in ${st.name}`}
-      waMessage={`Hi, I am from ${st.name} and I want a free consultation for spoken English.`}
-      ctaTitle={`Free consultation for ${st.name}`}
-      ctaBody="Message us on WhatsApp. We find your speaking gap and recommend one course, with the fee in writing."
+      waMessage={`Hi, I'm from ${st.name} and I'd like to book a consultation.`}
+      ctaTitle={`Book a consultation from ${st.name}`}
+      ctaBody="A teacher hears your English and recommends one course, with the fee in writing."
     />
   );
 }
@@ -51,7 +50,7 @@ export function NeedGuide({ need }: { need: NeedKey }) {
       faqs={page?.faqs ?? []}
       faqTitle={`Questions about ${n.h1.charAt(0).toLowerCase()}${n.h1.slice(1)}`}
       waMessage={n.waMessage}
-      ctaTitle="Get a free consultation"
+      ctaTitle="Book a course consultation"
       ctaBody="Tell us the job, exam interview or course you are preparing for. We recommend one course, with the fee in writing."
     >
       {GDPI_CONTEXT[need] && (

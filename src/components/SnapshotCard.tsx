@@ -20,7 +20,7 @@ export type SnapshotCardProps = {
   rows: SnapshotRow[];
   footer?: string;
   sticker?: { top: string; bottom: string };
-  /** Show the package week as a smile beside the price (default on). */
+  /** Show the package week as a smile beside the price (off since December 2026: a 7-day dial reads as "daily"). */
   week?: boolean;
   className?: string;
 };
@@ -49,10 +49,10 @@ export function SnapshotCard({
   headline,
   subnote,
   rows,
-  footer = "Message Anytime · Replies 10am–midnight IST every day",
+  footer = "Message Anytime · Replies 10am–midnight IST",
   // One rating, one source, sitewide — see RATING in src/lib/seo.ts.
   sticker = { top: RATING_DISPLAY, bottom: "Google" },
-  week = true,
+  week = false,
   className = "",
 }: SnapshotCardProps) {
   return (

@@ -3,10 +3,10 @@ import { useEffect, useState, useRef, type ReactNode } from "react";
 import { Logo } from "./Logo";
 import { Icon, type IconName } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
-import { CHAT_CTA, CHAT_MSG, waLink, withPageTag } from "@/lib/whatsapp";
+import { CHAT_CTA, CHAT_MSG, DEMO_CTA, waLink, withPageTag } from "@/lib/whatsapp";
+import { CONSULTATION_PATH } from "@/lib/consultation";
 import { pageLabel } from "@/lib/use-page-label";
-import { FeeText } from "@/components/FeeText";
-import type { IntlSlug } from "@/lib/intl-fees";
+import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
 
 type NavItem = {
   to: string;
@@ -27,57 +27,20 @@ const MAIN: NavItem[] = [
   { to: "/blog", label: "Blog" },
 ];
 
-const ENGLISH_COURSES: {
-  to: string;
-  label: string;
-  icon?: IconName;
-  /** Fee table key; omitted for INR-only courses (GDPI). */
-  slug?: IntlSlug;
-  inr: string;
-}[] = [
-  {
-    to: "/course-spoken-english",
-    label: "Basic Spoken English",
-    icon: "mic",
-    slug: "spoken-english",
-    inr: "6 months · ₹999/month, inclusive of taxes",
-  },
-  {
-    to: "/course-spoken-english-hindi",
-    label: "Basic Spoken English — Hindi to English",
-    icon: "translate",
-    slug: "spoken-english",
-    inr: "Hindi-speaking teacher · ₹999/month",
-  },
-  {
-    to: "/course-spoken-english-bengali",
-    label: "Basic Spoken English — Bengali to English",
-    icon: "translate",
-    slug: "spoken-english",
-    inr: "Bengali-speaking teacher · ₹999/month",
-  },
-  {
-    to: "/course-intermediate-english",
-    label: "Intermediate Spoken English",
-    icon: "trend",
-    slug: "intermediate-english",
-    inr: "4 months · ₹1,999/month, inclusive of taxes",
-  },
-  {
-    to: "/course-interactive-speaking",
-    label: "Interactive Speaking",
-    icon: "headset",
-    slug: "interactive-speaking",
-    inr: "3 months · ₹1,599/month · meetings & client calls too",
-  },
-  {
-    to: "/course-gdpi-preparation",
-    label: "GDPI & Interview Preparation",
-    icon: "messages",
-    slug: "gdpi-preparation",
-    inr: "1 month · ₹4,999 · HR, manager & GD rounds",
-  },
-];
+const COURSE_ICON: Record<CourseSlug, IconName> = {
+  "communication-fundamentals": "mic",
+  "intermediate-english": "trend",
+  "interactive-speaking": "headset",
+  "gdpi-preparation": "messages",
+};
+
+/** The four courses in ladder order, with format and fee from src/lib/fees.ts. */
+const ENGLISH_COURSES: { to: string; label: string; icon: IconName; inr: string }[] =
+  LINEUP_ORDER.map((slug) => {
+    const c = LINEUP[slug];
+    const when = c.perWeek ? `${c.perWeek} classes a week` : "13 classes in 4 weeks";
+    return { to: c.path, label: c.name, icon: COURSE_ICON[slug], inr: `${when} · ${c.monthly}` };
+  });
 
 /** On the home page, the logo and "Home" scroll back to the top instead of doing nothing. */
 function toTopOnHome(e: React.MouseEvent) {
@@ -130,7 +93,7 @@ export function Nav() {
     to: c.to,
     label: c.label,
     icon: c.icon,
-    desc: <FeeText text={c.inr} />,
+    desc: c.inr,
   }));
 
   return (
@@ -226,16 +189,26 @@ export function Nav() {
 
           {/* Right side */}
           <div className="flex items-center gap-2">
+            {/* Computers: Book a consultation sells, WhatsApp is the quieter
+                second option. Phones use the sticky bar instead. */}
+            <Link
+              to={CONSULTATION_PATH}
+              hash="level-test"
+              className="hidden shrink-0 whitespace-nowrap xl:inline-flex btn btn-sun btn-sm"
+              data-cta-goal="consultation"
+            >
+              <Icon name="compass" size={16} /> {DEMO_CTA}
+            </Link>
             <a
               href={chat}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex btn btn-wa btn-sm shadow-md hover:shadow-lg"
+              className="hidden sm:inline-flex btn btn-outline-wa btn-sm"
               data-cta-goal="whatsapp_chat"
+              aria-label={CHAT_CTA}
             >
-              <BrandIcon name="whatsapp" size={17} color="#053b1e" />
-              <span className="hidden md:inline lg:hidden xl:inline">{CHAT_CTA}</span>
-              <span className="md:hidden lg:inline xl:hidden">WhatsApp</span>
+              <BrandIcon name="whatsapp" size={17} color="#128C4A" />
+              <span className="hidden md:inline lg:hidden 2xl:inline">{CHAT_CTA}</span>
             </a>
             <button
               type="button"
@@ -296,7 +269,7 @@ export function Nav() {
                 </a>
               </div>
               <p className="mt-2 text-center text-xs text-cream/85">
-                Message anytime · WhatsApp replies 10am–midnight IST every day
+                Message anytime · WhatsApp replies 10am–midnight IST
               </p>
             </div>
 

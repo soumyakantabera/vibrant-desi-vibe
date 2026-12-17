@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { monthAnchor } from "@/lib/anchors";
 import { SectionHeader } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
-import { FeeText } from "@/components/FeeText";
 import { COURSES } from "@/lib/courses";
+import { LINEUP } from "@/lib/fees";
 
 /**
  * The "what exactly happens, and when" layer of a course page.
@@ -164,18 +165,34 @@ export function ClassSplit({ title, visuals }: { title: string; visuals: CourseV
  * Month ruler on top, one bar per phase spanning its months, then the topic
  * cards. On a phone the ruler stays (it is only N columns) and the cards stack.
  */
-export function Roadmap({ title, visuals }: { title: string; visuals: CourseVisuals }) {
+export function Roadmap({
+  title,
+  visuals,
+  lead,
+}: {
+  title: string;
+  visuals: CourseVisuals;
+  /** Shown above the month ruler: the course page's honest-timeline band. */
+  lead?: ReactNode;
+}) {
   const months = totalMonths(visuals.roadmap);
   const cols = { gridTemplateColumns: `repeat(${months}, minmax(0, 1fr))` };
   return (
     <section className="section bg-cream" id="roadmap" aria-labelledby="roadmap-title">
       <div className="container-x">
         <SectionHeader
-          eyebrow={`${months}-Month Roadmap`}
+          eyebrow={lead ? "Honest timeline" : `${months}-Month Roadmap`}
           eyebrowTone="sun"
-          title={<span id="roadmap-title">Exactly what you cover, month by month</span>}
+          title={
+            <span id="roadmap-title">
+              {lead
+                ? "How long it takes, month by month"
+                : "Exactly what you cover, month by month"}
+            </span>
+          }
           subtitle={`${title}: ${visuals.roadmap.length} phases across ${months} months. Each phase builds on the last.`}
         />
+        {lead}
         <div className="max-w-5xl mx-auto">
           {/* Decorative ruler: aria-hidden spans, so screen readers and the
               Markdown twin get the phase cards below, not "M1 M2 M3". */}
@@ -402,11 +419,15 @@ function ChipBand({
 }
 
 /**
- * The adult catalogue as a ladder: where to start, how long each room runs.
- * Bar length is the course's own month count, read from the course record.
+ * The adult catalogue as a ladder: where to start, how often each room meets
+ * and what it costs, read from the lineup in fees.ts.
  */
 export const LADDER: { slug: string; step: string; who: string }[] = [
-  { slug: "spoken-english", step: "Start here", who: "Cannot finish a sentence yet" },
+  {
+    slug: "communication-fundamentals",
+    step: "Start here",
+    who: "Knows some English, needs the basics brushed up",
+  },
   {
     slug: "intermediate-english",
     step: "Level up",
@@ -419,30 +440,25 @@ export const LADDER: { slug: string; step: string; who: string }[] = [
   },
 ];
 
-function monthsOf(duration: string): number {
-  return Number(duration.match(/(\d+)\s*month/i)?.[1] ?? 0);
-}
-
 export function CourseLadder({ highlight }: { highlight?: string }) {
   const rows = LADDER.map((r) => ({ ...r, course: COURSES[r.slug] })).filter((r) => r.course);
-  const longest = Math.max(...rows.map((r) => monthsOf(r.course.duration)));
   return (
     <section className="section bg-brand-soft/30" aria-labelledby="ladder-title">
       <div className="container-x">
         <SectionHeader
           eyebrow="The English Ladder"
           eyebrowTone="indigo"
-          title={<span id="ladder-title">Find your step, then the duration and fee</span>}
-          subtitle="Four live rooms for adults 15+, about 6 learners each. Bar length is the course length in months."
+          title={<span id="ladder-title">Find your step, then the format and fee</span>}
+          subtitle="Live rooms for adults 18+ who want to speak English, not just read it, about 6 learners each. 2 or 3 classes a week, not daily."
         />
         <ol className="max-w-4xl mx-auto space-y-3">
           {rows.map((r, i) => {
-            const m = monthsOf(r.course.duration);
+            const facts = LINEUP[r.slug as keyof typeof LINEUP];
             const on = highlight === r.slug;
             return (
               <li key={r.slug}>
                 <Link
-                  to={`/course-${r.slug}` as "/course-spoken-english"}
+                  to={`/course-${r.slug}` as "/course-communication-fundamentals"}
                   className={`group grid grid-cols-[2.5rem_1fr] gap-3 rounded-2xl border bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lg md:grid-cols-[2.5rem_minmax(0,14rem)_1fr] md:items-center ${
                     on ? "border-indigo-pop ring-2 ring-indigo-pop/30" : "border-border"
                   }`}
@@ -462,16 +478,13 @@ export function CourseLadder({ highlight }: { highlight?: string }) {
                     <div className="text-xs text-ink/75">{r.who}</div>
                   </div>
                   <div className="col-span-2 md:col-span-1">
-                    <div className="h-8 w-full rounded-full bg-brand-soft/60">
-                      <div
-                        className="flex h-8 items-center justify-end rounded-full bg-gradient-to-r from-brand to-indigo-pop px-3 text-xs font-display font-bold text-white"
-                        style={{ width: `${Math.max(28, (m / longest) * 100)}%` }}
-                      >
-                        {m} months
-                      </div>
+                    <div className="rounded-full bg-brand-soft/60 px-3 py-1.5 text-xs font-display font-bold text-brand-deep">
+                      {facts
+                        ? `${facts.perWeek} live classes a week · most stay ${facts.stay}`
+                        : r.course.duration}
                     </div>
                     <div className="mt-1 text-right text-sm font-display font-bold text-ink">
-                      <FeeText text={r.course.price} />
+                      {r.course.price}
                     </div>
                   </div>
                 </Link>

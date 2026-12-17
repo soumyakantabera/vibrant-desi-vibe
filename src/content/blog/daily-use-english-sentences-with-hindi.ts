@@ -210,7 +210,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "These six account for a large share of the corrections our teachers make in the first month of [Basic Spoken English](/course-spoken-english). Fix them once, out loud, and many sentences on this page start sounding natural on their own.",
+    text: "These six account for a large share of the corrections our teachers make in the first month of [Communication Fundamentals](/course-communication-fundamentals). Fix them once, out loud, and many sentences on this page start sounding natural on their own.",
   },
 
   { t: "h2", text: "How to practise these sentences in 10 minutes a day" },
@@ -231,8 +231,6 @@ export const body: ArticleBody = [
 
   {
     t: "cta",
-    text: "If Hindi is the language you think in, Basic Spoken English — Hindi to English is taught by a Hindi-speaking teacher who explains in Hindi when a concept stalls, then moves you back to English. 6 months, ₹999/month inclusive of taxes, a live batch of about 6 learners, afternoon, evening and night IST slots.",
-    course: "/course-spoken-english-hindi",
-    label: "See Spoken English — Hindi to English",
+    course: "/course-communication-fundamentals",
   },
 ];

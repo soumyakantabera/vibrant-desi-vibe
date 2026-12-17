@@ -1,8 +1,8 @@
-import { FeeText } from "@/components/FeeText";
 import { useState, type ReactNode } from "react";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
-import { TEACHER_PROMISE } from "@/lib/whatsapp";
+import { CHAT_CTA, TEACHER_PROMISE } from "@/lib/whatsapp";
 import { Icon } from "@/components/Icon";
+import { TeacherPromise } from "@/components/TeacherPromise";
 import type { Faq } from "@/lib/seo";
 import { faqAnchor } from "@/lib/anchors";
 import { usePhone } from "@/hooks/use-phone";
@@ -22,8 +22,8 @@ export function FaqSection({
   faqs,
   eyebrow = "FAQs",
   title = "Questions People Actually Ask",
-  subtitle = "Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day.",
-  waMessage = "Hi, I'd like a free consultation for spoken English. Please send the booking link.",
+  subtitle = "Straight answers. Message anytime; WhatsApp replies 10am–midnight IST.",
+  waMessage = "Hi, I'd like to know about your spoken English courses.",
   className = "section bg-cream",
   callout = false,
   peek = false,
@@ -84,28 +84,28 @@ export function FaqSection({
         </div>
         {callout ? (
           <div
-            className="mx-auto mt-10 max-w-2xl rounded-2xl border-2 border-sunshine/50 bg-amber-soft p-5 md:p-6"
+            className="mx-auto mt-10 max-w-2xl rounded-2xl bg-amber-soft p-5 md:p-6"
             data-cta-location="faq"
           >
             <p className="font-display font-extrabold leading-snug text-ink">
               Still have a question?
             </p>
             <p className="mt-1 text-sm leading-relaxed text-ink/80">
-              <FeeText text={promise} />
+              {promise === TEACHER_PROMISE ? <TeacherPromise /> : promise}
             </p>
             <WaButton message={waMessage} variant="wa" size="lg" className="btn-chunky mt-4 w-full">
-              Chat on WhatsApp
+              {CHAT_CTA}
             </WaButton>
           </div>
         ) : (
           <div className="mt-8 text-center" data-cta-location="faq">
             {cta ?? (
               <WaButton message={waMessage} variant="wa" size="lg">
-                Chat on WhatsApp
+                {CHAT_CTA}
               </WaButton>
             )}
             <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">
-              <FeeText text={promise} />
+              {promise === TEACHER_PROMISE ? <TeacherPromise /> : promise}
             </p>
           </div>
         )}

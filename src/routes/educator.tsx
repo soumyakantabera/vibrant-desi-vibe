@@ -1,3 +1,5 @@
+import { FROM_FEE } from "@/lib/fees";
+import { ConsultButton } from "@/components/ConsultCta";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import {
@@ -12,7 +14,7 @@ import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
-import { CHAT_CTA, DEMO_CTA, DEMO_MSG } from "@/lib/whatsapp";
+import { CHAT_CTA } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/educator")({
   component: Page,
@@ -121,7 +123,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
 
         <div className="mt-5">
           <WaButton message={e.waMessage} variant="wa" size="md">
-            {lead ? CHAT_CTA : DEMO_CTA}
+            {CHAT_CTA}
           </WaButton>
         </div>
       </div>
@@ -132,7 +134,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
 function Page() {
   return (
     <Layout
-      waMessage="Hi, I want a free consultation with Sunanda for spoken English."
+      waMessage="Hi, I want a course consultation with Sunanda for spoken English."
       footerImage={IMG.teacherWoman}
     >
       <section className="hero-teal relative">
@@ -154,10 +156,7 @@ function Page() {
             One lead educator. <span className="text-sunshine">A team of trained teachers.</span>
           </h1>
           <p className="mt-4 text-lg text-white">
-            Sunanda Dey leads Learn With Smile and teaches Intermediate English. Co-educators Janvi
-            B., Aryakanya H. and Sneha C. teach Interactive Speaking, Basic Spoken English, and
-            Spoken English through Hindi and Bengali. Every batch keeps the same teacher. About 6 in
-            a batch, from ₹999/mo, inclusive of taxes.
+            {`Sunanda Dey is the lead educator and teaches Intermediate English Communication. Aryakanya H. teaches Communication Fundamentals, Janvi B. teaches Interactive Speaking, and Sunanda, Aryakanya and Sneha C. teach GDPI & Interview Preparation together. Every batch keeps the same teacher. About 6 in a batch, from ${FROM_FEE.monthly}, inclusive of taxes.`}
           </p>
         </div>
       </section>
@@ -239,15 +238,13 @@ function Page() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">
             <WaButton
-              message="Hi, I want a free consultation with Sunanda for spoken English."
+              message="Hi, I want a course consultation with Sunanda for spoken English."
               variant="wa"
               size="lg"
             >
               {CHAT_CTA}
             </WaButton>
-            <WaButton message={DEMO_MSG} variant="sun" size="lg">
-              {DEMO_CTA}
-            </WaButton>
+            <ConsultButton size="lg" />
           </div>
         </div>
       </section>

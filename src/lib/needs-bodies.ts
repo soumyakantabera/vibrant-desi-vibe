@@ -44,7 +44,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
       t: "p",
       text: "Greeting, empathy, action, close. In class you practise this structure out loud until it stops being a script and becomes how you talk.",
     },
-    { t: "h2", text: "How to practise every day" },
+    { t: "h2", text: "How to practise between classes" },
     {
       t: "ul",
       items: [
@@ -56,9 +56,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Start from zero with a teacher who can explain in Hindi: ₹999/month, about 6 per batch, daily practice in Bolo.",
-      course: "/course-spoken-english-hindi",
-      label: "Basic Spoken English — Hindi to English",
+      course: "/course-communication-fundamentals",
     },
     { t: "h2", text: "Who this is not" },
     {
@@ -107,14 +105,12 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise standups, demos and client calls in a live batch of about 6: Interactive Speaking, 3 months, ₹1,599/month.",
       course: "/course-interactive-speaking",
-      label: "Interactive Speaking",
     },
     { t: "h2", text: "Who this is not" },
     {
       t: "p",
-      text: "If you cannot yet build a full sentence out loud, start with [Basic Spoken English](/course-spoken-english) or [Intermediate Spoken English](/course-intermediate-english). We do not teach coding, and we do not promise placements.",
+      text: "If you cannot yet build a full sentence out loud, start with [Communication Fundamentals](/course-communication-fundamentals) or [Intermediate English Communication](/course-intermediate-english). We do not teach coding, and we do not promise placements.",
     },
   ],
   analyst: [
@@ -149,9 +145,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise explaining your real dashboards in a live batch: Interactive Speaking, 3 months, ₹1,599/month.",
       course: "/course-interactive-speaking",
-      label: "Interactive Speaking",
     },
   ],
   bank: [
@@ -180,14 +174,12 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise your interview answers live: 4 private classes, then a batch of 6–8. 1 month, ₹4,999.",
       course: "/course-gdpi-preparation",
-      label: "GDPI & Interview Preparation",
     },
     { t: "h2", text: "Who this is not" },
     {
       t: "p",
-      text: "We do not teach reasoning, quant or the English section of the written paper, and no one can promise selection. If speaking a full sentence is still hard, start with [Basic Spoken English — Hindi to English](/course-spoken-english-hindi).",
+      text: "We do not teach reasoning, quant or the English section of the written paper, and no one can promise selection. If speaking a full sentence is still hard, start with [Communication Fundamentals](/course-communication-fundamentals).",
     },
   ],
   govt: [
@@ -212,14 +204,12 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise panel-style answers live: 4 private classes, then a batch of 6–8. 1 month, ₹4,999.",
       course: "/course-gdpi-preparation",
-      label: "GDPI & Interview Preparation",
     },
     { t: "h2", text: "What we don't do" },
     {
       t: "p",
-      text: "We do not coach prelims, mains or any written paper, and we make no promise about selection. Hindi-medium? Build the base first with [Basic Spoken English — Hindi to English](/course-spoken-english-hindi).",
+      text: "We do not coach prelims, mains or any written paper, and we make no promise about selection. If full sentences are still hard, build the base first with [Communication Fundamentals](/course-communication-fundamentals).",
     },
   ],
   campus: [
@@ -248,9 +238,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Build flow and confidence: 4 months, ₹1,999/month, about 6 learners, debates every week.",
       course: "/course-intermediate-english",
-      label: "Intermediate Spoken English",
     },
   ],
 };

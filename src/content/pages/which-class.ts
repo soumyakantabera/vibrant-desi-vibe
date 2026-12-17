@@ -7,14 +7,14 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** If you cannot hold a conversation yet, start with [Spoken English](/course-spoken-english) (6 months, ₹999/mo, inclusive of taxes). If basic sentences work but tenses, flow and fillers do not, take [Intermediate Spoken English](/course-intermediate-english) (4 months, ₹1,999/mo). If you know the words but freeze, take [Interactive Speaking](/course-interactive-speaking) (3 months, ₹1,599/mo). Meetings and calls are practised in the same room; work emails are in [Intermediate](/course-intermediate-english). If you can talk and still fail the HR screen, take [GDPI & Interview Preparation](/course-gdpi-preparation) (2 months, ₹2,499/mo). Sit an exam course only if a form asks for the exam.",
+    text: "**Short answer.** If you understand English but cannot hold a conversation yet, start with [Communication Fundamentals](/course-communication-fundamentals) (3 × 60 min a week, ₹1,499/month, inclusive of taxes): it begins with a complete brush-up of the basics. If basic sentences work but tenses, flow and fillers do not, take [Intermediate English Communication](/course-intermediate-english) (2 × 90 min a week, ₹1,999/month). If you know the words but freeze, take [Interactive Speaking](/course-interactive-speaking) (2 × 90 min a week, ₹1,599/month). Meetings and calls are practised in Interactive Speaking; work emails are in Intermediate. If you can talk and still fail the interview, and it is weeks away, take [GDPI & Interview Preparation](/course-gdpi-preparation) (13 classes in 4 weeks, ₹4,999). Sit an exam course only if a form asks for the exam.",
   },
   {
     t: "p",
-    text: "Most people buy the wrong class because the internet sells “English” as one product. It is three rooms. This page is the picker.",
+    text: "Most people buy the wrong class because the internet sells “English” as one product. It is four different gaps, and each has its own course. This page is the picker. All four are live online, 2 or 3 classes a week, not daily, for adults in India who already understand English.",
   },
 
-  { t: "h2", text: "The three rooms, in one table" },
+  { t: "h2", text: "The four courses, in one table" },
   {
     t: "table",
     caption:
@@ -22,42 +22,42 @@ export const body: ArticleBody = [
     head: ["If this is you", "Take this", "Time & fee", "Done looks like"],
     rows: [
       [
-        "Cannot form a full sentence",
-        "Spoken English",
-        "6 months · ₹999/mo, inclusive of taxes",
-        "Introduce yourself, shops, phone, 2 minutes on a topic",
+        "Understand English, but cannot form a full spoken sentence",
+        "Communication Fundamentals",
+        "3 × 60 min a week · ₹1,499/month, inclusive of taxes",
+        "A brush-up of the basics, then 2 minutes about your work or studies without stopping",
       ],
       [
         "Simple sentences work. Grammar and flow do not.",
-        "Intermediate Spoken English",
-        "4 months · ₹1,999/mo",
+        "Intermediate English Communication",
+        "2 × 90 min a week · ₹1,999/month",
         "Connected speech, 60–90 second turns, 2–3 minute presentation + Q&A",
       ],
       [
         "You know the words. You freeze: in chat, meetings or client calls.",
         "Interactive Speaking (includes Business English speaking)",
-        "3 months · ₹1,599/mo",
+        "2 × 90 min a week · ₹1,599/month",
         "Standups, status updates, client calls, debates, presentations",
       ],
       [
         "Simple sentences work. Grammar, flow and work emails do not.",
-        "Intermediate Spoken English",
-        "4 months · ₹1,999/mo",
+        "Intermediate English Communication",
+        "2 × 90 min a week · ₹1,999/month",
         "30 min grammar + 1 hr talk; workplace emails and tone",
       ],
       [
         "HR screens, tell-me-about-yourself, STAR",
         "GDPI & Interview Preparation",
-        "1 month · ₹4,999",
+        "13 classes in 4 weeks · ₹4,999",
         "60-second intro, HR and panel rounds, 4 recorded mocks",
       ],
     ],
   },
 
-  { t: "h2", text: "Spoken English: when daily life is the gap" },
+  { t: "h2", text: "Communication Fundamentals: when building sentences is the gap" },
   {
     t: "p",
-    text: "Spoken English is the 6-month map: sounds, sentences, vocabulary, then real conversations. It is for Hindi- and Bengali-medium beginners, people who read more than they speak, and anyone who still translates in their head. You speak every hour in a batch of around 6. See [how long it takes](/how-long-to-learn-spoken-english) and Kavya’s story on [real results](/success-stories).",
+    text: "Communication Fundamentals starts with a complete brush-up of the basics, then sentence patterns, everyday and work vocabulary, and longer answers. It is for adults who learnt English at school and lost it, people who read more than they speak, and anyone who still translates in their head. Most learners stay 4–6 months, then move to Intermediate. You speak in every class, in a batch of around 6, and the teacher can explain a word or grammar point in Hindi or Bengali when you are stuck. See [how long it takes](/how-long-to-learn-spoken-english) and Kavya’s story on [real results](/success-stories).",
   },
 
   { t: "h2", text: "Interactive English: when freeze is the gap" },
@@ -69,7 +69,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Business English: when work is the gap" },
   {
     t: "p",
-    text: "Business English is meetings, client calls, updates, emails and explaining your work. It assumes you can already chat. Since November 2026 we teach it inside two rooms: the speaking side (meetings, standups, client calls, presentations) in [Interactive Speaking](/course-interactive-speaking) (3 months, ₹1,599/mo), and workplace emails and tone in [Intermediate Spoken English](/course-intermediate-english) (4 months, ₹1,999/mo). Neha’s tax-desk calls and Aditya’s BI Analyst switch came out of our earlier Business English batches. Deep dives: [client-call English](/english-for-client-calls-india) and [explain your work in 3 minutes](/english-for-presentations-india).",
+    text: "Business English is meetings, client calls, updates, emails and explaining your work. It assumes you can already chat. Since November 2026 we teach it inside two rooms: the speaking side (meetings, standups, client calls, presentations) in [Interactive Speaking](/course-interactive-speaking) (2 × 90 min a week, ₹1,599/month), and workplace emails and tone in [Intermediate English Communication](/course-intermediate-english) (2 × 90 min a week, ₹1,999/month). The [Business English](/course-business-english) page explains which of the two fits. Neha’s tax-desk calls and Aditya’s BI Analyst switch came out of our earlier Business English batches. Deep dives: [client-call English](/english-for-client-calls-india) and [explain your work in 3 minutes](/english-for-presentations-india).",
   },
 
   { t: "h2", text: "What not to buy first" },
@@ -78,39 +78,39 @@ export const body: ArticleBody = [
     items: [
       "Do not buy IELTS because a cousin went abroad. Sit it with the test board when a **form** asks: we do not sell that paper.",
       "Do not buy 1:1 chat apps if you cannot form a sentence yet. There is nothing to practise.",
-      "Do not buy a 30-day fluency pack. Everyday talk is about 6 months live.",
-      "GDPI & Interview Preparation is for people who already speak and now fail the job conversation: 1 month, ₹4,999. Sneha’s story is that lane. If you cannot form a sentence yet, start with Spoken English.",
+      "Do not buy a one-month fluency pack. Speaking comfortably about your work usually takes 4–6 months of live classes if you are rebuilding the basics.",
+      "GDPI & Interview Preparation is for people who already speak and have an interview or admission round in the next few weeks: 13 classes in 4 weeks, ₹4,999. Sneha’s story is that lane. If you cannot form a sentence yet, start with Communication Fundamentals.",
     ],
   },
 
   {
     t: "p",
-    text: "Working late or on shifts? IST afternoon, evening and night batches: [English for working professionals](/english-for-working-professionals-india). Hindi- or Bengali-medium? You still belong here: [that guide](/english-hindi-bengali-medium).",
+    text: "Working late or on shifts? IST afternoon, evening and night batches: [English for working professionals](/english-for-working-professionals-india). Think in Hindi or Bengali? In Communication Fundamentals the teacher can [explain in Hindi or Bengali](/course-communication-fundamentals#hindi-bengali-support) when you are stuck; classes and speaking practice are in English.",
   },
 
-  { t: "h2", text: "How the free consultation places you: vs a pitch" },
+  { t: "h2", text: "How the course consultation places you: vs a pitch" },
   {
     t: "p",
-    text: "This page is the picker you can run yourself. The [free consultation](/free-consultation) is the same picker, live, on your actual goal, not a generic table, and not a counsellor pitch for a course you did not ask for.",
+    text: "This page is the picker you can run yourself, and the [1-minute level check](/english-speaking-level-test) does the scoring for you. The [live course consultation](/course-consultation) is the same picker with a teacher listening, in a small group, on your actual goal, not a counsellor pitch for a course you did not ask for.",
   },
   {
     t: "ul",
     items: [
-      "**You describe the problem.** Shop, freeze, standup, HR screen, career change, visa form.",
-      "**We name the bottleneck.** One sentence. Not three rooms.",
-      "**You leave with one recommendation** (Basic Spoken, Intermediate, Interactive, GDPI & Interview Preparation, sit IELTS with the test board, or stay free) plus fee, duration and IST slot in writing.",
-      "**Every question you brought gets an answer.** Fees, GST, recordings, certificate, kids, refunds. If we cannot answer it, we say so.",
+      "**You speak for about a minute.** About your studies or work, and the problem: freeze, standup, HR screen, client call, visa form.",
+      "**The teacher tells you your level.** In plain words, with the one gap holding you back.",
+      "**You get one recommendation the same day** (Communication Fundamentals, Intermediate, Interactive Speaking, GDPI & Interview Preparation, sit IELTS with the test board, or an honest “not yet”) with the batch and fee in writing on WhatsApp.",
+      "**Every question you brought gets an answer.** Fees, GST, missed classes, certificate, refunds. If we cannot answer it live, we send it on WhatsApp after.",
     ],
   },
   {
     t: "table",
-    caption: "What other formats sell as a free session, and what we do instead.",
-    head: ["Their free session", "What you actually get", "Us"],
+    caption: "What other formats offer before you pay, and what we do instead.",
+    head: ["Before you pay", "What you actually get", "Us"],
     rows: [
       [
         "EngVarta / Cambly",
         "You start with a call. No diagnosis or fixed syllabus.",
-        "We name the room first. Beginners should not buy 1:1 minutes yet.",
+        "A teacher hears your level first. If you cannot form a sentence yet, 1:1 minutes are the wrong buy.",
       ],
       [
         "British Council counsellor",
@@ -120,24 +120,22 @@ export const body: ArticleBody = [
       [
         "Veta-style classroom",
         "Walk-in, sit in 25–40, or a pitch that will not print the cap",
-        "Cap is ≈6, printed. Consultation is a small batch with personalised advice, not a packed room you sample.",
+        "About 6 per batch, said up front. The consultation is a small group with a teacher listening, not a packed room you sample.",
       ],
       [
         "Exam shop (EEC-style)",
-        "The free session sells IELTS/PTE",
+        "The session sells IELTS/PTE",
         "If no form asked for a band, we tell you IELTS is the wrong buy.",
       ],
     ],
   },
   {
     t: "p",
-    text: "It is counselling, not a class. You will not speak for 8 minutes on a mic. That is the paid room. Named 2026 fees: [compare institutes](/english-institute-comparison-india).",
+    text: "It is a consultation, not a class. You will not speak for 8 minutes on a mic; that happens in the course batch. To sit in one real class first, book the ₹199 [Demo Class](/course-demo-session). Named 2026 fees: [compare institutes](/english-institute-comparison-india).",
   },
 
   {
     t: "cta",
-    text: "Unsure? Get a free consultation. We diagnose the bottleneck and place you in one room (Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation), not all of them.",
-    course: "/free-consultation",
-    label: "Get Free Consultation",
+    course: "/course-consultation",
   },
 ];

@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
-import { FeeText } from "@/components/FeeText";
 import { ANSWER_PAGES, allCourseDeepLinks, type DeepLink } from "@/lib/deep-links";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { CHAT_CTA } from "@/lib/whatsapp";
@@ -44,7 +43,7 @@ const GROUPS: { kind: DeepLink["kind"]; title: string }[] = [
 function Page() {
   const courses = allCourseDeepLinks();
   return (
-    <Layout waMessage="Hi, I read your answers page and I want a free consultation for spoken English.">
+    <Layout waMessage="Hi, I read your answers page and I have a question.">
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0 band-veil" />
         <div className="hero-bob container-x relative pt-10 pb-12 md:py-20 max-w-3xl text-cream">
@@ -64,9 +63,7 @@ function Page() {
           </h1>
           <p className="mt-5 text-lg text-white/95">
             Fees, the month-by-month roadmap, each syllabus module and every question on every
-            course page — each one links straight to the answer, not the top of the page. Live
-            online spoken English for adults, about 6 learners a batch,{" "}
-            <FeeText text="from ₹999/month" />, inclusive of taxes.
+            course page — each one links straight to the answer, not the top of the page.
           </p>
         </div>
       </section>
@@ -100,9 +97,7 @@ function Page() {
                     {c.title}
                   </a>
                 </h2>
-                <span className="font-display font-bold text-brand-deep">
-                  <FeeText text={c.price} />
-                </span>
+                <span className="font-display font-bold text-brand-deep">{c.price}</span>
               </div>
               <div className="mt-5 grid gap-6 md:grid-cols-2">
                 {GROUPS.map((g) => {
@@ -153,10 +148,7 @@ function Page() {
             .
           </p>
           <div className="mt-6 flex justify-center">
-            <WaButton
-              message="Hi, I read your answers page and I want a free consultation for spoken English."
-              size="lg"
-            >
+            <WaButton message="Hi, I read your answers page and I have a question." size="lg">
               {CHAT_CTA}
             </WaButton>
           </div>

@@ -76,7 +76,7 @@ function Page() {
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="Contact: clear answers"
-      waMessage="Hi, I'd like a free consultation for spoken English."
+      waMessage="Hi, I'd like a course consultation for spoken English."
       ctaTitle="Tell us your goal and your best time"
       ctaBody="A teacher replies with the right course, the fee and the next batch."
     />

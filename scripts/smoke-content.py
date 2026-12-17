@@ -19,6 +19,8 @@ STALE = [
     "I have a question about your spoken", "not a call centre", "five facts",
     "Set your goal", "Send my five facts", "I'm ready, message a teacher",
     "for spoken English. Please send me the booking link",
+    # "Basic Spoken English" joins this list once steps 6-10 rewrite the prose.
+    "$49/mo", "now worldwide",
 ]
 
 def read(rel):
@@ -68,12 +70,16 @@ def common(path, htm, need_fit=True):
     c.append((len(hrefs) > 0, "no WhatsApp link"))
     # Since 29 Nov 2026 prefills are neutral: no link may claim commitment for the learner.
     c.append((not any(re.search(r"serious|I'm%20in|I%27m%20in|can%20do%20two%20live", h) for h in hrefs), "a WhatsApp prefill claims commitment for the learner"))
-    c.append(("Chat on WhatsApp" in htm, "no 'Chat on WhatsApp' label"))
+    c.append(("ask on whatsapp" in htm.lower(), "no 'Ask on WhatsApp' label"))
     if need_fit:
         c.append(('id="course-fit-check"' in htm, "no fit check"))
-        c.append(("A teacher replies on WhatsApp" in htm, "no teacher line"))
-        c.append(("Sounds like you?" in htm, "fit check heading missing"))
-    c.append((f"<loc>{SITE}{path}</loc>" in sitemap or path == "/", "not in sitemap"))
+        c.append(("a teacher reviews it in writing within 24 hours" in htm, "no voice-note line"))
+        c.append(('id="article-end-title"' in htm, "article end box missing"))
+    if 'content="noindex, follow"' in htm:
+        # Noindexed pages (src/lib/noindex.ts) stay out of the sitemap on purpose.
+        c.append((f"<loc>{SITE}{path}</loc>" not in sitemap, "noindexed page still in sitemap"))
+    else:
+        c.append((f"<loc>{SITE}{path}</loc>" in sitemap or path == "/", "not in sitemap"))
     return c, blocks
 
 # --- 20 blog posts
@@ -115,24 +121,40 @@ for path in guide_paths:
     scenario(f"Visitor on guide {path}", c)
 
 # --- course pages
-for slug in ["spoken-english", "spoken-english-hindi", "spoken-english-bengali",
-             "intermediate-english", "interactive-speaking"]:
+for slug in ["communication-fundamentals", "intermediate-english", "interactive-speaking"]:
     path = f"/course-{slug}"; htm = page(path)
     c, blocks = common(path, htm, need_fit=False)
     hrefs = [html.unescape(h) for h in re.findall(r'href="(https://wa\.me/[^"]+)"', htm or "")]
-    c.append((any("booking%20link" in h for h in hrefs), "consult message lacks the booking-link ask"))
-    c.append(("Live classes twice a week" in (htm or ""), "no fee-and-commitment line under the buttons"))
-    c.append(("A teacher replies on WhatsApp" in (htm or ""), "no teacher line in hero"))
+    c.append((any("course%20consultation" in h for h in hrefs), "no course-consultation prefill"))
+    c.append(("not daily" in (htm or ""), "no fee-and-commitment line under the buttons"))
+    c.append(("a teacher reviews it in writing within 24 hours" in (htm or ""), "no voice-note line in hero"))
     c.append((any(b.get("@type") == "Course" for blk in blocks for b in walk(blk)), "no Course JSON-LD"))
     scenario(f"Prospect on course page {path}", c)
 
 # --- system scenarios
 home = page("/")
 prices = [b.get("price") for blk in ld(home) for b in walk(blk) if "price" in b]
-scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (999 in prices or "999" in map(str, prices), "999 missing")])
-scenario("Homepage hero shows the teacher line", [("A teacher replies on WhatsApp" in home, "missing")])
-fc = page("/free-consultation")
-scenario("Free consultation page buttons use neutral wording", [("booking%20link" in fc and "serious" not in fc, "old wording"), ("not a call centre" not in fc, "old line")])
+scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (1499 in prices or "1499" in map(str, prices), "1499 missing"), (999 not in prices and "999" not in map(str, prices), f"retired 999 in OfferCatalog {prices}")])
+scenario("Homepage hero shows the voice-note line", [("a teacher reviews it in writing within 24 hours" in home, "missing")])
+fc = page("/course-consultation")
+scenario("Consultation page embeds the self-check", [("data-level-test" in fc and 'href="#level-test"' in fc, "no self-check"), ("serious" not in fc and "not a call centre" not in fc, "old wording")])
+fr = read("free-consultation.html") or ""
+scenario("Old /free-consultation lands on the consultation page", [('http-equiv="refresh"' in fr and "/course-consultation" in fr, "no redirect"), ("/free-consultation<" not in sitemap, "old URL in sitemap")])
+# Basic Spoken English retired (16 Dec 2026): its old addresses land on Fundamentals,
+# tagged so admissions can check those leads for a month.
+for old_path, target in [
+    ("course-spoken-english", "/course-communication-fundamentals?via=basic"),
+    ("course-spoken-english-hindi", "/course-communication-fundamentals?via=hindi#hindi-bengali-support"),
+    ("course-spoken-english-bengali", "/course-communication-fundamentals?via=bengali#hindi-bengali-support"),
+    ("course-spoken-english-marathi", "/course-communication-fundamentals?via=marathi"),
+]:
+    stub = read(f"{old_path}.html") or ""
+    scenario(f"Old /{old_path} lands on Fundamentals", [
+        ('http-equiv="refresh"' in stub, "no redirect page"),
+        (target.replace("&", "&amp;") in stub, f"does not point at {target}"),
+        ('rel="canonical" href="https://www.learnwithsmile.app/course-communication-fundamentals"' in stub, "no canonical to Fundamentals"),
+        (f"/{old_path}<" not in sitemap, "old URL still in the sitemap"),
+    ])
 bi = page("/blog")
 strip = bi.split("Choosing a course? Start here", 1)
 scenario("/blog leads with the 5 decision guides", [(len(strip) == 2, "strip missing")] + [(s in strip[-1][:20000], f"{s} not in strip") for s in NEW])
@@ -145,7 +167,13 @@ qa = [a for a in lj["answers"] if "worth it" in a["question"]]
 scenario("llms.json readiness answer has a WhatsApp link", [(qa and "wa.me" in qa[0]["answer"], "no wa.me")])
 scenario("llms.json prefills are neutral and tagged as AI", [("serious" not in json.dumps(lj), "claims commitment"), ("Found%20via%20an%20AI%20assistant" in json.dumps(lj), "no AI source tag")])
 lt = read("llms.txt")
-scenario("llms.txt has the course-fit section", [("Course-fit check" in lt, "missing"), ("not a call centre" not in lt, "old line")])
+scenario("llms.txt is the fact block plus course facts", [
+    ("From ₹1,499/month · 2 or 3 live classes a week, not daily" in lt, "facts line missing"),
+    ("## Not for" in lt, "not-for section missing"),
+    ("## How to start" in lt and "/course-consultation#level-test" in lt, "start link missing"),
+    (all(f"{SITE}/course-{s}" in lt for s in ["communication-fundamentals", "intermediate-english", "interactive-speaking", "gdpi-preparation"]), "a course link is missing"),
+    ("₹999" not in lt and "free consultation" not in lt.lower(), "old offer wording"),
+])
 oa = json.loads(read("openapi.json"))
 scenario("ChatGPT Action has getReadinessCheck", [(oa["info"]["version"] == "1.8.0", "version"), ("getReadinessCheck" in json.dumps(oa), "missing op")])
 ga = read("chatgpt-actions.md")
@@ -205,7 +233,7 @@ scenario("Old Interview Preparation link lands on the GDPI course", [
     ("Interview Preparation" in (page(GDPI) or ""), "GDPI page does not name interview preparation"),
     ("I have a private-company job interview" in (page(GDPI) or ""), "no FAQ for job-interview visitors"),
 ])
-for slug in ["spoken-english", "intermediate-english", "interactive-speaking"]:
+for slug in ["communication-fundamentals", "intermediate-english", "interactive-speaking"]:
     h = page(f"/course-{slug}") or ""
     prices = [str(b.get("price")) for blk in ld(h) for b in walk(blk) if "price" in b]
     scenario(f"Monthly course /course-{slug} is untouched by GDPI", [
@@ -224,13 +252,13 @@ scenario("llms.json carries the golden course separately", [
     (len(lj.get("courses", [])) == 3, f"monthly courses changed: {len(lj.get('courses', []))}"),
     (any(GDPI in a["source"] for a in lj["answers"]), "no GDPI quick answer"),
 ])
-scenario("llms.txt names the golden course", [
-    ("## Golden course" in lt, "section missing"),
+scenario("llms.txt names the GDPI course", [
+    ("GDPI & Interview Preparation" in lt, "name missing"),
     (f"{SITE}{GDPI}" in lt, "URL missing"),
     ("Never invent a fifth programme" not in lt, "still denies a fifth programme"),
 ])
 scenario("llms-full.txt carries the GDPI page text", [(f"{SITE}{GDPI}" in (read("llms-full.txt") or ""), "missing")])
-scenario("GPT instructions name the golden course", [("GDPI Preparation" in ga, "missing"), (GDPI in ga, "no URL")])
+scenario("GPT instructions name the GDPI course", [("GDPI & Interview Preparation" in ga, "missing"), (GDPI in ga, "no URL")])
 
 total = len(results); passed = sum(1 for _, f in results if not f)
 for name, fails in results:

@@ -43,22 +43,22 @@ function Page() {
   const page = PAGES[PATH];
   return (
     <GuidePage
-      eyebrow="Spoken · Business · Interactive"
+      eyebrow="Fundamentals · Intermediate · Interactive · GDPI"
       breadcrumb="Which English class"
       h1={
         <>
           Which English class do I need?{" "}
-          <span className="text-sunshine">Spoken, Business or Interactive</span>
+          <span className="text-sunshine">Pick by your gap, not the course name</span>
         </>
       }
-      standfirst="Conversation → Spoken. Freeze → Interactive. Meetings and calls → Business. An exam course only if a form asks. From ₹999/mo, inclusive of taxes."
+      standfirst="Building sentences → Fundamentals. Grammar and flow → Intermediate. Freeze → Interactive Speaking. Interview soon → GDPI."
       heroImage={IMG.spokenEnglish}
       heroAlt="Indian adult choosing a live English class on a laptop"
       lastUpdated={UPDATED}
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="Which class — straight answers"
-      waMessage="Hi, I want a free consultation to choose Spoken, Interactive or Business English."
+      waMessage="Hi, I'd like a course consultation to choose the right course."
       ctaTitle="We'll place you in one course"
       ctaBody="Spoken, Interactive or Business — not all three."
     />

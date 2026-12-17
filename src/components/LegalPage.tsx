@@ -39,6 +39,7 @@ export function LegalPage({ path }: { path: LegalDoc["path"] }) {
                 day: "numeric",
                 month: "long",
                 year: "numeric",
+                timeZone: "Asia/Kolkata",
               })}
             </time>
           </p>
@@ -107,7 +108,7 @@ export function LegalPage({ path }: { path: LegalDoc["path"] }) {
           eyebrow="Questions"
           title="Short answers"
           subtitle="The same points, in the way people usually ask."
-          waMessage="Hi, I want a free consultation about your spoken English policy."
+          waMessage="Hi, I want a course consultation about your spoken English policy."
         />
       ) : null}
     </Layout>

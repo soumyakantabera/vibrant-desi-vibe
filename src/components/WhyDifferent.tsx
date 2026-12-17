@@ -4,13 +4,12 @@ import { WaButton } from "@/components/ui-bits";
 import { VizIn } from "@/components/viz/Viz";
 import { BoloAppIcon } from "@/components/mascots/BoloAppIcon";
 import { ProviderMark, TrademarkNotice } from "@/components/ProviderMark";
-import { FeeText } from "@/components/FeeText";
 import { LazyBoloPhone, LazyLiveClassView } from "@/components/bolo/LazyBolo";
 import type { BoloLevel } from "@/lib/bolo-levels";
 import {
   ALL_IN_ONE,
-  DAILY_MATERIALS,
-  DAILY_PRACTICE_PITCH,
+  BOLO_LINE,
+  PRACTICE_MATERIALS,
   DIFFERENT_ROWS,
   PROVIDERS_CHECKED,
   type Mark,
@@ -23,7 +22,7 @@ import {
  */
 
 const WA =
-  "Hi, I want daily English practice with a live teacher. Please share the course and fee.";
+  "Hi, I want spoken English practice with a live teacher. Please share the course and fee.";
 
 /** What one monthly fee buys — the all-in-one stack. */
 const STACK: {
@@ -36,13 +35,13 @@ const STACK: {
     tone: "bg-brand",
     icon: "users",
     title: "Live classes",
-    body: "Up to 2 a week · 90 min · about 6 learners",
+    body: "2 or 3 a week · about 6 learners · same teacher",
   },
   {
     tone: "bg-bolo-teal",
     icon: "pen",
-    title: "Bolo daily practice",
-    body: "Grammar, words, reading, speaking: with a streak",
+    title: "Practice materials and the Bolo app",
+    body: "Grammar, words, reading, speaking: whenever you want",
   },
   {
     tone: "bg-[#B35F00]",
@@ -60,13 +59,13 @@ const STACK: {
     tone: "bg-[#CC3A55]",
     icon: "teacher",
     title: "Same teacher",
-    body: "Hindi, Bengali or English medium",
+    body: "Hindi or Bengali help when needed",
   },
 ];
 
 const COURSE_NAME: Record<BoloLevel, string> = {
-  basic: "Basic Spoken English",
-  intermediate: "Intermediate Spoken English",
+  fundamentals: "Communication Fundamentals",
+  intermediate: "Intermediate English Communication",
   interactive: "Interactive Speaking",
   business: "Business English",
   interview: "Interview practice",
@@ -121,11 +120,9 @@ function Visuals({ level }: { level: BoloLevel }) {
             <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/70">
               All of it, every month
             </span>
-            <span className="text-3xl font-extrabold">
-              <FeeText text="₹999/month" />
-            </span>
+            <span className="text-3xl font-extrabold">From ₹1,499/month</span>
             <span className="block text-sm text-white/80">
-              Basic Spoken English · inclusive of taxes
+              Communication Fundamentals · inclusive of taxes
             </span>
           </li>
         </VizIn>
@@ -157,7 +154,7 @@ export function WhyDifferent({
   compact = false,
   visuals = true,
   table = true,
-  level = "basic",
+  level = "fundamentals",
 }: {
   /**
    * The named-provider table and its mobile cards. Off on the homepage, which
@@ -179,14 +176,10 @@ export function WhyDifferent({
             Why we're different
           </span>
           <h2 id="why-different-title" className="section-title mt-3 font-bold text-ink">
-            Daily practice, a live teacher and your own language,{" "}
-            <span className="text-brand">
-              <FeeText text="from ₹999/month" />
-            </span>
+            A live teacher who corrects you,{" "}
+            <span className="text-brand">in a batch of about 6</span>
           </h2>
-          <p className="mt-3 text-base text-ink/80 md:text-lg">
-            <FeeText text={ALL_IN_ONE} />
-          </p>
+          <p className="mt-3 text-base text-ink/80 md:text-lg">{ALL_IN_ONE}</p>
         </div>
 
         {visuals && <Visuals level={level} />}
@@ -205,13 +198,7 @@ export function WhyDifferent({
                       What you can buy
                     </th>
                     <th scope="col" className="px-5 py-3">
-                      Daily practice
-                    </th>
-                    <th scope="col" className="px-5 py-3">
                       Live teacher who corrects you
-                    </th>
-                    <th scope="col" className="px-5 py-3">
-                      Taught in your language
                     </th>
                     <th scope="col" className="px-5 py-3">
                       Pay one month at a time
@@ -243,20 +230,12 @@ export function WhyDifferent({
                         <span className="text-xs font-normal text-ink/60">{r.examples}</span>
                       </th>
                       <td className="px-5 py-4 text-ink/85">
-                        <Cell mark={r.daily} note={r.dailyNote} />
-                      </td>
-                      <td className="px-5 py-4 text-ink/85">
                         <Cell mark={r.teacher} note={r.teacherNote} />
-                      </td>
-                      <td className="px-5 py-4 text-ink/85">
-                        <Cell mark={r.language} note={r.languageNote} />
                       </td>
                       <td className="px-5 py-4 text-ink/85">
                         <Cell mark={r.billing} note={r.billingNote} />
                       </td>
-                      <td className="px-5 py-4 font-bold text-ink">
-                        <FeeText text={r.price} />
-                      </td>
+                      <td className="px-5 py-4 font-bold text-ink">{r.price}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -280,14 +259,10 @@ export function WhyDifferent({
                   <p className="flex items-center gap-2 font-bold text-ink">
                     {r.ours && <BoloAppIcon size={22} />}
                     {r.what}
-                    <span className="ml-auto text-sm">
-                      <FeeText text={r.price} />
-                    </span>
+                    <span className="ml-auto text-sm">{r.price}</span>
                   </p>
                   <div className="mt-2 grid gap-1.5 text-sm text-ink/80">
-                    <Cell mark={r.daily} note={`Daily practice: ${r.dailyNote}`} />
                     <Cell mark={r.teacher} note={`Teacher: ${r.teacherNote}`} />
-                    <Cell mark={r.language} note={`Your language: ${r.languageNote}`} />
                     <Cell mark={r.billing} note={`How you pay: ${r.billingNote}`} />
                   </div>
                 </li>
@@ -310,7 +285,7 @@ export function WhyDifferent({
               ))}{" "}
               Prices are typical 2026 bands in India. City classrooms: local listings. PlanetSpark
               teaches children 4–13 and is shown as the luxury end of the market; every Learn With
-              Smile course is for adults 15+.
+              Smile course is for adults 18+.
             </p>
             <TrademarkNotice className="mt-2" />
           </>
@@ -319,9 +294,11 @@ export function WhyDifferent({
         {!compact && (
           <div className="mt-8 grid gap-6 rounded-3xl bg-paper p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
             <div>
-              <h3 className="text-xl font-bold text-ink">Daily practice materials, included</h3>
+              <h3 className="text-xl font-bold text-ink">
+                Practice materials and the Bolo app, included
+              </h3>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {DAILY_MATERIALS.map((m) => (
+                {PRACTICE_MATERIALS.map((m) => (
                   <li key={m} className="flex items-start gap-2 text-ink/85">
                     <Icon name="check" size={18} className="mt-0.5 shrink-0 text-bolo-teal" />
                     {m}
@@ -331,14 +308,14 @@ export function WhyDifferent({
             </div>
             <div className="flex flex-col gap-2">
               <WaButton message={WA} variant="wa" goal="why_different">
-                Start daily practice on WhatsApp
+                Ask about Bolo on WhatsApp
               </WaButton>
             </div>
           </div>
         )}
 
         <p className="mt-6 max-w-3xl font-semibold text-ink">
-          <FeeText text={DAILY_PRACTICE_PITCH} />{" "}
+          {BOLO_LINE}{" "}
           {compact && (
             <WaButton message={WA} variant="wa" size="sm" goal="why_different" className="mt-3">
               Ask on WhatsApp

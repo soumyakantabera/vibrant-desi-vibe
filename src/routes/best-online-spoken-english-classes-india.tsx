@@ -54,17 +54,17 @@ function Page() {
       h1={
         <>
           Best Online Spoken English in India — Live,{" "}
-          <span className="text-sunshine">About 6 learners, From ₹999, inclusive of taxes</span>
+          <span className="text-sunshine">About 6 learners, from ₹1,499/mo</span>
         </>
       }
-      standfirst="Written by one of the providers. Organised by who each option suits — not a ranking. Learn With Smile: live teacher, about 6 learners, 6-month syllabus, ₹999/mo, inclusive of taxes."
+      standfirst="Written by one of the providers. Organised by who each option suits — not a ranking. Learn With Smile: live teacher, about 6 learners, four courses, from ₹1,499/mo inclusive of taxes."
       heroImage={IMG.speaking}
       heroAlt="Indian learners comparing online English class options"
       lastUpdated={UPDATED}
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="Choosing an Online English Class — Questions & Answers"
-      waMessage="Hi, I am comparing spoken English classes and I want a free consultation."
+      waMessage="Hi, I'm comparing spoken English classes and I'd like a course consultation."
       ctaTitle="Take three trials in one week"
       ctaBody="Ours is one of them. Chat on WhatsApp and we'll share the next slot."
     />

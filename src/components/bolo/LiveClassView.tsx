@@ -39,7 +39,7 @@ const LINES: { who: number; text: string; fix?: string }[] = [
 
 export function LiveClassView({
   className = "",
-  course = "Basic Spoken English",
+  course = "Communication Fundamentals",
 }: {
   className?: string;
   course?: string;

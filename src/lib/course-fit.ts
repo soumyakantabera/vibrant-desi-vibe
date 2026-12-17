@@ -17,10 +17,10 @@
  *
  * Kept free of Vite-only imports: llms.ts and the prerender read it.
  */
-import { COURSES } from "@/lib/courses";
+import { LINEUP } from "@/lib/fees";
 
 export const FIT_COURSE_SLUGS = [
-  "spoken-english",
+  "communication-fundamentals",
   "intermediate-english",
   "interactive-speaking",
 ] as const;
@@ -28,59 +28,50 @@ export type FitCourseSlug = (typeof FIT_COURSE_SLUGS)[number];
 
 /** Who each room is for, in one line the learner can test themselves against. */
 const FIT_LINE: Record<FitCourseSlug, string> = {
-  "spoken-english": "You can't yet introduce yourself for 30 seconds.",
+  "communication-fundamentals":
+    "You understand simple English but stop after a sentence or two when you speak.",
   "intermediate-english": "You get by in simple sentences, with errors and fillers.",
   "interactive-speaking": "You know the English but freeze in meetings and calls.",
 };
-
-function months(slug: FitCourseSlug): number {
-  const m = COURSES[slug].duration.match(/(\d+)\s*month/i);
-  return m ? Number(m[1]) : 0;
-}
-
-function monthlyInr(slug: FitCourseSlug): number {
-  return Number(COURSES[slug].price.replace(/[^\d]/g, ""));
-}
-
-const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 export type FitRow = {
   slug: FitCourseSlug;
   path: string;
   title: string;
   forLine: string;
-  months: number;
   monthly: string;
-  total: string;
+  format: string;
+  stay: string;
 };
 
 export function fitRow(slug: FitCourseSlug): FitRow {
-  const m = months(slug);
+  const c = LINEUP[slug];
   return {
     slug,
-    path: `/course-${slug}`,
-    title: COURSES[slug].title,
+    path: c.path,
+    title: c.name,
     forLine: FIT_LINE[slug],
-    months: m,
-    monthly: inr(monthlyInr(slug)),
-    total: inr(monthlyInr(slug) * m),
+    monthly: c.monthly,
+    format: c.format,
+    stay: c.stay,
   };
 }
 
 /** What every room asks of the learner. Same for all four. */
 export const FIT_DEMANDS = [
-  "Two 90-minute live classes a week, at a fixed time.",
-  "15–20 minutes of practice on the other days.",
+  "Two or three live classes a week, at a fixed time. Not daily.",
+  "A little practice between classes, with a weekly teacher review.",
   "Speaking up in front of about 5 others, mistakes and all.",
-  "Staying for the whole course. You pay monthly.",
+  "Paying monthly and staying as long as you need. The course is continuous.",
 ];
 
 /** Who should not message us for a course. */
 export const FIT_NOT_FOR = [
-  "Under 15s. Batches are adults only.",
+  "Under 18s. Batches are adults only.",
+  "Anyone who cannot read simple English yet. Communication Fundamentals starts with the basics, but not from zero.",
   "Anyone after an IELTS score or a certificate.",
   "Anyone who wants 1:1 lessons or a classroom.",
-  "Anyone hoping for fluency in 30 days.",
+  "Anyone hoping for fluency in a few weeks.",
 ];
 
 /** The five facts that let a teacher answer the first message with one course. */
@@ -108,9 +99,9 @@ export const FIT_WA_MESSAGE = "Hi, I'd like to know which course and batch suit 
 export function fitSlugsForPath(path: string): FitCourseSlug[] {
   const p = path.toLowerCase();
   if (/interview|placement|bank-po|government-job/.test(p)) {
-    return ["interactive-speaking", "spoken-english"];
+    return ["interactive-speaking", "communication-fundamentals"];
   }
-  if (/freshers/.test(p)) return ["spoken-english", "interactive-speaking"];
+  if (/freshers/.test(p)) return ["communication-fundamentals", "interactive-speaking"];
   if (/intermediate/.test(p)) return ["intermediate-english", "interactive-speaking"];
   if (
     /presentation|client-call|it-professional|software|data-analyst|hesitation|interactive|business/.test(
@@ -123,7 +114,7 @@ export function fitSlugsForPath(path: string): FitCourseSlug[] {
     return ["intermediate-english", "interactive-speaking"];
   }
   if (/beginner|homemaker|hindi|bengali|bpo/.test(p)) {
-    return ["spoken-english", "interactive-speaking"];
+    return ["communication-fundamentals", "intermediate-english"];
   }
   return [...FIT_COURSE_SLUGS];
 }

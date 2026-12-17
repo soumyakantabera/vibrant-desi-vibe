@@ -14,7 +14,6 @@ import {
   MeetMascots,
 } from "@/components/bolo/BoloSections";
 import {
-  LaunchOfferBand,
   ReviewLoop,
   TipsTiles,
   VideoLibrary,
@@ -30,7 +29,6 @@ function BoloPage() {
   return (
     <Layout waMessage={BOLO_WA}>
       <BoloHero />
-      <LaunchOfferBand />
       <BoloThreeTabs />
       <BoloTryIt />
       <WeekStrip />

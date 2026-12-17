@@ -165,7 +165,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "If you cannot yet hold a basic conversation, start with Basic Spoken English.",
+      "If you cannot yet hold a basic conversation, start with [Communication Fundamentals](/course-communication-fundamentals).",
       "If you only need an English certificate, choose an institution that issues one. We currently do not.",
       "If you already speak comfortably in meetings and only need a phrase list, keep this article and practise independently.",
       "If the real problem is interview performance, practise interview English in Spoken or Interactive rather than workplace communication.",
@@ -173,8 +173,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "Interactive Speaking practises team meetings, status updates, client calls and presentations for 3 months, up to twice a week, in a live batch of about 6 learners. The fee is ₹1,599/month inclusive of taxes. Workplace emails are covered in Intermediate Spoken English.",
     course: "/course-interactive-speaking",
-    label: "See the Interactive Speaking syllabus",
   },
 ];

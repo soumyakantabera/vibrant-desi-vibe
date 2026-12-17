@@ -1,9 +1,7 @@
 import type { ArticleBody } from "@/content/blog/blocks";
 import { LEVEL_KEY_ROWS, LEVEL_QUESTIONS } from "@/lib/level-test";
-import { OTHER_LANG_LINE } from "@/content/pages/level-test-lang";
 
 export const body: ArticleBody = [
-  { t: "p", text: OTHER_LANG_LINE },
   { t: "h2", text: "How the scoring works" },
   {
     t: "p",
@@ -11,13 +9,13 @@ export const body: ArticleBody = [
   },
   {
     t: "table",
-    caption: "Score, level and the room it points to",
+    caption: "Score, level and the course it points to",
     head: ["Score", "Level", "Start with"],
     rows: LEVEL_KEY_ROWS,
   },
   {
     t: "p",
-    text: "The CEFR labels (A1, A2, B1, B2) are a rough neighbourhood for people who know the European scale. This is a self-check, not a certified test; a teacher confirms the level in the free consultation by listening to you speak for a few minutes.",
+    text: "The CEFR labels (A1, A2, B1, B2) are a rough neighbourhood for people who know the European scale. This is a self-check, not a certificate; a teacher confirms the level in the live course consultation by listening to you speak for about a minute, or from a 2-minute voice note.",
   },
 
   { t: "h2", text: "The four questions" },
@@ -49,14 +47,14 @@ export const body: ArticleBody = [
         "Linking words, longer answers in timed turns, and grammar correction while you talk.",
       ],
       [
-        "Ready to perform",
+        "Performing",
         "Fine with friends; silent in the meeting or the interview.",
         "Role-plays, mock calls and interviews repeated until pressure feels normal.",
       ],
     ],
   },
 
-  { t: "h2", text: "How to check your speaking level for free, without a test" },
+  { t: "h2", text: "How to check your speaking level on your own, without a test" },
   {
     t: "ol",
     items: [
@@ -68,6 +66,6 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "For a daily way to move up a level, use the [15-minute daily speaking practice routine](/blog/daily-english-speaking-practice-routine). For realistic timelines from each level, read [how long it takes to learn spoken English](/how-long-to-learn-spoken-english).",
+    text: "For a short routine between classes, use the [15-minute speaking practice routine](/blog/daily-english-speaking-practice-routine). For realistic timelines from each level, read [how long it takes to learn spoken English](/how-long-to-learn-spoken-english).",
   },
 ];

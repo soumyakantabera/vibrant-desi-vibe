@@ -73,8 +73,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "Ask us every question on this list before you pay. The free consultation is counselling on WhatsApp: you get the course, the fee and the refund rule in writing.",
-    course: "/free-consultation",
-    label: "Get Free Consultation",
+    course: "/course-consultation",
   },
 ];

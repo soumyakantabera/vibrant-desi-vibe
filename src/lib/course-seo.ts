@@ -12,7 +12,6 @@ import {
   CONTENT_REVISED,
   CONSULTATION_KEYWORDS,
   COURSE_SEO,
-  OUTSIDE_INDIA_FEE_FAQ,
   SITE_NAME,
   SITE_URL,
   abs,
@@ -48,7 +47,9 @@ function workloadISO(d: string): string | undefined {
  * the structured data as not matching the page.
  */
 export function courseFaqs(d: CourseData) {
-  const faqs = [...(d.faqs ?? []), ...(COURSE_SEO[d.slug]?.extraFaqs ?? []), OUTSIDE_INDIA_FEE_FAQ];
+  // 5–8 questions per course (wording plan): the course's own, then the cost
+  // and practice answers. The site-wide fee list lives on /fees.
+  const faqs = [...(d.faqs ?? []), ...(COURSE_SEO[d.slug]?.extraFaqs ?? [])];
   return withJoinFaq(faqs, { kind: "course", title: d.title }) ?? faqs;
 }
 
@@ -129,13 +130,15 @@ export function courseSeo(d: CourseData) {
       description: extra?.description ?? d.metaDescription,
       url,
       image: [abs(ogImage)],
-      // The teaching language: Hindi/Bengali-medium courses are taught in that
-      // language with English practice; the page itself stays en-IN.
+      // Courses are taught in English; the page itself stays en-IN.
       inLanguage: d.native ? `${d.native.lang}-IN` : "en-IN",
       ...(d.native ? { availableLanguage: [`${d.native.lang}-IN`, "en-IN"] } : {}),
-      educationalLevel: (d.feeSlug ?? d.slug) === "spoken-english" ? "Beginner" : "Intermediate",
+      educationalLevel:
+        (d.feeSlug ?? d.slug) === "communication-fundamentals"
+          ? "Elementary (A1–A2)"
+          : "Intermediate",
       ...(d.prerequisites ? { coursePrerequisites: d.prerequisites } : {}),
-      typicalAgeRange: "15+",
+      typicalAgeRange: "18+",
       teaches: d.outcomes,
       timeRequired: workload,
       isAccessibleForFree: false,
@@ -150,14 +153,14 @@ export function courseSeo(d: CourseData) {
       offers,
       hasCourseInstance: courseInstance,
       // The complete package: every paid course includes Bolo, the practice app
-      // (daily practice and video lessons) alongside the live classes.
+      // (self-paced practice and video lessons) alongside the live classes.
       hasPart: [
         {
           "@type": "LearningResource",
-          name: "Bolo practice app: daily practice",
+          name: "Bolo practice app: practice library",
           learningResourceType: "Interactive practice",
           description:
-            "Whole-conversation practice, word and phrase brush-ups, reading fluency, grammar in real texts and interactive grammar practice between live classes.",
+            "Whole-conversation practice, word and phrase brush-ups, reading fluency, grammar in real texts and interactive grammar practice, whenever you want, with a weekly teacher review.",
           isAccessibleForFree: false,
         },
         {
@@ -205,6 +208,7 @@ export function courseSeo(d: CourseData) {
     ogImage,
     jsonLd,
     keywords: extra?.keywords ?? CONSULTATION_KEYWORDS,
+    ogDescription: extra?.ogDescription,
   });
   head.meta.push(
     { name: "revised", content: revised },

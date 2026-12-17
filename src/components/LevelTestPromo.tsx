@@ -1,36 +1,18 @@
 import { Link } from "@tanstack/react-router";
 
 import { Icon, type IconName } from "@/components/Icon";
-import { LEVEL_TEST_LANG_PATHS } from "@/lib/level-test-i18n";
+import { LEVEL_TEST_PATH } from "@/lib/level-test";
+import { CONSULTATION_PATH } from "@/lib/consultation";
 import { tone } from "@/lib/tones";
 
 /**
- * "Not sure where to start?" card after every article and guide: warm amber
- * box, coloured chunky buttons. Three buttons open the same free test in English, Hindi or
- * Bengali; the result goes to WhatsApp.
+ * "Not sure where to start?" card after every article and guide (English
+ * only since December 2026): the 1-minute level check, or straight to the
+ * course consultation page.
  */
-const LINKS: {
-  to: string;
-  label: string;
-  lang?: string;
-  icon: IconName;
-  tone: number;
-}[] = [
-  { to: LEVEL_TEST_LANG_PATHS.en, label: "Take the test", icon: "target", tone: 0 },
-  {
-    to: LEVEL_TEST_LANG_PATHS.hi,
-    label: "हिंदी में टेस्ट दें",
-    lang: "hi-IN",
-    icon: "languages",
-    tone: 1,
-  },
-  {
-    to: LEVEL_TEST_LANG_PATHS.bn,
-    label: "বাংলায় টেস্ট দিন",
-    lang: "bn-IN",
-    icon: "languages",
-    tone: 3,
-  },
+const LINKS: { to: string; label: string; icon: IconName; tone: number }[] = [
+  { to: LEVEL_TEST_PATH, label: "Take the level check", icon: "target", tone: 0 },
+  { to: CONSULTATION_PATH, label: "See the course consultation", icon: "compass", tone: 2 },
 ];
 
 export function LevelTestPromo() {
@@ -48,17 +30,16 @@ export function LevelTestPromo() {
           Not sure where to start?
         </h2>
         <p className="mt-1 text-sm text-ink/80">
-          Take the free 1-minute speaking level test. 5 taps, your level and the one course that
-          fits. Your result goes straight to WhatsApp.
+          Find your spoken English level in 1 minute, then hear it from a teacher. Seven taps, your
+          level and the one course that fits.
         </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {LINKS.map((l) => {
             const t = tone(l.tone);
             return (
               <Link
                 key={l.to}
                 to={l.to}
-                lang={l.lang}
                 className={`flex min-h-[56px] items-center gap-3 rounded-2xl border-2 border-b-[5px] bg-white px-3 py-2.5 text-sm font-display font-bold text-ink transition-[transform,border-width] active:translate-y-[3px] active:border-b-2 ${t.border}`}
               >
                 <span className="flex-1">{l.label}</span>
@@ -79,11 +60,11 @@ export function LevelTestPromo() {
 export function LevelTestButton({ className = "" }: { className?: string }) {
   return (
     <Link
-      to={LEVEL_TEST_LANG_PATHS.en}
+      to={LEVEL_TEST_PATH}
       className={`btn btn-sm border-2 border-white/55 bg-white/10 text-white hover:bg-white/20 ${className}`}
       data-cta-goal="level_test_open"
     >
-      <Icon name="target" size={16} /> Not sure? Level test · 1 min
+      <Icon name="target" size={16} /> Not sure? Level check · 1 min
     </Link>
   );
 }

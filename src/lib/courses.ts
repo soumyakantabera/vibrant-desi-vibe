@@ -1,266 +1,214 @@
 import type { CourseData } from "@/components/CoursePage";
 import { IMG } from "@/lib/images";
-import { mediumCourse } from "@/lib/medium-courses";
 
 export const COURSES: Record<string, CourseData> = {
-  "spoken-english": {
-    slug: "spoken-english",
-    title: "Basic Spoken English",
+  "communication-fundamentals": {
+    slug: "communication-fundamentals",
+    title: "Communication Fundamentals",
     tagline:
-      "6 months, ₹999/month, inclusive of taxes, about 6 learners. Speak from zero: 2,000+ words, live correction, interview English (HR, tell-me-about-yourself), up to 2 classes/week.",
+      "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each, about 6 learners, the same teacher. ₹1,499/month, inclusive of taxes.",
+    entry:
+      "Starts with a complete brush-up of the basics, so you can join with a little English. You need to read simple English.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "mic",
     heroImage: IMG.spokenEnglish,
     midImage: IMG.womanLaptop,
     footerImage: IMG.studentLaptop2,
-    duration: "6 months · 1 hr 30 min · up to 2 classes/week",
+    duration: "3 classes a week · 60 min each",
+    durationQualifier:
+      "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
     format: "Live batch · about 6 learners",
-    price: "₹999/month",
+    price: "₹1,499/month",
     liveNote:
-      "✓ 100% online live · ✓ Interview English in this room · ✓ Flexible afternoon · evening · night slots · ✓ About 6 in a batch · ✓ Kolkata, pan-India, now worldwide",
+      "✓ Live online · ✓ Classes in English · ✓ 3 classes a week, not daily · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     outcomes: [
-      "Introduce yourself fluently in any social or work setting",
-      "Handle daily conversations: shops, travel, phone calls",
-      "Build a 2,000+ word everyday vocabulary",
-      "Speak with correct grammar, tense and pronunciation",
-      "Answer 'tell me about yourself' in 90 seconds",
-      "Practise HR-style questions live in the batch",
+      "Introduce yourself and talk about your studies or work in full sentences",
+      "Describe your day, your work and your plans without losing the sentence halfway",
+      "Give an opinion and a reason, out loud, in a group",
+      "Ask questions and follow up in a conversation",
+      "Handle a short phone call in English",
+      "Stop translating in your head before every sentence",
     ],
     modules: [
       {
-        title: "Foundations & Phonetics",
+        title: "Introduce yourself",
         items: [
-          "English sounds & pronunciation drill",
-          "Stress, rhythm, intonation",
-          "Common Indian mistakes: fixed live",
-          "Daily 10-min speaking warm-ups",
+          "Name, city, studies or work, in 3–4 sentences",
+          "The sentence patterns you will use every week",
+          "Pronunciation of the words you say most",
+          "Speaking turns with correction, every class",
         ],
       },
       {
-        title: "Grammar Without Pain",
+        title: "Describe your studies or work",
         items: [
-          "Tenses through real conversations",
-          "Articles, prepositions, modals",
-          "Sentence patterns that work everywhere",
-          "Live error-correction games",
+          "Present tenses through your own routine",
+          "Linking words: and, but, because, so",
+          "Explaining what you do, step by step",
+          "Answering follow-up questions",
         ],
       },
       {
-        title: "Vocabulary Builder",
+        title: "Talk about the past",
         items: [
-          "1,000+ everyday words & phrases",
-          "Flashcard game sessions",
-          "Phrasal verbs & collocations",
-          "Synonyms for word-power",
+          "Past tense through real stories: last weekend, last project",
+          "Time words: yesterday, last week, ago",
+          "Telling a short story in order",
+          "Correcting the past-tense slips that repeat",
         ],
       },
       {
-        title: "Real-Life Conversations",
+        title: "Give an opinion",
         items: [
-          "Shopping, banking, travel role-plays",
-          "Phone & video calls",
-          "Asking for & giving directions",
-          "Small-talk that doesn't feel small",
+          "I think, I feel, in my view, because",
+          "Agreeing and disagreeing politely",
+          "Speaking for 60 seconds on a familiar topic",
+          "Listening to others and responding",
         ],
       },
       {
-        title: "Group Discussions & Debates",
+        title: "Ask questions",
         items: [
-          "Speak your opinion in 60 seconds",
-          "Active listening exercises",
-          "Disagreeing politely in English",
-          "Live polls & class debates",
+          "Question forms that do not sound like translation",
+          "Asking for clarification at work or college",
+          "Polite requests: can, could, would",
+          "Keeping a conversation going",
         ],
       },
       {
-        title: "Confidence & Presentation",
+        title: "Phone and video calls",
         items: [
-          "Self-introduction mastery",
-          "Storytelling techniques",
-          "Eye contact, body language, voice",
-          "Final live presentation with feedback",
-        ],
-      },
-      {
-        title: "Interview English",
-        items: [
-          "The 90-second 'tell me about yourself'",
-          "HR questions: why you, strengths, weaknesses",
-          "STAR: situation, task, action, result",
-          "Notice period and salary, said calmly",
+          "Opening and closing a call",
+          "Asking someone to repeat or slow down",
+          "Leaving a short message",
+          "A short call with correction afterwards",
         ],
       },
     ],
     faqs: [
       {
-        q: "Do you cover job interviews?",
-        a: "Yes. In this Spoken English room you practise the 90-second introduction, HR-style questions and STAR answers live in the batch of about 6. If you already speak and the interview is the only freeze, take GDPI & Interview Preparation: 1 month, ₹4,999.",
+        q: "Who is Communication Fundamentals for?",
+        a: "For adults in India who know some English, or learnt it at school and lost it, and want to speak it. The course starts with a complete brush-up of the basics (grammar, everyday words, sentence patterns), then you speak in every class. You need to be able to read simple English.",
       },
       {
-        q: "I can barely speak. Will this work for me?",
-        a: "Yes, this is exactly who the course is for. We start from absolute basics and build up step by step in a judgment-free batch.",
+        q: "I only know a little English. Can I join?",
+        a: "Yes. Communication Fundamentals starts with a complete brush-up of the basics, so you can join with a little English. It does not start from zero: if you cannot read simple English yet, the teacher will tell you in the consultation, before you pay anything.",
       },
       {
-        q: "What's the batch size?",
-        a: "About 6 learners join each batch, so everyone gets real speaking time.",
+        q: "Are the classes daily?",
+        a: "No. Communication Fundamentals has 3 live classes a week, 60 minutes each. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review.",
       },
       {
-        q: "How do I start?",
-        a: "Chat on WhatsApp. We’ll help you pick a course.",
+        q: "Can the teacher explain in Hindi or Bengali?",
+        a: "Yes, when you are stuck. Your teacher can explain a word or a grammar point in Hindi or Bengali. Classes and speaking practice are in English.",
       },
       {
-        q: "What if I miss a class?",
-        a: "Every class is recorded and shared. A reschedule can be requested only within the same week and depends on teacher and slot availability.",
+        q: "How long will it take me?",
+        a: "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping; starting from the basics takes longer. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
+      },
+      {
+        q: "I am in a Basic Spoken English batch. What happens to me?",
+        a: "Nothing changes for you. Basic Spoken English closed to new learners in December 2026; current Basic learners finish their batches as promised, with the same teacher, at their current fee.",
       },
     ],
-    testimonials: [
-      {
-        quote:
-          "I knew the argument in Telugu. Bengaluru clients wanted it in English. Three months later I brief in both.",
-        name: "Kavya Reddy",
-        detail: "Spoken English · Advocate, Hyderabad",
-        waMessage:
-          "Hi, I saw Kavya's story and I want a free consultation for Basic Spoken English.",
-      },
-      {
-        quote: "The gamified flashcard sessions are addictive. I look forward to every class now.",
-        name: "Rakesh Verma",
-        detail: "Spoken English · Shopkeeper, Patna",
-        waMessage: "Hi, I want a free consultation for Basic Spoken English.",
-      },
-      {
-        quote: "Small batch + real corrections every class. That's what made the difference.",
-        name: "Meera Iyer",
-        detail: "Spoken English · Homemaker, Chennai",
-        waMessage: "Hi, I want a free consultation for Basic Spoken English.",
-      },
-    ],
-    prerequisites: "None. For adults 15+ who cannot yet finish a sentence out loud in English.",
+    prerequisites:
+      "You can read simple English. The course brushes up the basics from the start. For adults 18+.",
+    support: {
+      anchor: "hindi-bengali-support",
+      heading: "Hindi and Bengali support",
+      body: "Your teacher can explain a word or a grammar point in Hindi or Bengali when you are stuck. Classes and speaking practice are in English.",
+      points: [
+        "The explanation is short; then you say the sentence again in English.",
+        "The level check and the voice-note review are in English.",
+        "Already in a Basic Spoken English batch? You finish it as promised, with the same teacher.",
+      ],
+    },
     visuals: {
       classBlocks: [
         {
-          label: "Grammar",
-          minutes: 30,
-          detail:
-            "One structure at a time (to be, nouns, pronouns, present simple) taught through sentences you will say today.",
-          tone: "coral",
-        },
-        {
-          label: "Communication",
+          label: "Speaking job",
           minutes: 60,
           detail:
-            "Reading, speaking and listening. You use the grammar out loud, with the teacher correcting the same error until it goes.",
+            "One speaking job per class (introduce yourself, describe your work, give an opinion, a short call). Everyone speaks several times, with correction.",
           tone: "indigo",
         },
       ],
       skills: [
-        { label: "Reading", icon: "book" },
         { label: "Speaking", icon: "record_voice_over" },
         { label: "Listening", icon: "headset" },
+        { label: "Pronunciation", icon: "mic" },
       ],
-      medium: ["Hindi to English", "English to English"],
-      facts: ["Up to 2 classes a week", "About 6 learners", "Extendable", "Flexible schedule"],
+      medium: ["In English", "Hindi or Bengali help when stuck"],
+      facts: ["3 classes a week, not daily", "About 6 learners", "Same teacher", "Evening batches"],
       roadmap: [
         {
           from: 1,
           to: 2,
-          title: "Build the Base",
-          goal: "From single words to full sentences you can say without notes.",
+          title: "Full sentences",
+          goal: "Introduce yourself and describe your day and your work in full sentences.",
           tone: "coral",
           tracks: [
             {
-              skill: "Grammar",
-              items: [
-                "To be: am, is, are",
-                "Sentence construction",
-                "Nouns & articles",
-                "Pronouns & possessives",
-                "This, that, these, those",
-              ],
-            },
-            {
-              skill: "Pronunciation",
-              items: ["English sounds & pronunciation drill", "Stress, rhythm, intonation"],
-            },
-            {
               skill: "Speaking",
-              items: ["Daily 10-minute speaking warm-ups", "Self-introduction"],
+              items: ["Self-introduction", "Your routine", "Your studies or work"],
+            },
+            {
+              skill: "Grammar",
+              items: ["Present simple and continuous", "Sentence patterns", "Linking words"],
             },
           ],
         },
         {
           from: 3,
           to: 4,
-          title: "Daily Life English",
-          goal: "Talk about your day, your routine and your plans in the present tense.",
+          title: "Stories and opinions",
+          goal: "Tell what happened and say what you think, with a reason.",
           tone: "indigo",
           tracks: [
-            {
-              skill: "Grammar",
-              items: ["Present simple tense", "Always, usually, never", "Prepositions: in, on, at"],
-            },
-            {
-              skill: "Vocabulary",
-              items: [
-                "Common verbs: go, have, do",
-                "Common phrasal verbs",
-                "1,000+ everyday words & phrases",
-              ],
-            },
-            { skill: "Speaking", items: ["Speak your opinion in 60 seconds"] },
+            { skill: "Speaking", items: ["A short story in the past", "A 60-second opinion"] },
+            { skill: "Grammar", items: ["Past tense", "Questions", "Can, could, would"] },
           ],
         },
         {
           from: 5,
           to: 6,
-          title: "Real Conversations",
-          goal: "Handle the conversations of a normal week: shop, phone, directions, interview.",
+          title: "Two minutes without stopping",
+          goal: "Talk for 2 minutes about your studies or work, and handle a short call.",
           tone: "brand",
           tracks: [
             {
               skill: "Speaking",
-              items: [
-                "Family, friends & home",
-                "Shopping & prices",
-                "Asking directions",
-                "Requests: can / could",
-                "Weather & feelings",
-                "Phone etiquette",
-              ],
-            },
-            {
-              skill: "Interview",
-              items: ["The 90-second 'tell me about yourself'", "HR questions, said out loud"],
+              items: ["Two-minute talk", "Phone and video calls", "Follow-up questions"],
             },
           ],
         },
       ],
       roadmapNote:
-        "Month spans are the plan for a typical batch. The course is extendable: if a phase needs longer, your teacher holds it.",
+        "Topics come back every few weeks, harder each time, so you keep what you learn. Most learners need 4–6 months.",
     },
     metaDescription:
-      "Live online Spoken English classes for Indian learners. 6 months · up to 2 classes/week · about 6 learners per batch. ₹999/month, inclusive of taxes. Includes interview English: HR, tell-me-about-yourself, STAR.",
+      "Brush up the basics, then speak in every class. Live online, 3 classes a week, about 6 learners, the same teacher.",
   },
   "intermediate-english": {
     slug: "intermediate-english",
-    title: "Intermediate Spoken English",
+    title: "Intermediate English Communication",
     tagline:
-      "4 months, ₹1,999/month, inclusive of taxes, about 6 learners. Every class: 30 min grammar + 1 hour communication. Speaking, writing, active listening and reading. For learners who can make basic sentences and now want them correct, connected and fluent.",
+      "Speaking, listening, reading, writing and grammar, towards upper intermediate. 2 live classes a week, 90 minutes each: 30 minutes of grammar, then an hour of using it. About 6 learners, ₹1,999/month, inclusive of taxes. For adults at around B1 whose English works but is not yet accurate.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "trend",
     heroImage: IMG.speaking,
     midImage: IMG.girlReading,
     footerImage: IMG.teacherWoman,
-    duration: "4 months · 1 hr 30 min · up to 2 classes/week",
-    durationQualifier: "Extendable: stay longer in a phase if you need it.",
+    duration: "2 classes a week · 90 min each",
+    durationQualifier: "Most learners need 8–12 months to move from B1 to upper intermediate.",
     format: "Live batch · about 6 learners",
     price: "₹1,999/month",
     liveNote:
-      "✓ 100% online live · ✓ English to English · ✓ 30 min grammar + 1 hr communication · ✓ Flexible afternoon · evening · night slots · ✓ About 6 in a batch · ✓ Kolkata, pan-India, now worldwide",
+      "✓ Live online · ✓ In English · ✓ 30 min grammar + 1 hr communication · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     prerequisites:
-      "You can already make simple English sentences (roughly CEFR A2). If you cannot yet finish a sentence out loud, start with Basic Spoken English.",
+      "You already talk about familiar topics in English, with errors (around CEFR B1). If you cannot yet talk about familiar topics, start with Communication Fundamentals.",
     outcomes: [
       "Use all 8 parts of speech, tenses and articles correctly while you talk",
       "Speak for 60–90 seconds on a random topic with fewer fillers (um, ah, like)",
@@ -318,11 +266,11 @@ export const COURSES: Record<string, CourseData> = {
         ],
       },
       {
-        title: "Vocabulary & Daily Practice",
+        title: "Vocabulary & Practice",
         items: [
           "News & current events, work & career",
           "Idioms, collocations, phrasal verbs",
-          "Daily recordings and shadow speaking",
+          "Recordings and shadow speaking between classes",
           "Flashcards and podcasts between classes",
         ],
       },
@@ -368,8 +316,13 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Active listening", icon: "headset" },
         { label: "Reading", icon: "book" },
       ],
-      medium: ["English to English"],
-      facts: ["Up to 2 classes a week", "About 6 learners", "Extendable", "Flexible schedule"],
+      medium: ["In English"],
+      facts: [
+        "2 classes a week, not daily",
+        "About 6 learners",
+        "Continuous course",
+        "Evening batches",
+      ],
       roadmap: [
         {
           from: 1,
@@ -459,7 +412,7 @@ export const COURSES: Record<string, CourseData> = {
       practice: [
         "Role-plays",
         "Storytelling",
-        "Daily recordings",
+        "Recordings between classes",
         "Shadow speaking",
         "Flashcards",
         "Podcasts",
@@ -468,53 +421,49 @@ export const COURSES: Record<string, CourseData> = {
     faqs: [
       {
         q: "Does Intermediate cover business emails and workplace English?",
-        a: "Yes. Business English is now part of two courses. Intermediate Spoken English (4 months, ₹1,999/month, inclusive of taxes) covers workplace emails, updates and follow-ups, professional tone, polite disagreement and saying no: with the grammar that makes them sound right. For meetings, client calls, standups and presentations, take Interactive Speaking (3 months, ₹1,599/month).",
+        a: "Yes. Intermediate English Communication (₹1,999/month, inclusive of taxes, 2 live classes a week) covers workplace emails, updates and follow-ups, professional tone, polite disagreement and saying no: with the grammar that makes them sound right. For meetings, client calls, stand-ups and presentations under pressure, take Interactive Speaking (₹1,599/month, 2 live classes a week).",
       },
       {
-        q: "Should I take Intermediate or Basic Spoken English?",
-        a: "One test: can you finish a simple sentence out loud. “I work in a bank and I live in Pune”? If yes, and the problem is wrong tenses, broken flow and fillers, take Intermediate Spoken English (4 months, ₹1,999/month). If you cannot finish that sentence yet, start with Basic Spoken English (₹999/month). The free consultation decides it in one conversation.",
+        q: "Should I take Intermediate or Communication Fundamentals?",
+        a: "Take Intermediate if you can talk for a minute about your studies or work, even with errors. If the problem is wrong tenses, broken flow and fillers, Intermediate English Communication fixes it. If you are still building simple sentences, start with Communication Fundamentals (3 live classes a week). The 1-minute self-check and the live course consultation decide it.",
       },
       {
         q: "How is Intermediate different from Interactive Speaking?",
-        a: "Intermediate keeps a 30-minute grammar block in every class and covers all four skills: speaking, writing, active listening and reading. Interactive Speaking (3 months, ₹1,599/month) has no grammar block: it is 90 minutes of speaking reps for people whose grammar is fine and who freeze anyway.",
+        a: "Intermediate keeps a 30-minute grammar block in every class and covers all four skills: speaking, writing, active listening and reading. Interactive Speaking (₹1,599/month) has no grammar block: it is 90 minutes of speaking reps for people whose grammar is fine and who freeze anyway.",
       },
       {
         q: "What happens in one class?",
         a: "90 minutes, live, about 6 learners. The first 30 minutes are grammar: one structure, used in a sentence. The next hour is communication: timed turns, role-plays, listening tasks, discussion and short writing, using what you just learned.",
       },
       {
-        q: "Is the class taught in Hindi?",
-        a: "Intermediate is English to English: teaching and practice in English, because at this level hearing English is part of the training. If a concept truly stalls, the teacher can bridge briefly in Hindi or Bengali, then you go back to English.",
+        q: "Are the classes daily?",
+        a: "No. Intermediate English Communication has 2 live classes a week, 90 minutes each. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review.",
       },
       {
-        q: "Can I extend the course?",
-        a: "Yes. The course is extendable. If a phase needs more time, say so on WhatsApp and we confirm the extension and the fee in writing before you pay.",
-      },
-      {
-        q: "What if I miss a class?",
-        a: "Every class is recorded and shared. A reschedule can be requested only within the same week and depends on teacher and slot availability.",
+        q: "How long will it take me?",
+        a: "Most learners need 8–12 months of classes and practice to move from B1 to upper intermediate. The course is continuous and billed one month at a time, so you stay as long as you need.",
       },
     ],
     metaDescription:
-      "Intermediate Spoken English online: 4 months, 30 min grammar + 1 hr communication per class, about 6 learners. ₹1,999/month, inclusive of taxes.",
+      "Speaking, listening, reading, writing and grammar for adults at around B1. Live online, 2 classes a week, small batches.",
   },
   "interactive-speaking": {
     slug: "interactive-speaking",
-    title: "Interactive Speaking Class",
+    title: "Interactive Speaking",
     tagline:
-      "3 months of live speaking: debates, role-plays, meetings, client calls, presentations and interview rounds. About 6 learners, up to 2 classes/week, ₹1,599/month, inclusive of taxes. Built for fluency, not grammar lectures.",
+      "Live speaking under pressure: group discussions, interviews, meetings, client calls and presentations. 2 live classes a week, 90 minutes each, about 6 learners, ₹1,599/month, inclusive of taxes. For learners whose grammar is fine but who freeze in real time.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "headset",
     heroImage: IMG.interactiveSpeaking,
     midImage: IMG.girlReading,
     footerImage: IMG.groupClass,
-    duration: "3 months · 1 hr 30 min · up to 2 classes/week",
-    durationQualifier: "Your pace, your progress. Start where you shine.",
+    duration: "2 classes a week · 90 min each",
+    durationQualifier: "Most learners notice a real difference in 3–6 months.",
     format: "Live batch · about 6 learners",
     price: "₹1,599/month",
     liveNote:
-      "✓ 100% online live · ✓ Meetings, client calls & interview rounds in this room · ✓ Flexible afternoon · evening · night slots · ✓ About 6 in a batch · ✓ Kolkata, pan-India, now worldwide",
+      "✓ Live online · ✓ In English · ✓ Meetings, client calls & interview rounds · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     outcomes: [
       "Speak for 2 minutes on any topic",
       "Lead group conversations",
@@ -586,24 +535,18 @@ export const COURSES: Record<string, CourseData> = {
         ],
       },
     ],
-    testimonials: [
-      {
-        quote:
-          "SQL was easy. The Monday standup was not. I speak the dashboard now: no translating in my head.",
-        name: "Ananya Iyer",
-        detail: "Interactive Speaking · Data Analyst, Bengaluru",
-        waMessage:
-          "Hi, I saw Ananya's story and I want a free consultation for Interactive Speaking Class.",
-      },
-    ],
     faqs: [
       {
         q: "Is this a Business English course?",
-        a: "It covers the speaking side of Business English. Interactive Speaking (3 months, ₹1,599/month, inclusive of taxes, about 6 learners) now includes team meetings, status updates, client calls, clarifying requirements and presentations with Q&A, as live role-plays. Workplace emails and professional tone are in Intermediate Spoken English (4 months, ₹1,999/month).",
+        a: "It covers the speaking side of Business English. Interactive Speaking (₹1,599/month, inclusive of taxes, 2 live classes a week, about 6 learners) includes team meetings, status updates, client calls, clarifying requirements and presentations with Q&A, as live role-plays. Workplace emails and professional tone are in Intermediate English Communication (₹1,999/month).",
       },
       {
         q: "Do you cover job interviews?",
-        a: "Yes. Interactive Speaking includes live interview rounds: the 90-second pitch, HR questions and STAR answers, in a batch of about 6. If the interview is the only gap and you already talk, take GDPI & Interview Preparation: 1 month, ₹4,999.",
+        a: "Yes. Interactive Speaking includes live interview rounds: the 90-second pitch, HR questions and STAR answers, in a batch of about 6. If the interview is the only gap and you already talk, take GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999.",
+      },
+      {
+        q: "Are the classes daily?",
+        a: "No. Interactive Speaking has 2 live classes a week, 90 minutes each. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review. Before an interview, GDPI & Interview Preparation runs 13 classes in 4 weeks.",
       },
     ],
     visuals: {
@@ -621,8 +564,8 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Public speaking", icon: "present_to_all" },
         { label: "Listening", icon: "headset" },
       ],
-      medium: ["English to English"],
-      facts: ["Up to 2 classes a week", "About 6 learners", "Flexible schedule"],
+      medium: ["In English"],
+      facts: ["2 classes a week, not daily", "About 6 learners", "Evening batches"],
       roadmap: [
         {
           from: 1,
@@ -636,7 +579,7 @@ export const COURSES: Record<string, CourseData> = {
               items: [
                 "Icebreakers & small talk",
                 "Overcoming hesitation",
-                "Daily speaking routine",
+                "A speaking routine between classes",
               ],
             },
             { skill: "Listening", items: ["Active listening"] },
@@ -686,11 +629,6 @@ export const COURSES: Record<string, CourseData> = {
       ],
     },
     metaDescription:
-      "Interactive English speaking classes online. Games, debates, stories and interview rounds. 3 months · about 6 learners · ₹1,599/month, inclusive of taxes.",
+      "For learners whose grammar is fine but who freeze under pressure: group discussions, interviews, meetings. Live online, 2 classes a week.",
   },
 };
-
-// Basic Spoken English taught through Hindi or Bengali — same course and fee,
-// a teacher who speaks the learner's language (see src/lib/medium-courses.ts).
-COURSES["spoken-english-hindi"] = mediumCourse(COURSES["spoken-english"], "hi");
-COURSES["spoken-english-bengali"] = mediumCourse(COURSES["spoken-english"], "bn");

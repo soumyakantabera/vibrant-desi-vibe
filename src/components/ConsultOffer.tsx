@@ -1,99 +1,86 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { FeeText } from "@/components/FeeText";
 import { Icon } from "@/components/Icon";
-import { WaButton } from "@/components/ui-bits";
-import { DemoButton } from "@/components/DemoButton";
-import { CONSULTATION, CONSULTATION_PROOF, PROOF_CARD_CLASS } from "@/lib/consultation";
-import { DEMO_CTA, DEMO_MSG } from "@/lib/whatsapp";
+import { ConsultCta } from "@/components/ConsultCta";
+import { CONSULTATION, CONSULTATION_PATH, CONSULTATION_PROOF } from "@/lib/consultation";
+import { DEMO_SESSION } from "@/lib/demo-session";
 
-const PILL_CLASS = [
-  "bg-terra-soft text-[#8A3626]",
-  "bg-slate-soft text-[#1F3D63]",
-  "bg-brand-soft text-brand-deep",
-  "bg-plum-soft text-[#4E3470]",
-] as const;
+/** Pages that mention the ₹199 Demo Class: home, courses, fees, consultation. */
+const DEMO_PAGES = /^\/(?:$|course-|english-class-fees-india|course-consultation)/;
 
 /**
- * High-visibility consultation closer. Layout mounts the sun band on every
- * page so the offer is never a quiet footer link. Deep tone is for dark
- * sections that already sit on cream.
+ * The final call to action on every page (snapshot 11 of the homepage
+ * order): what happens in the consultation as three step tiles, then the
+ * shared Book a consultation button with its subtitle and "or ask on
+ * WhatsApp".
  */
-/** Pages that show the ₹199 Demo Class button: home, courses, fees, consultation. */
-const DEMO_PAGES = /^\/(?:$|course-|english-class-fees-india|free-consultation)/;
-
 export function ConsultOffer({
-  tone = "sun",
-  compact,
   message,
 }: {
-  tone?: "sun" | "deep";
-  compact?: boolean;
   /** Page-specific WhatsApp message, so the lead says which page it came from. */
   message?: string;
+  /** Kept for old call sites. */
+  tone?: "sun" | "deep";
+  compact?: boolean;
 }) {
-  // The ₹199 Demo Class button sits on pages where the course fees are already
-  // on screen. On articles and guides (until 29 Nov 2026 it was on every page)
-  // it drew people to the cheapest option before they had seen a course.
-  const demoHere = useRouterState({ select: (st) => DEMO_PAGES.test(st.location.pathname) });
-  const sun = tone === "sun";
+  const path = useRouterState({ select: (st) => st.location.pathname });
+  const demoHere = DEMO_PAGES.test(path);
+  // The consultation page already ends with the self-check and its FAQ.
+  if (path.replace(/\/$/, "") === CONSULTATION_PATH) return null;
   return (
-    <section
-      className={sun ? "bg-paper py-14 md:py-20" : "hero-light cta-wash py-12 md:py-16"}
-      data-cta-location="consult_offer"
-    >
-      <div className="container-x max-w-5xl mx-auto text-center">
-        <p
-          className={`font-display text-xs uppercase tracking-[0.16em] font-extrabold ${sun ? "text-brand-deep" : "text-sunshine"}`}
-        >
-          <FeeText text={CONSULTATION.hook} />
-        </p>
-        <h2
-          className={`section-title mt-3 font-display font-extrabold ${sun ? "text-ink" : "text-cream"}`}
-        >
-          {CONSULTATION.headline}
-        </h2>
-        <p
-          className={`mt-4 mx-auto max-w-2xl text-base md:text-lg leading-relaxed ${sun ? "text-ink/85" : "text-white"}`}
-        >
-          {CONSULTATION.punch}
-        </p>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {CONSULTATION.pills.map((pill, i) => (
-            <span
-              key={pill}
-              className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-display font-extrabold ${PILL_CLASS[i] ?? PILL_CLASS[0]}`}
-            >
-              {pill}
-            </span>
-          ))}
-        </div>
-        {!compact && (
-          <div className="mt-7 grid gap-3 sm:grid-cols-3 text-left">
-            {CONSULTATION_PROOF.map((card) => (
-              <div
-                key={card.kicker}
-                className={`rounded-2xl p-4 md:p-5 ${PROOF_CARD_CLASS[card.tone]}`}
-              >
-                <p className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.14em]">
-                  <Icon name={card.icon} size={16} /> {card.kicker}
-                </p>
-                <p className="mt-2 font-display text-xl font-extrabold text-white">{card.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/90">{card.body}</p>
-              </div>
-            ))}
+    <section className="bg-brand-deep py-12 text-white md:py-20" data-cta-location="consult_offer">
+      <div className="container-x">
+        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[1.05fr_1fr] md:gap-12">
+          <div>
+            <p className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#FFD479]">
+              Live course consultation
+            </p>
+            <h2 className="section-title mt-2 font-display font-extrabold text-white">
+              {CONSULTATION.headline}
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-white/85 md:text-base">
+              With {CONSULTATION.ledBy}, {CONSULTATION.schedule}, in a small group.
+            </p>
+            <ol className="consult-steps mt-6 space-y-4">
+              {CONSULTATION_PROOF.map((card, i) => (
+                <li key={card.kicker} className="relative flex gap-4">
+                  <span
+                    className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sunshine font-display text-base font-extrabold text-ink"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="min-w-0 pt-1">
+                    <strong className="block font-display text-base font-extrabold text-white md:text-lg">
+                      {card.title}
+                    </strong>
+                    <span className="mt-0.5 block text-sm leading-relaxed text-white/80">
+                      {card.body}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
-        )}
-        <div className="mt-7 flex flex-wrap gap-3 justify-center">
-          <WaButton message={message ?? DEMO_MSG} variant="sun" size="lg" goal="free_consultation">
-            {DEMO_CTA}
-          </WaButton>
-          {demoHere && <DemoButton />}
-          <Link
-            to="/free-consultation"
-            className={sun ? "btn btn-outline btn-lg border-ink text-ink" : "btn btn-white btn-lg"}
-          >
-            See what you get
-          </Link>
+          <div className="md:pt-8">
+            <ConsultCta message={message} tone="dark" />
+            <div className="mt-5 flex flex-col gap-1 border-t border-white/15 pt-4 text-sm">
+              <Link
+                to="/course-consultation"
+                className="inline-flex min-h-[48px] items-center gap-1.5 font-semibold text-white underline underline-offset-4"
+              >
+                What happens in the consultation <Icon name="arrow-right" size={14} />
+              </Link>
+              {demoHere && (
+                <Link
+                  to="/course-demo-session"
+                  className="inline-flex min-h-[48px] items-center gap-1.5 font-semibold text-white/85 underline underline-offset-4"
+                >
+                  <Icon name="play" size={14} /> Want to see a class first? {DEMO_SESSION.title},
+                  ₹199
+                </Link>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

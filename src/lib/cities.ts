@@ -1,5 +1,6 @@
 import type { ArticleBody } from "@/content/blog/blocks";
 import { admissionCaption, admissionShort } from "@/lib/fees";
+import { isNoindex } from "@/lib/noindex";
 
 type Faq = { q: string; a: string };
 
@@ -44,9 +45,9 @@ export const CITIES: CityRecord[] = [
     industries: "finance, media, BPO, hospitality and startups",
     medium: "Hindi, Marathi or English-medium schooling",
     localRoom: "Dadar, Andheri or Thane classrooms of 25–40",
-    title: "Spoken English Mumbai | Live, From ₹999",
+    title: "Spoken English for Interviews and Work in Mumbai | Live Online",
     description:
-      "Live online spoken English for Mumbai and Thane: banking, media, BPO and hospitality English. About 6 per batch, ₹999/month incl. taxes, IST batches.",
+      "Live online classes for students and working adults in Mumbai and Thane: interviews, client calls and presentations. Small batches, the same teacher.",
     local: [
       { t: "h2", text: "English at work in Mumbai" },
       {
@@ -79,60 +80,7 @@ export const CITIES: CityRecord[] = [
       },
       {
         q: "I work at a bank in Mumbai. Spoken English or a Business English course?",
-        a: "If daily conversation is already fine but you freeze when explaining a product, a charge or a delay to a customer, take Interactive Speaking (₹1,599/month, 3 months). It now carries our Business English work: client calls, meetings and explaining a product. If daily conversation itself is hard, start with Basic Spoken English (₹999/month, 6 months). Both are live, about 6 learners, inclusive of taxes.",
-      },
-    ],
-  },
-  {
-    slug: "delhi",
-    path: "/spoken-english-classes-delhi",
-    name: "Delhi NCR",
-    state: "Delhi",
-    geoRegion: "IN-DL",
-    lat: "28.6139",
-    lng: "77.2090",
-    neighborhoods: "Delhi, Gurugram, Noida, Ghaziabad, Faridabad",
-    commute: "60–120 minutes on the ring road or metro, each way",
-    industries: "IT, consulting, government-adjacent roles, BPO and startups",
-    medium: "Hindi-medium or English-medium schooling",
-    localRoom: "Karol Bagh, Connaught Place or Gurugram rooms of 25–40",
-    title: "Spoken English Classes Delhi | Live From ₹999",
-    description:
-      "Live online spoken English for Delhi, Gurugram and Noida. Hindi-medium welcome; batches for office and shift workers. About 6 per batch, ₹999/month.",
-    local: [
-      { t: "h2", text: "English at work in Delhi NCR" },
-      {
-        t: "p",
-        text: "NCR is three job markets in one. Gurugram runs on MNC offices and international voice and non-voice processes; Noida on IT services, media and product companies; Delhi on government-facing work, legal practice, retail and family business. Each needs a different kind of English, and a single 40-seat classroom rarely separates them.",
-      },
-      {
-        t: "ul",
-        items: [
-          "**Gurugram international processes:** call opening, verification, empathy, escalation and a clean close. On a US or UK line.",
-          "**Noida IT and media:** standups, status updates, written tickets and client demos. See [English for IT professionals](/english-for-it-professionals-india).",
-          "**Delhi legal, government-facing and business roles:** formal emails, explaining a proposal clearly, and holding your ground with senior people in a meeting.",
-          "**Job seekers:** HR rounds where “tell me about yourself” decides whether there is a next round. See [GDPI & Interview Preparation](/course-gdpi-preparation).",
-        ],
-      },
-      { t: "h2", text: "Hindi-medium in Delhi is the usual starting point" },
-      {
-        t: "p",
-        text: "Many NCR learners studied in Hindi-medium schools and understand far more English than they can say. That gap is exactly what a small live batch closes: you already understand the question, so every class is spent getting your answer out in English. When a grammar point stalls, the teacher explains it in Hindi and you go back to English: the room never turns into a Hindi lecture.",
-      },
-      { t: "h2", text: "Timings for NCR schedules" },
-      {
-        t: "p",
-        text: "Afternoon, evening and night batches, arranged around your schedule. If you work a US shift in Gurugram, an afternoon batch before the shift usually fits best; classes are recorded for revision, but the speaking only happens live, so pick a slot you can actually attend.",
-      },
-    ],
-    localFaqs: [
-      {
-        q: "I work a night shift in Gurugram. Can I still join?",
-        a: "Usually, yes: night-shift learners usually take an afternoon batch before the shift. Tell us your shift in the free consultation on WhatsApp and we suggest the slot that holds. Recordings help with revision, but speaking practice only happens in the live class.",
-      },
-      {
-        q: "Is the fee different for Gurugram or Noida?",
-        a: "No. Basic Spoken English is ₹999/month inclusive of taxes for every learner in India, whether you join from Delhi, Gurugram, Noida, Ghaziabad or Faridabad. Batches are about 6 learners.",
+        a: "If daily conversation is already fine but you freeze when explaining a product, a charge or a delay to a customer, take Interactive Speaking (₹1,599/month, 2 classes a week). It carries our Business English work: client calls, meetings and explaining a product. If full sentences are still hard, start with Communication Fundamentals (₹1,499/month, 3 classes a week). Both are live, about 6 learners, inclusive of taxes.",
       },
     ],
   },
@@ -149,9 +97,9 @@ export const CITIES: CityRecord[] = [
     industries: "IT product, services, startups and GCCs",
     medium: "Kannada, Hindi or English-medium schooling",
     localRoom: "Koramangala or Indiranagar classrooms of 25–40",
-    title: "Spoken English Bengaluru | Live From ₹999",
+    title: "Spoken English for Interviews and Work in Bengaluru | Live Online",
     description:
-      "Live spoken English for Bengaluru IT and GCC teams: standups, client calls and interviews. About 6 per batch, ₹999/month incl. taxes, IST batches.",
+      "Live online classes for students and working adults in Bengaluru: standups, client calls, interviews and presentations. Small batches, the same teacher.",
     local: [
       { t: "h2", text: "English at work in Bengaluru" },
       {
@@ -181,11 +129,11 @@ export const CITIES: CityRecord[] = [
     localFaqs: [
       {
         q: "I can write English but freeze in standups. Which course?",
-        a: "If you know the words but they do not come out under pressure, Interactive Speaking (₹1,599/month, 3 months) trains speaking on the spot, including meetings and client calls. Live, about 6 learners, inclusive of taxes.",
+        a: "If you know the words but they do not come out under pressure, Interactive Speaking (₹1,599/month, 2 classes a week) trains speaking on the spot, including meetings and client calls. Live, about 6 learners, inclusive of taxes.",
       },
       {
         q: "I don't speak Hindi. Can I still join from Bengaluru?",
-        a: "Often, yes. Classes run in English; Hindi or Bengali is only used briefly when a concept stalls. If your English is already working-level, Interactive Speaking or Business English rarely needs a bridge. Tell us in the free consultation and we will say honestly whether a batch fits.",
+        a: "Often, yes. Classes run in English; Hindi or Bengali is only used briefly when a concept stalls. If your English is already working-level, Interactive Speaking or Business English rarely needs a bridge. Tell us in the course consultation and we will say honestly whether a batch fits.",
       },
     ],
   },
@@ -202,9 +150,9 @@ export const CITIES: CityRecord[] = [
     industries: "IT, pharma, GCCs and customer support",
     medium: "Telugu, Hindi, Urdu or English-medium schooling",
     localRoom: "Ameerpet or Madhapur classrooms of 25–40",
-    title: "Spoken English Hyderabad | Live From ₹999",
+    title: "Spoken English for Interviews and Work in Hyderabad | Live Online",
     description:
-      "Live spoken English for Hyderabad: HITEC City IT, pharma and support roles. About 6 per batch, ₹999/month inclusive of taxes, IST batches.",
+      "Live online classes for students and working adults in Hyderabad: interviews, meetings and presentations for IT, pharma and support roles. Small batches.",
     local: [
       { t: "h2", text: "English at work in Hyderabad" },
       {
@@ -234,11 +182,11 @@ export const CITIES: CityRecord[] = [
     localFaqs: [
       {
         q: "I work in pharma in Hyderabad. Which course helps with audits and client calls?",
-        a: "If everyday conversation is fine and the difficulty is explaining work clearly in meetings, calls and emails, Interactive Speaking (₹1,599/month, 3 months). If you hesitate even in daily conversation, start with Basic Spoken English (₹999/month). Both live, about 6 learners, inclusive of taxes. We teach communication, not regulatory content.",
+        a: "If everyday conversation is fine and the difficulty is explaining work clearly in meetings, calls and emails, Interactive Speaking (₹1,599/month). If you cannot yet speak in full sentences, start with Communication Fundamentals (₹1,499/month). Both live, about 6 learners, inclusive of taxes. We teach communication, not regulatory content.",
       },
       {
         q: "Is the Hindi bridge a problem if I mainly speak Telugu?",
-        a: "Not necessarily. Classes run in English and the Hindi explanation is brief. If your English is already working-level, Interactive Speaking or Business English rarely needs it. Tell us in the free consultation and we will say honestly whether a batch fits.",
+        a: "Not necessarily. Classes run in English and the Hindi explanation is brief. If your English is already working-level, Interactive Speaking or Business English rarely needs it. Tell us in the course consultation and we will say honestly whether a batch fits.",
       },
     ],
   },
@@ -256,9 +204,9 @@ export const CITIES: CityRecord[] = [
     industries: "IT services, automotive and manufacturing, BFSI back offices and colleges",
     medium: "Marathi, Hindi or English-medium schooling",
     localRoom: "Kothrud, Deccan or FC Road classrooms of 25–40",
-    title: "Spoken English Classes Pune | Live, ₹999/mo",
+    title: "Spoken English for Interviews and Work in Pune | Live Online",
     description:
-      "Spoken English classes for Pune: live online, about 6 per batch, ₹999/month incl. taxes. Marathi-medium learners welcome, IT and campus interview English.",
+      "Live online classes for students and working adults in Pune: campus interviews, meetings and presentations. Small batches, the same teacher.",
     local: [
       { t: "h2", text: "English at work and college in Pune" },
       {
@@ -276,13 +224,13 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Studied in Marathi medium? Start from zero" },
       {
         t: "p",
-        text: "Many Pune learners studied in Marathi medium. [Basic Spoken English](/course-spoken-english) starts from zero, with short, simple sentences and a teacher who slows down until each idea lands. Hindi-medium learners can take the [Hindi to English](/course-spoken-english-hindi) version.",
+        text: "Many Pune learners studied in Marathi medium schools and understand far more English than they can say. [Communication Fundamentals](/course-communication-fundamentals) brushes up the basics, then builds full sentences with a teacher who slows down until each idea lands. The teacher can explain in Hindi when you are stuck; Marathi is not used.",
       },
     ],
     localFaqs: [
       {
         q: "Are there spoken English classes in Pune with fees listed?",
-        a: "Yes. Learn With Smile publishes its fees: Basic Spoken English ₹999/month (6 months), Intermediate ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (1 month). All inclusive of taxes, about 6 learners, live online. Pune learners pay the same as everyone else in India.",
+        a: "Yes. Learn With Smile publishes its fees: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks). All inclusive of taxes, about 6 learners, live online. Pune learners pay the same as everyone else in India.",
       },
     ],
   },
@@ -299,9 +247,9 @@ export const CITIES: CityRecord[] = [
     industries: "IT and GCCs on OMR, automobile plants, healthcare and BPO",
     medium: "Tamil or English-medium schooling",
     localRoom: "T Nagar or Tambaram classrooms of 25–40",
-    title: "Spoken English Classes Chennai | Live, ₹999",
+    title: "Spoken English for Interviews and Work in Chennai | Live Online",
     description:
-      "Spoken English classes for Chennai learners: live online, about 6 per batch, ₹999/month incl. taxes. OMR IT, BPO and interview English. No commute.",
+      "Live online classes for students and working adults in Chennai: OMR IT, BPO and interview English, meetings and presentations. Small batches, the same teacher.",
     local: [
       { t: "h2", text: "English at work in Chennai" },
       {
@@ -319,17 +267,17 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "A straight answer on Tamil" },
       {
         t: "p",
-        text: "Our teachers do not use Tamil as a bridge language. For most Chennai learners that is not a problem: if you can read English and follow a class, [Interactive Speaking](/course-interactive-speaking) or [Intermediate Spoken English](/course-intermediate-english) works in English throughout. If you are a complete beginner who needs explanations in Tamil, a local Tamil-medium class may suit you better at the start: we will tell you honestly in the free consultation.",
+        text: "Our teachers do not use Tamil as a bridge language. For most Chennai learners that is not a problem: if you can read English and follow a class, [Interactive Speaking](/course-interactive-speaking) or [Intermediate English Communication](/course-intermediate-english) works in English throughout. If you need explanations in Tamil, a local Tamil-medium class may suit you better at the start: we will tell you honestly in the course consultation.",
       },
     ],
     localFaqs: [
       {
         q: "Do you explain in Tamil?",
-        a: "No. Explanations are in simple English, with Hindi or Bengali as the only bridge languages. Most Chennai learners already read English and need speaking practice, which works fine in English. Complete beginners who need Tamil explanations should say so in the free consultation; we will advise honestly.",
+        a: "No. Explanations are in simple English, with Hindi or Bengali as the only bridge languages. Most Chennai learners already read English and need speaking practice, which works fine in English. If you need Tamil explanations, say so in the course consultation; we will advise honestly.",
       },
       {
         q: "Which course suits a Chennai IT employee who freezes on calls?",
-        a: "Interactive Speaking: 3 months, ₹1,599/month inclusive of taxes, about 6 learners, live online. It drills meetings, client calls and presentations until speaking under pressure feels routine.",
+        a: "Interactive Speaking: 2 live classes a week of 90 minutes, ₹1,599/month inclusive of taxes, about 6 learners; most notice a real difference in 3–6 months. It drills meetings, client calls and presentations until speaking under pressure feels routine.",
       },
     ],
   },
@@ -347,9 +295,9 @@ export const CITIES: CityRecord[] = [
     industries: "family businesses, textiles, pharma, diamonds and trading, and GIFT City finance",
     medium: "Gujarati, Hindi or English-medium schooling",
     localRoom: "Navrangpura or Satellite classrooms of 25–40",
-    title: "Spoken English Classes Ahmedabad | Live ₹999",
+    title: "Spoken English for Interviews and Work in Ahmedabad | Live Online",
     description:
-      "Spoken English classes for Ahmedabad and Gandhinagar: live online, about 6 per batch, ₹999/month incl. taxes. Business, export and interview English.",
+      "Live online classes for students and working adults in Ahmedabad and Gandhinagar: business calls, export English and interviews. Small batches.",
     local: [
       { t: "h2", text: "English for Ahmedabad business" },
       {
@@ -364,20 +312,20 @@ export const CITIES: CityRecord[] = [
           "**GIFT City and finance roles:** meetings with overseas teams. See [English for client calls](/english-for-client-calls-india).",
         ],
       },
-      { t: "h2", text: "Gujarati or Hindi medium" },
+      { t: "h2", text: "Went to a Gujarati or Hindi school?" },
       {
         t: "p",
-        text: "Gujarati is not used as a bridge language. Most Ahmedabad learners are comfortable in Hindi, and the [Hindi to English course](/course-spoken-english-hindi) explains stuck concepts in Hindi before moving you back to English: same ₹999/month.",
+        text: "Gujarati is not used as a bridge language. Most Ahmedabad learners are comfortable in Hindi, and in [Communication Fundamentals](/course-communication-fundamentals) the teacher can explain stuck concepts in Hindi before moving you back to English.",
       },
     ],
     localFaqs: [
       {
         q: "I run a family business in Ahmedabad. Which course helps with buyer calls?",
-        a: "If basic conversation is fine but calls with buyers feel stiff, Interactive Speaking (3 months, ₹1,599/month) practises calls, negotiation phrases and presentations. If everyday sentences are still hard, start with Basic Spoken English (₹999/month). Both live, about 6 learners, inclusive of taxes.",
+        a: "If basic conversation is fine but calls with buyers feel stiff, Interactive Speaking (₹1,599/month) practises calls, negotiation phrases and presentations. If full sentences are still hard, start with Communication Fundamentals (₹1,499/month). Both live, about 6 learners, inclusive of taxes.",
       },
       {
         q: "Can the teacher explain in Gujarati?",
-        a: "No, Hindi or Bengali are the bridge languages. Most Ahmedabad learners take the Hindi to English version without difficulty. If you are comfortable only in Gujarati, tell us in the free consultation and we will advise honestly.",
+        a: "No, Hindi or Bengali are the bridge languages. Most Ahmedabad learners manage with Hindi help without difficulty. If you are comfortable only in Gujarati, tell us in the course consultation and we will advise honestly.",
       },
     ],
   },
@@ -393,11 +341,11 @@ export const CITIES: CityRecord[] = [
     commute: "30–60 minutes through Boring Road or Ashok Rajpath traffic",
     industries:
       "government job aspirants, banking, teaching, healthcare and students moving to metros",
-    medium: "Hindi-medium or English-medium schooling",
+    medium: "Hindi or English medium schooling",
     localRoom: "Boring Road or Ashok Rajpath coaching rooms of 30–60",
-    title: "Spoken English Classes Patna | Live Online ₹999",
+    title: "Spoken English for Interviews and Work in Patna | Live Online",
     description:
-      "Spoken English classes for Patna, taught through Hindi: live online, about 6 per batch, ₹999/month incl. taxes. Interview and job English. No coaching rush.",
+      "Live online classes for students and working adults in Patna: interview and job English, with Hindi help when you are stuck. Small batches, the same teacher.",
     local: [
       { t: "h2", text: "Why Patna learners want spoken English" },
       {
@@ -415,13 +363,13 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Taught through Hindi" },
       {
         t: "p",
-        text: "Most Patna learners think in Hindi. [Basic Spoken English — Hindi to English](/course-spoken-english-hindi) uses a Hindi-speaking teacher who explains in Hindi when a concept stalls, then switches you back to English. Grammar you already know from exam preparation becomes sentences you can say: that is usually the fastest part of the journey.",
+        text: "Most Patna learners think in Hindi. In [Communication Fundamentals](/course-communication-fundamentals) the teacher can explain in Hindi when a concept stalls, then switches you back to English. Grammar you already know from exam preparation becomes sentences you can say: that is usually the fastest part of the journey.",
       },
     ],
     localFaqs: [
       {
         q: "I know grammar from exam preparation but cannot speak. Where do I start?",
-        a: "Usually Intermediate Spoken English (4 months, ₹1,999/month) or Interactive Speaking (3 months, ₹1,599/month), because the rules exist and the speaking does not. If even simple sentences are hard to say aloud, start with Basic Spoken English — Hindi to English at ₹999/month. The free level test at /english-speaking-level-test suggests one.",
+        a: "Usually Intermediate English Communication (₹1,999/month) or Interactive Speaking (₹1,599/month), because the rules exist and the speaking does not. If even simple sentences are hard to say aloud, start with Communication Fundamentals at ₹1,499/month. The 1-minute level check at /course-consultation suggests one.",
       },
       {
         q: "Is an online class better than a Boring Road coaching centre?",
@@ -442,11 +390,11 @@ export const CITIES: CityRecord[] = [
     commute: "30–60 minutes through Tonk Road or Ajmer Road traffic",
     industries:
       "tourism and hospitality, gems and jewellery, IT in Sitapura and Mahindra SEZ, and students",
-    medium: "Hindi-medium or English-medium schooling",
+    medium: "Hindi or English medium schooling",
     localRoom: "Malviya Nagar or Raja Park classrooms of 25–40",
-    title: "Spoken English Classes Jaipur | Live, ₹999/mo",
+    title: "Spoken English for Interviews and Work in Jaipur | Live Online",
     description:
-      "Spoken English classes for Jaipur, taught through Hindi: live online, about 6 per batch, ₹999/month incl. taxes. Hospitality, IT and interview English.",
+      "Live online classes for students and working adults in Jaipur: hospitality, IT and interview English, with Hindi help when you are stuck. Small batches.",
     local: [
       { t: "h2", text: "English at work in Jaipur" },
       {
@@ -464,17 +412,17 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Taught through Hindi" },
       {
         t: "p",
-        text: "Most Jaipur learners are comfortable in Hindi. [Basic Spoken English — Hindi to English](/course-spoken-english-hindi) explains stuck ideas in Hindi and keeps speaking practice in English, at the same ₹999/month.",
+        text: "Most Jaipur learners are comfortable in Hindi. In [Communication Fundamentals](/course-communication-fundamentals) the teacher can explain stuck ideas in Hindi and keeps speaking practice in English.",
       },
     ],
     localFaqs: [
       {
         q: "I work in a Jaipur hotel. Which English course fits?",
-        a: "If you can manage basic guest conversations but freeze on complaints or long questions, Interactive Speaking (3 months, ₹1,599/month) practises exactly those situations. If guest conversations are still hard, start with Basic Spoken English — Hindi to English (₹999/month). Both live online, about 6 learners, inclusive of taxes.",
+        a: "If you can manage basic guest conversations but freeze on complaints or long questions, Interactive Speaking (₹1,599/month) practises exactly those situations. If guest conversations are still hard, start with Communication Fundamentals (₹1,499/month). Both live online, about 6 learners, inclusive of taxes.",
       },
       {
         q: "Do classes fit around hotel or shop shift timings?",
-        a: "Usually. There are afternoon, evening and night IST batches, and classes are recorded so a missed session during a busy season can be revised. Tell us your shift in the free consultation.",
+        a: "Usually. There are afternoon, evening and night IST batches, and classes are recorded so a missed session during a busy season can be revised. Tell us your shift in the course consultation.",
       },
     ],
   },
@@ -489,11 +437,11 @@ export const CITIES: CityRecord[] = [
     neighborhoods: "Gomti Nagar, Hazratganj, Aliganj, Indira Nagar, Alambagh, Aminabad",
     commute: "30–60 minutes across Gomti Nagar, Hazratganj or Alambagh",
     industries: "government and secretariat jobs, banking, healthcare, teaching and students",
-    medium: "Hindi-medium or English-medium schooling",
+    medium: "Hindi or English medium schooling",
     localRoom: "Hazratganj or Aliganj classrooms of 25–40",
-    title: "Spoken English Classes Lucknow | Live, ₹999",
+    title: "Spoken English for Interviews and Work in Lucknow | Live Online",
     description:
-      "Spoken English classes for Lucknow, taught through Hindi: live online, about 6 per batch, ₹999/month incl. taxes. Interview, office and daily English.",
+      "Live online classes for students and working adults in Lucknow: interview and office English, with Hindi help when you are stuck. Small batches.",
     local: [
       { t: "h2", text: "Why Lucknow learners want spoken English" },
       {
@@ -505,23 +453,23 @@ export const CITIES: CityRecord[] = [
         items: [
           "**Interviews:** the personal interview, the HR round, and “Tell me about yourself”. See [tell me about yourself in 60 seconds](/blog/tell-me-about-yourself-in-60-seconds).",
           "**Office English:** short updates, calls and polite disagreement in meetings.",
-          "**Daily conversation:** with colleagues, at hospitals and banks, and on the phone. Start with [daily use English sentences](/blog/daily-use-english-sentences-with-hindi).",
+          "**Daily conversation:** with colleagues, at hospitals and banks, and on the phone. Start with [workplace English conversation dialogues](/blog/english-conversation-practice-dialogues).",
         ],
       },
       { t: "h2", text: "Taught through Hindi" },
       {
         t: "p",
-        text: "[Basic Spoken English — Hindi to English](/course-spoken-english-hindi) uses a Hindi-speaking teacher who explains in Hindi when a concept is not landing and then moves you back to English: same course and fee, ₹999/month.",
+        text: "In [Communication Fundamentals](/course-communication-fundamentals) the teacher can explain in Hindi when a concept is not landing and then moves you back to English: same course and fee, ₹1,499/month.",
       },
     ],
     localFaqs: [
       {
-        q: "Is there a Hindi-medium spoken English class for Lucknow learners?",
-        a: "Yes. Basic Spoken English — Hindi to English is taught live online by a Hindi-speaking teacher: 6 months, ₹999/month inclusive of taxes, about 6 learners per batch.",
+        q: "Can the teacher explain in Hindi for Lucknow learners?",
+        a: "Yes, in Communication Fundamentals, when you are stuck; the class stays in English. 3 live classes a week, ₹1,499/month inclusive of taxes, about 6 learners per batch.",
       },
       {
         q: "I have a bank interview coming up. Which course?",
-        a: "If you can already hold a conversation, GDPI & Interview Preparation (1 month, ₹4,999) drills the introduction, situational questions and mock interviews. If conversation itself is hard, start with Basic Spoken English. Take the free level test at /english-speaking-level-test to see where you stand.",
+        a: "If you can already hold a conversation, GDPI & Interview Preparation (13 classes in 4 weeks, ₹4,999) drills the introduction, situational questions and mock interviews. If conversation itself is hard, start with Communication Fundamentals. Take the 1-minute level check at /course-consultation to see where you stand.",
       },
     ],
   },
@@ -585,7 +533,7 @@ export const RETIRED_CITY_PATHS = [
 
 export const CITY_PATHS: Record<string, string> = {
   Kolkata: "/spoken-english-classes-kolkata",
-  Delhi: "/spoken-english-classes-delhi",
+  Delhi: "/spoken-english-classes-delhi-ncr",
   Mumbai: "/spoken-english-classes-mumbai",
   Bengaluru: "/spoken-english-classes-bengaluru",
   Hyderabad: "/spoken-english-classes-hyderabad",
@@ -600,7 +548,8 @@ export const CITY_PATHS: Record<string, string> = {
 /** Footer + coverage chips. Kolkata is a custom page, not in CITIES. */
 export const FOOTER_CITIES: { to: string; label: string }[] = [
   { to: "/spoken-english-classes-kolkata", label: "Kolkata" },
-  ...CITIES.map((c) => ({ to: c.path, label: c.name })),
+  { to: "/spoken-english-classes-delhi-ncr", label: "Delhi NCR" },
+  ...CITIES.filter((c) => !isNoindex(c.path)).map((c) => ({ to: c.path, label: c.name })),
 ];
 
 export function getCity(slug: string): CityRecord {
@@ -613,15 +562,15 @@ export function cityFaqs(city: CityRecord): Faq[] {
   return [
     {
       q: `Where in ${city.name} are your spoken English classes held?`,
-      a: `Not in a ${city.name} classroom: every class for ${city.name} learners is live online. Our registered office is in Kolkata. Learners join from ${city.neighborhoods}; batch timings are IST and flexible.`,
+      a: `Our office is in Kolkata; all classes are live online. Learners join from ${city.neighborhoods}, with afternoon, evening and night batches on IST.`,
     },
     {
       q: `How much do spoken English classes cost in ${city.name}?`,
-      a: `Offline centres in ${city.name} generally charge ₹1,500–₹6,000 for a 3-month spoken English course, often in batches of 25–40. Learn With Smile charges ₹999 per month for Basic Spoken English in a batch of about 6 learners, inclusive of taxes, ${admissionShort()}. The fee is the same in ${city.name} as in Kolkata or Kochi.`,
+      a: `Offline centres in ${city.name} generally charge ₹1,500–₹6,000 for a 3-month spoken English course, often in batches of 25–40. Learn With Smile's Communication Fundamentals is ₹1,499 a month in a batch of about 6, inclusive of taxes, ${admissionShort()}. Intermediate English Communication is ₹1,999 a month, Interactive Speaking ₹1,599 a month, and GDPI & Interview Preparation ₹4,999 for 4 weeks. The fee is the same in ${city.name} as anywhere else in India.`,
     },
     {
-      q: `Can the teacher explain if I studied in ${city.medium}?`,
-      a: `Yes. Instruction is in English and practice stays in English. When a concept is not landing, the teacher explains in Hindi or Bengali (and then you go back to English). ${city.medium} decided how much English you heard in school. It did not decide whether you can run a standup at 28.`,
+      q: "Are the classes daily?",
+      a: "No. Communication Fundamentals has 3 live classes a week of 60 minutes; Intermediate English Communication and Interactive Speaking have 2 a week of 90 minutes. You practise in the Bolo app between classes, whenever it suits you, and your teacher reviews it every week.",
     },
     {
       q: `What batch timings work with a ${city.name} job?`,
@@ -629,7 +578,7 @@ export function cityFaqs(city: CityRecord): Faq[] {
     },
     {
       q: `Is online better than a coaching centre in ${city.name}?`,
-      a: `For speaking minutes, usually yes. ${city.localRoom} cannot give each learner more than a minute or two per class. A live batch of around 6 gives roughly 8–10 minutes. You also save ${city.commute}. What an offline centre does better is peer energy in the same room. We replace that with debates, prompts and a WhatsApp batch group.`,
+      a: `For speaking minutes, usually yes. ${city.localRoom} cannot give each learner more than a minute or two per class. A live batch of around 6 gives roughly 8–10 minutes. You also save ${city.commute}. What an offline centre does better is peer energy in the same room. We replace that with debates, role-plays and mock interviews in every class.`,
     },
     ...city.localFaqs,
   ];
@@ -638,15 +587,14 @@ export function cityFaqs(city: CityRecord): Faq[] {
 /** City → its state page, so the two pages point at each other instead of competing. */
 const HINDI = {
   lang: "Hindi",
-  label: "Basic Spoken English — Hindi to English",
-  path: "/course-spoken-english-hindi",
+  label: "Communication Fundamentals, with Hindi help",
+  path: "/course-communication-fundamentals#hindi-bengali-support",
 };
 const STATE_PAGE: Record<
   string,
   { name: string; path: string; medium?: { lang: string; label: string; path: string } }
 > = {
   mumbai: { name: "Maharashtra", path: "/spoken-english-classes-maharashtra" },
-  delhi: { name: "Delhi NCR", path: "/spoken-english-classes-delhi-ncr", medium: HINDI },
   bengaluru: { name: "Karnataka", path: "/spoken-english-classes-karnataka" },
   hyderabad: { name: "Telangana", path: "/spoken-english-classes-telangana" },
   pune: { name: "Maharashtra", path: "/spoken-english-classes-maharashtra" },
@@ -662,13 +610,13 @@ export function cityBody(city: CityRecord): ArticleBody {
   return [
     {
       t: "p",
-      text: `**Short answer.** Spoken English classes in ${city.name} do not have to mean ${city.commute}. Learn With Smile is live online: about 6 learners, ₹999/month inclusive of taxes, afternoon / evening / night IST. Learners join from ${city.neighborhoods}. The office is in Kolkata; it is not a walk-in campus.`,
+      text: `**Short answer.** Spoken English for interviews and work in ${city.name} does not have to mean ${city.commute}. Learn With Smile is live online: about 6 learners, the same teacher, 2 or 3 classes a week, afternoon / evening / night IST. Learners join from ${city.neighborhoods}. Our office is in Kolkata; all classes are live online.`,
     },
-    ...(st
+    ...(st && !isNoindex(st.path)
       ? [
           {
             t: "p" as const,
-            text: `Not in ${city.name} itself? The [${st.name} page](${st.path}) covers the other cities and towns of ${st.name}, with the same live classes and fee.${st.medium ? ` Think in ${st.medium.lang}? [${st.medium.label}](${st.medium.path}) is the same course and fee, explained by a ${st.medium.lang}-speaking teacher.` : ""}`,
+            text: `Not in ${city.name} itself? The [${st.name} page](${st.path}) covers the other cities and towns of ${st.name}, with the same live classes and fee.`,
           },
         ]
       : []),
@@ -676,46 +624,65 @@ export function cityBody(city: CityRecord): ArticleBody {
     { t: "h2", text: `Why ${city.name} learners take this online` },
     {
       t: "p",
-      text: `${city.name} has no shortage of classrooms. The shortage is **minutes you speak**. A room of 25–40 — ${city.localRoom} — sounds like a class and behaves like a lecture. In a 60-minute hour you often wait a week for the mic. In a batch of around 6 you speak every hour. That is the product. See the arithmetic in [speaking minutes](/blog/speaking-minutes-in-a-60-minute-class).`,
+      text: `${city.name} has no shortage of classrooms. The shortage is **minutes you speak**. A room of 25–40 (${city.localRoom}) sounds like a class and behaves like a lecture. In a 60-minute hour you often wait a week for the mic. In a batch of around 6 you speak every class. See the arithmetic in [speaking minutes](/blog/speaking-minutes-in-a-60-minute-class).`,
     },
     {
       t: "ul",
       items: [
         `**Commute.** ${city.commute} is longer than the class.`,
-        `**Industry English.** ${city.industries} need names, numbers and a next step, not a fake accent. That is [client-call English](/english-for-client-calls-india) and [Business English](/workplace-english-course-online-india).`,
-        `**School medium.** ${city.medium} is not a wall. [Hindi- and Bengali-medium learners](/english-hindi-bengali-medium) are the majority of our rooms.`,
+        `**Work English.** ${city.industries} need names, numbers and a next step, not a fake accent. That is [client-call English](/english-for-client-calls-india) and [Interactive Speaking](/course-interactive-speaking).`,
+        `**School medium.** ${city.medium} is not a wall. In [Communication Fundamentals](/course-communication-fundamentals) the teacher can explain in Hindi or Bengali when you are stuck; the class stays in English.`,
       ],
     },
-    { t: "h2", text: "Fees, in full" },
+    { t: "h2", text: "Which course, and the fee" },
     {
       t: "table",
-      caption: `Same pan-India fees. ${admissionCaption()} ${city.name} is not a different price list.`,
-      head: ["Course", "Duration", "Fee"],
+      caption: `Same fees everywhere in India. ${admissionCaption()} ${city.name} is not a different price list.`,
+      head: ["If this is you", "Course", "Classes", "Fee"],
       rows: [
-        ["Basic Spoken English", "6 months, ~6 learners", "₹999/month"],
-        ["Intermediate Spoken English", "4 months", "₹1,999/month"],
-        ["Interactive Speaking", "3 months", "₹1,599/month"],
-        ["GDPI & Interview Preparation", "1 month, 4 private + batch of 6–8", "₹4,999"],
+        [
+          "You understand English but cannot speak in full sentences",
+          "[Communication Fundamentals](/course-communication-fundamentals)",
+          "3 × 60 min a week; most stay 4–6 months",
+          "₹1,499/month",
+        ],
+        [
+          "Sentences work; tenses, flow and work writing do not",
+          "[Intermediate English Communication](/course-intermediate-english)",
+          "2 × 90 min a week; 8–12 months",
+          "₹1,999/month",
+        ],
+        [
+          "Your grammar is fine but you freeze in meetings and calls",
+          "[Interactive Speaking](/course-interactive-speaking)",
+          "2 × 90 min a week; 3–6 months",
+          "₹1,599/month",
+        ],
+        [
+          "An interview, GD or admission round within weeks",
+          "[GDPI & Interview Preparation](/course-gdpi-preparation)",
+          "13 classes in 4 weeks",
+          "₹4,999",
+        ],
       ],
     },
     {
       t: "p",
-      text: `Market bands for ${city.name} offline rooms are in the [India fees guide](/english-class-fees-india). Confirm any other provider on their site before you pay, and run the [10 checks before you pay](/before-you-pay-spoken-english-course) on anyone, us included. We bill one month at a time: no auto-debit, no loans or EMIs.`,
+      text: `Market bands for ${city.name} offline rooms are in the [India fees guide](/english-class-fees-india). Run the [10 checks before you pay](/before-you-pay-spoken-english-course) on anyone, us included. We bill one month at a time: no auto-debit, no loans or EMIs.`,
     },
     { t: "h2", text: "What we do not claim" },
     {
       t: "ul",
       items: [
-        "No classroom in " + city.name + " — every class is live online.",
-        "No certificate. Indian interviews hear you. Visas read an exam board score: sit IELTS with the test board when a form asks; we do not sell that paper.",
-        "No 30-day fluency from zero. Everyday conversation is about 6 months of live practice. [How long it takes](/how-long-to-learn-spoken-english).",
+        `No classroom in ${city.name}. Our office is in Kolkata; all classes are live online.`,
+        "No IELTS coaching. Sit IELTS with the test board when a form asks; Indian interviews hear you speak.",
+        "No 30-day fluency. Full sentences take months of live classes: [how long it takes](/how-long-to-learn-spoken-english).",
+        "No job or placement promise. Clearer English removes one barrier.",
       ],
     },
     {
       t: "cta",
-      text: `Sit in the next ${city.name} IST slot. About 6 learners. From ₹999/mo, inclusive of taxes.`,
-      course: "/free-consultation",
-      label: "Get Free Consultation",
+      course: "/course-consultation",
     },
   ];
 }

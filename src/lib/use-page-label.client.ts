@@ -3,7 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 
 /**
  * Client-build twin of use-page-label.ts (aliased in vite.config.pages.ts).
- * The page's short name ("Homemakers", "Interactive Speaking") comes from the
+ * The page's short name ("Fees", "Interactive Speaking") comes from the
  * <meta name="lws-page"> tag the prerender writes into every page, instead of
  * from the whole site's metadata in JavaScript. <HeadSync> swaps that tag on
  * navigation and fires "lws:head", which re-renders the readers below.

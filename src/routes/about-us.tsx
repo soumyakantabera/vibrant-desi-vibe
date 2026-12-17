@@ -1,3 +1,4 @@
+import { ConsultButton } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
@@ -85,7 +86,7 @@ const FEATURES: { icon: IconName; color: FeatureColor; t: string; d: string }[] 
 function Page() {
   return (
     <Layout
-      waMessage="Hi, I read About Us and I want a free consultation for spoken English."
+      waMessage="Hi, I read About Us and I want a course consultation for spoken English."
       footerImage={IMG.team}
     >
       <section className="hero-teal relative">
@@ -102,8 +103,8 @@ function Page() {
           </h1>
           <p className="mt-5 text-lg text-white">
             Seven years of teaching, 500+ learners, and one belief: learning should be simple,
-            practical and enjoyable. From ₹999/mo, inclusive of taxes. A Kolkata classroom, learners
-            across India.
+            practical and enjoyable. From ₹1,499/mo, inclusive of taxes. A Kolkata classroom,
+            learners across India.
           </p>
         </div>
       </section>
@@ -193,15 +194,9 @@ function Page() {
           <h2 className="section-title">Ready to learn the smile way?</h2>
           <p className="mt-3 text-ink/85 max-w-xl mx-auto">Chat on WhatsApp.</p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">
+            <ConsultButton size="lg" />
             <WaButton
-              message="Hi, I read About Us and I want a free consultation for spoken English."
-              variant="sun"
-              size="lg"
-            >
-              Get Free Consultation
-            </WaButton>
-            <WaButton
-              message="Hi, I want a free consultation to choose my spoken English course."
+              message="Hi, I want a course consultation to choose my spoken English course."
               variant="wa"
               size="lg"
             >

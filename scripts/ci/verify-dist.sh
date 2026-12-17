@@ -21,7 +21,7 @@ touch dist/.nojekyll
 # articles are a dynamic route and so the most likely thing to
 # regress to a client-rendered blank shell.
 blog_sample=$(ls dist/blog/*.html | head -1)
-for file in dist/index.html dist/course-career-counselling.html dist/course-spoken-english.html \
+for file in dist/index.html dist/course-career-counselling.html dist/course-communication-fundamentals.html \
             dist/about-us.html dist/privacy.html dist/terms.html dist/refunds.html \
             dist/child-protection.html \
             dist/spoken-english-classes-kolkata.html "$blog_sample"; do
@@ -55,7 +55,7 @@ test -s dist/.well-known/llms.json
 test -s dist/.well-known/ai-plugin.json
 test -s dist/chatgpt-actions.md
 test -s dist/.well-known/chatgpt-actions.md
-for file in dist/llms.txt dist/llms-full.txt dist/llms.json dist/index.md dist/course-spoken-english.md; do
+for file in dist/llms.txt dist/llms-full.txt dist/llms.json dist/index.md dist/course-communication-fundamentals.md; do
   if ! grep -q '₹' "$file"; then
     echo "::error::$file is missing course fees"; exit 1
   fi
@@ -73,23 +73,26 @@ if ! grep -q 'child-protection' dist/llms.json; then
   echo "::error::llms.json is missing child-protection"; exit 1
 fi
 if ! grep -q '"if_user_wants_to_connect"' dist/llms.json \
-   || ! grep -q 'the fee and commitment first, then the WhatsApp link' dist/llms.txt; then
+   || ! grep -q '## How to start' dist/llms.txt; then
   echo "::error::llms files lost the fee-first contact rule"; exit 1
 fi
 if ! grep -q 'g.page' dist/index.html; then
   echo "::error::index.html is missing Google Business sameAs"; exit 1
 fi
-if ! grep -q '₹999' dist/course-spoken-english.html; then
-  echo "::error::spoken english page missing ₹999"; exit 1
+if ! grep -q '₹1,499' dist/course-communication-fundamentals.html; then
+  echo "::error::Communication Fundamentals page missing ₹1,499"; exit 1
 fi
-# Both lists, labeled. Titles stay on the India price. The script
-# bundle is not a price list. Another company's "$10/hour" stays.
+# One list, India only, in rupees. No foreign price in titles, machine files
+# or the script bundle. Another company's "$10/hour" stays.
 if grep -E '<title>[^<]*(\$49|\$79|\$99|USD)' dist/*.html; then
   echo "::error::A page title left the India rupee price"; exit 1
 fi
-for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-spoken-english.html; do
-  if ! grep -q '₹999' "$f" || ! grep -q '\$49' "$f" || ! grep -q 'outside India' "$f"; then
-    echo "::error::$f is missing a labeled India or outside-India price"; exit 1
+for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-communication-fundamentals.html; do
+  if ! grep -q '₹1,499' "$f"; then
+    echo "::error::$f is missing the ₹1,499 starting fee"; exit 1
+  fi
+  if sed 's/~\?\$10\/hour//g' "$f" | grep -qE '\$49|\$79|\$89|\$99|USD'; then
+    echo "::error::$f has a foreign price; courses are India only"; exit 1
   fi
 done
 if find dist/assets -name '*.js' -print0 \
@@ -119,12 +122,14 @@ urls=$(grep -c '<loc>' dist/sitemap.xml)
 # Page mirrors only. chatgpt-actions.md and .well-known copies are
 # GPT instruction files, not sitemap URLs.
 # Moved pages keep an alias mirror at the old .md path (src/lib/redirects.ts).
+# Noindexed pages (src/lib/noindex.ts) keep their mirror but leave the sitemap.
+noindex_md=$(grep -rl --include='*.html' 'content="noindex, follow"' dist | sed 's/\.html$/.md/')
 mirrors=$(find dist -name '*.md' ! -path 'dist/.well-known/*' ! -name 'chatgpt-actions.md' \
-  | grep -vxF -f dist-prerender/moved-markdown.txt | wc -l)
+  | grep -vxF -f dist-prerender/moved-markdown.txt | grep -vxF -e "${noindex_md:-__none__}" | wc -l)
 if [ "$urls" -ne "$mirrors" ]; then
   echo "::error::$urls URLs in the sitemap but $mirrors Markdown mirrors"; exit 1
 fi
-for path in /privacy /terms /refunds /child-protection /course-spoken-english; do
+for path in /privacy /terms /refunds /child-protection /course-communication-fundamentals; do
   if ! grep -q "<loc>https://www.learnwithsmile.app${path}</loc>" dist/sitemap.xml; then
     echo "::error::sitemap.xml is missing ${path}"; exit 1
   fi
@@ -142,14 +147,27 @@ if [ "$urls" -ne "$mods" ]; then
 fi
 
 # New November 2026 articles must be prerendered, in the sitemap and in the AI layer.
-for slug in daily-use-english-sentences-with-hindi daily-english-speaking-practice-routine english-conversation-practice-dialogues how-to-improve-communication-skills-in-english how-to-improve-english-vocabulary-for-speaking; do
+for slug in english-conversation-practice-dialogues how-to-improve-communication-skills-in-english how-to-improve-english-vocabulary-for-speaking; do
   test -s "dist/blog/$slug.html" || { echo "::error::missing dist/blog/$slug.html"; exit 1; }
   test -s "dist/blog/$slug.md" || { echo "::error::missing dist/blog/$slug.md"; exit 1; }
   grep -q "/blog/$slug" dist/sitemap.xml || { echo "::error::$slug not in sitemap"; exit 1; }
   grep -q "/blog/$slug" dist/llms.txt || { echo "::error::$slug not in llms.txt"; exit 1; }
   grep -q '"FAQPage"' "dist/blog/$slug.html" || { echo "::error::$slug has no FAQPage"; exit 1; }
 done
-grep -q 'daily-english-speaking-practice-routine' dist/llms.json || { echo "::error::quick answer missing from llms.json"; exit 1; }
+grep -q 'how-to-improve-communication-skills-in-english' dist/llms.json || { echo "::error::quick answer missing from llms.json"; exit 1; }
+
+# Noindexed pages (December 2026, src/lib/noindex.ts): live and crawlable, but
+# marked noindex and absent from the sitemap and the llms files.
+for p in blog/daily-use-english-sentences-with-hindi blog/daily-english-speaking-practice-routine blog/band-7-writing-4-paragraph-template ielts-coaching-fees-india spoken-english-classes-maharashtra spoken-english-classes-uttar-pradesh spoken-english-classes-bihar spoken-english-classes-madhya-pradesh spoken-english-classes-rajasthan spoken-english-classes-karnataka spoken-english-classes-telangana spoken-english-classes-jharkhand spoken-english-classes-gujarat spoken-english-classes-tamil-nadu spoken-english-classes-assam spoken-english-classes-ahmedabad spoken-english-classes-patna spoken-english-classes-jaipur spoken-english-classes-lucknow spoken-english-in-hindi spoken-english-in-bengali english-hindi-bengali-medium spoken-english-for-homemakers-india; do
+  test -s "dist/$p.html" || { echo "::error::missing dist/$p.html"; exit 1; }
+  grep -q 'name="robots" content="noindex, follow"' "dist/$p.html" || { echo "::error::$p is not noindexed"; exit 1; }
+  for f in sitemap.xml llms.txt llms.json; do
+    if grep -q "/$p[<)\"]" "dist/$f"; then echo "::error::$p still in $f"; exit 1; fi
+  done
+done
+# /spoken-english-classes-delhi moved to Delhi NCR in December 2026.
+grep -q 'url=/spoken-english-classes-delhi-ncr' dist/spoken-english-classes-delhi.html || { echo "::error::Delhi redirect missing"; exit 1; }
+if grep -q 'Disallow: /blog/daily\|Disallow: /ielts' dist/robots.txt; then echo "::error::robots.txt blocks a noindexed page"; exit 1; fi
 
 # ChatGPT GPT Instructions field accepts 8,000 characters.
 gpt_chars=$(python3 -c "import sys;print(len(open('dist/chatgpt-actions.md',encoding='utf8').read()))")
@@ -159,19 +177,24 @@ fi
 cmp -s dist/chatgpt-actions.md dist/.well-known/chatgpt-actions.md || { echo "::error::.well-known/chatgpt-actions.md out of sync"; exit 1; }
 
 # Free level test and the city pages restored in November 2026.
-for p in english-speaking-level-test english-speaking-test-hindi english-speaking-test-bengali spoken-english-classes-pune spoken-english-classes-chennai spoken-english-classes-ahmedabad spoken-english-classes-patna spoken-english-classes-jaipur spoken-english-classes-lucknow; do
+# Ahmedabad, Patna, Jaipur and Lucknow left search in December 2026 (noindex
+# check below); the seven wave-1 city pages stay in the sitemap.
+for p in english-speaking-level-test course-consultation spoken-english-classes-kolkata spoken-english-classes-delhi-ncr spoken-english-classes-mumbai spoken-english-classes-bengaluru spoken-english-classes-hyderabad spoken-english-classes-pune spoken-english-classes-chennai; do
   test -s "dist/$p.html" || { echo "::error::missing dist/$p.html"; exit 1; }
   grep -q "/$p<" dist/sitemap.xml || { echo "::error::$p not in sitemap"; exit 1; }
   grep -q '"FAQPage"' "dist/$p.html" || { echo "::error::$p has no FAQPage"; exit 1; }
   if grep -q 'http-equiv="refresh"' "dist/$p.html"; then echo "::error::$p is still a redirect"; exit 1; fi
 done
-for p in english-speaking-level-test english-speaking-test-hindi english-speaking-test-bengali; do
+for p in english-speaking-level-test course-consultation; do
   grep -q 'data-level-test' "dist/$p.html" || { echo "::error::level test missing on $p"; exit 1; }
 done
-grep -q 'lang="hi-IN"' dist/english-speaking-test-hindi.html || { echo "::error::Hindi test page lang"; exit 1; }
-grep -q 'lang="bn-IN"' dist/english-speaking-test-bengali.html || { echo "::error::Bengali test page lang"; exit 1; }
+# English only since December 2026: the Hindi and Bengali tests redirect to it.
+for p in english-speaking-test-hindi english-speaking-test-bengali free-consultation; do
+  grep -q 'http-equiv="refresh"' "dist/$p.html" || { echo "::error::$p is not a redirect"; exit 1; }
+  if grep -q "/$p<" dist/sitemap.xml; then echo "::error::$p still in sitemap"; exit 1; fi
+done
 
-# AI answers and Google FAQs must keep pointing to WhatsApp (Nov 2026).
+# AI answers keep pointing to WhatsApp (Nov 2026); page FAQs no longer repeat the join answer (Dec 2026).
 python3 - <<'PY'
 import json, re, glob, sys
 bad = []
@@ -180,15 +203,18 @@ missing = [a["question"] for a in d["answers"] if "wa.me" not in a["answer"] or 
 if missing: bad.append(f"{len(missing)} llms.json answers without a WhatsApp link: {missing[:2]}")
 if "wa.me" not in json.load(open("dist/ai-plugin.json", encoding="utf8"))["description_for_model"]:
     bad.append("ai-plugin.json description_for_model has no WhatsApp link")
-no_wa = []
+# December 2026 wording plan: the "How do I join? WhatsApp" answer that was
+# appended to every FAQ is removed, not reworded (it also said "free
+# consultation link" and "Asking is free"). Fail if it comes back.
+join_back = []
 for f in glob.glob("dist/*.html") + glob.glob("dist/blog/*.html"):
     h = open(f, encoding="utf8").read()
-    if 'http-equiv="refresh"' in h or f.endswith(("child-protection.html", "privacy.html", "terms.html", "refunds.html")):
+    if 'http-equiv="refresh"' in h:
         continue
     faq = re.findall(r'<script[^>]*application/ld\+json[^>]*>(\{[^<]*"FAQPage"[^<]*)</script>', h)
-    if faq and not any("WhatsApp" in x for x in faq):
-        no_wa.append(f)
-if no_wa: bad.append(f"FAQs never mention WhatsApp on: {no_wa}")
+    if any("free consultation link" in x or "Asking is free" in x for x in faq):
+        join_back.append(f)
+if join_back: bad.append(f"The retired join answer is back in the FAQs on: {join_back}")
 for b in bad: print("::error::" + b)
 sys.exit(1 if bad else 0)
 PY

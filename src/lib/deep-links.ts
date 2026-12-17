@@ -1,6 +1,7 @@
 import { COURSES } from "@/lib/courses";
 import { courseFaqs } from "@/lib/course-seo";
 import { COURSE_FEE } from "@/lib/fees";
+import { PROOF_MEDIA } from "@/lib/proof-media";
 import { faqAnchor, moduleAnchor, monthAnchor } from "@/lib/anchors";
 
 /**
@@ -12,9 +13,7 @@ import { faqAnchor, moduleAnchor, monthAnchor } from "@/lib/anchors";
  */
 
 export const DEEP_LINK_COURSES = [
-  "spoken-english",
-  "spoken-english-hindi",
-  "spoken-english-bengali",
+  "communication-fundamentals",
   "intermediate-english",
   "interactive-speaking",
 ] as const;
@@ -44,15 +43,16 @@ export function courseDeepLinks(slug: string): {
   if (d.native) {
     links.push({ label: d.native.linkLabel, href: at(d.native.anchor), kind: "section" });
   }
+  links.push({ label: "In short", href: at("in-short"), kind: "section" });
+  links.push({ label: "For you, and not for you", href: at("for-you"), kind: "section" });
+  links.push({ label: "What happens in a class", href: at("in-class"), kind: "section" });
   links.push({ label: "What you will be able to do", href: at("outcomes"), kind: "section" });
   if (d.visuals) {
-    links.push({ label: "What one class looks like", href: at("class-split"), kind: "section" });
-    links.push({ label: "Month-by-month roadmap", href: at("roadmap"), kind: "section" });
+    links.push({ label: "Honest timeline, month by month", href: at("roadmap"), kind: "section" });
     for (const p of d.visuals.roadmap) {
       const when = p.from === p.to ? `Month ${p.from}` : `Months ${p.from}–${p.to}`;
       links.push({ label: `${when}: ${p.title}`, href: at(monthAnchor(p.from)), kind: "month" });
     }
-    links.push({ label: "Skills coverage map", href: at("skills"), kind: "section" });
   }
   if (feeKey in COURSE_FEE) {
     links.push({ label: "What the monthly fee includes", href: at("included"), kind: "section" });
@@ -61,7 +61,7 @@ export function courseDeepLinks(slug: string): {
   for (const m of d.modules) {
     links.push({ label: `Syllabus: ${m.title}`, href: at(moduleAnchor(m.title)), kind: "module" });
   }
-  if (d.testimonials?.length) {
+  if (PROOF_MEDIA.stories.some((s) => s.course === feeKey)) {
     links.push({ label: "Learner stories", href: at("stories"), kind: "section" });
   }
   links.push({ label: "Questions and answers", href: at("faq"), kind: "section" });
@@ -85,10 +85,8 @@ export const ANSWER_PAGES: { label: string; href: string }[] = [
     label: "What happens in one live class?",
     href: "/what-happens-in-a-live-english-class#short-answer",
   },
-  { label: "Spoken English in Hindi (हिंदी)", href: "/spoken-english-in-hindi" },
-  { label: "Spoken English in Bengali (বাংলা)", href: "/spoken-english-in-bengali" },
   {
-    label: "Spoken English for beginners, from zero",
+    label: "Brush up the basics, not from zero",
     href: "/spoken-english-for-beginners-india#short-answer",
   },
   { label: "Which class do I need?", href: "/spoken-business-or-interactive-english" },
@@ -97,5 +95,5 @@ export const ANSWER_PAGES: { label: string; href: string }[] = [
     label: "Before you pay any institute: 10 checks",
     href: "/before-you-pay-spoken-english-course#the-10-checks-before-you-pay",
   },
-  { label: "Free consultation — what it is", href: "/free-consultation#faq" },
+  { label: "The course consultation — what it is", href: "/course-consultation#faq" },
 ];

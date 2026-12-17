@@ -1,16 +1,14 @@
-import { FeeText } from "@/components/FeeText";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { Layout } from "@/components/Layout";
 import { WhyDifferent } from "@/components/WhyDifferent";
-import { ArticleBody, ArticleToc, ShortAnswer } from "@/components/ArticleBody";
+import { ArticleBody, ArticleToc, ShortAnswer, articleEnd } from "@/components/ArticleBody";
 import { FaqSection } from "@/components/FaqSection";
 import { SmartImage } from "@/components/SmartImage";
-import { WaButton } from "@/components/ui-bits";
+import { ConsultCta } from "@/components/ConsultCta";
 import { RATING } from "@/lib/rating";
-import { CHAT_CTA, DEMO_CTA, TEACHER_PROMISE } from "@/lib/whatsapp";
-import { LevelTestPromo } from "@/components/LevelTestPromo";
+import { TeacherPromise } from "@/components/TeacherPromise";
 import { CourseFitCheck } from "@/components/CourseFitCheck";
 import { Icon } from "@/components/Icon";
 import { articleToc, type ArticleBody as ArticleBlocks } from "@/content/blog/blocks";
@@ -52,7 +50,6 @@ export function GuidePage({
   packageBand = true,
   beforeBody,
   heroCta,
-  levelTestPromo = true,
   children,
 }: {
   eyebrow: string;
@@ -80,10 +77,16 @@ export function GuidePage({
   /** A jump button in the hero, e.g. straight down to the level test. */
   heroCta?: { href: string; label: string };
   /** The "take the free level test" card after the article. Off on the test pages. */
+  /** Kept for old call sites; the end box replaced the level-test promo. */
   levelTestPromo?: boolean;
   children?: ReactNode;
 }) {
   const toc = articleToc(body);
+  // ctaTitle and ctaBody are kept for old call sites; the end box text comes
+  // from the course facts (src/lib/article-end.ts).
+  void ctaTitle;
+  void ctaBody;
+  const endBox = articleEnd(body);
   return (
     <Layout waMessage={waMessage} footerImage={heroImage}>
       <section className="hero-teal relative">
@@ -117,16 +120,11 @@ export function GuidePage({
               {heroCta.label} <Icon name="arrow-right" size={18} className="rotate-90" />
             </a>
           ) : (
-            <div lang="en-IN">
-              <div className="mt-6 flex flex-wrap gap-3" data-cta-location="hero">
-                <WaButton message={waMessage} variant="wa" size="lg">
-                  {CHAT_CTA}
-                </WaButton>
-                <WaButton message={waMessage} variant="sun" size="lg">
-                  {DEMO_CTA}
-                </WaButton>
+            <div lang="en-IN" className="mt-7">
+              <div data-cta-location="hero">
+                <ConsultCta tone="dark" chatMessage={waMessage} facts={false} levelTest />
               </div>
-              <p className="mt-3 text-sm text-white/95">
+              <p className="mt-5 text-sm text-white/95">
                 <a
                   href={RATING.readUrl}
                   target="_blank"
@@ -135,7 +133,7 @@ export function GuidePage({
                 >
                   ★ {RATING.value} · {RATING.count} {RATING.source} reviews
                 </a>{" "}
-                · <FeeText text={TEACHER_PROMISE} />
+                · <TeacherPromise />
               </p>
             </div>
           )}
@@ -160,16 +158,10 @@ export function GuidePage({
             <CompareDiff />
           </div>
           <div lang="en-IN">
-            <CourseFitCheck />
+            <CourseFitCheck end={endBox} />
           </div>
         </div>
       </article>
-
-      {levelTestPromo && (
-        <div className="pb-10 md:pb-14" lang="en-IN">
-          <LevelTestPromo />
-        </div>
-      )}
 
       <div lang="en-IN">
         <WhyDifferent compact visuals={false} />
@@ -184,7 +176,7 @@ export function GuidePage({
           faqs={faqs}
           eyebrow="FAQs"
           title={faqTitle}
-          subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day."
+          subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST."
           waMessage={waMessage}
           callout
         />

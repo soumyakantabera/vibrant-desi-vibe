@@ -14,9 +14,16 @@ import { usePhone } from "@/hooks/use-phone";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { SmartImage } from "@/components/SmartImage";
 import { CountUp, VizIn } from "@/components/viz/Viz";
-import { FeeText, MarketCopy } from "@/components/FeeText";
-import { GdpiFee, GdpiIntlFee } from "@/components/gdpi/GdpiGolden";
+import { GdpiFee } from "@/components/gdpi/GdpiGolden";
 import { IMG } from "@/lib/images";
+import { CourseTeachers } from "@/components/CourseEducator";
+import { CourseAnswer, CourseLevelCta } from "@/components/course/CourseStory";
+import { COURSE_STORY } from "@/lib/course-story";
+import { educatorsForCourse } from "@/lib/educators";
+import { LINEUP } from "@/lib/fees";
+import { CONSULTATION_PATH } from "@/lib/consultation";
+
+const G = LINEUP["gdpi-preparation"];
 import { faqAnchor } from "@/lib/anchors";
 import { DEMO_CTA, WHATSAPP_DISPLAY, waLink } from "@/lib/whatsapp";
 import {
@@ -30,8 +37,6 @@ import {
   GDPI_KIT,
   GDPI_MARKET,
   GDPI_MARKET_CHECKED,
-  GDPI_PER_HOUR,
-  GDPI_PER_ROUND,
   GDPI_PRICE_FAQS,
   GDPI_ROUNDS,
   GDPI_SCORECARD,
@@ -61,12 +66,13 @@ const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; i
 };
 
 const JUMP = [
+  { href: "#fit", label: "For you?" },
   { href: "#map", label: "13-class map" },
   { href: "#format", label: "1:1 → group" },
   { href: "#rounds", label: "Your rounds" },
   { href: "#interview-guide", label: "Interview answers" },
-  { href: "#tracks", label: "Who it's for" },
-  { href: "#fee", label: "Fee ₹4,999" },
+  { href: "#tracks", label: "Job or MBA" },
+  { href: "#fee", label: "Fee" },
   { href: "#syllabus", label: "Week by week" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -140,13 +146,10 @@ function PassCard() {
           GDPI Preparation · full month
         </p>
         <p className="mt-1 brut-num text-6xl md:text-7xl g-text">
-          <MarketCopy inr={<CountUp value={GDPI.fee} prefix="₹" />} usd={<GdpiIntlFee />} />
+          <CountUp value={GDPI.fee} prefix="₹" />
         </p>
         <p className="mt-2 text-sm font-semibold text-ink/80">
-          <MarketCopy
-            inr={`Inclusive of taxes · ≈ ₹${GDPI.perClass} per live class`}
-            usd="One fee for all 13 live classes"
-          />
+          {`Inclusive of taxes · ${GDPI.classes} live classes in 4 weeks`}
         </p>
         <dl className="mt-5 grid gap-2.5 border-t border-border pt-4">
           {rows.map((r, i) => (
@@ -190,24 +193,30 @@ function PassCard() {
 }
 
 /**
- * The page's paired buttons: ask for the full curriculum on WhatsApp, then
- * book the free consultation. Replaces a generic "Chat on WhatsApp".
+ * The page's paired buttons: book the course consultation (through the level
+ * check, like every other Book button), then ask for the full curriculum. Replaces a generic "Chat on WhatsApp".
  */
 function CurriculumCtas({ block = false }: { block?: boolean }) {
   const w = block ? "w-full" : "";
   return (
     <>
+      <Link
+        to={CONSULTATION_PATH}
+        hash="level-test"
+        className={`btn btn-sun btn-lg consult-btn ${w}`}
+        data-cta-goal="consultation"
+      >
+        <Icon name="compass" size={19} />
+        <span>{DEMO_CTA}</span>
+      </Link>
       <WaButton
         message={GDPI.waCurriculum}
-        variant="wa"
+        variant="outline"
         size="lg"
         className={w}
         goal="gdpi_curriculum"
       >
         {GDPI.curriculumCta}
-      </WaButton>
-      <WaButton message={GDPI.waMessage} variant="sun" size="lg" className={w}>
-        {DEMO_CTA}
       </WaButton>
     </>
   );
@@ -235,21 +244,17 @@ function Hero() {
             <Icon name="arrow-right" size={14} className="rotate-180" /> English & Career Courses
           </Link>
           <div className="mt-4 flex flex-wrap gap-2">
-            <span className="brut-tag brut-tag-sun">New · 1-month course</span>
-            <span className="brut-tag brut-tag-glass">Freshers · Job switchers</span>
+            <span className="brut-tag brut-tag-sun">4-week course</span>
+            <span className="brut-tag brut-tag-glass">For an interview or admission date</span>
           </div>
-          <h1 className="mt-5 text-5xl md:text-6xl lg:text-[4.6rem] font-extrabold text-white leading-[0.98]">
-            Crack the HR round. Hold the GD. <span className="g-text-warm">Get the offer.</span>
+          <h1 className="mt-5 text-[2.35rem] font-extrabold leading-[1.04] text-white md:text-6xl">
+            {G.name}
+            <span className="mt-2 block font-display text-lg font-bold leading-snug text-white md:text-2xl">
+              {COURSE_STORY["gdpi-preparation"].searchLine}
+            </span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-white">
-            Built for <strong className="text-white">private-job interviews</strong>: campus
-            placements, off-campus drives and job switches. One private week on your résumé and your
-            English, then{" "}
-            <strong className="text-white">
-              three weeks of live HR rounds, GDs and manager panels
-            </strong>{" "}
-            in a batch of 6–8, with 4 recorded mock interviews. 13 classes. <GdpiFee />. No
-            admission fee.
+          <p className="mt-3 max-w-xl font-display text-lg font-bold text-sunshine md:text-xl">
+            {G.heroLine}
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
@@ -346,9 +351,9 @@ function JumpNav() {
             key={l.href}
             href={l.href}
             onClick={(e) => jumpTo(e, l.href)}
-            className="shrink-0 rounded-full border border-border px-3.5 py-1.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand"
+            className="inline-flex min-h-[48px] shrink-0 items-center rounded-full border border-border px-3.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand sm:min-h-[40px]"
           >
-            <FeeText text={l.label} />
+            {l.label}
           </a>
         ))}
       </div>
@@ -1721,7 +1726,7 @@ function Counts() {
               marked rounds + 4 hours one-to-one
             </p>
             <p className="text-sm font-semibold text-white/90">
-              <FeeText text="In 30 days · ₹4,999 · no admission fee" />
+              13 classes in 4 weeks · ₹4,999 · no admission fee
             </p>
           </div>
           <div className="count-bar relative z-10 mt-3" aria-hidden="true">
@@ -1887,40 +1892,6 @@ function VizLadder() {
   );
 }
 
-/** Per-unit price tiles, and our per-round price against one bought mock. */
-function VizUnit() {
-  // Calm: two pale brand tiles; the per-round price in sunshine, matching its pin below.
-  const tiles = [
-    { v: GDPI.perClass, k: "per live class", tone: "unit-tile" },
-    { v: GDPI_PER_HOUR, k: "per live hour", tone: "unit-tile" },
-    { v: GDPI_PER_ROUND, k: "per marked round", tone: "unit-tile is-key" },
-  ];
-  const max = 1000;
-  return (
-    <div aria-hidden="true">
-      <div className="grid grid-cols-3 gap-2">
-        {tiles.map((t, i) => (
-          <div key={t.k} className={`viz-pop ${t.tone}`} style={d(i * 80)}>
-            <p className="unit-num brut-num text-2xl">₹{t.v}</p>
-            <p className="unit-k text-xs font-bold leading-tight">{t.k}</p>
-          </div>
-        ))}
-      </div>
-      <div className="faq-unit-track mt-3">
-        <span
-          className="viz-bar faq-unit-range"
-          style={{ left: `${(399 / max) * 100}%`, width: `${((999 - 399) / max) * 100}%` }}
-        >
-          One mock bought alone: ₹399–₹999
-        </span>
-        <span className="faq-unit-pin" style={{ left: `${(GDPI_PER_ROUND / max) * 100}%` }}>
-          ₹{GDPI_PER_ROUND}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /** Quoted price + 18% GST against our all-in fee. */
 function VizGst() {
   const base = 5999;
@@ -2000,7 +1971,7 @@ function VizCovers() {
   );
 }
 
-const PRICE_VIZ = { ladder: VizLadder, unit: VizUnit, gst: VizGst, covers: VizCovers } as const;
+const PRICE_VIZ = { ladder: VizLadder, gst: VizGst, covers: VizCovers } as const;
 
 /**
  * One question answered beside a small diagram (price questions, interview
@@ -2102,16 +2073,6 @@ function PriceGuide() {
           </h3>
           <p className="mt-2 text-ink/80">
             Public prices from providers&apos; own pages. Bands, not brands.
-            <MarketCopy
-              inr={null}
-              usd={
-                <>
-                  {" "}
-                  These are rupee prices for learners in India. Outside India this course is{" "}
-                  <GdpiIntlFee />.
-                </>
-              }
-            />
           </p>
         </div>
         {/* Official look: gradient frame with a site photo beside the answer. */}
@@ -2194,8 +2155,8 @@ const FEE_LINE_STYLE: { icon: IconName; kind: ClassKind }[] = [
 
 const FEE_TILES = [
   { v: "₹0", k: "admission fee", kind: "private" },
-  { v: `₹${GDPI.perClass}`, k: "≈ per live class", kind: "gd" },
-  { v: `₹${GDPI_PER_HOUR}`, k: "≈ per live hour", kind: "pi" },
+  { v: `${GDPI.classes}`, k: "live classes", kind: "gd" },
+  { v: `${GDPI.liveHours}`, k: "live hours", kind: "pi" },
 ] as const;
 
 function Fee() {
@@ -2211,9 +2172,7 @@ function Fee() {
                   One fee. <span className="g-text">Nothing hidden.</span>
                 </>
               }
-              sub={
-                <FeeText text="₹4,999 covers the whole month: 4 private classes, 9 group classes, the question bank, the written-round marking and every recording. Inclusive of taxes." />
-              }
+              sub="₹4,999 covers the whole month: 4 private classes, 9 group classes, the question bank, the written-round marking and every recording. Inclusive of taxes."
             />
             <VizIn className="fee-tiles grid grid-cols-3 gap-3 max-w-lg">
               {FEE_TILES.map((t, i) => {
@@ -2225,9 +2184,7 @@ function Fee() {
                     className={`viz-pop brut-hover g-tile count-tile ${s.fill} ${t.v === "₹0" ? "" : "lws-inr"}`}
                     style={d(i * 90)}
                   >
-                    <p className={`brut-num text-3xl md:text-5xl ${s.text}`}>
-                      <FeeText text={t.v} />
-                    </p>
+                    <p className={`brut-num text-3xl md:text-5xl ${s.text}`}>{t.v}</p>
                     <p className={`mt-1 text-xs md:text-sm font-bold ${s.text}`}>{t.k}</p>
                   </div>
                 );
@@ -2272,7 +2229,7 @@ function Fee() {
                         <span className="text-sm font-semibold text-ink">{l.k}</span>
                       </span>
                       <span className={`fee-val ${free ? "is-free" : "is-paid"}`}>
-                        {free ? "Free" : <FeeText text={l.v} />}
+                        {free ? "Free" : l.v}
                         {free ? <span className="sr-only"> (₹0)</span> : null}
                       </span>
                     </li>
@@ -2602,14 +2559,14 @@ function Fit() {
           <span className="brut-tag">English itself the gap?</span>
           <p className="text-sm text-ink/90">
             <strong className="text-ink">This course assumes you can speak in sentences.</strong> If
-            you cannot hold a conversation in English yet, start with Basic Spoken English, then
-            join this course in your interview month.
+            you cannot hold a conversation in English yet, start with Communication Fundamentals,
+            then join this course in your interview month.
           </p>
           <Link
-            to="/course-spoken-english"
+            to="/course-communication-fundamentals"
             className="inline-flex items-center gap-1 font-display font-bold text-brand-deep hover:underline"
           >
-            Basic Spoken English <Icon name="arrow-right" size={15} />
+            Communication Fundamentals <Icon name="arrow-right" size={15} />
           </Link>
         </div>
       </div>
@@ -2618,37 +2575,6 @@ function Fit() {
 }
 
 /* -------------------------------------------------------------- final CTA */
-
-function FinalCta() {
-  return (
-    <section className="section brut-band relative overflow-hidden" data-cta-location="final">
-      <BandPhoto src={IMG.speaking} />
-      <div className="container-x grid lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
-        <div>
-          <span className="brut-tag brut-tag-glass">Seats are 6–8 per batch</span>
-          <h2 className="mt-4 text-[2.6rem] sm:text-5xl md:text-[4.25rem] lg:text-[4.75rem] font-extrabold text-white leading-[0.98] tracking-[-0.02em]">
-            Rehearse the interview <span className="g-text-warm">before</span> it's real.
-          </h2>
-          <p className="mt-4 max-w-xl text-lg text-white/90">
-            <FeeText text="1 month · 4 private + 9 group classes · ₹4,999 inclusive of taxes · no admission fee." />
-          </p>
-        </div>
-        <div className="brut p-6">
-          <p className="font-display text-xl font-extrabold text-ink">
-            Tell us your interview date
-          </p>
-          <p className="mt-1 text-sm text-ink/85">
-            We'll reply with the next batch start, slot times and whether 4 weeks fits before your
-            interview.
-          </p>
-          <div className="mt-4 flex flex-col gap-3">
-            <CurriculumCtas block />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function GdpiPage() {
   return (
@@ -2660,6 +2586,8 @@ export function GdpiPage() {
         <Hero />
         <Marquee />
         <JumpNav />
+        <CourseAnswer slug="gdpi-preparation" />
+        <Fit />
         <ClassMap />
         <Format />
         <Rounds />
@@ -2668,10 +2596,14 @@ export function GdpiPage() {
         <Scorecard />
         <CountBack />
         <Counts />
+        <CourseTeachers
+          educators={educatorsForCourse("gdpi-preparation")}
+          slug="gdpi-preparation"
+          courseTitle={G.name}
+        />
         <Fee />
         <Kit />
         <Syllabus />
-        <Fit />
         <FaqSection
           faqs={GDPI_FAQS}
           title="Job Interview & GD Preparation: Questions & Answers"
@@ -2685,8 +2617,8 @@ export function GdpiPage() {
             </div>
           }
         />
-        <FinalCta />
       </div>
+      <CourseLevelCta slug="gdpi-preparation" waMessage={GDPI.waMessage} />
     </Layout>
   );
 }

@@ -5,11 +5,9 @@ import { SmartImage } from "@/components/SmartImage";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { FaqSection } from "@/components/FaqSection";
 import { WaButton } from "@/components/ui-bits";
-import { FeeText, MarketCopy } from "@/components/FeeText";
-import { CONSULTATION_PATH } from "@/lib/consultation";
+import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { DEMO_FAQS, DEMO_SESSION } from "@/lib/demo-session";
 import { IMG } from "@/lib/images";
-import { intlUnit } from "@/lib/intl-fees";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/course-demo-session")({
@@ -21,18 +19,18 @@ export const Route = createFileRoute("/course-demo-session")({
 const STEPS = [
   {
     n: "1",
-    title: "WhatsApp us",
-    body: "Message us and ask for the Demo Class. We send a slot and the payment link.",
+    title: "Check your level",
+    body: "A 1-minute self-check, then a teacher places you: in a live consultation or from a 2-minute voice note.",
   },
   {
     n: "2",
-    title: "Pay ₹199",
-    body: "Inclusive of taxes. This holds your seat. We place you in a live batch within 72 hours of payment.",
+    title: "Ask for the Demo Class",
+    body: "Message us on WhatsApp. We send a slot in that course and the payment link.",
   },
   {
     n: "3",
-    title: "Sit the class",
-    body: "90 minutes with the teacher and a batch of about 6. The same class enrolled learners attend.",
+    title: "Pay ₹199, sit the class",
+    body: "Inclusive of taxes. We place you in a live batch within 72 hours of payment.",
   },
   {
     n: "4",
@@ -44,12 +42,12 @@ const STEPS = [
 const SEE = [
   "A real batch of about 6, not a private sales pitch",
   "How the teacher corrects you, live",
-  "How much you actually speak in 90 minutes",
+  "How much you actually speak in one class",
   "Whether the level and the pace suit you",
 ];
 
 function DemoSessionPage() {
-  const fee = (text: string) => <FeeText text={text} />;
+  const fee = (text: string) => text;
   const book = (
     <WaButton
       message={DEMO_SESSION.enrolMessage}
@@ -85,7 +83,7 @@ function DemoSessionPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-base text-white sm:text-lg">
               {fee(
-                "Sit one real 90-minute live class with our teacher, in a batch of about 6, for ₹199. Join within 48 hours and the ₹199 is adjusted against your course fee.",
+                "One real live class of the course a teacher placed you in, for ₹199. Join within 48 hours and it is adjusted in your fee.",
               )}
             </p>
           </div>
@@ -98,10 +96,10 @@ function DemoSessionPage() {
                 {fee("₹199")}
               </p>
               <p className="mt-1 text-xs font-semibold text-white/90">
-                <MarketCopy inr="90 min · tax included" usd={`90 min · ${intlUnit()}`} />
+                60 or 90 min · tax included
               </p>
             </div>
-            <div className="border-t-2 border-[#053b1e]/15 bg-[#C6FF00] px-4 py-3 text-[#053b1e] min-[420px]:border-t-0 min-[420px]:border-l-2">
+            <div className="border-t-2 border-ink/10 bg-paper px-4 py-3 text-ink min-[420px]:border-t-0 min-[420px]:border-l-2">
               <p className="text-[11px] font-display font-bold uppercase leading-tight tracking-[0.12em]">
                 If you join
               </p>
@@ -115,7 +113,11 @@ function DemoSessionPage() {
             {book}
           </div>
           <p className="mt-3 max-w-xl text-sm font-semibold text-white/95">
-            WhatsApp us first. We send the slot and payment link, and place you within 72 hours.
+            After your level check.{" "}
+            <Link to={LEVEL_TEST_PATH} className="text-sunshine underline">
+              Not checked yet? Start here
+            </Link>
+            .
           </p>
           <PaymentTrust tone="dark" className="mt-4" />
         </div>
@@ -140,11 +142,12 @@ function DemoSessionPage() {
               ))}
             </ul>
             <p className="mt-5 text-sm text-ink/75">
-              It is one class, not a trial week. Not sure which course you need? The{" "}
-              <Link to={CONSULTATION_PATH} className="font-semibold text-brand-deep underline">
-                free consultation
-              </Link>{" "}
-              is advice, not a class, and costs nothing. The written Demo Class rule is in our{" "}
+              It is one class, not a trial week, and it comes after a teacher has placed you. Not
+              sure which course you need? Start with the{" "}
+              <Link to={LEVEL_TEST_PATH} className="font-semibold text-brand-deep underline">
+                1-minute level check
+              </Link>
+              . The written Demo Class rule is in our{" "}
               <Link
                 to="/terms"
                 hash="demo-session"
@@ -185,7 +188,7 @@ function DemoSessionPage() {
         faqs={DEMO_FAQS}
         eyebrow="Before you pay"
         title="Questions about the Demo Class"
-        subtitle="Message anytime. We reply 10am–midnight IST every day."
+        subtitle="Message anytime. We reply 10am–midnight IST."
         waMessage={DEMO_SESSION.enrolMessage}
       />
 
@@ -198,7 +201,7 @@ function DemoSessionPage() {
           <h2 className="text-cream section-title">See the class. Then decide.</h2>
           <p className="mx-auto mt-3 max-w-xl text-white">
             {fee(
-              "₹199 for one 90-minute class with the teacher, adjusted in your fee if you join within 48 hours.",
+              "₹199 for one live class with the teacher, adjusted in your fee if you join within 48 hours.",
             )}
           </p>
           <div className="mt-6">{book}</div>

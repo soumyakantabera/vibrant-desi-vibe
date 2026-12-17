@@ -6,7 +6,7 @@ import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/how-long";
 
 const PATH = "/how-long-to-learn-spoken-english";
-const UPDATED = "2026-09-02";
+const UPDATED = "2026-12-17";
 
 export const Route = createFileRoute("/how-long-to-learn-spoken-english")({
   component: Page,
@@ -43,24 +43,24 @@ function Page() {
   const page = PAGES[PATH];
   return (
     <GuidePage
-      eyebrow="Time to fluency · 6 / 9 / 12 months"
+      eyebrow="Honest timelines · 3–6 / 4–6 / 8–12 months"
       breadcrumb="How Long to Learn Spoken English"
       h1={
         <>
-          How Long to Learn Spoken English —{" "}
-          <span className="text-sunshine">6 Months from Zero, Not 30 Days</span>
+          How Long to Learn Spoken English:{" "}
+          <span className="text-sunshine">Months, Not 30 Days</span>
         </>
       }
-      standfirst="Everyday chat ~6 months live. Work communication ~3 months if you already speak. Speaking minutes, not brochure months. From ₹999/mo, inclusive of taxes, about 6 learners."
+      standfirst="Full sentences about your work in 4–6 months if you understand English. Less freezing in 3–6 months if your grammar is fine. Speaking minutes, not brochure months."
       heroImage={IMG.spokenEnglish}
       heroAlt="Indian adult practising spoken English in a live online class"
       lastUpdated={UPDATED}
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="How long does spoken English take — straight answers"
-      waMessage="Hi, I want a free consultation to know how long Basic Spoken English will take."
+      waMessage="Hi, I'd like to know how long a course would take for my level and goal."
       ctaTitle="See how much you speak"
-      ctaBody="Join a live batch of around 6. Hear how much you speak."
+      ctaBody="A teacher hears your level and tells you a realistic timeline."
     />
   );
 }

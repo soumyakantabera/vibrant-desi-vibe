@@ -1,3 +1,4 @@
+import { isNoindex } from "@/lib/noindex";
 import type { IconName } from "@/components/Icon";
 
 export type GuideGroup = "choose" | "money" | "work" | "jobs" | "audience" | "state" | "city";
@@ -26,17 +27,12 @@ export const GUIDE_GROUPS: { id: GuideGroup; title: string; blurb: string }[] = 
   {
     id: "audience",
     title: "Who it is for",
-    blurb: "Beginners, freshers, homemakers, Hindi- or Bengali-medium, IT.",
+    blurb: "Freshers, working professionals, IT, BPO and interviews.",
   },
   {
     id: "jobs",
     title: "Jobs & interviews",
     blurb: "BPO, IT, analyst, bank PO, government interviews, placements — what gets tested.",
-  },
-  {
-    id: "state",
-    title: "States",
-    blurb: "Local jobs, local prices, your language — live online from anywhere.",
   },
   {
     id: "city",
@@ -45,7 +41,7 @@ export const GUIDE_GROUPS: { id: GuideGroup; title: string; blurb: string }[] = 
   },
 ];
 
-export const GUIDE_CARDS: GuideCard[] = [
+const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/before-you-pay-spoken-english-course",
     title: "Before you pay: 10 checks",
@@ -199,9 +195,9 @@ export const GUIDE_CARDS: GuideCard[] = [
     group: "state",
   },
   {
-    to: "/free-consultation",
-    title: "What the free consultation is",
-    sub: "We diagnose your bottleneck, answer every query, and place you in one course. Not a class.",
+    to: "/course-consultation",
+    title: "The course consultation",
+    sub: "Hear your level from a teacher and get one course, with batch and fee in writing. Not a class.",
     icon: "spark",
     color: "brand",
     group: "choose",
@@ -257,7 +253,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-for-beginners-india",
     title: "Spoken English for beginners",
-    sub: "From zero: sounds, sentences, a 2-minute turn. 6 months, ₹999/mo.",
+    sub: "Not from zero: a brush-up of the basics, then full sentences. Fundamentals, ₹1,499/month.",
     icon: "mic",
     color: "sunshine",
     group: "choose",
@@ -273,7 +269,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/how-to-speak-english-fluently",
     title: "How to speak English fluently",
-    sub: "Fluency is speaking minutes, not 30-day ads. A 6-month map from zero.",
+    sub: "Fluency is speaking minutes, not 30-day ads. A month-by-month map.",
     icon: "record_voice_over",
     color: "indigo",
     group: "choose",
@@ -289,17 +285,9 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/english-class-fees-india",
     title: "Fees in India",
-    sub: "From ₹999/mo inclusive of taxes. What ₹800 vs ₹8,000/month actually buys.",
+    sub: "From ₹1,499/month inclusive of taxes. What ₹800 vs ₹8,000/month actually buys.",
     icon: "rupee",
     color: "sunshine",
-    group: "money",
-  },
-  {
-    to: "/ielts-coaching-fees-india",
-    title: "IELTS coaching fees",
-    sub: "₹8,000–₹35,000 in the market. We do not sell IELTS. Spoken from ₹999/mo.",
-    icon: "trophy",
-    color: "brand",
     group: "money",
   },
   {
@@ -321,7 +309,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/english-institute-comparison-india",
     title: "Compare institutes, 2026",
-    sub: "₹999 live vs PlanetSpark (kids), EngVarta, Cambly, italki. Fees dated 22 Sep 2026.",
+    sub: "Our live batches vs PlanetSpark (kids), EngVarta, Cambly, italki: fees, format, batch size.",
     icon: "chart",
     color: "coral",
     group: "money",
@@ -369,7 +357,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/english-for-it-professionals-india",
     title: "English for IT professionals",
-    sub: "Standups, tickets, client calls. Same IST batches. Workplace ₹2,499/mo.",
+    sub: "Standups, tickets, client calls. Same IST batches. Intermediate ₹1,999/mo.",
     icon: "computer",
     color: "brand",
     group: "work",
@@ -409,7 +397,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/how-to-join-learn-with-smile",
     title: "How to join",
-    sub: "4 steps on WhatsApp: message, free consultation, batch time, first month.",
+    sub: "Level check, live course consultation, your batch, first month. All on WhatsApp.",
     icon: "messages",
     color: "brand",
     group: "choose",
@@ -417,15 +405,15 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/what-happens-in-a-live-english-class",
     title: "What happens in one class",
-    sub: "90 minutes, about 6 learners: 30 + 60 or all speaking, then Bolo between classes.",
+    sub: "60 or 90 minutes, about 6 learners, you speak in every class. Bolo practice between classes.",
     icon: "school",
     color: "brand",
     group: "choose",
   },
   {
     to: "/spoken-english-for-homemakers-india",
-    title: "Spoken English for homemakers",
-    sub: "Daytime IST batches. From shops to school meetings. ₹999/mo.",
+    title: "Daytime batches (closed)",
+    sub: "Daytime IST batches. From shops to school meetings. ₹1,499/mo.",
     icon: "diversity_3",
     color: "coral",
     group: "audience",
@@ -465,13 +453,13 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-classes-mumbai",
     title: "Mumbai",
-    sub: "Skip the local. Same ₹999/mo live batch. Andheri, Thane, Navi Mumbai.",
+    sub: "Skip the local. Live online evening batches. Andheri, Thane, Navi Mumbai.",
     icon: "location_on",
     color: "brand",
     group: "city",
   },
   {
-    to: "/spoken-english-classes-delhi",
+    to: "/spoken-english-classes-delhi-ncr",
     title: "Delhi NCR",
     sub: "Gurgaon, Noida, Delhi. IST batches. No ring-road commute for class.",
     icon: "location_on",
@@ -496,9 +484,18 @@ export const GUIDE_CARDS: GuideCard[] = [
   },
 ];
 
+/**
+ * Cards on the guides hub: noindexed pages (src/lib/noindex.ts) are left out,
+ * so the hub only links to pages that are in search. State pages went in
+ * December 2026; Delhi NCR stays as a city.
+ */
+export const GUIDE_CARDS: GuideCard[] = ALL_GUIDE_CARDS.filter(
+  (g) => g.group !== "state" && !isNoindex(g.to),
+);
+
 /** Homepage strip — the converting ten, not the whole catalogue. */
 export const FEATURED_GUIDE_PATHS = [
-  "/free-consultation",
+  "/course-consultation",
   "/spoken-business-or-interactive-english",
   "/english-class-fees-india",
   "/how-long-to-learn-spoken-english",
@@ -516,18 +513,17 @@ export const FEATURED_GUIDES = FEATURED_GUIDE_PATHS.map(
 
 export const FOOTER_GUIDES = [
   { to: "/guides", label: "All English class guides" },
-  { to: "/free-consultation", label: "What the free consultation is" },
+  { to: "/course-consultation", label: "The course consultation" },
   { to: "/spoken-business-or-interactive-english", label: "Which class you need" },
   { to: "/english-class-fees-india", label: "English class fees in India" },
   { to: "/before-you-pay-spoken-english-course", label: "Before you pay: 10 checks" },
   { to: "/how-long-to-learn-spoken-english", label: "How long spoken English takes" },
-  { to: "/spoken-english-for-beginners-india", label: "Beginners" },
+  { to: "/spoken-english-for-beginners-india", label: "Brush up the basics" },
   { to: "/intermediate-spoken-english-course-india", label: "Intermediate" },
   { to: "/spoken-english-for-freshers-india", label: "Freshers" },
   { to: "/english-institute-comparison-india", label: "Compare institutes, 2026" },
   { to: "/english-for-bpo-jobs-india", label: "English for BPO jobs" },
   { to: "/english-for-software-engineers-india", label: "English for IT jobs" },
   { to: "/english-for-bank-po-interview", label: "Bank PO interview English" },
-  { to: "/spoken-english-classes-maharashtra", label: "Maharashtra" },
-  { to: "/spoken-english-classes-uttar-pradesh", label: "Uttar Pradesh (Hindi medium)" },
+  { to: "/spoken-english-classes-kolkata", label: "Office in Kolkata" },
 ];

@@ -28,25 +28,25 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Over **6 months, 2 classes/week** that is roughly **48 hours of class**. Your spoken minutes:",
+    text: "Over **4 months at about 3 live hours a week** (3 classes of 60 minutes, or 2 of 90) that is roughly **50 hours of class**. Your spoken minutes:",
   },
   {
     t: "ul",
     items: [
-      "About 6 learners → about **7–8 hours of you speaking** in 6 months.",
-      "30-student room → about **1–1.5 hours of you speaking** in 6 months.",
-      "Daily 1:1 at 25 min → you can hit 5 hours in **two weeks**. Different product.",
+      "About 6 learners → about **7–8 hours of you speaking** in 4 months.",
+      "30-student room → about **1–1.5 hours of you speaking** in 4 months.",
+      "1:1 every day at 25 min → you can hit 5 hours in **two weeks**. Different product: no classmates, no course plan.",
     ],
   },
 
   { t: "h2", text: "What the institutes are actually selling" },
   {
     t: "p",
-    text: "Franchise classrooms in Kolkata, Pune, Chennai (Veta-style 2–4 months, ₹3,500–₹10,000) sell **presence**. Exam shops (EEC-style spoken English around ₹7,500) sell **a visa stack**. Native apps sell **minutes**. We sell **minutes + a 6-month map** at ₹999/month, inclusive of taxes, with about 6 learners per batch.",
+    text: "Franchise classrooms in Kolkata, Pune, Chennai (Veta-style 2–4 months, ₹3,500–₹10,000) sell **presence**. Exam shops (EEC-style spoken English around ₹7,500) sell **a visa stack**. Native apps sell **minutes**. We sell **minutes + a course plan**, 2 or 3 live classes a week, not daily, from ₹1,499/month inclusive of taxes, with about 6 learners per batch.",
   },
   {
     t: "p",
-    text: "EngVarta-style sessions from ~₹108 are the cheapest *speaking minute* in India if you already have language. Cambly’s India plans (₹5,999–₹10,999 a month for 15–30 minutes a day, roughly ₹1,300 an hour) are the most expensive speaking minute. British Council (classroom modules ₹8,900–₹9,900 for 22.5 hours; online credit packs from ₹10,350 for 15 hours) sells a CEFR level and a brand: speaking time is 4–6 minutes in a 8–12 group, which is honest, just not cheap.",
+    text: "EngVarta-style sessions from ~₹108 are the lowest price per *speaking minute* in India if you already have language. Cambly’s India plans (₹5,999–₹10,999 a month for 15–30 minutes a day, roughly ₹1,300 an hour) are the most expensive speaking minute. British Council (classroom modules ₹8,900–₹9,900 for 22.5 hours; online credit packs from ₹10,350 for 15 hours) sells a CEFR level and a brand: speaking time is 4–6 minutes in a 8–12 group, which is honest, just expensive per minute.",
   },
 
   { t: "h2", text: "How to audit a live class in 15 minutes" },
@@ -62,18 +62,16 @@ export const body: ArticleBody = [
   { t: "h2", text: "Cost per speaking minute, roughly" },
   {
     t: "p",
-    text: "A ₹999/month batch of around 6, two hours a week, is about 8–10 minutes of you per hour: call it 70 minutes of you a month. That is roughly ₹17 a speaking minute, inclusive of taxes, plus hearing five classmates. A 30-student ₹2,000/month room can be more expensive per minute you actually spoke. 1:1 at ₹108/15 min is ~₹7 a minute and has no 6-month map. Pick the unit you are buying.",
+    text: "A ₹1,499/month batch of around 6, three 60-minute classes a week, is about 8–10 minutes of you per hour: call it 110 minutes of you a month. That is roughly ₹13–₹14 a speaking minute, inclusive of taxes, plus hearing five classmates and a teacher correcting the same mistake every week. A 30-student ₹2,000/month room can be more expensive per minute you actually spoke. 1:1 at ₹108/15 min is ~₹7 a minute and has no course plan. Pick the unit you are buying.",
   },
   { t: "h2", text: "Online vs a city classroom" },
   {
     t: "p",
-    text: "Add commute. [Online vs offline](/online-vs-offline-spoken-english-classes) and the city pages ([Mumbai](/spoken-english-classes-mumbai), [Delhi](/spoken-english-classes-delhi), [Bengaluru](/spoken-english-classes-bengaluru)) do that math in local terms. A 90-minute local each way for 2 minutes on the mic is the expensive class, whatever the brochure says.",
+    text: "Add commute. [Online vs offline](/online-vs-offline-spoken-english-classes) and the city pages ([Mumbai](/spoken-english-classes-mumbai), [Delhi](/spoken-english-classes-delhi-ncr), [Bengaluru](/spoken-english-classes-bengaluru)) do that math in local terms. A 90-minute local each way for 2 minutes on the mic is the expensive class, whatever the brochure says.",
   },
   {
     t: "cta",
-    text: "Get a free consultation. We will walk you through the batch of around 6, the speaking minutes, and whether the room fits you.",
-    course: "/free-consultation",
-    label: "Get Free Consultation",
+    course: "/course-consultation",
   },
 
   { t: "h2", text: "When fewer minutes are still the right buy" },
@@ -81,8 +79,8 @@ export const body: ArticleBody = [
     t: "ul",
     items: [
       "You need a **certificate**: buy the badge, not the mic.",
-      "You already speak and only need **daily reps**. Buy 1:1 sessions.",
-      "Your child is **under 14**: buy a kids platform. Adult minutes are the wrong unit.",
+      "You already speak and only need **reps**, every day, with no plan. Buy 1:1 sessions.",
+      "The learner is **under 18**: buy a kids or teens platform. Our batches are adults only.",
     ],
   },
 ];

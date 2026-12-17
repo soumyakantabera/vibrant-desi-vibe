@@ -31,7 +31,11 @@ import { BOOT_SCRIPT, BOOT_CSS, FONT_CSS } from "@/lib/boot-script";
 import { markAppReady, prefetchWhenIdle } from "@/lib/boot";
 
 /** Pages a reader is most likely to open next, fetched during idle time. */
-const LIKELY_NEXT = ["/english-career", "/course-spoken-english", "/free-consultation"];
+const LIKELY_NEXT = [
+  "/english-career",
+  "/course-communication-fundamentals",
+  "/course-consultation",
+];
 
 function NotFoundComponent() {
   return (

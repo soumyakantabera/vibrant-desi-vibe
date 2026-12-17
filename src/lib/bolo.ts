@@ -1,17 +1,21 @@
 /**
  * Bolo — the Learn With Smile practice app (November 2026).
  *
- * One app holds what used to be three loose parts of the package: daily
- * exercises (the old "learner portal"), the recorded video library and the
+ * One app holds what used to be three loose parts of the package: the
+ * practice sets (the old "learner portal"), the recorded video library and the
  * weekly teacher review. Live classes and the same teacher stay separate.
  *
  * Copy rules, kept here so every page says the same true thing:
- * - Say only what Bolo does today: daily practice with streaks, video lessons,
- *   recordings sent to the teacher and the weekly review. No download counts,
- *   store ratings, AI-tutor claims or video counts.
- * - No store badges. The one public link is the free demo (BOLO.demoUrl,
- *   from 24 November 2026); the full app's login details come on WhatsApp
- *   after admission. Say "try it free", never that the full app is free.
+ * - Bolo is a practice library learners use whenever they want, with a weekly
+ *   teacher review. It is self-paced material, not a class. Never sell it as
+ *   daily practice, a daily class or a streak (December 2026 cleanup); the
+ *   app's own streak counter is not a selling point.
+ * - Say only what Bolo does today: practice sets, video lessons, recordings
+ *   sent to the teacher and the weekly review. No download counts, store
+ *   ratings, AI-tutor claims or video counts.
+ * - No store badges. The one public link is the demo (BOLO.demoUrl, from
+ *   24 November 2026), which needs no payment; the full app's login details
+ *   come on WhatsApp after admission. Never say the full app is free.
  * - Only our teachers hear a learner's recordings.
  * - Website copy around Bolo stays calm. Inside Bolo screens and mascot speech
  *   the voice is casual, short and second person, with a light Hinglish touch.
@@ -23,18 +27,18 @@ export const BOLO = {
   path: "/bolo",
   fullName: "Bolo, the Learn With Smile practice app",
   meaning: "Bolo means “speak!” in Hindi.",
-  tagline: "A little English every day, between your live classes.",
+  tagline: "Practise whenever you want, between your live classes.",
   oneLine:
-    "Bolo is the Learn With Smile practice app: daily grammar, vocabulary, reading and speaking practice with a streak, recorded video lessons, and a weekly review from your teacher. Included in every course fee.",
+    "Bolo is the Learn With Smile practice app: grammar, vocabulary, reading and speaking practice you do whenever you want, recorded video lessons, and a weekly review from your teacher. It is self-paced material, not a class. Included in every course fee.",
   access:
     "Bolo comes with every paid course. Login details come on WhatsApp after admission, and access runs while you are enrolled.",
   synonym: "Bolo is our learner portal app",
   privacy: "Only our teachers hear your recordings.",
-  /** Free public demo of the app. No payment. */
+  /** Public demo of the app. No payment, no login. */
   demoUrl: "https://bolo.learnwithsmile.app/demo",
-  demoCta: "Try Bolo free",
+  demoCta: "Try the Bolo demo",
   demoLine:
-    "Try the Bolo app free, with no payment, at https://bolo.learnwithsmile.app/demo. The full app, with practice set for your course, video lessons and the weekly teacher review, comes with every paid course.",
+    "Try the Bolo demo, with no payment, at https://bolo.learnwithsmile.app/demo. The full app, with practice set for your course, video lessons and the weekly teacher review, comes with every paid course.",
 } as const;
 
 export type BoloTabKey = "practice" | "watch" | "review";
@@ -57,14 +61,14 @@ export const BOLO_TABS: BoloTab[] = [
   {
     key: "practice",
     label: "Practice",
-    title: "Daily practice with a streak",
-    casual: "Aaj ka practice ready hai! 5 questions, then one short recording.",
-    body: "Grammar and vocabulary every day, reading aloud, and whole conversations you record for your teacher. Keep the streak going.",
+    title: "Practice sets, whenever you want",
+    casual: "Practice ready hai! 5 questions, then one short recording.",
+    body: "Grammar and vocabulary sets, reading aloud, and whole conversations you record for your teacher. Do a set when it suits you: on the metro, at lunch, the night before class.",
     points: [
-      "Daily grammar and vocabulary with instant feedback",
+      "Grammar and vocabulary sets with instant feedback",
       "Reading practice: read aloud, then find the grammar in the text",
       "Speaking practice: a whole conversation, recorded for your teacher",
-      "A daily streak, so a little English happens every day",
+      "Self-paced: no timetable to keep up with, and nothing to make up",
     ],
     icon: "pen",
     accent: "teal",
@@ -103,8 +107,8 @@ export const BOLO_TABS: BoloTab[] = [
 
 /** Short lines the mascots say inside Bolo sections. Casual on purpose. */
 export const BOLO_LINES = {
-  hello: "Hi, I'm Bolo! Chalo, a little English today?",
-  streak: "Streak safe! See you tomorrow.",
+  hello: "Hi, I'm Bolo! Chalo, one quick set?",
+  done: "Set done! Your teacher sees it this week.",
   correct: "Sahi jawab! That's the one.",
   wrong: "Almost! Here's the trick —",
   perfect: "5 out of 5: shabaash!",
@@ -119,9 +123,9 @@ export const BOLO_MASCOTS = [
     key: "bolo",
     name: "Bolo",
     bird: "Indian rose-ringed parakeet",
-    role: "Your everyday practice buddy",
-    body: "Bolo turns up for daily practice, video lessons and quiz answers. Cheerful, a bit chatty, and never preachy. The ring round Bolo's neck is a smile.",
-    says: "Aaj ka practice ready hai!",
+    role: "Your practice buddy",
+    body: "Bolo turns up in practice sets, video lessons and quiz answers. Cheerful, a bit chatty, and never preachy. The ring round Bolo's neck is a smile.",
+    says: "Practice ready hai! One quick set?",
   },
   {
     key: "mithu",
@@ -135,8 +139,8 @@ export const BOLO_MASCOTS = [
 
 export const BOLO_STEPS: { title: string; body: string }[] = [
   {
-    title: "Get a free consultation",
-    body: "Message us on WhatsApp. We find your speaking gap and recommend one course.",
+    title: "Book a consultation",
+    body: "A live course consultation: a teacher hears you speak, finds your gap and recommends one course.",
   },
   {
     title: "Join your course",
@@ -144,14 +148,14 @@ export const BOLO_STEPS: { title: string; body: string }[] = [
   },
   {
     title: "Get your Bolo login",
-    body: "Login details come on WhatsApp after admission. Start your streak the same day.",
+    body: "Login details come on WhatsApp after admission. Your first practice set is ready the same day.",
   },
 ];
 
 /** What Bolo focuses on, per course. Live and teacher lines live in package.ts. */
 export const BOLO_FOR_COURSE: Record<FeeSlug, string> = {
-  "spoken-english":
-    "Daily conversations, word and phrase brush-ups, reading aloud and grammar inside simple texts.",
+  "communication-fundamentals":
+    "Sentence patterns and words for each week's speaking job, reading aloud and short recorded answers.",
   "intermediate-english":
     "Grammar you just learnt inside real sentences, connectors and modals, reading for rhythm and recorded 60–90 second turns.",
   "interactive-speaking":
@@ -161,11 +165,11 @@ export const BOLO_FOR_COURSE: Record<FeeSlug, string> = {
 export const BOLO_FAQ: { q: string; a: string }[] = [
   {
     q: "What is Bolo?",
-    a: "Bolo is the Learn With Smile practice app: our learner portal app. It holds your daily practice (grammar, vocabulary, reading and speaking) with a streak, recorded video lessons chosen for your course, and the weekly review your teacher writes on the reading and speaking you send.",
+    a: "Bolo is the Learn With Smile practice app: our learner portal app. It holds practice sets (grammar, vocabulary, reading and speaking) you do whenever you want, recorded video lessons chosen for your course, and the weekly review your teacher writes on the reading and speaking you send. It is self-paced material, not a class: the live classes are where you speak with your teacher.",
   },
   {
-    q: "Can I try Bolo for free?",
-    a: "Yes. Try the Bolo demo free, with no payment, at https://bolo.learnwithsmile.app/demo. It shows how daily practice in Bolo works. The full app, with practice set for your course, video lessons and the weekly review from your teacher, comes with every paid course.",
+    q: "Can I try Bolo before I join?",
+    a: "Yes. The Bolo demo needs no payment: https://bolo.learnwithsmile.app/demo. It shows how a practice set in Bolo works. The full app, with practice set for your course, video lessons and the weekly review from your teacher, comes with every paid course.",
   },
   {
     q: "Does Bolo cost extra?",
@@ -173,23 +177,23 @@ export const BOLO_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I get Bolo?",
-    a: "Get a free consultation on WhatsApp, join a course, and your Bolo login details come on WhatsApp after admission.",
+    a: "Book a consultation, join a course, and your Bolo login details come on WhatsApp after admission.",
   },
   {
     q: "Can I use Bolo without live classes?",
-    a: "You can try the free demo on its own at https://bolo.learnwithsmile.app/demo. The full Bolo app is the practice between your live classes: it is part of a course, not a separate product.",
+    a: "You can try the demo on its own at https://bolo.learnwithsmile.app/demo. The full Bolo app is the practice between your live classes: it is part of a course, not a separate product.",
   },
   {
     q: "Who hears my recordings?",
     a: "Only our teachers. Your teacher listens to the reading and speaking you send in Bolo and reviews it every week.",
   },
   {
-    q: "Does Bolo have streaks?",
-    a: "Yes. Bolo keeps a daily practice streak, so a little English happens every day, not just on class days.",
+    q: "Do I have to practise in Bolo every day?",
+    a: "No. Bolo is a practice library: use it whenever you want, as often as suits your week. Your teacher reviews what you send once a week, and the live classes are where the speaking happens.",
   },
   {
     q: "What happens to Bolo after my course ends?",
-    a: "Access runs while you are enrolled. Learners who enrol by 30 November 2026 get one extra month of Bolo free after their course.",
+    a: "Access runs while you are enrolled. Learners who enrolled by 30 November 2026 keep Bolo for one extra month after their course, at no charge, as promised then.",
   },
   {
     q: "Which phone do I need?",

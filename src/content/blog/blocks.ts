@@ -5,8 +5,8 @@
  * ---------------------------------------------------
  * `scripts/prerender.mjs` already writes a `.md` twin of every page by running
  * the rendered HTML through `htmlToMarkdown` — that is the site's existing
- * convention and it is what keeps `/course-spoken-english.md` exactly equal to
- * `/course-spoken-english`. Authoring articles as separate Markdown files would create a
+ * convention and it is what keeps `/course-communication-fundamentals.md` exactly equal to
+ * `/course-communication-fundamentals`. Authoring articles as separate Markdown files would create a
  * second source for the same words: the HTML page and the `.md` twin could then
  * disagree, which is precisely the drift the AI-readable layer exists to
  * prevent. One source, rendered to HTML, converted to Markdown at build time.
@@ -29,8 +29,11 @@ export type Block =
   | { t: "quote"; text: string }
   /** A worked example — monospaced, quoted verbatim, not prose. */
   | { t: "example"; label?: string; lines: string[] }
-  /** The contextual course CTA. `course` is a site-relative course path. */
-  | { t: "cta"; text: string; course: string; label: string };
+  /**
+   * The article's course, for the end box (src/lib/article-end.ts writes its
+   * two sentences from the fees file). `course` is a site-relative path.
+   */
+  | { t: "cta"; course: string };
 
 export type ArticleBody = Block[];
 
@@ -78,7 +81,6 @@ export function countWords(body: ArticleBody): number {
         strings.push(...b.lines);
         break;
       case "cta":
-        strings.push(b.text, b.label);
         break;
     }
   }

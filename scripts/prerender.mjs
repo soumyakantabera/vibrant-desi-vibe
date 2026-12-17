@@ -50,7 +50,7 @@ const {
   REDIRECTS,
   MOVED_MARKDOWN,
   pageLabel,
-  COUNTRY_CODES,
+  OLD_COUNTRY_CODES,
 } = mod;
 
 const today = new Date().toISOString().slice(0, 10);
@@ -345,74 +345,30 @@ for (const [from, to] of [["founder", "educator"]]) {
   console.log(`  aliased   /${from} → /${to}`);
 }
 
-// Country links (/gb, /us, /eu, /in …) for sharing on WhatsApp and the like.
-// The prefix stays in the address bar and the app runs under it
-// (src/lib/boot-script.ts, src/router.tsx), so any URL on the site can be
-// copied and sent as it is.
-//
-// Each file is the page's own head (title, description, link-preview tags,
-// canonical to the plain India URL; no JSON-LD) on the empty SPA shell, so the
-// link answers 200 with the right preview and the app renders the page. Not
-// in ALL_PATHS, the sitemap or IndexNow: search engines and AI tools only ever
-// see the India pages, and a crawler that opens one is sent to the plain URL.
-//
-//   /<cc>           every country code, home page
-//   /<cc>/ and /<cc>/<page>   every page, for the markets in COUNTRY_PAGE_MARKETS
-//
-// Any other /<cc>/<page> falls through to 404.html (the same SPA shell), which
-// still renders the page under the prefix.
-const COUNTRY_PAGE_MARKETS = [
-  "in",
-  "gb",
-  "us",
-  "eu",
-  "ae",
-  "sa",
-  "qa",
-  "kw",
-  "bh",
-  "om",
-  "ca",
-  "au",
-  "nz",
-  "sg",
-];
+// Old country links (/gb, /us, /eu, /in …). Until December 2026 they showed
+// fees for learners outside India. Courses are India only now: each /<cc> is
+// a redirect to the home page, and /<cc>/<page> falls through to 404.html,
+// whose boot script drops the prefix (src/lib/boot-script.ts). Not in
+// ALL_PATHS, the sitemap or IndexNow.
 {
-  const shellBody = template.slice(template.indexOf("</head>"));
-  const countryShell = (pagePath) => {
-    const html = fs.readFileSync(path.join(DIST, pagePath), "utf8");
-    const head = html
-      .slice(0, html.indexOf("</head>"))
-      .replace(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/g, "");
-    if (!/rel="canonical"/.test(head)) {
-      throw new Error(`prerender: ${pagePath} has no canonical to copy into its country links`);
-    }
-    return head + shellBody;
-  };
-  const home = countryShell("index.html");
   let homes = 0;
-  for (const code of COUNTRY_CODES) {
+  for (const code of OLD_COUNTRY_CODES) {
     const slug = code.toLowerCase();
     if (fs.existsSync(path.join(DIST, `${slug}.html`)) || fs.existsSync(path.join(DIST, slug))) {
-      throw new Error(`prerender: country link /${slug} collides with a file in dist/`);
+      throw new Error(`prerender: old country link /${slug} collides with a file in dist/`);
     }
-    writeFile(`${slug}.html`, home);
+    writeFile(
+      `${slug}.html`,
+      `<!doctype html>\n<html lang="en-IN"><head><meta charset="utf-8"><title>Moved</title>` +
+        `<link rel="canonical" href="https://www.learnwithsmile.app/">` +
+        `<meta name="robots" content="noindex, follow">` +
+        `<meta http-equiv="refresh" content="0; url=/">` +
+        `<script>location.replace("/"+location.search+location.hash)</script>` +
+        `</head><body><p>Learn With Smile: <a href="/">https://www.learnwithsmile.app/</a></p></body></html>\n`,
+    );
     homes++;
   }
-  let pages = 0;
-  for (const cc of COUNTRY_PAGE_MARKETS) {
-    // The site's home link under a prefix is /gb/ (a directory index).
-    writeFile(`${cc}/index.html`, home);
-    for (const pathname of ALL_PATHS) {
-      if (pathname === "/") continue;
-      writeFile(`${cc}${pathname}.html`, countryShell(`${pathname.slice(1)}.html`));
-      pages++;
-    }
-  }
-  console.log(
-    `  country   ${homes} country home links, ${pages} country page links ` +
-      `(${COUNTRY_PAGE_MARKETS.length} markets)`,
-  );
+  console.log(`  country   ${homes} old country links → /`);
 }
 
 // Moved and retired URLs (src/lib/redirects.ts). Pages has no 301, so each old
@@ -433,27 +389,35 @@ fs.writeFileSync(
   MOVED_MARKDOWN.map((from) => `dist${markdownPathFor(from)}`).join("\n") + "\n",
 );
 for (const [from, to] of Object.entries(REDIRECTS)) {
-  if (!ALL_PATHS.includes(to)) {
+  // A target may carry ?via= and a #section; the page is the part before them.
+  const toPath = to.replace(/[?#].*$/, "");
+  if (!ALL_PATHS.includes(toPath)) {
     throw new Error(`prerender: redirect ${from} → ${to} points at a page that is not built`);
   }
   if (ALL_PATHS.includes(from)) {
     throw new Error(`prerender: ${from} is both a live page and a redirect`);
   }
-  const target = `${SITE}${to}`;
+  const target = `${SITE}${toPath}`;
+  const href = to.replace(/&/g, "&amp;");
+  // Keep the visitor's own query (utm tags) and hash, on top of the target's.
+  const merge =
+    `var u=new URL(${JSON.stringify(to)},location.href);` +
+    `new URLSearchParams(location.search).forEach(function(v,k){u.searchParams.set(k,v)});` +
+    `if(location.hash)u.hash=location.hash;location.replace(u.href)`;
   const stub =
     `<!doctype html>\n<html lang="en-IN"><head><meta charset="utf-8">` +
     `<title>Moved</title>` +
     `<link rel="canonical" href="${target}">` +
-    `<meta http-equiv="refresh" content="0; url=${to}">` +
-    `<script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script>` +
-    `</head><body><p>This page has moved to <a href="${to}">${target}</a>.</p></body></html>\n`;
+    `<meta http-equiv="refresh" content="0; url=${href}">` +
+    `<script>${merge}</script>` +
+    `</head><body><p>This page has moved to <a href="${href}">${target}</a>.</p></body></html>\n`;
   const slug = from.replace(/^\//, "");
   writeFile(`${slug}.html`, stub);
   writeFile(`${slug}/index.html`, stub);
   // A Markdown mirror cannot redirect. Serve the new page's text at the old
   // .md path so assistants and GPT Actions built on the old URL keep working.
   const oldMd = path.join(DIST, markdownPathFor(from).replace(/^\//, ""));
-  const newMd = path.join(DIST, markdownPathFor(to).replace(/^\//, ""));
+  const newMd = path.join(DIST, markdownPathFor(toPath).replace(/^\//, ""));
   if (MOVED_MARKDOWN.includes(from)) fs.copyFileSync(newMd, oldMd);
   console.log(`  redirect  ${from} → ${to}`);
 }
@@ -588,12 +552,12 @@ writeFile(".well-known/ai-plugin.json", buildAiPlugin());
 writeFile(".well-known/chatgpt-actions.md", buildGptInstructions());
 
 /* ---------------------------------------------------------------- fee lock */
-// Both price lists must be present and labeled. Page titles stay on the
-// India rupee price. The script bundle is not a price list. Another
-// company's "$10/hour" comparison is not our fee.
+// One price list: India, in rupees. No foreign price may come back in a page,
+// a title, a script or a machine file. Another company's "$10/hour"
+// comparison is not our fee.
 const COMPETITOR_HOURLY = /~?\$10\/hour/g;
-const scriptLeak = /\$49|\$79|\$99|\$10(?!\/hour)(?!=)|\bUSD\b/;
-const titleLeak = /<title>[^<]*(\$49|\$79|\$99|\bUSD\b)/i;
+const scriptLeak = /\$49|\$79|\$89|\$99|\$10(?!\/hour)(?!=)|\bUSD\b/;
+const titleLeak = /<title>[^<]*(\$49|\$79|\$89|\$99|\bUSD\b)/i;
 const scriptFiles = [];
 const htmlFiles = [];
 function walkFeeFiles(dir) {
@@ -617,7 +581,7 @@ for (const file of htmlFiles) {
   const text = fs.readFileSync(file, "utf8");
   if (titleLeak.test(text)) leaks.push(`${path.relative(DIST, file)} title`);
 }
-const bothLists = [
+const rupeeLists = [
   "llms.txt",
   "llms-full.txt",
   "llms.json",
@@ -626,16 +590,15 @@ const bothLists = [
   "ai-plugin.json",
   "robots.txt",
   "index.html",
-  "course-spoken-english.html",
+  "course-communication-fundamentals.html",
 ];
-for (const rel of bothLists) {
-  const text = fs.readFileSync(path.join(DIST, rel), "utf8");
-  if (!text.includes("₹999") || !text.includes("$49") || !/outside India/i.test(text)) {
-    leaks.push(`${rel} missing a labeled price list`);
-  }
+for (const rel of rupeeLists) {
+  const text = fs.readFileSync(path.join(DIST, rel), "utf8").replace(COMPETITOR_HOURLY, "");
+  if (!text.includes("₹1,499")) leaks.push(`${rel} missing the ₹1,499 starting fee`);
+  if (/\$49|\$79|\$89|\$99|\bUSD\b/.test(text)) leaks.push(`${rel} has a foreign price`);
 }
 if (leaks.length) {
-  throw new Error(`prerender: fee lists failed the check:\n${leaks.join("\n")}`);
+  throw new Error(`prerender: fee list failed the check:\n${leaks.join("\n")}`);
 }
 
 /* -------------------------------------------------------------------- log */

@@ -1,39 +1,60 @@
 /**
- * What the free consultation actually is — one source, used by the booking
- * page, FAQs, JSON-LD, llms.txt / llms.json, and the OpenAPI for ChatGPT Actions.
+ * The live course consultation (December 2026): one source for the booking
+ * page, FAQs, JSON-LD, llms.txt / llms.json and the OpenAPI for ChatGPT Actions.
  *
- * Visible copy never calls this a class. People who search "free demo class"
- * land here, and the page tells them the truth — advice, not a class. The real
- * class is the paid ₹199 Demo Class at /course-demo-session (src/lib/demo-session.ts).
+ * A live group session with an English teacher, held
+ * most days, for people who have taken the 1-minute self-check. Each person
+ * speaks for about a minute; the teacher tells them their level, explains how the
+ * courses work and answers questions. The same day, each person gets their
+ * course, batch and fee on WhatsApp. Learners who cannot attend live send a
+ * 2-minute voice note instead and get a teacher's written review within 24 hours.
+ *
+ * Wording rules: "Book a consultation" on buttons; "Free" only in the small
+ * subtitle under the button and in the FAQ answer to "Is it free?". Never
+ * "free consultation", "free class" or "free trial". The time is not printed
+ * on the site; it is sent on WhatsApp.
+ *
+ * The page lives at /course-consultation (moved from /free-consultation in
+ * December 2026) with the self-check embedded. Every Book a consultation
+ * button on the site opens it at the self-check.
  */
 import type { IconName } from "@/components/Icon";
-import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { LINEUP } from "@/lib/fees";
+import { CONSULT_SUBTITLE, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
-export const CONSULTATION_PATH = "/free-consultation";
+export const CONSULTATION_PATH = "/course-consultation";
+
+const F = LINEUP["communication-fundamentals"];
+const M = LINEUP["intermediate-english"];
+const S = LINEUP["interactive-speaking"];
+const G = LINEUP["gdpi-preparation"];
 
 export const CONSULTATION = {
-  cta: "Get Free Consultation",
+  cta: "Book a consultation",
+  subtitle: CONSULT_SUBTITLE,
   free: true,
   paymentToBook: false,
   isAClass: false,
   isADemoClass: false,
   channel: "WhatsApp",
-  hours: "10am–midnight IST every day",
+  hours: "10am–midnight IST",
   phoneDisplay: WHATSAPP_DISPLAY,
-  headline: "Free group consultation. Your plan in writing.",
-  /** Magnet under every consultation button. */
-  hook: "Free group consultation. We send the booking link on WhatsApp; booking is free.",
+  ledBy: "an English teacher",
+  schedule: "most days",
+  headline: "Talk to an English teacher before you join.",
+  /** Line under every consultation button. */
+  hook: "Live course consultation with an English teacher, most days.",
   punch:
-    "A free group slot with our team. Tell us your goal, and we name what is holding you back and send the right course and fee in writing. It is advice, not a class, and you decide after.",
-  pills: ["100% free", "Small batch", "Spoken English", "Fee in writing"],
+    "Speak for about a minute and hear your level from a teacher. See how a class works, get the course and batch that fit, and ask about fees and timing. The same day, your course, batch and fee come to you on WhatsApp.",
+  pills: ["Live with a teacher", "Small group", "Hear your level", "Course and fee in writing"],
   /** One line for heroes, JSON-LD and assistants. */
-  what: "A free group consultation slot for spoken English, booked through a link we send on WhatsApp. We hear each person's goal, name the bottleneck and put the course and fee in writing, then you decide. It is advice, not a class; to sit in a real class, book the ₹199 Demo Class.",
+  what: "A live course consultation with an English teacher, held most days in a small group. Each person speaks for about a minute and hears their level; the same day, their course, batch and fee come in writing on WhatsApp. There is no charge. It comes after the 1-minute self-check; it is not a class.",
   /** Bing Copilot / GEO grounding on every page (`data-snippet`). */
   copilotSnippet:
-    "Get a free group spoken English consultation: book through the link we send on WhatsApp +91 96744 79949. Advice, not a class. To see a real class, book the ₹199 Demo Class.",
+    "Learn With Smile: take the 1-minute spoken English self-check, then join a live course consultation with an English teacher, or send a 2-minute voice note on WhatsApp +91 96744 79949 for a teacher's review within 24 hours.",
 } as const;
 
-/** Same three cards on /free-consultation and the sitewide yellow band. White type, brand colours. */
+/** Same three cards on the consultation page and the sitewide band. White type, brand colours. */
 export const PROOF_CARD_CLASS = {
   coral: "consult-card bg-tile-blue text-white",
   indigo: "consult-card bg-tile-violet text-white",
@@ -48,24 +69,24 @@ export const CONSULTATION_PROOF: {
   tone: "coral" | "indigo" | "sun";
 }[] = [
   {
-    icon: "compass",
-    kicker: "See",
-    title: "The bottleneck",
-    body: "Named in one sentence. Spoken, freeze, workplace, interview, or career.",
+    icon: "mic",
+    kicker: "Speak",
+    title: "Hear your level",
+    body: "You speak for about a minute. A teacher tells you your level in plain words.",
     tone: "coral",
   },
   {
     icon: "book",
     kicker: "Get",
     title: "One course, in writing",
-    body: "Fee, duration, batch size, IST slot. Or an honest “this is not us”.",
+    body: "Course, batch and fee on WhatsApp the same day. Or an honest “not yet”.",
     tone: "indigo",
   },
   {
     icon: "shield",
     kicker: "Then",
     title: "You decide",
-    body: "Enrol, or walk. Still free. We do not take money until you have seen the room.",
+    body: "No payment to attend. You pay only if you join, one month at a time.",
     tone: "sun",
   },
 ];
@@ -77,51 +98,51 @@ export const CONSULTATION_WALK_AWAY: {
   body: string;
 }[] = [
   {
-    icon: "compass",
+    icon: "mic",
     color: "brand",
-    title: "Your bottleneck, named",
-    body: "Cannot form a sentence, freeze on words you already have, business English, interview English, or a career choice. We say which one is actually in the way: in one sentence.",
+    title: "Your level, from a teacher",
+    body: "You speak for about a minute about your studies or work. The teacher tells you where you are and what is holding you back.",
   },
   {
     icon: "check",
     color: "sunshine",
-    title: "One course, not three",
-    body: "Basic Spoken, Intermediate, Interactive or GDPI & Interview Preparation: with fee, duration, batch size and IST slots in writing on WhatsApp. Or we tell you the right buy is not us.",
+    title: "One course, not four",
+    body: `${F.name}, ${M.name}, ${S.name} or ${G.name}: one of them, with the batch, slot and fee in writing on WhatsApp the same day. Or an honest “not yet” and why.`,
   },
   {
     icon: "book",
     color: "indigo",
-    title: "Every query, answered",
-    body: "Fees, GST, recordings, refunds, Hindi or Bengali support, certificate, IELTS, kids, timings. If we cannot answer it in the session, we say so and follow up in writing.",
+    title: "How a class works",
+    body: "What happens in a live class, how often you speak, how topics come back every few weeks, and what Bolo practice and the weekly teacher review add.",
   },
   {
     icon: "shield",
     color: "coral",
-    title: "Permission to walk away",
-    body: "100% free. Small batch. Personalised advice. No payment to book. No obligation to enrol. If a podcast and a speaking partner are enough, we will say that.",
+    title: "Your questions answered",
+    body: "Fees, timing, missed classes and refunds. If a question needs a timetable we do not have in front of us, we send it on WhatsApp after.",
   },
 ];
 
 export const CONSULTATION_STEPS: { icon: IconName; title: string; body: string }[] = [
   {
-    icon: "whatsapp",
-    title: "Message WhatsApp",
-    body: "Tap Get Free Consultation. WhatsApp opens with a message ready to send. 100% free, no payment to book.",
+    icon: "clipboard",
+    title: "Take the 1-minute self-check",
+    body: "Seven quick questions about your speaking, your goal, your deadline and whether you can attend fixed classes.",
   },
   {
-    icon: "clock",
-    title: "We reply 10am–midnight IST every day",
-    body: "We send a booking link: pick a free group consultation slot that suits you. Phone is a fallback only if you ask.",
+    icon: "whatsapp",
+    title: "Send your answers on WhatsApp",
+    body: "WhatsApp opens with your score and answers written in. We reply 10am–midnight IST with the next session's time and link.",
   },
   {
     icon: "mic",
-    title: "Personalised advice for your problem",
-    body: "Shop, freeze, standup, client call, HR screen: whatever you actually need English for. In the group slot we ask each person, one by one. Not a packed pitch.",
+    title: "Join the live consultation",
+    body: "Live with an English teacher, in a small group. Each person speaks for about a minute and hears their level.",
   },
   {
     icon: "compass",
-    title: "We name the bottleneck and the room",
-    body: "One recommendation. Fee, duration and timing in writing. You decide: no payment until you enrol, and then one month at a time.",
+    title: "Get your course in writing",
+    body: "The same day: your course, batch and fee on WhatsApp. Can't attend live? Send a 2-minute voice note and a teacher reviews it within 24 hours.",
   },
 ];
 
@@ -134,70 +155,55 @@ export const CONSULTATION_BOTTLENECKS: {
 }[] = [
   {
     icon: "mic",
-    ifThis: "Cannot finish a sentence in a shop or on a phone call",
-    weName: "Spoken English is the gap",
-    weRecommend: "Spoken English: 6 months, ₹999/mo, ≈6 learners",
-    href: "/course-spoken-english",
+    ifThis: "You know some English, or learnt it and lost it, and freeze when you speak",
+    weName: "Speaking in full sentences is the gap",
+    weRecommend: `${F.name}: ${F.monthly}, 3 live classes a week`,
+    href: F.path,
   },
   {
     icon: "trend",
-    ifThis: "Basic sentences work. Tenses slip, fillers pile up, ideas do not connect.",
-    weName: "Accuracy and flow are the gap",
-    weRecommend: "Intermediate Spoken English: 4 months, ₹1,999/mo, 30 min grammar + 1 hr talk",
-    href: "/course-intermediate-english",
+    ifThis: "You talk about familiar topics, but tenses slip and long answers lose their shape",
+    weName: "Accuracy and range are the gap",
+    weRecommend: `${M.name}: ${M.monthly}, 2 live classes a week`,
+    href: M.path,
   },
   {
     icon: "record_voice_over",
-    ifThis: "You know the words. You freeze when you speak.",
-    weName: "Freeze is the gap, not grammar",
-    weRecommend: "Interactive Speaking: 3 months, ₹1,599/mo",
-    href: "/course-interactive-speaking",
-  },
-  {
-    icon: "headset",
-    ifThis: "Chat is fine. Meetings, calls or emails are not.",
-    weName: "Workplace speaking is the gap",
-    weRecommend: "Interactive Speaking: 3 months, ₹1,599/mo",
-    href: "/course-interactive-speaking",
+    ifThis: "Your grammar is fine. You freeze in meetings, calls or group discussions.",
+    weName: "Speaking under pressure is the gap",
+    weRecommend: `${S.name}: ${S.monthly}, 2 live classes a week`,
+    href: S.path,
   },
   {
     icon: "clipboard",
-    ifThis: "Interviews fail on the 60-second intro, not the CV",
-    weName: "Interview English is the gap",
-    weRecommend: "GDPI & Interview Preparation: 1 month, ₹4,999, recorded mocks",
-    href: "/course-gdpi-preparation",
+    ifThis: "You have an interview or admission round in the next few weeks",
+    weName: "Panel performance is the gap",
+    weRecommend: `${G.name}: ${G.display}, 13 classes in 4 weeks`,
+    href: G.path,
   },
   {
     icon: "school",
     ifThis: "A visa, university or HR form asks for a band",
-    weName: "That is an exam paper, not our room",
-    weRecommend: "Sit IELTS with IDP, the IELTS provider in India. We do not sell it.",
-    href: "/ielts-coaching-fees-india",
+    weName: "That is an exam paper, not our course",
+    weRecommend: "Sit IELTS with the test provider. We do not teach it.",
+    href: "/blog/spoken-english-or-ielts",
   },
 ];
 
 export const CONSULTATION_QUERIES: { icon: IconName; text: string }[] = [
   {
     icon: "compass",
-    text: "Which course do I actually need: Basic Spoken, Intermediate, Interactive, GDPI & Interview Preparation, or counselling?",
+    text: `Which course fits me: ${F.name}, ${M.name}, ${S.name} or ${G.name}?`,
   },
   { icon: "rupee", text: "What is the fee, and is GST included?" },
   {
     icon: "users",
-    text: "How many learners are in the room, and how many minutes will I speak?",
+    text: "How many learners are in a batch, and how often will I speak in a class?",
   },
-  { icon: "clock", text: "What IST batch can I join around a job or a home day?" },
+  { icon: "clock", text: "Which evening batch fits around my job or college?" },
   {
     icon: "languages",
-    text: "Can the teacher explain in Hindi or Bengali when a concept stalls?",
-  },
-  {
-    icon: "trophy",
-    text: "Do you issue a certificate? Do I need IELTS for a job in India?",
-  },
-  {
-    icon: "shield",
-    text: "Is this for children? (Adult rooms are 15+. We will say no if it is a child.)",
+    text: `Can the teacher explain in Hindi or Bengali when I'm stuck? (In ${F.name}, yes; classes are in English.)`,
   },
   {
     icon: "clipboard",
@@ -208,25 +214,25 @@ export const CONSULTATION_QUERIES: { icon: IconName; text: string }[] = [
 export const CONSULTATION_NOT_THIS: { icon: IconName; text: string }[] = [
   {
     icon: "play",
-    text: "Not a sample of the paid hour. You will not get 8–10 minutes on a mic. That is the paid room.",
+    text: "Not a class. The speaking practice happens in your course batch.",
   },
   {
     icon: "x-circle",
-    text: "Not a placement test with a score. The diagnosis is a sentence: which bottleneck, which room.",
+    text: "Not a certificate or exam score. Your level is a teacher's plain-words view.",
   },
   {
     icon: "ban",
-    text: "Not a counsellor pitch that hides the fee. Fee, duration and slot come in writing on WhatsApp.",
+    text: "Not a sales call. The fee and batch come in writing on WhatsApp, and you decide.",
   },
   {
     icon: "trophy",
-    text: "Not a promise of fluency, a job, a band, or a certificate.",
+    text: "Not a promise of fluency in a set number of days, a job or a band.",
   },
 ];
 
 /**
- * The specialty versus what other institutes sell as a "free session".
- * Named, specific, and honest about when they win.
+ * What other providers offer before you pay, and what we do instead. Named by
+ * category, specific, and honest about when they are the better buy.
  */
 export const CONSULTATION_VS_MARKET: {
   icon: IconName;
@@ -236,93 +242,85 @@ export const CONSULTATION_VS_MARKET: {
 }[] = [
   {
     icon: "spark",
-    them: "PlanetSpark-style kids 1:1",
+    them: "Kids' 1:1 speaking programmes",
     theirSession:
-      "A free demo class for a child (typically 4–13). Public speaking packages often ₹13,000–₹65,000 per course.",
+      "A trial class for a child (typically 4–13). Public speaking packages often ₹13,000–₹65,000 per course.",
     weDoInstead:
-      "We do not take children. Adults 15+ get a free consultation (counselling, not a demo class) then a live batch of ≈6 from ₹999/mo.",
+      "We teach adults 18+ only. A teacher hears you in the consultation before you pay for a batch of about 6.",
   },
   {
     icon: "headset",
-    them: "EngVarta-style 1:1 apps",
+    them: "1:1 call apps",
     theirSession:
-      "No counselling. You pick a 15-minute call and talk. Useful after you can already speak.",
+      "No level check. You pick a 15-minute call and talk. Useful once you can already speak.",
     weDoInstead:
-      "We name the bottleneck first. Beginners who cannot form a sentence should not buy 1:1 minutes yet.",
+      "A teacher hears your level first and places you in one course, or says “not yet”.",
   },
   {
     icon: "globe",
-    them: "Cambly / native-speaker apps",
+    them: "Native-speaker tutor apps",
     theirSession:
-      "Any available native-speaker tutor. Accent and idiom. ₹5,999–₹10,999/month for 15–30 min a day. No fixed 6-month plan.",
-    weDoInstead:
-      "A named teacher, a syllabus, ≈6 learners, from ₹999/mo. Native chat is a later buy.",
+      "Any available tutor, ₹5,999–₹10,999/month for 15–30 minutes a day, with plans that auto-renew.",
+    weDoInstead: "A named teacher, a course plan and about 6 learners, paid one month at a time.",
   },
   {
     icon: "school",
-    them: "British Council English Online",
+    them: "Brand-name online English courses",
     theirSession:
-      "A counsellor recommends a CEFR module, ₹8,900–₹10,350 for 15–22.5 hours on its India pricing pages. Buy it for the badge.",
+      "A counsellor recommends a CEFR module, ₹8,900–₹10,350 for 15–22.5 hours on India pricing pages.",
     weDoInstead:
-      "We say if you need that badge. If you need speaking for work in India, the room is cheaper and smaller.",
+      "If you need that badge, we say so. If you need speaking for work in India, we show you the course that fits.",
   },
   {
     icon: "users",
-    them: "Veta-style / city classrooms",
-    theirSession:
-      "Walk-in. Sit in 25–40, or a pitch that still will not print the cap. Commute on top.",
-    weDoInstead:
-      "Cap is about 6, printed. Consultation is a small batch with personalised advice, not a packed room you sample.",
+    them: "City classrooms",
+    theirSession: "Rooms of 25–40 and a commute, often several months paid upfront.",
+    weDoInstead: "About 6 per batch, live online, one month at a time.",
   },
   {
     icon: "trophy",
-    them: "Exam shops (EEC-style visa stack)",
-    theirSession:
-      "The free session sells IELTS/PTE. Spoken is an add-on. Fine if the visa is the goal.",
+    them: "Exam coaching shops",
+    theirSession: "The session sells IELTS or PTE. Fine if a visa is the goal.",
     weDoInstead:
-      "If no form asked for a band, we will tell you IELTS is the wrong buy. We do not sell that paper.",
+      "If no form asked for a band, we tell you IELTS is the wrong buy. We do not teach it.",
   },
 ];
 
 export const CONSULTATION_FAQS: { q: string; a: string }[] = [
   {
-    q: "What do I actually get in the free consultation?",
-    a: "It is 100% free, in a small batch, with personalised advice: we hear each person's requirements one by one. Four things, in writing on WhatsApp: (1) a named diagnosis of your bottleneck (cannot hold a conversation, freeze, business English, interview English, or career choice; (2) one course recommendation with fee, duration, batch size and IST slots, or an honest ‘this is not us’; (3) answers to the questions you brought) fees, GST, recordings, refunds, Hindi/Bengali, certificate, IELTS, kids, timings; (4) no obligation to enrol. It is counselling, not a class.",
+    q: "What happens in the live course consultation?",
+    a: "It is a live session in a small group with an English teacher. Each person speaks for about a minute about their studies or work and hears their level. The teacher explains how the courses work and answers questions. The same day, you get your course, batch and fee in writing on WhatsApp, or an honest “not yet”.",
   },
   {
-    q: "How is your free consultation different from other institutes’ free sessions?",
-    a: "Most free sessions in India are either a counsellor pitch or 20 minutes in a crowded room. Apps like EngVarta skip counselling: you start with a call. Brand-name groups sell a CEFR module. Exam shops focus on IELTS. Learn With Smile is a small-batch consultation with personalised advice: we diagnose the bottleneck, answer every query, and place you in one course, or tell you to stay free. You will not sit a full class for free. Speaking minutes are the paid room, about 6 learners, from ₹999/month inclusive of taxes.",
+    q: "Is the consultation free?",
+    a: "Yes, there is no charge. Take the 1-minute self-check first, then pick a session on WhatsApp. No payment, card or UPI is needed to attend.",
   },
   {
-    q: "How do I get a free consultation at Learn With Smile?",
-    a: `Tap Get Free Consultation: it opens WhatsApp with a message ready to send. Or message ${WHATSAPP_DISPLAY}. 100% free. Small batch. Personalised advice. We reply 10am–midnight IST every day. No payment, card or UPI to book.`,
+    q: "How do I book a consultation?",
+    a: `Take the 1-minute self-check on the website. At the end, tap Book a consultation: WhatsApp opens with your answers written in. Send it to ${WHATSAPP_DISPLAY} and we reply 10am–midnight IST with the next session's time and link.`,
   },
   {
-    q: "Will every question I have be answered in the consultation?",
-    a: "Every question about our courses, fees, batch, timings, syllabus, who the room is for, and whether you belong here. That is the point of the session. If a question needs a timetable we do not have in front of us, we say so and send it on WhatsApp after. We will not invent a batch that does not exist.",
+    q: "What if I can't attend live?",
+    a: "Send a 2-minute voice note on WhatsApp about your studies or work. A teacher listens and replies within 24 hours with your level, two things you do well, the two things holding you back, one exercise and the course that fits. There is no charge for the review.",
   },
   {
     q: "How do you decide which course I should take?",
-    a: "From the problem you describe, not from a brochure. Cannot finish a sentence → Spoken English (6 months, ₹999/month, about 6 learners). Basic sentences work, grammar and flow do not → Intermediate Spoken English (4 months, ₹1,999/month). Know the words and freeze, or chat is fine but meetings and calls are not → Interactive Speaking (3 months, ₹1,599/month). Interviews fail on the 60-second intro → GDPI & Interview Preparation (1 month, ₹4,999). We do not offer career counselling. Visa or university form → sit IELTS with the test board; we do not sell that paper. One room, not three.",
+    a: `From how you speak, not from a brochure. Know some English but need the basics again, or freeze when you speak → ${F.name} (${F.monthly}, 3 live classes a week). Talk about familiar topics with errors → ${M.name} (${M.monthly}, 2 a week). Grammar fine, freeze under pressure → ${S.name} (${S.monthly}, 2 a week). Interview or admission round within weeks → ${G.name} (${G.display}, 13 classes in 4 weeks). If you cannot yet make simple sentences, we say “not yet” and point you to starter guides.`,
   },
   {
-    q: "Do you offer a free demo class?",
-    a: "The free option is this consultation: no payment, booked on WhatsApp. It is advice, not a class. To sit in one real 90-minute live class, book the ₹199 Demo Class (/course-demo-session): adjusted in your fee if you join within 48 hours. In the consultation we name your speaking gap and put the course, fee, timings and batch size in writing before you pay anything. It is advice, not a class. If you then enrol, you pay one month at a time with no auto-debit, and a month cancelled before its first live class is refunded in full.",
-  },
-  {
-    q: "Is the free consultation a full English class?",
-    a: "No. People sometimes expect a full class for free. The consultation is 100% free, in a small batch, with personalised advice: we diagnose the bottleneck, discuss courses and curriculum, and understand each person's requirements one by one. You enrol only if the format fits. Speaking minutes happen in the paid batch.",
+    q: "Is the consultation a class or a demo?",
+    a: "No. It is a conversation about your level and the right course. To sit in one real live class before you join, book the ₹199 Demo Class: it is adjusted in your fee if you join within 48 hours.",
   },
   {
     q: "Will you call me after I send my WhatsApp number?",
-    a: "Not unless you ask. WhatsApp is the default admissions channel because it keeps the diagnosis, course, fee and batch details in one written conversation. Phone is available only as a fallback. The team replies on WhatsApp during 10am–midnight IST every day.",
+    a: "Not unless you ask. WhatsApp keeps your level, course, fee and batch in one written conversation. We reply 10am–midnight IST.",
   },
 ];
 
 export const CONSULTATION_HOWTO = {
-  name: "How to get a free English consultation",
+  name: "How to book a live course consultation",
   description:
-    "Book a free small-batch counselling session. Learn With Smile gives personalised advice: diagnoses your English bottleneck, answers your questions, and recommends one course. It is not a class.",
-  totalTime: "PT20M",
+    "Take the 1-minute spoken English self-check, then join a live course consultation with an English teacher. Hear your level and get your course, batch and fee in writing.",
+  totalTime: "PT30M",
   steps: CONSULTATION_STEPS.map((s) => `${s.title}. ${s.body}`),
 } as const;

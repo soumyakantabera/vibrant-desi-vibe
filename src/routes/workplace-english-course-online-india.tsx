@@ -57,7 +57,7 @@ function Page() {
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="Workplace English — Straight Answers"
-      waMessage="Hi, I want a free consultation for Business English."
+      waMessage="Hi, I want a course consultation for Business English."
       ctaTitle="Bring one real workplace problem"
       ctaBody="Tell us the meeting, call, email or presentation situation that is difficult. We will tell you honestly whether Business English or another course is the better fit."
     />

@@ -2,15 +2,12 @@ import { type CSSProperties, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { ProviderMark, TrademarkNotice } from "@/components/ProviderMark";
-import { FeeText, MarketCopy } from "@/components/FeeText";
 import { CountUp, LineDuo, VizIn } from "@/components/viz/Viz";
 import { SwipeHint } from "@/components/ui-bits";
-import { INTL_FEE } from "@/lib/intl-fees";
 import { COMPARE_REVISED_LABEL } from "@/lib/compare";
 import { RATING } from "@/lib/seo";
 import { TALK_TIME } from "@/lib/package";
 import { BlockMeter, SmileGauge, WeekArc } from "@/components/viz/Signature";
-import { useFxList } from "@/hooks/use-intl-market";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -62,8 +59,8 @@ export function HeroPackageViz() {
   return (
     <div className="mt-4 w-full">
       <WeekArc
-        title="English every day, not just class days"
-        sub="2 live classes · daily Bolo practice · a weekly teacher review"
+        title="English between classes, not just in them"
+        sub="2 or 3 live classes · the Bolo app whenever you want · a weekly teacher review"
         days={[
           { day: "M", color: ex, what: "Bolo: grammar and vocabulary" },
           { day: "T", color: live, what: "Live class" },
@@ -102,7 +99,7 @@ const BRANDS: Brand[] = [
     name: "Learn With Smile",
     short: "LWS",
     tone: "green",
-    fee: "₹999–₹1,999/mo, tax incl.",
+    fee: "₹1,499–₹1,999/mo, tax incl.",
     us: true,
   },
   {
@@ -152,7 +149,7 @@ const FEATURES: { label: string; marks: [M, M, M, M, M, M] }[] = [
   { label: "Live human teacher", marks: ["y", "y", "y", "y", "y", "n"] },
   { label: "Small live batch: you speak with peers", marks: ["y", "n", "n", "n", "p", "n"] },
   { label: "Fixed course map (syllabus)", marks: ["y", "n", "n", "p", "y", "p"] },
-  { label: "Daily practice app included", marks: ["y", "n", "n", "n", "p", "y"] },
+  { label: "Practice app included", marks: ["y", "n", "n", "n", "p", "y"] },
   { label: "Teacher reviews your practice every week", marks: ["y", "p", "n", "p", "p", "n"] },
   { label: "Recorded video lessons included", marks: ["y", "n", "n", "n", "p", "p"] },
   { label: "Same teacher from start to finish", marks: ["y", "p", "p", "y", "p", "n"] },
@@ -165,7 +162,7 @@ const SCORE = BRANDS.map((_, bi) =>
 
 /** Typical monthly spend, ₹ (assumptions are printed under the chart). */
 const SPEND: [number, number][] = [
-  [999, 2499],
+  [1499, 1999],
   [2700, 2700],
   [8000, 15000],
   [2000, 32000],
@@ -248,7 +245,7 @@ function PositionChart() {
           fill="var(--tile-green)"
           data-chart-label
         >
-          THE GAP · complete + affordable
+          THE GAP · complete, ₹1,499–₹1,999
         </text>
         {[0, 2, 4, 6, 8].map((s) => (
           <g key={s}>
@@ -387,7 +384,7 @@ function GapVenn() {
         viewBox="0 0 420 420"
         className="h-auto w-full"
         role="img"
-        aria-label="Three circles: a live teacher, daily practice, and under ₹3,000 a month. Only Learn With Smile sits where all three overlap."
+        aria-label="Three circles: a live teacher, practice between classes, and under ₹3,000 a month. Only Learn With Smile sits where all three overlap."
       >
         {circles.map((k) => (
           <circle
@@ -423,7 +420,7 @@ function GapVenn() {
           fontWeight="800"
           fill="var(--tile-blue)"
         >
-          Daily practice
+          Practice
         </text>
         <text
           x="210"
@@ -468,7 +465,7 @@ const GAP_TILES: { tone: Deep; icon: IconName; who: string; gets: string; misses
     tone: "slate",
     icon: "computer",
     who: "AI apps",
-    gets: "Cheap daily practice",
+    gets: "Practice at any hour",
     misses: "No people, no pressure, no teacher review",
   },
   {
@@ -490,12 +487,11 @@ const GAP_TILES: { tone: Deep; icon: IconName; who: string; gets: string; misses
     icon: "trophy",
     who: "Learn With Smile",
     gets: "All of it, in one fee",
-    misses: "Live batch of ~6 + the Bolo app: daily practice, weekly review, videos",
+    misses: "Live batch of ~6 + the Bolo app whenever you want, weekly review, videos",
   },
 ];
 
 export function MarketGap() {
-  useFxList();
   return (
     <section className="section bg-white" id="market">
       <div className="container-x">
@@ -654,14 +650,7 @@ export function MarketGap() {
                     key={b.name}
                     className={`p-4 text-sm font-bold ${b.us ? "bg-tile-green text-white" : "text-ink/80"}`}
                   >
-                    {b.us ? (
-                      <MarketCopy
-                        inr={<FeeText text={b.fee} />}
-                        usd={`From ${INTL_FEE["spoken-english"].display}`}
-                      />
-                    ) : (
-                      <MarketCopy inr={b.fee} usd="Varies" />
-                    )}
+                    {b.fee}
                   </td>
                 ))}
               </tr>
@@ -713,7 +702,7 @@ export function MarketGap() {
           <div className="rounded-3xl border border-border bg-paper p-6 md:p-7">
             <h3 className="text-xl font-extrabold">Hours you actually speak, over 6 months</h3>
             <p className="mb-4 mt-1 text-ink/70">
-              Up to 2 classes a week. Daily Bolo practice comes on top of this.
+              2 or 3 classes a week. The Bolo app comes on top of this, whenever you want.
             </p>
             <LineDuo
               title="Cumulative speaking hours over six months: about 7.5 in a batch of about 6, about 1.25 in a 30-learner room."
@@ -737,7 +726,7 @@ export function MarketGap() {
 const PROOF: { tone: Deep; icon: IconName; value: number; suffix: string; label: string }[] = [
   { tone: "blue", icon: "users", value: 500, suffix: "+", label: "learners taught live" },
   { tone: "violet", icon: "calendar", value: 7, suffix: " yrs", label: "of live teaching" },
-  { tone: "teal", icon: "globe", value: 11, suffix: "", label: "Indian states, plus worldwide" },
+  { tone: "teal", icon: "globe", value: 11, suffix: "", label: "Indian states" },
   { tone: "red", icon: "speak", value: 6, suffix: "", label: "learners in a batch, approx." },
 ];
 
@@ -810,7 +799,7 @@ export function GoogleProof() {
                   {p.value === 6 ? "~" : ""}
                   <CountUp value={p.value} suffix={p.suffix} />
                 </span>
-                <span className="mt-2 block text-base font-semibold text-white/90">{p.label}</span>
+                <span className="mt-2 block text-base font-semibold text-white">{p.label}</span>
               </p>
             </div>
           ))}

@@ -273,16 +273,13 @@ for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ChatGPT-User", "
 
 # SEM readiness: head terms → landing page
 SEM = {
-    "spoken english course online": "/course-spoken-english",
-    "spoken english in hindi": "/course-spoken-english-hindi",
-    "spoken english in bengali": "/course-spoken-english-bengali",
-    "intermediate spoken english": "/course-intermediate-english",
+    "communication fundamentals": "/course-communication-fundamentals",
+    "intermediate english communication": "/course-intermediate-english",
     "interactive speaking": "/course-interactive-speaking",
     "business english": "/course-business-english",
     "interview preparation": "/course-gdpi-preparation",
     "english class fees": "/english-class-fees-india",
-    "free consultation": "/free-consultation",
-    "free consultation demo class": "/free-consultation",
+    "course consultation": "/course-consultation",
 }
 for term, p in SEM.items():
     f = page_file(p)

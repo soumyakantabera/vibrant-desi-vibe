@@ -14,7 +14,10 @@ export const body: ArticleBody = [
       ["WhatsApp (preferred)", "+91 96744 79949, 10am to midnight IST, every day"],
       ["Phone", "+91 96744 79949, if WhatsApp is not possible"],
       ["Email", "info@learnwithsmile.app"],
-      ["Registered office", "75/2/4, Raja Ram Mohan Roy Road, Kolkata, West Bengal 700008, India"],
+      [
+        "Registered office",
+        "75/2/4, Raja Ram Mohan Roy Road, Kolkata, West Bengal 700008, India ([Kolkata page](/spoken-english-classes-kolkata))",
+      ],
       ["Legal name and GSTIN", "LEARN WITH SMILE SOLE PROPRIETORSHIP · 19CFGPD7931C1ZL"],
     ],
   },
@@ -33,13 +36,13 @@ export const body: ArticleBody = [
     items: [
       "Your goal: a job interview, meetings and client calls, daily conversation, or something else.",
       "Your level: one line on what you can and cannot say in English today, or your [level-test](/english-speaking-level-test) score.",
-      "Your best time: afternoon, evening or night IST. Classes run twice a week in a fixed slot.",
+      "Your best time: afternoon, evening or night IST. Classes run 2 or 3 times a week in a fixed slot.",
       "Whether you want explanations in English only, or in Hindi or Bengali.",
     ],
   },
   {
     t: "p",
-    text: "Fees are on the [fees page](/english-class-fees-india): from ₹999/month inclusive of taxes, billed one month at a time.",
+    text: "Fees are on the [fees page](/english-class-fees-india): from ₹1,499/month inclusive of taxes, billed one month at a time.",
   },
 
   { t: "h2", text: "Complaints and policies" },

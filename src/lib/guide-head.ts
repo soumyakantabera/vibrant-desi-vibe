@@ -22,7 +22,7 @@ export function cityHead(slug: string) {
       "@type": "Service",
       "@id": `${abs(city.path)}#service`,
       serviceType: "Spoken English Classes",
-      name: `Live Spoken English for ${city.name} — About 6 learners, ₹999/mo, inclusive of taxes`,
+      name: `Live online spoken English for ${city.name}`,
       url: abs(city.path),
       provider: { "@id": `${SITE_URL}/#organization` },
       areaServed: [
@@ -32,7 +32,7 @@ export function cityHead(slug: string) {
       ],
       availableChannel: {
         "@type": "ServiceChannel",
-        serviceUrl: abs("/free-consultation"),
+        serviceUrl: abs("/course-consultation"),
         availableLanguage: ["en-IN", "hi", "bn"],
       },
     }),

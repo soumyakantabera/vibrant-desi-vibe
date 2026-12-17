@@ -13,9 +13,9 @@ export const body: ArticleBody = [
     rows: [
       [
         "You cannot finish a sentence / freeze in shops and calls",
-        "Basic Spoken English",
-        "₹999/mo, 6 months, about 6 learners",
-        "Everyday chat in ~6 months",
+        "Communication Fundamentals",
+        "₹1,499/mo, 3 classes a week, about 6 learners",
+        "Full sentences in 4–6 months",
       ],
       [
         "You can chat, but meetings and client calls go silent",
@@ -63,7 +63,7 @@ export const body: ArticleBody = [
     t: "ul",
     items: [
       "**Exam shops (EEC-style, ~₹7,500 spoken + IELTS/PTE add-ons):** built for study-abroad. Fine if the visa is the goal. Heavy if you only needed meeting English.",
-      "**Franchise rooms (Veta-style, ₹3,500–₹10,000 / 2–4 months):** often one “spoken” batch for everyone. Beginners and Band 6 candidates share a 30-person room.",
+      "**Franchise rooms (Veta-style, ₹3,500–₹10,000 / 2–4 months):** often one “spoken” batch for everyone. New speakers and Band 6 candidates share a 30-person room.",
       "**British Council:** the cleanest IELTS and CEFR ladder. Modules and credit packs ₹8,900–₹10,350 for 15–22.5 hours. Buy it for the badge.",
       "**EngVarta / Cambly:** no course picker. You talk. Useful after you can talk.",
     ],
@@ -71,17 +71,15 @@ export const body: ArticleBody = [
   { t: "h2", text: "The cost of getting this wrong" },
   {
     t: "p",
-    text: "IELTS first when you cannot hold a call: three months of cue cards, still silent in a shop, exam fee on top. Spoken English first when a university form asked for Band 7: six months of chat, Writing Task 2 still at 6.0. The picker above is cheaper than either detour. If you cannot tell which row is you, [the free consultation](/free-consultation) diagnoses it live: bottleneck named, one room, fee in writing. Not a class. Fees: [IELTS coaching fees](/ielts-coaching-fees-india) and [class fees](/english-class-fees-india).",
+    text: "IELTS first when you cannot hold a call: three months of cue cards, still silent in a shop, exam fee on top. Spoken English first when a university form asked for Band 7: months of chat, Writing Task 2 still at 6.0. The picker above is cheaper than either detour. If you cannot tell which row is you, [a course consultation](/course-consultation) diagnoses it live: bottleneck named, one room, fee in writing. Not a class. Fees: [class fees](/english-class-fees-india).",
   },
   { t: "h2", text: "HR asked for IELTS for a job in India" },
   {
     t: "p",
-    text: "Rare, and worth asking whether they mean an English test or an English conversation. Most Indian interviews hear a [60-second intro](/blog/tell-me-about-yourself-in-60-seconds). Sit the exam when a form, a university or a country asks. Until then, [Spoken English](/spoken-english-for-beginners-india) or [Interactive Speaking](/course-interactive-speaking) is the room.",
+    text: "Rare, and worth asking whether they mean an English test or an English conversation. Most Indian interviews hear a [60-second intro](/blog/tell-me-about-yourself-in-60-seconds). Sit the exam when a form, a university or a country asks. Until then, [Communication Fundamentals](/course-communication-fundamentals) or [Interactive Speaking](/course-interactive-speaking) is the room.",
   },
   {
     t: "cta",
-    text: "Not sure? Get a free consultation. We will tell you if IELTS is the wrong buy, and which of Spoken, Interactive or Workplace is the actual gap.",
-    course: "/free-consultation",
-    label: "Get Free Consultation",
+    course: "/course-consultation",
   },
 ];

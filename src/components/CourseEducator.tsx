@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { ConsultButton } from "@/components/ConsultCta";
 import { Icon } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
-import { SectionHeader, WaButton } from "@/components/ui-bits";
-import { DEMO_CTA } from "@/lib/whatsapp";
+import { SectionHeader } from "@/components/ui-bits";
 import type { Educator } from "@/lib/educators";
 
 /**
@@ -10,8 +10,18 @@ import type { Educator } from "@/lib/educators";
  * Built from the same parts as the Outcomes section (photo left, section
  * header, white check cards, primary CTA) so it reads as part of the page.
  */
-export function CourseEducator({ educator: e, slug }: { educator: Educator; slug: string }) {
-  const course = e.courses.find((c) => c.slug === slug) ?? e.courses[0];
+export function CourseEducator({
+  educator: e,
+  slug,
+  courseTitle,
+}: {
+  educator: Educator;
+  slug: string;
+  /** The page's course, named even when the educator's own list does not carry it. */
+  courseTitle?: string;
+}) {
+  const course = e.courses.find((c) => c.slug === slug);
+  const title = courseTitle ?? course?.title ?? e.courses[0].title;
   const firstName = e.name.split(" ")[0];
   return (
     <section className="section bg-brand-soft/30" id="educator" aria-labelledby="educator-heading">
@@ -29,22 +39,31 @@ export function CourseEducator({ educator: e, slug }: { educator: Educator; slug
             align="left"
             eyebrow={
               <>
-                <Icon name="user" size={12} /> Your Educator
+                <Icon name="user" size={12} /> Your teacher
               </>
             }
             eyebrowTone="indigo"
             title={<span id="educator-heading">Meet {e.name}</span>}
             subtitle={
-              <>
-                <strong className="text-ink">
-                  {e.id === "sunanda" ? "Lead Educator" : "Co-Educator"}, {course.title}.
-                </strong>{" "}
-                {e.headline} Teaches in {e.languages.map((l) => l.label).join(", ")}.
-              </>
+              course ? (
+                <>
+                  <strong className="text-ink">
+                    {e.id === "sunanda" ? "Lead Educator" : "Co-Educator"}, {title}.
+                  </strong>{" "}
+                  {e.headline}
+                </>
+              ) : (
+                // Not this educator's own course (no teacher assigned yet): say
+                // only what is true, and none of her other course's bio.
+                <>
+                  <strong className="text-ink">Lead Educator, Learn With Smile.</strong> Ask in the
+                  consultation who teaches your {title} batch; it stays the same teacher.
+                </>
+              )
             }
           />
-          <ul className="grid sm:grid-cols-2 gap-3">
-            {e.focus.slice(0, 4).map((f) => (
+          <ul className={`grid sm:grid-cols-2 gap-3 ${course ? "" : "hidden"}`}>
+            {e.focus.slice(0, course ? 4 : 0).map((f) => (
               <li
                 key={f}
                 className="flex items-start gap-3 p-4 bg-white rounded-xl border border-border"
@@ -57,14 +76,73 @@ export function CourseEducator({ educator: e, slug }: { educator: Educator; slug
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <WaButton message={e.waMessage} variant="sun" size="md">
-              {DEMO_CTA}
-            </WaButton>
+            <ConsultButton size="md" />
             <Link to="/educator" hash={e.id} className="btn btn-outline">
               About {firstName} <Icon name="arrow-right" size={16} />
             </Link>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * A course taught by more than one educator (GDPI): one card each, lead
+ * educator first. One educator falls back to the full block above.
+ */
+export function CourseTeachers({
+  educators,
+  slug,
+  courseTitle,
+}: {
+  educators: Educator[];
+  slug: string;
+  courseTitle: string;
+}) {
+  if (educators.length === 1)
+    return <CourseEducator educator={educators[0]} slug={slug} courseTitle={courseTitle} />;
+  return (
+    <section className="section bg-brand-soft/30" id="educator" aria-labelledby="educator-heading">
+      <div className="container-x">
+        <SectionHeader
+          eyebrow={
+            <>
+              <Icon name="user" size={12} /> Your teachers
+            </>
+          }
+          eyebrowTone="indigo"
+          title={<span id="educator-heading">Who teaches {courseTitle}</span>}
+          subtitle="The same teachers for your whole batch."
+        />
+        <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+          {educators.map((e) => (
+            <li key={e.id} className="flex flex-col rounded-3xl border border-border bg-white p-5">
+              <SmartImage
+                src={e.image}
+                alt={`${e.name}, ${e.id === "sunanda" ? "Lead Educator" : "Co-Educator"} at Learn With Smile`}
+                ratio="1/1"
+                position="top"
+                className="w-24 rounded-2xl"
+                sizes="96px"
+              />
+              <h3 className="mt-3 font-display text-lg font-bold text-ink">{e.name}</h3>
+              <p className="text-sm font-semibold text-brand-deep">
+                {e.id === "sunanda" ? "Lead Educator" : "Co-Educator"}
+              </p>
+              <p className="mt-2 flex-1 text-[15px] leading-snug text-ink/85">
+                {e.sharedLine?.[slug] ?? e.headline}
+              </p>
+              <Link
+                to="/educator"
+                hash={e.id}
+                className="mt-3 inline-flex min-h-[48px] items-center gap-1 self-start font-display text-sm font-bold text-brand-deep hover:underline"
+              >
+                About {e.name.split(" ")[0]} <Icon name="arrow-right" size={15} />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

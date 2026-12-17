@@ -86,8 +86,8 @@ export const body: ArticleBody = [
     label: "Batch of six",
     lines: [
       "25 minutes ÷ 6 students ≈ **4–5 minutes** of speaking per class",
-      "× 8 classes a month ≈ **~33 minutes** a month",
-      "₹999 ÷ 33 ≈ **₹30 per minute of your own speech**",
+      "× 13 classes a month (3 a week) ≈ **~55 minutes** a month",
+      "₹1,499 ÷ 55 ≈ **₹27 per minute of your own speech**",
     ],
   },
   {
@@ -173,7 +173,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "And no fee changes the timeline. Everyday conversational fluency from a genuine beginner takes about six months of consistent live practice; professional or exam-level fluency takes another three to six on top. Paying three times more does not compress that. Anyone promising fluency in 30 days is selling you something, at any price.",
+    text: "And no fee changes the timeline. If you understand English but cannot yet speak in full sentences, full sentences about your work take about 4–6 months of consistent live classes; around B1 to upper intermediate takes 8–12 months. Paying three times more does not compress that. Anyone promising fluency in 30 days is selling you something, at any price.",
   },
 
   { t: "h2", text: "Where free actually wins" },
@@ -192,12 +192,27 @@ export const body: ArticleBody = [
     caption: admissionCaption(),
     head: ["Course", "Duration", "Format", "Fee"],
     rows: [
-      ["Basic Spoken English", "6 months", "Live batch, about 6 learners", "₹999/month"],
-      ["Intermediate Spoken English", "4 months", "Live batch, about 6 learners", "₹1,999/month"],
-      ["Interactive Speaking", "3 months", "Live batch, about 6 learners", "₹1,599/month"],
+      [
+        "Communication Fundamentals",
+        "3 × 60 min a week; most stay 4–6 months",
+        "Live batch, about 6 learners",
+        "₹1,499/month",
+      ],
+      [
+        "Intermediate English Communication",
+        "2 × 90 min a week; 8–12 months",
+        "Live batch, about 6 learners",
+        "₹1,999/month",
+      ],
+      [
+        "Interactive Speaking",
+        "2 × 90 min a week; 3–6 months",
+        "Live batch, about 6 learners",
+        "₹1,599/month",
+      ],
       [
         "GDPI & Interview Preparation",
-        "1 month",
+        "13 classes in 4 weeks",
         "4 private classes, then a batch of 6–8",
         "₹4,999 (one fee)",
       ],
@@ -213,8 +228,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "Chat on WhatsApp. We'll share the next Spoken English slot.",
-    course: "/course-spoken-english",
-    label: "See the Spoken English course",
+    course: "/course-communication-fundamentals",
   },
 ];

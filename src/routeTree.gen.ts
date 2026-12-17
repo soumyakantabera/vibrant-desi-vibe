@@ -36,7 +36,6 @@ import { Route as SpokenEnglishClassesJaipurRouteImport } from './routes/spoken-
 import { Route as SpokenEnglishClassesHyderabadRouteImport } from './routes/spoken-english-classes-hyderabad'
 import { Route as SpokenEnglishClassesGujaratRouteImport } from './routes/spoken-english-classes-gujarat'
 import { Route as SpokenEnglishClassesDelhiNcrRouteImport } from './routes/spoken-english-classes-delhi-ncr'
-import { Route as SpokenEnglishClassesDelhiRouteImport } from './routes/spoken-english-classes-delhi'
 import { Route as SpokenEnglishClassesChennaiRouteImport } from './routes/spoken-english-classes-chennai'
 import { Route as SpokenEnglishClassesBiharRouteImport } from './routes/spoken-english-classes-bihar'
 import { Route as SpokenEnglishClassesBengaluruRouteImport } from './routes/spoken-english-classes-bengaluru'
@@ -55,10 +54,7 @@ import { Route as HowToJoinLearnWithSmileRouteImport } from './routes/how-to-joi
 import { Route as HowLongToLearnSpokenEnglishRouteImport } from './routes/how-long-to-learn-spoken-english'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as FreeEnglishSpeakingPracticeVsPaidClassRouteImport } from './routes/free-english-speaking-practice-vs-paid-class'
-import { Route as FreeConsultationRouteImport } from './routes/free-consultation'
 import { Route as FounderRouteImport } from './routes/founder'
-import { Route as EnglishSpeakingTestHindiRouteImport } from './routes/english-speaking-test-hindi'
-import { Route as EnglishSpeakingTestBengaliRouteImport } from './routes/english-speaking-test-bengali'
 import { Route as EnglishSpeakingLevelTestRouteImport } from './routes/english-speaking-level-test'
 import { Route as EnglishInstituteComparisonIndiaRouteImport } from './routes/english-institute-comparison-india'
 import { Route as EnglishHindiBengaliMediumRouteImport } from './routes/english-hindi-bengali-medium'
@@ -75,13 +71,12 @@ import { Route as EnglishForBankPoInterviewRouteImport } from './routes/english-
 import { Route as EnglishClassFeesIndiaRouteImport } from './routes/english-class-fees-india'
 import { Route as EnglishCareerRouteImport } from './routes/english-career'
 import { Route as EducatorRouteImport } from './routes/educator'
-import { Route as CourseSpokenEnglishHindiRouteImport } from './routes/course-spoken-english-hindi'
-import { Route as CourseSpokenEnglishBengaliRouteImport } from './routes/course-spoken-english-bengali'
-import { Route as CourseSpokenEnglishRouteImport } from './routes/course-spoken-english'
 import { Route as CourseIntermediateEnglishRouteImport } from './routes/course-intermediate-english'
 import { Route as CourseInteractiveSpeakingRouteImport } from './routes/course-interactive-speaking'
 import { Route as CourseGdpiPreparationRouteImport } from './routes/course-gdpi-preparation'
 import { Route as CourseDemoSessionRouteImport } from './routes/course-demo-session'
+import { Route as CourseConsultationRouteImport } from './routes/course-consultation'
+import { Route as CourseCommunicationFundamentalsRouteImport } from './routes/course-communication-fundamentals'
 import { Route as CourseCareerCounsellingRouteImport } from './routes/course-career-counselling'
 import { Route as CourseBusinessEnglishRouteImport } from './routes/course-business-english'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -252,12 +247,6 @@ const SpokenEnglishClassesDelhiNcrRoute =
     path: '/spoken-english-classes-delhi-ncr',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SpokenEnglishClassesDelhiRoute =
-  SpokenEnglishClassesDelhiRouteImport.update({
-    id: '/spoken-english-classes-delhi',
-    path: '/spoken-english-classes-delhi',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const SpokenEnglishClassesChennaiRoute =
   SpokenEnglishClassesChennaiRouteImport.update({
     id: '/spoken-english-classes-chennai',
@@ -360,28 +349,11 @@ const FreeEnglishSpeakingPracticeVsPaidClassRoute =
     path: '/free-english-speaking-practice-vs-paid-class',
     getParentRoute: () => rootRouteImport,
   } as any)
-const FreeConsultationRoute = FreeConsultationRouteImport.update({
-  id: '/free-consultation',
-  path: '/free-consultation',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FounderRoute = FounderRouteImport.update({
   id: '/founder',
   path: '/founder',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EnglishSpeakingTestHindiRoute =
-  EnglishSpeakingTestHindiRouteImport.update({
-    id: '/english-speaking-test-hindi',
-    path: '/english-speaking-test-hindi',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const EnglishSpeakingTestBengaliRoute =
-  EnglishSpeakingTestBengaliRouteImport.update({
-    id: '/english-speaking-test-bengali',
-    path: '/english-speaking-test-bengali',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const EnglishSpeakingLevelTestRoute =
   EnglishSpeakingLevelTestRouteImport.update({
     id: '/english-speaking-level-test',
@@ -474,23 +446,6 @@ const EducatorRoute = EducatorRouteImport.update({
   path: '/educator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CourseSpokenEnglishHindiRoute =
-  CourseSpokenEnglishHindiRouteImport.update({
-    id: '/course-spoken-english-hindi',
-    path: '/course-spoken-english-hindi',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const CourseSpokenEnglishBengaliRoute =
-  CourseSpokenEnglishBengaliRouteImport.update({
-    id: '/course-spoken-english-bengali',
-    path: '/course-spoken-english-bengali',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const CourseSpokenEnglishRoute = CourseSpokenEnglishRouteImport.update({
-  id: '/course-spoken-english',
-  path: '/course-spoken-english',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CourseIntermediateEnglishRoute =
   CourseIntermediateEnglishRouteImport.update({
     id: '/course-intermediate-english',
@@ -513,6 +468,17 @@ const CourseDemoSessionRoute = CourseDemoSessionRouteImport.update({
   path: '/course-demo-session',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CourseConsultationRoute = CourseConsultationRouteImport.update({
+  id: '/course-consultation',
+  path: '/course-consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CourseCommunicationFundamentalsRoute =
+  CourseCommunicationFundamentalsRouteImport.update({
+    id: '/course-communication-fundamentals',
+    path: '/course-communication-fundamentals',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CourseCareerCounsellingRoute = CourseCareerCounsellingRouteImport.update({
   id: '/course-career-counselling',
   path: '/course-career-counselling',
@@ -587,13 +553,12 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
+  '/course-communication-fundamentals': typeof CourseCommunicationFundamentalsRoute
+  '/course-consultation': typeof CourseConsultationRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
-  '/course-spoken-english': typeof CourseSpokenEnglishRoute
-  '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
-  '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -610,10 +575,7 @@ export interface FileRoutesByFullPath {
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
-  '/english-speaking-test-bengali': typeof EnglishSpeakingTestBengaliRoute
-  '/english-speaking-test-hindi': typeof EnglishSpeakingTestHindiRoute
   '/founder': typeof FounderRoute
-  '/free-consultation': typeof FreeConsultationRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
   '/how-long-to-learn-spoken-english': typeof HowLongToLearnSpokenEnglishRoute
@@ -632,7 +594,6 @@ export interface FileRoutesByFullPath {
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
-  '/spoken-english-classes-delhi': typeof SpokenEnglishClassesDelhiRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
@@ -674,13 +635,12 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
+  '/course-communication-fundamentals': typeof CourseCommunicationFundamentalsRoute
+  '/course-consultation': typeof CourseConsultationRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
-  '/course-spoken-english': typeof CourseSpokenEnglishRoute
-  '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
-  '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -697,10 +657,7 @@ export interface FileRoutesByTo {
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
-  '/english-speaking-test-bengali': typeof EnglishSpeakingTestBengaliRoute
-  '/english-speaking-test-hindi': typeof EnglishSpeakingTestHindiRoute
   '/founder': typeof FounderRoute
-  '/free-consultation': typeof FreeConsultationRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
   '/how-long-to-learn-spoken-english': typeof HowLongToLearnSpokenEnglishRoute
@@ -719,7 +676,6 @@ export interface FileRoutesByTo {
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
-  '/spoken-english-classes-delhi': typeof SpokenEnglishClassesDelhiRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
@@ -762,13 +718,12 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
+  '/course-communication-fundamentals': typeof CourseCommunicationFundamentalsRoute
+  '/course-consultation': typeof CourseConsultationRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
-  '/course-spoken-english': typeof CourseSpokenEnglishRoute
-  '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
-  '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -785,10 +740,7 @@ export interface FileRoutesById {
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
-  '/english-speaking-test-bengali': typeof EnglishSpeakingTestBengaliRoute
-  '/english-speaking-test-hindi': typeof EnglishSpeakingTestHindiRoute
   '/founder': typeof FounderRoute
-  '/free-consultation': typeof FreeConsultationRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
   '/how-long-to-learn-spoken-english': typeof HowLongToLearnSpokenEnglishRoute
@@ -807,7 +759,6 @@ export interface FileRoutesById {
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
-  '/spoken-english-classes-delhi': typeof SpokenEnglishClassesDelhiRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
@@ -851,13 +802,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/course-business-english'
     | '/course-career-counselling'
+    | '/course-communication-fundamentals'
+    | '/course-consultation'
     | '/course-demo-session'
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
-    | '/course-spoken-english'
-    | '/course-spoken-english-bengali'
-    | '/course-spoken-english-hindi'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -874,10 +824,7 @@ export interface FileRouteTypes {
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
-    | '/english-speaking-test-bengali'
-    | '/english-speaking-test-hindi'
     | '/founder'
-    | '/free-consultation'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
     | '/how-long-to-learn-spoken-english'
@@ -896,7 +843,6 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-bengaluru'
     | '/spoken-english-classes-bihar'
     | '/spoken-english-classes-chennai'
-    | '/spoken-english-classes-delhi'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
     | '/spoken-english-classes-hyderabad'
@@ -938,13 +884,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/course-business-english'
     | '/course-career-counselling'
+    | '/course-communication-fundamentals'
+    | '/course-consultation'
     | '/course-demo-session'
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
-    | '/course-spoken-english'
-    | '/course-spoken-english-bengali'
-    | '/course-spoken-english-hindi'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -961,10 +906,7 @@ export interface FileRouteTypes {
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
-    | '/english-speaking-test-bengali'
-    | '/english-speaking-test-hindi'
     | '/founder'
-    | '/free-consultation'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
     | '/how-long-to-learn-spoken-english'
@@ -983,7 +925,6 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-bengaluru'
     | '/spoken-english-classes-bihar'
     | '/spoken-english-classes-chennai'
-    | '/spoken-english-classes-delhi'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
     | '/spoken-english-classes-hyderabad'
@@ -1025,13 +966,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/course-business-english'
     | '/course-career-counselling'
+    | '/course-communication-fundamentals'
+    | '/course-consultation'
     | '/course-demo-session'
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
-    | '/course-spoken-english'
-    | '/course-spoken-english-bengali'
-    | '/course-spoken-english-hindi'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -1048,10 +988,7 @@ export interface FileRouteTypes {
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
-    | '/english-speaking-test-bengali'
-    | '/english-speaking-test-hindi'
     | '/founder'
-    | '/free-consultation'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
     | '/how-long-to-learn-spoken-english'
@@ -1070,7 +1007,6 @@ export interface FileRouteTypes {
     | '/spoken-english-classes-bengaluru'
     | '/spoken-english-classes-bihar'
     | '/spoken-english-classes-chennai'
-    | '/spoken-english-classes-delhi'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
     | '/spoken-english-classes-hyderabad'
@@ -1113,13 +1049,12 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CourseBusinessEnglishRoute: typeof CourseBusinessEnglishRoute
   CourseCareerCounsellingRoute: typeof CourseCareerCounsellingRoute
+  CourseCommunicationFundamentalsRoute: typeof CourseCommunicationFundamentalsRoute
+  CourseConsultationRoute: typeof CourseConsultationRoute
   CourseDemoSessionRoute: typeof CourseDemoSessionRoute
   CourseGdpiPreparationRoute: typeof CourseGdpiPreparationRoute
   CourseInteractiveSpeakingRoute: typeof CourseInteractiveSpeakingRoute
   CourseIntermediateEnglishRoute: typeof CourseIntermediateEnglishRoute
-  CourseSpokenEnglishRoute: typeof CourseSpokenEnglishRoute
-  CourseSpokenEnglishBengaliRoute: typeof CourseSpokenEnglishBengaliRoute
-  CourseSpokenEnglishHindiRoute: typeof CourseSpokenEnglishHindiRoute
   EducatorRoute: typeof EducatorRoute
   EnglishCareerRoute: typeof EnglishCareerRoute
   EnglishClassFeesIndiaRoute: typeof EnglishClassFeesIndiaRoute
@@ -1136,10 +1071,7 @@ export interface RootRouteChildren {
   EnglishHindiBengaliMediumRoute: typeof EnglishHindiBengaliMediumRoute
   EnglishInstituteComparisonIndiaRoute: typeof EnglishInstituteComparisonIndiaRoute
   EnglishSpeakingLevelTestRoute: typeof EnglishSpeakingLevelTestRoute
-  EnglishSpeakingTestBengaliRoute: typeof EnglishSpeakingTestBengaliRoute
-  EnglishSpeakingTestHindiRoute: typeof EnglishSpeakingTestHindiRoute
   FounderRoute: typeof FounderRoute
-  FreeConsultationRoute: typeof FreeConsultationRoute
   FreeEnglishSpeakingPracticeVsPaidClassRoute: typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   GuidesRoute: typeof GuidesRoute
   HowLongToLearnSpokenEnglishRoute: typeof HowLongToLearnSpokenEnglishRoute
@@ -1158,7 +1090,6 @@ export interface RootRouteChildren {
   SpokenEnglishClassesBengaluruRoute: typeof SpokenEnglishClassesBengaluruRoute
   SpokenEnglishClassesBiharRoute: typeof SpokenEnglishClassesBiharRoute
   SpokenEnglishClassesChennaiRoute: typeof SpokenEnglishClassesChennaiRoute
-  SpokenEnglishClassesDelhiRoute: typeof SpokenEnglishClassesDelhiRoute
   SpokenEnglishClassesDelhiNcrRoute: typeof SpokenEnglishClassesDelhiNcrRoute
   SpokenEnglishClassesGujaratRoute: typeof SpokenEnglishClassesGujaratRoute
   SpokenEnglishClassesHyderabadRoute: typeof SpokenEnglishClassesHyderabadRoute
@@ -1381,13 +1312,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpokenEnglishClassesDelhiNcrRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/spoken-english-classes-delhi': {
-      id: '/spoken-english-classes-delhi'
-      path: '/spoken-english-classes-delhi'
-      fullPath: '/spoken-english-classes-delhi'
-      preLoaderRoute: typeof SpokenEnglishClassesDelhiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/spoken-english-classes-chennai': {
       id: '/spoken-english-classes-chennai'
       path: '/spoken-english-classes-chennai'
@@ -1514,32 +1438,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreeEnglishSpeakingPracticeVsPaidClassRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/free-consultation': {
-      id: '/free-consultation'
-      path: '/free-consultation'
-      fullPath: '/free-consultation'
-      preLoaderRoute: typeof FreeConsultationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/founder': {
       id: '/founder'
       path: '/founder'
       fullPath: '/founder'
       preLoaderRoute: typeof FounderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/english-speaking-test-hindi': {
-      id: '/english-speaking-test-hindi'
-      path: '/english-speaking-test-hindi'
-      fullPath: '/english-speaking-test-hindi'
-      preLoaderRoute: typeof EnglishSpeakingTestHindiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/english-speaking-test-bengali': {
-      id: '/english-speaking-test-bengali'
-      path: '/english-speaking-test-bengali'
-      fullPath: '/english-speaking-test-bengali'
-      preLoaderRoute: typeof EnglishSpeakingTestBengaliRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/english-speaking-level-test': {
@@ -1654,27 +1557,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducatorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/course-spoken-english-hindi': {
-      id: '/course-spoken-english-hindi'
-      path: '/course-spoken-english-hindi'
-      fullPath: '/course-spoken-english-hindi'
-      preLoaderRoute: typeof CourseSpokenEnglishHindiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/course-spoken-english-bengali': {
-      id: '/course-spoken-english-bengali'
-      path: '/course-spoken-english-bengali'
-      fullPath: '/course-spoken-english-bengali'
-      preLoaderRoute: typeof CourseSpokenEnglishBengaliRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/course-spoken-english': {
-      id: '/course-spoken-english'
-      path: '/course-spoken-english'
-      fullPath: '/course-spoken-english'
-      preLoaderRoute: typeof CourseSpokenEnglishRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/course-intermediate-english': {
       id: '/course-intermediate-english'
       path: '/course-intermediate-english'
@@ -1701,6 +1583,20 @@ declare module '@tanstack/react-router' {
       path: '/course-demo-session'
       fullPath: '/course-demo-session'
       preLoaderRoute: typeof CourseDemoSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/course-consultation': {
+      id: '/course-consultation'
+      path: '/course-consultation'
+      fullPath: '/course-consultation'
+      preLoaderRoute: typeof CourseConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/course-communication-fundamentals': {
+      id: '/course-communication-fundamentals'
+      path: '/course-communication-fundamentals'
+      fullPath: '/course-communication-fundamentals'
+      preLoaderRoute: typeof CourseCommunicationFundamentalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/course-career-counselling': {
@@ -1802,13 +1698,12 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CourseBusinessEnglishRoute: CourseBusinessEnglishRoute,
   CourseCareerCounsellingRoute: CourseCareerCounsellingRoute,
+  CourseCommunicationFundamentalsRoute: CourseCommunicationFundamentalsRoute,
+  CourseConsultationRoute: CourseConsultationRoute,
   CourseDemoSessionRoute: CourseDemoSessionRoute,
   CourseGdpiPreparationRoute: CourseGdpiPreparationRoute,
   CourseInteractiveSpeakingRoute: CourseInteractiveSpeakingRoute,
   CourseIntermediateEnglishRoute: CourseIntermediateEnglishRoute,
-  CourseSpokenEnglishRoute: CourseSpokenEnglishRoute,
-  CourseSpokenEnglishBengaliRoute: CourseSpokenEnglishBengaliRoute,
-  CourseSpokenEnglishHindiRoute: CourseSpokenEnglishHindiRoute,
   EducatorRoute: EducatorRoute,
   EnglishCareerRoute: EnglishCareerRoute,
   EnglishClassFeesIndiaRoute: EnglishClassFeesIndiaRoute,
@@ -1826,10 +1721,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnglishHindiBengaliMediumRoute: EnglishHindiBengaliMediumRoute,
   EnglishInstituteComparisonIndiaRoute: EnglishInstituteComparisonIndiaRoute,
   EnglishSpeakingLevelTestRoute: EnglishSpeakingLevelTestRoute,
-  EnglishSpeakingTestBengaliRoute: EnglishSpeakingTestBengaliRoute,
-  EnglishSpeakingTestHindiRoute: EnglishSpeakingTestHindiRoute,
   FounderRoute: FounderRoute,
-  FreeConsultationRoute: FreeConsultationRoute,
   FreeEnglishSpeakingPracticeVsPaidClassRoute:
     FreeEnglishSpeakingPracticeVsPaidClassRoute,
   GuidesRoute: GuidesRoute,
@@ -1853,7 +1745,6 @@ const rootRouteChildren: RootRouteChildren = {
   SpokenEnglishClassesBengaluruRoute: SpokenEnglishClassesBengaluruRoute,
   SpokenEnglishClassesBiharRoute: SpokenEnglishClassesBiharRoute,
   SpokenEnglishClassesChennaiRoute: SpokenEnglishClassesChennaiRoute,
-  SpokenEnglishClassesDelhiRoute: SpokenEnglishClassesDelhiRoute,
   SpokenEnglishClassesDelhiNcrRoute: SpokenEnglishClassesDelhiNcrRoute,
   SpokenEnglishClassesGujaratRoute: SpokenEnglishClassesGujaratRoute,
   SpokenEnglishClassesHyderabadRoute: SpokenEnglishClassesHyderabadRoute,
