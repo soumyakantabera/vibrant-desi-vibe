@@ -15,10 +15,10 @@ export type LegalDoc = {
 };
 
 export const LEGAL_UPDATED = "2026-10-08";
-/** Terms and Refunds: billing promises 3 Nov 2026; ₹199 Demo Class 29 Nov 2026; Demo Class length per course 16 Dec 2026. */
-export const BILLING_UPDATED = "2026-12-16";
-/** Privacy: AI-assistant note in WhatsApp messages (4 Nov 2026). */
-export const PRIVACY_UPDATED = "2026-11-04";
+/** Terms and Refunds: billing promises 3 Nov 2026; ₹199 Demo Class 29 Nov 2026; Demo Class length 16 Dec 2026; course consultation, 18+ and India only 17 Dec 2026. */
+export const BILLING_UPDATED = "2026-12-17";
+/** Privacy: AI-assistant note (4 Nov 2026); course consultation, level check, voice notes, 18+ (17 Dec 2026). */
+export const PRIVACY_UPDATED = "2026-12-17";
 
 const YOUR_CHOICES: LegalSection = {
   heading: "Your choices",
@@ -65,15 +65,15 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Who we are",
         paragraphs: [
-          "Learn With Smile provides live online English classes. The business is LEARN WITH SMILE SOLE PROPRIETORSHIP, GSTIN 19CFGPD7931C1ZL, at 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008, West Bengal, India. We teach from Kolkata. Learners in India and learners outside India may use this site and enrol in the same live online batch.",
-          "For privacy questions, message us on WhatsApp at +91 96744 79949 or email info@learnwithsmile.app. Office address: 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008, West Bengal, India. The office is not a walk-in campus.",
+          "Learn With Smile provides live online English classes. The business is LEARN WITH SMILE SOLE PROPRIETORSHIP, GSTIN 19CFGPD7931C1ZL, at 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008, West Bengal, India. We teach from Kolkata. Anyone may read this site and enrol in the same live online batch.",
+          "For privacy questions, message us on WhatsApp at +91 96744 79949 or email info@learnwithsmile.app. Office address: 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008, West Bengal, India. Learners can visit the office; classes are live online and are not held there.",
           "The Grievance Officer for this policy is Soumyakanta Bera. Name, address, email and phone are in the Grievance Officer section below.",
         ],
       },
       {
         heading: "What this policy covers",
         paragraphs: [
-          "This policy applies to www.learnwithsmile.app and to personal information you give us when you enquire, get a free consultation (counselling on WhatsApp — not a class), enrol, pay, or attend a class, whether you are in India or outside India. It does not apply to websites, apps or payment pages we do not control, including WhatsApp and Razorpay.",
+          "This policy applies to www.learnwithsmile.app and to personal information you give us when you enquire, take the level check, book a live course consultation (no charge — not a class), send a voice note, enrol, pay, or attend a class. It does not apply to websites, apps or payment pages we do not control, including WhatsApp and Razorpay.",
         ],
       },
       {
@@ -83,7 +83,8 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
         ],
         bullets: [
           "Identity and contact: name, WhatsApp number, email address, city or state, and preferred class slot.",
-          "Consultation notes: the problem you describe, questions you ask (fees, GST, batch, timings, Hindi or Bengali support, certificate, IELTS, kids, refunds), the bottleneck we name, and the one course we recommend — or that we told you to stay free.",
+          "Consultation notes: the problem you describe, questions you ask (fees, GST, batch, timings, Hindi or Bengali support, certificate, IELTS, kids, refunds), the bottleneck we name, and the one course we recommend — or that we told you this is not the right course for you.",
+          "Level check and voice notes: the level check runs in your browser and nothing is sent to us unless you send the result on WhatsApp. A voice note you send is heard by a teacher to review your speaking and place you, and is kept in that WhatsApp thread.",
           "Course details: the programme you ask about, goals you mention, and notes needed to place you in a suitable batch.",
           "Class delivery: attendance, teacher feedback, and recordings of live sessions for enrolled learners to revise.",
           "Payments: amount, date, course, and payment status. Card, UPI and wallet details are collected and processed by Razorpay. We do not store full card numbers on this website.",
@@ -93,8 +94,8 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "How we use information",
         paragraphs: [
-          "We use personal information to reply on WhatsApp, run a free consultation (diagnose the bottleneck, answer your queries, recommend one course), confirm a batch, deliver live classes, share class recordings with the enrolled learner, send fee and timetable details, process payments through Razorpay, and keep records we reasonably need for accounts, tax and dispute handling.",
-          "The consultation is counselling, not a class. Notes from it are used to place you — or to leave you unenrolled if the room is not a fit. We do not sell personal information. We do not use it to run advertising networks or third-party marketing lists.",
+          "We use personal information to reply on WhatsApp, run a live course consultation (hear your level, answer your queries, recommend one course), confirm a batch, deliver live classes, share class recordings with the enrolled learner, send fee and timetable details, process payments through Razorpay, and keep records we reasonably need for accounts, tax and dispute handling.",
+          "The consultation is advice, not a class. Notes from it are used to place you — or to leave you unenrolled if the room is not a fit. We do not sell personal information. We do not use it to run advertising networks or third-party marketing lists.",
         ],
       },
       {
@@ -107,7 +108,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "WhatsApp, email and payments",
         paragraphs: [
-          "WhatsApp is our preferred admissions and consultation channel. When you tap Get Free Consultation or message us, WhatsApp (Meta) also processes that conversation under its own terms and privacy policy. The diagnosis, course recommendation, fee and slot stay in that written thread so you can re-read them.",
+          "WhatsApp is our preferred admissions and consultation channel. When you tap Book a consultation or message us, WhatsApp (Meta) also processes that conversation under its own terms and privacy policy. The diagnosis, course recommendation, fee and slot stay in that written thread so you can re-read them.",
           "We use the WhatsApp Business app on our devices. We do not run the WhatsApp Cloud API, and we do not copy full chat logs into a CRM, helpdesk or this website. Notes we need to place you (name, number, bottleneck, recommended course, slot) may be written down by staff for that purpose only.",
           "End-to-end encryption, where WhatsApp applies it, protects messages in transit. It does not replace this policy. Meta still processes business metadata (that a number messaged us, when, and delivery status) under WhatsApp’s rules. We cannot erase Meta’s copy of a chat, or the copy on your phone. We can delete the chat from our devices and stop writing to you.",
           "Fees are collected through Razorpay. Razorpay’s privacy policy and security practices apply to data you enter on Razorpay’s checkout. We receive confirmation that a payment succeeded or failed, not your full card number. Do not send full card numbers, UPI PINs or OTPs on WhatsApp.",
@@ -192,9 +193,9 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Children and young people",
         paragraphs: [
-          "Adult rooms are for learners aged 18 and above.",
-          "If the learner is under 18, a parent or guardian must complete enrolment and payment and is the person we message on WhatsApp. Under the Digital Personal Data Protection Act, 2023, we treat that parent or guardian as the person who consents to our use of the child’s information for running the class. We do not use children’s data to show ads. We do not publish children’s photos or class recordings.",
-          "We do not claim a COPPA, GDPR or children’s-privacy certificate. Learners outside India may enrol. Adult rooms are for ages 18 and above. We do not knowingly collect personal information from anyone under 13, and we do not enrol anyone under 18. If the learner is 15, 16 or 17, a parent or guardian must enrol and is the person we message, in India or outside India. If we learn that we collected a child’s information without the right consent, we delete it where we reasonably can. Indian law applies to how we run the school. A child-protection or privacy right in the child’s own country that cannot be waived still applies. The operating rules are at https://www.learnwithsmile.app/child-protection.",
+          "Courses are for adults 18+ in India.",
+          "We do not enrol anyone under 18. For a learner who joined before December 2026 under the earlier 15+ rule and is still under 18, a parent or guardian remains the person we message on WhatsApp, and under the Digital Personal Data Protection Act, 2023, we treat that parent or guardian as the person who consents to our use of the learner’s information for running the class. We do not use children’s data to show ads. We do not publish children’s photos or class recordings.",
+          "We do not claim a COPPA, GDPR or children’s-privacy certificate. We do not knowingly collect personal information from anyone under 13, and we do not enrol anyone under 18. If we learn that we collected a child’s information without the right consent, we delete it where we reasonably can. Indian law applies to how we run the school. A child-protection or privacy right in the child’s own country that cannot be waived still applies. The operating rules are at https://www.learnwithsmile.app/child-protection.",
         ],
       },
       {
@@ -216,7 +217,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
     eyebrow: "Terms",
     h1: "Terms of Use",
     standfirst:
-      "These terms govern use of this website, the free consultation, and enrolment in Learn With Smile live online classes. Please read them before you pay a fee. A complaint about the site, a consultation, a fee or a class goes to the Grievance Officer named on this page.",
+      "These terms govern use of this website, the live course consultation (no charge), and enrolment in Learn With Smile live online classes. Please read them before you pay a fee. A complaint about the site, a consultation, a fee or a class goes to the Grievance Officer named on this page.",
     updated: BILLING_UPDATED,
     sections: [
       {
@@ -238,9 +239,9 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Eligibility",
         paragraphs: [
-          "Adult English rooms are for learners aged 18 and above, in India and outside India. We do not currently run Kids or Teens courses. Classes are live online and run on India Standard Time.",
-          "Fees published in search results, guides and these policies are India pricing, in Indian Rupees, inclusive of taxes. Those published figures are for learners in India. A learner outside India is not charged that figure. The fee that applies is the one shown for them in the browser and confirmed in writing on WhatsApp before they pay. We do not change that confirmed fee for the same paid period.",
-          "If the learner is under 18, a parent or guardian must agree to these terms, complete payment, and remain the account holder we message. You are responsible for a working internet connection, a device with a microphone, and joining at the scheduled IST time.",
+          "Courses are for adults aged 18 and above in India. We do not run Kids or Teens courses and do not enrol anyone under 18. Classes are live online and run on India Standard Time.",
+          "Fees are published in Indian Rupees, inclusive of taxes, and confirmed in writing on WhatsApp before you pay. We do not change a confirmed fee for the same paid period. A learner outside India who enrolled before December 2026 keeps the fee and terms confirmed to them when they paid.",
+          "A learner who joined before December 2026 under the earlier 15+ rule and is still under 18 finishes their batch as promised, with a parent or guardian as the account holder we message. You are responsible for a working internet connection, a device with a microphone, and joining at the scheduled IST time.",
         ],
       },
       {
@@ -251,11 +252,11 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
         ],
       },
       {
-        heading: "Free consultation (counselling, not a class)",
+        heading: "Live course consultation (no charge, not a class)",
         paragraphs: [
-          "Get Free Consultation is a 100% free, small-batch counselling session with personalised advice. We name the bottleneck, show the course and the fee in writing, then you decide. There is no payment, card or UPI to book. Messaging us does not create an obligation to enrol. We hear each person's requirements one by one. It is not a class.",
-          "In the session we diagnose your English bottleneck, discuss courses and curriculum, understand your requirements one by one, answer the questions you bring, and recommend one course — or tell you to stay free. Fee, duration, batch size and IST slot come in writing on WhatsApp.",
-          "The consultation is not a class, not a sample of the paid hour, and not a placement test with a score. You will not receive speaking minutes on a microphone in the consultation. Those minutes are the paid room. People who search for a free demo class are offered this counselling instead.",
+          "The live course consultation is a session with an English teacher, in a small group, at no charge. You book it by taking the level check on the consultation page and sending your answers on WhatsApp. There is no payment, card or UPI to book. Messaging us does not create an obligation to enrol. It is not a class.",
+          "In the session a teacher hears your level, names your main bottleneck, answers the questions you bring, and recommends one course — or tells you honestly that we are not the right fit. Fee, classes a week, batch size and IST slot come in writing on WhatsApp.",
+          "The consultation is not a class, not a sample of the paid lesson, and not a test with a score or certificate. The speaking practice is the paid course. If you want to see a real class first, that is the paid Demo Class below.",
         ],
       },
       {
@@ -275,14 +276,14 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Enrolment and fees",
         paragraphs: [
-          "Enrolment is open to learners in India and outside India. It is confirmed when we accept you into a batch and the fee confirmed on WhatsApp is paid. For a learner in India, that fee is the Indian Rupee price on the course page, inclusive of taxes. For a learner outside India, it is the price shown for them before payment, repeated in writing on WhatsApp. There is no material fee. We do not charge a second fee for the same period after you have paid.",
+          "Enrolment is open to adults 18+ in India. It is confirmed when we accept you into a batch and the fee confirmed on WhatsApp is paid. That fee is the Indian Rupee price on the course page, inclusive of taxes. There is no material fee. We do not charge a second fee for the same period after you have paid.",
           "Payments are collected through Razorpay or another method we specify on WhatsApp. We do not operate a student login or an in-site checkout cart.",
         ],
       },
       {
         heading: "Classes",
         paragraphs: [
-          "English group classes are live, with a typical batch of approximately six learners, and up to two class days per week unless a course page says otherwise.",
+          "English group classes are live, with a typical batch of approximately six learners and the same teacher. Communication Fundamentals has 3 live classes a week of 60 minutes; Intermediate English Communication and Interactive Speaking have 2 live classes a week of 90 minutes; GDPI & Interview Preparation has 13 classes in 4 weeks. Classes are not daily.",
           "Every live class is the primary lesson. Recordings, where provided, are for revision. A recording is not a substitute for attending.",
         ],
       },
@@ -344,19 +345,19 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
     eyebrow: "Refunds",
     h1: "Refunds and Cancellation",
     standfirst:
-      "Please read this before you pay. The free consultation is counselling, not a class. You may cancel a paid month for a full refund before its first live class is held. After that class, that month is not refunded for a change of mind. A right that cannot be waived, in India or where you live, still applies.",
+      "Please read this before you pay. The live course consultation has no charge and is not a class. You may cancel a paid month for a full refund before its first live class is held. After that class, that month is not refunded for a change of mind. A right that cannot be waived, in India or where you live, still applies.",
     updated: BILLING_UPDATED,
     sections: [
       {
-        heading: "Please get a free consultation first",
+        heading: "Please book a course consultation first",
         paragraphs: [
-          "The consultation is free. There is nothing to refund on a consultation. Join it on WhatsApp, ask every question, and confirm the fee, slot and syllabus in writing before you pay. Enrol only if the format fits.",
-          "What you get: a named diagnosis of your bottleneck, one course recommendation (or an honest “this is not us”), and answers to fees, GST, recordings, refunds, Hindi or Bengali support, certificate, IELTS, kids and timings. What you do not get: a sample class, 8–10 minutes on a mic, or a fluency promise. Speaking minutes are the paid batch of approximately six learners.",
+          "The consultation has no charge, so there is nothing to refund on it. Take the level check, talk to a teacher, ask every question, and confirm the fee, slot and syllabus in writing before you pay. Enrol only if the format fits.",
+          "What you get: a teacher hears your level and names your bottleneck, one course recommendation (or an honest “this is not us”), and answers on fees, GST, recordings, refunds, Hindi or Bengali help, timings and anything else you ask. What you do not get: a sample class or a fluency promise. The speaking practice is the paid batch of approximately six learners.",
         ],
       },
       {
         heading: "Our billing promises",
-        paragraphs: ["These apply to every course, in India and outside India:"],
+        paragraphs: ["These apply to every course:"],
         bullets: [
           "One month at a time. We never ask for 3, 6 or 12 months upfront.",
           "No auto-debit. No saved card, no UPI mandate, no automatic renewal. Each month is a fresh payment link that you choose to pay.",
@@ -368,7 +369,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "How fees work",
         paragraphs: [
-          "For a learner in India, English course fees are charged in Indian Rupees, inclusive of taxes, by the month in advance, as confirmed on WhatsApp. For a learner outside India, the fee is the price shown for them before they pay, and the same figure confirmed in writing on WhatsApp. A live seat is reserved when you pay.",
+          "Course fees are charged in Indian Rupees, inclusive of taxes, by the month in advance (GDPI & Interview Preparation once, for its 4 weeks), as confirmed on WhatsApp. A live seat is reserved when you pay. A learner outside India who enrolled before December 2026 keeps the fee confirmed to them when they paid.",
         ],
       },
       {
@@ -377,7 +378,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
           "Cancel on WhatsApp or by email before the first live class of a paid month has been held, and we refund that month in full to the original payment method where the provider allows it.",
           "Once that first class has been held, we do not refund the month because you changed your mind, missed later classes, found the work difficult, or did not obtain a job, visa, band score or other result. Your internet, electricity or device, or a later inability to attend the IST slot you confirmed, is also not a refund of that month.",
           "You may still stop any later month before it is billed. If the law where you live gives a longer withdrawal right that cannot be waived, that right still applies, including where asking us to start the class ends the right only for the teaching already given.",
-          "The free consultation includes no class, so there is no refund of a class you expected to sit for free. The ₹199 Demo Class fee is not refunded in cash; it is adjusted against a course fee if you take admission within 48 hours after the class. The full rule is in the Demo Class section of the Terms.",
+          "The course consultation includes no class, so there is no refund of a class you expected to sit for at no charge. The ₹199 Demo Class fee is not refunded in cash; it is adjusted against a course fee if you take admission within 48 hours after the class. The full rule is in the Demo Class section of the Terms.",
         ],
       },
       SCHEDULE_AND_LATENESS,
@@ -403,7 +404,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Career counselling",
         paragraphs: [
-          "We do not offer career counselling. The live rooms are Spoken English, Interactive Speaking and GDPI & Interview Preparation.",
+          "We do not offer career counselling. The courses are Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation.",
         ],
       },
       {
@@ -421,7 +422,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Your legal rights",
         paragraphs: [
-          "This policy is our usual practice for learners in India and outside India. It does not take away a right under Indian consumer law, or under the consumer law where you live, that cannot be waived. If that right requires a remedy, the remedy still applies.",
+          "This policy is our usual practice. It does not take away a right under Indian consumer law, or under the consumer law where you live, that cannot be waived. If that right requires a remedy, the remedy still applies.",
         ],
       },
       YOUR_CHOICES,
@@ -439,7 +440,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Adults 18+ only",
         paragraphs: [
-          "Every course (Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation) is for learners aged 18 and above, in India and outside India.",
+          "Every course (Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation) is for learners aged 18 and above in India.",
           "We do not run Kids or Teens courses and we do not place anyone under 18 in a batch. For children, look at a dedicated kids platform.",
           "Learners who joined before December 2026 under the earlier 15+ rule finish their batch as promised, with a parent or guardian on the enrolment.",
         ],
