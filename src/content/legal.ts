@@ -15,9 +15,9 @@ export type LegalDoc = {
 };
 
 export const LEGAL_UPDATED = "2026-10-08";
-/** Terms and Refunds: billing promises 3 Nov 2026; ₹199 Demo Class 29 Nov 2026; Demo Class length 16 Dec 2026; course consultation, 18+ and India only 17 Dec 2026. */
+/** Terms and Refunds: billing promises 3 Nov 2026; ₹199 Demo Class 29 Nov 2026; Demo Class length 16 Dec 2026; course consultation, learners 16+ and India only 17 Dec 2026. */
 export const BILLING_UPDATED = "2026-12-17";
-/** Privacy: AI-assistant note (4 Nov 2026); course consultation, level check, voice notes, 18+ (17 Dec 2026). */
+/** Privacy: AI-assistant note (4 Nov 2026); course consultation, level check, voice notes, learners 16+ (17 Dec 2026). */
 export const PRIVACY_UPDATED = "2026-12-17";
 
 const YOUR_CHOICES: LegalSection = {
@@ -193,9 +193,9 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Children and young people",
         paragraphs: [
-          "Courses are for adults 18+ in India.",
-          "We do not enrol anyone under 18. For a learner who joined before December 2026 under the earlier 15+ rule and is still under 18, a parent or guardian remains the person we message on WhatsApp, and under the Digital Personal Data Protection Act, 2023, we treat that parent or guardian as the person who consents to our use of the learner’s information for running the class. We do not use children’s data to show ads. We do not publish children’s photos or class recordings.",
-          "We do not claim a COPPA, GDPR or children’s-privacy certificate. We do not knowingly collect personal information from anyone under 13, and we do not enrol anyone under 18. If we learn that we collected a child’s information without the right consent, we delete it where we reasonably can. Indian law applies to how we run the school. A child-protection or privacy right in the child’s own country that cannot be waived still applies. The operating rules are at https://www.learnwithsmile.app/child-protection.",
+          "Courses are for learners aged 16 and above in India, including students still in school.",
+          "We do not enrol anyone under 16. For a learner aged 16 or 17, a parent or guardian completes admission, remains the person we message on WhatsApp about fees and consent, and under the Digital Personal Data Protection Act, 2023, we treat that parent or guardian as the person who consents to our use of the learner’s information for running the class. We do not use children’s data to show ads. We do not publish children’s photos or class recordings.",
+          "We do not claim a COPPA, GDPR or children’s-privacy certificate. We do not knowingly collect personal information from anyone under 16, and we do not enrol anyone under 16. If we learn that we collected a child’s information without the right consent, we delete it where we reasonably can. Indian law applies to how we run the school. A child-protection or privacy right in the child’s own country that cannot be waived still applies. The operating rules are at https://www.learnwithsmile.app/child-protection.",
         ],
       },
       {
@@ -239,9 +239,9 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Eligibility",
         paragraphs: [
-          "Courses are for adults aged 18 and above in India. We do not run Kids or Teens courses and do not enrol anyone under 18. Classes are live online and run on India Standard Time.",
+          "Courses are for learners aged 16 and above in India, including students still in school. We do not run Kids courses and do not enrol anyone under 16. For a learner aged 16 or 17, a parent or guardian completes admission and consents to the enrolment. Classes are live online and run on India Standard Time.",
           "Fees are published in Indian Rupees, inclusive of taxes, and confirmed in writing on WhatsApp before you pay. We do not change a confirmed fee for the same paid period. A learner outside India who enrolled before December 2026 keeps the fee and terms confirmed to them when they paid.",
-          "A learner who joined before December 2026 under the earlier 15+ rule and is still under 18 finishes their batch as promised, with a parent or guardian as the account holder we message. You are responsible for a working internet connection, a device with a microphone, and joining at the scheduled IST time.",
+          "For a learner under 18, the parent or guardian is the account holder we message about fees, consent and attendance. You are responsible for a working internet connection, a device with a microphone, and joining at the scheduled IST time.",
         ],
       },
       {
@@ -276,7 +276,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Enrolment and fees",
         paragraphs: [
-          "Enrolment is open to adults 18+ in India. It is confirmed when we accept you into a batch and the fee confirmed on WhatsApp is paid. That fee is the Indian Rupee price on the course page, inclusive of taxes. There is no material fee. We do not charge a second fee for the same period after you have paid.",
+          "Enrolment is open to learners 16+ in India, with a parent or guardian completing admission for anyone under 18. It is confirmed when we accept you into a batch and the fee confirmed on WhatsApp is paid. That fee is the Indian Rupee price on the course page, inclusive of taxes. There is no material fee. We do not charge a second fee for the same period after you have paid.",
           "Payments are collected through Razorpay or another method we specify on WhatsApp. We do not operate a student login or an in-site checkout cart.",
         ],
       },
@@ -434,21 +434,21 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
     eyebrow: "Child protection",
     h1: "Child Protection Policy",
     standfirst:
-      "Learn With Smile teaches adults 18+ only. We do not run courses for children or teenagers, and we do not enrol anyone under 18.",
+      "Learn With Smile teaches learners 16+ only, including students still in school. We do not run courses for younger children, and we do not enrol anyone under 16. A parent or guardian completes admission for a learner under 18.",
     updated: "2026-12-17",
     sections: [
       {
-        heading: "Adults 18+ only",
+        heading: "Learners 16+ only",
         paragraphs: [
-          "Every course (Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation) is for learners aged 18 and above in India.",
-          "We do not run Kids or Teens courses and we do not place anyone under 18 in a batch. For children, look at a dedicated kids platform.",
-          "Learners who joined before December 2026 under the earlier 15+ rule finish their batch as promised, with a parent or guardian on the enrolment.",
+          "Every course (Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation) is for learners aged 16 and above in India, including students still in school.",
+          "We do not run Kids courses and we do not place anyone under 16 in a batch. For younger children, look at a dedicated kids platform.",
+          "For a learner aged 16 or 17, a parent or guardian completes admission and consents to the enrolment before the first class. We message the learner and the parent or guardian on WhatsApp about fees and attendance. We do not teach school subjects or coach for board exams.",
         ],
       },
       {
-        heading: "If we learn a learner is under 18",
+        heading: "If we learn a learner is under 16",
         paragraphs: [
-          "We pause the seat and talk to the learner and, where we can, a parent or guardian before anything else happens. We do not knowingly collect information from anyone under 18 for marketing, and we do not run ads aimed at children.",
+          "We pause the seat and talk to the learner and, where we can, a parent or guardian before anything else happens. We do not knowingly collect information from anyone under 16 for marketing, and we do not run ads aimed at children. For a learner aged 16 or 17, we use their information only to run the class, with the parent or guardian’s consent.",
         ],
       },
       {

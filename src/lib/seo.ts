@@ -173,11 +173,11 @@ const HOME_FAQS: Faq[] = (() => {
     },
     {
       q: "Do you teach beginners?",
-      a: `Yes, in ${F.name}, but not from zero. It starts with a complete brush-up of the basics, so you can join with a little English. If you cannot read simple English yet, the teacher tells you in the consultation, before you pay anything. The other courses start at around B1.`,
+      a: `Not complete beginners. ${F.name} is for learners who understand English but cannot speak it yet. If you cannot read simple English, the level check and the teacher will tell you "not yet" before you pay anything. The other courses start at around B1.`,
     },
     {
       q: "Do you teach outside India?",
-      a: "No. The courses are for adults living in India, with fees in rupees. Classes are live online, so you can join from any state.",
+      a: "No. The courses are for learners living in India, with fees in rupees. Classes are live online, so you can join from any state.",
     },
     {
       q: "Is the consultation free?",
@@ -255,7 +255,7 @@ const CORE_KEYWORDS = [
   "online english speaking course india",
   "live english classes india",
   "english communication classes online india",
-  "online english communication course for adults india",
+  "online english communication course for learners india",
   "english communication skills classes india",
   "small batch english classes online",
   "spoken english classes kolkata online",
@@ -283,7 +283,7 @@ export const INDIA_MARKET_KEYWORDS = [
   "upi payment english class india",
   "small batch spoken english india about 6 learners",
   "live english class with indian teacher",
-  "online spoken english adults 18+",
+  "online spoken english learners 16+",
 ];
 
 /**
@@ -448,7 +448,7 @@ export const AUDIENCE_KEYWORDS = [
   "spoken english for it professionals india",
   "spoken english for bpo professionals",
   "english speaking course after graduation india",
-  "english class for adults 15 plus india",
+  "english class for learners 15 plus india",
 ];
 
 /** Geo long-tail — city + online (same fee, IST). */
@@ -616,7 +616,7 @@ export const CLUSTER_INTENT = {
   india_market: {
     intent: "commercial",
     funnel: "consider",
-    job: "Check GST-inclusive fees, Hindi/Bengali support, IST slots, UPI, adults 18+.",
+    job: "Check GST-inclusive fees, Hindi/Bengali support, IST slots, UPI, learners 16+.",
     land: "/english-class-fees-india",
     next: "Book a consultation",
   },
@@ -799,7 +799,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/",
     title: "Online Spoken English Classes for Students and Working Adults",
     description:
-      "Live online spoken English in small batches with the same teacher, for interviews, meetings and presentations. 2 or 3 classes a week, not daily.",
+      "Live online spoken English in small batches with the same teacher, for interviews, meetings and presentations. 2 or 3 classes a week.",
     shortTitle: "Home",
     keywords: [
       ...CORE_KEYWORDS,
@@ -855,7 +855,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Who can join?",
-        a: "Adults 18+ in India: college students, graduates and working professionals. Batches are about 6 learners.",
+        a: "Learners 16+ in India: college students, graduates and working professionals. Batches are about 6 learners.",
       },
       {
         q: "Can I take two courses at the same time?",
@@ -951,7 +951,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/about-us",
     title: "About Us | 7 Years of Live English from Kolkata",
     description:
-      "7 years of live teaching, 500+ learners, about 6 in a batch, from ₹1,499/month. A Kolkata classroom that went online, for adults across India.",
+      "7 years of live teaching, 500+ learners, about 6 in a batch, from ₹1,499/month. A Kolkata classroom that went online, for learners across India.",
     shortTitle: "About Us",
     keywords: [
       "learn with smile about",
@@ -1245,28 +1245,25 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/child-protection": {
     path: "/child-protection",
-    title: "Child Protection Policy | Adults 18+ Only",
+    title: "Child Protection Policy | Learners 16+ Only",
     description:
-      "Learn With Smile teaches adults 18+ only. We do not run courses for children or teenagers and do not enrol anyone under 18. How to raise a concern.",
+      "Learn With Smile teaches learners 16+ only and enrols no one under 16. A parent or guardian completes admission for a learner under 18. How to raise a concern.",
     shortTitle: "Child Protection Policy",
-    keywords: [
-      "child protection policy online english class india",
-      "adult english class india 18+",
-    ],
+    keywords: ["child protection policy online english class india", "english class for 16+ india"],
     ogImage: "/og/default.jpg",
     priority: 0.4,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     summary:
-      "Child Protection Policy: courses are for adults 18+ only, in India and outside India. No Kids or Teens courses; nobody under 18 is enrolled. Indian law (DPDP, POCSO, IT Act) is the floor. No COPPA or GDPR certificate is claimed.",
+      "Child Protection Policy: courses are for learners 16+ only, in India. No Kids courses; nobody under 16 is enrolled, and a parent or guardian completes admission for anyone under 18. Indian law (DPDP, POCSO, IT Act) is the floor. No COPPA or GDPR certificate is claimed.",
     faqs: [
       {
         q: "Do you have a child protection policy?",
-        a: "Yes. It is at https://www.learnwithsmile.app/child-protection. Learn With Smile teaches adults 18+ only and does not enrol anyone under 18. We follow Indian child-protection and privacy law.",
+        a: "Yes. It is at https://www.learnwithsmile.app/child-protection. Learn With Smile teaches learners 16+ only and does not enrol anyone under 16. A parent or guardian completes admission for a learner under 18. We follow Indian child-protection and privacy law.",
       },
       {
         q: "Do you run kids or teen English classes?",
-        a: "No. All four courses are for adults 18+. For children, look at a dedicated kids platform.",
+        a: "Not under 16. All four courses are for learners 16+, and a parent or guardian completes admission for a learner under 18. For younger children, look at a dedicated kids platform.",
       },
     ],
   },
@@ -1285,7 +1282,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/spoken-english-classes-kolkata",
     title: "Spoken English Classes in Kolkata for Students and Professionals",
     description:
-      "Live online spoken English for Kolkata students and working adults, from a team with an office on Raja Ram Mohan Roy Road. 2 or 3 classes a week, not daily.",
+      "Live online spoken English for Kolkata students and working adults, from a team with an office on Raja Ram Mohan Roy Road. 2 or 3 classes a week.",
     ogDescription: "Kolkata's spoken English class, live online, with an office you can visit.",
     shortTitle: "Spoken English Classes in Kolkata",
     keywords: [
@@ -1305,7 +1302,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "monthly",
     dateModified: "2026-12-17",
     summary:
-      "Kolkata page. Live online spoken English for Kolkata students and working adults (campus placements, IT and office jobs, client calls), from a Kolkata team with an office at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Classes are online; the office is for meeting the team. 2 or 3 live classes a week, not daily; about 6 learners; adults 18+; from ₹1,499/month inclusive of taxes, the same fee as everywhere in India. In Communication Fundamentals the teacher can explain in Bengali when you are stuck.",
+      "Kolkata page. Live online spoken English for Kolkata students and working adults (campus placements, IT and office jobs, client calls), from a Kolkata team with an office at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Classes are online; the office is for meeting the team. 2 or 3 live classes a week; about 6 learners; learners 16+; from ₹1,499/month inclusive of taxes, the same fee as everywhere in India. In Communication Fundamentals the teacher can explain in Bengali when you are stuck.",
     faqs: [
       {
         q: "Can I visit the office in Kolkata?",
@@ -1325,7 +1322,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Do you take beginners?",
-        a: "We take adults 18+ who understand English but cannot yet speak it comfortably. Communication Fundamentals starts with a complete brush-up of the basics, then builds full sentences. If you cannot read simple English yet, we will tell you honestly in the consultation that another class suits you better first.",
+        a: "We take learners 16+ who understand English but cannot yet speak it comfortably. Communication Fundamentals starts with a complete brush-up of the basics, then builds full sentences. If you cannot read simple English yet, we will tell you honestly in the consultation that another class suits you better first.",
       },
       {
         q: "Is the fee the same in Kolkata as in other cities?",
@@ -1388,7 +1385,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/best-online-spoken-english-classes-india": {
     path: "/best-online-spoken-english-classes-india",
-    title: "Best Spoken English Online India | From ₹1,499",
+    title: "Best Online Spoken English Classes in India, Compared",
     description:
       "An honest comparison of the main online spoken English options in India, who each one actually suits, what they cost, and where we fit in among them.",
     shortTitle: "Best Online Spoken English Classes, Compared",
@@ -1430,7 +1427,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Which online English classes are best for children in India?",
-        a: "Learn With Smile currently runs adult rooms for learners 18+. For children, look at a dedicated kids platform (typically 1:1). Do not put a child in an adult Spoken English batch.",
+        a: "Learn With Smile currently runs adult rooms for learners 16+. For children, look at a dedicated kids platform (typically 1:1). Do not put a child in an adult Spoken English batch.",
       },
     ],
   },
@@ -1498,7 +1495,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     dateModified: "2026-12-17",
     changefreq: "monthly",
     summary:
-      "Time-to-speaking guide for adults in India who already understand English. Full spoken sentences about work or studies: 4–6 months in Communication Fundamentals (3 × 60 min a week, ₹1,499/month). Around B1 to upper intermediate: 8–12 months in Intermediate English Communication (₹1,999/month). Speaking under pressure: 3–6 months in Interactive Speaking (₹1,599/month). Speaking minutes matter more than calendar months. Batch of around 6, 2 or 3 live classes a week, not daily.",
+      "Time-to-speaking guide for learners in India who already understand English. Full spoken sentences about work or studies: 4–6 months in Communication Fundamentals (3 × 60 min a week, ₹1,499/month). Around B1 to upper intermediate: 8–12 months in Intermediate English Communication (₹1,999/month). Speaking under pressure: 3–6 months in Interactive Speaking (₹1,599/month). Speaking minutes matter more than calendar months. Batch of around 6, 2 or 3 live classes a week.",
     faqs: [
       {
         q: "How long does it take to learn to speak English?",
@@ -1539,11 +1536,11 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "monthly",
     dateModified: "2026-12-17",
     summary:
-      "Named 2026 comparison: Learn With Smile from ₹1,499/month (about 6 learners, adults 18+ in India, 500+, 7 years) vs EngVarta (₹2,700 / 25 calls), Cambly (₹5,999–₹10,999/mo for 15–30 min a day), British Council (₹4,750 for 12 live hours online, up to ₹10,350 for 15 hours), Veta-style classrooms (₹3,500–₹10,000 / 2–4 months). Written by one of the providers.",
+      "Named 2026 comparison: Learn With Smile from ₹1,499/month (about 6 learners, learners 16+ in India, 500+, 7 years) vs EngVarta (₹2,700 / 25 calls), Cambly (₹5,999–₹10,999/mo for 15–30 min a day), British Council (₹4,750 for 12 live hours online, up to ₹10,350 for 15 hours), Veta-style classrooms (₹3,500–₹10,000 / 2–4 months). Written by one of the providers.",
     faqs: [
       {
         q: "Which spoken English institute is best in India in 2026?",
-        a: "There is no single best. EngVarta-style 1:1 (about ₹2,700 for 25 × 15-minute calls) fits hesitant people who already speak. Cambly (₹5,999–₹10,999/month for 15–30 minutes a day) fits fluent learners who want native chat. British Council modules (₹8,900–₹10,350 per 15–22.5 hours) fit people who need a recognised syllabus or certificate. Veta-style classrooms (₹3,500–₹10,000 for 2–4 months) fit people who want a neighbourhood room. Learn With Smile fits adults 18+ in India who want a named teacher, about 6 learners per batch and a course with a clear next step, from ₹1,499/month inclusive of taxes. We do not run kids or teen rooms: this comparison is about the adult room.",
+        a: "There is no single best. EngVarta-style 1:1 (about ₹2,700 for 25 × 15-minute calls) fits hesitant people who already speak. Cambly (₹5,999–₹10,999/month for 15–30 minutes a day) fits fluent learners who want native chat. British Council modules (₹8,900–₹10,350 per 15–22.5 hours) fit people who need a recognised syllabus or certificate. Veta-style classrooms (₹3,500–₹10,000 for 2–4 months) fit people who want a neighbourhood room. Learn With Smile fits learners 16+ in India who want a named teacher, about 6 learners per batch and a course with a clear next step, from ₹1,499/month inclusive of taxes. We do not run kids or teen rooms: this comparison is about the adult room.",
       },
       {
         q: "How does Learn With Smile compare to EngVarta?",
@@ -1559,7 +1556,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Is PlanetSpark the same as Learn With Smile?",
-        a: "No. PlanetSpark is live 1:1 public speaking and English for children, typically ages 4–13, with course bundles often in the ₹13,000–₹65,000 range and a free demo class for the child. Learn With Smile is live small-batch English for adults 18+ in India, from ₹1,499/month inclusive of taxes, about 6 learners. We do not take children. If the learner is a child, PlanetSpark (or another kids platform) is the right category. If the learner is an adult, PlanetSpark is the wrong buy.",
+        a: "No. PlanetSpark is live 1:1 public speaking and English for children, typically ages 4–13, with course bundles often in the ₹13,000–₹65,000 range and a free demo class for the child. Learn With Smile is live small-batch English for learners 16+ in India, from ₹1,499/month inclusive of taxes, about 6 learners. We do not take children. If the learner is a child, PlanetSpark (or another kids platform) is the right category. If the learner is an adult, PlanetSpark is the wrong buy.",
       },
       {
         q: "How do italki and Preply compare to a live English batch in India?",
@@ -1660,14 +1657,14 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/english-hindi-bengali-medium",
     title: "Hindi & Bengali Medium Classes: This Page Has Closed",
     description:
-      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
+      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
     shortTitle: "Hindi & Bengali medium",
     ogImage: "/og/spoken-english.jpg",
     priority: 0.1,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
     breadcrumb: [{ name: "Hindi & Bengali medium", path: "/english-hindi-bengali-medium" }],
   },
 
@@ -1743,7 +1740,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/course-business-english",
     title: "Business English Course Online for Working Adults in India",
     description:
-      "Live Business English for meetings, client calls, stand-ups and emails: 2 classes a week, not daily, about 6 per batch, the same teacher. From ₹1,599/month.",
+      "Live Business English for meetings, client calls, stand-ups and emails: 2 classes a week, about 6 per batch, the same teacher. From ₹1,599/month.",
     ogDescription: "English for meetings, client calls and emails, live in small batches.",
     shortTitle: "Business English",
     // Commercial intent for "business english course". The Interactive
@@ -1953,24 +1950,24 @@ const INR_MONTHLY_FEE: Record<string, number> = {
 
 export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "communication-fundamentals": {
-    // The wording plan's "Speak English Without Freezing" assumed learners who
-    // already understand English; Fundamentals now takes A1 with a brush-up.
-    title: "Communication Fundamentals: Spoken English Basics, Live Online",
+    // December 2026 audit: not complete beginners. Fundamentals is for learners
+    // who understand English but cannot speak it yet.
+    title: "Communication Fundamentals: Speak the English You Already Know",
     description:
-      "For adults who know some English and want to speak it: a brush-up of the basics, then speaking in every class. 3 live classes a week, about 6 learners.",
+      "For learners who understand English but cannot speak it yet. Speaking in every class, with a brush-up where needed. 3 live classes a week, about 6 learners.",
     ogDescription: "You know some English. Now say it.",
     shortTitle: "Communication Fundamentals",
     keywords: [
       ...SPOKEN_KEYWORDS,
       ...PACKAGE_KEYWORDS.slice(0, 6),
       "spoken english classes online india",
-      "english communication course for adults india",
+      "english communication course for learners india",
       "live english speaking class with hindi bengali help",
     ],
     ogImage: "/og/spoken-english.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For adults 18+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English. Not daily. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
+      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For learners 16+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
     extraFaqs: [
       {
         q: "What does Communication Fundamentals cost?",
@@ -1981,7 +1978,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "intermediate-english": {
     title: "Intermediate English Communication: All Four Skills, Towards B2",
     description:
-      "Speaking, listening, reading, writing and grammar for adults at around B1. Live online, 2 classes a week, small batches.",
+      "Speaking, listening, reading, writing and grammar for learners at around B1. Live online, 2 classes a week, small batches.",
     ogDescription: "English that sounds finished at work.",
     shortTitle: "Intermediate English Communication",
     keywords: [
@@ -1995,7 +1992,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/intermediate-english.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week, not daily. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. The course is continuous: most learners need 8–12 months to move from B1 to upper intermediate.",
+      "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. The course is continuous: most learners need 8–12 months to move from B1 to upper intermediate.",
     extraFaqs: [
       {
         q: "What does Intermediate English Communication cost?",
@@ -2015,7 +2012,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/interactive-speaking.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. Most learners notice a real difference in 3–6 months.",
+      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. Most learners notice a real difference in 3–6 months.",
     extraFaqs: [
       {
         q: "How do I stop freezing when I speak English under pressure?",
@@ -2100,9 +2097,9 @@ export function organizationLd() {
       height: 180,
     },
     image: abs("/og/default.jpg"),
-    description: `${ALL_IN_ONE} Fees are in rupees, inclusive of taxes. Communication Fundamentals, Intermediate English Communication and Interactive Speaking for adults 18+, plus the 4-week GDPI & Interview Preparation course. Practice materials and the Bolo app are included in every monthly course.`,
+    description: `${ALL_IN_ONE} Fees are in rupees, inclusive of taxes. Communication Fundamentals, Intermediate English Communication and Interactive Speaking for learners 16+, plus the 4-week GDPI & Interview Preparation course. Practice materials and the Bolo app are included in every monthly course.`,
     audience: [
-      { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Adults 18+" },
+      { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Learners 16+" },
     ],
     slogan: "Speak Better English. Master In-Demand Skills. Build Future Together.",
     email: CONTACT.email,
@@ -2255,7 +2252,7 @@ export function consultationServiceLd() {
     audience: {
       "@type": "EducationalAudience",
       educationalRole: "student",
-      audienceType: "Adults 18+",
+      audienceType: "Learners 16+",
     },
     availableChannel: {
       "@type": "ServiceChannel",
@@ -2335,7 +2332,7 @@ export function demoServiceLd() {
     audience: {
       "@type": "EducationalAudience",
       educationalRole: "student",
-      audienceType: "Adults 18+",
+      audienceType: "Learners 16+",
     },
     availableChannel: {
       "@type": "ServiceChannel",

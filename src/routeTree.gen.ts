@@ -41,6 +41,7 @@ import { Route as SpokenEnglishClassesBiharRouteImport } from './routes/spoken-e
 import { Route as SpokenEnglishClassesBengaluruRouteImport } from './routes/spoken-english-classes-bengaluru'
 import { Route as SpokenEnglishClassesAssamRouteImport } from './routes/spoken-english-classes-assam'
 import { Route as SpokenEnglishClassesAhmedabadRouteImport } from './routes/spoken-english-classes-ahmedabad'
+import { Route as SpokenEnglishAfterClass12RouteImport } from './routes/spoken-english-after-class-12'
 import { Route as SpokenBusinessOrInteractiveEnglishRouteImport } from './routes/spoken-business-or-interactive-english'
 import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -55,13 +56,14 @@ import { Route as HowLongToLearnSpokenEnglishRouteImport } from './routes/how-lo
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as FreeEnglishSpeakingPracticeVsPaidClassRouteImport } from './routes/free-english-speaking-practice-vs-paid-class'
 import { Route as FounderRouteImport } from './routes/founder'
+import { Route as FirstYearCollegeEnglishRouteImport } from './routes/first-year-college-english'
+import { Route as FirstJobInterviewAfter12thRouteImport } from './routes/first-job-interview-after-12th'
 import { Route as EnglishSpeakingLevelTestRouteImport } from './routes/english-speaking-level-test'
 import { Route as EnglishInstituteComparisonIndiaRouteImport } from './routes/english-institute-comparison-india'
 import { Route as EnglishHindiBengaliMediumRouteImport } from './routes/english-hindi-bengali-medium'
 import { Route as EnglishForWorkingProfessionalsIndiaRouteImport } from './routes/english-for-working-professionals-india'
 import { Route as EnglishForSoftwareEngineersIndiaRouteImport } from './routes/english-for-software-engineers-india'
 import { Route as EnglishForPresentationsIndiaRouteImport } from './routes/english-for-presentations-india'
-import { Route as EnglishForItProfessionalsIndiaRouteImport } from './routes/english-for-it-professionals-india'
 import { Route as EnglishForGovernmentJobInterviewRouteImport } from './routes/english-for-government-job-interview'
 import { Route as EnglishForDataAnalystsIndiaRouteImport } from './routes/english-for-data-analysts-india'
 import { Route as EnglishForClientCallsIndiaRouteImport } from './routes/english-for-client-calls-india'
@@ -80,11 +82,13 @@ import { Route as CourseCommunicationFundamentalsRouteImport } from './routes/co
 import { Route as CourseCareerCounsellingRouteImport } from './routes/course-career-counselling'
 import { Route as CourseBusinessEnglishRouteImport } from './routes/course-business-english'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CollegeAdmissionInterviewEnglishRouteImport } from './routes/college-admission-interview-english'
 import { Route as ChildProtectionRouteImport } from './routes/child-protection'
 import { Route as BoloRouteImport } from './routes/bolo'
 import { Route as BestOnlineSpokenEnglishClassesIndiaRouteImport } from './routes/best-online-spoken-english-classes-india'
 import { Route as BeforeYouPaySpokenEnglishCourseRouteImport } from './routes/before-you-pay-spoken-english-course'
 import { Route as AnswersRouteImport } from './routes/answers'
+import { Route as AfterCatResultGdPiPreparationRouteImport } from './routes/after-cat-result-gd-pi-preparation'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -277,6 +281,12 @@ const SpokenEnglishClassesAhmedabadRoute =
     path: '/spoken-english-classes-ahmedabad',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SpokenEnglishAfterClass12Route =
+  SpokenEnglishAfterClass12RouteImport.update({
+    id: '/spoken-english-after-class-12',
+    path: '/spoken-english-after-class-12',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SpokenBusinessOrInteractiveEnglishRoute =
   SpokenBusinessOrInteractiveEnglishRouteImport.update({
     id: '/spoken-business-or-interactive-english',
@@ -354,6 +364,17 @@ const FounderRoute = FounderRouteImport.update({
   path: '/founder',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FirstYearCollegeEnglishRoute = FirstYearCollegeEnglishRouteImport.update({
+  id: '/first-year-college-english',
+  path: '/first-year-college-english',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FirstJobInterviewAfter12thRoute =
+  FirstJobInterviewAfter12thRouteImport.update({
+    id: '/first-job-interview-after-12th',
+    path: '/first-job-interview-after-12th',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const EnglishSpeakingLevelTestRoute =
   EnglishSpeakingLevelTestRouteImport.update({
     id: '/english-speaking-level-test',
@@ -388,12 +409,6 @@ const EnglishForPresentationsIndiaRoute =
   EnglishForPresentationsIndiaRouteImport.update({
     id: '/english-for-presentations-india',
     path: '/english-for-presentations-india',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const EnglishForItProfessionalsIndiaRoute =
-  EnglishForItProfessionalsIndiaRouteImport.update({
-    id: '/english-for-it-professionals-india',
-    path: '/english-for-it-professionals-india',
     getParentRoute: () => rootRouteImport,
   } as any)
 const EnglishForGovernmentJobInterviewRoute =
@@ -494,6 +509,12 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollegeAdmissionInterviewEnglishRoute =
+  CollegeAdmissionInterviewEnglishRouteImport.update({
+    id: '/college-admission-interview-english',
+    path: '/college-admission-interview-english',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ChildProtectionRoute = ChildProtectionRouteImport.update({
   id: '/child-protection',
   path: '/child-protection',
@@ -521,6 +542,12 @@ const AnswersRoute = AnswersRouteImport.update({
   path: '/answers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AfterCatResultGdPiPreparationRoute =
+  AfterCatResultGdPiPreparationRouteImport.update({
+    id: '/after-cat-result-gd-pi-preparation',
+    path: '/after-cat-result-gd-pi-preparation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AboutUsRoute = AboutUsRouteImport.update({
   id: '/about-us',
   path: '/about-us',
@@ -545,11 +572,13 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/after-cat-result-gd-pi-preparation': typeof AfterCatResultGdPiPreparationRoute
   '/answers': typeof AnswersRoute
   '/before-you-pay-spoken-english-course': typeof BeforeYouPaySpokenEnglishCourseRoute
   '/best-online-spoken-english-classes-india': typeof BestOnlineSpokenEnglishClassesIndiaRoute
   '/bolo': typeof BoloRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/college-admission-interview-english': typeof CollegeAdmissionInterviewEnglishRoute
   '/contact': typeof ContactRoute
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
@@ -568,13 +597,14 @@ export interface FileRoutesByFullPath {
   '/english-for-client-calls-india': typeof EnglishForClientCallsIndiaRoute
   '/english-for-data-analysts-india': typeof EnglishForDataAnalystsIndiaRoute
   '/english-for-government-job-interview': typeof EnglishForGovernmentJobInterviewRoute
-  '/english-for-it-professionals-india': typeof EnglishForItProfessionalsIndiaRoute
   '/english-for-presentations-india': typeof EnglishForPresentationsIndiaRoute
   '/english-for-software-engineers-india': typeof EnglishForSoftwareEngineersIndiaRoute
   '/english-for-working-professionals-india': typeof EnglishForWorkingProfessionalsIndiaRoute
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
+  '/first-job-interview-after-12th': typeof FirstJobInterviewAfter12thRoute
+  '/first-year-college-english': typeof FirstYearCollegeEnglishRoute
   '/founder': typeof FounderRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
@@ -589,6 +619,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/spoken-business-or-interactive-english': typeof SpokenBusinessOrInteractiveEnglishRoute
+  '/spoken-english-after-class-12': typeof SpokenEnglishAfterClass12Route
   '/spoken-english-classes-ahmedabad': typeof SpokenEnglishClassesAhmedabadRoute
   '/spoken-english-classes-assam': typeof SpokenEnglishClassesAssamRoute
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
@@ -627,11 +658,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/after-cat-result-gd-pi-preparation': typeof AfterCatResultGdPiPreparationRoute
   '/answers': typeof AnswersRoute
   '/before-you-pay-spoken-english-course': typeof BeforeYouPaySpokenEnglishCourseRoute
   '/best-online-spoken-english-classes-india': typeof BestOnlineSpokenEnglishClassesIndiaRoute
   '/bolo': typeof BoloRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/college-admission-interview-english': typeof CollegeAdmissionInterviewEnglishRoute
   '/contact': typeof ContactRoute
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
@@ -650,13 +683,14 @@ export interface FileRoutesByTo {
   '/english-for-client-calls-india': typeof EnglishForClientCallsIndiaRoute
   '/english-for-data-analysts-india': typeof EnglishForDataAnalystsIndiaRoute
   '/english-for-government-job-interview': typeof EnglishForGovernmentJobInterviewRoute
-  '/english-for-it-professionals-india': typeof EnglishForItProfessionalsIndiaRoute
   '/english-for-presentations-india': typeof EnglishForPresentationsIndiaRoute
   '/english-for-software-engineers-india': typeof EnglishForSoftwareEngineersIndiaRoute
   '/english-for-working-professionals-india': typeof EnglishForWorkingProfessionalsIndiaRoute
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
+  '/first-job-interview-after-12th': typeof FirstJobInterviewAfter12thRoute
+  '/first-year-college-english': typeof FirstYearCollegeEnglishRoute
   '/founder': typeof FounderRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
@@ -671,6 +705,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/spoken-business-or-interactive-english': typeof SpokenBusinessOrInteractiveEnglishRoute
+  '/spoken-english-after-class-12': typeof SpokenEnglishAfterClass12Route
   '/spoken-english-classes-ahmedabad': typeof SpokenEnglishClassesAhmedabadRoute
   '/spoken-english-classes-assam': typeof SpokenEnglishClassesAssamRoute
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
@@ -710,11 +745,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/after-cat-result-gd-pi-preparation': typeof AfterCatResultGdPiPreparationRoute
   '/answers': typeof AnswersRoute
   '/before-you-pay-spoken-english-course': typeof BeforeYouPaySpokenEnglishCourseRoute
   '/best-online-spoken-english-classes-india': typeof BestOnlineSpokenEnglishClassesIndiaRoute
   '/bolo': typeof BoloRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/college-admission-interview-english': typeof CollegeAdmissionInterviewEnglishRoute
   '/contact': typeof ContactRoute
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
@@ -733,13 +770,14 @@ export interface FileRoutesById {
   '/english-for-client-calls-india': typeof EnglishForClientCallsIndiaRoute
   '/english-for-data-analysts-india': typeof EnglishForDataAnalystsIndiaRoute
   '/english-for-government-job-interview': typeof EnglishForGovernmentJobInterviewRoute
-  '/english-for-it-professionals-india': typeof EnglishForItProfessionalsIndiaRoute
   '/english-for-presentations-india': typeof EnglishForPresentationsIndiaRoute
   '/english-for-software-engineers-india': typeof EnglishForSoftwareEngineersIndiaRoute
   '/english-for-working-professionals-india': typeof EnglishForWorkingProfessionalsIndiaRoute
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
+  '/first-job-interview-after-12th': typeof FirstJobInterviewAfter12thRoute
+  '/first-year-college-english': typeof FirstYearCollegeEnglishRoute
   '/founder': typeof FounderRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
@@ -754,6 +792,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/spoken-business-or-interactive-english': typeof SpokenBusinessOrInteractiveEnglishRoute
+  '/spoken-english-after-class-12': typeof SpokenEnglishAfterClass12Route
   '/spoken-english-classes-ahmedabad': typeof SpokenEnglishClassesAhmedabadRoute
   '/spoken-english-classes-assam': typeof SpokenEnglishClassesAssamRoute
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
@@ -794,11 +833,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about-us'
+    | '/after-cat-result-gd-pi-preparation'
     | '/answers'
     | '/before-you-pay-spoken-english-course'
     | '/best-online-spoken-english-classes-india'
     | '/bolo'
     | '/child-protection'
+    | '/college-admission-interview-english'
     | '/contact'
     | '/course-business-english'
     | '/course-career-counselling'
@@ -817,13 +858,14 @@ export interface FileRouteTypes {
     | '/english-for-client-calls-india'
     | '/english-for-data-analysts-india'
     | '/english-for-government-job-interview'
-    | '/english-for-it-professionals-india'
     | '/english-for-presentations-india'
     | '/english-for-software-engineers-india'
     | '/english-for-working-professionals-india'
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
+    | '/first-job-interview-after-12th'
+    | '/first-year-college-english'
     | '/founder'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
@@ -838,6 +880,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refunds'
     | '/spoken-business-or-interactive-english'
+    | '/spoken-english-after-class-12'
     | '/spoken-english-classes-ahmedabad'
     | '/spoken-english-classes-assam'
     | '/spoken-english-classes-bengaluru'
@@ -876,11 +919,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about-us'
+    | '/after-cat-result-gd-pi-preparation'
     | '/answers'
     | '/before-you-pay-spoken-english-course'
     | '/best-online-spoken-english-classes-india'
     | '/bolo'
     | '/child-protection'
+    | '/college-admission-interview-english'
     | '/contact'
     | '/course-business-english'
     | '/course-career-counselling'
@@ -899,13 +944,14 @@ export interface FileRouteTypes {
     | '/english-for-client-calls-india'
     | '/english-for-data-analysts-india'
     | '/english-for-government-job-interview'
-    | '/english-for-it-professionals-india'
     | '/english-for-presentations-india'
     | '/english-for-software-engineers-india'
     | '/english-for-working-professionals-india'
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
+    | '/first-job-interview-after-12th'
+    | '/first-year-college-english'
     | '/founder'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
@@ -920,6 +966,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refunds'
     | '/spoken-business-or-interactive-english'
+    | '/spoken-english-after-class-12'
     | '/spoken-english-classes-ahmedabad'
     | '/spoken-english-classes-assam'
     | '/spoken-english-classes-bengaluru'
@@ -958,11 +1005,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about-us'
+    | '/after-cat-result-gd-pi-preparation'
     | '/answers'
     | '/before-you-pay-spoken-english-course'
     | '/best-online-spoken-english-classes-india'
     | '/bolo'
     | '/child-protection'
+    | '/college-admission-interview-english'
     | '/contact'
     | '/course-business-english'
     | '/course-career-counselling'
@@ -981,13 +1030,14 @@ export interface FileRouteTypes {
     | '/english-for-client-calls-india'
     | '/english-for-data-analysts-india'
     | '/english-for-government-job-interview'
-    | '/english-for-it-professionals-india'
     | '/english-for-presentations-india'
     | '/english-for-software-engineers-india'
     | '/english-for-working-professionals-india'
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
+    | '/first-job-interview-after-12th'
+    | '/first-year-college-english'
     | '/founder'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
@@ -1002,6 +1052,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refunds'
     | '/spoken-business-or-interactive-english'
+    | '/spoken-english-after-class-12'
     | '/spoken-english-classes-ahmedabad'
     | '/spoken-english-classes-assam'
     | '/spoken-english-classes-bengaluru'
@@ -1041,11 +1092,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  AfterCatResultGdPiPreparationRoute: typeof AfterCatResultGdPiPreparationRoute
   AnswersRoute: typeof AnswersRoute
   BeforeYouPaySpokenEnglishCourseRoute: typeof BeforeYouPaySpokenEnglishCourseRoute
   BestOnlineSpokenEnglishClassesIndiaRoute: typeof BestOnlineSpokenEnglishClassesIndiaRoute
   BoloRoute: typeof BoloRoute
   ChildProtectionRoute: typeof ChildProtectionRoute
+  CollegeAdmissionInterviewEnglishRoute: typeof CollegeAdmissionInterviewEnglishRoute
   ContactRoute: typeof ContactRoute
   CourseBusinessEnglishRoute: typeof CourseBusinessEnglishRoute
   CourseCareerCounsellingRoute: typeof CourseCareerCounsellingRoute
@@ -1064,13 +1117,14 @@ export interface RootRouteChildren {
   EnglishForClientCallsIndiaRoute: typeof EnglishForClientCallsIndiaRoute
   EnglishForDataAnalystsIndiaRoute: typeof EnglishForDataAnalystsIndiaRoute
   EnglishForGovernmentJobInterviewRoute: typeof EnglishForGovernmentJobInterviewRoute
-  EnglishForItProfessionalsIndiaRoute: typeof EnglishForItProfessionalsIndiaRoute
   EnglishForPresentationsIndiaRoute: typeof EnglishForPresentationsIndiaRoute
   EnglishForSoftwareEngineersIndiaRoute: typeof EnglishForSoftwareEngineersIndiaRoute
   EnglishForWorkingProfessionalsIndiaRoute: typeof EnglishForWorkingProfessionalsIndiaRoute
   EnglishHindiBengaliMediumRoute: typeof EnglishHindiBengaliMediumRoute
   EnglishInstituteComparisonIndiaRoute: typeof EnglishInstituteComparisonIndiaRoute
   EnglishSpeakingLevelTestRoute: typeof EnglishSpeakingLevelTestRoute
+  FirstJobInterviewAfter12thRoute: typeof FirstJobInterviewAfter12thRoute
+  FirstYearCollegeEnglishRoute: typeof FirstYearCollegeEnglishRoute
   FounderRoute: typeof FounderRoute
   FreeEnglishSpeakingPracticeVsPaidClassRoute: typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   GuidesRoute: typeof GuidesRoute
@@ -1085,6 +1139,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RefundsRoute: typeof RefundsRoute
   SpokenBusinessOrInteractiveEnglishRoute: typeof SpokenBusinessOrInteractiveEnglishRoute
+  SpokenEnglishAfterClass12Route: typeof SpokenEnglishAfterClass12Route
   SpokenEnglishClassesAhmedabadRoute: typeof SpokenEnglishClassesAhmedabadRoute
   SpokenEnglishClassesAssamRoute: typeof SpokenEnglishClassesAssamRoute
   SpokenEnglishClassesBengaluruRoute: typeof SpokenEnglishClassesBengaluruRoute
@@ -1347,6 +1402,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpokenEnglishClassesAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spoken-english-after-class-12': {
+      id: '/spoken-english-after-class-12'
+      path: '/spoken-english-after-class-12'
+      fullPath: '/spoken-english-after-class-12'
+      preLoaderRoute: typeof SpokenEnglishAfterClass12RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spoken-business-or-interactive-english': {
       id: '/spoken-business-or-interactive-english'
       path: '/spoken-business-or-interactive-english'
@@ -1445,6 +1507,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FounderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/first-year-college-english': {
+      id: '/first-year-college-english'
+      path: '/first-year-college-english'
+      fullPath: '/first-year-college-english'
+      preLoaderRoute: typeof FirstYearCollegeEnglishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/first-job-interview-after-12th': {
+      id: '/first-job-interview-after-12th'
+      path: '/first-job-interview-after-12th'
+      fullPath: '/first-job-interview-after-12th'
+      preLoaderRoute: typeof FirstJobInterviewAfter12thRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/english-speaking-level-test': {
       id: '/english-speaking-level-test'
       path: '/english-speaking-level-test'
@@ -1485,13 +1561,6 @@ declare module '@tanstack/react-router' {
       path: '/english-for-presentations-india'
       fullPath: '/english-for-presentations-india'
       preLoaderRoute: typeof EnglishForPresentationsIndiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/english-for-it-professionals-india': {
-      id: '/english-for-it-professionals-india'
-      path: '/english-for-it-professionals-india'
-      fullPath: '/english-for-it-professionals-india'
-      preLoaderRoute: typeof EnglishForItProfessionalsIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/english-for-government-job-interview': {
@@ -1620,6 +1689,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/college-admission-interview-english': {
+      id: '/college-admission-interview-english'
+      path: '/college-admission-interview-english'
+      fullPath: '/college-admission-interview-english'
+      preLoaderRoute: typeof CollegeAdmissionInterviewEnglishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/child-protection': {
       id: '/child-protection'
       path: '/child-protection'
@@ -1653,6 +1729,13 @@ declare module '@tanstack/react-router' {
       path: '/answers'
       fullPath: '/answers'
       preLoaderRoute: typeof AnswersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/after-cat-result-gd-pi-preparation': {
+      id: '/after-cat-result-gd-pi-preparation'
+      path: '/after-cat-result-gd-pi-preparation'
+      fullPath: '/after-cat-result-gd-pi-preparation'
+      preLoaderRoute: typeof AfterCatResultGdPiPreparationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about-us': {
@@ -1689,12 +1772,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  AfterCatResultGdPiPreparationRoute: AfterCatResultGdPiPreparationRoute,
   AnswersRoute: AnswersRoute,
   BeforeYouPaySpokenEnglishCourseRoute: BeforeYouPaySpokenEnglishCourseRoute,
   BestOnlineSpokenEnglishClassesIndiaRoute:
     BestOnlineSpokenEnglishClassesIndiaRoute,
   BoloRoute: BoloRoute,
   ChildProtectionRoute: ChildProtectionRoute,
+  CollegeAdmissionInterviewEnglishRoute: CollegeAdmissionInterviewEnglishRoute,
   ContactRoute: ContactRoute,
   CourseBusinessEnglishRoute: CourseBusinessEnglishRoute,
   CourseCareerCounsellingRoute: CourseCareerCounsellingRoute,
@@ -1713,7 +1798,6 @@ const rootRouteChildren: RootRouteChildren = {
   EnglishForClientCallsIndiaRoute: EnglishForClientCallsIndiaRoute,
   EnglishForDataAnalystsIndiaRoute: EnglishForDataAnalystsIndiaRoute,
   EnglishForGovernmentJobInterviewRoute: EnglishForGovernmentJobInterviewRoute,
-  EnglishForItProfessionalsIndiaRoute: EnglishForItProfessionalsIndiaRoute,
   EnglishForPresentationsIndiaRoute: EnglishForPresentationsIndiaRoute,
   EnglishForSoftwareEngineersIndiaRoute: EnglishForSoftwareEngineersIndiaRoute,
   EnglishForWorkingProfessionalsIndiaRoute:
@@ -1721,6 +1805,8 @@ const rootRouteChildren: RootRouteChildren = {
   EnglishHindiBengaliMediumRoute: EnglishHindiBengaliMediumRoute,
   EnglishInstituteComparisonIndiaRoute: EnglishInstituteComparisonIndiaRoute,
   EnglishSpeakingLevelTestRoute: EnglishSpeakingLevelTestRoute,
+  FirstJobInterviewAfter12thRoute: FirstJobInterviewAfter12thRoute,
+  FirstYearCollegeEnglishRoute: FirstYearCollegeEnglishRoute,
   FounderRoute: FounderRoute,
   FreeEnglishSpeakingPracticeVsPaidClassRoute:
     FreeEnglishSpeakingPracticeVsPaidClassRoute,
@@ -1740,6 +1826,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefundsRoute: RefundsRoute,
   SpokenBusinessOrInteractiveEnglishRoute:
     SpokenBusinessOrInteractiveEnglishRoute,
+  SpokenEnglishAfterClass12Route: SpokenEnglishAfterClass12Route,
   SpokenEnglishClassesAhmedabadRoute: SpokenEnglishClassesAhmedabadRoute,
   SpokenEnglishClassesAssamRoute: SpokenEnglishClassesAssamRoute,
   SpokenEnglishClassesBengaluruRoute: SpokenEnglishClassesBengaluruRoute,

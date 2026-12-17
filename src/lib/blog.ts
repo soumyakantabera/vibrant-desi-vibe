@@ -214,7 +214,7 @@ const DECISION_POSTS: BlogPost[] = [
     keywords: [
       "english tutor online",
       "online english tutor india",
-      "online english classes for adults",
+      "online english classes for learners",
       "1 on 1 english tutor vs group class",
       "small batch english class online",
     ],

@@ -42,7 +42,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What the institutes are actually selling" },
   {
     t: "p",
-    text: "Franchise classrooms in Kolkata, Pune, Chennai (Veta-style 2–4 months, ₹3,500–₹10,000) sell **presence**. Exam shops (EEC-style spoken English around ₹7,500) sell **a visa stack**. Native apps sell **minutes**. We sell **minutes + a course plan**, 2 or 3 live classes a week, not daily, from ₹1,499/month inclusive of taxes, with about 6 learners per batch.",
+    text: "Franchise classrooms in Kolkata, Pune, Chennai (Veta-style 2–4 months, ₹3,500–₹10,000) sell **presence**. Exam shops (EEC-style spoken English around ₹7,500) sell **a visa stack**. Native apps sell **minutes**. We sell **minutes + a course plan**, 2 or 3 live classes a week, from ₹1,499/month inclusive of taxes, with about 6 learners per batch.",
   },
   {
     t: "p",
@@ -80,7 +80,7 @@ export const body: ArticleBody = [
     items: [
       "You need a **certificate**: buy the badge, not the mic.",
       "You already speak and only need **reps**, every day, with no plan. Buy 1:1 sessions.",
-      "The learner is **under 18**: buy a kids or teens platform. Our batches are adults only.",
+      "The learner is **under 16**: buy a kids or teens platform. Our batches are for learners 16+.",
     ],
   },
 ];

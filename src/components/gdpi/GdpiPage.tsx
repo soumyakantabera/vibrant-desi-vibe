@@ -1603,7 +1603,7 @@ const INTERVIEW_GUIDES = [
     icon: "school",
   },
   {
-    to: "/english-for-it-professionals-india",
+    to: "/english-for-software-engineers-india",
     label: "English for IT professionals",
     icon: "computer",
   },

@@ -25,7 +25,7 @@ const ROWS = [
     tag: "Us",
     title: "Learn With Smile",
     fee: "₹1,499–₹1,999/mo, tax incl.",
-    body: "Named live teacher. About 6 in a batch. Four courses with a clear next step. Adults 18+ in India. 500+ learners, 7 years. The consultation is advice, not a free class.",
+    body: "Named live teacher. About 6 in a batch. Four courses with a clear next step. Learners 16+ in India. 500+ learners, 7 years. The consultation is advice, not a free class.",
   },
   {
     color: "indigo" as const,
@@ -57,7 +57,7 @@ const ROWS = [
     tag: "Kids 4–13",
     title: "PlanetSpark",
     fee: "₹13,000–₹65,000 / course",
-    body: "Live 1:1 public speaking for children. Free demo class for the child. Not an adult spoken-English room. If the learner is under 18, go there — not here.",
+    body: "Live 1:1 public speaking for children. Free demo class for the child. Not an adult spoken-English room. If the learner is under 16, go there — not here.",
   },
   {
     color: "sunshine" as const,
@@ -192,8 +192,8 @@ function Page() {
             Who each online institute is actually for
           </h2>
           <p className="mt-3 max-w-3xl text-ink/80">
-            Not a ranking. Public 2026 bands. PlanetSpark is children. We are adults 18+. Confirm on
-            their site before you pay.
+            Not a ranking. Public 2026 bands. PlanetSpark is for young children. We are learners
+            16+. Confirm on their site before you pay.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {ROWS.map((row) => (

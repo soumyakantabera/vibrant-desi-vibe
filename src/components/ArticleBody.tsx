@@ -95,7 +95,7 @@ export function FeeStrip() {
         Want a teacher to practise this with you?
       </p>
       <p className="mt-1 text-sm leading-relaxed text-ink/85">
-        {`Live online classes 2 or 3 times a week, not daily, about 6 per batch, the same teacher. From ${FROM_FEE.monthly}, inclusive of taxes.`}
+        {`Live online classes 2 or 3 times a week, about 6 per batch, the same teacher. From ${FROM_FEE.monthly}, inclusive of taxes.`}
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <Link to="/english-class-fees-india" className="btn btn-sun btn-chunky w-full">

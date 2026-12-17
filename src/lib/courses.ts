@@ -8,7 +8,7 @@ export const COURSES: Record<string, CourseData> = {
     tagline:
       "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each, about 6 learners, the same teacher. ₹1,499/month, inclusive of taxes.",
     entry:
-      "Starts with a complete brush-up of the basics, so you can join with a little English. You need to read simple English.",
+      "For learners who understand English but cannot speak it yet. You need to read simple English. Not for complete beginners.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "mic",
@@ -21,7 +21,7 @@ export const COURSES: Record<string, CourseData> = {
     format: "Live batch · about 6 learners",
     price: "₹1,499/month",
     liveNote:
-      "✓ Live online · ✓ Classes in English · ✓ 3 classes a week, not daily · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
+      "✓ Live online · ✓ Classes in English · ✓ 3 classes a week · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     outcomes: [
       "Introduce yourself and talk about your studies or work in full sentences",
       "Describe your day, your work and your plans without losing the sentence halfway",
@@ -88,12 +88,16 @@ export const COURSES: Record<string, CourseData> = {
     ],
     faqs: [
       {
+        q: "How often are the classes?",
+        a: "3 live classes a week of 60 minutes at fixed times, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
+      },
+      {
         q: "Who is Communication Fundamentals for?",
-        a: "For adults in India who know some English, or learnt it at school and lost it, and want to speak it. The course starts with a complete brush-up of the basics (grammar, everyday words, sentence patterns), then you speak in every class. You need to be able to read simple English.",
+        a: "For learners in India who know some English, or learnt it at school and lost it, and want to speak it. The course starts with a complete brush-up of the basics (grammar, everyday words, sentence patterns), then you speak in every class. You need to be able to read simple English.",
       },
       {
         q: "I only know a little English. Can I join?",
-        a: "Yes. Communication Fundamentals starts with a complete brush-up of the basics, so you can join with a little English. It does not start from zero: if you cannot read simple English yet, the teacher will tell you in the consultation, before you pay anything.",
+        a: 'Not complete beginners. Communication Fundamentals is for learners who understand English but cannot speak it yet. If you cannot read simple English, the level check and the teacher will tell you "not yet" before you pay anything.',
       },
       {
         q: "Are the classes daily?",
@@ -113,7 +117,7 @@ export const COURSES: Record<string, CourseData> = {
       },
     ],
     prerequisites:
-      "You can read simple English. The course brushes up the basics from the start. For adults 18+.",
+      "You can read simple English and understand it when you hear it. For learners 16+.",
     support: {
       anchor: "hindi-bengali-support",
       heading: "Hindi and Bengali support",
@@ -140,7 +144,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Pronunciation", icon: "mic" },
       ],
       medium: ["In English", "Hindi or Bengali help when stuck"],
-      facts: ["3 classes a week, not daily", "About 6 learners", "Same teacher", "Evening batches"],
+      facts: ["3 classes a week", "About 6 learners", "Same teacher", "Evening batches"],
       roadmap: [
         {
           from: 1,
@@ -194,7 +198,7 @@ export const COURSES: Record<string, CourseData> = {
     slug: "intermediate-english",
     title: "Intermediate English Communication",
     tagline:
-      "Speaking, listening, reading, writing and grammar, towards upper intermediate. 2 live classes a week, 90 minutes each: 30 minutes of grammar, then an hour of using it. About 6 learners, ₹1,999/month, inclusive of taxes. For adults at around B1 whose English works but is not yet accurate.",
+      "Speaking, listening, reading, writing and grammar, towards upper intermediate. 2 live classes a week, 90 minutes each: 30 minutes of grammar, then an hour of using it. About 6 learners, ₹1,999/month, inclusive of taxes. For learners at around B1 whose English works but is not yet accurate.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "trend",
@@ -317,12 +321,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Reading", icon: "book" },
       ],
       medium: ["In English"],
-      facts: [
-        "2 classes a week, not daily",
-        "About 6 learners",
-        "Continuous course",
-        "Evening batches",
-      ],
+      facts: ["2 classes a week", "About 6 learners", "Continuous course", "Evening batches"],
       roadmap: [
         {
           from: 1,
@@ -420,6 +419,10 @@ export const COURSES: Record<string, CourseData> = {
     },
     faqs: [
       {
+        q: "How often are the classes?",
+        a: "2 live classes a week of 90 minutes at fixed times, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
+      },
+      {
         q: "Does Intermediate cover business emails and workplace English?",
         a: "Yes. Intermediate English Communication (₹1,999/month, inclusive of taxes, 2 live classes a week) covers workplace emails, updates and follow-ups, professional tone, polite disagreement and saying no: with the grammar that makes them sound right. For meetings, client calls, stand-ups and presentations under pressure, take Interactive Speaking (₹1,599/month, 2 live classes a week).",
       },
@@ -445,7 +448,7 @@ export const COURSES: Record<string, CourseData> = {
       },
     ],
     metaDescription:
-      "Speaking, listening, reading, writing and grammar for adults at around B1. Live online, 2 classes a week, small batches.",
+      "Speaking, listening, reading, writing and grammar for learners at around B1. Live online, 2 classes a week, small batches.",
   },
   "interactive-speaking": {
     slug: "interactive-speaking",
@@ -537,6 +540,10 @@ export const COURSES: Record<string, CourseData> = {
     ],
     faqs: [
       {
+        q: "How often are the classes?",
+        a: "2 live classes a week of 90 minutes at fixed times, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
+      },
+      {
         q: "Is this a Business English course?",
         a: "It covers the speaking side of Business English. Interactive Speaking (₹1,599/month, inclusive of taxes, 2 live classes a week, about 6 learners) includes team meetings, status updates, client calls, clarifying requirements and presentations with Q&A, as live role-plays. Workplace emails and professional tone are in Intermediate English Communication (₹1,999/month).",
       },
@@ -565,7 +572,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Listening", icon: "headset" },
       ],
       medium: ["In English"],
-      facts: ["2 classes a week, not daily", "About 6 learners", "Evening batches"],
+      facts: ["2 classes a week", "About 6 learners", "Evening batches"],
       roadmap: [
         {
           from: 1,

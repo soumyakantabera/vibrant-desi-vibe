@@ -3,7 +3,7 @@ import type { ArticleBody } from "./blocks";
 /**
  * /blog/online-english-tutor-vs-group-class
  * Demand (OpenRush, India, Nov 2026): "english tutor online" and variants
- * ~1,300/mo, "online english classes for adults" ~590/mo. The "english tutor
+ * ~1,300/mo, "online english classes for learners" ~590/mo. The "english tutor
  * online job / hiring" cluster (~1,000/mo) is job-seekers and an ad negative.
  */
 export const body: ArticleBody = [

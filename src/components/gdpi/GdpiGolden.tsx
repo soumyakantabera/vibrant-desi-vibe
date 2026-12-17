@@ -38,7 +38,7 @@ function MonthStrip() {
 function GoldenBadge() {
   return (
     <span className="gold-badge">
-      <Icon name="star" size={13} filled /> Golden course
+      <Icon name="star" size={13} filled /> Interview course
     </span>
   );
 }

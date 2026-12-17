@@ -66,7 +66,7 @@ function Page() {
           Business English for work. <span className="text-sunshine">Meetings, calls, emails.</span>
         </>
       }
-      standfirst={`Taught live in ${S.name} (${S.monthly}) and ${M.name} (${M.monthly}). 2 classes a week, not daily, about 6 in a batch.`}
+      standfirst={`Taught live in ${S.name} (${S.monthly}) and ${M.name} (${M.monthly}). 2 classes a week, about 6 in a batch.`}
       heroImage={IMG.businessEnglish}
       heroAlt="Indian professional speaking in a live online Business English class"
       lastUpdated={UPDATED}

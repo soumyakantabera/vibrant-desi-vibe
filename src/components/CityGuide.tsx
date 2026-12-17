@@ -19,12 +19,12 @@ export function CityGuide({ slug }: { slug: string }) {
         </>
       }
       standfirst={`Live online classes for students and working adults in ${city.name}: interviews, meetings and presentations. Small batches, the same teacher.`}
-      shortAnswer={`Our office is in Kolkata; all classes are live online. Learners join from ${city.neighborhoods}: about 6 in a batch, 2 or 3 classes a week, from ₹1,499/month inclusive of taxes. You skip ${city.commute}.`}
+      shortAnswer={`Our office is in Kolkata; all classes are live online. Learners join from anywhere in ${city.name}: about 6 in a batch, 2 or 3 classes a week, from ₹1,499/month inclusive of taxes. You skip ${city.commute}.`}
       heroImage={IMG.groupClass}
       heroAlt={`${city.name} learners in a live online English class`}
       lastUpdated={page?.dateModified}
       body={cityBody(city)}
-      beforeBody={<CityFacts name={city.name} areas={city.neighborhoods} />}
+      beforeBody={<CityFacts name={city.name} />}
       faqs={page?.faqs ?? []}
       faqTitle={`Questions about spoken English in ${city.name}`}
       waMessage={`Hi, I'm from ${city.name} and I'd like to book a consultation.`}
@@ -38,21 +38,20 @@ export function CityGuide({ slug }: { slug: string }) {
  * Fact row at the top of a city page: four flat tinted chips. No booking
  * button here: the hero already carries Book a consultation.
  */
-function CityFacts({ name, areas }: { name: string; areas: string }) {
+function CityFacts({ name }: { name: string }) {
   const facts: [IconName, string][] = [
     ["rupee", "From ₹1,499/month, all-inclusive"],
     ["users", "About 6 learners, same teacher"],
     ["globe", "Live online; office in Kolkata"],
-    ["clock", "2 or 3 classes a week, not daily"],
+    ["clock", "2 or 3 classes a week"],
   ];
-  const nearby = areas.split(", ").slice(0, 3).join(", ");
   return (
     <div className="mb-8">
       <p className="font-display font-extrabold leading-snug text-ink">
         Learning English in {name}?
       </p>
       <p className="mt-1 text-sm leading-relaxed text-ink/80">
-        Join a live batch from {nearby} or anywhere in {name}. No commute for class.
+        Join a live batch from anywhere in {name}. No commute for class.
       </p>
       <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {facts.map(([icon, label], i) => {

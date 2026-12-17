@@ -61,7 +61,7 @@ export const FIXED_CLASSES_OPTIONS = [
   { id: false, label: "Not right now" },
 ] as const;
 export const NOT_NOW_LINE =
-  "Live batches need 2 or 3 fixed classes a week. Book a consultation when you can attend.";
+  "Live batches need 2 or 3 fixed classes a week. Come back when you can attend.";
 
 export const LEVEL_SMALL_PRINT =
   "Your band is a rough level, not a certificate. There is no charge for the consultation or the voice-note review.";
@@ -87,11 +87,11 @@ export const LEVEL_BANDS: LevelBand[] = [
     id: "a1",
     min: 0,
     max: 2,
-    name: "Starting out",
+    name: "Not yet",
     cefr: "around A1",
-    headline: "You're starting out. You start with the brush-up.",
+    headline: "Not yet. Our live classes would move too fast for you right now.",
     meaning:
-      "You understand some English but cannot yet build your own sentences when you speak. Communication Fundamentals begins with a complete brush-up of the basics.",
+      "Our courses are for learners who already understand English and cannot speak it yet. Read and listen to simple English for a few weeks, then take this check again. You can also send a voice note and a teacher will tell you honestly where you stand.",
   },
   {
     id: "a2",
@@ -161,10 +161,20 @@ export function bandFor(score: number): LevelBand {
   return LEVEL_BANDS.find((b) => score >= b.min && score <= b.max) ?? LEVEL_BANDS[0];
 }
 
-/** One course per result. GDPI only for an interview within a month at the top band. */
-export function roomFor(score: number, goal: LevelGoal, deadline: LevelDeadline): LevelRoom {
+/** Where a "not yet" result sends people: a plain guide, no booking. */
+export const NOT_YET_GUIDE = {
+  path: "/how-long-to-learn-spoken-english",
+  title: "How long spoken English takes",
+};
+
+/**
+ * One course per result. GDPI only for an interview within a month at the top
+ * band. Scores 0-2 get no course: the answer is "not yet", with no booking.
+ */
+export function roomFor(score: number, goal: LevelGoal, deadline: LevelDeadline): LevelRoom | null {
   const band = bandFor(score);
-  if (band.id === "a1" || band.id === "a2") return LEVEL_ROOMS.fundamentals;
+  if (band.id === "a1") return null;
+  if (band.id === "a2") return LEVEL_ROOMS.fundamentals;
   if (band.id === "b1") return LEVEL_ROOMS.intermediate;
   return goal === "interviews" && deadline === "1m" ? LEVEL_ROOMS.gdpi : LEVEL_ROOMS.interactive;
 }
@@ -200,9 +210,11 @@ const R = LEVEL_ROOMS;
 export const LEVEL_KEY_ROWS: string[][] = LEVEL_BANDS.map((b) => [
   bandRange(b),
   `${b.name} (${b.cefr})`,
-  b.id === "b1"
-    ? `${R.intermediate.title}: ${R.intermediate.fee}`
-    : b.id === "b2"
-      ? `${R.interactive.title}: ${R.interactive.fee} (interview within a month: ${R.gdpi.title}, ${R.gdpi.fee})`
-      : `${R.fundamentals.title}: ${R.fundamentals.fee}${b.id === "a1" ? ", starting with the brush-up" : ""}`,
+  b.id === "a1"
+    ? "No course yet: a starter guide, or a voice note to a teacher"
+    : b.id === "b1"
+      ? `${R.intermediate.title}: ${R.intermediate.fee}`
+      : b.id === "b2"
+        ? `${R.interactive.title}: ${R.interactive.fee} (interview within a month: ${R.gdpi.title}, ${R.gdpi.fee})`
+        : `${R.fundamentals.title}: ${R.fundamentals.fee}`,
 ]);

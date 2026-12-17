@@ -4,6 +4,7 @@
  * imported next to it ships to every page on first load.
  */
 import { getCity } from "@/lib/cities";
+import { PROOF_MEDIA } from "@/lib/proof-media";
 import { PAGES, SITE_URL, abs, pageHead } from "@/lib/seo";
 
 export function cityHead(slug: string) {
@@ -71,6 +72,24 @@ export function guideHead(path: string) {
       publisher: { "@id": `${abs("/")}#organization` },
     }),
   });
+  // VideoObject only once a real video exists for the page.
+  const video = PROOF_MEDIA.guideVideos[path];
+  if (video) {
+    head.scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: video.title,
+        description: page.description,
+        thumbnailUrl: abs(video.poster),
+        contentUrl: abs(video.src),
+        uploadDate: page.dateModified ?? "2026-12-17",
+        duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
+        inLanguage: "en-IN",
+      }),
+    });
+  }
   if (page.dateModified) {
     head.meta.push({ property: "article:modified_time", content: page.dateModified });
   }

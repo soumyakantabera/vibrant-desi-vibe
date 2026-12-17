@@ -74,9 +74,9 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     formatShort: "3 × 60 min a week",
     heroLine: "Brush up the basics. Then speak in every class.",
     forWhom:
-      "Adults who know some English, or learnt it at school and lost it, and want to speak it with confidence.",
+      "Learners who know some English, or learnt it at school and lost it, and want to speak it with confidence.",
     notFor:
-      "People who cannot read simple English yet, school students, and anyone who wants a daily class.",
+      "People who cannot read simple English yet, anyone under 16, and anyone who wants a daily class.",
   },
   "intermediate-english": {
     slug: "intermediate-english",

@@ -169,7 +169,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       "gdpi-preparation":
         "Keeps your sentences clear and whole when you are nervous, so the basics hold in the room.",
     },
-    bio: "Aryakanya H. teaches Communication Fundamentals at Learn With Smile, the course for adults who know some English and want to speak it. She rebuilds the basics in the order you actually use them: everyday sentences, simple tenses used correctly, question forms, polite requests and the words for work, college, shopping and phone calls. Classes are live online, 3 a week, with about 6 learners, so everyone gets real speaking time instead of watching others talk. Her calm, step-by-step style suits quiet learners, who start answering in full sentences in her batches. She also teaches in GDPI & Interview Preparation.",
+    bio: "Aryakanya H. teaches Communication Fundamentals at Learn With Smile, the course for learners who know some English and want to speak it. She rebuilds the basics in the order you actually use them: everyday sentences, simple tenses used correctly, question forms, polite requests and the words for work, college, shopping and phone calls. Classes are live online, 3 a week, with about 6 learners, so everyone gets real speaking time instead of watching others talk. Her calm, step-by-step style suits quiet learners, who start answering in full sentences in her batches. She also teaches in GDPI & Interview Preparation.",
     background: [
       "Trained in the Learn With Smile live-class method",
       "Specialist in rebuilding spoken English from the basics",

@@ -59,7 +59,7 @@ export function fitRow(slug: FitCourseSlug): FitRow {
 
 /** What every room asks of the learner. Same for all four. */
 export const FIT_DEMANDS = [
-  "Two or three live classes a week, at a fixed time. Not daily.",
+  "Two or three live classes a week, at a fixed time.",
   "A little practice between classes, with a weekly teacher review.",
   "Speaking up in front of about 5 others, mistakes and all.",
   "Paying monthly and staying as long as you need. The course is continuous.",
@@ -67,8 +67,8 @@ export const FIT_DEMANDS = [
 
 /** Who should not message us for a course. */
 export const FIT_NOT_FOR = [
-  "Under 18s. Batches are adults only.",
-  "Anyone who cannot read simple English yet. Communication Fundamentals starts with the basics, but not from zero.",
+  "Under 16s. Batches are for learners 16+.",
+  'Anyone who cannot read simple English yet. If the level check says "not yet", a teacher tells you where to start before you pay.',
   "Anyone after an IELTS score or a certificate.",
   "Anyone who wants 1:1 lessons or a classroom.",
   "Anyone hoping for fluency in a few weeks.",

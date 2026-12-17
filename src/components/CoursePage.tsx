@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
-import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
 import { SmartImage } from "@/components/SmartImage";
 import { Reveal } from "@/components/Reveal";
 import { CourseIncluded } from "@/components/package/PackageSections";
@@ -22,7 +21,6 @@ import { COURSE_FEE, LINEUP, type CourseSlug, type FeeSlug } from "@/lib/fees";
 
 const isPackageSlug = (slug: string): slug is FeeSlug => slug in COURSE_FEE;
 import { CourseLadder, Roadmap, type CourseVisuals } from "@/components/CourseVisuals";
-import { feeHeadline } from "@/lib/fees";
 import { ConsultCta } from "@/components/ConsultCta";
 import { FactBlocks } from "@/components/FactBlocks";
 import { LevelBar } from "@/components/LevelBar";
@@ -361,41 +359,8 @@ export function CoursePage({
   // The course's own teacher; a course with none assigned shows the lead educator.
   const teacher = educatorForCourse(data.slug) ?? (story ? EDUCATORS.sunanda : undefined);
   const waPrimary = data.waDemo ?? waConsult(data.title);
-  const waSyllabus = `Hi, I'd like the syllabus and batch timings for ${data.title}.`;
   const facts = isPackageSlug(feeKey) ? LINEUP[feeKey] : null;
   const faqs = courseFaqs(data);
-  const snapshot = (
-    <SnapshotCard
-      // Same one-line badge as the homepage; the batch detail is the first row.
-      badge="Live · Enrolling Now"
-      eyebrow="Course fee starts at"
-      headline={feeHeadline(data.price)}
-      subnote={<>{data.duration} · inclusive of taxes</>}
-      rows={[
-        {
-          tone: "brand",
-          icon: SnapIcons.people,
-          big: data.snapshotBatchBig ?? "About 6 learners",
-          small: `in a live batch · ${facts ? facts.format : "live classes"}`,
-        },
-        {
-          tone: "indigo",
-          icon: SnapIcons.calendar,
-          big: facts?.stayShort ?? "Month by month",
-          small: facts
-            ? "is what most learners need. A typical stay, not a promise"
-            : "pay one month at a time",
-        },
-        {
-          tone: "violet",
-          icon: SnapIcons.cap,
-          big: "Weekly",
-          small: "teacher review, plus the Bolo practice library",
-        },
-      ]}
-      footer="Replies on WhatsApp 10am–midnight IST"
-    />
-  );
   return (
     <Layout waMessage={waPrimary} footerImage={data.footerImage}>
       {/* HERO */}
@@ -404,7 +369,7 @@ export function CoursePage({
           <SmartImage src={data.heroImage} alt={data.title} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-start">
+        <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid gap-10 items-start">
           <div className="hero-bob min-w-0 text-cream">
             <Link
               to="/english-career"
@@ -440,7 +405,7 @@ export function CoursePage({
                     icon: "calendar",
                     tone: "brand",
                     top: facts.formatShort,
-                    sub: "live, not daily",
+                    sub: "live classes",
                   },
                   {
                     icon: "users",
@@ -458,6 +423,7 @@ export function CoursePage({
                 tone="dark"
                 facts={false}
                 levelTest
+                courseSlug={feeKey}
               />
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90">
@@ -475,7 +441,6 @@ export function CoursePage({
               </span>
             </p>
           </div>
-          <div className="hidden lg:block relative">{snapshot}</div>
         </div>
       </section>
 
@@ -511,15 +476,7 @@ export function CoursePage({
       {/* The template (strategy, "Template for every course page"): answer,
           for you / not for you, inside a class, honest timeline, teacher,
           stories, fee box, FAQ, check your level. */}
-      {story ? (
-        <CourseAnswer slug={feeKey as CourseSlug} />
-      ) : (
-        <section className="hero-light lg:hidden bg-paper py-8">
-          <div className="container-x flex justify-center">
-            <div className="relative w-full max-w-[28rem]">{snapshot}</div>
-          </div>
-        </section>
-      )}
+      {story && <CourseAnswer slug={feeKey as CourseSlug} />}
 
       {data.native && <NativeBlock native={data.native} />}
 
@@ -558,20 +515,6 @@ export function CoursePage({
               </article>
             ))}
           </Reveal>
-          <div
-            className="mt-8 bg-brand rounded-2xl p-6 md:p-7 flex flex-wrap items-center justify-between gap-4"
-            data-cta-location="syllabus"
-          >
-            <div>
-              <strong className="text-cream block text-lg">Want a printable syllabus PDF?</strong>
-              <p className="text-white text-sm mt-1">
-                We'll reply on WhatsApp with current batch timings and pricing.
-              </p>
-            </div>
-            <WaButton message={waSyllabus} variant="wa">
-              Send Me the Syllabus
-            </WaButton>
-          </div>
         </div>
       </section>
 

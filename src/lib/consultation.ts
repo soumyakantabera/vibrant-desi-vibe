@@ -246,7 +246,7 @@ export const CONSULTATION_VS_MARKET: {
     theirSession:
       "A trial class for a child (typically 4–13). Public speaking packages often ₹13,000–₹65,000 per course.",
     weDoInstead:
-      "We teach adults 18+ only. A teacher hears you in the consultation before you pay for a batch of about 6.",
+      "We teach learners 16+ only; a parent or guardian completes admission under 18. A teacher hears you in the consultation before you pay for a batch of about 6.",
   },
   {
     icon: "headset",

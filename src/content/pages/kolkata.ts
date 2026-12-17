@@ -103,14 +103,6 @@ export const body: ArticleBody = [
   },
   {
     t: "h3",
-    text: "Study-abroad exams",
-  },
-  {
-    t: "p",
-    text: "Kolkata sends a lot of students to Canada, Australia and the UK. Writing is almost always the bottleneck, not Listening or Reading. We do not sell IELTS as a course. Sit that paper with IDP, the IELTS provider in India, when a form asks. Until then, practise speaking in [Communication Fundamentals](/course-communication-fundamentals) or [Intermediate English Communication](/course-intermediate-english), which also covers writing.",
-  },
-  {
-    t: "h3",
     text: "Campus placements",
   },
   {
@@ -180,7 +172,7 @@ export const body: ArticleBody = [
     items: [
       "**You want people around you.** A physical classroom gives you peers you actually see, and for some learners that is what keeps them turning up. We use debates, role-plays and mock interviews instead, and it is not the same thing.",
       "**Your internet is unreliable.** A speaking class where the audio drops is worse than no class. If your connection cannot hold a video call for an hour, fix that first or choose a classroom.",
-      "**The learner is under 18.** Our batches are for adults 18+. Teaching a nine-year-old is a different profession.",
+      "**The learner is under 16.** Our batches are for learners 16+. Teaching a nine-year-old is a different profession.",
     ],
   },
   {

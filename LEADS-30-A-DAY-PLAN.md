@@ -4,6 +4,17 @@ Written 17 December 2026. Goal: 30 new WhatsApp chats a day (any first message c
 
 The numbers below are targets to check against, not forecasts. Adjust them after the first two weeks of counting.
 
+## What to count (changed 17 December 2026, after the site audit)
+
+New WhatsApp chats alone reward the wrong people: more chats from people who are not ready for a live class only look like progress. Count these every week instead, and keep chats as a side figure:
+
+1. **People who attend a consultation.**
+2. **People who enrol.**
+3. **Level-check scores of the new chats** (from the first message). Watch the share scoring 0–2; stop writing for any source where most leads score 0–2.
+4. New chats, as before, per source label.
+
+Reply to every direct WhatsApp link (Google Business Profile, Instagram) with one line first: "Before we book you, take the 1-minute check: https://www.learnwithsmile.app/english-speaking-level-test". That keeps the volume and adds the filter. The 30-chats-a-day target below is the old volume goal; set a weekly target for attended consultations and enrolments after two weeks of counting.
+
 ## Where the extra 15 a day should come from
 
 | Source | Today (guess) | Target | Main lever |

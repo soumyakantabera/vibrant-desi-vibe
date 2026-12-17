@@ -138,7 +138,7 @@ export function courseSeo(d: CourseData) {
           ? "Elementary (A1–A2)"
           : "Intermediate",
       ...(d.prerequisites ? { coursePrerequisites: d.prerequisites } : {}),
-      typicalAgeRange: "18+",
+      typicalAgeRange: "16+",
       teaches: d.outcomes,
       timeRequired: workload,
       isAccessibleForFree: false,

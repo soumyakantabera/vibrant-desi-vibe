@@ -48,7 +48,7 @@ export function ClosedPage(_props: { path: string }) {
               This page has <span className="text-sunshine">closed</span>
             </h1>
             <p className="mt-5 text-lg text-white/95">
-              Classes are now in English for adults 18+. Existing learners finish as promised.
+              Classes are now in English for learners 16+. Existing learners finish as promised.
             </p>
             <div className="mt-7">
               <ConsultCta tone="dark" chatMessage={WA} facts={false} levelTest />

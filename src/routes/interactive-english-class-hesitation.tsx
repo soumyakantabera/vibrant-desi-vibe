@@ -60,7 +60,7 @@ function Page() {
       faqs={page.faqs ?? []}
       faqTitle="Freeze and interactive class"
       waMessage="Hi, I freeze when I speak and I want a course consultation for Interactive Speaking Class."
-      ctaTitle="Count how many times you speak"
+      ctaTitle="Count how often you speak"
       ctaBody="One Interactive hour. About 6 learners."
     />
   );

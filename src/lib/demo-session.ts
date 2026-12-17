@@ -55,6 +55,6 @@ export const DEMO_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Who can take the Demo Class?",
-    a: "Adults 18 and above, in India. We do not run classes for children.",
+    a: "Learners 16 and above, in India. A parent or guardian completes admission for a learner under 18. We do not run classes for younger children.",
   },
 ];

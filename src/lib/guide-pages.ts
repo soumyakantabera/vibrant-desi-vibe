@@ -1,3 +1,4 @@
+import { CLASS_12_SEO } from "@/content/pages/class-12-guides";
 import type { PageSeo } from "@/lib/seo";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { RATING } from "@/lib/rating";
@@ -9,6 +10,7 @@ const UPDATED = "2026-09-22";
 const CITY_UPDATED = "2026-12-17";
 
 const NEW_GUIDES: Record<string, PageSeo> = {
+  ...CLASS_12_SEO,
   [LEVEL_TEST_PATH]: {
     path: LEVEL_TEST_PATH,
     title: "Spoken English Level Check: A Teacher Reviews Your Speaking",
@@ -115,14 +117,14 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/spoken-english-in-hindi",
     title: "Spoken English in Hindi: This Page Has Closed",
     description:
-      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
+      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
     shortTitle: "Spoken English in Hindi",
     ogImage: "/og/spoken-english.jpg",
     priority: 0.1,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
     breadcrumb: [{ name: "Spoken English in Hindi", path: "/spoken-english-in-hindi" }],
   },
   // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
@@ -130,14 +132,14 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/spoken-english-in-bengali",
     title: "Spoken English in Bengali: This Page Has Closed",
     description:
-      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
+      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
     shortTitle: "Spoken English in Bengali",
     ogImage: "/og/spoken-english.jpg",
     priority: 0.1,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
     breadcrumb: [{ name: "Spoken English in Bengali", path: "/spoken-english-in-bengali" }],
   },
   "/guides": {
@@ -174,9 +176,50 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
     ],
   },
+  "/after-cat-result-gd-pi-preparation": {
+    path: "/after-cat-result-gd-pi-preparation",
+    title: "After Your CAT Result: GD and Interview Preparation in English",
+    description:
+      "CAT result out? A calendar for the weeks before GD and interview calls, and the English problems to fix first. Live online, about 6 learners.",
+    shortTitle: "After your CAT result",
+    keywords: [
+      "cat result next steps",
+      "gd pi preparation after cat result",
+      "mba interview preparation english",
+      "group discussion preparation for mba",
+    ],
+    ogImage: "/og/spoken-english.jpg",
+    priority: 0.8,
+    changefreq: "monthly",
+    dateModified: "2026-12-17",
+    breadcrumb: [
+      { name: "Guides", path: "/guides" },
+      { name: "After your CAT result", path: "/after-cat-result-gd-pi-preparation" },
+    ],
+    summary:
+      "What to do between a CAT result and the GD and interview rounds, for candidates who already speak English and want to do it well under pressure. GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999, about 6 learners. It trains speaking in the rounds, not CAT scores or exam content. Check the official result date with the exam body.",
+    faqs: [
+      {
+        q: "When should I start GD and interview preparation?",
+        a: "Before the calls arrive. Shortlists and interview dates usually follow a result within weeks, and four weeks of practice does not fit into the gap between a call and a date. Start when the result is out, or earlier.",
+      },
+      {
+        q: "Do you coach for CAT?",
+        a: "No. We do not teach aptitude, quant or verbal content. GDPI & Interview Preparation trains how you speak in the group discussion and the personal interview: your introduction, your answers, and holding your place in a discussion.",
+      },
+      {
+        q: "Who is GDPI & Interview Preparation for?",
+        a: "Adults who already speak English and have a group discussion or interview within the next few weeks. If you freeze or lose your words even in simple conversation, start with Interactive Speaking or Communication Fundamentals first. The level check tells you which.",
+      },
+      {
+        q: "What does it cost and how long is it?",
+        a: "₹4,999 inclusive of taxes for 13 classes in 4 weeks, in a batch of about 6 learners. Check the level check first; a teacher hears you before you pay.",
+      },
+    ],
+  },
   "/spoken-english-for-beginners-india": {
     path: "/spoken-english-for-beginners-india",
-    title: "Spoken English for Beginners | Not From Zero",
+    title: "Understand English but Cannot Speak It? | Fundamentals",
     description:
       "Understand English but cannot speak it? Brush up the basics, then full sentences. 3 live classes a week, about 6 learners, ₹1,499/month. Hindi, Bengali support.",
     shortTitle: "Beginners",
@@ -194,11 +237,11 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Beginners", path: "/spoken-english-for-beginners-india" },
     ],
     summary:
-      "Spoken English for adults who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. Most learners stay 4–6 months. Hindi and Bengali support inside the course.",
+      "Spoken English for learners who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. Most learners stay 4–6 months. Hindi and Bengali support inside the course.",
     faqs: [
       {
         q: "Can a complete beginner learn spoken English online in India?",
-        a: "Yes, if the room is small enough that you speak every hour and someone corrects the same error until it goes. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; most learners stay 4–6 months. 30-day fluency is marketing.",
+        a: 'Not with us. Communication Fundamentals is for learners who understand English but cannot speak it yet; if you cannot read simple English, the level check says "not yet" before you pay. For that stage a small room where you speak every hour helps. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; most learners stay 4–6 months. 30-day fluency is marketing.',
       },
       {
         q: "I studied in a Hindi or Bengali school. Can I still join?",
@@ -206,7 +249,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What will I be able to do after 6 months?",
-        a: "Everyday conversation from zero: introduce yourself, shops, a phone call, two minutes on a topic. Workplace meetings are a later room, not this one. Exam bands are a different paper. Results vary with how often you actually speak.",
+        a: "Everyday conversation: introduce yourself, shops, a phone call, two minutes on a topic. Workplace meetings are a later room, not this one. Exam bands are a different paper. Results vary with how often you actually speak.",
       },
       {
         q: "Should I start with an app or a live class?",
@@ -353,14 +396,14 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/spoken-english-for-homemakers-india",
     title: "Daytime Batches: This Page Has Closed",
     description:
-      "This page has closed. Classes are now live online, in English, for adults 18+. Check your level or book a consultation to find the right course.",
+      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
     shortTitle: "Closed page",
     ogImage: "/og/spoken-english.jpg",
     priority: 0.1,
     changefreq: "yearly",
     dateModified: "2026-12-17",
     keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for adults 18+.",
+    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
     breadcrumb: [{ name: "Closed page", path: "/spoken-english-for-homemakers-india" }],
   },
   "/answers": {
@@ -403,11 +446,11 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Guides", path: "/guides" },
       { name: "Is it genuine?", path: "/is-learn-with-smile-genuine" },
     ],
-    summary: `Is Learn With Smile genuine? A registered sole proprietorship in Kolkata (GSTIN 19CFGPD7931C1ZL), teaching live online spoken English for 7 years to 500+ adult learners, rated ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. Monthly billing through Razorpay, no auto-debit or loans, and a written refund rule.`,
+    summary: `Is Learn With Smile genuine? A registered sole proprietorship in Kolkata (GSTIN 19CFGPD7931C1ZL), teaching live online spoken English for 7 years to 500+ learners, rated ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. Monthly billing through Razorpay, no auto-debit or loans, and a written refund rule.`,
     faqs: [
       {
         q: "Is Learn With Smile a real, registered institute?",
-        a: "Yes. Learn With Smile is LEARN WITH SMILE SOLE PROPRIETORSHIP, GSTIN 19CFGPD7931C1ZL, registered at 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008. It has taught live online spoken English for 7 years to 500+ adult learners. There is one office (Kolkata); classes are live online.",
+        a: "Yes. Learn With Smile is LEARN WITH SMILE SOLE PROPRIETORSHIP, GSTIN 19CFGPD7931C1ZL, registered at 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008. It has taught live online spoken English for 7 years to 500+ learners. There is one office (Kolkata); classes are live online.",
       },
       {
         q: "Where can I read Learn With Smile reviews?",
@@ -453,7 +496,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What do I need for the online class?",
-        a: "A phone or laptop with a working microphone, a stable internet connection and a quiet place for 90 minutes. Classes run live online on IST. Learners must be 15 or older; for a learner under 18, a parent or guardian completes admission.",
+        a: "A phone or laptop with a working microphone, a stable internet connection and a quiet place for 90 minutes. Classes run live online on IST. Learners must be 16 or older; for a learner under 18, a parent or guardian completes admission.",
       },
       {
         q: "How do I pay the fee?",
@@ -604,38 +647,6 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       {
         q: "What is the IELTS exam fee in India in 2026?",
         a: "₹19,000 for IELTS Academic or General Training, from 1 April 2026 (₹19,250 for IELTS for UKVI). In India the test is run by IDP; check the current fee on IDP's site before booking. Coaching, if you buy it, is separate. Learn With Smile does not sell IELTS coaching.",
-      },
-    ],
-  },
-  "/english-for-it-professionals-india": {
-    path: "/english-for-it-professionals-india",
-    title: "Spoken English for IT Professionals India",
-    description:
-      "Standups, tickets, client calls for Indian IT. Interactive Speaking ₹1,599/mo or Fundamentals ₹1,499/mo, around 6 learners, inclusive of taxes. Live IST.",
-    shortTitle: "IT professionals",
-    keywords: [
-      "english for it professionals india",
-      "spoken english for software engineers",
-      "standup english for developers",
-    ],
-    ogImage: "/og/business-english.jpg",
-    priority: 0.8,
-    changefreq: "monthly",
-    dateModified: "2026-12-17",
-    breadcrumb: [
-      { name: "Guides", path: "/guides" },
-      { name: "IT professionals", path: "/english-for-it-professionals-india" },
-    ],
-    summary:
-      "IT and GCC English: standups, tickets, client calls. Spoken first if you cannot chat; Workplace if the meeting is the freeze. No promotion guarantee.",
-    faqs: [
-      {
-        q: "Which English course is best for IT professionals in India?",
-        a: "If full sentences are still the gap, Communication Fundamentals (₹1,499/month, 3 classes a week). If chat is fine and standups, tickets or clients go silent, Interactive Speaking (₹1,599/month, usually 3–6 months). Both live, about 6 learners, inclusive of taxes. We do not guarantee a promotion.",
-      },
-      {
-        q: "Is Toastmasters or a course better for IT professionals?",
-        a: "They do different jobs. Toastmasters is good for prepared speaking (presentations and confidence in front of a group) with feedback from fellow members. A Business English course drills unprepared work English (standups, client calls, clarifying and pushing back) with a teacher correcting the same errors every week. Many people do both. If calls and standups are the problem, start with the course.",
       },
     ],
   },

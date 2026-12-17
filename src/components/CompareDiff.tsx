@@ -44,7 +44,7 @@ export function CompareDiff() {
       </h2>
       <p className="mt-2 text-ink/90 leading-relaxed">
         PlanetSpark is live 1:1 for <strong>kids 4–13</strong> (₹13,000–₹65,000/course, a free demo
-        class). We are live small-batch for <strong>adults 18+</strong> from {FROM_FEE.monthly}.
+        class). We are live small-batch for <strong>learners 16+</strong> from {FROM_FEE.monthly}.
         Full table:{" "}
         <Link to="/english-institute-comparison-india" className="article-link">
           compare institutes, 2026
@@ -106,7 +106,7 @@ export function CompareDiff() {
                   <span className={`mt-1 block ${row.us ? "text-brand-deep" : ""}`}>
                     {row.name}
                     {row.us && (
-                      <span className="ml-1 text-xs font-semibold">(us · adults 18+)</span>
+                      <span className="ml-1 text-xs font-semibold">(us · learners 16+)</span>
                     )}
                   </span>
                 </th>

@@ -20,6 +20,7 @@ import {
   bandFor,
   levelMessage,
   roomFor,
+  NOT_YET_GUIDE,
   type LevelBandId,
   type LevelDeadline,
   type LevelGoal,
@@ -119,6 +120,16 @@ function useTest() {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
+
+  // The hero's one-tap question: /english-speaking-level-test?q1=0|1|2 records
+  // the first answer and opens question 2.
+  useEffect(() => {
+    const q1 = new URLSearchParams(window.location.search).get("q1");
+    if (q1 !== "0" && q1 !== "1" && q1 !== "2") return;
+    setAnswers((prev) => prev.map((a, j) => (j === 0 ? Number(q1) : a)));
+    setStep(2);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Each new screen: focus its heading (screen readers announce it) and bring
   // the card back into view if the page scrolled away.
@@ -262,7 +273,7 @@ function Intro({ s }: { s: TestState }) {
           <span className="text-[#0a5c55]">Then hear it from a teacher.</span>
         </h3>
         <p className="mt-2 text-sm text-ink/75">
-          For adults in India who already understand English.
+          For learners in India who already understand English.
         </p>
         <button
           type="button"
@@ -493,6 +504,8 @@ function Result({ s }: { s: TestState }) {
   const band = bandFor(s.score);
   const look = BAND_LOOK[band.id];
   const room = roomFor(s.score, goal, deadline);
+  const notYet = room === null;
+  const canBook = !notYet && fixed;
   const t = tone(look.tone);
   const idx = LEVEL_BANDS.findIndex((b) => b.id === band.id);
   const answers = { score: s.score, goal, deadline, fixed };
@@ -575,7 +588,7 @@ function Result({ s }: { s: TestState }) {
 
       <div className={`mt-4 rounded-2xl p-4 ${t.soft}`}>
         <p className={`text-xs font-display font-extrabold uppercase tracking-[0.14em] ${t.text}`}>
-          Start with
+          {notYet ? "Read first" : "Start with"}
         </p>
         <p className="mt-1 flex items-center gap-2 font-display font-extrabold text-ink">
           <span
@@ -585,30 +598,32 @@ function Result({ s }: { s: TestState }) {
             <Icon name="school" size={17} />
           </span>
           <Link
-            to={room.path}
+            to={room ? room.path : NOT_YET_GUIDE.path}
             className="inline-flex min-h-[44px] items-center underline decoration-2 underline-offset-4"
           >
-            {room.title}
+            {room ? room.title : NOT_YET_GUIDE.title}
           </Link>
         </p>
-        <p className="mt-2 text-sm font-display font-bold text-ink">{room.fee}</p>
+        {room && <p className="mt-2 text-sm font-display font-bold text-ink">{room.fee}</p>}
       </div>
 
       <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-        <a
-          href={consult}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary btn-lg justify-center"
-          data-cta-goal="level_test_consultation"
-        >
-          <Icon name="compass" size={18} /> <span>{DEMO_CTA}</span>
-        </a>
+        {canBook && (
+          <a
+            href={consult}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-lg justify-center"
+            data-cta-goal="level_test_consultation"
+          >
+            <Icon name="compass" size={18} /> <span>{DEMO_CTA}</span>
+          </a>
+        )}
         <a
           href={voice}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-outline btn-lg justify-center"
+          className={`btn btn-lg justify-center ${canBook ? "btn-outline" : "btn-primary"}`}
           data-cta-goal="level_test_voice_note"
         >
           <Icon name="mic" size={18} /> <span>Send a voice note</span>

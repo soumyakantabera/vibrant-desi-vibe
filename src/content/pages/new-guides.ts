@@ -1,3 +1,4 @@
+import { CLASS_12_VIEWS } from "@/content/pages/class-12-guides";
 import type { ArticleBody } from "@/content/blog/blocks";
 import { IMG } from "@/lib/images";
 import { RATING } from "@/lib/rating";
@@ -20,6 +21,68 @@ export type GuideView = {
 };
 
 export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
+  ...CLASS_12_VIEWS,
+  "/after-cat-result-gd-pi-preparation": {
+    path: "/after-cat-result-gd-pi-preparation",
+    eyebrow: "GD and interview preparation",
+    breadcrumb: "After your CAT result",
+    h1: "After your CAT result: GD and interview preparation in English",
+    h1Accent: "Use the weeks before the calls",
+    standfirst:
+      "The score decides who is called. What you say in the group discussion and the interview decides what happens next. Four weeks of live practice, about 6 learners: GDPI & Interview Preparation, ₹4,999.",
+    shortAnswer:
+      "Once your result is out, spend the gap before the calls on speaking, not only on reading about interviews. If you already speak English and a GD or interview is within a month or two, GDPI & Interview Preparation is 13 live classes in 4 weeks, about 6 learners, ₹4,999 inclusive of taxes. It trains the round, not CAT content. Check the official result date with the exam body.",
+    image: IMG.interview,
+    alt: "A mock interview panel in a live online class",
+    waMessage:
+      "Hi, my CAT result is out and I'd like a course consultation for GDPI & Interview Preparation. My interview or GD date: ___.",
+    ctaTitle: "Interview within a month?",
+    ctaBody:
+      "Take the short level check first. If you already speak well, a teacher confirms GDPI & Interview Preparation in the consultation. If not, you hear that before you pay.",
+    faqTitle: "After your CAT result: questions",
+    body: [
+      {
+        t: "p",
+        text: "A result gives you a number. The next stage asks for something else: a clear two-minute introduction, an answer to \u201cwhy this programme?\u201d, and a few sentences in a group discussion that someone remembers. All three are spoken English under pressure, and all three improve with practice that someone corrects. This page covers what to do in the weeks between your result and your calls. We do not teach CAT content; [GDPI & Interview Preparation](/course-gdpi-preparation) trains the rounds.",
+      },
+      { t: "h2", text: "A rough calendar" },
+      {
+        t: "ol",
+        items: [
+          "**Result week.** Write your introduction and read it aloud. Record yourself once. It will sound different from how it reads.",
+          "**Weeks 1 to 2.** Prepare answers to the questions every panel asks: tell me about yourself, why this programme, strengths and weaknesses, a failure, where you see yourself. Short answers, one real example each.",
+          "**Weeks 2 to 3.** Practise group discussion with other people, out loud. Entering the discussion, adding a point, and disagreeing politely matter more than the number of words you speak.",
+          "**Call week.** Mock interviews with someone who stops you and says what went wrong. Do not memorise answers word for word; keep the first sentence and your example.",
+        ],
+      },
+      { t: "h2", text: "The English problems that cost candidates most" },
+      {
+        t: "ul",
+        items: [
+          "**Freezing at the first question.** A learnt opening line gets you started; after that you are only talking.",
+          "**Long answers that wander.** Panels stop you at 90 seconds. Start with the answer, then the example.",
+          "**Not entering a group discussion.** Waiting for a gap that never comes. A short opening phrase fixes more than extra vocabulary.",
+          "**Word-for-word translation.** Sentences built in your first language and translated lose their meaning. Short sentences in English are safer.",
+        ],
+      },
+      { t: "h2", text: "Is GDPI & Interview Preparation right for you?" },
+      {
+        t: "table",
+        head: ["What", "GDPI & Interview Preparation"],
+        rows: [
+          ["Classes", "13 live classes in 4 weeks"],
+          ["Batch", "About 6 learners"],
+          ["Fee", "₹4,999, inclusive of taxes"],
+          ["For", "Adults who already speak English and have a GD or interview within a few weeks"],
+          ["Not for", "CAT content, or anyone who cannot yet speak in full sentences"],
+        ],
+      },
+      {
+        t: "p",
+        text: "If you are not sure of your level, take the [level check](/english-speaking-level-test). If you speak well but freeze, [Interactive Speaking](/course-interactive-speaking) may fit first.",
+      },
+    ],
+  },
   "/spoken-english-for-beginners-india": {
     path: "/spoken-english-for-beginners-india",
     eyebrow: "Brush up the basics",
@@ -65,7 +128,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ["Batch", "About 6 learners, the same named teacher"],
           ["Fee", "₹1,499/month, inclusive of taxes, paid one month at a time"],
           ["How long", "Most learners stay 4–6 months, then move to Intermediate"],
-          ["Who", "Adults 18+ in India who understand English but struggle to speak it"],
+          ["Who", "Learners 16+ in India who understand English but struggle to speak it"],
         ],
       },
       { t: "h2", text: "Why apps and 30-student rooms do not fix this" },
@@ -512,7 +575,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1Accent: "The facts you can check",
     standfirst:
       "A registered Kolkata business, 7 years of live online classes, a public Google rating, monthly billing and a written refund rule: with a link for each so you can check it yourself.",
-    shortAnswer: `Yes. Learn With Smile is a registered sole proprietorship in Kolkata (GSTIN 19CFGPD7931C1ZL) that has taught live online spoken English for 7 years to 500+ adult learners. It is rated ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. You pay one month at a time through Razorpay (no auto-debit, no loans) and the refund rule is in writing.`,
+    shortAnswer: `Yes. Learn With Smile is a registered sole proprietorship in Kolkata (GSTIN 19CFGPD7931C1ZL) that has taught live online spoken English for 7 years to 500+ learners. It is rated ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. You pay one month at a time through Razorpay (no auto-debit, no loans) and the refund rule is in writing.`,
     image: IMG.teacherWoman,
     alt: "Learn With Smile teacher taking a live online English class",
     waMessage: "Hi, I want to check a few things before I join.",
@@ -528,7 +591,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           "**GSTIN:** 19CFGPD7931C1ZL. You can look it up on the GST portal.",
           "**Office:** 75/2/4, Raja Ram Mohan Roy Road, Kolkata 700008. One office; every class is live online.",
           "**Lead educator:** Sunanda Dey, with a team of trained teachers. Each batch keeps the same teacher. See [the educator page](/educator).",
-          "**Teaching since:** 7 years, 500+ adult learners.",
+          "**Teaching since:** 7 years, 500+ learners.",
         ],
       },
       { t: "h2", text: "Where to read the reviews" },
@@ -558,7 +621,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           "No school or government certificate.",
           "No job, salary or fluency guarantee.",
           "No IELTS course: IELTS scores come from the test board.",
-          "No classes for anyone under 18.",
+          "No classes for anyone under 16.",
           "No career counselling.",
         ],
       },
@@ -1004,155 +1067,6 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         course: "/course-communication-fundamentals",
-      },
-    ],
-  },
-  "/english-for-it-professionals-india": {
-    path: "/english-for-it-professionals-india",
-    eyebrow: "IT & GCC",
-    breadcrumb: "English for IT professionals",
-    h1: "Spoken English for IT professionals in India",
-    h1Accent: "Standups, tickets, client calls",
-    standfirst:
-      "You can write the ticket. The standup still goes silent. Interactive Speaking ₹1,599/month, or Communication Fundamentals ₹1,499/month if full sentences are the gap. About 6 learners. Inclusive of taxes. IST live.",
-    shortAnswer:
-      "If you cannot speak in full sentences yet, take Communication Fundamentals. If chat is fine and standups, tickets or clients freeze, take Interactive Speaking: ₹1,599/month, most notice a difference in 3–6 months, around 6 learners. No promotion guarantee.",
-    image: IMG.businessEnglish,
-    alt: "IT professional speaking in an English standup on a video call",
-    waMessage: "Hi, I work in IT and freeze on calls. I'd like a course consultation.",
-    ctaTitle: "Practise the standup live",
-    ctaBody: "Bring a real ticket. We will not rewrite your career. We will put you on the mic.",
-    faqTitle: "IT English: questions",
-    body: [
-      {
-        t: "p",
-        text: "Indian IT English is not a native accent. It is **yesterday / today / stuck** in 60 seconds, a ticket that names the owner, and a client call that repeats the number twice. Ananya’s standup story lives on the [presentations guide](/english-for-presentations-india). Neha’s client call lives on [client-call English](/english-for-client-calls-india).",
-      },
-      { t: "h2", text: "Which room" },
-      {
-        t: "table",
-        head: ["If this is true", "Take", "Fee"],
-        rows: [
-          [
-            "You cannot hold a simple conversation",
-            "Communication Fundamentals, 4–6 months",
-            "₹1,499/month",
-          ],
-          [
-            "You know the words and freeze on the standup",
-            "Interactive Speaking, usually 3–6 months",
-            "₹1,599/month",
-          ],
-          [
-            "Chat is fine; meetings, tickets, clients are not",
-            "Interactive Speaking, usually 3–6 months",
-            "₹1,599/month",
-          ],
-        ],
-      },
-      { t: "h2", text: "What the workplace drills cover for IT" },
-      {
-        t: "ul",
-        items: [
-          "Standup: yesterday, today, stuck. 60–90 seconds, no 18-slide deck.",
-          "Ticket English: action, owner, deadline. Not “please do the needful”.",
-          "Client call: names, numbers twice, next step, a time if you do not have the answer.",
-          "Email: the five swaps in [professional phrases](/blog/5-email-phrases-that-sound-more-professional).",
-        ],
-      },
-      { t: "h2", text: "Shifts, on-call, IST" },
-      {
-        t: "p",
-        text: "Afternoon, evening and night live batches. Recording is revision when a release overruns. A same-week reschedule only if a seat exists. [Working professionals](/english-for-working-professionals-india).",
-      },
-      {
-        t: "p",
-        text: "We do not guarantee a promotion, an onsite, or a CTC jump. Clearer communication removes one barrier. Performance reviews still weigh the rest.",
-      },
-      { t: "h2", text: "Options for IT staff, compared" },
-      {
-        t: "table",
-        caption: "Fair summary of what each format is built for. Many people combine two.",
-        head: ["Option", "Good for", "Where it falls short"],
-        rows: [
-          [
-            "Company L&D or soft-skills workshop",
-            "Free to you; matches company norms",
-            "Usually one-off or large groups: little repeated speaking with feedback",
-          ],
-          [
-            "Self-paced video courses (LinkedIn Learning, Coursera)",
-            "Frameworks for emails, meetings and presenting; any time",
-            "Nobody hears you speak: you can finish the course and still freeze",
-          ],
-          [
-            "Toastmasters club",
-            "Regular prepared speeches with peer evaluation; many Indian cities and companies host clubs",
-            "Peer feedback, not a teacher; little focus on call language or grammar",
-          ],
-          [
-            "1:1 tutor apps (Cambly, italki, Preply, EngVarta)",
-            "Flexible timing, plenty of talk time",
-            "Quality depends on the tutor you pick; usually no syllabus that tracks your errors",
-          ],
-          [
-            "AI voice practice (ChatGPT, Gemini voice modes)",
-            "Rehearsing tomorrow's standup at midnight, privately",
-            "No accountability; it rarely stops you on a repeated error unless you ask",
-          ],
-          [
-            "Learn With Smile Interactive Speaking",
-            "Live batch of about 6, same teacher, standups and client calls as role-plays",
-            "Fixed IST slots; group, not 1:1; ₹1,599/month, usually 3–6 months",
-          ],
-        ],
-      },
-      { t: "h2", text: "A standup, before and after" },
-      {
-        t: "example",
-        label: "Before: what goes silent",
-        lines: [
-          "“Actually yesterday I was working on that ticket only, the API one, and there were some issues, so I was checking…”",
-          "(pause)",
-          "“…so today I will try to complete.”",
-        ],
-      },
-      {
-        t: "example",
-        label: "After: 60 seconds, three beats",
-        lines: [
-          "Yesterday: I fixed the login timeout on the payments API. It's in review.",
-          "Today: I'll finish the retry logic and update the ticket by 3pm IST.",
-          "Blocker: I need staging access from DevOps. Arjun, can you check after this call?",
-        ],
-      },
-      {
-        t: "p",
-        text: "Same English level. The second version names the outcome, the time and the owner. That shape is what class drills until it comes out without thinking.",
-      },
-      { t: "h2", text: "Phrases for the moments that freeze IT calls" },
-      {
-        t: "table",
-        head: ["Moment", "Say"],
-        rows: [
-          [
-            "You didn't catch it",
-            "“Sorry, could you repeat the last part? I want to get the number right.”",
-          ],
-          ["You don't know yet", "“I don't have that yet: I'll confirm by 4pm IST.”"],
-          [
-            "Pushing back on scope",
-            "“We can do that, but it moves the release to Thursday. Which matters more?”",
-          ],
-          [
-            "Closing the call",
-            "“To recap: I'll fix the timeout, you'll send the logs, we check again on Friday.”",
-          ],
-        ],
-      },
-      {
-        t: "cta",
-        course: "/course-consultation",
       },
     ],
   },
