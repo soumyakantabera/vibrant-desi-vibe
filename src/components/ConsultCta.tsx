@@ -31,7 +31,7 @@ export function ConsultCta({
 }: {
   /** Page-specific consultation message, e.g. waConsult("Interactive Speaking"). */
   message?: string;
-  /** Page-specific chat message. */
+  /** Page-specific chat message; defaults to the consultation message. */
   chatMessage?: string;
   /** "dark" on green or ink backgrounds. */
   tone?: "light" | "dark";
@@ -70,7 +70,7 @@ export function ConsultCta({
           </p>
         </div>
         <a
-          href={chatHref(chatMessage, page)}
+          href={chatHref(chatMessage ?? message, page)}
           target="_blank"
           rel="noopener noreferrer"
           className={`btn btn-lg hidden whitespace-nowrap ${levelTest ? "" : "sm:inline-flex"} ${dark ? "wa-btn" : "btn-outline-wa"}`}
@@ -88,7 +88,7 @@ export function ConsultCta({
             <span className="hidden sm:inline">Check your level</span>
           </Link>
           <a
-            href={chatHref(chatMessage, page)}
+            href={chatHref(chatMessage ?? message, page)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn wa-btn duo-btn sm:min-h-[54px]"
@@ -102,7 +102,7 @@ export function ConsultCta({
       ) : (
         <p className={`mt-2 sm:hidden ${center ? "" : "text-center"}`}>
           <a
-            href={chatHref(chatMessage, page)}
+            href={chatHref(chatMessage ?? message, page)}
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex min-h-[48px] items-center gap-1.5 px-2 text-[15px] font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-brand-deep"}`}

@@ -1637,20 +1637,21 @@ html.js [data-viz="in"] .viz-draw {
 .fact-ink > span:last-child * {
   color: #1c1917 !important;
 }
-/* Second-row hero buttons: Check your level (saffron) and WhatsApp (green). */
+/* Second-row hero buttons: Check your level (amber, the same #F59E0B as the
+   fee tile above it, so the hero reads as one set) and WhatsApp (green). */
 .btn.level-btn {
-  background: #ffd36b;
+  background: #f59e0b;
   color: var(--ink);
-  border: 1.5px solid #ffd36b;
+  border: 0;
   border-radius: 100vmax;
 }
 .btn.level-btn:hover {
-  background: #ffc53d;
+  background: #e58f05;
 }
 .btn.wa-btn {
   background: #0b6e3a;
   color: #ffffff;
-  border: 1.5px solid #0b6e3a;
+  border: 0;
   border-radius: 100vmax;
 }
 .btn.wa-btn:hover {
