@@ -207,8 +207,8 @@ export function Nav() {
               data-cta-goal="whatsapp_chat"
               aria-label={CHAT_CTA}
             >
-              {/* Logo only: the label is for screen readers (aria-label). */}
-              <BrandIcon name="whatsapp" size={17} color="#128C4A" />
+              {/* Logo only, drawn in white on the green: the label is for screen readers (aria-label). */}
+              <BrandIcon name="whatsapp" size={17} color="#ffffff" />
             </a>
             <button
               type="button"
