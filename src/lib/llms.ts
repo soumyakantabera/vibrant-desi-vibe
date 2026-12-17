@@ -830,7 +830,8 @@ export function buildLlmsFullTxt(
   updated: string,
   part: LlmsPart = "core",
 ): string {
-  const picked = docs.filter((doc) => llmsPartFor(doc.path) === part);
+  // Pages kept out of search stay out of the AI files too (src/lib/noindex.ts).
+  const picked = docs.filter((doc) => llmsPartFor(doc.path) === part && !isNoindex(doc.path));
   const contents = picked.map((doc, i) => `${i + 1}. ${doc.title} — ${abs(doc.path)}`);
   const otherParts = (Object.keys(LLMS_PART_FILES) as LlmsPart[])
     .filter((p) => p !== part)

@@ -291,14 +291,6 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
     group: "choose",
   },
   {
-    to: "/spoken-english-for-beginners-india",
-    title: "Spoken English for beginners",
-    sub: "Not from zero: a brush-up of the basics, then full sentences. Fundamentals, ₹1,499/month.",
-    icon: "mic",
-    color: "sunshine",
-    group: "choose",
-  },
-  {
     to: "/intermediate-spoken-english-course-india",
     title: "Intermediate spoken English",
     sub: "Basic sentences work, flow does not. 4 months, grammar + talk, ₹1,999/mo.",
@@ -333,7 +325,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/how-long-to-learn-spoken-english",
     title: "How long it takes",
-    sub: "6 months from zero. 3 months workplace. 9–12 for Band 7+. Not 30 days.",
+    sub: "4–6 months to speak in full sentences. 3 months at work. Not 30 days.",
     icon: "clock",
     color: "indigo",
     group: "money",
