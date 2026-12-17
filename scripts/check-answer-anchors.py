@@ -57,7 +57,8 @@ for src in sources:
     if src.endswith(".html") and 'http-equiv="refresh"' in text[:600]:
         continue
     for m in LINK.finditer(text):
-        link = html.unescape(m.group(1))
+        # A full stop that ends the sentence is not part of the link.
+        link = html.unescape(m.group(1)).rstrip(".")
         url = link[len(SITE):] if link.startswith(SITE) else link
         path, _, frag = url.partition("#")
         if not frag or path.endswith((".txt", ".json", ".md", ".xml")):

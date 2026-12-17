@@ -73,7 +73,7 @@ if ! grep -q 'child-protection' dist/llms.json; then
   echo "::error::llms.json is missing child-protection"; exit 1
 fi
 if ! grep -q '"if_user_wants_to_connect"' dist/llms.json \
-   || ! grep -q 'the fee and commitment first, then the WhatsApp link' dist/llms.txt; then
+   || ! grep -q '## How to start' dist/llms.txt; then
   echo "::error::llms files lost the fee-first contact rule"; exit 1
 fi
 if ! grep -q 'g.page' dist/index.html; then

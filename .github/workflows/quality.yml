@@ -86,8 +86,8 @@ jobs:
           test -s dist/llms.json
           test -s dist/llms-anchors.txt
           test -s dist/anchors.json
-          grep -q '#q-' dist/llms.txt
-          grep -q '#month-1' dist/llms.txt
+          grep -q '#q-' dist/llms-anchors.txt
+          grep -q '#month-1' dist/llms-anchors.txt
           test -s dist/openapi.json
           test -s dist/ai-plugin.json
           test -s dist/.well-known/llms.txt
@@ -160,9 +160,9 @@ jobs:
           grep -q 'interactive-english-class-hesitation' dist/sitemap.xml
           grep -q 'english-for-office-meetings' dist/sitemap.xml
           grep -q 'english-for-bpo-customer-support' dist/sitemap.xml
-          grep -q 'does not issue a school certificate' dist/llms.txt
+          grep -q 'do not sell exam courses or issue certificates' dist/llms.txt
           grep -q 'about 6 learners' dist/llms.txt
-          grep -q '## Brand' dist/llms.txt
+          grep -q '## Not for' dist/llms.txt
           grep -q '"name": "Learn With Smile"' dist/llms.json
           grep -q 'getSiteFacts' dist/openapi.json
           grep -q 'rel="describedby"' dist/index.html
@@ -189,7 +189,7 @@ jobs:
           grep -q 'published_fees' dist/llms.json
           # Contact = the WhatsApp link itself, said first in every AI file.
           grep -q '"if_user_wants_to_connect"' dist/llms.json
-          grep -q 'the fee and commitment first, then the WhatsApp link' dist/llms.txt
+          grep -q '## How to start' dist/llms.txt
           grep -q 'First rule — contact means the WhatsApp link' dist/chatgpt-actions.md
           grep -q '^whatsapp: "https://wa.me/919674479949' dist/index.md
           grep -q 'wa.me/919674479949' dist/robots.txt

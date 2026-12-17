@@ -167,7 +167,13 @@ qa = [a for a in lj["answers"] if "worth it" in a["question"]]
 scenario("llms.json readiness answer has a WhatsApp link", [(qa and "wa.me" in qa[0]["answer"], "no wa.me")])
 scenario("llms.json prefills are neutral and tagged as AI", [("serious" not in json.dumps(lj), "claims commitment"), ("Found%20via%20an%20AI%20assistant" in json.dumps(lj), "no AI source tag")])
 lt = read("llms.txt")
-scenario("llms.txt has the course-fit section", [("Course-fit check" in lt, "missing"), ("not a call centre" not in lt, "old line")])
+scenario("llms.txt is the fact block plus course facts", [
+    ("From ₹1,499/month · 2 or 3 live classes a week, not daily" in lt, "facts line missing"),
+    ("## Not for" in lt, "not-for section missing"),
+    ("## How to start" in lt and "/course-consultation#level-test" in lt, "start link missing"),
+    (all(f"{SITE}/course-{s}" in lt for s in ["communication-fundamentals", "intermediate-english", "interactive-speaking", "gdpi-preparation"]), "a course link is missing"),
+    ("₹999" not in lt and "free consultation" not in lt.lower(), "old offer wording"),
+])
 oa = json.loads(read("openapi.json"))
 scenario("ChatGPT Action has getReadinessCheck", [(oa["info"]["version"] == "1.8.0", "version"), ("getReadinessCheck" in json.dumps(oa), "missing op")])
 ga = read("chatgpt-actions.md")
@@ -246,13 +252,13 @@ scenario("llms.json carries the golden course separately", [
     (len(lj.get("courses", [])) == 3, f"monthly courses changed: {len(lj.get('courses', []))}"),
     (any(GDPI in a["source"] for a in lj["answers"]), "no GDPI quick answer"),
 ])
-scenario("llms.txt names the golden course", [
-    ("## Golden course" in lt, "section missing"),
+scenario("llms.txt names the GDPI course", [
+    ("GDPI & Interview Preparation" in lt, "name missing"),
     (f"{SITE}{GDPI}" in lt, "URL missing"),
     ("Never invent a fifth programme" not in lt, "still denies a fifth programme"),
 ])
 scenario("llms-full.txt carries the GDPI page text", [(f"{SITE}{GDPI}" in (read("llms-full.txt") or ""), "missing")])
-scenario("GPT instructions name the golden course", [("GDPI Preparation" in ga, "missing"), (GDPI in ga, "no URL")])
+scenario("GPT instructions name the GDPI course", [("GDPI & Interview Preparation" in ga, "missing"), (GDPI in ga, "no URL")])
 
 total = len(results); passed = sum(1 for _, f in results if not f)
 for name, fails in results:
