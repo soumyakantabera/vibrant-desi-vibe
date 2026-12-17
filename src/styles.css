@@ -4236,14 +4236,15 @@ main h1 {
    labels are rounded squares with squircle corners (Chrome and Edge draw a
    true squircle; other browsers show the same radius as a plain rounded
    corner). Big cards, buttons and anything tappable keep their usual shape.
-   - .shape-tile   small cards: hero fact tiles, stat tiles (16px).
-   - .label-shape  labels, tags, level bands and icon squares (10px);
+   - .shape-tile   small cards: hero fact tiles, stat tiles (36px; a squircle
+                   needs a big radius to read as one, at 16px it looks square).
+   - .label-shape  labels, tags, level bands and icon squares (14px);
                    .eyebrow, .pill and the GDPI tags follow it.
    A label inside a tappable card or link stays a pill (e.g. "From B1" on
    the home page course cards). */
 :root {
-  --radius-tile: 1rem;
-  --radius-label: 0.625rem;
+  --radius-tile: 2.25rem;
+  --radius-label: 0.875rem;
 }
 .shape-tile {
   border-radius: var(--radius-tile);
