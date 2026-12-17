@@ -476,15 +476,7 @@ export function CoursePage({
       {/* The template (strategy, "Template for every course page"): answer,
           for you / not for you, inside a class, honest timeline, teacher,
           stories, fee box, FAQ, check your level. */}
-      {story ? (
-        <CourseAnswer slug={feeKey as CourseSlug} />
-      ) : (
-        <section className="hero-light lg:hidden bg-paper py-8">
-          <div className="container-x flex justify-center">
-            <div className="relative w-full max-w-[28rem]">{snapshot}</div>
-          </div>
-        </section>
-      )}
+      {story && <CourseAnswer slug={feeKey as CourseSlug} />}
 
       {data.native && <NativeBlock native={data.native} />}
 

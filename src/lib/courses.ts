@@ -88,6 +88,10 @@ export const COURSES: Record<string, CourseData> = {
     ],
     faqs: [
       {
+        q: "How often are the classes?",
+        a: "3 live classes a week of 60 minutes at fixed times, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
+      },
+      {
         q: "Who is Communication Fundamentals for?",
         a: "For learners in India who know some English, or learnt it at school and lost it, and want to speak it. The course starts with a complete brush-up of the basics (grammar, everyday words, sentence patterns), then you speak in every class. You need to be able to read simple English.",
       },
@@ -415,6 +419,10 @@ export const COURSES: Record<string, CourseData> = {
     },
     faqs: [
       {
+        q: "How often are the classes?",
+        a: "2 live classes a week of 90 minutes at fixed times, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
+      },
+      {
         q: "Does Intermediate cover business emails and workplace English?",
         a: "Yes. Intermediate English Communication (₹1,999/month, inclusive of taxes, 2 live classes a week) covers workplace emails, updates and follow-ups, professional tone, polite disagreement and saying no: with the grammar that makes them sound right. For meetings, client calls, stand-ups and presentations under pressure, take Interactive Speaking (₹1,599/month, 2 live classes a week).",
       },
@@ -531,6 +539,10 @@ export const COURSES: Record<string, CourseData> = {
       },
     ],
     faqs: [
+      {
+        q: "How often are the classes?",
+        a: "2 live classes a week of 90 minutes at fixed times, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
+      },
       {
         q: "Is this a Business English course?",
         a: "It covers the speaking side of Business English. Interactive Speaking (₹1,599/month, inclusive of taxes, 2 live classes a week, about 6 learners) includes team meetings, status updates, client calls, clarifying requirements and presentations with Q&A, as live role-plays. Workplace emails and professional tone are in Intermediate English Communication (₹1,999/month).",
