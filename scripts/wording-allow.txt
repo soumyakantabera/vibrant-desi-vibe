@@ -169,4 +169,4 @@ src/lib/seo.ts:// December 2026 audit: not complete beginners.
 src/lib/noindex.ts:answered "yes" to complete beginners
 src/lib/noindex.ts:"/spoken-english-for-beginners-india",
 src/lib/courses.ts:Not for complete beginners.
-src/lib/courses.ts:a: "Not complete beginners.
+src/lib/courses.ts:Not complete beginners. Communication Fundamentals
