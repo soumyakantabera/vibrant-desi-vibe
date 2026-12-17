@@ -44,7 +44,7 @@ function Page() {
   const page = PAGES[PATH];
   return (
     <GuidePage
-      eyebrow="Interactive English · 3 months"
+      eyebrow="Interactive Speaking · 3–6 months"
       breadcrumb="Interactive English"
       h1={
         <>
