@@ -1,6 +1,7 @@
 const BANDS = ["A1", "A2", "B1", "B2", "C1"] as const;
-/** Bands above the minimum, in the fact tiles' rose and blue. */
-const ABOVE = ["bg-[#D61A45]", "bg-[#2563EB]", "bg-[#7C3AED]"] as const;
+/** Bands above the minimum: frosted, like the fact tiles, so the bar reads as
+ *  information and not as a row of buttons. Only the minimum is coloured. */
+const ABOVE = ["bg-white/15", "bg-white/15", "bg-white/15"] as const;
 type Band = (typeof BANDS)[number];
 
 /**

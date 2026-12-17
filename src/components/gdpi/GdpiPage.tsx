@@ -204,7 +204,7 @@ function CurriculumCtas({ block = false }: { block?: boolean }) {
       <Link
         to={CONSULTATION_PATH}
         hash="level-test"
-        className={`btn btn-sun btn-lg consult-btn ${w}`}
+        className={`btn btn-primary btn-lg consult-btn ${w}`}
         data-cta-goal="consultation"
       >
         <Icon name="compass" size={19} />
@@ -212,7 +212,7 @@ function CurriculumCtas({ block = false }: { block?: boolean }) {
       </Link>
       <WaButton
         message={GDPI.waCurriculum}
-        variant="outline"
+        variant="wa"
         size="lg"
         className={w}
         goal="gdpi_curriculum"

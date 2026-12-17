@@ -12,7 +12,7 @@ import { LEVEL_TEST_PATH } from "@/lib/level-test";
  * WhatsApp is the quieter second option.
  *
  * Phone: a full-width button at least 52 px tall, "Free · live with an English teacher" under it, then "or ask on WhatsApp" as a text link.
- * Computer: the same button and subtitle, with Ask on WhatsApp as an outlined
+ * Computer: the same button and subtitle, with Ask on WhatsApp as a green
  * button beside it. The facts line follows, so the fee and format are read
  * before anyone taps.
  *
@@ -59,7 +59,7 @@ export function ConsultCta({
           <Link
             to={CONSULTATION_PATH}
             hash="level-test"
-            className={`btn btn-sun btn-lg consult-btn w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
+            className={`btn btn-primary btn-lg consult-btn w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
             data-cta-goal="consultation"
           >
             <Icon name="compass" size={19} />
@@ -144,7 +144,7 @@ export function ConsultButton({
     <Link
       to={CONSULTATION_PATH}
       hash="level-test"
-      className={`btn btn-sun ${size === "lg" ? "btn-lg" : ""} consult-btn ${className}`}
+      className={`btn btn-primary ${size === "lg" ? "btn-lg" : ""} consult-btn ${className}`}
       data-cta-goal="consultation"
     >
       <Icon name="compass" size={size === "lg" ? 19 : 16} />

@@ -76,7 +76,7 @@ export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabCha
         to={CONSULTATION_PATH}
         hash="level-test"
         tabIndex={hidden ? -1 : undefined}
-        className="btn btn-sun min-h-[52px] flex-1 flex-col gap-0 px-3 py-1.5 leading-tight"
+        className="btn btn-primary min-h-[52px] flex-1 flex-col gap-0 px-3 py-1.5 leading-tight"
         data-cta-goal="consultation"
       >
         <span className="inline-flex items-center gap-1.5 text-[15px] font-bold">

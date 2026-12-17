@@ -63,17 +63,10 @@ function Page() {
             Talk to an English teacher <span className="text-sunshine">before you join.</span>
           </h1>
           <ul className="mt-4 flex flex-wrap gap-2">
-            {CONSULTATION.pills.map((pill, i) => (
+            {CONSULTATION.pills.map((pill) => (
               <li
                 key={pill}
-                className={`rounded-full px-3 py-1.5 text-xs font-display font-extrabold ${
-                  [
-                    "bg-[#D61A45] text-white",
-                    "bg-[#2563EB] text-white",
-                    "fact-ink bg-[#F59E0B]",
-                    "bg-white text-ink",
-                  ][i % 4]
-                }`}
+                className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-display font-extrabold text-white"
               >
                 <span>{pill}</span>
               </li>
@@ -82,7 +75,7 @@ function Page() {
           <div className="mt-6 max-w-md" data-consult-cta>
             <a
               href="#level-test"
-              className="btn btn-sun btn-lg consult-btn w-full"
+              className="btn btn-primary btn-lg consult-btn w-full"
               data-cta-goal="consultation"
             >
               <Icon name="compass" size={19} />
@@ -205,7 +198,7 @@ function Page() {
         title="Questions about the consultation"
         subtitle="WhatsApp replies 10am–midnight IST."
         cta={
-          <a href="#level-test" className="btn btn-sun btn-lg" data-cta-goal="consultation">
+          <a href="#level-test" className="btn btn-primary btn-lg" data-cta-goal="consultation">
             <Icon name="compass" size={18} /> <span>{DEMO_CTA}</span>
           </a>
         }

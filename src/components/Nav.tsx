@@ -194,7 +194,7 @@ export function Nav() {
             <Link
               to={CONSULTATION_PATH}
               hash="level-test"
-              className="hidden shrink-0 whitespace-nowrap xl:inline-flex btn btn-sun btn-sm"
+              className="hidden shrink-0 whitespace-nowrap xl:inline-flex btn btn-primary btn-sm"
               data-cta-goal="consultation"
             >
               <Icon name="compass" size={16} /> {DEMO_CTA}

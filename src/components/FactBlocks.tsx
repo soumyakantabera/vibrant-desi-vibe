@@ -20,22 +20,24 @@ const LIGHT_ICON = {
   indigo: "bg-indigo-pop text-white",
 } as const;
 
-/* On dark sections each fact is a flat, solid tile (no border, no gradient)
-   in a professional, vibrant set: amber fee, rose format, blue batch. */
+/* On dark sections each fact is a frosted tile: a faint white surface with
+   white text, and the colour only in the small icon chip. Tiles are
+   information, so they never take a button's solid fill (blue, WhatsApp
+   green) and can't be mistaken for something to tap. */
 const DARK = {
-  sun: "fact-ink bg-[#F59E0B]",
-  brand: "bg-[#D61A45] text-white",
-  indigo: "bg-[#2563EB] text-white",
+  sun: "bg-white/10 text-white",
+  brand: "bg-white/10 text-white",
+  indigo: "bg-white/10 text-white",
 } as const;
 const DARK_SUB = {
-  sun: "",
-  brand: "text-white",
-  indigo: "text-white",
+  sun: "text-white/80",
+  brand: "text-white/80",
+  indigo: "text-white/80",
 } as const;
 const DARK_ICON = {
-  sun: "bg-white/90 text-[#B45309]",
-  brand: "bg-white/90 text-[#D61A45]",
-  indigo: "bg-white/90 text-[#2563EB]",
+  sun: "bg-sunshine text-ink",
+  brand: "bg-[#ffb4a6] text-ink",
+  indigo: "bg-[#b9caff] text-ink",
 } as const;
 
 /**

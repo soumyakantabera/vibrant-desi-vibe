@@ -840,15 +840,23 @@ section > .container-x {
     font-size: 0.85rem;
     min-height: 40px;
   }
-  /* Primary CTA: deepened green lifts white-text contrast to ~6.3:1 (was 5.2:1)
-     while staying in the brand-green family. */
+  /* ---- Button colour system (December 2026) ----
+     Buttons are solid pills; tiles (fee, format, batch, level bands, pills)
+     are information and never use these fills, so a tap target is always
+     obvious.
+       Blue  (.btn-primary)       the page's main action: Book a consultation,
+                                  Start, Next. White text 5.5:1.
+       Green (.btn-wa)            WhatsApp only, with the WhatsApp mark.
+       Outline (.btn-outline)     any other option. Ink on light surfaces,
+                                  white on dark ones (.level-btn, ghost-white).
+     .btn-sun is kept as an alias of .btn-primary for older markup. */
   .btn-primary {
-    background: var(--brand);
+    background: var(--indigo-pop);
     color: #fff;
-    box-shadow: 0 10px 24px -12px rgba(4, 129, 91, 0.55);
+    box-shadow: 0 10px 24px -12px rgba(47, 91, 234, 0.55);
   }
   .btn-primary:hover {
-    background: #036a4b;
+    background: #2449c4;
   }
   .btn-primary,
   .btn-primary:link,
@@ -879,7 +887,7 @@ section > .container-x {
     -webkit-text-fill-color: #053b1e !important;
     border: 0;
   }
-  /* Consultation CTA: royal blue reads as trust (was mustard, which read cheap). */
+  /* Alias of .btn-primary (royal blue). */
   .btn-sun {
     background: var(--indigo-pop);
     color: #fff;
@@ -916,14 +924,24 @@ section > .container-x {
     background: #ffb51f;
     box-shadow: 0 14px 28px -12px rgba(178, 112, 0, 0.7);
   }
+  /* Secondary option: outline only, never a fill, so it never competes with
+     the blue main action or reads as a WhatsApp button. */
   .btn-outline {
     background: transparent;
-    color: var(--brand-deep);
-    border: 2px solid var(--brand);
+    color: var(--ink);
+    border: 2px solid rgba(20, 33, 61, 0.55);
   }
   .btn-outline:hover {
-    background: var(--brand);
+    background: rgba(20, 33, 61, 0.06);
+    border-color: var(--ink);
+  }
+  :is(.hero-teal, .bg-brand, .bg-brand-deep, .bg-ink) .btn-outline {
     color: #fff;
+    border-color: rgba(255, 255, 255, 0.75);
+  }
+  :is(.hero-teal, .bg-brand, .bg-brand-deep, .bg-ink) .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #fff;
   }
   .btn-white {
     background: #fff;
@@ -1098,8 +1116,14 @@ button.btn.btn-chunky.btn-wa {
   box-shadow: 0 5px 0 0 #128c7e;
 }
 a.btn.btn-chunky.btn-sun,
-button.btn.btn-chunky.btn-sun {
+button.btn.btn-chunky.btn-sun,
+a.btn.btn-chunky.btn-primary,
+button.btn.btn-chunky.btn-primary {
   box-shadow: 0 5px 0 0 #1d3fae;
+}
+a.btn.btn-chunky.btn-outline,
+button.btn.btn-chunky.btn-outline {
+  box-shadow: 0 5px 0 0 rgba(20, 33, 61, 0.25);
 }
 a.btn.btn-chunky:hover,
 button.btn.btn-chunky:hover {
@@ -1631,22 +1655,23 @@ html.js [data-viz="in"] .viz-draw {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
 }
-/* Dark text on the amber fact tile, wherever the tile sits (dark bands force
-   white text on li and span). */
-.fact-ink > span:last-child,
-.fact-ink > span:last-child * {
-  color: #1c1917 !important;
-}
-/* Second-row hero buttons: Check your level (amber, the same #F59E0B as the
-   fee tile above it, so the hero reads as one set) and WhatsApp (green). */
+/* Second-row hero buttons: Check your level (a white outline, the secondary
+   style on dark heroes) and WhatsApp (green). Neither shares a colour with the
+   fact tiles above, so tiles read as information and these read as buttons. */
 .btn.level-btn {
-  background: #f59e0b;
-  color: var(--ink);
-  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
   border-radius: 100vmax;
 }
 .btn.level-btn:hover {
-  background: #e58f05;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+.hero-light .btn.level-btn,
+.hero-light .btn.level-btn * {
+  color: var(--ink);
+  border-color: rgba(20, 33, 61, 0.55);
 }
 .btn.wa-btn {
   background: #25d366;
@@ -1664,7 +1689,7 @@ html.js [data-viz="in"] .viz-draw {
 }
 .hero-teal .btn.level-btn,
 .hero-teal .btn.level-btn * {
-  color: var(--ink);
+  color: #ffffff;
 }
 .hero-teal .btn.wa-btn,
 .hero-teal .btn.wa-btn * {
