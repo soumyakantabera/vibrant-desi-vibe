@@ -1,6 +1,5 @@
 import type { PageSeo } from "@/lib/seo";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
-import { LEVEL_TEST_LANG_PATHS } from "@/lib/level-test-i18n";
 import { RATING } from "@/lib/rating";
 import { CITIES, cityFaqs } from "@/lib/cities";
 import { BEFORE_YOU_PAY_PATH, FAIR_BILLING } from "@/lib/fair-fees";
@@ -10,130 +9,55 @@ const UPDATED = "2026-09-22";
 const CITY_UPDATED = "2026-10-30";
 
 const NEW_GUIDES: Record<string, PageSeo> = {
-  // The level test in Hindi and Bengali — same test, same scoring, own URL so
-  // people who search in their language land on it.
-  [LEVEL_TEST_LANG_PATHS.hi]: {
-    path: LEVEL_TEST_LANG_PATHS.hi,
-    lang: "hi-IN",
-    title: "English Speaking Test हिंदी में | फ़्री लेवल टेस्ट",
-    description:
-      "1 मिनट का फ़्री English speaking level test, हिंदी में: सिर्फ़ 4 आसान सवाल, आपका लेवल (A1–B2) और सही कोर्स। नतीजा सीधे WhatsApp पर। क्लास ₹999/माह से।",
-    shortTitle: "English speaking test (Hindi)",
-    keywords: [
-      "english speaking test in hindi",
-      "english level test hindi",
-      "english bolne ka level test",
-      "spoken english test hindi free",
-      "मेरी English का लेवल",
-    ],
-    ogImage: "/og/default.jpg",
-    priority: 0.8,
-    changefreq: "monthly",
-    dateModified: "2026-11-16",
-    breadcrumb: [
-      { name: "Guides", path: "/guides" },
-      { name: "English speaking test (Hindi)", path: LEVEL_TEST_LANG_PATHS.hi },
-    ],
-    summary:
-      "Hindi version of the free English speaking level self-check: 4 can-do questions in Hindi scored 0–2 (out of 8) plus a goal. 0–4 → Basic Spoken English — Hindi to English ₹999/mo; 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: GDPI & Interview Preparation ₹4,999 (1 month)). The result opens WhatsApp with a Hindi message and the score.",
-    faqs: [
-      {
-        q: "मैं अपना English बोलने का लेवल फ़्री में कैसे जानूँ?",
-        a: "सिर्फ़ 4 आसान सवालों का ईमानदारी से जवाब दें — हर सवाल पर 2, 1 या 0 नंबर, कुल 8 में से। 0–2 शुरुआत, 3–4 बेसिक बन रहा है, 5–6 वाक्य जोड़ने का लेवल, 7–8 परफ़ॉर्म करने को तैयार। यह टेस्ट 1 मिनट का है, फ़्री है, और नतीजा सीधे WhatsApp पर भेजा जा सकता है।",
-      },
-      {
-        q: "क्या यह टेस्ट कोई सर्टिफ़िकेट देता है?",
-        a: "नहीं। यह सेल्फ़-चेक है, ताकि आप सही कोर्स से शुरू करें। वीज़ा या यूनिवर्सिटी को सर्टिफ़िकेट चाहिए तो IELTS जैसा आधिकारिक टेस्ट दें। भारत में ज़्यादातर इंटरव्यू में आपकी बोलचाल देखी जाती है, सर्टिफ़िकेट नहीं।",
-      },
-      {
-        q: "कम स्कोर आया तो कहाँ से शुरू करूँ?",
-        a: "0–4 स्कोर पर Basic Spoken English — Hindi to English से शुरू करें: 6 महीने, ₹999/माह टैक्स सहित, लगभग 6 लोगों का लाइव बैच। टीचर ज़रूरत पड़ने पर हिंदी में समझाती हैं, फिर वापस English।",
-      },
-    ],
-  },
-  [LEVEL_TEST_LANG_PATHS.bn]: {
-    path: LEVEL_TEST_LANG_PATHS.bn,
-    lang: "bn-IN",
-    title: "English Speaking Test বাংলায় | ফ্রি লেভেল টেস্ট",
-    description:
-      "1 মিনিটের ফ্রি English speaking level test, বাংলায়: মাত্র 4টা সহজ প্রশ্ন, আপনার লেভেল (A1–B2) আর ঠিক কোর্স। ফলাফল সোজা WhatsApp-এ। ₹999/মাস থেকে।",
-    shortTitle: "English speaking test (Bengali)",
-    keywords: [
-      "english speaking test in bengali",
-      "english level test bangla",
-      "spoken english test bengali free",
-      "ইংরেজি বলার লেভেল টেস্ট",
-    ],
-    ogImage: "/og/default.jpg",
-    priority: 0.8,
-    changefreq: "monthly",
-    dateModified: "2026-11-16",
-    breadcrumb: [
-      { name: "Guides", path: "/guides" },
-      { name: "English speaking test (Bengali)", path: LEVEL_TEST_LANG_PATHS.bn },
-    ],
-    summary:
-      "Bengali version of the free English speaking level self-check: 4 can-do questions in Bengali scored 0–2 (out of 8) plus a goal. 0–4 → Basic Spoken English ₹999/mo (teacher can explain in Bengali); 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: GDPI & Interview Preparation ₹4,999 (1 month)). The result opens WhatsApp with a Bengali message and the score.",
-    faqs: [
-      {
-        q: "নিজের ইংরেজি বলার লেভেল ফ্রিতে কীভাবে জানব?",
-        a: "মাত্র 4টা সহজ প্রশ্নের সৎ উত্তর দিন — প্রতিটিতে 2, 1 বা 0, মোট 8-এর মধ্যে। 0–2 শুরুর ধাপ, 3–4 বেসিক তৈরি হচ্ছে, 5–6 বাক্য জোড়ার ধাপ, 7–8 পারফর্ম করার জন্য তৈরি। টেস্টটা 1 মিনিটের, ফ্রি, আর ফলাফল সোজা WhatsApp-এ পাঠানো যায়।",
-      },
-      {
-        q: "এই টেস্ট কি সার্টিফিকেট দেয়?",
-        a: "না। এটা সেল্ফ-চেক, যাতে ঠিক কোর্স থেকে শুরু করতে পারেন। ভিসা বা ইউনিভার্সিটির জন্য সার্টিফিকেট লাগলে IELTS-এর মতো অফিসিয়াল পরীক্ষা দিন। ভারতে বেশিরভাগ ইন্টারভিউতে আপনি কেমন বলেন সেটাই দেখা হয়।",
-      },
-      {
-        q: "কম স্কোর হলে কোথা থেকে শুরু করব?",
-        a: "0–4 হলে Basic Spoken English দিয়ে শুরু করুন: 6 মাস, ₹999/মাস ট্যাক্স সহ, প্রায় 6 জনের লাইভ ব্যাচ। দরকার হলে টিচার বাংলায় বুঝিয়ে দেন, তারপর আবার ইংরেজিতে।",
-      },
-    ],
-  },
   [LEVEL_TEST_PATH]: {
     path: LEVEL_TEST_PATH,
-    title: "Free English Speaking Level Test | 1 Minute",
+    title: "Spoken English Level Check: A Teacher Reviews Your Speaking",
     description:
-      "Free 1-minute English speaking level test: 4 can-do questions, your level (A1–B2) and the course that fits, from ₹999/mo. Send your result on WhatsApp.",
-    shortTitle: "English speaking level test",
+      "A 1-minute self-check, then a live consultation or a 2-minute voice note reviewed by a teacher within 24 hours. Get your level and the course that fits.",
+    shortTitle: "Spoken English level check",
     keywords: [
       "english speaking test",
       "english speaking level test",
-      "english speaking test online free",
+      "spoken english level check",
       "check my english speaking level",
-      "english speaking assessment test",
-      "english level test free india",
+      "english speaking assessment",
+      "english level test india",
       "which spoken english course should i join",
     ],
     ogImage: "/og/default.jpg",
     priority: 0.85,
     changefreq: "monthly",
-    dateModified: "2026-11-16",
+    dateModified: "2026-12-17",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
-      { name: "Speaking level test", path: LEVEL_TEST_PATH },
+      { name: "Level check", path: LEVEL_TEST_PATH },
     ],
     summary:
-      "Free English speaking level self-check: 4 can-do questions (one per level) scored 0–2, out of 8, plus a goal. 5 taps. 0–4 → Basic Spoken English ₹999/mo; 5–6 → Intermediate ₹1,999/mo (work goal: Interactive ₹1,599/mo); 7–8 → Interactive Speaking ₹1,599/mo (interview goal: GDPI & Interview Preparation ₹4,999 (1 month)). Result opens WhatsApp with the score prefilled; a teacher confirms the level in a free group consultation. Self-check, not a certificate. Also in Hindi and Bengali.",
+      "The 1-minute spoken English self-check: 4 can-do questions scored 2/1/0 (out of 8), then goal, deadline and whether you can attend 2 or 3 fixed live classes a week. Seven taps. 0–2 around A1 and 3–4 around A2 → Communication Fundamentals ₹1,499/month (A1 starts with the brush-up); 5–6 around B1 → Intermediate English Communication ₹1,999/month; 7–8 around B1+ to B2 → Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) for an interview within a month. The result opens WhatsApp with every answer written in: book a live course consultation or send a 2-minute voice note for a teacher's review within 24 hours. A rough level, not a certificate. English only.",
     faqs: [
       {
-        q: "How can I test my English speaking level online for free?",
-        a: "Answer four can-do questions honestly (introducing yourself, the past tense, a one-minute talk, and a meeting or interview) scoring 2, 1 or 0 for each, out of 8. 0–2 is starting out, 3–4 building basics, 5–6 connecting sentences, 7–8 ready to perform. Learn With Smile’s free 1-minute test at /english-speaking-level-test does the scoring and suggests one course; a teacher confirms it in a free consultation.",
+        q: "How can I check my English speaking level online?",
+        a: "Answer four can-do questions honestly (introducing yourself, the past tense, a one-minute talk, and a meeting or interview), scoring 2, 1 or 0 for each, out of 8. 0–2 is around A1, 3–4 around A2, 5–6 around B1 and 7–8 around B1+ to B2. Learn With Smile's 1-minute level check at /english-speaking-level-test does the scoring, asks your goal, deadline and whether you can attend fixed classes, and suggests one course. A teacher then hears you in a live course consultation or reviews a 2-minute voice note.",
+      },
+      {
+        q: "Is the level check free?",
+        a: "Yes. The self-check, the live course consultation and the voice-note review have no charge. You pay only if you join a course, one month at a time.",
       },
       {
         q: "Is this English speaking test a certificate?",
-        a: "No. It is a self-check that points you to the right class. If a university, visa or employer asks for a certified score, sit an exam such as IELTS with the official test board. Most Indian job interviews judge how you speak in the room, not a certificate.",
+        a: "No. Your band is a rough level that points you to the right course. If a university, visa or employer asks for a certified score, sit an exam such as IELTS with the official test board. Most Indian job interviews judge how you speak in the room, not a certificate.",
       },
       {
         q: "What English speaking level do I need for a job in India?",
-        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this test that is roughly 5–8 out of 8. Below that, start with Basic Spoken English; at 7–8 with an interview coming, GDPI & Interview Preparation (1 month).",
+        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this check that is roughly 5–8 out of 8. Below that, start with Communication Fundamentals; at 7–8 with an interview within a month, GDPI & Interview Preparation.",
       },
       {
         q: "What do A1, A2, B1 and B2 mean?",
         a: "They are levels on the CEFR, the European scale used worldwide. A1: basic phrases. A2: simple everyday sentences. B1: can talk about familiar topics and give reasons. B2: can speak fluently enough with strangers, at work and in interviews. C1 and C2 are advanced and near-native.",
       },
       {
-        q: "What should I do after the test?",
-        a: "Tap “Send my result on WhatsApp”. The message carries your score, level and goal, so a teacher can confirm your level and suggest one room in a free group consultation: advice, not a class. Fees start at ₹999/month inclusive of taxes, billed one month at a time.",
+        q: "What should I do after the level check?",
+        a: "Tap Book a consultation: WhatsApp opens with your score, goal, deadline and fixed-class answer written in, and we reply with the next session's time. Or tap Send a voice note and record 2 minutes about your studies or work; a teacher replies within 24 hours. Fees start at ₹1,499/month inclusive of taxes, billed one month at a time.",
       },
     ],
   },
@@ -305,7 +229,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What do I get in the free consultation?",
-        a: "A named diagnosis of your problem, one course recommendation with fee and IST slot in writing, and answers to every question you bring. It is counselling, not a class: unlike a counsellor pitch or 15 minutes of app talk. Details: https://www.learnwithsmile.app/free-consultation",
+        a: "A named diagnosis of your problem, one course recommendation with fee and IST slot in writing, and answers to every question you bring. It is counselling, not a class: unlike a counsellor pitch or 15 minutes of app talk. Details: https://www.learnwithsmile.app/course-consultation",
       },
     ],
   },

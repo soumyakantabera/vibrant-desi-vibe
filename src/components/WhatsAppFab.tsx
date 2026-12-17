@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 
 import { BrandIcon } from "./BrandIcon";
 import { Icon } from "./Icon";
-import { CONSULT_SUBTITLE_SHORT, DEMO_CTA, chatHref, consultHref } from "@/lib/whatsapp";
+import { CONSULT_SUBTITLE_SHORT, DEMO_CTA, chatHref } from "@/lib/whatsapp";
+import { CONSULTATION_PATH } from "@/lib/consultation";
 import { usePageLabel } from "@/lib/use-page-label";
 
 /** A page's own chat message for the WhatsApp icon (kept for existing callers). */
@@ -70,10 +72,9 @@ export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabCha
       role="region"
       aria-label="Book a consultation"
     >
-      <a
-        href={consultHref(message, page)}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to={CONSULTATION_PATH}
+        hash="level-test"
         tabIndex={hidden ? -1 : undefined}
         className="btn btn-sun min-h-[52px] flex-1 flex-col gap-0 px-3 py-1.5 leading-tight"
         data-cta-goal="consultation"
@@ -82,7 +83,7 @@ export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabCha
           <Icon name="compass" size={16} /> {DEMO_CTA}
         </span>
         <span className="text-[11.5px] font-semibold opacity-90">{CONSULT_SUBTITLE_SHORT}</span>
-      </a>
+      </Link>
       <a
         href={chatHref(chat?.message, page)}
         target="_blank"

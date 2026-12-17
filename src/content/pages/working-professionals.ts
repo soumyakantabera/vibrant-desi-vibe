@@ -103,7 +103,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "Tell us your shift. We will suggest afternoon, evening or night, and Spoken, Interactive or Business.",
-    course: "/free-consultation",
+    course: "/course-consultation",
     label: "Get Free Consultation",
   },
 ];

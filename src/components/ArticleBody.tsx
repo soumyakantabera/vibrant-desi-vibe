@@ -314,7 +314,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
         <aside className={`mt-10 ${CALLOUT}`} data-cta-location="blog">
           <p className="leading-relaxed text-ink">{inline(block.text)}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {block.course === "/free-consultation" ? (
+            {block.course === "/course-consultation" ? (
               <WaButton
                 message={DEMO_MSG}
                 variant="sun"

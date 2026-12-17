@@ -1,11 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Icon } from "@/components/Icon";
 import { ConsultCta } from "@/components/ConsultCta";
-import { CONSULTATION, CONSULTATION_PROOF } from "@/lib/consultation";
+import { CONSULTATION, CONSULTATION_PATH, CONSULTATION_PROOF } from "@/lib/consultation";
 import { DEMO_SESSION } from "@/lib/demo-session";
 
 /** Pages that mention the ₹199 Demo Class: home, courses, fees, consultation. */
-const DEMO_PAGES = /^\/(?:$|course-|english-class-fees-india|free-consultation)/;
+const DEMO_PAGES = /^\/(?:$|course-|english-class-fees-india|course-consultation)/;
 
 /**
  * The final call to action on every page (snapshot 11 of the homepage
@@ -22,7 +22,10 @@ export function ConsultOffer({
   tone?: "sun" | "deep";
   compact?: boolean;
 }) {
-  const demoHere = useRouterState({ select: (st) => DEMO_PAGES.test(st.location.pathname) });
+  const path = useRouterState({ select: (st) => st.location.pathname });
+  const demoHere = DEMO_PAGES.test(path);
+  // The consultation page already ends with the self-check and its FAQ.
+  if (path.replace(/\/$/, "") === CONSULTATION_PATH) return null;
   return (
     <section className="bg-brand-deep py-12 text-white md:py-20" data-cta-location="consult_offer">
       <div className="container-x">
@@ -63,7 +66,7 @@ export function ConsultOffer({
             <ConsultCta message={message} tone="dark" />
             <div className="mt-5 flex flex-col gap-1 border-t border-white/15 pt-4 text-sm">
               <Link
-                to="/free-consultation"
+                to="/course-consultation"
                 className="inline-flex min-h-[48px] items-center gap-1.5 font-semibold text-white underline underline-offset-4"
               >
                 What happens in the consultation <Icon name="arrow-right" size={14} />

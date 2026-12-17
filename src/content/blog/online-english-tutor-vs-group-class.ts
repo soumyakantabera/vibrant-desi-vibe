@@ -93,7 +93,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "Tell us where you freeze and the slot you can keep. We will suggest one course, or tell you a tutor fits better.",
-    course: "/free-consultation",
+    course: "/course-consultation",
     label: "Get Free Consultation",
   },
 ];

@@ -81,7 +81,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "पहले फ़्री सलाह लीजिए: WhatsApp पर बस अपनी दिक्कत बताइए — हम आपके लिए सही कोर्स और फ़ीस लिखकर भेज देंगे। ये क्लास नहीं, काउंसलिंग है।",
-    course: "/free-consultation",
+    course: "/course-consultation",
     label: "Get Free Consultation",
   },
 ];

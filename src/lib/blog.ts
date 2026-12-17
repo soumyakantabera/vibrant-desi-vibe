@@ -607,7 +607,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "What should a free English consultation actually give me?",
-        a: "A named diagnosis of your bottleneck, one course recommendation with fee and slot in writing, and answers to your questions. Learn With Smile’s session is counselling, not a class — unlike a counsellor pitch or 15 minutes of app talk. Details: https://www.learnwithsmile.app/free-consultation",
+        a: "A named diagnosis of your bottleneck, one course recommendation with fee and slot in writing, and answers to your questions. Learn With Smile’s session is counselling, not a class — unlike a counsellor pitch or 15 minutes of app talk. Details: https://www.learnwithsmile.app/course-consultation",
       },
     ],
     howTo: {

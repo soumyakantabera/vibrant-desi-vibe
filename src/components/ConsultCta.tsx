@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { BrandIcon } from "./BrandIcon";
 import { FactBlocks } from "./FactBlocks";
 import { Icon } from "./Icon";
-import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref, consultHref } from "@/lib/whatsapp";
+import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref } from "@/lib/whatsapp";
+import { CONSULTATION_PATH } from "@/lib/consultation";
 import { usePageLabel } from "@/lib/use-page-label";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
 
@@ -56,16 +57,15 @@ export function ConsultCta({
         className={`flex flex-col gap-3 ${levelTest ? "" : "sm:flex-row sm:items-start"} ${center && !levelTest ? "sm:justify-center" : ""}`}
       >
         <div className={levelTest ? "w-full" : "w-full sm:w-auto"}>
-          <a
-            href={consultHref(message, page)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to={CONSULTATION_PATH}
+            hash="level-test"
             className={`btn btn-sun btn-lg consult-btn w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
             data-cta-goal="consultation"
           >
             <Icon name="compass" size={19} />
             <span>{DEMO_CTA}</span>
-          </a>
+          </Link>
           <p className={`mt-1.5 text-center text-[13px] font-semibold ${sub}`}>
             {CONSULT_SUBTITLE}
           </p>

@@ -135,7 +135,7 @@ jobs:
             echo "::error::The homepage course list went back to category cards"
             exit 1
           fi
-          if grep -REqi '₹99 Demo Class|no separate demo class' dist/index.html dist/free-consultation.html dist/course-demo-session.html dist/llms.txt; then
+          if grep -REqi '₹99 Demo Class|no separate demo class' dist/index.html dist/course-consultation.html dist/course-demo-session.html dist/llms.txt; then
             echo "::error::The retired ₹99 demo or the old no-demo line is back"
             exit 1
           fi

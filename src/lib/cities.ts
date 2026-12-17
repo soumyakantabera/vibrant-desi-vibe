@@ -714,7 +714,7 @@ export function cityBody(city: CityRecord): ArticleBody {
     {
       t: "cta",
       text: `Sit in the next ${city.name} IST slot. About 6 learners. From ₹999/mo, inclusive of taxes.`,
-      course: "/free-consultation",
+      course: "/course-consultation",
       label: "Get Free Consultation",
     },
   ];

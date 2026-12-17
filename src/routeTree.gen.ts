@@ -55,10 +55,7 @@ import { Route as HowToJoinLearnWithSmileRouteImport } from './routes/how-to-joi
 import { Route as HowLongToLearnSpokenEnglishRouteImport } from './routes/how-long-to-learn-spoken-english'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as FreeEnglishSpeakingPracticeVsPaidClassRouteImport } from './routes/free-english-speaking-practice-vs-paid-class'
-import { Route as FreeConsultationRouteImport } from './routes/free-consultation'
 import { Route as FounderRouteImport } from './routes/founder'
-import { Route as EnglishSpeakingTestHindiRouteImport } from './routes/english-speaking-test-hindi'
-import { Route as EnglishSpeakingTestBengaliRouteImport } from './routes/english-speaking-test-bengali'
 import { Route as EnglishSpeakingLevelTestRouteImport } from './routes/english-speaking-level-test'
 import { Route as EnglishInstituteComparisonIndiaRouteImport } from './routes/english-institute-comparison-india'
 import { Route as EnglishHindiBengaliMediumRouteImport } from './routes/english-hindi-bengali-medium'
@@ -79,6 +76,7 @@ import { Route as CourseIntermediateEnglishRouteImport } from './routes/course-i
 import { Route as CourseInteractiveSpeakingRouteImport } from './routes/course-interactive-speaking'
 import { Route as CourseGdpiPreparationRouteImport } from './routes/course-gdpi-preparation'
 import { Route as CourseDemoSessionRouteImport } from './routes/course-demo-session'
+import { Route as CourseConsultationRouteImport } from './routes/course-consultation'
 import { Route as CourseCommunicationFundamentalsRouteImport } from './routes/course-communication-fundamentals'
 import { Route as CourseCareerCounsellingRouteImport } from './routes/course-career-counselling'
 import { Route as CourseBusinessEnglishRouteImport } from './routes/course-business-english'
@@ -358,28 +356,11 @@ const FreeEnglishSpeakingPracticeVsPaidClassRoute =
     path: '/free-english-speaking-practice-vs-paid-class',
     getParentRoute: () => rootRouteImport,
   } as any)
-const FreeConsultationRoute = FreeConsultationRouteImport.update({
-  id: '/free-consultation',
-  path: '/free-consultation',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FounderRoute = FounderRouteImport.update({
   id: '/founder',
   path: '/founder',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EnglishSpeakingTestHindiRoute =
-  EnglishSpeakingTestHindiRouteImport.update({
-    id: '/english-speaking-test-hindi',
-    path: '/english-speaking-test-hindi',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const EnglishSpeakingTestBengaliRoute =
-  EnglishSpeakingTestBengaliRouteImport.update({
-    id: '/english-speaking-test-bengali',
-    path: '/english-speaking-test-bengali',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const EnglishSpeakingLevelTestRoute =
   EnglishSpeakingLevelTestRouteImport.update({
     id: '/english-speaking-level-test',
@@ -494,6 +475,11 @@ const CourseDemoSessionRoute = CourseDemoSessionRouteImport.update({
   path: '/course-demo-session',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CourseConsultationRoute = CourseConsultationRouteImport.update({
+  id: '/course-consultation',
+  path: '/course-consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CourseCommunicationFundamentalsRoute =
   CourseCommunicationFundamentalsRouteImport.update({
     id: '/course-communication-fundamentals',
@@ -575,6 +561,7 @@ export interface FileRoutesByFullPath {
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-communication-fundamentals': typeof CourseCommunicationFundamentalsRoute
+  '/course-consultation': typeof CourseConsultationRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
@@ -595,10 +582,7 @@ export interface FileRoutesByFullPath {
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
-  '/english-speaking-test-bengali': typeof EnglishSpeakingTestBengaliRoute
-  '/english-speaking-test-hindi': typeof EnglishSpeakingTestHindiRoute
   '/founder': typeof FounderRoute
-  '/free-consultation': typeof FreeConsultationRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
   '/how-long-to-learn-spoken-english': typeof HowLongToLearnSpokenEnglishRoute
@@ -660,6 +644,7 @@ export interface FileRoutesByTo {
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-communication-fundamentals': typeof CourseCommunicationFundamentalsRoute
+  '/course-consultation': typeof CourseConsultationRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
@@ -680,10 +665,7 @@ export interface FileRoutesByTo {
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
-  '/english-speaking-test-bengali': typeof EnglishSpeakingTestBengaliRoute
-  '/english-speaking-test-hindi': typeof EnglishSpeakingTestHindiRoute
   '/founder': typeof FounderRoute
-  '/free-consultation': typeof FreeConsultationRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
   '/how-long-to-learn-spoken-english': typeof HowLongToLearnSpokenEnglishRoute
@@ -746,6 +728,7 @@ export interface FileRoutesById {
   '/course-business-english': typeof CourseBusinessEnglishRoute
   '/course-career-counselling': typeof CourseCareerCounsellingRoute
   '/course-communication-fundamentals': typeof CourseCommunicationFundamentalsRoute
+  '/course-consultation': typeof CourseConsultationRoute
   '/course-demo-session': typeof CourseDemoSessionRoute
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
@@ -766,10 +749,7 @@ export interface FileRoutesById {
   '/english-hindi-bengali-medium': typeof EnglishHindiBengaliMediumRoute
   '/english-institute-comparison-india': typeof EnglishInstituteComparisonIndiaRoute
   '/english-speaking-level-test': typeof EnglishSpeakingLevelTestRoute
-  '/english-speaking-test-bengali': typeof EnglishSpeakingTestBengaliRoute
-  '/english-speaking-test-hindi': typeof EnglishSpeakingTestHindiRoute
   '/founder': typeof FounderRoute
-  '/free-consultation': typeof FreeConsultationRoute
   '/free-english-speaking-practice-vs-paid-class': typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   '/guides': typeof GuidesRoute
   '/how-long-to-learn-spoken-english': typeof HowLongToLearnSpokenEnglishRoute
@@ -833,6 +813,7 @@ export interface FileRouteTypes {
     | '/course-business-english'
     | '/course-career-counselling'
     | '/course-communication-fundamentals'
+    | '/course-consultation'
     | '/course-demo-session'
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
@@ -853,10 +834,7 @@ export interface FileRouteTypes {
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
-    | '/english-speaking-test-bengali'
-    | '/english-speaking-test-hindi'
     | '/founder'
-    | '/free-consultation'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
     | '/how-long-to-learn-spoken-english'
@@ -918,6 +896,7 @@ export interface FileRouteTypes {
     | '/course-business-english'
     | '/course-career-counselling'
     | '/course-communication-fundamentals'
+    | '/course-consultation'
     | '/course-demo-session'
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
@@ -938,10 +917,7 @@ export interface FileRouteTypes {
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
-    | '/english-speaking-test-bengali'
-    | '/english-speaking-test-hindi'
     | '/founder'
-    | '/free-consultation'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
     | '/how-long-to-learn-spoken-english'
@@ -1003,6 +979,7 @@ export interface FileRouteTypes {
     | '/course-business-english'
     | '/course-career-counselling'
     | '/course-communication-fundamentals'
+    | '/course-consultation'
     | '/course-demo-session'
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
@@ -1023,10 +1000,7 @@ export interface FileRouteTypes {
     | '/english-hindi-bengali-medium'
     | '/english-institute-comparison-india'
     | '/english-speaking-level-test'
-    | '/english-speaking-test-bengali'
-    | '/english-speaking-test-hindi'
     | '/founder'
-    | '/free-consultation'
     | '/free-english-speaking-practice-vs-paid-class'
     | '/guides'
     | '/how-long-to-learn-spoken-english'
@@ -1089,6 +1063,7 @@ export interface RootRouteChildren {
   CourseBusinessEnglishRoute: typeof CourseBusinessEnglishRoute
   CourseCareerCounsellingRoute: typeof CourseCareerCounsellingRoute
   CourseCommunicationFundamentalsRoute: typeof CourseCommunicationFundamentalsRoute
+  CourseConsultationRoute: typeof CourseConsultationRoute
   CourseDemoSessionRoute: typeof CourseDemoSessionRoute
   CourseGdpiPreparationRoute: typeof CourseGdpiPreparationRoute
   CourseInteractiveSpeakingRoute: typeof CourseInteractiveSpeakingRoute
@@ -1109,10 +1084,7 @@ export interface RootRouteChildren {
   EnglishHindiBengaliMediumRoute: typeof EnglishHindiBengaliMediumRoute
   EnglishInstituteComparisonIndiaRoute: typeof EnglishInstituteComparisonIndiaRoute
   EnglishSpeakingLevelTestRoute: typeof EnglishSpeakingLevelTestRoute
-  EnglishSpeakingTestBengaliRoute: typeof EnglishSpeakingTestBengaliRoute
-  EnglishSpeakingTestHindiRoute: typeof EnglishSpeakingTestHindiRoute
   FounderRoute: typeof FounderRoute
-  FreeConsultationRoute: typeof FreeConsultationRoute
   FreeEnglishSpeakingPracticeVsPaidClassRoute: typeof FreeEnglishSpeakingPracticeVsPaidClassRoute
   GuidesRoute: typeof GuidesRoute
   HowLongToLearnSpokenEnglishRoute: typeof HowLongToLearnSpokenEnglishRoute
@@ -1487,32 +1459,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreeEnglishSpeakingPracticeVsPaidClassRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/free-consultation': {
-      id: '/free-consultation'
-      path: '/free-consultation'
-      fullPath: '/free-consultation'
-      preLoaderRoute: typeof FreeConsultationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/founder': {
       id: '/founder'
       path: '/founder'
       fullPath: '/founder'
       preLoaderRoute: typeof FounderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/english-speaking-test-hindi': {
-      id: '/english-speaking-test-hindi'
-      path: '/english-speaking-test-hindi'
-      fullPath: '/english-speaking-test-hindi'
-      preLoaderRoute: typeof EnglishSpeakingTestHindiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/english-speaking-test-bengali': {
-      id: '/english-speaking-test-bengali'
-      path: '/english-speaking-test-bengali'
-      fullPath: '/english-speaking-test-bengali'
-      preLoaderRoute: typeof EnglishSpeakingTestBengaliRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/english-speaking-level-test': {
@@ -1655,6 +1606,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CourseDemoSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/course-consultation': {
+      id: '/course-consultation'
+      path: '/course-consultation'
+      fullPath: '/course-consultation'
+      preLoaderRoute: typeof CourseConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/course-communication-fundamentals': {
       id: '/course-communication-fundamentals'
       path: '/course-communication-fundamentals'
@@ -1762,6 +1720,7 @@ const rootRouteChildren: RootRouteChildren = {
   CourseBusinessEnglishRoute: CourseBusinessEnglishRoute,
   CourseCareerCounsellingRoute: CourseCareerCounsellingRoute,
   CourseCommunicationFundamentalsRoute: CourseCommunicationFundamentalsRoute,
+  CourseConsultationRoute: CourseConsultationRoute,
   CourseDemoSessionRoute: CourseDemoSessionRoute,
   CourseGdpiPreparationRoute: CourseGdpiPreparationRoute,
   CourseInteractiveSpeakingRoute: CourseInteractiveSpeakingRoute,
@@ -1783,10 +1742,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnglishHindiBengaliMediumRoute: EnglishHindiBengaliMediumRoute,
   EnglishInstituteComparisonIndiaRoute: EnglishInstituteComparisonIndiaRoute,
   EnglishSpeakingLevelTestRoute: EnglishSpeakingLevelTestRoute,
-  EnglishSpeakingTestBengaliRoute: EnglishSpeakingTestBengaliRoute,
-  EnglishSpeakingTestHindiRoute: EnglishSpeakingTestHindiRoute,
   FounderRoute: FounderRoute,
-  FreeConsultationRoute: FreeConsultationRoute,
   FreeEnglishSpeakingPracticeVsPaidClassRoute:
     FreeEnglishSpeakingPracticeVsPaidClassRoute,
   GuidesRoute: GuidesRoute,

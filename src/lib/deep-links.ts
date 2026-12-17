@@ -97,5 +97,5 @@ export const ANSWER_PAGES: { label: string; href: string }[] = [
     label: "Before you pay any institute: 10 checks",
     href: "/before-you-pay-spoken-english-course#the-10-checks-before-you-pay",
   },
-  { label: "Free consultation — what it is", href: "/free-consultation#faq" },
+  { label: "The course consultation — what it is", href: "/course-consultation#faq" },
 ];

@@ -16,28 +16,28 @@ function Page() {
   const page = PAGES[PATH];
   return (
     <GuidePage
-      eyebrow="Free self-check · 1 minute · no sign-up"
-      breadcrumb="Speaking level test"
+      eyebrow="Level check · 1 minute · no sign-up"
+      breadcrumb="Level check"
       h1={
         <>
-          Free English speaking level test —{" "}
-          <span className="text-sunshine">find your level in 1 minute</span>
+          Find your spoken English level.{" "}
+          <span className="text-sunshine">Then hear it from a teacher.</span>
         </>
       }
-      standfirst="Four honest questions about what you can actually say, from introducing yourself to an unexpected interview question. Get your level (around A1–B2) and the one course that fits."
-      shortAnswer="Score each of 4 can-do questions 2, 1 or 0 (out of 8). 0–4: start with Basic Spoken English (₹999/month). 5–6: Intermediate Spoken English (₹1,999/month). 7–8: Interactive Speaking (₹1,599/month), or GDPI & Interview Preparation (₹4,999, 1 month) if interviews are the goal. A teacher confirms it free on WhatsApp."
+      standfirst="Seven taps: four questions about what you can actually say, then your goal, your deadline and whether you can attend fixed classes. Get a rough level and the one course that fits."
+      shortAnswer="Score each of 4 can-do questions 2, 1 or 0 (out of 8). 0–4 (around A1–A2): Communication Fundamentals, ₹1,499/month, 3 × 60 min a week. 5–6 (around B1): Intermediate English Communication, ₹1,999/month. 7–8 (around B1+ to B2): Interactive Speaking, ₹1,599/month, or GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) for an interview within a month. Then a teacher hears you in a live course consultation, or reviews a 2-minute voice note within 24 hours."
       heroImage={IMG.studentLaptop2}
       heroAlt="Adult learner checking their English speaking level on a laptop"
       lastUpdated={page.dateModified}
       body={body}
       levelTestPromo={false}
-      heroCta={{ href: "#level-test", label: "Start the test" }}
+      heroCta={{ href: "#level-test", label: "Start the level check" }}
       beforeBody={<LevelTest />}
       faqs={page.faqs ?? []}
       faqTitle="English speaking level test — questions"
-      waMessage="Hi, I'd like to book a free group consultation to check my English speaking level. Please send me the booking link."
-      ctaTitle="Not sure about your score?"
-      ctaBody="A teacher confirms your level in a free group consultation on WhatsApp — advice, not a class."
+      waMessage="Hi, I'd like to join a course consultation to confirm my spoken English level. My goal: ___. My deadline: ___. I can attend 2 or 3 fixed live classes a week: yes / no."
+      ctaTitle="Not sure about your answers?"
+      ctaBody="A teacher hears you speak for about a minute in the live course consultation and tells you your level in plain words. Or send a 2-minute voice note on WhatsApp."
     />
   );
 }

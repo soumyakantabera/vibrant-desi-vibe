@@ -4105,3 +4105,83 @@ main h1 {
   width: 2px;
   background: rgba(255, 255, 255, 0.22);
 }
+
+/* ------------------------------------------------ level check (Dec 2026) ---
+   One movement per step change, transform and opacity only. Nothing loops.
+   Reduced motion: everything appears at once and the star burst is not drawn.
+   No confetti: the mascots' confetti groups stay hidden inside the test. */
+.lt .m-confetti,
+.lt .m-clap-burst {
+  display: none;
+}
+.lt-meter-fill {
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lt-step {
+    animation: lt-step 200ms var(--ease-pro) both;
+  }
+  .lt-pulse {
+    animation: lt-pulse 240ms ease-out 1;
+  }
+  .lt-meter-fill {
+    animation: lt-meter 600ms var(--ease-pro) both;
+  }
+  .lt-enter {
+    animation: lt-enter 320ms var(--ease-pro) 600ms both;
+  }
+  .lt-burst > span {
+    animation: lt-burst 420ms ease-out 650ms both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-burst {
+    display: none;
+  }
+}
+@keyframes lt-step {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lt-pulse {
+  50% {
+    transform: scale(1.025);
+  }
+}
+@keyframes lt-meter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes lt-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lt-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1);
+  }
+}

@@ -3,7 +3,8 @@ import { useEffect, useState, useRef, type ReactNode } from "react";
 import { Logo } from "./Logo";
 import { Icon, type IconName } from "./Icon";
 import { BrandIcon } from "./BrandIcon";
-import { CHAT_CTA, CHAT_MSG, DEMO_CTA, consultHref, waLink, withPageTag } from "@/lib/whatsapp";
+import { CHAT_CTA, CHAT_MSG, DEMO_CTA, waLink, withPageTag } from "@/lib/whatsapp";
+import { CONSULTATION_PATH } from "@/lib/consultation";
 import { pageLabel } from "@/lib/use-page-label";
 import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
 
@@ -56,7 +57,6 @@ export function Nav() {
   const [coursesOpen, setCoursesOpen] = useState(false);
   const { location } = useRouterState();
   const chat = waLink(withPageTag(CHAT_MSG, pageLabel(location.pathname)));
-  const consult = consultHref(undefined, pageLabel(location.pathname));
   const dropRef = useRef<HTMLDivElement>(null);
   // Hover opens the Courses menu. A mouse user's click on the same button
   // lands a moment later — without this it toggled the menu straight back shut.
@@ -191,15 +191,14 @@ export function Nav() {
           <div className="flex items-center gap-2">
             {/* Computers: Book a consultation sells, WhatsApp is the quieter
                 second option. Phones use the sticky bar instead. */}
-            <a
-              href={consult}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={CONSULTATION_PATH}
+              hash="level-test"
               className="hidden shrink-0 whitespace-nowrap xl:inline-flex btn btn-sun btn-sm"
               data-cta-goal="consultation"
             >
               <Icon name="compass" size={16} /> {DEMO_CTA}
-            </a>
+            </Link>
             <a
               href={chat}
               target="_blank"

@@ -41,7 +41,7 @@ export const Route = createFileRoute("/spoken-english-classes-kolkata")({
         ],
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: abs("/free-consultation"),
+          serviceUrl: abs("/course-consultation"),
           availableLanguage: ["en-IN", "hi", "bn"],
         },
       }),

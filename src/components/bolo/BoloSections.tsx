@@ -199,7 +199,7 @@ export function BoloHero() {
             <WaButton message={BOLO_WA} variant="wa" size="lg" goal="bolo_hero">
               Ask about Bolo on WhatsApp
             </WaButton>
-            <Link to="/free-consultation" className="btn btn-outline btn-lg">
+            <Link to="/course-consultation" className="btn btn-outline btn-lg">
               Book a consultation
             </Link>
           </div>

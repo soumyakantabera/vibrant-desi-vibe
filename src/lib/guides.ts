@@ -199,7 +199,7 @@ export const GUIDE_CARDS: GuideCard[] = [
     group: "state",
   },
   {
-    to: "/free-consultation",
+    to: "/course-consultation",
     title: "What the free consultation is",
     sub: "We diagnose your bottleneck, answer every query, and place you in one course. Not a class.",
     icon: "spark",
@@ -498,7 +498,7 @@ export const GUIDE_CARDS: GuideCard[] = [
 
 /** Homepage strip — the converting ten, not the whole catalogue. */
 export const FEATURED_GUIDE_PATHS = [
-  "/free-consultation",
+  "/course-consultation",
   "/spoken-business-or-interactive-english",
   "/english-class-fees-india",
   "/how-long-to-learn-spoken-english",
@@ -516,7 +516,7 @@ export const FEATURED_GUIDES = FEATURED_GUIDE_PATHS.map(
 
 export const FOOTER_GUIDES = [
   { to: "/guides", label: "All English class guides" },
-  { to: "/free-consultation", label: "What the free consultation is" },
+  { to: "/course-consultation", label: "What the free consultation is" },
   { to: "/spoken-business-or-interactive-english", label: "Which class you need" },
   { to: "/english-class-fees-india", label: "English class fees in India" },
   { to: "/before-you-pay-spoken-english-course", label: "Before you pay: 10 checks" },

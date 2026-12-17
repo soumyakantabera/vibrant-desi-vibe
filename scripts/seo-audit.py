@@ -279,8 +279,7 @@ SEM = {
     "business english": "/course-business-english",
     "interview preparation": "/course-gdpi-preparation",
     "english class fees": "/english-class-fees-india",
-    "free consultation": "/free-consultation",
-    "free consultation demo class": "/free-consultation",
+    "course consultation": "/course-consultation",
 }
 for term, p in SEM.items():
     f = page_file(p)

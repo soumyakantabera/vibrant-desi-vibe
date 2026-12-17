@@ -34,7 +34,7 @@ const COMPANY = [
   { to: "/educator", label: "Educator" },
   { to: "/success-stories", label: "Success Stories" },
   { to: "/blog", label: "Blog" },
-  { to: "/free-consultation", label: "Book a consultation" },
+  { to: "/course-consultation", label: "Book a consultation" },
   { to: "/course-demo-session", label: "Demo Class" },
 ];
 

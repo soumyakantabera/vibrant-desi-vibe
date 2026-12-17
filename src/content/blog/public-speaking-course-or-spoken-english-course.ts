@@ -99,7 +99,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "Tell us what happens when you present in English. We will suggest a course, or tell you a club suits you better.",
-    course: "/free-consultation",
+    course: "/course-consultation",
     label: "Get Free Consultation",
   },
 ];

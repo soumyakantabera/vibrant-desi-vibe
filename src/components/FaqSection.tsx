@@ -22,7 +22,7 @@ export function FaqSection({
   eyebrow = "FAQs",
   title = "Questions People Actually Ask",
   subtitle = "Straight answers. Message anytime; WhatsApp replies 10am–midnight IST.",
-  waMessage = "Hi, I'd like a free consultation for spoken English. Please send the booking link.",
+  waMessage = "Hi, I'd like to know about your spoken English courses.",
   className = "section bg-cream",
   callout = false,
   peek = false,

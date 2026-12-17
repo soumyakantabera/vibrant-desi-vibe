@@ -32,7 +32,7 @@ export function cityHead(slug: string) {
       ],
       availableChannel: {
         "@type": "ServiceChannel",
-        serviceUrl: abs("/free-consultation"),
+        serviceUrl: abs("/course-consultation"),
         availableLanguage: ["en-IN", "hi", "bn"],
       },
     }),

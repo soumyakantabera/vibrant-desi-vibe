@@ -104,7 +104,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "Tell us your level, the situation you want to fix and the slot you can keep. A teacher replies with one course and the fee.",
-    course: "/free-consultation",
+    course: "/course-consultation",
     label: "Get Free Consultation",
   },
 ];

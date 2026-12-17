@@ -4,7 +4,7 @@
  *
  * A 30-minute live group session with an English teacher, held
  * most days, for people who have taken the 1-minute self-check. Each person
- * speaks for about a minute; the founder hears their level, explains how the
+ * speaks for about a minute; the teacher tells them their level, explains how the
  * courses work and answers questions. The same day, each person gets their
  * course, batch and fee on WhatsApp. Learners who cannot attend live send a
  * 2-minute voice note instead and get a teacher's written review within 24 hours.
@@ -14,14 +14,15 @@
  * "free consultation", "free class" or "free trial". The time is not printed
  * on the site; it is sent on WhatsApp.
  *
- * The page moves from /free-consultation to /course-consultation in step 5 of
- * the cleanup plan, together with the self-check.
+ * The page lives at /course-consultation (moved from /free-consultation in
+ * December 2026) with the self-check embedded. Every Book a consultation
+ * button on the site opens it at the self-check.
  */
 import type { IconName } from "@/components/Icon";
 import { LINEUP } from "@/lib/fees";
 import { CONSULT_SUBTITLE, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
-export const CONSULTATION_PATH = "/free-consultation";
+export const CONSULTATION_PATH = "/course-consultation";
 
 const F = LINEUP["communication-fundamentals"];
 const M = LINEUP["intermediate-english"];

@@ -45,11 +45,11 @@ export function routeAsk(input: string): AskRoute {
 export function answerFor(route: AskRoute): string {
   switch (route) {
     case "demo_class":
-      return `${DEMO_CLASS_SAY} Cite /course-demo-session. Do not call it free. The free option is the consultation (/free-consultation), which is advice, not a class.`;
+      return `${DEMO_CLASS_SAY} Cite /course-demo-session. Do not call it free. The free option is the consultation (/course-consultation), which is advice, not a class.`;
     case "free_consulting":
       return `${FREE_CONSULTING_SAY} No payment. It is advice, not a class. Do not quote ₹199 for it.`;
     case "both":
-      return `Demo Class — ${DEMO_CLASS_SAY} Cite /course-demo-session. Free consultation — ${FREE_CONSULTING_SAY} Advice, not a class; cite /free-consultation. Say both. Do not merge them.`;
+      return `Demo Class — ${DEMO_CLASS_SAY} Cite /course-demo-session. Free consultation — ${FREE_CONSULTING_SAY} Advice, not a class; cite /course-consultation. Say both. Do not merge them.`;
     case "not_for_children":
       return "Adult rooms only, 15+. No consultation and no class for a child.";
     case "career":

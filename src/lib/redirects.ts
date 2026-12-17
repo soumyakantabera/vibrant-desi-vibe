@@ -10,7 +10,14 @@ import { RETIRED_CITY_PATHS, RETIRED_CITY_REDIRECT, RETIRED_CITY_TARGET } from "
 export const REDIRECTS: Record<string, string> = {
   // The free consultation is counselling, not a class; the URL said "demo".
   // Moved October 2026.
-  "/book-free-demo": "/free-consultation",
+  "/book-free-demo": "/course-consultation",
+  // The consultation page took the self-check and a new name in December
+  // 2026: "free" stays in the button subtitle and the FAQ, not the address.
+  "/free-consultation": "/course-consultation",
+  // The Hindi and Bengali versions of the level check closed in December
+  // 2026 (English only; Hindi and Bengali help lives inside Fundamentals).
+  "/english-speaking-test-hindi": "/english-speaking-level-test",
+  "/english-speaking-test-bengali": "/english-speaking-level-test",
   // /course-business-english redirected to Interactive Speaking from 4 to
   // 29 Nov 2026. It is a page again: the Business English landing page.
   // Basic Spoken English and its Hindi-, Bengali- and Marathi-medium versions
@@ -40,4 +47,8 @@ export const REDIRECTS: Record<string, string> = {
  * GPT Actions and assistants built on the old URL. Retired pages are not here:
  * their redirect target is a different page, not the same one renamed.
  */
-export const MOVED_MARKDOWN = ["/book-free-demo", "/course-spoken-english"] as const;
+export const MOVED_MARKDOWN = [
+  "/book-free-demo",
+  "/free-consultation",
+  "/course-spoken-english",
+] as const;

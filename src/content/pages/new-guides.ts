@@ -114,7 +114,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         text: "Beginners sit in the Spoken English room. About 6 learners. ₹999/mo, inclusive of taxes.",
-        course: "/free-consultation",
+        course: "/course-consultation",
         label: "Get Free Consultation",
       },
     ],
@@ -367,7 +367,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         text: "Fluency is a room you speak in, not a poster. About 6 learners. From ₹999/mo.",
-        course: "/free-consultation",
+        course: "/course-consultation",
         label: "Get Free Consultation",
       },
     ],
@@ -493,7 +493,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         text: "Freshers sit in one room (Spoken, GDPI & Interview Preparation or Interactive), not three. Message us.",
-        course: "/free-consultation",
+        course: "/course-consultation",
         label: "Get Free Consultation",
       },
     ],
@@ -610,7 +610,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         text: "Daytime Spoken English. About 6 learners. ₹999/mo, inclusive of taxes.",
-        course: "/free-consultation",
+        course: "/course-consultation",
         label: "Get Free Consultation",
       },
     ],
@@ -707,7 +707,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Step 2: Free consultation" },
       {
         t: "p",
-        text: "We send a booking link for a free group consultation. We hear your goal, name the bottleneck and recommend **one** course: with the fee, duration, batch size and IST slot in writing. It is advice, not a class, and there is no payment to book. [What the consultation is](/free-consultation).",
+        text: "We send a booking link for a free group consultation. We hear your goal, name the bottleneck and recommend **one** course: with the fee, duration, batch size and IST slot in writing. It is advice, not a class, and there is no payment to book. [What the consultation is](/course-consultation).",
       },
       { t: "h2", text: "Step 3: Choose your batch time" },
       {
@@ -902,7 +902,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         text: "Count minutes in our room. About 6 learners. From ₹999/mo, inclusive of taxes.",
-        course: "/free-consultation",
+        course: "/course-consultation",
         label: "Get Free Consultation",
       },
     ],
@@ -1022,7 +1022,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         text: "If free is enough, we will say so. If it is not, the consultation is still free.",
-        course: "/free-consultation",
+        course: "/course-consultation",
         label: "Get Free Consultation",
       },
     ],
@@ -1265,7 +1265,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "cta",
         text: "IT English is a standup you can finish. About 6 learners. From ₹999/mo.",
-        course: "/free-consultation",
+        course: "/course-consultation",
         label: "Get Free Consultation",
       },
     ],

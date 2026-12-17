@@ -132,8 +132,10 @@ home = page("/")
 prices = [b.get("price") for blk in ld(home) for b in walk(blk) if "price" in b]
 scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (1499 in prices or "1499" in map(str, prices), "1499 missing"), (999 not in prices and "999" not in map(str, prices), f"retired 999 in OfferCatalog {prices}")])
 scenario("Homepage hero shows the voice-note line", [("a teacher reviews it in writing within 24 hours" in home, "missing")])
-fc = page("/free-consultation")
-scenario("Consultation page buttons use neutral wording", [("course%20consultation" in fc and "serious" not in fc, "old wording"), ("not a call centre" not in fc, "old line")])
+fc = page("/course-consultation")
+scenario("Consultation page embeds the self-check", [("data-level-test" in fc and 'href="#level-test"' in fc, "no self-check"), ("serious" not in fc and "not a call centre" not in fc, "old wording")])
+fr = read("free-consultation.html") or ""
+scenario("Old /free-consultation lands on the consultation page", [('http-equiv="refresh"' in fr and "/course-consultation" in fr, "no redirect"), ("/free-consultation<" not in sitemap, "old URL in sitemap")])
 # Basic Spoken English retired (16 Dec 2026): its old addresses land on Fundamentals,
 # tagged so admissions can check those leads for a month.
 for old_path, target in [

@@ -113,7 +113,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "Done the book or the videos and still freeze? Message us your level and the slot you can keep.",
-    course: "/free-consultation",
+    course: "/course-consultation",
     label: "Get Free Consultation",
   },
 ];

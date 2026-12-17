@@ -79,7 +79,7 @@ export const body: ArticleBody = [
   {
     t: "cta",
     text: "Passed the check? Message us and a teacher will reply with your course and the next batch.",
-    course: "/free-consultation",
+    course: "/course-consultation",
     label: "Get Free Consultation",
   },
 ];
