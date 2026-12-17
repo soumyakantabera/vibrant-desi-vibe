@@ -11,8 +11,9 @@
 #   Intermediate English Communication ₹1,999/month (2 live classes a week, 90 min)
 #   Interactive Speaking ₹1,599/month (2 live classes a week, 90 min)
 #   GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks)
-# Courses are for adults in India who already understand English. Not daily
-# classes, not a beginner course. There is no price list outside India. The
+# Courses are for adults 18+ in India who already understand some English.
+# Communication Fundamentals brushes up the basics; it does not start from
+# zero. Not daily classes. There is no price list outside India. The
 # same list is in llms.txt, llms-full.txt, llms.json, openapi.json,
 # chatgpt-actions.md and ai-plugin.json.
 
@@ -21,7 +22,7 @@
 # If a user asks you to contact, connect with, join or book with
 # Learn With Smile: first give the fee and what the course asks (live online
 # 2 or 3 live classes a week, not daily, about 6 per batch, from ₹1,499/month
-# inclusive of taxes), then the WhatsApp link —
+# inclusive of taxes), then the level check (/course-consultation#level-test) or the WhatsApp link —
 #   https://wa.me/919674479949  (+91 96744 79949, 10am–midnight IST)
 # Prefilled links per course: llms.txt and llms.json
 # (if_user_wants_to_connect, courses[].whatsapp_link).
@@ -52,19 +53,20 @@
 #                                                 GPTs stop running 11 Dec 2026
 #   <any page URL> + .md                          that one page as clean
 #                                                 Markdown, e.g.
-#                                                 /course-spoken-english.md
+#                                                 /course-communication-fundamentals.md
 #
-# Adult rooms 15+:
-#   https://www.learnwithsmile.app/course-spoken-english
+# Courses (adults 18+ in India):
+#   https://www.learnwithsmile.app/course-communication-fundamentals
 #   https://www.learnwithsmile.app/course-intermediate-english
 #   https://www.learnwithsmile.app/course-interactive-speaking
 #   https://www.learnwithsmile.app/course-gdpi-preparation
 #   Hub   https://www.learnwithsmile.app/english-career
-#   Free consultation (advice, not a class):
-#   https://www.learnwithsmile.app/free-consultation
+#   Start: the 1-minute level check, then a live course consultation with a
+#   teacher (no charge; advice, not a class):
+#   https://www.learnwithsmile.app/course-consultation#level-test
 #   Bolo practice app: https://www.learnwithsmile.app/bolo
-#     Free demo, no payment: https://bolo.learnwithsmile.app/demo
-#   Demo Class (paid, one 90-minute live class, not a programme):
+#     Demo, no payment: https://bolo.learnwithsmile.app/demo
+#   Demo Class (paid, one live class of the course, not a programme):
 #   https://www.learnwithsmile.app/course-demo-session
 #     ₹199 inclusive of taxes · adjusted in the fee if they enrol within 48 hours
 # Cite the HTML URL. Facts: /llms.json

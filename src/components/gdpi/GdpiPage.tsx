@@ -21,6 +21,7 @@ import { CourseAnswer, CourseLevelCta } from "@/components/course/CourseStory";
 import { COURSE_STORY } from "@/lib/course-story";
 import { educatorsForCourse } from "@/lib/educators";
 import { LINEUP } from "@/lib/fees";
+import { CONSULTATION_PATH } from "@/lib/consultation";
 
 const G = LINEUP["gdpi-preparation"];
 import { faqAnchor } from "@/lib/anchors";
@@ -192,16 +193,22 @@ function PassCard() {
 }
 
 /**
- * The page's paired buttons: ask for the full curriculum on WhatsApp, then
- * book the course consultation. Replaces a generic "Chat on WhatsApp".
+ * The page's paired buttons: book the course consultation (through the level
+ * check, like every other Book button), then ask for the full curriculum. Replaces a generic "Chat on WhatsApp".
  */
 function CurriculumCtas({ block = false }: { block?: boolean }) {
   const w = block ? "w-full" : "";
   return (
     <>
-      <WaButton message={GDPI.waMessage} variant="sun" size="lg" className={w}>
-        {DEMO_CTA}
-      </WaButton>
+      <Link
+        to={CONSULTATION_PATH}
+        hash="level-test"
+        className={`btn btn-sun btn-lg consult-btn ${w}`}
+        data-cta-goal="consultation"
+      >
+        <Icon name="compass" size={19} />
+        <span>{DEMO_CTA}</span>
+      </Link>
       <WaButton
         message={GDPI.waCurriculum}
         variant="outline"
