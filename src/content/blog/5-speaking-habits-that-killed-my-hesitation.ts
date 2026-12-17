@@ -7,7 +7,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Here is what we see in almost every beginner batch we teach. Hesitation is not a vocabulary problem. It is a habit: a checking step that has been installed between thinking and speaking. You think of a sentence, and instead of saying it, you stop to inspect it first. Is that the right tense? Should it be *a* or *the*? Is that word too simple?",
+    text: "Here is what we see in almost every new batch we teach. Hesitation is not a vocabulary problem. It is a habit: a checking step that has been installed between thinking and speaking. You think of a sentence, and instead of saying it, you stop to inspect it first. Is that the right tense? Should it be *a* or *the*? Is that word too simple?",
   },
   {
     t: "p",
@@ -131,11 +131,11 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "What a class adds is the two things a friend usually cannot: someone who corrects the same error every week until it disappears, and a group where speaking is compulsory rather than optional. Our batches usually have around six learners, so everyone speaks in every class. In a thirty-student batch you would speak once a week and listen for the rest, which is not very different from listening to a recording. If you want that structure, [Interactive Speaking](/course-interactive-speaking) offers 3 months of nothing but this, and [Basic Spoken English](/course-communication-fundamentals) builds the grammar underneath it at the same time.",
+    text: "What a class adds is the two things a friend usually cannot: someone who corrects the same error every week until it disappears, and a group where speaking is compulsory rather than optional. Our batches usually have around six learners, so everyone speaks in every class. In a thirty-student batch you would speak once a week and listen for the rest, which is not very different from listening to a recording. If you want that structure, [Interactive Speaking](/course-interactive-speaking) is 2 classes a week of nothing but this, and [Communication Fundamentals](/course-communication-fundamentals) builds the sentences underneath it first.",
   },
   {
     t: "p",
-    text: "But be clear about the order of importance: daily practice with a friend beats a weekly class you attend passively. The class is a multiplier, not a substitute.",
+    text: "But be clear about the order of importance: regular practice with a friend beats a class you attend passively. The class is a multiplier, not a substitute.",
   },
 
   { t: "h2", text: "Habit 5: Review your recordings weekly, never daily" },
@@ -198,8 +198,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "If you want the fourth habit built in (a real batch of about 6 learners, where you speak in every class and someone corrects the same mistake until it goes away), the consultation is free. Message us on WhatsApp and we'll put you in the next available batch.",
     course: "/course-interactive-speaking",
-    label: "See the Interactive Speaking course",
   },
 ];

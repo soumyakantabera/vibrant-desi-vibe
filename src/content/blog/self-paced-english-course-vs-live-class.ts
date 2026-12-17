@@ -22,7 +22,7 @@ export const body: ArticleBody = [
         "Book (e.g. Rapidex)",
         "Sentence patterns, vocabulary, Hindi-to-English",
         "Hear you or correct you",
-        "Disciplined beginners on a tight budget",
+        "Disciplined learners on a tight budget",
       ],
       [
         "Recorded video (Coursera, Udemy)",
@@ -58,7 +58,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What a big-brand course costs" },
   {
     t: "p",
-    text: "British Council India sells adult classes as credits. Its India pricing page lists 10 credits for 15 hours at ₹10,350, and a group class on its English Online platform uses 1 credit for 55 minutes. Prices change, so check their page. Pay for it if the name matters to you. We teach the same speaking practice in batches of about 6 for ₹999–₹1,999 a month, inclusive of taxes.",
+    text: "British Council India sells adult classes as credits. Its India pricing page lists 10 credits for 15 hours at ₹10,350, and a group class on its English Online platform uses 1 credit for 55 minutes. Prices change, so check their page. Pay for it if the name matters to you. We teach the same speaking practice in batches of about 6 for ₹1,499–₹1,999 a month, inclusive of taxes.",
   },
 
   { t: "h2", text: "A combination that works" },
@@ -79,12 +79,12 @@ export const body: ArticleBody = [
     rows: [
       [
         "cannot say a full sentence without stopping",
-        "[Basic Spoken English](/course-communication-fundamentals)",
-        "₹999/month · 6 months",
+        "[Communication Fundamentals](/course-communication-fundamentals)",
+        "₹1,499/month · most stay 4–6 months",
       ],
       [
         "speak with tense errors and fillers",
-        "[Intermediate Spoken English](/course-intermediate-english)",
+        "[Intermediate English Communication](/course-intermediate-english)",
         "₹1,999/month · 4 months",
       ],
       [
@@ -112,8 +112,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "Done the book or the videos and still freeze? Message us your level and the slot you can keep.",
     course: "/course-consultation",
-    label: "Get Free Consultation",
   },
 ];

@@ -111,8 +111,6 @@ export const body: ArticleBody = [
 
   {
     t: "cta",
-    text: "Sit in one Interactive hour. Count how many times you speak.",
     course: "/course-interactive-speaking",
-    label: "See Interactive Speaking",
   },
 ];

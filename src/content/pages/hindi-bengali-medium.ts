@@ -103,8 +103,6 @@ export const body: ArticleBody = [
 
   {
     t: "cta",
-    text: "Message in Hindi, Bengali or English. We will place you in a live Spoken batch.",
     course: "/course-communication-fundamentals",
-    label: "See Spoken English",
   },
 ];

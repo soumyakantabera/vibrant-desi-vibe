@@ -29,8 +29,11 @@ export type Block =
   | { t: "quote"; text: string }
   /** A worked example — monospaced, quoted verbatim, not prose. */
   | { t: "example"; label?: string; lines: string[] }
-  /** The contextual course CTA. `course` is a site-relative course path. */
-  | { t: "cta"; text: string; course: string; label: string };
+  /**
+   * The article's course, for the end box (src/lib/article-end.ts writes its
+   * two sentences from the fees file). `course` is a site-relative path.
+   */
+  | { t: "cta"; course: string };
 
 export type ArticleBody = Block[];
 
@@ -78,7 +81,6 @@ export function countWords(body: ArticleBody): number {
         strings.push(...b.lines);
         break;
       case "cta":
-        strings.push(b.text, b.label);
         break;
     }
   }

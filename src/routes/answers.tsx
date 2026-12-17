@@ -43,7 +43,7 @@ const GROUPS: { kind: DeepLink["kind"]; title: string }[] = [
 function Page() {
   const courses = allCourseDeepLinks();
   return (
-    <Layout waMessage="Hi, I read your answers page and I want a free consultation for spoken English.">
+    <Layout waMessage="Hi, I read your answers page and I have a question.">
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0 band-veil" />
         <div className="hero-bob container-x relative pt-10 pb-12 md:py-20 max-w-3xl text-cream">
@@ -63,9 +63,7 @@ function Page() {
           </h1>
           <p className="mt-5 text-lg text-white/95">
             Fees, the month-by-month roadmap, each syllabus module and every question on every
-            course page — each one links straight to the answer, not the top of the page. Live
-            online spoken English for adults, about 6 learners a batch, from ₹999/month, inclusive
-            of taxes.
+            course page — each one links straight to the answer, not the top of the page.
           </p>
         </div>
       </section>
@@ -150,10 +148,7 @@ function Page() {
             .
           </p>
           <div className="mt-6 flex justify-center">
-            <WaButton
-              message="Hi, I read your answers page and I want a free consultation for spoken English."
-              size="lg"
-            >
+            <WaButton message="Hi, I read your answers page and I have a question." size="lg">
               {CHAT_CTA}
             </WaButton>
           </div>

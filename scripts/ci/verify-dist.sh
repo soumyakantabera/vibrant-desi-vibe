@@ -122,8 +122,10 @@ urls=$(grep -c '<loc>' dist/sitemap.xml)
 # Page mirrors only. chatgpt-actions.md and .well-known copies are
 # GPT instruction files, not sitemap URLs.
 # Moved pages keep an alias mirror at the old .md path (src/lib/redirects.ts).
+# Noindexed pages (src/lib/noindex.ts) keep their mirror but leave the sitemap.
+noindex_md=$(grep -rl --include='*.html' 'content="noindex, follow"' dist | sed 's/\.html$/.md/')
 mirrors=$(find dist -name '*.md' ! -path 'dist/.well-known/*' ! -name 'chatgpt-actions.md' \
-  | grep -vxF -f dist-prerender/moved-markdown.txt | wc -l)
+  | grep -vxF -f dist-prerender/moved-markdown.txt | grep -vxF -e "${noindex_md:-__none__}" | wc -l)
 if [ "$urls" -ne "$mirrors" ]; then
   echo "::error::$urls URLs in the sitemap but $mirrors Markdown mirrors"; exit 1
 fi
@@ -145,14 +147,25 @@ if [ "$urls" -ne "$mods" ]; then
 fi
 
 # New November 2026 articles must be prerendered, in the sitemap and in the AI layer.
-for slug in daily-use-english-sentences-with-hindi daily-english-speaking-practice-routine english-conversation-practice-dialogues how-to-improve-communication-skills-in-english how-to-improve-english-vocabulary-for-speaking; do
+for slug in english-conversation-practice-dialogues how-to-improve-communication-skills-in-english how-to-improve-english-vocabulary-for-speaking; do
   test -s "dist/blog/$slug.html" || { echo "::error::missing dist/blog/$slug.html"; exit 1; }
   test -s "dist/blog/$slug.md" || { echo "::error::missing dist/blog/$slug.md"; exit 1; }
   grep -q "/blog/$slug" dist/sitemap.xml || { echo "::error::$slug not in sitemap"; exit 1; }
   grep -q "/blog/$slug" dist/llms.txt || { echo "::error::$slug not in llms.txt"; exit 1; }
   grep -q '"FAQPage"' "dist/blog/$slug.html" || { echo "::error::$slug has no FAQPage"; exit 1; }
 done
-grep -q 'daily-english-speaking-practice-routine' dist/llms.json || { echo "::error::quick answer missing from llms.json"; exit 1; }
+grep -q 'how-to-improve-communication-skills-in-english' dist/llms.json || { echo "::error::quick answer missing from llms.json"; exit 1; }
+
+# Noindexed pages (December 2026, src/lib/noindex.ts): live and crawlable, but
+# marked noindex and absent from the sitemap and the llms files.
+for p in blog/daily-use-english-sentences-with-hindi blog/daily-english-speaking-practice-routine blog/band-7-writing-4-paragraph-template ielts-coaching-fees-india; do
+  test -s "dist/$p.html" || { echo "::error::missing dist/$p.html"; exit 1; }
+  grep -q 'name="robots" content="noindex, follow"' "dist/$p.html" || { echo "::error::$p is not noindexed"; exit 1; }
+  for f in sitemap.xml llms.txt llms.json; do
+    if grep -q "/$p[<)\"]" "dist/$f"; then echo "::error::$p still in $f"; exit 1; fi
+  done
+done
+if grep -q 'Disallow: /blog/daily\|Disallow: /ielts' dist/robots.txt; then echo "::error::robots.txt blocks a noindexed page"; exit 1; fi
 
 # ChatGPT GPT Instructions field accepts 8,000 characters.
 gpt_chars=$(python3 -c "import sys;print(len(open('dist/chatgpt-actions.md',encoding='utf8').read()))")

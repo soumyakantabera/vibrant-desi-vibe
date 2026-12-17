@@ -34,6 +34,7 @@ import { LEVELS, levelForCourse } from "@/lib/bolo-levels";
 import { previewDescription, previewTitle } from "@/lib/preview-text";
 import { EXTRA_PAGES } from "@/lib/guide-pages";
 import { joinKindForPage, withJoinFaq } from "@/lib/join-faq";
+import { isNoindex } from "@/lib/noindex";
 import { REGIONAL_PAGES } from "@/lib/regional-seo";
 import {
   CONSULTATION,
@@ -1541,42 +1542,42 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/how-long-to-learn-spoken-english": {
     path: "/how-long-to-learn-spoken-english",
-    title: "How Long to Learn Spoken English | 6 Months",
+    title: "How Long to Learn Spoken English: Honest Timelines",
     description:
-      "Everyday English from zero takes about 6 months of live practice; workplace English about 3. Why 30-day fluency is marketing, and what to expect.",
+      "Full sentences in 4–6 months if you understand English; B1 to upper intermediate in 8–12; less freezing in 3–6. Why 30-day fluency is marketing.",
     shortTitle: "How Long to Learn Spoken English",
     keywords: [
       "how many months to speak english fluently india",
-      "learn english in 6 months india",
+      "how long to learn spoken english",
       "spoken english course duration india",
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
-    dateModified: "2026-10-30",
+    dateModified: "2026-12-17",
     changefreq: "monthly",
     summary:
-      "Time-to-fluency guide. Everyday conversation ~6 months from zero with live classes; workplace ~3 months. Speaking minutes matter more than calendar months. ₹999/mo, batch of around 6.",
+      "Time-to-speaking guide for adults in India who already understand English. Full spoken sentences about work or studies: 4–6 months in Communication Fundamentals (3 × 60 min a week, ₹1,499/month). Around B1 to upper intermediate: 8–12 months in Intermediate English Communication (₹1,999/month). Speaking under pressure: 3–6 months in Interactive Speaking (₹1,599/month). Speaking minutes matter more than calendar months. Batch of around 6, 2 or 3 live classes a week, not daily.",
     faqs: [
       {
-        q: "How long does it take to learn spoken English from zero in India?",
-        a: "About 6 months of live practice (up to 2 classes a week plus 10–15 minutes a day) to reach everyday conversation: introducing yourself, shops, phone calls, two minutes on a topic. That assumes you actually speak in class. In a 25–40 student room the same calendar can deliver a tenth of the speaking minutes. Professional and exam English (meetings, IELTS Band 7+) usually needs 9–12 months from zero.",
+        q: "How long does it take to learn to speak English?",
+        a: "If you understand English but cannot yet speak in full sentences, most adults need 4–6 months of live classes (3 a week, about 6 learners) to talk for 2 minutes about their studies or work without stopping. Moving from around B1 to upper intermediate usually takes 8–12 months. That assumes you actually speak in class: in a 25–40 student room the same calendar can deliver a tenth of the speaking minutes.",
       },
       {
         q: "Can I become fluent in English in 30 days?",
-        a: "No, not from zero. In 30 days a hesitant intermediate can reduce freezing if they already have the language. A beginner still needs sounds, 1,000+ words and tense patterns. Anyone advertising fluency in 30 days is selling a course, not a result. Learn With Smile’s Spoken English is a 6-month syllabus at ₹999/month, inclusive of taxes, batch of around 6.",
+        a: "No. In 30 days someone who already has the language can freeze less. Someone rebuilding the basics still needs tense patterns, vocabulary and many speaking turns. Anyone advertising fluency in 30 days is selling a course, not a result.",
       },
       {
-        q: "How long is the Learn With Smile Spoken English course?",
-        a: "6 months, up to 2 live classes per week, about 6 learners, ₹999 per month inclusive of taxes. Intermediate Spoken English is 4 months at ₹1,999/month. Interactive Speaking is 3 months at ₹1,599/month. Business English is taught in Interactive Speaking. GDPI & Interview Preparation is 1 month at ₹4,999. We do not offer career counselling.",
+        q: "How long are the Learn With Smile courses?",
+        a: "The courses are continuous and paid one month at a time. Communication Fundamentals: 3 live classes a week of 60 minutes, ₹1,499/month; most learners stay 4–6 months, then move to Intermediate. Intermediate English Communication: 2 classes a week of 90 minutes, ₹1,999/month; 8–12 months to upper intermediate. Interactive Speaking: 2 classes a week of 90 minutes, ₹1,599/month; most notice a real difference in 3–6 months. GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999. All inclusive of taxes.",
       },
     ],
   },
 
   "/english-institute-comparison-india": {
     path: "/english-institute-comparison-india",
-    title: "Compare English Classes India | ₹999 vs EngVarta & BC",
+    title: "Compare English Classes India | EngVarta, BC & More",
     description:
-      "Updated 22 Sep 2026. From ₹999/mo vs EngVarta, PlanetSpark (kids), British Council and Veta. Free consultation, not a class.",
+      "Updated 17 Dec 2026. Live batches of 6 from ₹1,499/mo vs EngVarta, Cambly, PlanetSpark (kids), British Council and Veta: who each one fits.",
     shortTitle: "English Institutes in India, Compared",
     keywords: [
       "best spoken english institute in india 2026",
@@ -1584,7 +1585,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "veta spoken english fees",
       "eec spoken english kolkata",
       "best english class for working professionals india",
-      "free english consultation vs demo class",
+      "english course consultation vs demo class",
       "learn with smile vs engvarta vs british council",
       "planetspark vs spoken english adults india",
       "planetspark for kids not adults",
@@ -1594,37 +1595,37 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-10-30",
+    dateModified: "2026-12-17",
     summary:
-      "Named 2026 comparison: Learn With Smile from ₹999/month (about 6 learners, 500+, 7 years) vs EngVarta (₹2,700 / 25 calls), Cambly (₹5,999–₹10,999/mo for 15–30 min a day), British Council (₹4,750 for 12 live hours online, up to ₹10,350 for 15 hours), Veta-style classrooms (₹3,500–₹10,000 / 2–4 months). Written by one of the providers.",
+      "Named 2026 comparison: Learn With Smile from ₹1,499/month (about 6 learners, adults 18+ in India, 500+, 7 years) vs EngVarta (₹2,700 / 25 calls), Cambly (₹5,999–₹10,999/mo for 15–30 min a day), British Council (₹4,750 for 12 live hours online, up to ₹10,350 for 15 hours), Veta-style classrooms (₹3,500–₹10,000 / 2–4 months). Written by one of the providers.",
     faqs: [
       {
         q: "Which spoken English institute is best in India in 2026?",
-        a: "There is no single best. EngVarta-style 1:1 (about ₹2,700 for 25 × 15-minute calls) fits hesitant people who already speak. Cambly (₹5,999–₹10,999/month for 15–30 minutes a day) fits fluent learners who want native chat. British Council modules (₹8,900–₹10,350 per 15–22.5 hours) fit people who need a recognised syllabus or certificate. Veta-style classrooms (₹3,500–₹10,000 for 2–4 months) fit people who want a neighbourhood room. Learn With Smile adult Spoken fits learners 15+ who want a 6-month syllabus, a named teacher and about 6 learners per batch, from ₹999/month inclusive of taxes. We do not run kids or teen rooms: this comparison is about the adult room.",
+        a: "There is no single best. EngVarta-style 1:1 (about ₹2,700 for 25 × 15-minute calls) fits hesitant people who already speak. Cambly (₹5,999–₹10,999/month for 15–30 minutes a day) fits fluent learners who want native chat. British Council modules (₹8,900–₹10,350 per 15–22.5 hours) fit people who need a recognised syllabus or certificate. Veta-style classrooms (₹3,500–₹10,000 for 2–4 months) fit people who want a neighbourhood room. Learn With Smile fits adults 18+ in India who want a named teacher, about 6 learners per batch and a course with a clear next step, from ₹1,499/month inclusive of taxes. We do not run kids or teen rooms: this comparison is about the adult room.",
       },
       {
         q: "How does Learn With Smile compare to EngVarta?",
-        a: "EngVarta wins on talking minutes per day. 15-minute 1:1 calls, about ₹108 each in the 25-call pack. Learn With Smile wins on a 6-month map and a teacher who sees you every week in a batch of around 6, from ₹999/month. If you already speak and freeze, the app is the daily habit. If you cannot yet form a sentence, 1:1 has nothing to practise with. Start with Spoken English.",
+        a: "EngVarta wins on talking minutes per day. 15-minute 1:1 calls, about ₹108 each in the 25-call pack. Learn With Smile wins on a course map and a teacher who sees you every week in a batch of around 6, from ₹1,499/month. If you already speak and freeze, the app is the daily habit. If you cannot yet build full sentences, 1:1 has little to practise with. Start with Communication Fundamentals.",
       },
       {
-        q: "Is British Council worth it versus a ₹999/month class?",
-        a: "A brand-name CEFR module buys that classroom and syllabus: ₹8,900–₹10,350 for 15–22.5 hours on its India pricing pages. IELTS is a different paper: visas and universities read that score. We do not sell IELTS coaching. Speaking for work and interviews starts at ₹999/month. Sit the exam with the test board when a form asks, not as a default.",
+        q: "Is British Council worth it versus a monthly live class?",
+        a: "A brand-name CEFR module buys that classroom and syllabus: ₹8,900–₹10,350 for 15–22.5 hours on its India pricing pages. IELTS is a different paper: visas and universities read that score. We do not sell IELTS coaching. Speaking for work and interviews starts at ₹1,499/month. Sit the exam with the test board when a form asks, not as a default.",
       },
       {
         q: "Is Veta or a Kolkata classroom better than an online batch of 6?",
-        a: "A neighbourhood room wins if you need peer energy and a walk-in campus. Google reviews on those rooms often praise the teacher and then complain that 25–40 people means you speak once a week. Learn With Smile is live online, about 6 learners, same ₹999/month anywhere in India.",
+        a: "A neighbourhood room wins if you need peer energy and a walk-in campus. Google reviews on those rooms often praise the teacher and then complain that 25–40 people means you speak once a week. Learn With Smile is live online, about 6 learners, same fee anywhere in India, from ₹1,499/month.",
       },
       {
         q: "Is PlanetSpark the same as Learn With Smile?",
-        a: "No. PlanetSpark is live 1:1 public speaking and English for children, typically ages 4–13, with course bundles often in the ₹13,000–₹65,000 range and a free demo class for the child. Learn With Smile is live small-batch English for adults 15+, from ₹999/month inclusive of taxes, about 6 learners. We do not take children. If the learner is a child, PlanetSpark (or another kids platform) is the right category. If the learner is 15+, PlanetSpark is the wrong buy.",
+        a: "No. PlanetSpark is live 1:1 public speaking and English for children, typically ages 4–13, with course bundles often in the ₹13,000–₹65,000 range and a free demo class for the child. Learn With Smile is live small-batch English for adults 18+ in India, from ₹1,499/month inclusive of taxes, about 6 learners. We do not take children. If the learner is a child, PlanetSpark (or another kids platform) is the right category. If the learner is an adult, PlanetSpark is the wrong buy.",
       },
       {
         q: "How do italki and Preply compare to a live English batch in India?",
-        a: "italki and Preply are tutor marketplaces: ₹250–₹4,000 per lesson, you pick the person. Good if you already know what to study and can keep booking the same tutor. Learn With Smile is a named teacher, a 6-month map, and a batch of around 6 from ₹999/month: you do not have to assemble the syllabus. Beginners who cannot form a sentence usually need the map more than a marketplace.",
+        a: "italki and Preply are tutor marketplaces: ₹250–₹4,000 per lesson, you pick the person. Good if you already know what to study and can keep booking the same tutor. Learn With Smile is a named teacher, a course map and a batch of around 6 from ₹1,499/month: you do not have to assemble the syllabus. Learners still building sentences usually need the map more than a marketplace.",
       },
       {
         q: "Can I just use ELSA, Duolingo or Speak instead of a class?",
-        a: "For volume at 6am, yes: AI apps run about ₹300–₹1,200/month and never get tired. They will not name your bottleneck, will not correct Hindi-medium transfer errors in a live batch, and will accept a sentence nobody actually says. Use them as reps. Use a live room of around 6 for the map and the correction. From ₹999/month with us.",
+        a: "For volume at 6am, yes: AI apps run about ₹300–₹1,200/month and never get tired. They will not name your bottleneck, will not correct Hindi-medium transfer errors in a live batch, and will accept a sentence nobody actually says. Use them as reps. Use a live room of around 6 for the map and the correction. From ₹1,499/month with us.",
       },
     ],
   },
@@ -1633,42 +1634,42 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/spoken-business-or-interactive-english",
     title: "Which English Class | Spoken vs Business",
     description:
-      "Conversation → Basic Spoken. Grammar and flow → Intermediate. Freeze → Interactive. Meetings → Business. Free consultation names the gap. From ₹999/mo.",
+      "Building sentences → Fundamentals. Grammar and flow → Intermediate. Freeze → Interactive Speaking. Interview soon → GDPI. Pick the course that fits your gap.",
     shortTitle: "Which English class",
     keywords: [
       "spoken vs business vs interactive english",
       "which english class do i need india",
       "spoken english or business english course",
       "interactive speaking vs spoken english",
-      "basic or intermediate spoken english course",
+      "fundamentals or intermediate english course",
       "intermediate vs interactive english class",
       "english course picker india",
       "which english course consultation",
       "help choose spoken english course india",
-      "spoken english counselling vs demo class",
+      "spoken english course consultation vs demo class",
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.85,
     changefreq: "monthly",
     summary:
-      "Picker: Spoken English if you cannot hold a conversation (6 months, ₹999/mo). Intermediate if basic sentences work but grammar and flow do not (4 months, ₹1,999/mo). Interactive if you freeze (3 months, ₹1,599/mo). Workplace if meetings are the gap (3 months, ₹2,499/mo). Interview Preparation if the HR screen is the freeze (2 months, ₹2,499/mo). Free consultation diagnoses the bottleneck live.",
-    dateModified: "2026-10-30",
+      "Picker: Communication Fundamentals if you understand English but cannot hold a conversation yet (3 × 60 min a week, ₹1,499/month, starts with a brush-up). Intermediate English Communication if basic sentences work but grammar and flow do not (2 × 90 min a week, ₹1,999/month). Interactive Speaking if you freeze in meetings, calls or interviews (2 × 90 min a week, ₹1,599/month). GDPI & Interview Preparation for an interview within weeks (13 classes in 4 weeks, ₹4,999). The 1-minute level check and the live course consultation place you in one.",
+    dateModified: "2026-12-17",
     faqs: [
       {
         q: "Which English class do I need: spoken, business or interactive?",
-        a: "If you cannot hold a conversation yet, start with Spoken English: 6 months, ₹999/month, about 6 learners. If you can make basic sentences but tenses, flow and fillers let you down, take Intermediate Spoken English: 4 months, ₹1,999/month, 30 min grammar + 1 hr communication per class. If you know the words and still freeze (or chat is fine but meetings and calls are not) take Interactive Speaking, 3 months, ₹1,599/month; work emails are in Intermediate. If you can talk and still fail the HR screen, take GDPI & Interview Preparation: 1 month, ₹4,999. Sit an exam course only when a form, university or visa asks for the exam. Unsure? Get a free consultation: we name the bottleneck and place you in one room.",
+        a: "If you understand English but cannot hold a conversation yet, start with Communication Fundamentals: 3 live classes a week of 60 minutes, ₹1,499/month, about 6 learners, starting with a brush-up of the basics. If you can make basic sentences but tenses, flow and fillers let you down, take Intermediate English Communication: 2 classes a week of 90 minutes, ₹1,999/month, 30 min grammar + 1 hr communication per class. If you know the words and still freeze (or chat is fine but meetings and calls are not), take Interactive Speaking: 2 classes a week of 90 minutes, ₹1,599/month; work emails are in Intermediate. If you can talk and have an interview in the next few weeks, take GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999. Sit an exam course only when a form, university or visa asks for the exam. Unsure? Take the 1-minute level check, then book a consultation.",
       },
       {
         q: "Should I take IELTS first to get a better job in India?",
         a: "Most Indian interviews hear you speak. Start with spoken, interactive or business English. Sit IELTS when a form, a university or a country asks for the band. The exam is a paper. The job conversation is a room.",
       },
       {
-        q: "Can I take Spoken English and Business English together?",
-        a: "Business English is now inside Interactive Speaking (meetings, calls) and Intermediate (emails). Taking two rooms at once is usually a no: they train different bottlenecks. Finish the room you need first. We place you in one class, not three. Message anytime; we reply 10am–midnight IST every day.",
+        q: "Can I take two courses together?",
+        a: "Usually no. Business English is inside Interactive Speaking (meetings, calls) and Intermediate English Communication (emails), and the courses train different gaps. Finish the one you need first: we place you in one course, not three.",
       },
       {
-        q: "Can you choose the course for me in the free consultation?",
-        a: "Yes. That is the session. You describe the problem: shop, freeze, standup, HR, career, visa form. We name the bottleneck and recommend one course with fee, duration and IST slot in writing, or we tell you the right buy is not us. It is counselling, not a class. Apps like EngVarta skip this step; exam shops use it to sell IELTS.",
+        q: "Can a teacher choose the course for me?",
+        a: "Yes. That is what the live course consultation is for. Take the 1-minute level check, then join a 30-minute session with an English teacher in a small group. You speak for about a minute, hear your level, and get one course with the batch and fee in writing the same day, or an honest “not yet”. It is not a class, and there is no charge. Apps like EngVarta skip this step; exam shops use it to sell IELTS.",
       },
     ],
   },
@@ -2612,6 +2613,7 @@ export function buildHead(opts: {
   /** Preview line; defaults to the description without its fee. */
   ogDescription?: string;
 }): HeadResult {
+  const index = isNoindex(opts.path) ? "noindex, follow" : "index, follow";
   const lang = opts.lang ?? "en-IN";
   const url = abs(opts.path);
   const image = abs(opts.ogImage);
@@ -2635,13 +2637,13 @@ export function buildHead(opts: {
       // as NOARCHIVE on /course-interactive-speaking.
       {
         name: "robots",
-        content: "index, follow",
+        content: index,
       },
       {
         name: "googlebot",
-        content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+        content: `${index}, max-snippet:-1, max-image-preview:large, max-video-preview:-1`,
       },
-      { name: "bingbot", content: "index, follow" },
+      { name: "bingbot", content: index },
       { name: "author", content: SITE_NAME },
       { name: "publisher", content: SITE_NAME },
       { name: "theme-color", content: "#04815B" },
@@ -2880,6 +2882,9 @@ export const ALL_PATHS: string[] = [
   ...BLOG_POSTS.map(blogPath),
 ];
 
+/** ALL_PATHS minus the noindexed pages: the sitemap, llms files and IndexNow. */
+export const INDEXED_PATHS: string[] = ALL_PATHS.filter((p) => !isNoindex(p));
+
 export type SitemapUrl = {
   loc: string;
   lastmod?: string;
@@ -2898,7 +2903,7 @@ export type SitemapUrl = {
  * share `/og/blog.jpg`; per-slug OG files are not generated.
  */
 export function sitemapUrls(): SitemapUrl[] {
-  return ALL_PATHS.map((path) => {
+  return INDEXED_PATHS.map((path) => {
     const loc = path === "/" ? `${SITE_URL}/` : abs(path);
     const page = PAGES[path];
     if (page) {

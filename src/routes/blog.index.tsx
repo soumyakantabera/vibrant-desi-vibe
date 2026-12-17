@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_URL, abs, blogPath, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
-import { SectionHeader, WaButton } from "@/components/ui-bits";
+import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { tagStyle } from "@/lib/tones";
 import { IMG } from "@/lib/images";
@@ -72,7 +72,7 @@ function Page() {
 
   return (
     <Layout
-      waMessage="Hi, I read the blog and I want a free consultation for spoken English."
+      waMessage="Hi, I read your blog and I have a question about the courses."
       footerImage={IMG.blogDesk}
     >
       <section className="hero-teal relative">
@@ -93,7 +93,7 @@ function Page() {
           </h1>
           <p className="mt-5 text-lg text-white">
             Guides for adults choosing an English course: which one fits, what it costs and what it
-            asks of you. Written by teachers who run live classes from ₹999/mo, inclusive of taxes.
+            asks of you. Written by the teachers who run the live classes.
           </p>
         </div>
       </section>
@@ -170,14 +170,6 @@ function Page() {
                     Read the article <Icon name="arrow-right" size={14} />
                   </span>
                 </Link>
-                <WaButton
-                  message="Hi, I read your blog and I want a free consultation for spoken English."
-                  variant="wa"
-                  size="sm"
-                  className="mt-4"
-                >
-                  Chat on WhatsApp
-                </WaButton>
               </article>
             ))}
           </div>

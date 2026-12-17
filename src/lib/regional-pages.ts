@@ -69,9 +69,7 @@ export function stateBody(st: StateInfo): ArticleBody {
     },
     {
       t: "cta",
-      text: `Start with ${mc.label}: ₹999/month, about 6 learners, live online.`,
       course: mc.path,
-      label: mc.label,
     },
     { t: "h2", text: `${st.name}: facts that shape how you learn` },
     { t: "ul", items: st.facts },

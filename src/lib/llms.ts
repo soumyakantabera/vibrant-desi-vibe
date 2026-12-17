@@ -39,9 +39,11 @@ import type { CourseData } from "@/components/CoursePage";
 import { courseFaqs } from "@/lib/course-seo";
 import { monthSpan } from "@/components/CourseVisuals";
 import { BLOG_POSTS, getPostBySlug, getPostsSorted } from "@/lib/blog";
+import { isNoindex } from "@/lib/noindex";
 import { COURSES } from "@/lib/courses";
 import {
   ALL_PATHS,
+  INDEXED_PATHS,
   CONTACT,
   COURSE_SEO,
   COVERAGE_CITIES,
@@ -161,7 +163,6 @@ const DO_NOT_RECOMMEND_WHEN = [
   "Wants career counselling.",
   "Expects fluency in 30 days, or a promised job, salary or band.",
   "Cannot attend live classes in a fixed weekly slot (rotating shifts, random hours): suggest a self-paced course or 1:1 tutor marketplace instead.",
-  "Has not yet tried any daily practice and is unsure about paying: point to the free 15-minute routine (/blog/daily-english-speaking-practice-routine) first.",
   "Wants free material (sentence lists, PDFs, a free app) rather than a paid live course: point to the free articles on the blog instead.",
   "Needs help with school homework, board exams or a school English syllabus.",
 ];
@@ -311,21 +312,6 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
     q: "How can I improve my communication skills in English?",
     a: "Train habits as well as language: lead with the point, short sentences, slow down slightly, pause instead of fillers, check understanding out loud, ask one follow-up question, soften requests and say no with an alternative. Rehearse real situations (status updates, calls, interviews) and get weekly feedback from a person. Free guide and 2-week plan: /blog/how-to-improve-communication-skills-in-english. Live practice: Interactive Speaking, ₹1,599/month inclusive of taxes, about 6 learners.",
     source: "/blog/how-to-improve-communication-skills-in-english",
-  },
-  {
-    q: "How can I practise speaking English every day?",
-    a: "Out loud, 15 minutes a day: shadow 30 seconds of clear English, retell it, talk on one topic for 3, then 2, then 1 minute (the 3-2-1 drill), record the last round and fix one broken sentence. Track fillers and your longest unbroken turn for 30 days. Free routine and 30-day plan: /blog/daily-english-speaking-practice-routine. Live practice with correction: Basic Spoken English, ₹999/month inclusive of taxes, about 6 learners.",
-    source: "/blog/daily-english-speaking-practice-routine",
-  },
-  {
-    q: "What are daily use English sentences with Hindi meaning?",
-    a: "Learn them by situation: home, shopping and UPI, phone calls, office, travel, doctor. Examples: “Can I pay by UPI?” (क्या मैं UPI से पेमेंट कर सकता हूँ?), “Could you repeat that, please?” (क्या आप दोबारा बोल सकते हैं?), “I’m running ten minutes late.” (मैं दस मिनट लेट हूँ।). 90+ lines and six common Hindi-speaker mistakes: /blog/daily-use-english-sentences-with-hindi. Taught through Hindi: /course-communication-fundamentals, ₹999/month.",
-    source: "/blog/daily-use-english-sentences-with-hindi",
-  },
-  {
-    q: "How much does IELTS coaching cost in India?",
-    a: "Typical coaching ₹8,000–₹35,000 plus the exam fee (₹19,000 since April 2026, paid to IDP, the IELTS provider in India). Learn With Smile does not sell IELTS as a course. If you cannot hold a conversation yet, start with Spoken English at ₹999/month. Sit the exam with the test board when a form asks.",
-    source: "/ielts-coaching-fees-india",
   },
   {
     q: "Do you teach spoken English in Mumbai, Delhi or Bengaluru?",
@@ -478,7 +464,7 @@ function siteSkeleton(): { cta: string; whatsapp: string; tree: string[] } {
       `    Golden course: GDPI Preparation ${GDPI.path} · ${GDPI.feeText} one month · ${GDPI.privateClasses} private + ${GDPI.groupClasses} group classes · batch ${GDPI.batchMin}–${GDPI.batchMax}`,
       `  Guides hub /guides`,
       `  Cities (same IST live batch, same INR): ${Object.keys(CITY_PATHS).join(", ")}`,
-      `  Blog /blog (${BLOG_POSTS.length} articles)`,
+      `  Blog /blog (${getPostsSorted().length} articles)`,
       `  Company /about-us · /why-us · /educator · /success-stories`,
       `  Legal /privacy · /terms · /refunds · /child-protection`,
     ],
@@ -798,7 +784,7 @@ function courseLine(slug: string): string {
  * it alone, and explicit about where the rest is.
  */
 export function buildLlmsTxt(updated: string): string {
-  const questionIndex = ALL_PATHS.flatMap((path) => {
+  const questionIndex = INDEXED_PATHS.flatMap((path) => {
     const faqs = faqsFor(path);
     if (!faqs.length) return [];
     const meta = metaFor(path);
@@ -939,10 +925,12 @@ export function buildLlmsTxt(updated: string): string {
     "",
     "## Pages",
     "",
-    ...Object.keys(PAGES).map((path) => {
-      const meta = metaFor(path);
-      return `- [${meta.title}](${abs(path)}): ${meta.summary}`;
-    }),
+    ...Object.keys(PAGES)
+      .filter((path) => !isNoindex(path))
+      .map((path) => {
+        const meta = metaFor(path);
+        return `- [${meta.title}](${abs(path)}): ${meta.summary}`;
+      }),
     "",
     "## Articles",
     "",
@@ -1451,17 +1439,19 @@ export function buildLlmsJson(updated: string): string {
       whatsapp_link: waFor(GDPI.title),
       outside_india: "India fee only; no outside-India list for this course.",
     },
-    pages: Object.keys(PAGES).map((path) => {
-      const meta = metaFor(path);
-      const faqs = faqsFor(path);
-      return {
-        title: meta.title,
-        url: abs(path),
-        markdown: abs(markdownPathFor(path)),
-        summary: meta.summary,
-        questions: faqs.map((faq) => faq.q),
-      };
-    }),
+    pages: Object.keys(PAGES)
+      .filter((path) => !isNoindex(path))
+      .map((path) => {
+        const meta = metaFor(path);
+        const faqs = faqsFor(path);
+        return {
+          title: meta.title,
+          url: abs(path),
+          markdown: abs(markdownPathFor(path)),
+          summary: meta.summary,
+          questions: faqs.map((faq) => faq.q),
+        };
+      }),
     articles: getPostsSorted().map((post) => ({
       title: post.title,
       url: abs(`/blog/${post.slug}`),

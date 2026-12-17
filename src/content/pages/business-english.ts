@@ -79,8 +79,6 @@ export const body: ArticleBody = [
 
   {
     t: "cta",
-    text: "Find out which course fits before you book: a 1-minute self-check, then a teacher hears you speak.",
-    label: "Check your level",
     course: LEVEL_TEST_PATH,
   },
 ];

@@ -79,8 +79,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "আগে ফ্রি-তে পরামর্শ নিন: WhatsApp-এ শুধু আপনার সমস্যাটা বলুন — আমরা ঠিক কোর্স আর ফি লিখে পাঠিয়ে দেব। এটা ক্লাস নয়, কাউন্সেলিং।",
     course: "/course-consultation",
-    label: "Get Free Consultation",
   },
 ];

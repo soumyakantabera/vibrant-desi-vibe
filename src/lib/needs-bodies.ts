@@ -56,9 +56,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Start from zero with a teacher who can explain in Hindi: ₹999/month, about 6 per batch, daily practice in Bolo.",
       course: "/course-communication-fundamentals",
-      label: "Basic Spoken English — Hindi to English",
     },
     { t: "h2", text: "Who this is not" },
     {
@@ -107,9 +105,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise standups, demos and client calls in a live batch of about 6: Interactive Speaking, 3 months, ₹1,599/month.",
       course: "/course-interactive-speaking",
-      label: "Interactive Speaking",
     },
     { t: "h2", text: "Who this is not" },
     {
@@ -149,9 +145,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise explaining your real dashboards in a live batch: Interactive Speaking, 3 months, ₹1,599/month.",
       course: "/course-interactive-speaking",
-      label: "Interactive Speaking",
     },
   ],
   bank: [
@@ -180,9 +174,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise your interview answers live: 4 private classes, then a batch of 6–8. 1 month, ₹4,999.",
       course: "/course-gdpi-preparation",
-      label: "GDPI & Interview Preparation",
     },
     { t: "h2", text: "Who this is not" },
     {
@@ -212,9 +204,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Practise panel-style answers live: 4 private classes, then a batch of 6–8. 1 month, ₹4,999.",
       course: "/course-gdpi-preparation",
-      label: "GDPI & Interview Preparation",
     },
     { t: "h2", text: "What we don't do" },
     {
@@ -248,9 +238,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     },
     {
       t: "cta",
-      text: "Build flow and confidence: 4 months, ₹1,999/month, about 6 learners, debates every week.",
       course: "/course-intermediate-english",
-      label: "Intermediate Spoken English",
     },
   ],
 };

@@ -68,7 +68,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Where presentations fit in our courses" },
   {
     t: "p",
-    text: "[Interactive Speaking](/course-interactive-speaking) (3 months, ₹1,599/month, inclusive of taxes) includes presenting your work and taking questions in a batch of about 6, after meetings, calls and debates. [Intermediate Spoken English](/course-intermediate-english) (4 months, ₹1,999/month) ends with a 2–3 minute presentation. For structuring a work presentation, see [English for presentations](/english-for-presentations-india).",
+    text: "[Interactive Speaking](/course-interactive-speaking) (3 months, ₹1,599/month, inclusive of taxes) includes presenting your work and taking questions in a batch of about 6, after meetings, calls and debates. [Intermediate English Communication](/course-intermediate-english) (4 months, ₹1,999/month) ends with a 2–3 minute presentation. For structuring a work presentation, see [English for presentations](/english-for-presentations-india).",
   },
   {
     t: "table",
@@ -77,11 +77,11 @@ export const body: ArticleBody = [
     rows: [
       [
         "you cannot build the sentences",
-        "[Basic Spoken English](/course-communication-fundamentals) · ₹999/month",
+        "[Communication Fundamentals](/course-communication-fundamentals) · ₹1,499/month",
       ],
       [
         "the sentences come out with errors and fillers",
-        "[Intermediate Spoken English](/course-intermediate-english) · ₹1,999/month",
+        "[Intermediate English Communication](/course-intermediate-english) · ₹1,999/month",
       ],
       [
         "you know the English and freeze on questions",
@@ -98,8 +98,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "Tell us what happens when you present in English. We will suggest a course, or tell you a club suits you better.",
     course: "/course-consultation",
-    label: "Get Free Consultation",
   },
 ];

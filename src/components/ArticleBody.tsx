@@ -1,4 +1,6 @@
 import { FROM_FEE } from "@/lib/fees";
+import { isNoindex } from "@/lib/noindex";
+import { endTextFor } from "@/lib/article-end";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 
@@ -31,7 +33,7 @@ const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 const BOLD = /\*\*([^*]+)\*\*/g;
 
 /** `**bold**` and `[label](/path)` — nothing else. */
-function inline(text: string): ReactNode[] {
+export function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
   let key = 0;
@@ -41,7 +43,9 @@ function inline(text: string): ReactNode[] {
     if (m.index > last) out.push(...bold(text.slice(last, m.index), () => key++));
     const [, label, href] = m;
     out.push(
-      href.startsWith("/") ? (
+      isNoindex(href) ? (
+        <span key={`l${key++}`}>{label}</span>
+      ) : href.startsWith("/") ? (
         <Link key={`l${key++}`} to={href} className="article-link">
           {label}
         </Link>
@@ -310,32 +314,16 @@ function BlockView({ block, section }: { block: Block; section: number }) {
     }
 
     case "cta":
-      return (
-        <aside className={`mt-10 ${CALLOUT}`} data-cta-location="blog">
-          <p className="leading-relaxed text-ink">{inline(block.text)}</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {block.course === "/course-consultation" ? (
-              <WaButton
-                message={DEMO_MSG}
-                variant="sun"
-                goal="free_consultation"
-                className="btn-chunky w-full"
-              >
-                {block.label}
-              </WaButton>
-            ) : (
-              <Link to={block.course} className="btn btn-sun btn-chunky w-full">
-                {block.label} <Icon name="arrow-right" size={16} />
-              </Link>
-            )}
-            <WaButton message={CHAT_MSG} variant="wa" className="btn-chunky w-full">
-              {CHAT_CTA}
-            </WaButton>
-          </div>
-          <p className="mt-3 text-xs leading-relaxed text-ink/75">{TEACHER_PROMISE}</p>
-        </aside>
-      );
+      // Rendered once at the end of the page by <ArticleEndBox> (December
+      // 2026: every article ends with one box).
+      return null;
   }
+}
+
+/** The article's own call to action, shown in the end box after the course-fit check. */
+export function articleEnd(body: ArticleBodyBlocks): { text: string } {
+  const cta = [...body].reverse().find((b) => b.t === "cta");
+  return { text: endTextFor(cta && cta.t === "cta" ? cta.course : undefined) };
 }
 
 export function ArticleBody({ body, waMessage }: { body: ArticleBodyBlocks; waMessage?: string }) {

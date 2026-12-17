@@ -153,7 +153,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Do you need a dedicated BPO course?" },
   {
     t: "p",
-    text: "Not automatically. If you are a beginner, build everyday spoken English first. If you already work in support and need call handling, client communication, updates and professional writing, a broader Business English course can cover the relevant skills without inventing another course name. If your immediate goal is clearing the recruitment round, practise interview English in Spoken or Interactive rather than Business English.",
+    text: "Not automatically. If you are still building sentences, start with Communication Fundamentals. If you already work in support and need call handling, client communication, updates and professional writing, a broader Business English course can cover the relevant skills without inventing another course name. If your immediate goal is clearing the recruitment round, practise interview English in Spoken or Interactive rather than Business English.",
   },
   {
     t: "p",
@@ -161,8 +161,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "Interactive Speaking practises calls, clarification, status updates and presentations in a live batch of about 6 learners: 3 months, ₹1,599/month inclusive of taxes. Bring one real support or client scenario and judge the correction for yourself.",
     course: "/course-interactive-speaking",
-    label: "Explore Interactive Speaking",
   },
 ];

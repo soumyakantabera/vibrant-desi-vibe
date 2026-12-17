@@ -26,7 +26,7 @@ export const GUIDE_GROUPS: { id: GuideGroup; title: string; blurb: string }[] = 
   {
     id: "audience",
     title: "Who it is for",
-    blurb: "Beginners, freshers, homemakers, Hindi- or Bengali-medium, IT.",
+    blurb: "Freshers, working professionals, IT, BPO and interviews.",
   },
   {
     id: "jobs",
@@ -200,8 +200,8 @@ export const GUIDE_CARDS: GuideCard[] = [
   },
   {
     to: "/course-consultation",
-    title: "What the free consultation is",
-    sub: "We diagnose your bottleneck, answer every query, and place you in one course. Not a class.",
+    title: "The course consultation",
+    sub: "Hear your level from a teacher and get one course, with batch and fee in writing. Not a class.",
     icon: "spark",
     color: "brand",
     group: "choose",
@@ -257,7 +257,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-for-beginners-india",
     title: "Spoken English for beginners",
-    sub: "From zero: sounds, sentences, a 2-minute turn. 6 months, ₹999/mo.",
+    sub: "Not from zero: a brush-up of the basics, then full sentences. Fundamentals, ₹1,499/month.",
     icon: "mic",
     color: "sunshine",
     group: "choose",
@@ -289,17 +289,9 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/english-class-fees-india",
     title: "Fees in India",
-    sub: "From ₹999/mo inclusive of taxes. What ₹800 vs ₹8,000/month actually buys.",
+    sub: "From ₹1,499/month inclusive of taxes. What ₹800 vs ₹8,000/month actually buys.",
     icon: "rupee",
     color: "sunshine",
-    group: "money",
-  },
-  {
-    to: "/ielts-coaching-fees-india",
-    title: "IELTS coaching fees",
-    sub: "₹8,000–₹35,000 in the market. We do not sell IELTS. Spoken from ₹999/mo.",
-    icon: "trophy",
-    color: "brand",
     group: "money",
   },
   {
@@ -321,7 +313,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/english-institute-comparison-india",
     title: "Compare institutes, 2026",
-    sub: "₹999 live vs PlanetSpark (kids), EngVarta, Cambly, italki. Fees dated 22 Sep 2026.",
+    sub: "Our live batches vs PlanetSpark (kids), EngVarta, Cambly, italki: fees, format, batch size.",
     icon: "chart",
     color: "coral",
     group: "money",
@@ -409,7 +401,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/how-to-join-learn-with-smile",
     title: "How to join",
-    sub: "4 steps on WhatsApp: message, free consultation, batch time, first month.",
+    sub: "Level check, live course consultation, your batch, first month. All on WhatsApp.",
     icon: "messages",
     color: "brand",
     group: "choose",
@@ -417,7 +409,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/what-happens-in-a-live-english-class",
     title: "What happens in one class",
-    sub: "90 minutes, about 6 learners: 30 + 60 or all speaking, then Bolo between classes.",
+    sub: "60 or 90 minutes, about 6 learners, you speak in every class. Bolo practice between classes.",
     icon: "school",
     color: "brand",
     group: "choose",
@@ -465,7 +457,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-classes-mumbai",
     title: "Mumbai",
-    sub: "Skip the local. Same ₹999/mo live batch. Andheri, Thane, Navi Mumbai.",
+    sub: "Skip the local. Live online evening batches. Andheri, Thane, Navi Mumbai.",
     icon: "location_on",
     color: "brand",
     group: "city",
@@ -516,12 +508,12 @@ export const FEATURED_GUIDES = FEATURED_GUIDE_PATHS.map(
 
 export const FOOTER_GUIDES = [
   { to: "/guides", label: "All English class guides" },
-  { to: "/course-consultation", label: "What the free consultation is" },
+  { to: "/course-consultation", label: "The course consultation" },
   { to: "/spoken-business-or-interactive-english", label: "Which class you need" },
   { to: "/english-class-fees-india", label: "English class fees in India" },
   { to: "/before-you-pay-spoken-english-course", label: "Before you pay: 10 checks" },
   { to: "/how-long-to-learn-spoken-english", label: "How long spoken English takes" },
-  { to: "/spoken-english-for-beginners-india", label: "Beginners" },
+  { to: "/spoken-english-for-beginners-india", label: "Brush up the basics" },
   { to: "/intermediate-spoken-english-course-india", label: "Intermediate" },
   { to: "/spoken-english-for-freshers-india", label: "Freshers" },
   { to: "/english-institute-comparison-india", label: "Compare institutes, 2026" },

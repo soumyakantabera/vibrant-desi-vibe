@@ -1,6 +1,6 @@
 import { FROM_FEE } from "@/lib/fees";
 /** Visible + schema date for the institute comparison. Public 2026 bands. */
-export const COMPARE_REVISED = "2026-11-29";
+export const COMPARE_REVISED = "2026-12-17";
 
 const MONTHS = [
   "January",

@@ -505,7 +505,7 @@ export const CITIES: CityRecord[] = [
         items: [
           "**Interviews:** the personal interview, the HR round, and “Tell me about yourself”. See [tell me about yourself in 60 seconds](/blog/tell-me-about-yourself-in-60-seconds).",
           "**Office English:** short updates, calls and polite disagreement in meetings.",
-          "**Daily conversation:** with colleagues, at hospitals and banks, and on the phone. Start with [daily use English sentences](/blog/daily-use-english-sentences-with-hindi).",
+          "**Daily conversation:** with colleagues, at hospitals and banks, and on the phone. Start with [workplace English conversation dialogues](/blog/english-conversation-practice-dialogues).",
         ],
       },
       { t: "h2", text: "Taught through Hindi" },
@@ -713,9 +713,7 @@ export function cityBody(city: CityRecord): ArticleBody {
     },
     {
       t: "cta",
-      text: `Sit in the next ${city.name} IST slot. About 6 learners. From ₹999/mo, inclusive of taxes.`,
       course: "/course-consultation",
-      label: "Get Free Consultation",
     },
   ];
 }

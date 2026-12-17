@@ -22,47 +22,60 @@ export type GuideView = {
 export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
   "/spoken-english-for-beginners-india": {
     path: "/spoken-english-for-beginners-india",
-    eyebrow: "Beginners",
+    eyebrow: "Brush up the basics",
     breadcrumb: "Spoken English for beginners",
     h1: "Spoken English for beginners in India",
-    h1Accent: "Zero to a 2-minute turn",
+    h1Accent: "Not from zero: full sentences",
     standfirst:
-      "Sounds, sentences, then a two-minute turn. 6 months, about 6 learners, ₹999/month inclusive of taxes. Live IST. No 30-day fluency ads.",
+      "You understand more than you can say. Brush up the basics, then build full sentences. Communication Fundamentals: 3 live classes a week, about 6 learners, ₹1,499/month.",
     shortAnswer:
-      "If you cannot finish a sentence yet, this is the room, not IELTS, not a 1:1 app, not a 30-student classroom. 6 months, ₹999/month, around 6 learners, inclusive of taxes.",
+      "If you understand English but cannot yet finish a sentence out loud, start with Communication Fundamentals: a brush-up of the basics, then full sentences about your work or studies. 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. Most learners stay 4–6 months.",
     image: IMG.spokenEnglish,
-    alt: "Beginner adult practising spoken English in a small live online class",
-    waMessage: "Hi, I am a beginner and I want a free consultation for Basic Spoken English.",
-    ctaTitle: "Get a free consultation first",
+    alt: "Adult learner practising spoken English in a small live online class",
+    waMessage:
+      "Hi, I understand English but struggle to speak. I'd like a course consultation for Communication Fundamentals.",
+    ctaTitle: "Not sure where you start?",
     ctaBody:
-      "We will tell you if you are a beginner, including when Interactive would be the wrong buy. Counselling, not a class.",
-    faqTitle: "Beginner Spoken English: questions",
+      "Take the short level check. A teacher hears your English and tells you if Fundamentals fits, or if Interactive Speaking would suit you better.",
+    faqTitle: "Starting spoken English: questions",
     body: [
       {
         t: "p",
-        text: "A beginner is someone who **cannot yet finish a sentence out loud**. You may read English. You may write WhatsApp messages with help. You freeze in a shop, a phone call, or a two-minute turn. That is this course. If you already have the words and freeze anyway, go to [Interactive](/interactive-english-class-hesitation). If a form asks for a band, sit IELTS with the test board: we do not sell that paper. Market fees: [IELTS coaching fees](/ielts-coaching-fees-india).",
+        text: "Most adults who search for \u201cspoken English for beginners\u201d are not starting from zero. They studied English at school, read it at work, follow a film with subtitles, and still **cannot finish a sentence out loud**. They freeze in an interview, a phone call or a two-minute turn. That is [Communication Fundamentals](/course-communication-fundamentals). If you already have the words and freeze anyway, go to [Interactive Speaking](/interactive-english-class-hesitation). If a form asks for a band, sit IELTS with the test board: we do not sell that paper.",
       },
-      { t: "h2", text: "What 6 months actually covers" },
+      { t: "h2", text: "What Fundamentals covers" },
       {
         t: "ol",
         items: [
-          "**Sounds and mouth.** v/w, t/d, ending sounds. You cannot skip this and hope accent-training later will save you.",
-          "**Sentences you can reuse.** Introduce yourself, ask for a price, take a phone number, disagree politely.",
-          "**A two-minute turn.** One topic, out loud, every week, with the same teacher hearing the same error.",
+          "**A brush-up of the basics.** Tenses, questions, articles and the sounds that trip Indian speakers (v/w, t/d, ending sounds). Fast for what you know, slower for what you never learned.",
+          "**Sentences you can reuse.** Introduce yourself, explain your work or studies, ask for help, disagree politely.",
+          "**Full sentences under a little pressure.** Speak for two minutes about your day, your job or your plans, with the same teacher hearing the same error every week.",
         ],
       },
       {
         t: "p",
-        text: "Everyday conversation is the finish line, not a client deck, not Band 7. Those are later rooms. Time ranges: [how long spoken English takes](/how-long-to-learn-spoken-english).",
+        text: "The finish line is speaking in full sentences about your work or studies, not a client deck and not Band 7. Those come later, in [Intermediate English Communication](/course-intermediate-english) or [Interactive Speaking](/course-interactive-speaking). Time ranges: [how long spoken English takes](/how-long-to-learn-spoken-english).",
       },
-      { t: "h2", text: "Why apps and 30-student rooms fail beginners" },
+      { t: "h2", text: "How the course runs" },
       {
         t: "table",
-        head: ["Format", "What a beginner actually gets"],
+        head: ["What", "Communication Fundamentals"],
+        rows: [
+          ["Classes", "3 live classes a week, 60 minutes each"],
+          ["Batch", "About 6 learners, the same named teacher"],
+          ["Fee", "₹1,499/month, inclusive of taxes, paid one month at a time"],
+          ["How long", "Most learners stay 4–6 months, then move to Intermediate"],
+          ["Who", "Adults 18+ in India who understand English but struggle to speak it"],
+        ],
+      },
+      { t: "h2", text: "Why apps and 30-student rooms do not fix this" },
+      {
+        t: "table",
+        head: ["Format", "What you actually get"],
         rows: [
           [
             "1:1 app (EngVarta, Cambly)",
-            "Minutes, no 6-month map. Nothing to practise if you cannot form a sentence.",
+            "Minutes, no course map. Little to practise if you cannot yet build the sentence.",
           ],
           ["25–40 student classroom", "1–2 minutes a week. Silence looks like attending."],
           [
@@ -71,21 +84,21 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ],
           [
             "Learn With Smile, ~6 learners",
-            "8–10 minutes an hour, a named teacher, ₹999/mo inclusive of taxes.",
+            "8–10 minutes an hour, a named teacher, ₹1,499/mo inclusive of taxes.",
           ],
         ],
       },
-      { t: "h2", text: "Hindi-medium and Bengali-medium" },
+      { t: "h2", text: "Hindi and Bengali support" },
       {
         t: "p",
-        text: "School medium decided how much English you heard between 6 and 16. It did not decide whether you can run a conversation at 28. Most of our beginners started in Hindi or Bengali medium. The class is English; when a concept stalls, the teacher explains in Hindi or Bengali, then you go back to English. Full note: [that guide](/english-hindi-bengali-medium).",
+        text: "School medium decided how much English you heard between 6 and 16. It did not decide whether you can run a conversation at 28. Many of our learners went to Hindi or Bengali medium schools. The class is in English; when a concept stalls, the teacher can explain it in Hindi or Bengali, then you go straight back to English. That support is part of Communication Fundamentals, not a separate course.",
       },
       { t: "h2", text: "What we will not promise" },
       {
         t: "ul",
         items: [
           "No certificate. Indian interviews hear you. Visas read an exam-board score.",
-          "No 30-day fluency from zero.",
+          "No 30-day fluency.",
           "No job or salary outcome. Clearer speech removes one barrier. It is not a placement cell.",
         ],
       },
@@ -96,26 +109,24 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         lines: [
           "My name is … I live in … I work as … / I study …",
           "Could you say that again, please?",
-          "How much is this?",
-          "Sorry, I don't understand. Could you speak slowly?",
+          "Let me explain what I do in my job.",
+          "Sorry, I didn't follow. Could you speak a little slower?",
           "Can I call you back in ten minutes?",
         ],
       },
-      { t: "h2", text: "If you want to start free" },
+      { t: "h2", text: "If you want to start on your own" },
       {
         t: "ul",
         items: [
-          "**Duolingo-style apps** are fine for a daily vocabulary habit in the first month.",
-          "**YouTube teachers in Hindi or Bengali** explain basic grammar well, for free.",
+          "**Vocabulary apps** are fine for a word habit in the first month.",
+          "**YouTube teachers in Hindi or Bengali** explain basic grammar well, at no cost.",
           "**AI voice chat** lets you say your first sentences to something that answers back.",
           "**Move to a live class** when you can read simple sentences but cannot say them without notes: that gap needs someone to hear you and correct you.",
         ],
       },
       {
         t: "cta",
-        text: "Beginners sit in the Spoken English room. About 6 learners. ₹999/mo, inclusive of taxes.",
-        course: "/course-consultation",
-        label: "Get Free Consultation",
+        course: "/course-communication-fundamentals",
       },
     ],
   },
@@ -126,20 +137,20 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "Intermediate spoken English in India",
     h1Accent: "From basic sentences to fluent talk",
     standfirst:
-      "You can say the sentence. It just comes out with the wrong tense, three ums and no link to the next idea. That is intermediate, and it is a different problem from being a beginner.",
+      "You can say the sentence. It just comes out with the wrong tense, three ums and no link to the next idea. That is intermediate, and it is a different problem from not having the sentences yet.",
     shortAnswer:
-      "If simple sentences work but accuracy and flow do not, you need grammar and speaking in the same class, not a beginner course, not a speaking club. Our Intermediate Spoken English is 4 months, ₹1,999/month inclusive of taxes, about 6 learners, 30 min grammar + 1 hour communication every class.",
+      "If simple sentences work but accuracy and flow do not, you need grammar and speaking in the same class, not a basics course, not a speaking club. Our Intermediate English Communication is 2 live classes a week of 90 minutes (30 min grammar, then an hour of use), ₹1,999/month inclusive of taxes, about 6 learners. Most learners need 8–12 months to reach upper intermediate.",
     image: IMG.speaking,
     alt: "Adult learner with headphones in a live intermediate spoken English class",
-    waMessage: "Hi, I want a free consultation for Intermediate Spoken English.",
+    waMessage: "Hi, I'd like a course consultation for Intermediate English Communication.",
     ctaTitle: "Not sure you are intermediate?",
     ctaBody:
-      "Send one voice note introducing yourself. In the free consultation we tell you honestly: Basic, Intermediate or Interactive. Counselling, not a class.",
+      "Take the short level check and send one voice note. A teacher tells you honestly: Fundamentals, Intermediate or Interactive Speaking. Advice, not a class.",
     faqTitle: "Intermediate spoken English: questions",
     body: [
       {
         t: "p",
-        text: "Most Indian learners who search for \u201cadvanced spoken English\u201d are not beginners and not advanced. They studied English for twelve years, they can read a news article, and they can introduce themselves. What breaks is **speed and accuracy together**: the moment they talk faster, \u201che go\u201d, \u201cI am knowing\u201d and \u201cyesterday I have gone\u201d come back, the fillers start, and the idea that needed three linked sentences comes out as six short ones.",
+        text: "Most Indian learners who search for \u201cadvanced spoken English\u201d are not starting out and not advanced. They studied English for twelve years, they can read a news article, and they can introduce themselves. What breaks is **speed and accuracy together**: the moment they talk faster, \u201che go\u201d, \u201cI am knowing\u201d and \u201cyesterday I have gone\u201d come back, the fillers start, and the idea that needed three linked sentences comes out as six short ones.",
       },
       { t: "h2", text: "A 60-second self-test" },
       {
@@ -159,26 +170,26 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "You could not finish 60 seconds, or stopped to translate every sentence",
             "Beginner",
-            "[Basic Spoken English](/course-communication-fundamentals): 6 months, ₹999/month",
+            "[Communication Fundamentals](/course-communication-fundamentals): 3 × 60 min a week, ₹1,499/month",
           ],
           [
             "You finished, but with 8+ fillers, tense slips and almost no connectors",
             "Intermediate",
-            "[Intermediate Spoken English](/course-intermediate-english): 4 months, ₹1,999/month",
+            "[Intermediate English Communication](/course-intermediate-english): 2 × 90 min a week, ₹1,999/month",
           ],
           [
             "Clean grammar on the recording, but you freeze in front of people",
             "Freeze, not grammar",
-            "[Interactive Speaking](/course-interactive-speaking): 3 months, ₹1,599/month",
+            "[Interactive Speaking](/course-interactive-speaking): 2 × 90 min a week, ₹1,599/month",
           ],
           [
             "Fine in chat, lost in meetings and client calls",
             "Workplace",
-            "[Interactive Speaking](/course-interactive-speaking): 3 months, ₹1,599/month",
+            "[Interactive Speaking](/course-interactive-speaking): 2 × 90 min a week, ₹1,599/month",
           ],
         ],
       },
-      { t: "h2", text: "What 4 months actually cover" },
+      { t: "h2", text: "What the course covers" },
       {
         t: "p",
         text: "Every 90-minute class has the same rhythm: **30 minutes of grammar, then one hour of communication**. Speaking, writing, active listening and reading. The grammar from the first half goes straight into a timed turn, a role-play or a discussion in the second.",
@@ -219,7 +230,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           "**More grammar books.** You already know the rule. You need to use it at speaking speed, with someone who hears the slip.",
           "**Only a speaking club.** Talking more with the same errors makes the errors faster. Practice without correction is rehearsal of mistakes.",
           "**Only an app.** Good for vocabulary and listening. It rarely makes you argue, interrupt politely or answer a question after a presentation.",
-          "**A beginner batch.** Too slow: you stop attending by week three.",
+          "**A basics batch.** Too slow: you stop attending by week three.",
         ],
       },
       { t: "h2", text: "Five drills you can start free today" },
@@ -235,7 +246,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "example",
-        label: "Same idea: beginner vs intermediate target",
+        label: "Same idea: basics vs intermediate target",
         lines: [
           "Before: I went office. Traffic was there. I was late. Boss was angry.",
           "After:  I was late to the office because the traffic was terrible, so my manager was a little upset.",
@@ -247,16 +258,14 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "Not native-level English in 4 months. Connected, more accurate speech: yes.",
+          "Not native-level English in a few months. Connected, more accurate speech in 8–12 months: yes.",
           "No certificate or band score. Exam English is a separate paper; we do not sell IELTS.",
           "No job outcome. Clearer English removes one barrier; it is not a placement.",
         ],
       },
       {
         t: "cta",
-        text: "Intermediate Spoken English: 4 months, ₹1,999/month inclusive of taxes, about 6 learners, live.",
         course: "/course-intermediate-english",
-        label: "See the 4-month roadmap",
       },
     ],
   },
@@ -267,15 +276,15 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "How to speak English fluently",
     h1Accent: "Minutes, not 30-day ads",
     standfirst:
-      "Fluency is the minutes you spoke, corrected, and spoke again. From zero, everyday conversation is about 6 months of live practice: ₹999/month, around 6 learners, inclusive of taxes.",
+      "Fluency is the minutes you spoke, corrected, and spoke again. If you understand English but cannot speak yet, full sentences take about 4–6 months of live classes: ₹1,499/month, around 6 learners, inclusive of taxes.",
     shortAnswer:
-      "Speak every day in short turns, get the same errors corrected, and follow a map. From zero that is about 6 months live, not 30 days. A batch of around 6 beats a room of 30. Free drills below; pay only if you need a seat.",
+      "Speak in short turns, get the same errors corrected, and follow a map. Full sentences take months, not 30 days. A batch of around 6 beats a room of 30. Drills you can do on your own are below; pay only if you need a seat.",
     image: IMG.speaking,
     alt: "Adult learner speaking English aloud during a live class",
-    waMessage: "Hi, I want a free consultation to speak English fluently.",
+    waMessage: "Hi, I want to speak English fluently. I'd like a course consultation.",
     ctaTitle: "Practise fluency in a live room",
     ctaBody:
-      "If you already have a partner and a map, stay free. If you need a teacher who remembers your errors, get a free consultation.",
+      "If you already have a partner and a map, keep going on your own. If you need a teacher who remembers your errors, book a course consultation.",
     faqTitle: "Fluency: straight answers",
     body: [
       {
@@ -285,7 +294,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "The only arithmetic that matters" },
       {
         t: "p",
-        text: "In 60 minutes, about 40 are the speaking pool. Divide by headcount. Around 6 learners → 8–10 minutes of you. Around 30 → 1–2 minutes. Six months of the first is a different life from six months of the second. Full table: [speaking minutes](/blog/speaking-minutes-in-a-60-minute-class).",
+        text: "In 60 minutes, about 40 are the speaking pool. Divide by headcount. Around 6 learners → 8–10 minutes of you. Around 30 → 1–2 minutes. Four months of the first is a different life from four months of the second. Full table: [speaking minutes](/blog/speaking-minutes-in-a-60-minute-class).",
       },
       { t: "h2", text: "Five drills that cost nothing" },
       {
@@ -301,15 +310,15 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "When a paid class is the cheaper path" },
       {
         t: "p",
-        text: "Free fails when you do not know what to practise next, when nobody names the error, or when you skip days. A live batch of around 6 at ₹999/month inclusive of taxes buys those three things. If you already have them, [stay free](/free-english-speaking-practice-vs-paid-class).",
+        text: "Free fails when you do not know what to practise next, when nobody names the error, or when you skip days. A live batch of around 6 from ₹1,499/month inclusive of taxes buys those three things. If you already have them, [practise on your own](/free-english-speaking-practice-vs-paid-class).",
       },
       {
         t: "ul",
         items: [
-          "Cannot form a sentence → [Spoken English for beginners](/spoken-english-for-beginners-india), 6 months.",
-          "Simple sentences work, flow does not → [Intermediate Spoken English](/course-intermediate-english), 4 months, ₹1,999/month.",
-          "Have the words, freeze anyway → [Interactive](/interactive-english-class-hesitation), 3 months, ₹1,599/month.",
-          "Meetings and calls → [Interactive Speaking](/course-interactive-speaking), 3 months, ₹1,599/month. Work emails → [Intermediate](/course-intermediate-english).",
+          "Understand English but cannot finish a sentence → [Communication Fundamentals](/course-communication-fundamentals), most stay 4–6 months.",
+          "Simple sentences work, flow does not → [Intermediate English Communication](/course-intermediate-english), 8–12 months, ₹1,999/month.",
+          "Have the words, freeze anyway → [Interactive Speaking](/interactive-english-class-hesitation), 3–6 months, ₹1,599/month.",
+          "Meetings and calls → [Interactive Speaking](/course-interactive-speaking), ₹1,599/month. Work emails → [Intermediate](/course-intermediate-english).",
         ],
       },
       { t: "h2", text: "Fluency tools compared" },
@@ -345,7 +354,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Small live batch (Learn With Smile)",
             "Correction, a map, and people to talk to",
-            "Fixed slots; about 6 months at ₹999/month from zero",
+            "Fixed slots, 3 classes a week; ₹1,499/month, most stay 4–6 months",
           ],
         ],
       },
@@ -366,9 +375,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "cta",
-        text: "Fluency is a room you speak in, not a poster. About 6 learners. From ₹999/mo.",
         course: "/course-consultation",
-        label: "Get Free Consultation",
       },
     ],
   },
@@ -379,13 +386,13 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "Spoken English for freshers in India",
     h1Accent: "The 60-second chair",
     standfirst:
-      "Campus intro, HR screen, tell-me-about-yourself. Spoken English from ₹999/month if you cannot chat yet; GDPI & Interview Preparation ₹4,999 (1 month) if you can chat but freeze in HR. Inclusive of taxes. No placement promise.",
+      "Campus intro, HR screen, tell-me-about-yourself. Communication Fundamentals at ₹1,499/month if you cannot speak in full sentences yet; GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) if you can talk but freeze in HR. Inclusive of taxes. No placement promise.",
     shortAnswer:
-      "If you cannot hold a two-minute conversation, take Spoken English first. If you can chat and still freeze in HR rounds, take GDPI & Interview Preparation (1 month). If the freeze is everywhere, not just interviews, Interactive Speaking. IELTS is for forms, not most Indian campus drives, and we do not sell it.",
+      "If you cannot hold a two-minute conversation, take Communication Fundamentals first. If you can talk and still freeze in HR rounds, take GDPI & Interview Preparation (4 weeks). If the freeze is everywhere, not just interviews, Interactive Speaking. IELTS is for forms, not most Indian campus drives, and we do not sell it.",
     image: IMG.interview,
     alt: "Fresher practising a job interview in English on a video call",
     waMessage:
-      "Hi, I am a fresher and I want a free consultation for GDPI & Interview Preparation.",
+      "Hi, I'm a fresher and I'd like a course consultation for GDPI & Interview Preparation.",
     ctaTitle: "Practise the chair before the drive",
     ctaBody: "We will not promise a job. We will put you on the mic in a batch of around 6.",
     faqTitle: "Freshers: questions",
@@ -401,12 +408,12 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         rows: [
           [
             "You cannot finish a sentence on a phone call",
-            "Basic Spoken English, 6 months, ~6 learners",
-            "₹999/month",
+            "Communication Fundamentals, 3 × 60 min a week, ~6 learners",
+            "₹1,499/month",
           ],
           [
             "You can chat, HR screens still collapse",
-            "GDPI & Interview Preparation, 1 month",
+            "GDPI & Interview Preparation, 13 classes in 4 weeks",
             "₹4,999",
           ],
         ],
@@ -461,7 +468,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Learn With Smile GDPI & Interview Preparation",
             "4 private classes, then live mocks in a batch of 6–8, recorded",
-            "1 month, ₹4,999; we do not place you anywhere",
+            "4 weeks, ₹4,999; we do not place you anywhere",
           ],
         ],
       },
@@ -492,9 +499,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "cta",
-        text: "Freshers sit in one room (Spoken, GDPI & Interview Preparation or Interactive), not three. Message us.",
         course: "/course-consultation",
-        label: "Get Free Consultation",
       },
     ],
   },
@@ -609,9 +614,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "cta",
-        text: "Daytime Spoken English. About 6 learners. ₹999/mo, inclusive of taxes.",
         course: "/course-consultation",
-        label: "Get Free Consultation",
       },
     ],
   },
@@ -626,10 +629,9 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     shortAnswer: `Yes. Learn With Smile is a registered sole proprietorship in Kolkata (GSTIN 19CFGPD7931C1ZL) that has taught live online spoken English for 7 years to 500+ adult learners. It is rated ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. You pay one month at a time through Razorpay (no auto-debit, no loans) and the refund rule is in writing.`,
     image: IMG.teacherWoman,
     alt: "Learn With Smile teacher taking a live online English class",
-    waMessage: "Hi, I want to check a few things before I join. Can I get a free consultation?",
+    waMessage: "Hi, I want to check a few things before I join.",
     ctaTitle: "Ask us anything first",
-    ctaBody:
-      "The consultation is free and there is no payment to book. We reply 10am–midnight IST every day.",
+    ctaBody: "There is no payment to book the consultation. We reply 10am–midnight IST every day.",
     faqTitle: "Trust: questions",
     body: [
       { t: "h2", text: "Who runs it" },
@@ -655,7 +657,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           "One month at a time. Never several months upfront.",
           "No auto-debit, no UPI mandate, no loans, no EMI.",
           "Paid through Razorpay: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard, RuPay.",
-          "Fees are inclusive of taxes: Basic Spoken English ₹999/month, Intermediate ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (1 month).",
+          "Fees are inclusive of taxes: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks).",
         ],
       },
       { t: "h2", text: "How refunds work" },
@@ -677,7 +679,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Check it yourself" },
       {
         t: "p",
-        text: "Message WhatsApp **+91 96744 79949** and ask for the free consultation. You get the course, fee, timings and batch size in writing before you pay anything: compare that with what this page says.",
+        text: "[Book a course consultation](/course-consultation) or message WhatsApp **+91 96744 79949**. You get the course, fee, timings and batch size in writing before you pay anything: compare that with what this page says.",
       },
     ],
   },
@@ -686,34 +688,34 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     eyebrow: "Admission",
     breadcrumb: "How to join",
     h1: "How to join Learn With Smile",
-    h1Accent: "4 steps, all on WhatsApp",
+    h1Accent: "4 steps, no checkout",
     standfirst:
-      "No website checkout and no login to create. You message WhatsApp, get a free consultation, pick a batch time and pay one month, then your first live class.",
+      "No website checkout and no login to create. Take the level check, book a consultation, pick a batch time and pay one month, then your first live class.",
     shortAnswer:
-      "Message WhatsApp +91 96744 79949 (wa.me/919674479949). Take the free consultation: your goal, the right course and the fee in writing. Choose an afternoon, evening or night IST batch. Pay the first month through a Razorpay link (UPI or card). Your Bolo app login arrives on WhatsApp after admission.",
+      "Take the short level check on the [course consultation page](/course-consultation) and send your answers on WhatsApp +91 96744 79949. In the consultation you get your goal, the right course and the fee in writing. Choose an afternoon, evening or night IST batch. Pay the first month through a Razorpay link (UPI or card). Your Bolo app login arrives on WhatsApp after admission.",
     image: IMG.studentLaptop,
     alt: "Learner joining a live online English class from a laptop",
     waMessage: "Hi, I want to join. Please tell me the next step.",
     ctaTitle: "Start step 1 now",
     ctaBody:
-      "Message us on WhatsApp. We reply 10am–midnight IST every day. The consultation is free.",
+      "Message us on WhatsApp. We reply 10am–midnight IST every day. There is no payment to book the consultation.",
     faqTitle: "Joining: questions",
     body: [
-      { t: "h2", text: "Step 1: Message WhatsApp" },
+      { t: "h2", text: "Step 1: Take the level check" },
       {
         t: "p",
-        text: "Send a message to **+91 96744 79949**. Say what you want English for: daily talk, a job interview, meetings, or not sure. Admissions reply 10am–midnight IST every day. Phone is only a fallback.",
+        text: "Open the [course consultation page](/course-consultation) and answer seven quick taps: your goal, your deadline and a few English questions. Your answers open WhatsApp (**+91 96744 79949**) with the message filled in. Admissions reply 10am–midnight IST every day.",
       },
-      { t: "h2", text: "Step 2: Free consultation" },
+      { t: "h2", text: "Step 2: The course consultation" },
       {
         t: "p",
-        text: "We send a booking link for a free group consultation. We hear your goal, name the bottleneck and recommend **one** course: with the fee, duration, batch size and IST slot in writing. It is advice, not a class, and there is no payment to book. [What the consultation is](/course-consultation).",
+        text: "A teacher hears your English, names the bottleneck and recommends **one** course: with the fee, class times, batch size and IST slot in writing. It is advice, not a class, and there is no payment to book. [What the consultation is](/course-consultation).",
       },
       { t: "h2", text: "Step 3: Choose your batch time" },
       {
         t: "ul",
         items: [
-          "Afternoon, evening or night IST slots, up to 2 live classes a week, 90 minutes each.",
+          "Afternoon, evening or night IST slots. Communication Fundamentals: 3 live classes a week, 60 minutes each. Intermediate and Interactive Speaking: 2 a week, 90 minutes each.",
           "About 6 learners in a batch, the same teacher for the whole course.",
           "Every class is recorded for revision.",
         ],
@@ -721,7 +723,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Step 4: Pay the first month" },
       {
         t: "p",
-        text: "You get a Razorpay link on WhatsApp: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard or RuPay. One month at a time, inclusive of taxes: Basic Spoken English ₹999/month, Intermediate ₹1,999, Interactive Speaking ₹1,599 a month; GDPI & Interview Preparation ₹4,999 for its one month. No auto-debit, no loans. Cancel before the month's first class for a full refund ([refunds](/refunds)).",
+        text: "You get a Razorpay link on WhatsApp: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard or RuPay. One month at a time, inclusive of taxes: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999, Interactive Speaking ₹1,599 a month; GDPI & Interview Preparation ₹4,999 for its 4 weeks. No auto-debit, no loans. Cancel before the month's first class for a full refund ([refunds](/refunds)).",
       },
       { t: "h2", text: "After you join" },
       {
@@ -735,40 +737,40 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     eyebrow: "Inside one class",
     breadcrumb: "What happens in one class",
     h1: "What happens in one live class",
-    h1Accent: "90 minutes, about 6 learners",
+    h1Accent: "About 6 learners, everyone speaks",
     standfirst:
-      "The same teacher, about 6 learners, everyone on the mic. Here is how the 90 minutes are split in each course, and what you do between classes.",
+      "The same teacher, about 6 learners, everyone on the mic. Here is how the time is split in each course, and what you do between classes.",
     shortAnswer:
-      "One class is 90 minutes, live, with about 6 learners and the same teacher every time. In Basic and Intermediate Spoken English: 30 minutes of grammar, then 60 minutes of speaking, reading and listening that use it. In Interactive Speaking: all 90 minutes are speaking. Between classes you practise daily in the Bolo app, and your teacher reviews your reading and speaking every week.",
+      "Every class is live, with about 6 learners and the same teacher every time. Communication Fundamentals: 3 classes a week of 60 minutes, a short grammar brush-up then speaking that uses it. Intermediate English Communication: 2 classes a week of 90 minutes, 30 minutes of grammar then an hour of use. Interactive Speaking: 2 classes a week, all 90 minutes speaking. Between classes you practise in the Bolo app when it suits you, and your teacher reviews your reading and speaking every week.",
     image: IMG.groupClass,
     alt: "Small live online English batch with a teacher",
-    waMessage: "Hi, I want to know which class format fits me. Can I get a free consultation?",
+    waMessage: "Hi, I want to know which class format fits me. I'd like a course consultation.",
     ctaTitle: "Find the class that fits",
-    ctaBody: "Tell us your goal on WhatsApp: we recommend one course and send the fee in writing.",
+    ctaBody: "Take the level check: a teacher recommends one course and sends the fee in writing.",
     faqTitle: "The class: questions",
     body: [
-      { t: "h2", text: "Basic Spoken English: 30 + 60" },
+      { t: "h2", text: "Communication Fundamentals: 3 × 60 minutes a week" },
       {
         t: "table",
         head: ["Block", "Minutes", "What happens"],
         rows: [
           [
-            "Grammar",
-            "30",
-            "One structure at a time (to be, nouns, pronouns, present simple) taught through sentences you will say today.",
+            "Brush-up",
+            "15–20",
+            "One structure at a time (tenses, questions, articles) taught through sentences you will say today.",
           ],
           [
-            "Communication",
-            "60",
-            "Reading, speaking and listening. You use the grammar out loud, and the teacher corrects the same error until it goes.",
+            "Speaking",
+            "40–45",
+            "Reading, speaking and listening. You use the structure out loud, and the teacher corrects the same error until it goes.",
           ],
         ],
       },
       {
         t: "p",
-        text: "6 months, ₹999/month inclusive of taxes. Also taught [Hindi to English](/course-communication-fundamentals) and [Bengali to English](/course-communication-fundamentals). [Course page](/course-communication-fundamentals).",
+        text: "₹1,499/month inclusive of taxes; most learners stay 4–6 months. The teacher can explain in Hindi or Bengali when a concept stalls. [Course page](/course-communication-fundamentals).",
       },
-      { t: "h2", text: "Intermediate Spoken English: 30 + 60" },
+      { t: "h2", text: "Intermediate English Communication: 2 × 90 minutes a week" },
       {
         t: "table",
         head: ["Block", "Minutes", "What happens"],
@@ -787,12 +789,12 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "p",
-        text: "4 months, ₹1,999/month inclusive of taxes. [Course page](/course-intermediate-english).",
+        text: "₹1,999/month inclusive of taxes; 8–12 months to upper intermediate. [Course page](/course-intermediate-english).",
       },
-      { t: "h2", text: "Interactive Speaking: 90 minutes of speaking" },
+      { t: "h2", text: "Interactive Speaking: 2 × 90 minutes of speaking" },
       {
         t: "p",
-        text: "No grammar lecture. Debates, stories, role-plays, team meetings, status updates, client calls, presentations and interview rounds: with you on the mic in every block. 3 months, ₹1,599/month inclusive of taxes. [Course page](/course-interactive-speaking).",
+        text: "No grammar lecture. Debates, stories, role-plays, team meetings, status updates, client calls, presentations and interview rounds: with you on the mic in every block. ₹1,599/month inclusive of taxes; most learners notice a real difference in 3–6 months. [Course page](/course-interactive-speaking).",
       },
       { t: "h2", text: "Between classes" },
       {
@@ -817,12 +819,13 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "Online vs offline spoken English classes",
     h1Accent: "Count the minutes, not the whiteboard",
     standfirst:
-      "A 25–40 student room plus a commute is a different product from a live batch of around 6 at ₹999/month inclusive of taxes. We sell the online row and say so.",
+      "A 25–40 student room plus a commute is a different product from a live batch of around 6 from ₹1,499/month inclusive of taxes. We sell the online row and say so.",
     shortAnswer:
       "Online small-batch usually wins on speaking minutes and commute. Offline still wins on sitting in the same room as peers. Ask the cap before you ask the fee. Kids need a children’s platform either way.",
     image: IMG.studentLaptop,
     alt: "Learner comparing an online English class with a local coaching centre",
-    waMessage: "Hi, I want a free consultation to choose online or offline spoken English.",
+    waMessage:
+      "Hi, I'm choosing between online and offline classes. I'd like a course consultation.",
     ctaTitle: "Count minutes in their room. Diagnose yours with us.",
     ctaBody:
       "Our consultation is counselling, not a class. If a neighbourhood room fits you better, we will say so.",
@@ -843,7 +846,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Fee band",
             "₹1,500–₹6,000 / 3 months, GST extra often",
-            "₹999/mo Spoken, inclusive of taxes",
+            "₹1,499/mo Fundamentals, inclusive of taxes",
           ],
           ["Peer energy", "Same room", "Debates, prompts, WhatsApp group"],
           ["Campus", "Walk-in centre", "Online: join from home"],
@@ -901,9 +904,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "cta",
-        text: "Count minutes in our room. About 6 learners. From ₹999/mo, inclusive of taxes.",
         course: "/course-consultation",
-        label: "Get Free Consultation",
       },
     ],
   },
@@ -912,14 +913,15 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     eyebrow: "Free vs paid",
     breadcrumb: "Free practice vs a paid class",
     h1: "Free English practice vs a paid live class",
-    h1Accent: "Pay only for what free cannot do",
+    h1Accent: "Apps, AI chat or a live class?",
     standfirst:
-      "Podcasts, YouTube and a language-exchange partner are free and they work if you show up. A paid live class buys a syllabus, a correction and a seat. From ₹999/month inclusive of taxes.",
+      "Podcasts, YouTube, AI voice chat and an exchange partner cost little and work if you show up. A live class buys a map, a correction and a seat. Here is the honest split.",
     shortAnswer:
-      "If you already practise daily with a human and know what to study next, spend nothing. Pay for a live batch of around 6 when you skip days, cannot name the next skill, or nobody corrects the same error twice.",
+      "If you already practise regularly with a human and know what to study next, spend nothing. Pay for a live batch of around 6 when you skip days, cannot name the next skill, or nobody corrects the same error twice.",
     image: IMG.blogDesk,
     alt: "Learner deciding between free English practice and a paid live class",
-    waMessage: "Hi, I want a free consultation to know if I need a paid spoken English class.",
+    waMessage:
+      "Hi, I'm not sure if I need a paid spoken English class. I'd like a course consultation.",
     ctaTitle: "Unsure? Ask us to talk you out of it",
     ctaBody: "We will tell you if free is enough. That is a better first message than a brochure.",
     faqTitle: "Free vs paid: questions",
@@ -935,14 +937,14 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           "One 10-minute voice note a day, listened back once.",
           "One human conversation a day: family, colleague, exchange partner.",
           "One page of sentences you will actually say this week, said with the paper face down.",
-          "The [five speaking habits](/blog/5-speaking-habits-that-killed-my-hesitation) we give beginners.",
+          "The [five speaking habits](/blog/5-speaking-habits-that-killed-my-hesitation) we give every new batch.",
         ],
       },
-      { t: "h2", text: "What ₹999/month is buying" },
+      { t: "h2", text: "What a live class is buying" },
       {
         t: "ul",
         items: [
-          "**A map.** 6-month Spoken English, 3-month Interactive or Workplace: you are not guessing.",
+          "**A map.** Communication Fundamentals, then Intermediate, or Interactive Speaking if you freeze: you are not guessing. From ₹1,499/month.",
           "**A named teacher** who heard last Tuesday’s error.",
           "**A seat** in a batch of around 6, so you cannot hide. Inclusive of taxes. No material fee.",
         ],
@@ -954,7 +956,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "A fair test" },
       {
         t: "p",
-        text: "Run the free stack for two weeks. If you skipped more than four days, or you cannot name what improved, a live seat is probably cheaper than another year of podcasts. Get a free consultation and count your own minutes before you pay.",
+        text: "Run the free stack for two weeks. If you skipped more than four days, or you cannot name what improved, a live seat is probably cheaper than another year of podcasts. Book a course consultation and count your own minutes before you pay.",
       },
       { t: "h2", text: "Free and low-cost options, honestly rated" },
       {
@@ -982,7 +984,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
             "Very little free speaking: tapping is not talking",
           ],
           [
-            "Toastmasters (low cost, not free)",
+            "Toastmasters (a small fee, not free)",
             "Speaking in front of people with peer feedback",
             "Dues in US dollars every six months plus club dues; quality varies by club",
           ],
@@ -1021,9 +1023,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "cta",
-        text: "If free is enough, we will say so. If it is not, the consultation is still free.",
         course: "/course-consultation",
-        label: "Get Free Consultation",
       },
     ],
   },
@@ -1036,10 +1036,11 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     standfirst:
       "Market: ₹8,000–₹35,000 for a full course, often 20–40 in a room, plus the exam fee. ₹19,000 from April 2026, paid to IDP. Learn With Smile does not sell IELTS as a course. If you cannot hold a conversation yet, start with Spoken English.",
     shortAnswer:
-      "Budget ₹8,000–₹35,000 for coaching plus the exam fee: ₹19,000 for Academic or General Training since 1 April 2026, paid to IDP. Learn With Smile does not run an IELTS room. If you cannot hold a conversation yet, do not buy IELTS first: start with Spoken English at ₹999/month.",
+      "Budget ₹8,000–₹35,000 for coaching plus the exam fee: ₹19,000 for Academic or General Training since 1 April 2026, paid to IDP. Learn With Smile does not run an IELTS room. If you cannot hold a conversation yet, do not buy IELTS first: start with Communication Fundamentals at ₹1,499/month.",
     image: IMG.ielts,
     alt: "IELTS candidate preparing Writing Task 2 with a teacher",
-    waMessage: "Hi, I want a free consultation for IELTS or Basic Spoken English.",
+    waMessage:
+      "Hi, I'm deciding between IELTS and a spoken English course. I'd like a course consultation.",
     ctaTitle: "Check if Spoken English is the right buy first",
     ctaBody: "If speaking is the gap, we will say so before you pay an exam shop for mocks.",
     faqTitle: "IELTS fees: questions",
@@ -1064,7 +1065,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ["1:1 online tutor", "₹500–₹2,000 / session", "Minutes, variable marking"],
           [
             "Learn With Smile",
-            "Does not sell IELTS: Spoken English from ₹999/month",
+            "Does not sell IELTS: spoken English from ₹1,499/month",
             "~6 learners, live speaking",
           ],
         ],
@@ -1086,7 +1087,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Start with Spoken English if this is you" },
       {
         t: "p",
-        text: "Band 5.5 because you cannot talk is a speaking problem. Cue-card drills will not build the sentence. Take [beginner Spoken English](/spoken-english-for-beginners-india) first. The picker: [Spoken or IELTS](/blog/spoken-english-or-ielts). Free structure: [Band 7 four-paragraph template](/blog/band-7-writing-4-paragraph-template).",
+        text: "Band 5.5 because you cannot talk is a speaking problem. Cue-card drills will not build the sentence. Take [Communication Fundamentals](/course-communication-fundamentals) first. The picker: [Spoken or IELTS](/blog/spoken-english-or-ielts).",
       },
       { t: "h2", text: "Total cost, worked out" },
       {
@@ -1116,9 +1117,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "cta",
-        text: "If speaking is the gap, start here. ₹999/mo, about 6 learners. Inclusive of taxes.",
         course: "/course-communication-fundamentals",
-        label: "See Spoken English",
       },
     ],
   },
@@ -1129,13 +1128,12 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "Spoken English for IT professionals in India",
     h1Accent: "Standups, tickets, client calls",
     standfirst:
-      "You can write the ticket. The standup still goes silent. Interactive Speaking ₹1,599/month, or Spoken ₹999/month if daily English is the gap. About 6 learners. Inclusive of taxes. IST live.",
+      "You can write the ticket. The standup still goes silent. Interactive Speaking ₹1,599/month, or Communication Fundamentals ₹1,499/month if full sentences are the gap. About 6 learners. Inclusive of taxes. IST live.",
     shortAnswer:
-      "If you cannot chat yet, take Spoken English. If chat is fine and standups, tickets or clients freeze, take Interactive Speaking: 3 months, ₹1,599/month, around 6 learners. No promotion guarantee.",
+      "If you cannot speak in full sentences yet, take Communication Fundamentals. If chat is fine and standups, tickets or clients freeze, take Interactive Speaking: ₹1,599/month, most notice a difference in 3–6 months, around 6 learners. No promotion guarantee.",
     image: IMG.businessEnglish,
     alt: "IT professional speaking in an English standup on a video call",
-    waMessage:
-      "Hi, I work in IT, I freeze on calls, and I want a free consultation for spoken English.",
+    waMessage: "Hi, I work in IT and freeze on calls. I'd like a course consultation.",
     ctaTitle: "Practise the standup live",
     ctaBody: "Bring a real ticket. We will not rewrite your career. We will put you on the mic.",
     faqTitle: "IT English: questions",
@@ -1149,15 +1147,19 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         t: "table",
         head: ["If this is true", "Take", "Fee"],
         rows: [
-          ["You cannot hold a simple conversation", "Spoken English, 6 months", "₹999/month"],
+          [
+            "You cannot hold a simple conversation",
+            "Communication Fundamentals, 4–6 months",
+            "₹1,499/month",
+          ],
           [
             "You know the words and freeze on the standup",
-            "Interactive Speaking, 3 months",
+            "Interactive Speaking, usually 3–6 months",
             "₹1,599/month",
           ],
           [
             "Chat is fine; meetings, tickets, clients are not",
-            "Interactive Speaking, 3 months",
+            "Interactive Speaking, usually 3–6 months",
             "₹1,599/month",
           ],
         ],
@@ -1215,7 +1217,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Learn With Smile Interactive Speaking",
             "Live batch of about 6, same teacher, standups and client calls as role-plays",
-            "Fixed IST slots; group, not 1:1; ₹1,599/month for 3 months",
+            "Fixed IST slots; group, not 1:1; ₹1,599/month, usually 3–6 months",
           ],
         ],
       },
@@ -1264,9 +1266,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "cta",
-        text: "IT English is a standup you can finish. About 6 learners. From ₹999/mo.",
         course: "/course-consultation",
-        label: "Get Free Consultation",
       },
     ],
   },

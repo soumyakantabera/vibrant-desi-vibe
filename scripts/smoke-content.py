@@ -74,8 +74,12 @@ def common(path, htm, need_fit=True):
     if need_fit:
         c.append(('id="course-fit-check"' in htm, "no fit check"))
         c.append(("a teacher reviews it in writing within 24 hours" in htm, "no voice-note line"))
-        c.append(("Sounds like you?" in htm, "fit check heading missing"))
-    c.append((f"<loc>{SITE}{path}</loc>" in sitemap or path == "/", "not in sitemap"))
+        c.append(('id="article-end-title"' in htm, "article end box missing"))
+    if 'content="noindex, follow"' in htm:
+        # Noindexed pages (src/lib/noindex.ts) stay out of the sitemap on purpose.
+        c.append((f"<loc>{SITE}{path}</loc>" not in sitemap, "noindexed page still in sitemap"))
+    else:
+        c.append((f"<loc>{SITE}{path}</loc>" in sitemap or path == "/", "not in sitemap"))
     return c, blocks
 
 # --- 20 blog posts

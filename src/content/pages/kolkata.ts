@@ -175,8 +175,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "If none of those apply, chat on WhatsApp: we will suggest the batch that fits your timing. Not sure yet? Get a free consultation first.",
     course: "/course-communication-fundamentals",
-    label: "See the Spoken English course",
   },
 ];

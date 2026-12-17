@@ -2,7 +2,7 @@ import { PackageBand } from "@/components/package/PackageSections";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 
 import { Layout } from "@/components/Layout";
-import { ArticleBody, ArticleToc, ShortAnswer } from "@/components/ArticleBody";
+import { ArticleBody, ArticleToc, ShortAnswer, articleEnd } from "@/components/ArticleBody";
 import { CourseFitCheck } from "@/components/CourseFitCheck";
 import { fitSlugsFromCoursePaths } from "@/lib/course-fit";
 import { tagStyle } from "@/lib/tones";
@@ -10,7 +10,6 @@ import { FaqSection } from "@/components/FaqSection";
 import { SmartImage } from "@/components/SmartImage";
 import { WaButton } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
-import { LevelTestPromo } from "@/components/LevelTestPromo";
 import { IMG } from "@/lib/images";
 import { COURSES } from "@/lib/courses";
 import { getPostBySlug, getRelatedPosts } from "@/lib/blog";
@@ -101,7 +100,10 @@ function BlogPostPage() {
           {post.shortAnswer && <ShortAnswer text={post.shortAnswer} />}
           <ArticleToc items={toc} />
           <ArticleBody body={body} waMessage={waMessage} />
-          <CourseFitCheck slugs={fitSlugsFromCoursePaths(post.relatedCourses)} />
+          <CourseFitCheck
+            slugs={fitSlugsFromCoursePaths(post.relatedCourses)}
+            end={articleEnd(body)}
+          />
 
           {post.sources && post.sources.length > 0 && (
             <section aria-labelledby="sources-title" className="mt-10">
@@ -132,10 +134,6 @@ function BlogPostPage() {
           )}
         </div>
       </article>
-
-      <div className="pb-10 md:pb-14">
-        <LevelTestPromo />
-      </div>
 
       <PackageBand />
 

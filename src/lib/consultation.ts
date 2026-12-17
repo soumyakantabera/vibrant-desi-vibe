@@ -187,7 +187,7 @@ export const CONSULTATION_BOTTLENECKS: {
     ifThis: "A visa, university or HR form asks for a band",
     weName: "That is an exam paper, not our course",
     weRecommend: "Sit IELTS with the test provider. We do not teach it.",
-    href: "/ielts-coaching-fees-india",
+    href: "/blog/spoken-english-or-ielts",
   },
 ];
 

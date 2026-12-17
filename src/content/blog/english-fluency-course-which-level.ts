@@ -19,7 +19,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Cambridge English estimates about 180–200 guided learning hours to reach A2 on the CEFR scale, 350–400 for B1 and 500–600 for B2, counted from zero. Two 90-minute classes a week add up to about 12 live hours a month, so the daily 15–20 minutes between classes matters as much as the classes. Treat any promise of fluency in 30 days as an advert.",
+    text: "Cambridge English estimates about 180–200 guided learning hours to reach A2 on the CEFR scale, 350–400 for B1 and 500–600 for B2, counted from zero. Our courses run 2 or 3 live classes a week, not daily: about 12 live hours a month. The practice you do between classes, whenever you have 15 minutes, matters as much as the classes. Treat any promise of fluency in a month as an advert.",
   },
 
   { t: "h2", text: "Find your level in a minute" },
@@ -44,52 +44,52 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Not sure? The free [level test](/english-speaking-level-test) takes a minute and has Hindi and Bengali versions.",
+    text: "Not sure? The [1-minute level check](/english-speaking-level-test) asks four can-do questions, then your goal and deadline, and suggests one course. A teacher confirms it in the live course consultation.",
   },
 
   { t: "h2", text: "Which course for which gap" },
   {
     t: "table",
     caption:
-      "Fees inclusive of taxes. Live online, about 6 per batch, 90-minute classes, up to 2 a week.",
-    head: ["Your gap", "Course", "Length and fee", "Total"],
+      "Fees inclusive of taxes. Live online, about 6 per batch, 2 or 3 classes a week, not daily.",
+    head: ["Your gap", "Course", "Format and fee", "Most learners stay"],
     rows: [
       [
         "Building sentences",
-        "[Basic Spoken English](/course-communication-fundamentals)",
-        "6 months · ₹999/month",
-        "₹5,994",
+        "[Communication Fundamentals](/course-communication-fundamentals)",
+        "3 × 60 min a week · ₹1,499/month",
+        "4–6 months",
       ],
       [
         "Accuracy and flow",
-        "[Intermediate Spoken English](/course-intermediate-english)",
-        "4 months · ₹1,999/month",
-        "₹7,996",
+        "[Intermediate English Communication](/course-intermediate-english)",
+        "2 × 90 min a week · ₹1,999/month",
+        "8–12 months",
       ],
       [
         "Speaking under pressure",
         "[Interactive Speaking](/course-interactive-speaking)",
-        "3 months · ₹1,599/month",
-        "₹4,797",
+        "2 × 90 min a week · ₹1,599/month",
+        "3–6 months",
       ],
       [
         "Answers under judgement",
         "[GDPI & Interview Preparation](/course-gdpi-preparation)",
-        "1 month · one fee",
-        "₹4,999",
+        "13 classes in 4 weeks · ₹4,999",
+        "4 weeks, before the interview",
       ],
     ],
   },
   {
     t: "p",
-    text: "You pay one month at a time, with no EMI or auto-debit. If you think in Hindi or Bengali, Basic is also taught through [Hindi](/course-communication-fundamentals) or [Bengali](/course-communication-fundamentals) at the same fee.",
+    text: "You pay one month at a time, with no EMI or auto-debit. Communication Fundamentals starts with a complete brush-up of the basics, so it suits anyone who learnt English at school and lost it; when you are stuck on a word or a grammar point, the teacher can explain it in [Hindi or Bengali](/course-communication-fundamentals#hindi-bengali-support). Classes and speaking practice stay in English.",
   },
 
   { t: "h2", text: "Mistakes we see often" },
   {
     t: "ul",
     items: [
-      "A beginner buys a conversation app or a 1:1 chat tutor before they can build a sentence. Start with Basic.",
+      "Someone who cannot yet build a sentence buys a conversation app or a 1:1 chat tutor. Start with Communication Fundamentals: the brush-up first, then full sentences.",
       "A B1 professional buys a grammar course. They know the rules already; they need practice under pressure.",
       "Someone buys GDPI & Interview Preparation for general fluency. It is a one-month sprint that assumes you already talk.",
       "Someone buys three courses at once. Fix one gap first.",
@@ -99,12 +99,10 @@ export const body: ArticleBody = [
   { t: "h2", text: "Who this is not for" },
   {
     t: "p",
-    text: "Children under 15, anyone who needs an exam score or certificate, anyone who wants 1:1 lessons, and anyone who cannot keep a fixed afternoon, evening or night IST slot for at least two months.",
+    text: "Anyone under 18, anyone who needs an exam score or certificate, anyone who wants 1:1 lessons or a daily class, anyone outside India, and anyone who cannot keep 2 or 3 fixed live classes a week for at least two months.",
   },
   {
     t: "cta",
-    text: "Tell us your level, the situation you want to fix and the slot you can keep. A teacher replies with one course and the fee.",
     course: "/course-consultation",
-    label: "Get Free Consultation",
   },
 ];

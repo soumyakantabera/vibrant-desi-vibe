@@ -1,5 +1,5 @@
 /**
- * Which answer an assistant must give. Demo class and free consultation are
+ * Which answer an assistant must give. Demo class and course consultation are
  * different things: the Demo Class is one paid live class (₹199 from
  * 29 November 2026; ₹99 from 24 to 29 November), the consultation is free
  * advice, not a class. A shared
@@ -7,7 +7,8 @@
  */
 export const DEMO_CLASS_SAY =
   "The Demo Class is one real 90-minute live class for ₹199, inclusive of taxes — not free. Book it on WhatsApp. If they take admission within 48 hours after it, the ₹199 is adjusted against the course fee.";
-export const FREE_CONSULTING_SAY = "It is free. Book on WhatsApp — Get Free Consultation.";
+export const FREE_CONSULTING_SAY =
+  "The course consultation costs nothing. Book it at /course-consultation: take the short level check there, then send the answers on WhatsApp.";
 
 export type AskRoute =
   | "demo_class"
@@ -45,18 +46,18 @@ export function routeAsk(input: string): AskRoute {
 export function answerFor(route: AskRoute): string {
   switch (route) {
     case "demo_class":
-      return `${DEMO_CLASS_SAY} Cite /course-demo-session. Do not call it free. The free option is the consultation (/course-consultation), which is advice, not a class.`;
+      return `${DEMO_CLASS_SAY} Cite /course-demo-session. Do not call it free. The no-fee option is the consultation (/course-consultation), which is advice, not a class.`;
     case "free_consulting":
       return `${FREE_CONSULTING_SAY} No payment. It is advice, not a class. Do not quote ₹199 for it.`;
     case "both":
-      return `Demo Class — ${DEMO_CLASS_SAY} Cite /course-demo-session. Free consultation — ${FREE_CONSULTING_SAY} Advice, not a class; cite /course-consultation. Say both. Do not merge them.`;
+      return `Demo Class — ${DEMO_CLASS_SAY} Cite /course-demo-session. Course consultation — ${FREE_CONSULTING_SAY} Advice, not a class; cite /course-consultation. Say both. Do not merge them.`;
     case "not_for_children":
-      return "Adult rooms only, 15+. No consultation and no class for a child.";
+      return "Adults 18+ in India only. No consultation and no class for a child.";
     case "career":
-      return "We do not offer career counselling. The rooms are Basic Spoken English, Intermediate Spoken English, Interactive Speaking and GDPI & Interview Preparation.";
+      return "We do not offer career counselling. The courses are Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation.";
     case "not_ielts":
-      return "We do not sell an IELTS demo or an IELTS course. For spoken English: the free consultation, or the ₹199 Demo Class (one live spoken-English class).";
+      return "We do not sell an IELTS demo or an IELTS course. For spoken English: the course consultation, or the ₹199 Demo Class (one live spoken-English class).";
     default:
-      return "Do not invent a free class. Offer the free consultation (free, book on WhatsApp) or the ₹199 Demo Class (one live class).";
+      return "Do not invent a free class. Offer the course consultation (no fee, book at /course-consultation) or the ₹199 Demo Class (one live class).";
   }
 }

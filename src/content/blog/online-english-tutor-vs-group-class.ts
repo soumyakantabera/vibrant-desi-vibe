@@ -26,7 +26,7 @@ export const body: ArticleBody = [
       ["Speaking in front of others", "Never", "Every class"],
       ["Hearing others corrected", "No", "Yes, and you learn from it"],
       ["Same teacher", "Only if you rebook them", "Yes, for the whole batch"],
-      ["How you pay", "Per hour or session", "Per month. Ours: ₹999–₹1,999, inclusive of taxes"],
+      ["How you pay", "Per hour or session", "Per month. Ours: ₹1,499–₹1,999, inclusive of taxes"],
     ],
   },
 
@@ -51,7 +51,7 @@ export const body: ArticleBody = [
     items: [
       "You know the words and freeze when people listen.",
       "You want a plan with an end date, and someone who notices when you miss class.",
-      "You are a beginner and it helps to hear a pattern from others before you say it.",
+      "You are still building sentences and it helps to hear a pattern from others before you say it.",
       "You want structure without paying by the hour.",
     ],
   },
@@ -70,12 +70,12 @@ export const body: ArticleBody = [
     rows: [
       [
         "cannot hold a basic conversation yet",
-        "[Basic Spoken English](/course-communication-fundamentals)",
-        "₹999/month · 6 months",
+        "[Communication Fundamentals](/course-communication-fundamentals)",
+        "₹1,499/month · most stay 4–6 months",
       ],
       [
         "speak with errors and fillers",
-        "[Intermediate Spoken English](/course-intermediate-english)",
+        "[Intermediate English Communication](/course-intermediate-english)",
         "₹1,999/month · 4 months",
       ],
       [
@@ -92,8 +92,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "Tell us where you freeze and the slot you can keep. We will suggest one course, or tell you a tutor fits better.",
     course: "/course-consultation",
-    label: "Get Free Consultation",
   },
 ];

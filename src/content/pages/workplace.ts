@@ -17,7 +17,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "You cannot yet hold a five-minute everyday conversation",
-        "Start with Basic Spoken English. Workplace role-plays will be too advanced.",
+        "Start with Communication Fundamentals. Workplace role-plays will be too advanced.",
       ],
       [
         "You speak socially but freeze in meetings, calls or presentations",
@@ -39,7 +39,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "This distinction matters because language courses often accept everybody into the same batch. That increases enrolments and produces a bad class: the beginner cannot follow, the confident speaker gets bored, and the teacher spends the hour trying to serve two different levels.",
+    text: "This distinction matters because language courses often accept everybody into the same batch. That increases enrolments and produces a bad class: the learner still building sentences cannot follow, the confident speaker gets bored, and the teacher spends the hour trying to serve two different levels.",
   },
 
   { t: "h2", text: "The five workplace situations worth practising" },
@@ -91,7 +91,7 @@ export const body: ArticleBody = [
       "**Role-plays with consequences:** delays, complaints, unclear requirements and disagreement, not only easy introductions.",
       "**Correction during practice:** specific enough that you know what to change next time.",
       "**Writing tied to a situation:** updates, follow-ups and escalation messages, not generic grammar worksheets.",
-      "**A level check:** beginners and confident professionals should not be pushed into the same class.",
+      "**A level check:** new speakers and confident professionals should not be pushed into the same class.",
       "**Transparent limits:** exact duration, maximum batch size, weekly frequency, fees and whether a certificate exists.",
     ],
   },
@@ -146,8 +146,6 @@ export const body: ArticleBody = [
   },
   {
     t: "cta",
-    text: "If meetings, client calls, updates, emails or presentations are the problem, get the free consultation before deciding. We will tell you whether Interactive Speaking or Intermediate fits. Batches usually have around 6 learners. Booking starts with a WhatsApp message.",
     course: "/course-interactive-speaking",
-    label: "See Interactive Speaking course details",
   },
 ];

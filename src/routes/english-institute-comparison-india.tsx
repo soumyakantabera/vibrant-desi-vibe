@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Layout } from "@/components/Layout";
-import { ArticleBody } from "@/components/ArticleBody";
+import { ArticleBody, articleEnd } from "@/components/ArticleBody";
+import { ArticleEndBox } from "@/components/ArticleEndBox";
 import { FaqSection } from "@/components/FaqSection";
-import { FeatureCard, WaButton } from "@/components/ui-bits";
+import { FeatureCard } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
 import { IMG } from "@/lib/images";
@@ -12,7 +13,7 @@ import { body } from "@/content/pages/institutes";
 import { COMPARE_REVISED, formatIsoDate } from "@/lib/compare";
 import { CompareDiff } from "@/components/CompareDiff";
 
-import { CHAT_CTA, DEMO_CTA } from "@/lib/whatsapp";
+import { ConsultCta } from "@/components/ConsultCta";
 
 const PATH = "/english-institute-comparison-india";
 const UPDATED = COMPARE_REVISED;
@@ -23,8 +24,8 @@ const ROWS = [
     icon: "smile" as const,
     tag: "Us",
     title: "Learn With Smile",
-    fee: "From ₹999/mo, tax incl.",
-    body: "Named live teacher. About 6 in a batch. 6-month map. 500+ learners, 7 years. Kolkata, pan-India, now worldwide. Free consultation — not a class.",
+    fee: "₹1,499–₹1,999/mo, tax incl.",
+    body: "Named live teacher. About 6 in a batch. Four courses with a clear next step. Adults 18+ in India. 500+ learners, 7 years. The consultation is advice, not a free class.",
   },
   {
     color: "indigo" as const,
@@ -32,7 +33,7 @@ const ROWS = [
     tag: "1:1 app",
     title: "EngVarta",
     fee: "₹2,700 / 25 calls",
-    body: "15-minute audio 1:1 with Indian tutors. Strong on daily reps. No 6-month syllabus. They also write the “best of 2026” listicles.",
+    body: "15-minute audio 1:1 with Indian tutors. Strong on daily reps. No course syllabus. They also write the “best of 2026” listicles.",
   },
   {
     color: "coral" as const,
@@ -40,7 +41,7 @@ const ROWS = [
     tag: "Native 1:1",
     title: "Cambly",
     fee: "₹5,999–₹10,999/mo (15–30 min a day)",
-    body: "On-demand native video. Tutor quality varies. Beginners often freeze. Accent is the product, not a beginner map.",
+    body: "On-demand native video. Tutor quality varies. New speakers often freeze. Accent is the product, not a course map.",
   },
   {
     color: "indigo" as const,
@@ -48,7 +49,7 @@ const ROWS = [
     tag: "Marketplace",
     title: "italki / Preply",
     fee: "₹250–₹4,000 / lesson",
-    body: "You pick the tutor. Good if you already know what to study. No 6-month map unless you build it.",
+    body: "You pick the tutor. Good if you already know what to study. No course map unless you build it.",
   },
   {
     color: "sunshine" as const,
@@ -56,7 +57,7 @@ const ROWS = [
     tag: "Kids 4–13",
     title: "PlanetSpark",
     fee: "₹13,000–₹65,000 / course",
-    body: "Live 1:1 public speaking for children. Free demo class for the child. Not an adult spoken-English room. If the learner is under 15, go there — not here.",
+    body: "Live 1:1 public speaking for children. Free demo class for the child. Not an adult spoken-English room. If the learner is under 18, go there — not here.",
   },
   {
     color: "sunshine" as const,
@@ -127,8 +128,7 @@ export const Route = createFileRoute("/english-institute-comparison-india")({
 
 function Page() {
   const page = PAGES[PATH];
-  const waMessage =
-    "Hi, I am comparing institutes and I want a free consultation for spoken English.";
+  const waMessage = "Hi, I'm comparing institutes and I'd like a course consultation.";
   return (
     <Layout waMessage={waMessage} footerImage={IMG.speaking}>
       <section className="hero-teal relative overflow-hidden">
@@ -165,27 +165,22 @@ function Page() {
           </span>
           <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
             Compare English classes in India —{" "}
-            <span className="text-sunshine">₹999 live vs apps and institutes</span>
+            <span className="text-sunshine">live batches vs apps and institutes</span>
           </h1>
           <p className="mt-5 text-lg text-white/95">
-            Learn With Smile vs PlanetSpark, EngVarta, Cambly, italki, British Council. We sell the
-            adult small-batch row. PlanetSpark is kids 4–13. 500+ learners, 7 years.
+            Who each option fits. We sell one row and say so.
           </p>
           <p className="mt-4 text-sm text-white/80">
             Last updated <time dateTime={UPDATED}>{formatIsoDate(UPDATED)}</time>. Public 2026 fee
             bands.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <WaButton message={waMessage} variant="wa" size="lg">
-              {CHAT_CTA}
-            </WaButton>
-            <WaButton message={waMessage} variant="sun" size="lg">
-              {DEMO_CTA}
-            </WaButton>
-            <Link to="/english-class-fees-india" className="btn btn-white btn-lg">
-              See the fee table
-            </Link>
-          </div>
+          <ConsultCta tone="dark" chatMessage={waMessage} facts={false} levelTest />
+          <Link
+            to="/english-class-fees-india"
+            className="mt-3 inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4"
+          >
+            See the fee table
+          </Link>
         </div>
       </section>
 
@@ -215,6 +210,7 @@ function Page() {
       <article className="section pt-0">
         <div className="container-x max-w-5xl">
           <ArticleBody body={body} />
+          <ArticleEndBox text={articleEnd(body).text} />
         </div>
       </article>
 
@@ -234,20 +230,10 @@ function Page() {
         <div className="container-x max-w-2xl text-center text-cream">
           <h2 className="text-cream section-title">Compare in a class.</h2>
           <p className="mt-3 text-white">
-            About 6 learners. From ₹999/mo, inclusive of taxes. Spoken, Interactive, Workplace and
-            GDPI & Interview Preparation.
+            About 6 learners. Communication Fundamentals, Intermediate, Interactive Speaking and
+            GDPI & Interview Preparation, from ₹1,499/month inclusive of taxes.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <WaButton message={waMessage} variant="wa" size="lg">
-              {CHAT_CTA}
-            </WaButton>
-            <WaButton message={waMessage} variant="sun" size="lg">
-              {DEMO_CTA}
-            </WaButton>
-            <Link to="/english-career" className="btn btn-white btn-lg">
-              See all courses
-            </Link>
-          </div>
+          <ConsultCta tone="dark" align="center" chatMessage={waMessage} facts={false} />
         </div>
       </section>
     </Layout>

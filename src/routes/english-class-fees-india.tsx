@@ -62,17 +62,17 @@ function Page() {
       h1={
         <>
           Online English Class Fees in India 2026 — From{" "}
-          <span className="text-sunshine">₹999/mo, inclusive of taxes · About 6 learners</span>
+          <span className="text-sunshine">₹1,499/mo, inclusive of taxes · About 6 learners</span>
         </>
       }
-      standfirst="Group classes ₹800–₹3,000/mo, 1:1 ₹100–₹2,000/session, apps ₹300–₹800/mo — priced honestly. Learn With Smile Spoken English: ₹999/mo, about 6 learners, inclusive of taxes — with the Bolo practice app included."
+      standfirst="Group classes ₹800–₹3,000/mo, 1:1 ₹100–₹2,000/session, apps ₹300–₹800/mo — priced honestly. Learn With Smile Communication Fundamentals: ₹1,499/mo, 3 classes a week, about 6 learners, inclusive of taxes."
       heroImage={IMG.studentLaptop}
       heroAlt="Indian learner comparing online English class fees on a laptop"
       lastUpdated={UPDATED}
       body={body}
       faqs={page.faqs ?? []}
       faqTitle="English Class Fees in India — Questions & Answers"
-      waMessage="Hi, I want a free consultation for spoken English and the fees."
+      waMessage="Hi, I'd like a course consultation and the fees in writing."
       ctaTitle="Want a quote for your specific goal?"
       ctaBody="Tell us what you need on WhatsApp and we'll tell you which course fits and what it costs — including when the answer is that you don't need us."
     >

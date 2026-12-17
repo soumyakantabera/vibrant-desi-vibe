@@ -26,12 +26,12 @@ export const body: ArticleBody = [
     t: "ol",
     items: [
       "You can name one situation to fix: an HR round, client calls, daily conversation. “Improve my English” gives a teacher nothing to aim at.",
-      "You can keep up to two 90-minute live slots a week (afternoon, evening or night IST) for the whole course. Rotating shifts make this hard.",
-      "You can practise 15–20 minutes on the days between classes. Classes give about 12 hours a month; most progress happens in between.",
-      "You can stay for the full course: 6 months for Basic, 4 for Intermediate, 3 for Interactive Speaking, 1 for GDPI & Interview Preparation. You pay monthly, but the plan needs the months.",
+      "You can attend 2 or 3 fixed live classes a week (afternoon, evening or night IST) for months, not weeks. Rotating shifts make this hard. Our classes are not daily, and they are not recorded lectures.",
+      "You can practise 15–20 minutes between classes, whenever it suits you. Classes give about 13 live hours a month; much of the progress happens in between.",
+      "You can stay long enough: most learners stay 4–6 months in Communication Fundamentals, 8–12 months in Intermediate English Communication and 3–6 months in Interactive Speaking; GDPI & Interview Preparation is 4 weeks before your interview. You pay monthly, but the plan needs the months.",
       "You are willing to speak, and get things wrong, in front of about 5 other adults every class.",
-      "You accept that nobody gets fluent in 30 days.",
-      "You can fund the whole course: Basic ₹5,994 in total, Intermediate ₹7,996, Interactive Speaking ₹4,797, GDPI & Interview Preparation ₹4,999, inclusive of taxes.",
+      "You accept that nobody becomes fluent in a month, and that a course gives you practice and correction, not a promise.",
+      "You can fund it month by month: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 once, inclusive of taxes.",
     ],
   },
 
@@ -42,10 +42,13 @@ export const body: ArticleBody = [
     rows: [
       ["7 of 7", "Pick a course and start this month."],
       ["5–6", "Fix the ones that failed, then start."],
-      ["3–4", "Do free daily practice for 3–4 weeks first. If you keep it up, you are ready."],
+      [
+        "3–4",
+        "Practise on your own for 3–4 weeks first: record yourself for 2 minutes, three times a week. If you keep it up, you are ready.",
+      ],
       [
         "0–2",
-        "Hold off on paying. Start with the [15-minute daily routine](/blog/daily-english-speaking-practice-routine).",
+        "Hold off on paying. Take the [1-minute level check](/english-speaking-level-test), practise on your own, and come back when you can keep a fixed slot.",
       ],
     ],
   },
@@ -54,9 +57,9 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "Children under 15. Our batches are adults only.",
+      "Anyone under 18. Our batches are adults only.",
       "Anyone who needs an IELTS, PTE or TOEFL score, or a certificate.",
-      "Anyone who wants 1:1 lessons or a classroom to walk into.",
+      "Anyone who wants 1:1 lessons, a daily class or a classroom to walk into, and anyone outside India.",
       "Anyone looking for a promised job. We do not promise jobs, salaries or bands.",
     ],
   },
@@ -74,12 +77,10 @@ export const body: ArticleBody = [
   { t: "h2", text: "If you passed" },
   {
     t: "p",
-    text: "Message us with your [level test](/english-speaking-level-test) score, the situation you want to fix, any deadline, the slot you can keep, and whether you want Hindi or Bengali explanations. A teacher replies with one course and a start date.",
+    text: "Take the [1-minute level check](/english-speaking-level-test): four questions about your speaking, then your goal, your deadline and whether you can attend fixed classes. Then book a consultation: WhatsApp opens with your answers written in, a teacher hears you speak for about a minute, and you get one course, a batch and the fee in writing.",
   },
   {
     t: "cta",
-    text: "Passed the check? Message us and a teacher will reply with your course and the next batch.",
     course: "/course-consultation",
-    label: "Get Free Consultation",
   },
 ];
