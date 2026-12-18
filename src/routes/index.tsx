@@ -107,9 +107,7 @@ function Hero() {
         <div className="absolute inset-0 hero-veil" />
       </div>
       <div
-        className={`container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-12 md:pb-14 ${
-          video ? "lg:grid-cols-[1.15fr_1fr] lg:gap-12" : ""
-        }`}
+        className="container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-10 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12"
       >
         <div className="min-w-0 max-w-3xl text-cream">
           <span className="eyebrow eyebrow-white hero-eyebrow">
@@ -124,13 +122,13 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
           <div className="mt-6" data-cta-location="hero">
-            <ConsultCta tone="dark" levelTest />
+            <ConsultCta tone="dark" levelTest factsClassName="lg:hidden" />
           </div>
           <a
             href={RATING.readUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15"
+            className="mt-4 inline-flex lg:hidden min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15"
           >
             <span className="flex text-sunshine" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -140,9 +138,61 @@ function Hero() {
             {`${RATING.value} from ${RATING.count} ${RATING.source} reviews`}
           </a>
         </div>
-        {video && <ProofVideo video={video} className="w-full" />}
+        {video ? (
+          <ProofVideo video={video} className="w-full" />
+        ) : (
+          <HeroSnapshot />
+        )}
       </div>
     </section>
+  );
+}
+
+/* Desktop only: what a class looks like, beside the call to action, so the
+   facts sit on the first screen. No fee here: the hero sells the
+   consultation, not a price. */
+const SNAPSHOT: { icon: IconName; top: string; sub: string; chip: string }[] = [
+  { icon: "users", top: "Batches of about 6", sub: "You speak in every class", chip: "bg-indigo-pop" },
+  { icon: "teacher", top: "The same teacher", sub: "2 or 3 live classes a week", chip: "bg-tile-red" },
+  { icon: "mic", top: "A 2-minute voice note", sub: "A teacher reviews it in writing within 24 hours", chip: "bg-brand" },
+];
+
+function HeroSnapshot() {
+  return (
+    <aside className="hero-snapshot hidden rounded-3xl p-5 text-white lg:block" aria-label="Class snapshot">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-sunshine">Class snapshot</p>
+      <ul className="mt-3 space-y-3">
+        {SNAPSHOT.map((f) => (
+          <li key={f.top} className="flex items-start gap-3">
+            <span
+              className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white ${f.chip}`}
+              aria-hidden="true"
+            >
+              <Icon name={f.icon} size={19} />
+            </span>
+            <span className="min-w-0">
+              <strong className="block font-display text-base font-extrabold leading-tight text-white">
+                {f.top}
+              </strong>
+              <span className="block text-sm font-semibold leading-snug text-white/85">{f.sub}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <a
+        href={RATING.readUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 flex min-h-[48px] items-center gap-2 rounded-2xl bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15"
+      >
+        <span className="flex text-sunshine" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <Icon key={i} name="star" size={14} variant="fill" />
+          ))}
+        </span>
+        {`${RATING.value} from ${RATING.count} ${RATING.source} reviews`}
+      </a>
+    </aside>
   );
 }
 

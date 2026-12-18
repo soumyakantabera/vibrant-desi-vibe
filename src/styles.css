@@ -1740,8 +1740,13 @@ html.js [data-viz="in"] .viz-draw {
 }
 /* The one-question level check in the hero: a bright card, not a grey veil. */
 .quick-check {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
-  border: 1px solid rgba(255, 200, 60, 0.55);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* Desktop hero snapshot card: same frosted look as the quick check, no border. */
+.hero-snapshot {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
