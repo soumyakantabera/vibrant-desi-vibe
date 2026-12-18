@@ -6,12 +6,16 @@ import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
 import { ConsultCta } from "@/components/ConsultCta";
 import { ProofVideo } from "@/components/ProofVideo";
+import { ClassAvatar, TeacherIllustration, type AvatarLook } from "@/components/ClassAvatar";
 import { GoogleProof } from "@/components/package/MarketSections";
 import { IMG, imageSources } from "@/lib/images";
 import { pageHead, PAGES } from "@/lib/seo";
 import { RATING } from "@/lib/rating";
 import { DEMO_MSG } from "@/lib/whatsapp";
-import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE } from "@/lib/positioning";
+import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE, FACT_BLOCKS } from "@/lib/positioning";
+
+/** Hero facts on the phone: batch and teacher, no fee. */
+const HERO_FACTS = FACT_BLOCKS.filter((f) => f.icon !== "rupee");
 import { LINEUP, LINEUP_ORDER, FROM_FEE, DEMO_FEE, type CourseFacts } from "@/lib/fees";
 import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
 import { PROOF_MEDIA } from "@/lib/proof-media";
@@ -106,11 +110,7 @@ function Hero() {
         />
         <div className="absolute inset-0 hero-veil" />
       </div>
-      <div
-        className={`container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-12 md:pb-14 ${
-          video ? "lg:grid-cols-[1.15fr_1fr] lg:gap-12" : ""
-        }`}
-      >
+      <div className="container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-10 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div className="min-w-0 max-w-3xl text-cream">
           <span className="eyebrow eyebrow-white hero-eyebrow">
             <span className="relative flex h-2 w-2">
@@ -124,13 +124,13 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
           <div className="mt-6" data-cta-location="hero">
-            <ConsultCta tone="dark" levelTest />
+            <ConsultCta tone="dark" levelTest factsClassName="lg:hidden" factItems={HERO_FACTS} />
           </div>
           <a
             href={RATING.readUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15"
+            className="mt-4 inline-flex lg:hidden min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15"
           >
             <span className="flex text-sunshine" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -140,9 +140,177 @@ function Hero() {
             {`${RATING.value} from ${RATING.count} ${RATING.source} reviews`}
           </a>
         </div>
-        {video && <ProofVideo video={video} className="w-full" />}
+        {video ? <ProofVideo video={video} className="w-full" /> : <HeroSnapshot />}
       </div>
     </section>
+  );
+}
+
+/* Desktop only: a picture of a class beside the call to action, so the facts
+   sit on the first screen. A white "class window" tilted with its left side
+   up, floating over a brand-green card. People are SVG illustrations, not
+   photos of real learners. No fee here: the hero sells the consultation. */
+const SNAP_FACTS: { icon: IconName; top: string; sub: string; tone: string }[] = [
+  { icon: "teacher", top: "Same teacher", sub: "2 or 3 live classes a week", tone: "snap-green" },
+  {
+    icon: "messages",
+    top: "1-minute rounds",
+    sub: "Record, replay, fix a sentence",
+    tone: "snap-blue",
+  },
+  { icon: "mic", top: "Voice-note review", sub: "In writing within 24 hours", tone: "snap-sun" },
+  {
+    icon: "rocket",
+    top: "Bolo app practice",
+    sub: "Weekly review by a teacher",
+    tone: "snap-violet",
+  },
+];
+
+const SEATS: { name: string; bg: string; look: AvatarLook; you?: boolean }[] = [
+  {
+    name: "You",
+    bg: "var(--slate-soft)",
+    you: true,
+    look: {
+      skin: "#b97a52",
+      hair: "#1c1410",
+      shirt: "#2f5bea",
+      accent: "#1f3d8f",
+      style: "short",
+      outfit: "hoodie",
+      headphones: true,
+      speaking: true,
+    },
+  },
+  {
+    name: "Riya",
+    bg: "var(--terra-soft)",
+    look: {
+      skin: "#d9a27c",
+      hair: "#24170f",
+      shirt: "#cc3a55",
+      accent: "#f2a40f",
+      style: "braid",
+      outfit: "dupatta",
+      earrings: true,
+    },
+  },
+  {
+    name: "Arjun",
+    bg: "var(--teal-soft)",
+    look: {
+      skin: "#9c6644",
+      hair: "#14110f",
+      shirt: "#0b7f73",
+      style: "curly",
+      outfit: "tee",
+      glasses: true,
+    },
+  },
+  {
+    name: "Priya",
+    bg: "var(--amber-soft)",
+    look: {
+      skin: "#c98b62",
+      hair: "#2b1a12",
+      shirt: "#c84b00",
+      style: "wavy",
+      outfit: "tee",
+      earrings: true,
+      headphones: true,
+    },
+  },
+  {
+    name: "Rahul",
+    bg: "var(--plum-soft)",
+    look: {
+      skin: "#a8704b",
+      hair: "#1a1310",
+      shirt: "#7a5af0",
+      style: "side",
+      outfit: "shirt",
+    },
+  },
+];
+
+function HeroSnapshot() {
+  const lead = EDUCATORS[EDUCATOR_ORDER[0]];
+  return (
+    <div className="snap-stage relative hidden lg:block" aria-label="Inside a live class">
+      <div className="snap-back" aria-hidden="true" />
+      <aside className="hero-snapshot relative rounded-3xl bg-white p-4">
+        <div className="snap-window rounded-2xl p-2.5">
+          <div className="flex items-center justify-between gap-3 px-1 pb-2">
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
+              </span>
+              Live class · batch of about 6
+            </span>
+            <span className="snap-timer">1:00 round</span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            <div className="snap-seat">
+              <TeacherIllustration className="h-full w-full" />
+              <span className="snap-name">Teacher</span>
+            </div>
+            {SEATS.map((seat) => (
+              <div
+                key={seat.name}
+                className={`snap-seat ${seat.you ? "snap-speaking" : ""}`}
+                style={{ background: seat.bg }}
+              >
+                <ClassAvatar
+                  look={seat.look}
+                  className="absolute inset-x-0 bottom-0 h-[88%] w-full"
+                />
+                {seat.you && (
+                  <span className="snap-bars" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                )}
+                <span className="snap-name">{seat.you ? "You · speaking" : seat.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="mt-3 px-1 font-display text-[17px] font-extrabold leading-snug">
+          Small batch, so <span className="snap-mark">you speak in every class.</span>
+        </p>
+        <ul className="mt-3 grid grid-cols-2 gap-2">
+          {SNAP_FACTS.map((f) => (
+            <li key={f.top} className={`snap-chip ${f.tone}`}>
+              <span className="snap-ico" aria-hidden="true">
+                <Icon name={f.icon} size={16} />
+              </span>
+              <span className="min-w-0">
+                <strong className="block text-[13px] font-extrabold leading-tight">{f.top}</strong>
+                <span className="snap-sub block text-[11.5px] leading-snug">{f.sub}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 px-1 pt-3">
+          <Link to="/educator" className="snap-link text-[13px] font-semibold hover:underline">
+            Meet {lead.name.split(" ")[0]} and the team →
+          </Link>
+          <a
+            href={RATING.readUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="snap-rating inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold"
+          >
+            <Icon name="star" size={14} variant="fill" />
+            {`${RATING.value} · ${RATING.count} ${RATING.source} reviews`}
+          </a>
+        </div>
+      </aside>
+    </div>
   );
 }
 

@@ -1740,10 +1740,173 @@ html.js [data-viz="in"] .viz-draw {
 }
 /* The one-question level check in the hero: a bright card, not a grey veil. */
 .quick-check {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
-  border: 1px solid rgba(255, 200, 60, 0.55);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
+}
+/* Desktop hero snapshot: a white class window tilted left side up, floating
+   over a brand-green card. Theme colours only. */
+.snap-stage {
+  padding: 1.25rem 1.25rem 1.5rem 0.75rem;
+}
+.snap-back {
+  position: absolute;
+  inset: 2rem 0 0.25rem 1.75rem;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--brand) 0%, var(--brand-deep) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform: rotate(-3.5deg);
+  animation: snap-back 7s var(--ease-pro) infinite;
+}
+.hero-teal .hero-snapshot {
+  color: var(--ink);
+}
+.hero-snapshot {
+  transform: rotate(2.5deg);
+  box-shadow:
+    0 32px 64px -28px rgba(2, 30, 22, 0.7),
+    0 12px 24px -14px rgba(2, 30, 22, 0.45);
+  animation: snapshot-float 7s var(--ease-pro) infinite;
+}
+.hero-snapshot .snap-window {
+  background: var(--ink);
+}
+.hero-snapshot .snap-window > div:first-child,
+.hero-snapshot .snap-window > div:first-child * {
+  color: rgba(255, 255, 255, 0.9);
+}
+.hero-snapshot .snap-timer {
+  border-radius: 9999px;
+  background: rgba(242, 164, 15, 0.18);
+  padding: 0.15rem 0.55rem;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffd36b;
+}
+.snap-seat {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.hero-snapshot .snap-name {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  border-radius: 6px;
+  background: rgba(20, 33, 61, 0.72);
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+}
+.snap-speaking {
+  box-shadow: inset 0 0 0 3px var(--brand);
+}
+.snap-bars {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 14px;
+}
+.snap-bars i {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--brand);
+  animation: snap-bar 0.9s ease-in-out infinite;
+}
+.snap-bars i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.snap-bars i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.snap-bars i:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.snap-mark {
+  background: linear-gradient(transparent 60%, rgba(242, 164, 15, 0.35) 60%);
+}
+.snap-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: 14px;
+  padding: 0.55rem 0.6rem;
+}
+.snap-ico {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #fff;
+}
+.hero-snapshot .snap-sub {
+  color: var(--graphite);
+}
+.hero-snapshot .snap-green {
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+}
+.hero-snapshot .snap-blue {
+  background: var(--slate-soft);
+  color: #1f3d8f;
+}
+.hero-snapshot .snap-sun {
+  background: var(--amber-soft);
+  color: #6a4a10;
+}
+.hero-snapshot .snap-violet {
+  background: var(--plum-soft);
+  color: #4b32b8;
+}
+.hero-snapshot .snap-link {
+  color: var(--brand-deep);
+}
+.hero-snapshot .snap-rating {
+  color: var(--ink);
+}
+.hero-snapshot .snap-rating svg {
+  color: var(--sunshine);
+}
+@keyframes snapshot-float {
+  0%,
+  100% {
+    transform: rotate(2.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-10px);
+  }
+}
+@keyframes snap-back {
+  0%,
+  100% {
+    transform: rotate(-3.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-4.5deg) translateY(6px);
+  }
+}
+@keyframes snap-bar {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-snapshot,
+  .snap-back,
+  .snap-bars i {
+    animation: none;
+  }
 }
 /* Second-row hero buttons: Check your level (the theme's sunshine, ink text)
    and WhatsApp (WhatsApp green). */
