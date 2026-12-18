@@ -148,51 +148,128 @@ function Hero() {
   );
 }
 
-/* Desktop only: what a class looks like, beside the call to action, so the
-   facts sit on the first screen. No fee here: the hero sells the
-   consultation, not a price. */
-const SNAPSHOT: { icon: IconName; top: string; sub: string; chip: string }[] = [
-  { icon: "users", top: "Batches of about 6", sub: "You speak in every class", chip: "bg-indigo-pop" },
-  { icon: "teacher", top: "The same teacher", sub: "2 or 3 live classes a week", chip: "bg-tile-red" },
-  { icon: "mic", top: "A 2-minute voice note", sub: "A teacher reviews it in writing within 24 hours", chip: "bg-brand" },
+/* Desktop only: a picture of a class beside the call to action, so the facts
+   sit on the first screen. A white "class window" tilted with its left side
+   up, floating over a sunshine card, with a reviews sticker. No fee here:
+   the hero sells the consultation, not a price. */
+const SNAP_FACTS: { icon: IconName; top: string; sub: string; tone: string }[] = [
+  { icon: "teacher", top: "Same teacher", sub: "2 or 3 live classes a week", tone: "snap-red" },
+  { icon: "messages", top: "1-minute rounds", sub: "Record, replay, fix a sentence", tone: "snap-blue" },
+  { icon: "mic", top: "Voice-note review", sub: "In writing within 24 hours", tone: "snap-green" },
+  { icon: "rocket", top: "Bolo app practice", sub: "Weekly review by a teacher", tone: "snap-sun" },
+];
+
+const SEATS: { label: string; bg: string; you?: boolean }[] = [
+  { label: "You", bg: "#2f5bea", you: true },
+  { label: "R", bg: "#cc3a55" },
+  { label: "A", bg: "#0b6e3a" },
+  { label: "P", bg: "#b87700" },
+  { label: "S", bg: "#7c3aed" },
 ];
 
 function HeroSnapshot() {
+  const teacher = EDUCATORS[EDUCATOR_ORDER[0]];
   return (
-    <aside className="hero-snapshot hidden rounded-3xl p-5 text-white lg:block" aria-label="Class snapshot">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-sunshine">Class snapshot</p>
-      <ul className="mt-3 space-y-3">
-        {SNAPSHOT.map((f) => (
-          <li key={f.top} className="flex items-start gap-3">
-            <span
-              className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white ${f.chip}`}
-              aria-hidden="true"
-            >
-              <Icon name={f.icon} size={19} />
+    <div className="snap-stage relative hidden lg:block" aria-label="Inside a class">
+      <div className="snap-back" aria-hidden="true" />
+      <aside className="hero-snapshot relative rounded-[28px] bg-white p-4 text-ink">
+        <span className="snap-tape" aria-hidden="true" />
+        {/* The class window */}
+        <div className="rounded-2xl bg-[#0f2a1f] p-2.5">
+          <div className="flex items-center gap-3 px-1 pb-2">
+            <span className="flex gap-1.5" aria-hidden="true">
+              <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+              <i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+              <i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
             </span>
-            <span className="min-w-0">
-              <strong className="block font-display text-base font-extrabold leading-tight text-white">
-                {f.top}
-              </strong>
-              <span className="block text-sm font-semibold leading-snug text-white/85">{f.sub}</span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff5f57] opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff5f57]" />
+              </span>
+              Live · batch of about 6
             </span>
-          </li>
-        ))}
-      </ul>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            <div className="snap-seat relative overflow-hidden">
+              <img
+                src={teacher.image}
+                alt=""
+                width={120}
+                height={90}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <span className="snap-name">Teacher</span>
+            </div>
+            {SEATS.map((seat) => (
+              <div
+                key={seat.label}
+                className={`snap-seat grid place-items-center ${seat.you ? "snap-speaking" : ""}`}
+                style={{ background: seat.bg }}
+              >
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-white/20 font-display text-sm font-extrabold text-white">
+                  {seat.label === "You" ? <Icon name="mic" size={17} /> : seat.label}
+                </span>
+                {seat.you ? (
+                  <span className="snap-bars" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                ) : null}
+                <span className="snap-name">{seat.label === "You" ? "You · speaking" : ""}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="mt-3 px-1 font-display text-[17px] font-extrabold leading-snug text-ink">
+          Small batch, so <span className="snap-mark">you speak in every class.</span>
+        </p>
+        <ul className="mt-3 grid grid-cols-2 gap-2">
+          {SNAP_FACTS.map((f) => (
+            <li key={f.top} className={`snap-chip ${f.tone}`}>
+              <span className="snap-ico" aria-hidden="true">
+                <Icon name={f.icon} size={16} />
+              </span>
+              <span className="min-w-0">
+                <strong className="block text-[13px] font-extrabold leading-tight">{f.top}</strong>
+                <span className="block text-[11.5px] leading-snug opacity-75">{f.sub}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <Link
+          to="/educator"
+          className="mt-3 flex items-center justify-between gap-2 rounded-xl px-1 text-[13px] font-semibold text-brand-deep hover:underline"
+        >
+          <span>
+            Taught by {teacher.name} and the co-educators
+          </span>
+          <Icon name="arrow-right" size={15} />
+        </Link>
+      </aside>
       <a
         href={RATING.readUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 flex min-h-[48px] items-center gap-2 rounded-2xl bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15"
+        className="snap-sticker"
+        aria-label={`${RATING.value} from ${RATING.count} ${RATING.source} reviews`}
       >
-        <span className="flex text-sunshine" aria-hidden="true">
+        <strong className="font-display text-2xl font-extrabold leading-none">{RATING.value}</strong>
+        <span className="flex" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((i) => (
-            <Icon key={i} name="star" size={14} variant="fill" />
+            <Icon key={i} name="star" size={10} variant="fill" />
           ))}
         </span>
-        {`${RATING.value} from ${RATING.count} ${RATING.source} reviews`}
+        <span className="text-[10px] font-bold leading-tight">
+          {RATING.count} {RATING.source}
+          <br />
+          reviews
+        </span>
       </a>
-    </aside>
+    </div>
   );
 }
 
