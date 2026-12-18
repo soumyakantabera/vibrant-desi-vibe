@@ -124,13 +124,20 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
           <div className="mt-6" data-cta-location="hero">
-            <ConsultCta tone="dark" levelTest factsClassName="lg:hidden" factItems={HERO_FACTS} />
+            {/* The desktop snapshot repeats the facts and rating; with a teacher
+                video in its place, keep them here on every screen. */}
+            <ConsultCta
+              tone="dark"
+              levelTest
+              factsClassName={video ? "" : "lg:hidden"}
+              factItems={HERO_FACTS}
+            />
           </div>
           <a
             href={RATING.readUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex lg:hidden min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15"
+            className={`mt-4 inline-flex ${video ? "" : "lg:hidden"} min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15`}
           >
             <span className="flex text-sunshine" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -234,8 +241,33 @@ const SEATS: { name: string; bg: string; look: AvatarLook; you?: boolean }[] = [
   },
 ];
 
+/** Google's four-colour "G" mark, for the reviews link. */
+function GoogleG({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
+      <path
+        fill="#EA4335"
+        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+      />
+      <path
+        fill="#4285F4"
+        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+      />
+    </svg>
+  );
+}
+
 function HeroSnapshot() {
   const lead = EDUCATORS[EDUCATOR_ORDER[0]];
+  const team = EDUCATOR_ORDER.map((id) => EDUCATORS[id]);
   return (
     <div className="snap-stage relative hidden lg:block" aria-label="Inside a live class">
       <div className="snap-back" aria-hidden="true" />
@@ -295,18 +327,56 @@ function HeroSnapshot() {
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 px-1 pt-3">
-          <Link to="/educator" className="snap-link text-[13px] font-semibold hover:underline">
-            Meet {lead.name.split(" ")[0]} and the team →
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <Link to="/educator" className="snap-cta snap-cta-team group">
+            <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
+              {team.map((e) => (
+                <img
+                  key={e.id}
+                  src={e.image}
+                  alt=""
+                  width={26}
+                  height={26}
+                  loading="lazy"
+                  className="h-[26px] w-[26px] rounded-full object-cover ring-2 ring-white"
+                />
+              ))}
+            </span>
+            <span className="min-w-0 leading-tight">
+              <strong className="block whitespace-nowrap text-[13px] font-extrabold">
+                Our teachers
+              </strong>
+              <span className="snap-cta-sub block text-[11px] font-semibold">
+                {lead.name.split(" ")[0]} and team
+              </span>
+            </span>
+            <span className="snap-arrow" aria-hidden="true">
+              <Icon name="arrow-right" size={14} />
+            </span>
           </Link>
           <a
             href={RATING.readUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="snap-rating inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold"
+            className="snap-cta snap-cta-google group"
           >
-            <Icon name="star" size={14} variant="fill" />
-            {`${RATING.value} · ${RATING.count} ${RATING.source} reviews`}
+            <GoogleG className="h-7 w-7 shrink-0 rounded-full bg-white p-1 shadow-sm" />
+            <span className="min-w-0 leading-tight">
+              <strong className="flex items-center gap-1 text-[13px] font-extrabold">
+                {RATING.value}
+                <span className="snap-stars flex" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Icon key={i} name="star" size={11} variant="fill" />
+                  ))}
+                </span>
+              </strong>
+              <span className="snap-cta-sub block text-[11px] font-semibold">
+                {RATING.count} {RATING.source} reviews
+              </span>
+            </span>
+            <span className="snap-arrow" aria-hidden="true">
+              <Icon name="arrow-right" size={14} className="-rotate-45" />
+            </span>
           </a>
         </div>
       </aside>
