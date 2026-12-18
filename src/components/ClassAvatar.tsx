@@ -136,7 +136,12 @@ function Outfit({ look }: { look: AvatarLook }) {
           {body}
           {/* Hood around the neck and drawstrings */}
           <path d="M30 45c2-3 6-4 10-4s8 1 10 4c-2 3-6 4.5-10 4.5S32 48 30 45z" fill={accent} />
-          <path d="M37.5 48.5v6M42.5 48.5v6" stroke="#ffffff" strokeWidth="1" strokeLinecap="round" />
+          <path
+            d="M37.5 48.5v6M42.5 48.5v6"
+            stroke="#ffffff"
+            strokeWidth="1"
+            strokeLinecap="round"
+          />
           <circle cx="37.5" cy="55" r="0.9" fill="#ffffff" />
           <circle cx="42.5" cy="55" r="0.9" fill="#ffffff" />
         </g>
@@ -154,7 +159,12 @@ function Outfit({ look }: { look: AvatarLook }) {
       return (
         <g>
           {body}
-          <path d="M34.5 44.2c2.8 2.4 8.2 2.4 11 0" stroke="rgba(0,0,0,0.2)" strokeWidth="1.4" fill="none" />
+          <path
+            d="M34.5 44.2c2.8 2.4 8.2 2.4 11 0"
+            stroke="rgba(0,0,0,0.2)"
+            strokeWidth="1.4"
+            fill="none"
+          />
         </g>
       );
   }
@@ -240,7 +250,10 @@ export function ClassAvatar({
         />
       )}
       {look.mustache && (
-        <path d="M36.2 36.2c1.6-1.2 2.8-1.2 3.8-0.4 1-0.8 2.2-0.8 3.8 0.4-1.6 0.6-6 0.6-7.6 0z" fill={look.hair} />
+        <path
+          d="M36.2 36.2c1.6-1.2 2.8-1.2 3.8-0.4 1-0.8 2.2-0.8 3.8 0.4-1.6 0.6-6 0.6-7.6 0z"
+          fill={look.hair}
+        />
       )}
       {/* Mouth */}
       {look.speaking ? (
@@ -286,14 +299,38 @@ export function TeacherIllustration({ className = "" }: { className?: string }) 
     >
       <rect width="120" height="90" fill="#e6f6ef" />
       {/* Whiteboard with a lesson on it */}
-      <rect x="6" y="8" width="58" height="40" rx="3" fill="#ffffff" stroke="#9fd8c0" strokeWidth="2" />
-      <text x="12" y="20" fontSize="8" fontWeight="800" fill="#04815b" fontFamily="system-ui, sans-serif">
+      <rect
+        x="6"
+        y="8"
+        width="58"
+        height="40"
+        rx="3"
+        fill="#ffffff"
+        stroke="#9fd8c0"
+        strokeWidth="2"
+      />
+      <text
+        x="12"
+        y="20"
+        fontSize="8"
+        fontWeight="800"
+        fill="#04815b"
+        fontFamily="system-ui, sans-serif"
+      >
         Hello, I am…
       </text>
-      <path d="M12 28h40M12 35h32M12 42h22" stroke="#9fd8c0" strokeWidth="2.4" strokeLinecap="round" />
+      <path
+        d="M12 28h40M12 35h32M12 42h22"
+        stroke="#9fd8c0"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
       {/* Plant on the shelf */}
       <path d="M104 46h10l-2 10h-6z" fill="#c84b00" />
-      <path d="M109 46c-4-6-8-7-10-6 2 3 5 5 10 6zM109 46c3-7 7-9 9-8-1 4-4 6-9 8z" fill="#04815b" />
+      <path
+        d="M109 46c-4-6-8-7-10-6 2 3 5 5 10 6zM109 46c3-7 7-9 9-8-1 4-4 6-9 8z"
+        fill="#04815b"
+      />
       <g transform="translate(20 18) scale(1.25)">
         <ClassAvatar
           width={80}

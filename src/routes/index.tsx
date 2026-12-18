@@ -110,9 +110,7 @@ function Hero() {
         />
         <div className="absolute inset-0 hero-veil" />
       </div>
-      <div
-        className="container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-10 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12"
-      >
+      <div className="container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-10 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div className="min-w-0 max-w-3xl text-cream">
           <span className="eyebrow eyebrow-white hero-eyebrow">
             <span className="relative flex h-2 w-2">
@@ -126,12 +124,7 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
           <div className="mt-6" data-cta-location="hero">
-            <ConsultCta
-              tone="dark"
-              levelTest
-              factsClassName="lg:hidden"
-              factItems={HERO_FACTS}
-            />
+            <ConsultCta tone="dark" levelTest factsClassName="lg:hidden" factItems={HERO_FACTS} />
           </div>
           <a
             href={RATING.readUrl}
@@ -147,11 +140,7 @@ function Hero() {
             {`${RATING.value} from ${RATING.count} ${RATING.source} reviews`}
           </a>
         </div>
-        {video ? (
-          <ProofVideo video={video} className="w-full" />
-        ) : (
-          <HeroSnapshot />
-        )}
+        {video ? <ProofVideo video={video} className="w-full" /> : <HeroSnapshot />}
       </div>
     </section>
   );
@@ -163,9 +152,19 @@ function Hero() {
    photos of real learners. No fee here: the hero sells the consultation. */
 const SNAP_FACTS: { icon: IconName; top: string; sub: string; tone: string }[] = [
   { icon: "teacher", top: "Same teacher", sub: "2 or 3 live classes a week", tone: "snap-green" },
-  { icon: "messages", top: "1-minute rounds", sub: "Record, replay, fix a sentence", tone: "snap-blue" },
+  {
+    icon: "messages",
+    top: "1-minute rounds",
+    sub: "Record, replay, fix a sentence",
+    tone: "snap-blue",
+  },
   { icon: "mic", top: "Voice-note review", sub: "In writing within 24 hours", tone: "snap-sun" },
-  { icon: "rocket", top: "Bolo app practice", sub: "Weekly review by a teacher", tone: "snap-violet" },
+  {
+    icon: "rocket",
+    top: "Bolo app practice",
+    sub: "Weekly review by a teacher",
+    tone: "snap-violet",
+  },
 ];
 
 const SEATS: { name: string; bg: string; look: AvatarLook; you?: boolean }[] = [
@@ -263,7 +262,10 @@ function HeroSnapshot() {
                 className={`snap-seat ${seat.you ? "snap-speaking" : ""}`}
                 style={{ background: seat.bg }}
               >
-                <ClassAvatar look={seat.look} className="absolute inset-x-0 bottom-0 h-[88%] w-full" />
+                <ClassAvatar
+                  look={seat.look}
+                  className="absolute inset-x-0 bottom-0 h-[88%] w-full"
+                />
                 {seat.you && (
                   <span className="snap-bars" aria-hidden="true">
                     <i />
