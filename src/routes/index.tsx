@@ -186,7 +186,6 @@ const SEATS: { name: string; bg: string; look: AvatarLook; you?: boolean }[] = [
       accent: "#f2a40f",
       style: "braid",
       outfit: "dupatta",
-      bindi: true,
       earrings: true,
     },
   },

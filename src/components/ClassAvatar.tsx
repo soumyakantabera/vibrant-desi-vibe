@@ -305,7 +305,6 @@ export function TeacherIllustration({ className = "" }: { className?: string }) 
             accent: "#f2a40f",
             style: "wavy",
             outfit: "dupatta",
-            bindi: true,
             earrings: true,
           }}
         />
