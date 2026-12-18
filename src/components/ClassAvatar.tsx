@@ -4,7 +4,7 @@
  * illustrations, not real people, so they never pass for a photo of someone.
  */
 export type AvatarHair = "short" | "wavy" | "braid" | "bun" | "curly" | "side";
-export type AvatarOutfit = "kurta" | "shirt" | "dupatta" | "saree" | "tee";
+export type AvatarOutfit = "kurta" | "shirt" | "dupatta" | "saree" | "tee" | "hoodie";
 
 export type AvatarLook = {
   skin: string;
@@ -21,6 +21,7 @@ export type AvatarLook = {
   mustache?: boolean;
   beard?: boolean;
   speaking?: boolean;
+  headphones?: boolean;
 };
 
 const INK = "#14213d";
@@ -129,6 +130,17 @@ function Outfit({ look }: { look: AvatarLook }) {
           <path d="M41 59l6-13" stroke="#f2a40f" strokeWidth="1.2" />
         </g>
       );
+    case "hoodie":
+      return (
+        <g>
+          {body}
+          {/* Hood around the neck and drawstrings */}
+          <path d="M30 45c2-3 6-4 10-4s8 1 10 4c-2 3-6 4.5-10 4.5S32 48 30 45z" fill={accent} />
+          <path d="M37.5 48.5v6M42.5 48.5v6" stroke="#ffffff" strokeWidth="1" strokeLinecap="round" />
+          <circle cx="37.5" cy="55" r="0.9" fill="#ffffff" />
+          <circle cx="42.5" cy="55" r="0.9" fill="#ffffff" />
+        </g>
+      );
     case "shirt":
       return (
         <g>
@@ -187,21 +199,21 @@ export function ClassAvatar({
         </g>
       )}
       {/* Face */}
-      <ellipse cx="40" cy="29" rx="11.5" ry="12.5" fill={look.skin} />
+      <ellipse cx="40" cy="29.5" rx="11.8" ry="12" fill={look.skin} />
       <FrontHair style={look.style} color={look.hair} />
       {/* Brows */}
       <path
-        d="M33.2 26.2c1.4-1 3.2-1 4.4-0.2M42.4 26c1.2-0.8 3-0.8 4.4 0.2"
+        d="M33.4 26.4c1.3-0.8 3-0.8 4.1-0.1M42.5 26.3c1.1-0.7 2.8-0.7 4.1 0.1"
         stroke={look.hair}
-        strokeWidth="1.2"
+        strokeWidth="0.9"
         strokeLinecap="round"
         fill="none"
       />
       {/* Eyes */}
-      <ellipse cx="35.6" cy="29.6" rx="1.4" ry="1.6" fill={INK} />
-      <ellipse cx="44.4" cy="29.6" rx="1.4" ry="1.6" fill={INK} />
-      <circle cx="36" cy="29.1" r="0.45" fill="#fff" />
-      <circle cx="44.8" cy="29.1" r="0.45" fill="#fff" />
+      <ellipse cx="35.6" cy="30" rx="1.7" ry="2" fill={INK} />
+      <ellipse cx="44.4" cy="30" rx="1.7" ry="2" fill={INK} />
+      <circle cx="36.1" cy="29.3" r="0.6" fill="#fff" />
+      <circle cx="44.9" cy="29.3" r="0.6" fill="#fff" />
       {look.glasses && (
         <g stroke={INK} strokeWidth="1" fill="rgba(255,255,255,0.15)">
           <rect x="31.6" y="26.8" width="7.4" height="5.8" rx="2.2" />
@@ -211,15 +223,15 @@ export function ClassAvatar({
       )}
       {/* Nose */}
       <path
-        d="M40 30.5v3.2c0 0.6-0.5 0.9-1.3 0.9"
-        stroke="rgba(0,0,0,0.28)"
+        d="M40 32v1.6c0 0.5-0.4 0.7-1 0.7"
+        stroke="rgba(0,0,0,0.25)"
         strokeWidth="1"
         strokeLinecap="round"
         fill="none"
       />
       {/* Cheeks */}
-      <ellipse cx="33.6" cy="34" rx="2" ry="1.2" fill="#e8735b" opacity="0.22" />
-      <ellipse cx="46.4" cy="34" rx="2" ry="1.2" fill="#e8735b" opacity="0.22" />
+      <ellipse cx="33.4" cy="34" rx="2.2" ry="1.3" fill="#e8735b" opacity="0.3" />
+      <ellipse cx="46.6" cy="34" rx="2.2" ry="1.3" fill="#e8735b" opacity="0.3" />
       {look.beard && (
         <path
           d="M29.5 32c0.6 6 5 10 10.5 10s9.9-4 10.5-10c-1.6 3-3.6 4.6-5.5 4.8-2.6-1.4-7.4-1.4-10 0-1.9-0.2-3.9-1.8-5.5-4.8z"
@@ -232,22 +244,37 @@ export function ClassAvatar({
       )}
       {/* Mouth */}
       {look.speaking ? (
-        <path d="M37 37.2c1.8 2.6 4.2 2.6 6 0z" fill="#8f1f36" />
+        <path d="M36.8 36.6c2 3.2 4.4 3.2 6.4 0z" fill="#8f1f36" />
       ) : (
         <path
-          d="M37 37.4c1.8 1.4 4.2 1.4 6 0"
+          d="M36.6 36.6c2 2 4.8 2 6.8 0"
           stroke="#8f1f36"
           strokeWidth="1.2"
           strokeLinecap="round"
           fill="none"
         />
       )}
-      {look.bindi && <circle cx="40" cy="25.4" r="1" fill="#cc3a55" />}
+      {look.bindi && <circle cx="40" cy="25.6" r="0.8" fill="#cc3a55" />}
+      {look.headphones && (
+        <g>
+          <path
+            d="M27.5 31c-1-11 5-17.5 12.5-17.5S53.5 20 52.5 31"
+            stroke={INK}
+            strokeWidth="2.2"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <rect x="25" y="27.5" width="5" height="8" rx="2.2" fill={INK} />
+          <rect x="50" y="27.5" width="5" height="8" rx="2.2" fill={INK} />
+          <path d="M27 35c0 4 3 6.5 6.5 6.8" stroke={INK} strokeWidth="1" fill="none" />
+          <circle cx="34" cy="41.8" r="1.1" fill={INK} />
+        </g>
+      )}
     </svg>
   );
 }
 
-/** The teacher tile: a teacher in a saree in front of a whiteboard. */
+/** The teacher tile: a young teacher in a kurta and dupatta at a whiteboard. */
 export function TeacherIllustration({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -275,10 +302,9 @@ export function TeacherIllustration({ className = "" }: { className?: string }) 
             skin: "#c98b62",
             hair: "#1c1410",
             shirt: "#04815b",
-            accent: "#cc3a55",
-            style: "bun",
-            outfit: "saree",
-            glasses: true,
+            accent: "#f2a40f",
+            style: "wavy",
+            outfit: "dupatta",
             bindi: true,
             earrings: true,
           }}
