@@ -1745,41 +1745,43 @@ html.js [data-viz="in"] .viz-draw {
   backdrop-filter: blur(8px);
 }
 /* Desktop hero snapshot: a white class window tilted left side up, floating
-   over a sunshine card, with a spinning-in reviews sticker. */
+   over a brand-green card. Theme colours only. */
 .snap-stage {
-  padding: 1.25rem 1.5rem 1.25rem 1rem;
+  padding: 1.25rem 1.25rem 1.5rem 0.75rem;
 }
 .snap-back {
   position: absolute;
-  inset: 2.25rem 0.5rem 0.25rem 2rem;
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35) 0 2px, transparent 3px) 0 0 / 14px 14px,
-    var(--sunshine);
-  transform: rotate(-4deg);
-  animation: snap-back 6s ease-in-out infinite;
-}
-.hero-snapshot {
-  transform: rotate(2.5deg);
-  box-shadow:
-    0 30px 60px -24px rgba(0, 0, 0, 0.6),
-    0 10px 24px -12px rgba(0, 0, 0, 0.35);
-  animation: snapshot-float 6s ease-in-out infinite;
+  inset: 2rem 0 0.25rem 1.75rem;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--brand) 0%, var(--brand-deep) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform: rotate(-3.5deg);
+  animation: snap-back 7s var(--ease-pro) infinite;
 }
 .hero-teal .hero-snapshot {
   color: var(--ink);
 }
-.snap-tape {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  width: 96px;
-  height: 24px;
-  margin-left: -48px;
-  background: rgba(255, 200, 60, 0.85);
-  transform: rotate(-3deg);
-  border-radius: 3px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+.hero-snapshot {
+  transform: rotate(2.5deg);
+  box-shadow:
+    0 32px 64px -28px rgba(2, 30, 22, 0.7),
+    0 12px 24px -14px rgba(2, 30, 22, 0.45);
+  animation: snapshot-float 7s var(--ease-pro) infinite;
+}
+.hero-snapshot .snap-window {
+  background: var(--ink);
+}
+.hero-snapshot .snap-window > div:first-child,
+.hero-snapshot .snap-window > div:first-child * {
+  color: rgba(255, 255, 255, 0.9);
+}
+.hero-snapshot .snap-timer {
+  border-radius: 9999px;
+  background: rgba(242, 164, 15, 0.18);
+  padding: 0.15rem 0.55rem;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffd36b;
 }
 .snap-seat {
   position: relative;
@@ -1787,25 +1789,24 @@ html.js [data-viz="in"] .viz-draw {
   border-radius: 10px;
   overflow: hidden;
 }
-.hero-snapshot .snap-seat,
-.hero-snapshot .snap-seat * {
-  color: #fff;
-}
-.snap-name {
+.hero-snapshot .snap-name {
   position: absolute;
-  left: 6px;
-  bottom: 4px;
+  left: 5px;
+  bottom: 5px;
+  border-radius: 6px;
+  background: rgba(20, 33, 61, 0.72);
+  padding: 1px 6px;
   font-size: 10px;
   font-weight: 700;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  color: #fff;
 }
 .snap-speaking {
-  box-shadow: inset 0 0 0 3px #3ee08a;
+  box-shadow: inset 0 0 0 3px var(--brand);
 }
 .snap-bars {
   position: absolute;
-  right: 6px;
-  top: 6px;
+  right: 7px;
+  top: 7px;
   display: flex;
   gap: 2px;
   align-items: flex-end;
@@ -1814,7 +1815,7 @@ html.js [data-viz="in"] .viz-draw {
 .snap-bars i {
   width: 3px;
   border-radius: 2px;
-  background: #3ee08a;
+  background: var(--brand);
   animation: snap-bar 0.9s ease-in-out infinite;
 }
 .snap-bars i:nth-child(2) {
@@ -1827,7 +1828,7 @@ html.js [data-viz="in"] .viz-draw {
   animation-delay: 0.45s;
 }
 .snap-mark {
-  background: linear-gradient(transparent 58%, rgba(255, 200, 60, 0.6) 58%);
+  background: linear-gradient(transparent 60%, rgba(242, 164, 15, 0.35) 60%);
 }
 .snap-chip {
   display: flex;
@@ -1845,49 +1846,32 @@ html.js [data-viz="in"] .viz-draw {
   border-radius: 9px;
   background: #fff;
 }
-.hero-snapshot .snap-red {
-  background: #fde8ec;
-  color: #8f1f36;
-}
-.hero-snapshot .snap-blue {
-  background: #e6edff;
-  color: #1f3d8f;
+.hero-snapshot .snap-sub {
+  color: var(--graphite);
 }
 .hero-snapshot .snap-green {
-  background: #ddf5e8;
-  color: #0b5a30;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+}
+.hero-snapshot .snap-blue {
+  background: var(--slate-soft);
+  color: #1f3d8f;
 }
 .hero-snapshot .snap-sun {
-  background: #fff1cc;
+  background: var(--amber-soft);
   color: #6a4a10;
 }
-.snap-sticker {
-  position: absolute;
-  top: -0.25rem;
-  right: -0.5rem;
-  display: flex;
-  width: 96px;
-  height: 96px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  border-radius: 9999px;
-  background: var(--tile-red);
-  color: #fff;
-  text-align: center;
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.55);
-  border: 3px dashed rgba(255, 255, 255, 0.55);
-  outline: 4px solid var(--tile-red);
-  transform: rotate(12deg);
-  animation: snap-sticker 6s ease-in-out infinite;
-  z-index: 2;
+.hero-snapshot .snap-violet {
+  background: var(--plum-soft);
+  color: #4b32b8;
 }
-.snap-sticker,
-.snap-sticker * {
-  color: #fff;
+.hero-snapshot .snap-link {
+  color: var(--brand-deep);
 }
-.snap-sticker .flex {
+.hero-snapshot .snap-rating {
+  color: var(--ink);
+}
+.hero-snapshot .snap-rating svg {
   color: var(--sunshine);
 }
 @keyframes snapshot-float {
@@ -1896,25 +1880,16 @@ html.js [data-viz="in"] .viz-draw {
     transform: rotate(2.5deg) translateY(0);
   }
   50% {
-    transform: rotate(1.5deg) translateY(-12px);
+    transform: rotate(1.5deg) translateY(-10px);
   }
 }
 @keyframes snap-back {
   0%,
   100% {
-    transform: rotate(-4deg) translateY(0);
+    transform: rotate(-3.5deg) translateY(0);
   }
   50% {
-    transform: rotate(-5deg) translateY(6px);
-  }
-}
-@keyframes snap-sticker {
-  0%,
-  100% {
-    transform: rotate(12deg) scale(1);
-  }
-  50% {
-    transform: rotate(4deg) scale(1.05);
+    transform: rotate(-4.5deg) translateY(6px);
   }
 }
 @keyframes snap-bar {
@@ -1929,7 +1904,6 @@ html.js [data-viz="in"] .viz-draw {
 @media (prefers-reduced-motion: reduce) {
   .hero-snapshot,
   .snap-back,
-  .snap-sticker,
   .snap-bars i {
     animation: none;
   }
