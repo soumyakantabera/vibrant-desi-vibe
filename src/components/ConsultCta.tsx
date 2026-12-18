@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BrandIcon } from "./BrandIcon";
-import { FactBlocks } from "./FactBlocks";
+import { FactBlocks, type FactBlock } from "./FactBlocks";
 import { Icon } from "./Icon";
 import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref } from "@/lib/whatsapp";
 import { CONSULTATION_PATH } from "@/lib/consultation";
@@ -30,6 +30,7 @@ export function ConsultCta({
   levelTest = false,
   courseSlug,
   factsClassName = "",
+  factItems,
   className = "",
 }: {
   /** Page-specific consultation message, e.g. waConsult("Interactive Speaking"). */
@@ -48,6 +49,8 @@ export function ConsultCta({
   courseSlug?: string;
   /** Extra classes for the facts blocks, e.g. "lg:hidden" when a page shows them elsewhere. */
   factsClassName?: string;
+  /** Override the fact blocks, e.g. without the fee. */
+  factItems?: readonly FactBlock[];
   className?: string;
 }) {
   const page = usePageLabel();
@@ -161,6 +164,7 @@ export function ConsultCta({
         ) : (
           <FactBlocks
             tone={tone}
+            items={factItems}
             className={`mt-3 text-left ${center ? "mx-auto max-w-2xl" : "max-w-2xl"} ${factsClassName}`}
           />
         ))}

@@ -12,7 +12,10 @@ import { IMG, imageSources } from "@/lib/images";
 import { pageHead, PAGES } from "@/lib/seo";
 import { RATING } from "@/lib/rating";
 import { DEMO_MSG } from "@/lib/whatsapp";
-import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE } from "@/lib/positioning";
+import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE, FACT_BLOCKS } from "@/lib/positioning";
+
+/** Hero facts on the phone: batch and teacher, no fee. */
+const HERO_FACTS = FACT_BLOCKS.filter((f) => f.icon !== "rupee");
 import { LINEUP, LINEUP_ORDER, FROM_FEE, DEMO_FEE, type CourseFacts } from "@/lib/fees";
 import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
 import { PROOF_MEDIA } from "@/lib/proof-media";
@@ -123,7 +126,12 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
           <div className="mt-6" data-cta-location="hero">
-            <ConsultCta tone="dark" levelTest factsClassName="lg:hidden" />
+            <ConsultCta
+              tone="dark"
+              levelTest
+              factsClassName="lg:hidden"
+              factItems={HERO_FACTS}
+            />
           </div>
           <a
             href={RATING.readUrl}

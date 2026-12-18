@@ -60,7 +60,7 @@ export function FactBlocks({
   const dark = tone === "dark";
   return (
     <div className={className}>
-      <ul className="grid grid-cols-3 gap-2" aria-label="Batch, teacher and fee">
+      <ul className={`grid gap-2 ${items.length === 2 ? "grid-cols-2" : "grid-cols-3"}`} aria-label="Batch, teacher and fee">
         {items.map((f) => (
           <li
             key={f.top}
