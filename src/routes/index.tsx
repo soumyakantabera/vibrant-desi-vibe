@@ -124,13 +124,20 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
           <div className="mt-6" data-cta-location="hero">
-            <ConsultCta tone="dark" levelTest factsClassName="lg:hidden" factItems={HERO_FACTS} />
+            {/* The desktop snapshot repeats the facts and rating; with a teacher
+                video in its place, keep them here on every screen. */}
+            <ConsultCta
+              tone="dark"
+              levelTest
+              factsClassName={video ? "" : "lg:hidden"}
+              factItems={HERO_FACTS}
+            />
           </div>
           <a
             href={RATING.readUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex lg:hidden min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15"
+            className={`mt-4 inline-flex ${video ? "" : "lg:hidden"} min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15`}
           >
             <span className="flex text-sunshine" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
