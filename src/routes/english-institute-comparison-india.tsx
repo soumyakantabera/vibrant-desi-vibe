@@ -57,7 +57,7 @@ const ROWS = [
     tag: "Kids 4–13",
     title: "PlanetSpark",
     fee: "₹13,000–₹65,000 / course",
-    body: "Live 1:1 public speaking for children. Free demo class for the child. Not an adult spoken-English room. If the learner is under 16, go there — not here.",
+    body: "Live 1:1 public speaking for children. Trial class for the child. Not an adult spoken-English room. If the learner is under 16, go there — not here.",
   },
   {
     color: "sunshine" as const,

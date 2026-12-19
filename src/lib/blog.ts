@@ -709,7 +709,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Indian professional speaking during an online office meeting",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-19",
     readingTime: 6,
     wordCount: 950,
     relatedCourses: ["/course-interactive-speaking"],
@@ -729,6 +729,20 @@ const RAW_POSTS: BlogPost[] = [
         "Close with owner, deadline and what happens if it slips.",
       ],
     },
+    faqs: [
+      {
+        q: "How do I speak up in an office meeting in English?",
+        a: "Prepare one outcome you need from the meeting, then use a short entry sentence such as “Can I add one point here?” and make a single point. A short sentence you can retrieve under pressure is worth more than an impressive one that disappears when three people are waiting.",
+      },
+      {
+        q: "How do I disagree politely in a meeting?",
+        a: "Disagree with the idea, not the person, and offer a next step: “I see it differently: if we move the date, testing gets two days. Can we check that first?” It keeps the discussion open without sounding defensive.",
+      },
+      {
+        q: "What should I say at the end of a meeting?",
+        a: "Confirm the owner, the deadline and what happens if it slips: “So Priya sends the revised file by Thursday, and if it slips we move the client call to Monday.” That one sentence prevents most follow-up confusion.",
+      },
+    ],
   },
   {
     slug: "english-for-bpo-customer-support",
@@ -809,7 +823,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Professional writing a work email on a laptop in an office",
     author: "Sunanda Dey",
     datePublished: "2026-08-22",
-    dateModified: "2026-08-22",
+    dateModified: "2026-12-19",
     readingTime: 7,
     wordCount: 1476,
     relatedCourses: ["/course-interactive-speaking"],
@@ -827,6 +841,20 @@ const RAW_POSTS: BlogPost[] = [
         "Send only if a stranger could act without asking what you meant.",
       ],
     },
+    faqs: [
+      {
+        q: "What can I write instead of “Please do the needful”?",
+        a: "Name the action and the date: “Please approve the invoice by Friday.” “Do the needful” is polite inside India, but a reader in London, Singapore or the US often cannot tell what you want or by when.",
+      },
+      {
+        q: "Is “Sorry for the delay” unprofessional?",
+        a: "One apology is courteous. An apology at the top of every third email reads as someone who is always behind. Try “Thanks for your patience. Here is the status:” and then give the status.",
+      },
+      {
+        q: "How formal should a work email be?",
+        a: "Match the other person’s register and land one notch more formal: look at how they addressed you and signed off. Match their formality, never their rudeness.",
+      },
+    ],
   },
   {
     slug: "tell-me-about-yourself-in-60-seconds",
@@ -885,7 +913,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Professional presenting to clients in a meeting room",
     author: "Sunanda Dey",
     datePublished: "2026-08-27",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-19",
     readingTime: 9,
     wordCount: 1837,
     relatedCourses: ["/course-gdpi-preparation", "/course-communication-fundamentals"],
@@ -893,6 +921,20 @@ const RAW_POSTS: BlogPost[] = [
       "bpo to client facing role",
       "bpo to client facing english",
       "back office to client facing english",
+    ],
+    faqs: [
+      {
+        q: "How can I move from a BPO job to a client-facing role?",
+        a: "Build evidence inside your current job before you apply: sit in on client calls and then present one section, own the escalations nobody wants, write the SOP, train new joiners, and write your numbers down every week. English lets you present that evidence, but the evidence is what interviews check.",
+      },
+      {
+        q: "Is better English enough to get a client-facing job?",
+        a: "Usually not on its own. People improve their English for six months and the interviews still do not convert, because the barrier is proof that you have handled clients. Use both: real client work inside your job, and the English to explain it clearly.",
+      },
+      {
+        q: "How do I explain a problem to a client in English?",
+        a: "Use four beats in about sixty seconds: situation, complication, resolution and next step. For example: refunds normally clear in 24 hours; 40 did not because a partner changed a rule; we processed them manually and added an alert; I will confirm on Friday that it works.",
+      },
     ],
   },
 ];

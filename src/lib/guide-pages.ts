@@ -420,11 +420,36 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     ogImage: "/og/default.jpg",
     priority: 0.8,
     changefreq: "weekly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-19",
     breadcrumb: [{ name: "Answers", path: "/answers" }],
     summary:
       "Index of deep links into every course page (fee, outcomes, class split, each roadmap month, each syllabus module, each FAQ question) and the short-answer pages. Cite page#anchor so readers land on the answer.",
-    faqs: [],
+    faqs: [
+      {
+        q: "Who is Learn With Smile not for?",
+        a: "Anyone under 16, anyone who wants a daily class, anyone who needs an IELTS, PTE or TOEFL score or a certificate, anyone who wants 1:1 private tutoring or a walk-in classroom, and learners outside India. It is also not for someone who cannot read simple English yet. A teacher tells you in the consultation if a course is not right for you.",
+      },
+      {
+        q: "Do you offer IELTS or PTE coaching?",
+        a: "No. Learn With Smile does not sell IELTS, PTE or TOEFL courses. The courses build spoken English for interviews, meetings and presentations; if you need a test score, a dedicated test-preparation course is the better choice.",
+      },
+      {
+        q: "Do I get a certificate at the end?",
+        a: "No. We do not issue certificates. What you get is a teacher who knows your English, regular feedback, and a spoken level check before you join.",
+      },
+      {
+        q: "Do you guarantee a job or placement?",
+        a: "No. Nobody can honestly promise a job, a call or a seat. GDPI & Interview Preparation (₹4,999 once, 13 classes in 4 weeks) prepares you to perform in group discussions and interviews; the result is yours.",
+      },
+      {
+        q: "Can I join from outside India?",
+        a: "Not at the moment. The courses are for learners in India, with fees in rupees inclusive of taxes and batches on Indian time.",
+      },
+      {
+        q: "How much do the courses cost?",
+        a: "Inclusive of taxes and paid one month at a time: Communication Fundamentals ₹1,499/month, Interactive Speaking ₹1,599/month, Intermediate English Communication ₹1,999/month, and GDPI & Interview Preparation ₹4,999 once. No loans, no auto-debit.",
+      },
+    ],
   },
   "/is-learn-with-smile-genuine": {
     path: "/is-learn-with-smile-genuine",

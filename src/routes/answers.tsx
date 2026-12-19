@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Layout } from "@/components/Layout";
+import { FaqSection } from "@/components/FaqSection";
 import { Icon } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
 import { ANSWER_PAGES, allCourseDeepLinks, type DeepLink } from "@/lib/deep-links";
@@ -133,6 +134,8 @@ function Page() {
           </div>
         </section>
       ))}
+
+      <FaqSection faqs={PAGES[PATH].faqs ?? []} title="Short answers to common questions" />
 
       <section className="section pt-0">
         <div className="container-x max-w-5xl text-center">

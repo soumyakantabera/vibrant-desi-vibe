@@ -1556,7 +1556,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Is PlanetSpark the same as Learn With Smile?",
-        a: "No. PlanetSpark is live 1:1 public speaking and English for children, typically ages 4–13, with course bundles often in the ₹13,000–₹65,000 range and a free demo class for the child. Learn With Smile is live small-batch English for learners 16+ in India, from ₹1,499/month inclusive of taxes, about 6 learners. We do not take children. If the learner is a child, PlanetSpark (or another kids platform) is the right category. If the learner is an adult, PlanetSpark is the wrong buy.",
+        a: "No. PlanetSpark is live 1:1 public speaking and English for children, typically ages 4–13, with course bundles often in the ₹13,000–₹65,000 range and a trial class for the child. Learn With Smile is live small-batch English for learners 16+ in India, from ₹1,499/month inclusive of taxes, about 6 learners. We do not take children. If the learner is a child, PlanetSpark (or another kids platform) is the right category. If the learner is an adult, PlanetSpark is the wrong buy.",
       },
       {
         q: "How do italki and Preply compare to a live English batch in India?",
@@ -1615,11 +1615,13 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/interactive-english-class-hesitation": {
     path: "/interactive-english-class-hesitation",
-    title: "Stop Freezing | Interactive English Class",
+    title: "Hesitation in Speaking English? Stop Freezing, Live",
     description:
-      "You know the words but freeze. Games, debates and 1-minute prompts make you talk every class. 3 months, ₹1,599/mo, about 6 per batch, live.",
+      "Hesitation in speaking English is a habit, not a vocabulary gap. Live games, debates and 1-minute prompts make you talk every class. ₹1,599/mo, about 6 a batch.",
     shortTitle: "Interactive English when you freeze",
     keywords: [
+      "hesitation in speaking english",
+      "how to remove hesitation in english speaking",
       "how to stop hesitating while speaking english",
       "english speaking practice online india",
       "interactive english class for hesitation",
@@ -1630,12 +1632,12 @@ const RAW_PAGES: Record<string, PageSeo> = {
     priority: 0.8,
     changefreq: "monthly",
     summary:
-      "Freeze is a habit, not a vocabulary hole. Interactive Speaking is 3 months, ₹1,599/month, about 6 learners: games, debates, 1-minute prompts so you talk every hour. Spoken English first if you still cannot form a sentence.",
-    dateModified: "2026-10-08",
+      "Hesitation in speaking English (freezing) is a habit, not a vocabulary hole. Interactive Speaking (most learners stay 3–6 months), ₹1,599/month, about 6 learners: games, debates, 1-minute prompts so you talk every hour. Spoken English first if you still cannot form a sentence.",
+    dateModified: "2026-12-19",
     faqs: [
       {
         q: "I know English but freeze when I speak. Which class should I take?",
-        a: "Interactive Speaking. You already have the words; the checking step between thinking and speaking is the freeze. The class is games, debates, role-plays and 1-minute prompts in a batch of around 6, 3 months, ₹1,599/month inclusive of taxes. Ananya’s standup story is this problem. If you cannot yet form a sentence, start with Spoken English instead.",
+        a: "Interactive Speaking. You already have the words; the checking step between thinking and speaking is the freeze. The class is games, debates, role-plays and 1-minute prompts in a batch of around 6, ₹1,599/month inclusive of taxes; most learners stay 3–6 months. Ananya’s standup story is this problem. If you cannot yet form a sentence, start with Spoken English instead.",
       },
       {
         q: "Is an interactive English class just games, or will I actually speak?",
@@ -1644,6 +1646,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
       {
         q: "Should a complete beginner take Interactive Speaking?",
         a: "No. Interactive assumes there is language to retrieve. If you still need sentences and words, that is Communication Fundamentals, ₹1,499/month. Interactive is the next room after the words exist.",
+      },
+      {
+        q: "How do I remove hesitation in speaking English?",
+        a: "Hesitation is usually the habit of checking every sentence before you say it. It fades when you speak in short, unprepared turns often, in a group where mistakes are expected, and keep a few stall phrases ready (“let me think for a second”) instead of going silent. Interactive Speaking is built on exactly that: 2 live classes a week, 90 minutes each, about 6 learners, ₹1,599/month inclusive of taxes.",
       },
       {
         q: "How do I stop freezing when I speak English?",

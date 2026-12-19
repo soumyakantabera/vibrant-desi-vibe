@@ -78,7 +78,7 @@ export const MARKET_COMPARE: readonly MarketRow[] = [
     fee: "₹13,000–₹65,000 / course",
     extra: "Kids 4–13. Public speaking.",
     batch: "1:1 kids online",
-    session: "Free demo class for the child",
+    session: "Trial class for the child",
     tone: "play",
   },
   {
