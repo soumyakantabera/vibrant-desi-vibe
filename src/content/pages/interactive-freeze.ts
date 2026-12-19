@@ -4,14 +4,14 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** Freeze is usually a habit, not a vocabulary hole. If you know the words and still go silent, you need a room where you talk every hour (games, debates, 1-minute prompts), not another grammar PDF. [Interactive Speaking](/course-interactive-speaking) is 3 months, ₹1,599/mo, inclusive of taxes, about 6 learners, up to 2 live classes a week.",
+    text: "**Short answer.** Hesitation in speaking English, the freeze, is usually a habit, not a vocabulary hole. If you know the words and still go silent, you need a room where you talk every hour (games, debates, 1-minute prompts), not another grammar PDF. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 2 live classes a week; most learners stay 3–6 months.",
   },
   {
     t: "p",
     text: "Ananya could not speak the dashboard in Monday standups. She does now. That is the job this class is built for. See [her story](/success-stories).",
   },
 
-  { t: "h2", text: "What freeze actually is" },
+  { t: "h2", text: "What hesitation (freeze) actually is" },
   {
     t: "p",
     text: "You think of a sentence. Then you inspect it: tense, article, “is this too simple?” The inspection is the freeze. Fluent speakers stall out loud with a phrase (“the thing is…”) instead of going silent. Interactive class trains the stall, on purpose, in a batch small enough that being wrong costs nothing.",

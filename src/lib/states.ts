@@ -252,7 +252,7 @@ export const STATES: StateInfo[] = [
         ],
       },
       { city: "Gurugram", areas: ["Cyber City", "Sohna Road", "DLF Phase 3"] },
-      { city: "Noida", areas: ["Sector 62", "Sector 18"] },
+      { city: "Noida", areas: ["Sector 62", "Sector 18", "Greater Noida West"] },
       { city: "Ghaziabad", areas: ["Indirapuram", "Vaishali"] },
       { city: "Faridabad", areas: ["Sector 15"] },
     ],

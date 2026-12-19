@@ -40,7 +40,7 @@ export const CITIES: CityRecord[] = [
     geoRegion: "IN-MH",
     lat: "19.0760",
     lng: "72.8777",
-    neighborhoods: "Andheri, Bandra, Thane, Navi Mumbai, Powai, Dadar",
+    neighborhoods: "Andheri, Bandra, Borivali, Thane, Vashi (Navi Mumbai), Powai, Dadar",
     commute: "45–90 minutes on a local, each way, twice a week",
     industries: "finance, media, BPO, hospitality and startups",
     medium: "Hindi, Marathi or English-medium schooling",
@@ -199,7 +199,7 @@ export const CITIES: CityRecord[] = [
     lat: "18.5204",
     lng: "73.8567",
     neighborhoods:
-      "Hinjewadi, Kharadi, Wakad, Baner, Kothrud, Karve Nagar, Hadapsar, Pimpri-Chinchwad",
+      "Hinjewadi, Kharadi, Wakad, Baner, Kothrud, Karve Nagar, Hadapsar, Viman Nagar, Pimpri-Chinchwad",
     commute: "45–75 minutes through Hinjewadi or Kharadi traffic, each way",
     industries: "IT services, automotive and manufacturing, BFSI back offices and colleges",
     medium: "Marathi, Hindi or English-medium schooling",

@@ -52,7 +52,7 @@ export const body: ArticleBody = [
         "PlanetSpark",
         "₹13,000–₹65,000 per course",
         "Children 4–13. Public speaking and 1:1 kids English. Not an adult spoken room.",
-        "Free demo class for the child.",
+        "Trial class for the child.",
       ],
       [
         "British Council English Online",

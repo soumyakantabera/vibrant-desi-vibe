@@ -43,7 +43,7 @@ export function CompareDiff() {
         Us vs PlanetSpark, EngVarta, Cambly and the rest
       </h2>
       <p className="mt-2 text-ink/90 leading-relaxed">
-        PlanetSpark is live 1:1 for <strong>kids 4–13</strong> (₹13,000–₹65,000/course, a free demo
+        PlanetSpark is live 1:1 for <strong>kids 4–13</strong> (₹13,000–₹65,000/course, with a trial
         class). We are live small-batch for <strong>learners 16+</strong> from {FROM_FEE.monthly}.
         Full table:{" "}
         <Link to="/english-institute-comparison-india" className="article-link">

@@ -7,7 +7,7 @@ import { body } from "@/content/pages/interactive-freeze";
 
 const PATH = "/interactive-english-class-hesitation";
 const PUBLISHED = "2026-09-02";
-const UPDATED = "2026-10-08";
+const UPDATED = "2026-12-19";
 
 export const Route = createFileRoute("/interactive-english-class-hesitation")({
   component: Page,
@@ -48,11 +48,11 @@ function Page() {
       breadcrumb="Interactive English"
       h1={
         <>
-          You freeze. That is a habit.{" "}
+          Hesitation in speaking English is a habit.{" "}
           <span className="text-sunshine">Interactive English, live</span>
         </>
       }
-      standfirst="Games, debates, 1-minute prompts. You talk every class. 3 months, ₹1,599/mo, inclusive of taxes, about 6 learners."
+      standfirst="You know the words, then you freeze. Games, debates and 1-minute prompts: you talk every class. Most learners stay 3–6 months. ₹1,599/mo, inclusive of taxes, about 6 learners."
       heroImage={IMG.interactiveSpeaking}
       heroAlt="Small live interactive English class where every learner speaks"
       lastUpdated={UPDATED}
