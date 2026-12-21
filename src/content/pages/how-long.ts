@@ -1,4 +1,5 @@
 import type { ArticleBody } from "@/content/blog/blocks";
+import { COURSE_COLOR, LINEUP, fullCourseText } from "@/lib/fees";
 
 /**
  * /how-long-to-learn-spoken-english
@@ -9,35 +10,69 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** If you understand English but cannot yet speak in full sentences, most adults need **4–6 months** of live classes (3 a week) to talk for 2 minutes about their studies or work without stopping. Moving from around B1 to upper intermediate takes **8–12 months**. If your grammar is fine and you freeze under pressure, most learners notice a real difference in **3–6 months**. Anyone selling fluency in 30 days is selling a course, not a result.",
+    text: "**Short answer.** If you understand English but cannot yet speak in full sentences, start with Communication Fundamentals: a **3-month** course of live classes (3 a week). Moving from around B1 to upper intermediate is Intermediate English Communication, a **4-month** course. If your grammar is fine and you freeze under pressure, Interactive Speaking is a **3-month** course. Every monthly course is extendable if you need more time. Anyone selling fluency in 30 days is selling a course, not a result.",
   },
   {
     t: "p",
     text: "Those figures assume you actually speak in class. In a 25–40 student room you often wait a week for the mic. In a batch of around 6 you speak every hour. Time-to-fluency is speaking minutes, not calendar months. See the arithmetic in [Speaking minutes in a 60-minute class](/blog/speaking-minutes-in-a-60-minute-class).",
   },
 
+  {
+    t: "stats",
+    items: [
+      {
+        value: "3 months",
+        label: "Communication Fundamentals",
+        color: COURSE_COLOR["communication-fundamentals"],
+        note: `Full sentences · 3 × 60 min a week · ${fullCourseText(LINEUP["communication-fundamentals"])} in all`,
+      },
+      {
+        value: "3 months",
+        label: "Interactive Speaking",
+        color: COURSE_COLOR["interactive-speaking"],
+        note: `Less freezing · 2 × 90 min a week · ${fullCourseText(LINEUP["interactive-speaking"])} in all`,
+      },
+      {
+        value: "4 months",
+        label: "Intermediate English Communication",
+        color: COURSE_COLOR["intermediate-english"],
+        note: `B1 towards upper intermediate · 2 × 90 min a week · ${fullCourseText(LINEUP["intermediate-english"])} in all`,
+      },
+      {
+        value: "4 weeks",
+        label: "GDPI & Interview Preparation",
+        color: COURSE_COLOR["gdpi-preparation"],
+        note: `Before an interview · 13 classes · ${fullCourseText(LINEUP["gdpi-preparation"])} once`,
+      },
+    ],
+    say: "Three or four months, not 30 days. Need longer? Extend a month at a time.",
+    source:
+      "Learn With Smile programmes, December 2026. Monthly courses are extendable. Fees inclusive of taxes.",
+  },
+
   { t: "h2", text: "The three clocks, in numbers" },
   {
     t: "table",
-    caption: "Typical ranges for an Indian adult attending live classes. Individual results vary.",
-    head: ["Goal", "Starting point", "Typical time", "What “done” looks like"],
+    caption:
+      "Course lengths for the December 2026 programmes. Monthly courses are extendable. Individual results vary.",
+    head: ["Goal", "Starting point", "Course length", "What “done” looks like"],
     rows: [
       [
         "Speaking in full sentences (Communication Fundamentals)",
         "Understand English, cannot form a full spoken sentence",
-        "4–6 months",
+        "3 months, extendable",
         "Introduce yourself, explain your work or studies, 2 minutes on a topic",
       ],
       [
         "Correct, complete English (Intermediate English Communication)",
         "Around B1: you talk, with errors and fillers",
-        "8–12 months",
+        "4 months, extendable",
         "Connected speech, fewer errors, 2–3 minute presentation with Q&A",
       ],
       [
         "Workplace speaking (Interactive Speaking)",
         "Can chat, freeze in meetings",
-        "3–6 months",
+        "3 months, extendable",
         "Updates, client calls, emails, a 5-minute presentation",
       ],
       [
@@ -56,15 +91,15 @@ export const body: ArticleBody = [
   { t: "h2", text: "Why “30 days fluent” is a marketing unit, not a learning unit" },
   {
     t: "p",
-    text: "Rebuilding the basics needs sounds, 1,000+ words, tense patterns, and the habit of opening their mouth. That is not a 30-day stack. What *can* move in 30 days is hesitation: if you already have the language and you are just afraid to use it. That is a different problem, and it is the one [Interactive Speaking](/course-interactive-speaking) is for (₹1,599/month; most learners stay 3–6 months).",
+    text: "Rebuilding the basics needs sounds, 1,000+ words, tense patterns, and the habit of opening their mouth. That is not a 30-day stack. What *can* move in 30 days is hesitation: if you already have the language and you are just afraid to use it. That is a different problem, and it is the one [Interactive Speaking](/course-interactive-speaking) is for (₹1,599/month; a 3-month course).",
   },
   {
     t: "ul",
     items: [
       "**30 days:** confidence and a few set phrases, if you already understand English.",
-      "**3–6 months:** speaking under pressure at work, if you can already hold a five-minute chat.",
-      "**4–6 months:** full sentences about your work or studies, if you understand English but do not yet speak it, with live correction 3 times a week.",
-      "**8–12 months:** from around B1 to upper intermediate: fewer errors, longer answers.",
+      "**3 months (Interactive Speaking):** speaking under pressure at work, if you can already hold a five-minute chat.",
+      "**3 months (Communication Fundamentals):** full sentences about your work or studies, if you understand English but do not yet speak it, with live correction 3 times a week. Extend if you need more time.",
+      "**4 months (Intermediate English Communication):** from around B1 towards upper intermediate: fewer errors, longer answers.",
     ],
   },
 
@@ -89,15 +124,29 @@ export const body: ArticleBody = [
     text: "Online 1:1 (EngVarta from about ₹108/session, Cambly ₹5,999–₹10,999 a month for 15–30 minutes a day) can move hesitation faster *if you already have language*. They do not give a course plan. You practise what you can already say. That is why people who cannot yet build sentences stall on them.",
   },
 
-  { t: "h2", text: "A 6-month map if you are rebuilding the basics" },
+  { t: "h2", text: "A 3-month map if you are rebuilding the basics" },
   {
-    t: "ol",
+    t: "timeline",
+    say: "One module a month. Month 3 is everyday conversation: family, shops, the phone.",
     items: [
-      "**Months 1–2:** the brush-up: present and past, everyday and work words, a 30-second self-intro. Goal: finish a sentence.",
-      "**Months 3–4:** questions, role-plays from real days, 1,200 words, 90-second topic. Goal: hold a phone call.",
-      "**Months 5–6:** group discussion, 2-minute talk, error log of *your* five habits. Goal: speak without translating in your head, then move to Intermediate English Communication.",
+      {
+        when: "Month 1",
+        title: "Build the Base",
+        text: "To be (am, is, are), sentence building, nouns and articles, pronouns and possessives, formal and informal greetings. Goal: finish a sentence.",
+      },
+      {
+        when: "Month 2",
+        title: "Daily Life English",
+        text: "Present simple; go, have and do; always, usually, never; in, on and at; common phrasal verbs; simple meeting phrases. Goal: describe your day and your work.",
+      },
+      {
+        when: "Month 3",
+        title: "Real Conversations",
+        text: "Family and home, shopping, directions, requests with can and could, phone etiquette, “tell me about yourself”. Goal: an everyday conversation, then Intermediate English Communication. Extend a month if you need more time.",
+      },
     ],
   },
+
   {
     t: "cta",
     course: "/course-consultation",

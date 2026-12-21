@@ -64,7 +64,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       },
     ],
     headline:
-      "Takes learners at around B1 to accurate, professional English: most need 8–12 months to reach upper intermediate.",
+      "Takes learners at around B1 to accurate, professional English: a 4-month course, extendable if you need more time.",
     sharedLine: {
       "gdpi-preparation":
         "Works on the English inside your answers, so they come out accurate and complete, not just fast.",

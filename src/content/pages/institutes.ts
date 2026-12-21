@@ -85,9 +85,13 @@ export const body: ArticleBody = [
     caption: admissionCaption(),
     head: ["Course", "Duration", "Fee"],
     rows: [
-      ["Communication Fundamentals", "3 × 60 min a week; most stay 4–6 months", "₹1,499/month"],
-      ["Intermediate English Communication", "2 × 90 min a week; 8–12 months", "₹1,999/month"],
-      ["Interactive Speaking", "2 × 90 min a week; 3–6 months", "₹1,599/month"],
+      ["Communication Fundamentals", "3 × 60 min a week; 3 months, extendable", "₹1,499/month"],
+      [
+        "Intermediate English Communication",
+        "2 × 90 min a week; 4 months, extendable",
+        "₹1,999/month",
+      ],
+      ["Interactive Speaking", "2 × 90 min a week; 3 months, extendable", "₹1,599/month"],
       ["GDPI & Interview Preparation", "13 classes in 4 weeks", "₹4,999 (one fee)"],
     ],
   },
@@ -114,15 +118,45 @@ export const body: ArticleBody = [
 
   { t: "h2", text: "Speaking minutes: the number almost no brochure prints" },
   {
-    t: "table",
-    head: ["Room", "Learners", "60-min class, your mic"],
+    t: "bars",
+    title: "Your mic in one 60-minute class",
+    unit: "minutes",
     rows: [
-      ["Typical offline franchise / city classroom", "25–40", "1–2 minutes"],
-      ["British Council-style group", "8–12", "4–6 minutes"],
-      ["Learn With Smile English batch", "About 6 learners", "About 8–10 minutes"],
-      ["EngVarta / Cambly 1:1", "1", "15–50 minutes, no course map"],
+      {
+        label: "Typical offline franchise / city classroom",
+        low: 1,
+        value: 2,
+        display: "1–2 minutes",
+        note: "25–40 learners",
+      },
+      {
+        label: "British Council-style group",
+        low: 4,
+        value: 6,
+        display: "4–6 minutes",
+        note: "8–12 learners",
+      },
+      {
+        label: "Learn With Smile English batch",
+        low: 8,
+        value: 10,
+        display: "About 8–10 minutes",
+        ours: true,
+        note: "About 6 learners",
+      },
+      {
+        label: "EngVarta / Cambly 1:1",
+        low: 15,
+        value: 50,
+        display: "15–50 minutes",
+        note: "1 learner, no course map",
+      },
     ],
+    say: "Ask every institute one question: how many minutes will I speak?",
+    source:
+      "Learn With Smile estimate from a 40–45 minute speaking pool per class. [The arithmetic](/blog/speaking-minutes-in-a-60-minute-class).",
   },
+
   {
     t: "p",
     text: "If your problem is freezing and you already have words, 1:1 apps win on minutes. If your problem is not knowing what to study next, a syllabus plus 8–10 minutes of correction wins. Full arithmetic: [speaking minutes](/blog/speaking-minutes-in-a-60-minute-class).",

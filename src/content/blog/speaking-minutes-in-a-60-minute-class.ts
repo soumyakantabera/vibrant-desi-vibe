@@ -27,6 +27,33 @@ export const body: ArticleBody = [
     ],
   },
   {
+    t: "bars",
+    title: "Your speaking time in one 60-minute class",
+    unit: "minutes",
+    rows: [
+      {
+        label: "1:1 tutor app (Cambly, EngVarta)",
+        low: 50,
+        value: 55,
+        display: "50–55 min",
+        note: "No classmates, no course plan",
+      },
+      {
+        label: "Learn With Smile batch, about 6 learners",
+        low: 8,
+        value: 10,
+        display: "8–10 min",
+        ours: true,
+      },
+      { label: "Group class, 8–12 learners", low: 4, value: 6, display: "4–6 min" },
+      { label: "City classroom, 25–40 learners", low: 1, value: 2, display: "1–2 min" },
+    ],
+    say: "Count the faces in the room. Fewer faces, more minutes on the mic for you.",
+    source:
+      "Learn With Smile estimate: a 40–45 minute speaking pool in a 60-minute class, divided by the learners who get a turn.",
+  },
+
+  {
     t: "p",
     text: "Over **4 months at about 3 live hours a week** (3 classes of 60 minutes, or 2 of 90) that is roughly **50 hours of class**. Your spoken minutes:",
   },
@@ -37,6 +64,24 @@ export const body: ArticleBody = [
       "30-student room → about **1–1.5 hours of you speaking** in 4 months.",
       "1:1 every day at 25 min → you can hit 5 hours in **two weeks**. Different product: no classmates, no course plan.",
     ],
+  },
+  {
+    t: "bars",
+    title: "Hours you speak in 4 months of class (about 50 class hours)",
+    unit: "hours",
+    rows: [
+      {
+        label: "Batch of about 6 learners",
+        low: 7,
+        value: 8,
+        display: "about 7–8 hours",
+        ours: true,
+      },
+      { label: "30-student room", low: 1, value: 1.5, display: "about 1–1.5 hours" },
+    ],
+    max: 8,
+    say: "Same 50 hours of class. Several times more of it is you speaking.",
+    source: "The per-class estimates above, over about 3 live hours a week for 4 months.",
   },
 
   { t: "h2", text: "What the institutes are actually selling" },

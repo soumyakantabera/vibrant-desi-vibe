@@ -39,7 +39,7 @@ export const body: ArticleBody = [
     t: "ul",
     items: [
       "Full sentences still shaky → [Communication Fundamentals](/course-communication-fundamentals), 3 classes a week, ₹1,499/mo.",
-      "You freeze on calls you could write → [Interactive Speaking](/course-interactive-speaking), most stay 3–6 months.",
+      "You freeze on calls you could write → [Interactive Speaking](/course-interactive-speaking), 3-month course, extendable.",
       "Meetings, clients, emails, updates → [Interactive Speaking](/course-interactive-speaking), ₹1,599/mo (emails: [Intermediate](/course-intermediate-english)). Then [client calls](/english-for-client-calls-india) and [presentations](/english-for-presentations-india).",
       "Need a teacher who can explain in Hindi or Bengali → [Communication Fundamentals](/course-communication-fundamentals) has that support.",
     ],

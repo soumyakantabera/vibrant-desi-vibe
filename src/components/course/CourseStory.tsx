@@ -205,11 +205,13 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
   return (
     <div className="mx-auto mb-8 grid max-w-5xl gap-4 md:grid-cols-[auto_1fr]">
       <div className="dark-tile rounded-3xl bg-brand-deep px-6 py-5 text-white">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#FFD479]">Typical stay</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-[#FFD479]">Course length</p>
         <p className="mt-1 whitespace-nowrap font-display text-4xl font-extrabold leading-none text-white">
           {c.stayShort}
         </p>
-        <p className="mt-1.5 text-sm font-semibold text-white/85">a typical stay, not a promise</p>
+        <p className="mt-1.5 text-sm font-semibold text-white/85">
+          extendable if you need more time
+        </p>
       </div>
       <div className="flex flex-col justify-center gap-3 rounded-3xl bg-paper p-5">
         <p className="text-[15px] leading-snug text-ink/90" data-course-timeline="">

@@ -543,7 +543,7 @@ export function CoursePage({
               title={<>By the end, you'll be able to…</>}
               subtitle={
                 facts
-                  ? `What most learners can do after ${facts.stayShort}. A typical stay, not a promise.`
+                  ? `What you can do by the end of the ${facts.stayShort}. Extend month by month if you need more time.`
                   : undefined
               }
             />

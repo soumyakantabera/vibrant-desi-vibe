@@ -84,7 +84,7 @@ export function CourseFitCheck({
                   data-label="Fee · format"
                   className={`px-4 py-3 text-ink/90 max-sm:block max-sm:py-1 ${STACK_LABEL}`}
                 >
-                  <strong>{r.monthly}</strong> · {r.format}. Most stay {r.stay}.
+                  <strong>{r.monthly}</strong> · {r.format}. Course length: {r.stay}.
                 </td>
               </tr>
             ))}

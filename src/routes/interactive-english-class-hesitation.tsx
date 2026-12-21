@@ -44,7 +44,7 @@ function Page() {
   const page = PAGES[PATH];
   return (
     <GuidePage
-      eyebrow="Interactive Speaking · 3–6 months"
+      eyebrow="Interactive Speaking · 3 months"
       breadcrumb="Interactive English"
       h1={
         <>
@@ -52,7 +52,7 @@ function Page() {
           <span className="text-sunshine">Interactive English, live</span>
         </>
       }
-      standfirst="You know the words, then you freeze. Games, debates and 1-minute prompts: you talk every class. Most learners stay 3–6 months. ₹1,599/mo, inclusive of taxes, about 6 learners."
+      standfirst="You know the words, then you freeze. Games, debates and 1-minute prompts: you talk every class. A 3-month course, extendable. ₹1,599/mo, inclusive of taxes, about 6 learners."
       heroImage={IMG.interactiveSpeaking}
       heroAlt="Small live interactive English class where every learner speaks"
       lastUpdated={UPDATED}

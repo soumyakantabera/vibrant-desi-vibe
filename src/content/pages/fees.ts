@@ -1,5 +1,13 @@
 import type { ArticleBody } from "@/content/blog/blocks";
-import { admissionCaption, admissionVersus } from "@/lib/fees";
+import {
+  COURSE_COLOR,
+  LINEUP,
+  LINEUP_ORDER,
+  admissionCaption,
+  admissionVersus,
+  fullCourseInr,
+  fullCourseText,
+} from "@/lib/fees";
 
 /**
  * Body copy for /english-class-fees-india.
@@ -173,7 +181,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "And no fee changes the timeline. If you understand English but cannot yet speak in full sentences, full sentences about your work take about 4–6 months of consistent live classes; around B1 to upper intermediate takes 8–12 months. Paying three times more does not compress that. Anyone promising fluency in 30 days is selling you something, at any price.",
+    text: "And no fee changes the timeline. If you understand English but cannot yet speak in full sentences, Communication Fundamentals is a 3-month course of consistent live classes; around B1 towards upper intermediate is a 4-month course. Paying three times more does not compress that. Anyone promising fluency in 30 days is selling you something, at any price.",
   },
 
   { t: "h2", text: "Where free actually wins" },
@@ -194,19 +202,19 @@ export const body: ArticleBody = [
     rows: [
       [
         "Communication Fundamentals",
-        "3 × 60 min a week; most stay 4–6 months",
+        "3 × 60 min a week; 3 months, extendable",
         "Live batch, about 6 learners",
         "₹1,499/month",
       ],
       [
         "Intermediate English Communication",
-        "2 × 90 min a week; 8–12 months",
+        "2 × 90 min a week; 4 months, extendable",
         "Live batch, about 6 learners",
         "₹1,999/month",
       ],
       [
         "Interactive Speaking",
-        "2 × 90 min a week; 3–6 months",
+        "2 × 90 min a week; 3 months, extendable",
         "Live batch, about 6 learners",
         "₹1,599/month",
       ],
@@ -218,6 +226,28 @@ export const body: ArticleBody = [
       ],
     ],
   },
+  {
+    t: "bars",
+    title: "What each course costs in full",
+    unit: "₹, inclusive of taxes",
+    rows: LINEUP_ORDER.map((slug) => {
+      const c = LINEUP[slug];
+      return {
+        label: c.name,
+        value: fullCourseInr(c),
+        display: fullCourseText(c),
+        color: COURSE_COLOR[slug],
+        note: c.months
+          ? `${c.months} × ${c.monthly}, paid one month at a time`
+          : `Once, ${c.formatShort}`,
+      };
+    }),
+    caption:
+      "Monthly courses are paid one month at a time and can be extended if you need more time.",
+    say: "Compare the whole course, not just the monthly number.",
+    source: "Learn With Smile fee list and programme lengths, December 2026.",
+  },
+
   {
     t: "p",
     text: "If an exam form asks for IELTS, sit that paper with IDP, the IELTS provider in India: we do not sell IELTS as a course. The free [Band 7 four-paragraph writing template](/blog/band-7-writing-4-paragraph-template) is still useful as structure. If you cannot yet hold a conversation, start with Spoken English.",

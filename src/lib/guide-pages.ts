@@ -237,11 +237,11 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Beginners", path: "/spoken-english-for-beginners-india" },
     ],
     summary:
-      "Spoken English for learners who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. Most learners stay 4–6 months. Hindi and Bengali support inside the course.",
+      "Spoken English for learners who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. A 3-month course, extendable. Hindi and Bengali support inside the course.",
     faqs: [
       {
         q: "Can a complete beginner learn spoken English online in India?",
-        a: 'Not with us. Communication Fundamentals is for learners who understand English but cannot speak it yet; if you cannot read simple English, the level check says "not yet" before you pay. For that stage a small room where you speak every hour helps. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; most learners stay 4–6 months. 30-day fluency is marketing.',
+        a: 'Not with us. Communication Fundamentals is for learners who understand English but cannot speak it yet; if you cannot read simple English, the level check says "not yet" before you pay. For that stage a small room where you speak every hour helps. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; it is a 3-month course, extendable. 30-day fluency is marketing.',
       },
       {
         q: "I studied in a Hindi or Bengali school. Can I still join?",
@@ -293,7 +293,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What is the fee for the intermediate course at Learn With Smile?",
-        a: "Intermediate English Communication is ₹1,999 per month, inclusive of taxes, usually for 8–12 months: 2 live classes a week of 90 minutes, about 6 learners. Each class is 30 minutes of grammar and 1 hour of communication. The course is extendable.",
+        a: "Intermediate English Communication is ₹1,999 per month, inclusive of taxes, for a 4-month course: 2 live classes a week of 90 minutes, about 6 learners. Each class is 30 minutes of grammar and 1 hour of communication. The course is extendable.",
       },
       {
         q: "Is an intermediate course the same as an advanced spoken English course?",
@@ -305,7 +305,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/how-to-speak-english-fluently",
     title: "How to Speak English Fluently in India",
     description:
-      "Fluency is minutes you spoke, not 30-day ads. Full sentences in 4–6 months of live classes, around 6 learners, from ₹1,499/mo. Drills you can start today.",
+      "Fluency is minutes you spoke, not 30-day ads. Full sentences in a 3-month live course, around 6 learners, from ₹1,499/mo. Drills you can start today.",
     shortTitle: "Speak fluently",
     keywords: [
       "how to speak english fluently",
@@ -339,7 +339,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "Can I learn to speak English fluently in 30 days?",
-        a: "No. In 30 days of regular speaking practice a hesitant learner who already knows the words can freeze less and use fewer fillers. Rebuilding the basics needs sounds, sentence patterns and around 1,000 everyday words, which usually takes 4–6 months of live classes. Treat “fluent in 30 days” as an advert, not a plan.",
+        a: "No. In 30 days of regular speaking practice a hesitant learner who already knows the words can freeze less and use fewer fillers. Rebuilding the basics needs sounds, sentence patterns and around 1,000 everyday words, which is why Communication Fundamentals is a 3-month course of live classes. Treat “fluent in 30 days” as an advert, not a plan.",
       },
       {
         q: "How can I speak English fluently and confidently?",

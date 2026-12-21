@@ -7,6 +7,7 @@
 import type { CourseData } from "@/components/CoursePage";
 import { EDUCATORS, educatorForCourse, educatorHref, educatorLdId } from "@/lib/educators";
 import { withJoinFaq } from "@/lib/join-faq";
+import { LINEUP, fullCourseInr, type CourseSlug } from "@/lib/fees";
 import {
   CONTACT,
   CONTENT_REVISED,
@@ -58,7 +59,13 @@ export function courseSeo(d: CourseData) {
   const url = abs(path);
   const extra = COURSE_SEO[d.slug];
   const price = parsePrice(d.price);
-  const workload = workloadISO(d.duration);
+  const facts =
+    (d.feeSlug ?? d.slug) in LINEUP ? LINEUP[(d.feeSlug ?? d.slug) as CourseSlug] : null;
+  // Course length from the programme deck (December 2026): P3M / P4M, or the
+  // duration string for anything else (GDPI: 4 weeks → P4W).
+  const workload = facts?.months
+    ? `P${facts.months}M`
+    : workloadISO(facts?.stayShort ?? d.duration);
   const faqs = courseFaqs(d);
   const ogImage = extra?.ogImage ?? "/og/default.jpg";
   const teacher = educatorForCourse(d.slug) ?? EDUCATORS.sunanda;
@@ -72,6 +79,7 @@ export function courseSeo(d: CourseData) {
     inLanguage: "en-IN",
     location: { "@type": "VirtualLocation", url },
     maximumAttendeeCapacity: 6,
+    ...(workload ? { courseWorkload: workload } : {}),
     instructor: {
       "@type": "Person",
       // The named teacher of this course (src/lib/educators.ts), linked to the

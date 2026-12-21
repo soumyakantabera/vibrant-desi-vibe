@@ -34,7 +34,7 @@ export type CourseFacts = {
   format: string;
   /** Classes a week: 2 or 3. GDPI runs 13 classes in 4 weeks. */
   perWeek: 2 | 3 | null;
-  /** How long most learners stay. A typical stay, not a promise. */
+  /** Course length, as the December 2026 programme deck states it. Extendable. */
   stay: string;
   /** Honest timeline sentence for the course page and FAQs. */
   timeline: string;
@@ -42,8 +42,12 @@ export type CourseFacts = {
   entry: string;
   /** Lowest CEFR band the course takes, for the level bar on its page. */
   minLevel: "B1" | null;
-  /** Typical stay in a few words, for blocks ("4–6 months"). */
+  /** Course length in a few words, for blocks ("3 months"). */
   stayShort: string;
+  /** Course length in months (programme deck, December 2026). null for GDPI (4 weeks). */
+  months: number | null;
+  /** Minutes in one live class (GDPI mixes 60-minute 1:1 and 90-minute group classes). */
+  classMinutes: number | null;
   /** Format in a few words, for blocks ("3 × 60 min a week"). */
   formatShort: string;
   /** One short line under the course title (the page's preview line). */
@@ -64,13 +68,15 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     monthly: "₹1,499/month",
     format: "3 live classes a week, 60 minutes each",
     perWeek: 3,
-    stay: "4–6 months, then Intermediate English Communication",
+    stay: "3 months, extendable if you need more time",
     timeline:
-      "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping; starting from the basics takes longer.",
+      "The course runs 3 months: 3 live classes a week of 60 minutes. If you need more time, you extend it month by month.",
     entry:
       "any level, from a little English: the course starts with a complete brush-up of the basics",
     minLevel: null,
-    stayShort: "4–6 months",
+    stayShort: "3 months",
+    months: 3,
+    classMinutes: 60,
     formatShort: "3 × 60 min a week",
     heroLine: "Brush up the basics. Then speak in every class.",
     forWhom:
@@ -87,12 +93,14 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     monthly: "₹1,999/month",
     format: "2 live classes a week, 90 minutes each: 30 minutes of grammar, then an hour of use",
     perWeek: 2,
-    stay: "8–12 months to reach upper intermediate",
+    stay: "4 months, extendable if you need more time",
     timeline:
-      "Most learners need 8–12 months to move from B1 to upper intermediate. The course is continuous, so you stay as long as you need.",
+      "The course runs 4 months: 2 live classes a week of 90 minutes. If you need more time, you extend it month by month.",
     entry: "around B1: you talk about familiar topics, with errors",
     minLevel: "B1",
-    stayShort: "8–12 months",
+    stayShort: "4 months",
+    months: 4,
+    classMinutes: 90,
     formatShort: "2 × 90 min a week",
     heroLine: "English that sounds finished at work.",
     forWhom:
@@ -108,11 +116,14 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     monthly: "₹1,599/month",
     format: "2 live classes a week, 90 minutes each, no grammar lesson",
     perWeek: 2,
-    stay: "3–6 months",
-    timeline: "Most learners notice a real difference in 3–6 months of regular attendance.",
+    stay: "3 months, extendable if you need more time",
+    timeline:
+      "The course runs 3 months: 2 live classes a week of 90 minutes, one theme a month. If you need more time, you extend it month by month.",
     entry: "around B1+ to B2: your grammar is mostly fine, but you freeze in real time",
     minLevel: "B1",
-    stayShort: "3–6 months",
+    stayShort: "3 months",
+    months: 3,
+    classMinutes: 90,
     formatShort: "2 × 90 min a week",
     heroLine: "Your English is fine. Make it work under pressure.",
     forWhom:
@@ -135,6 +146,8 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     entry: "around B1+, with an interview or admission date",
     minLevel: "B1",
     stayShort: "4 weeks",
+    months: null,
+    classMinutes: null,
     formatShort: "13 classes in 4 weeks",
     heroLine: "Walk into the panel having already done it.",
     forWhom:
@@ -235,3 +248,23 @@ export function feeHeadline(inr: string): { big: string; suffix?: string } {
   if (!match) return { big: inr };
   return { big: match[1], suffix: match[2] ? ` ${match[2]}` : undefined };
 }
+
+/**
+ * Full-course fee: monthly fee × course months, or the one GDPI fee. Inclusive
+ * of taxes. The programme deck (December 2026) prints the same totals.
+ */
+export function fullCourseInr(c: CourseFacts): number {
+  return c.months ? c.inr * c.months : c.inr;
+}
+
+export function fullCourseText(c: CourseFacts): string {
+  return `₹${fullCourseInr(c).toLocaleString("en-IN")}`;
+}
+
+/** Each course's chart colour, as in the programme deck (GDPI blue: navy fails as a chart hue). */
+export const COURSE_COLOR = {
+  "communication-fundamentals": "green",
+  "intermediate-english": "violet",
+  "interactive-speaking": "saffron",
+  "gdpi-preparation": "blue",
+} as const satisfies Record<CourseSlug, "green" | "blue" | "saffron" | "violet">;

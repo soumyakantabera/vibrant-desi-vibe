@@ -4,7 +4,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** Hesitation in speaking English, the freeze, is usually a habit, not a vocabulary hole. If you know the words and still go silent, you need a room where you talk every hour (games, debates, 1-minute prompts), not another grammar PDF. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 2 live classes a week; most learners stay 3–6 months.",
+    text: "**Short answer.** Hesitation in speaking English, the freeze, is usually a habit, not a vocabulary hole. If you know the words and still go silent, you need a room where you talk every hour (games, debates, 1-minute prompts), not another grammar PDF. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 2 live classes a week; a 3-month course, extendable.",
   },
   {
     t: "p",
@@ -21,21 +21,44 @@ export const body: ArticleBody = [
     text: "If you **cannot** form the sentence yet, start with [Spoken English](/course-communication-fundamentals) first. Interactive assumes there is language to retrieve. The picker is [which class you need](/spoken-business-or-interactive-english).",
   },
 
-  { t: "h2", text: "What an hour looks like" },
+  { t: "h2", text: "The 3-month path" },
+  {
+    t: "timeline",
+    say: "One theme a month, ending with your own presentation.",
+    items: [
+      {
+        when: "Month 1",
+        title: "Confident Conversations",
+        text: "Icebreakers and small talk, active listening, pronunciation and rhythm, overcoming hesitation, a daily speaking routine, formal introductions at work.",
+      },
+      {
+        when: "Month 2",
+        title: "Expanding Expression",
+        text: "Opinions and polite debate, group discussions, storytelling, idioms and role-plays, handling interruptions, team meetings and status updates.",
+      },
+      {
+        when: "Month 3",
+        title: "Spontaneous Speaking",
+        text: "Impromptu speaking, public speaking basics, thinking on your feet, networking simulations, and a final presentation.",
+      },
+    ],
+  },
+
+  { t: "h2", text: "What a 90-minute class looks like" },
   {
     t: "table",
-    caption: "A typical 60-minute Interactive class. You are on the mic every block.",
+    caption: "A typical 90-minute Interactive class. You are on the mic every block.",
     head: ["Block", "Minutes", "What you do"],
     rows: [
-      ["Warm-up", "8–10", "Word games, associations: mouth moving before the topic lands"],
-      ["Prompt", "10–12", "One-minute talks. Same clock every week so the freeze has less room"],
+      ["Warm-up", "10–12", "Word games, associations: mouth moving before the topic lands"],
+      ["Prompt", "15–18", "One-minute talks. Same clock every week so the freeze has less room"],
       [
         "Story or role-play",
-        "15–18",
+        "25–28",
         "A scene from work or daily life. Teacher catches the repeating error",
       ],
-      ["Debate / discussion", "12–15", "Agree, disagree, ask back. This is the standup muscle"],
-      ["Close", "5", "One sentence you will reuse tomorrow"],
+      ["Debate / discussion", "20–22", "Agree, disagree, ask back. This is the standup muscle"],
+      ["Close", "8–10", "One sentence you will reuse tomorrow"],
     ],
   },
 

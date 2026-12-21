@@ -8,9 +8,17 @@ import type { ArticleBody as ArticleBodyBlocks, Block } from "@/content/blog/blo
 import { headingId } from "@/content/blog/blocks";
 import { WaButton } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
-import { CHAT_CTA, CHAT_MSG, DEMO_CTA, DEMO_MSG, TEACHER_PROMISE } from "@/lib/whatsapp";
+import {
+  CHAT_CTA,
+  CHAT_MSG,
+  DEMO_CTA,
+  DEMO_MSG,
+  TEACHER_PROMISE,
+  VOICE_NOTE_LINE,
+} from "@/lib/whatsapp";
 import { CONSULTATION } from "@/lib/consultation";
 import { tone } from "@/lib/tones";
+import { BarsFigure, StatTiles, TimelineFigure } from "@/components/viz/DataBlocks";
 
 /**
  * Renders an article body (see src/content/blog/blocks.ts).
@@ -82,29 +90,49 @@ function bold(text: string, nextKey: () => number): ReactNode[] {
 }
 
 /**
- * The mid-article strip (after the second section). Until 29 Nov 2026 it held
- * two WhatsApp buttons about 450 words in, long before the reader had seen a
- * fee, and most chats from mass-search articles started there. It now gives
- * the fee and what the course asks, and points to the fees page and the level
- * test; the WhatsApp buttons come after the course-fit check.
+ * The mid-article strip (after the second section). History: until 29 Nov 2026
+ * it held two WhatsApp buttons before any fee, and mass-search readers chatted
+ * without knowing the price. December 2026 (contact push on every guide and
+ * post): the fee line still comes first, then the two ways to reach a teacher:
+ * book the consultation (live level check, no payment) or ask on WhatsApp.
+ * Fees and the level test stay one tap away as text links.
  */
-export function FeeStrip() {
+export function FeeStrip({ waMessage }: { waMessage?: string }) {
   return (
     <aside className={`mt-8 ${CALLOUT}`} data-cta-location="mid_article">
       <p className="font-display font-extrabold leading-snug text-ink">
         Want a teacher to practise this with you?
       </p>
       <p className="mt-1 text-sm leading-relaxed text-ink/85">
-        {`Live online classes 2 or 3 times a week, about 6 per batch, the same teacher. From ${FROM_FEE.monthly}, inclusive of taxes.`}
+        {`Live online classes 2 or 3 times a week, about 6 per batch, the same teacher. From ${FROM_FEE.monthly}, inclusive of taxes. ${VOICE_NOTE_LINE}`}
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <Link to="/english-class-fees-india" className="btn btn-sun btn-chunky w-full">
-          See courses and fees <Icon name="arrow-right" size={16} />
+        <WaButton
+          message={waMessage ?? DEMO_MSG}
+          variant="sun"
+          className="btn-chunky w-full"
+          goal="free_consultation"
+        >
+          {DEMO_CTA}
+        </WaButton>
+        <WaButton
+          message={waMessage ?? CHAT_MSG}
+          variant="outline"
+          className="btn-chunky w-full"
+          goal="mid_article_chat"
+        >
+          {CHAT_CTA}
+        </WaButton>
+      </div>
+      <p className="mt-3 text-sm text-ink/80">
+        <Link to="/english-class-fees-india" className="article-link">
+          See courses and fees
         </Link>
-        <Link to="/english-speaking-level-test" className="btn btn-outline btn-chunky w-full">
+        {" · "}
+        <Link to="/english-speaking-level-test" className="article-link">
           Check your level in 1 minute
         </Link>
-      </div>
+      </p>
     </aside>
   );
 }
@@ -313,6 +341,15 @@ function BlockView({ block, section }: { block: Block; section: number }) {
       );
     }
 
+    case "bars":
+      return <BarsFigure block={block} t={t} />;
+
+    case "stats":
+      return <StatTiles block={block} t={t} />;
+
+    case "timeline":
+      return <TimelineFigure block={block} t={t} />;
+
     case "cta":
       // Rendered once at the end of the page by <ArticleEndBox> (December
       // 2026: every article ends with one box).
@@ -341,7 +378,7 @@ export function ArticleBody({ body, waMessage }: { body: ArticleBodyBlocks; waMe
     <div className="max-w-none">
       {body.map((block, i) => (
         <Fragment key={i}>
-          {waMessage && insertAt === i ? <FeeStrip /> : null}
+          {waMessage && insertAt === i ? <FeeStrip waMessage={waMessage} /> : null}
           <BlockView block={block} section={sections[i]} />
         </Fragment>
       ))}

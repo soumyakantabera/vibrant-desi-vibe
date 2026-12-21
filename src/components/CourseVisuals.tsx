@@ -480,7 +480,7 @@ export function CourseLadder({ highlight }: { highlight?: string }) {
                   <div className="col-span-2 md:col-span-1">
                     <div className="label-shape bg-brand-soft/60 px-3 py-1.5 text-xs font-display font-bold text-brand-deep">
                       {facts
-                        ? `${facts.perWeek} live classes a week · most stay ${facts.stay}`
+                        ? `${facts.perWeek} live classes a week · ${facts.stay}`
                         : r.course.duration}
                     </div>
                     <div className="mt-1 text-right text-sm font-display font-bold text-ink">

@@ -15,7 +15,7 @@ export const body: ArticleBody = [
         "You cannot finish a sentence / freeze in shops and calls",
         "Communication Fundamentals",
         "₹1,499/mo, 3 classes a week, about 6 learners",
-        "Full sentences in 4–6 months",
+        "3-month course, extendable",
       ],
       [
         "You can chat, but meetings and client calls go silent",
