@@ -1,4 +1,5 @@
 import type { ArticleBody } from "@/content/blog/blocks";
+import { LINEUP, fullCourseText } from "@/lib/fees";
 
 /**
  * /how-long-to-learn-spoken-english
@@ -16,10 +17,39 @@ export const body: ArticleBody = [
     text: "Those figures assume you actually speak in class. In a 25–40 student room you often wait a week for the mic. In a batch of around 6 you speak every hour. Time-to-fluency is speaking minutes, not calendar months. See the arithmetic in [Speaking minutes in a 60-minute class](/blog/speaking-minutes-in-a-60-minute-class).",
   },
 
+  {
+    t: "stats",
+    items: [
+      {
+        value: "3 months",
+        label: "Communication Fundamentals",
+        note: `Full sentences · 3 × 60 min a week · ${fullCourseText(LINEUP["communication-fundamentals"])} in all`,
+      },
+      {
+        value: "3 months",
+        label: "Interactive Speaking",
+        note: `Less freezing · 2 × 90 min a week · ${fullCourseText(LINEUP["interactive-speaking"])} in all`,
+      },
+      {
+        value: "4 months",
+        label: "Intermediate English Communication",
+        note: `B1 towards upper intermediate · 2 × 90 min a week · ${fullCourseText(LINEUP["intermediate-english"])} in all`,
+      },
+      {
+        value: "4 weeks",
+        label: "GDPI & Interview Preparation",
+        note: `Before an interview · 13 classes · ${fullCourseText(LINEUP["gdpi-preparation"])} once`,
+      },
+    ],
+    source:
+      "Learn With Smile programmes, December 2026. Monthly courses are extendable. Fees inclusive of taxes.",
+  },
+
   { t: "h2", text: "The three clocks, in numbers" },
   {
     t: "table",
-    caption: "Course lengths for the December 2026 programmes. Monthly courses are extendable. Individual results vary.",
+    caption:
+      "Course lengths for the December 2026 programmes. Monthly courses are extendable. Individual results vary.",
     head: ["Goal", "Starting point", "Course length", "What “done” looks like"],
     rows: [
       [
@@ -91,13 +121,26 @@ export const body: ArticleBody = [
 
   { t: "h2", text: "A 3-month map if you are rebuilding the basics" },
   {
-    t: "ol",
+    t: "timeline",
     items: [
-      "**Month 1, Build the Base:** to be (am, is, are), sentence building, nouns and articles, pronouns and possessives, formal and informal greetings. Goal: finish a sentence.",
-      "**Month 2, Daily Life English:** present simple, go, have and do, always, usually and never, in, on and at, common phrasal verbs, simple meeting phrases. Goal: describe your day and your work.",
-      "**Month 3, Real Conversations:** family and home, shopping, directions, requests with can and could, phone etiquette, and “tell me about yourself”. Goal: hold an everyday conversation, then move to Intermediate English Communication. Extend a month if you need more time.",
+      {
+        when: "Month 1",
+        title: "Build the Base",
+        text: "To be (am, is, are), sentence building, nouns and articles, pronouns and possessives, formal and informal greetings. Goal: finish a sentence.",
+      },
+      {
+        when: "Month 2",
+        title: "Daily Life English",
+        text: "Present simple; go, have and do; always, usually, never; in, on and at; common phrasal verbs; simple meeting phrases. Goal: describe your day and your work.",
+      },
+      {
+        when: "Month 3",
+        title: "Real Conversations",
+        text: "Family and home, shopping, directions, requests with can and could, phone etiquette, “tell me about yourself”. Goal: an everyday conversation, then Intermediate English Communication. Extend a month if you need more time.",
+      },
     ],
   },
+
   {
     t: "cta",
     course: "/course-consultation",

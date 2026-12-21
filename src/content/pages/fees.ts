@@ -1,5 +1,12 @@
 import type { ArticleBody } from "@/content/blog/blocks";
-import { admissionCaption, admissionVersus } from "@/lib/fees";
+import {
+  LINEUP,
+  LINEUP_ORDER,
+  admissionCaption,
+  admissionVersus,
+  fullCourseInr,
+  fullCourseText,
+} from "@/lib/fees";
 
 /**
  * Body copy for /english-class-fees-india.
@@ -218,6 +225,27 @@ export const body: ArticleBody = [
       ],
     ],
   },
+  {
+    t: "bars",
+    title: "What each course costs in full",
+    unit: "₹, inclusive of taxes",
+    rows: LINEUP_ORDER.map((slug) => {
+      const c = LINEUP[slug];
+      return {
+        label: c.name,
+        value: fullCourseInr(c),
+        display: fullCourseText(c),
+        ours: true,
+        note: c.months
+          ? `${c.months} × ${c.monthly}, paid one month at a time`
+          : `Once, ${c.formatShort}`,
+      };
+    }),
+    caption:
+      "Monthly courses are paid one month at a time and can be extended if you need more time.",
+    source: "Learn With Smile fee list and programme lengths, December 2026.",
+  },
+
   {
     t: "p",
     text: "If an exam form asks for IELTS, sit that paper with IDP, the IELTS provider in India: we do not sell IELTS as a course. The free [Band 7 four-paragraph writing template](/blog/band-7-writing-4-paragraph-template) is still useful as structure. If you cannot yet hold a conversation, start with Spoken English.",

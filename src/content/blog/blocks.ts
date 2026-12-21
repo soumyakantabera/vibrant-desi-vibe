@@ -33,7 +33,48 @@ export type Block =
    * The article's course, for the end box (src/lib/article-end.ts writes its
    * two sentences from the fees file). `course` is a site-relative path.
    */
-  | { t: "cta"; course: string };
+  | { t: "cta"; course: string }
+  | BarsBlock
+  | StatsBlock
+  | TimelineBlock;
+
+/**
+ * A bar chart (December 2026). Rows render as a list of "label: display" lines,
+ * so the .md twin keeps the numbers as text. `low` turns a bar into a range
+ * (8–10 minutes is drawn from 8 to 10). `ours` marks the Learn With Smile row.
+ * Only numbers the site already states and sources: no invented data.
+ */
+export type BarsBlock = {
+  t: "bars";
+  title?: string;
+  unit?: string;
+  rows: {
+    label: string;
+    value: number;
+    low?: number;
+    display: string;
+    ours?: boolean;
+    note?: string;
+  }[];
+  /** Scale maximum; defaults to the largest value. */
+  max?: number;
+  caption?: string;
+  /** Where the numbers come from and when they were checked. */
+  source?: string;
+};
+
+/** Two to four headline numbers. */
+export type StatsBlock = {
+  t: "stats";
+  items: { value: string; label: string; note?: string }[];
+  source?: string;
+};
+
+/** A month-by-month (or week-by-week) path. */
+export type TimelineBlock = {
+  t: "timeline";
+  items: { when: string; title: string; text: string }[];
+};
 
 export type ArticleBody = Block[];
 
@@ -79,6 +120,19 @@ export function countWords(body: ArticleBody): number {
       case "example":
         if (b.label) strings.push(b.label);
         strings.push(...b.lines);
+        break;
+      case "bars":
+        if (b.title) strings.push(b.title);
+        if (b.caption) strings.push(b.caption);
+        if (b.source) strings.push(b.source);
+        for (const r of b.rows) strings.push(r.label, r.display, r.note ?? "");
+        break;
+      case "stats":
+        if (b.source) strings.push(b.source);
+        for (const it of b.items) strings.push(it.value, it.label, it.note ?? "");
+        break;
+      case "timeline":
+        for (const it of b.items) strings.push(it.when, it.title, it.text);
         break;
       case "cta":
         break;

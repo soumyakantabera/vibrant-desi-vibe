@@ -44,6 +44,10 @@ export type CourseFacts = {
   minLevel: "B1" | null;
   /** Course length in a few words, for blocks ("3 months"). */
   stayShort: string;
+  /** Course length in months (programme deck, December 2026). null for GDPI (4 weeks). */
+  months: number | null;
+  /** Minutes in one live class (GDPI mixes 60-minute 1:1 and 90-minute group classes). */
+  classMinutes: number | null;
   /** Format in a few words, for blocks ("3 × 60 min a week"). */
   formatShort: string;
   /** One short line under the course title (the page's preview line). */
@@ -71,6 +75,8 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
       "any level, from a little English: the course starts with a complete brush-up of the basics",
     minLevel: null,
     stayShort: "3 months",
+    months: 3,
+    classMinutes: 60,
     formatShort: "3 × 60 min a week",
     heroLine: "Brush up the basics. Then speak in every class.",
     forWhom:
@@ -93,6 +99,8 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     entry: "around B1: you talk about familiar topics, with errors",
     minLevel: "B1",
     stayShort: "4 months",
+    months: 4,
+    classMinutes: 90,
     formatShort: "2 × 90 min a week",
     heroLine: "English that sounds finished at work.",
     forWhom:
@@ -114,6 +122,8 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     entry: "around B1+ to B2: your grammar is mostly fine, but you freeze in real time",
     minLevel: "B1",
     stayShort: "3 months",
+    months: 3,
+    classMinutes: 90,
     formatShort: "2 × 90 min a week",
     heroLine: "Your English is fine. Make it work under pressure.",
     forWhom:
@@ -136,6 +146,8 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     entry: "around B1+, with an interview or admission date",
     minLevel: "B1",
     stayShort: "4 weeks",
+    months: null,
+    classMinutes: null,
     formatShort: "13 classes in 4 weeks",
     heroLine: "Walk into the panel having already done it.",
     forWhom:
@@ -235,4 +247,16 @@ export function feeHeadline(inr: string): { big: string; suffix?: string } {
   const match = inr.match(/(₹[\d,]+)\s*(.*)/);
   if (!match) return { big: inr };
   return { big: match[1], suffix: match[2] ? ` ${match[2]}` : undefined };
+}
+
+/**
+ * Full-course fee: monthly fee × course months, or the one GDPI fee. Inclusive
+ * of taxes. The programme deck (December 2026) prints the same totals.
+ */
+export function fullCourseInr(c: CourseFacts): number {
+  return c.months ? c.inr * c.months : c.inr;
+}
+
+export function fullCourseText(c: CourseFacts): string {
+  return `₹${fullCourseInr(c).toLocaleString("en-IN")}`;
 }

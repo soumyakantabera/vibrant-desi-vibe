@@ -641,7 +641,7 @@ const RAW_POSTS: BlogPost[] = [
     datePublished: "2026-09-02",
     dateModified: "2026-12-17",
     readingTime: 5,
-    wordCount: 577,
+    wordCount: 549,
     relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "spoken english or ielts",
@@ -676,7 +676,7 @@ const RAW_POSTS: BlogPost[] = [
     datePublished: "2026-09-02",
     dateModified: "2026-12-17",
     readingTime: 6,
-    wordCount: 612,
+    wordCount: 724,
     relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "speaking minutes in english class",

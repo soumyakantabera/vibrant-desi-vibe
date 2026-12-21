@@ -80,7 +80,9 @@ import {
   LINEUP_ORDER,
   admissionPolicy,
   admissionShort,
+  fullCourseInr,
   publishedFeeLock,
+  type CourseSlug as LineupSlug,
 } from "@/lib/fees";
 import { CHAT_MSG, DEMO_MSG, waConsult, waLink } from "@/lib/whatsapp";
 import { ANSWER_PAGES, allCourseDeepLinks } from "@/lib/deep-links";
@@ -914,8 +916,13 @@ function courseRecord(slug: string) {
     typical_age: "16+",
     parent_is_customer: false,
     rooms_mixed_with_adults: false,
-    classes_per_week_max: monthly ? 2 : null,
-    class_minutes: oneToOne ? 60 : 90,
+    classes_per_week: LINEUP[slug as LineupSlug]?.perWeek ?? null,
+    classes_per_week_max: monthly ? (LINEUP[slug as LineupSlug]?.perWeek ?? 2) : null,
+    class_minutes: LINEUP[slug as LineupSlug]?.classMinutes ?? (oneToOne ? 60 : 90),
+    course_length_months: LINEUP[slug as LineupSlug]?.months ?? null,
+    course_length: LINEUP[slug as LineupSlug]?.stay ?? null,
+    extendable: Boolean(LINEUP[slug as LineupSlug]?.months),
+    full_course_fee_inr: slug in LINEUP ? fullCourseInr(LINEUP[slug as LineupSlug]) : null,
     live: true,
     recorded_for_revision: !oneToOne,
     url: abs(`/course-${slug}`),

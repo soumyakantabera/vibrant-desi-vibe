@@ -1,4 +1,5 @@
 import type { ArticleBody } from "./blocks";
+import { COMPARE_REVISED_LABEL } from "@/lib/compare";
 
 export const body: ArticleBody = [
   {
@@ -22,6 +23,26 @@ export const body: ArticleBody = [
       "**Loans, EMIs and auto-debit.** No EMI form, no saved card, no UPI mandate. A subscription you did not switch on keeps charging after you stop. We have none of these.",
       "**Refund rule in writing.** Ask for it on WhatsApp before you pay. Ours: a month cancelled before its first class is refunded in full, started within 2 working days. More in [Before you pay](/before-you-pay-spoken-english-course).",
     ],
+  },
+
+  {
+    t: "bars",
+    title: "Price per live class hour, India, 2026",
+    unit: "₹ an hour",
+    rows: [
+      {
+        label: "Learn With Smile (Communication Fundamentals, Intermediate)",
+        low: 115,
+        value: 155,
+        display: "₹115–₹155",
+        ours: true,
+      },
+      { label: "British Council India", low: 400, value: 690, display: "₹400–₹690" },
+      { label: "Cambly India plans", value: 1300, display: "about ₹1,300" },
+    ],
+    caption:
+      "Price per hour is half the check. The other half is how many of those minutes you speak.",
+    source: `Monthly fee ÷ live hours a month; public India prices, checked ${COMPARE_REVISED_LABEL}. Confirm on each provider's site.`,
   },
 
   { t: "h2", text: "What those checks do to the 2026 market" },

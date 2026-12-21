@@ -21,6 +21,28 @@ export const body: ArticleBody = [
     text: "If you **cannot** form the sentence yet, start with [Spoken English](/course-communication-fundamentals) first. Interactive assumes there is language to retrieve. The picker is [which class you need](/spoken-business-or-interactive-english).",
   },
 
+  { t: "h2", text: "The 3-month path" },
+  {
+    t: "timeline",
+    items: [
+      {
+        when: "Month 1",
+        title: "Confident Conversations",
+        text: "Icebreakers and small talk, active listening, pronunciation and rhythm, overcoming hesitation, a daily speaking routine, formal introductions at work.",
+      },
+      {
+        when: "Month 2",
+        title: "Expanding Expression",
+        text: "Opinions and polite debate, group discussions, storytelling, idioms and role-plays, handling interruptions, team meetings and status updates.",
+      },
+      {
+        when: "Month 3",
+        title: "Spontaneous Speaking",
+        text: "Impromptu speaking, public speaking basics, thinking on your feet, networking simulations, and a final presentation.",
+      },
+    ],
+  },
+
   { t: "h2", text: "What an hour looks like" },
   {
     t: "table",
