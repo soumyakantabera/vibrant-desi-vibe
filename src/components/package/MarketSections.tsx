@@ -700,15 +700,15 @@ export function MarketGap() {
             </div>
           </VizIn>
           <div className="rounded-3xl border border-border bg-paper p-6 md:p-7">
-            <h3 className="text-xl font-extrabold">Hours you actually speak, over 6 months</h3>
+            <h3 className="text-xl font-extrabold">Hours you actually speak, over 4 months</h3>
             <p className="mb-4 mt-1 text-ink/70">
               2 or 3 classes a week. The Bolo app comes on top of this, whenever you want.
             </p>
             <LineDuo
-              title="Cumulative speaking hours over six months: about 7.5 in a batch of about 6, about 1.25 in a 30-learner room."
-              labels={["M1", "M2", "M3", "M4", "M5", "M6"]}
-              a={[0.16, 0.33, 0.5, 0.66, 0.83, 1]}
-              b={[0.03, 0.06, 0.08, 0.11, 0.14, 0.17]}
+              title="Cumulative speaking hours over four months of about 3 live hours a week: about 7.5 in a batch of about 6, about 1.25 in a 30-learner room."
+              labels={["M1", "M2", "M3", "M4"]}
+              a={[0.25, 0.5, 0.75, 1]}
+              b={[0.04, 0.08, 0.13, 0.17]}
               aLabel="Batch of about 6"
               bLabel="30-learner room"
               aEnd="≈ 7–8 hours"

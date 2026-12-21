@@ -54,7 +54,34 @@ Every block is list markup with the drawn parts `aria-hidden`. The `.md` mirrors
 
 ## Backlog (not done here)
 
-1. Fix finding 6 (90-minute Interactive class split) with the teacher's real block timings.
+1. Finding 6 now says 90 minutes, but the block timings were scaled up from the old 60-minute split. Replace them with the teacher's real timings.
 2. More candidates for `bars` / `stats` from existing tables: `english-fluency-course-which-level` (course lengths), `ielts-coaching-fees-india` (fee bands), `online-vs-offline` (batch sizes), city pages (`cities.ts` speaking-minutes paragraph).
 3. Add a `bars` figure for "price per speaking minute" only once a dated per-minute source is written up. Do not derive it on the page.
 4. Measured on this build: the first contact link on blog posts now sits at 14–38% of the page (was 56–83%). Re-check on the live site after deploy.
+
+## Final audit (21 Dec 2026)
+
+**Figure design.** Option B colours plus the mascots. Learn With Smile rows are coloured; every competitor row (Cambly, EngVarta, British Council, group classes, city classrooms) is neutral gray, so the reader's eye goes to our row. Charts that show only our courses keep each course's own colour (`COURSE_COLOR` in `src/lib/fees.ts`: Fundamentals green, Interactive saffron, Intermediate violet, GDPI blue). Bolo stands on our bar; Mithu says each figure's takeaway in a speech bubble (the block's `say` field, which also reaches the `.md` mirrors and `llms-full.txt`).
+
+**Fixed in this pass:**
+
+| Issue | Fix |
+|---|---|
+| Home and fees pages: "Hours you actually speak, over 6 months" showed the same 7–8 hours the blog gives for 4 months, and implied a 6-month course | Now "over 4 months" (M1–M4), matching the blog and the 3–4 month courses |
+| `/interactive-english-class-hesitation`: table captioned "A typical 60-minute Interactive class", but Interactive classes are 90 minutes | Heading and caption say 90 minutes, and the block minutes are scaled to fit (estimate: confirm with the teacher) |
+| Bolo covered the value text when our bar ran full width (mobile) | Value moves left to make room for Bolo |
+| Bolo covered the row label on mobile | Bolo now stands on the right end of our own track |
+| Fees chart: Mithu's line repeated the caption | New line: "Compare the whole course, not just the monthly number." |
+| `CourseStory.tsx` Prettier error from the deck-content commit | Reformatted; eslint back to the main-branch baseline (0 errors, 37 existing warnings) |
+
+**Checks on the final build:**
+
+- SEO audit: 74 pages, 0 errors, 0 warnings.
+- Content smoke tests: 117/117.
+- Internal links: 120 pages, 0 broken.
+- Wording check: 0.
+- `tsc` clean.
+- No horizontal overflow at 1280 or 390 px on the six pages with figures.
+- `llms.json` course records: Fundamentals 3 months, ₹4,497; Intermediate 4 months, ₹7,996; Interactive 3 months, ₹4,797.
+- No 4–6, 8–12 or 3–6 month course lengths left. The remaining "six months" mentions are general prose, such as Toastmasters dues and BPO career plans, not course lengths.
+- ₹399 admission fee not added, as agreed.

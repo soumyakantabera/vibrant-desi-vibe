@@ -209,7 +209,9 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
         <p className="mt-1 whitespace-nowrap font-display text-4xl font-extrabold leading-none text-white">
           {c.stayShort}
         </p>
-        <p className="mt-1.5 text-sm font-semibold text-white/85">extendable if you need more time</p>
+        <p className="mt-1.5 text-sm font-semibold text-white/85">
+          extendable if you need more time
+        </p>
       </div>
       <div className="flex flex-col justify-center gap-3 rounded-3xl bg-paper p-5">
         <p className="text-[15px] leading-snug text-ink/90" data-course-timeline="">

@@ -156,7 +156,9 @@ export function BarsFigure({ block }: { block: BarsBlock; t?: Tone }) {
                     style={{ width: `${lowShare}%` }}
                   />
                   {inside && (
-                    <strong className="relative ml-auto mr-3 whitespace-nowrap font-display text-sm font-extrabold text-white [text-shadow:0_1px_1px_rgba(0,0,0,.25)]">
+                    <strong
+                      className={`relative ml-auto whitespace-nowrap ${r.ours && highPct > 80 ? "mr-14" : "mr-3"} font-display text-sm font-extrabold text-white [text-shadow:0_1px_1px_rgba(0,0,0,.25)]`}
+                    >
                       {r.display}
                     </strong>
                   )}

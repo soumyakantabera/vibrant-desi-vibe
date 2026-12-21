@@ -975,17 +975,17 @@ export function MarketCompare() {
             <div className="flex items-center gap-3">
               <Chip tone="blue" icon="trend" size="sm" />
               <h3 className="text-lg font-bold md:text-xl">
-                Hours you actually speak, over 6 months
+                Hours you actually speak, over 4 months
               </h3>
             </div>
             <p className="mb-4 mt-2 text-sm text-ink/70">
               Up to 2 classes a week. Daily exercises come on top of this.
             </p>
             <LineDuo
-              title="Cumulative speaking hours over six months: about 7.5 in a batch of about 6, about 1.25 in a 30-learner room."
-              labels={["M1", "M2", "M3", "M4", "M5", "M6"]}
-              a={[0.16, 0.33, 0.5, 0.66, 0.83, 1]}
-              b={[0.03, 0.06, 0.08, 0.11, 0.14, 0.17]}
+              title="Cumulative speaking hours over four months of about 3 live hours a week: about 7.5 in a batch of about 6, about 1.25 in a 30-learner room."
+              labels={["M1", "M2", "M3", "M4"]}
+              a={[0.25, 0.5, 0.75, 1]}
+              b={[0.04, 0.08, 0.13, 0.17]}
               aLabel="Batch of about 6"
               bLabel="30-learner room"
               aEnd="≈ 7–8 hours"

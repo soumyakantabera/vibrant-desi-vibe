@@ -44,21 +44,21 @@ export const body: ArticleBody = [
     ],
   },
 
-  { t: "h2", text: "What an hour looks like" },
+  { t: "h2", text: "What a 90-minute class looks like" },
   {
     t: "table",
-    caption: "A typical 60-minute Interactive class. You are on the mic every block.",
+    caption: "A typical 90-minute Interactive class. You are on the mic every block.",
     head: ["Block", "Minutes", "What you do"],
     rows: [
-      ["Warm-up", "8–10", "Word games, associations: mouth moving before the topic lands"],
-      ["Prompt", "10–12", "One-minute talks. Same clock every week so the freeze has less room"],
+      ["Warm-up", "10–12", "Word games, associations: mouth moving before the topic lands"],
+      ["Prompt", "15–18", "One-minute talks. Same clock every week so the freeze has less room"],
       [
         "Story or role-play",
-        "15–18",
+        "25–28",
         "A scene from work or daily life. Teacher catches the repeating error",
       ],
-      ["Debate / discussion", "12–15", "Agree, disagree, ask back. This is the standup muscle"],
-      ["Close", "5", "One sentence you will reuse tomorrow"],
+      ["Debate / discussion", "20–22", "Agree, disagree, ask back. This is the standup muscle"],
+      ["Close", "8–10", "One sentence you will reuse tomorrow"],
     ],
   },
 
