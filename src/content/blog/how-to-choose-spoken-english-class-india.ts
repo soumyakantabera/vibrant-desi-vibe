@@ -40,8 +40,7 @@ export const body: ArticleBody = [
       { label: "British Council India", low: 400, value: 690, display: "₹400–₹690" },
       { label: "Cambly India plans", value: 1300, display: "about ₹1,300" },
     ],
-    caption:
-      "Price per hour is half the check. The other half is how many of those minutes you speak.",
+    say: "Price per hour is half the check. The other half: how many of those minutes are yours?",
     source: `Monthly fee ÷ live hours a month; public India prices, checked ${COMPARE_REVISED_LABEL}. Confirm on each provider's site.`,
   },
 

@@ -152,6 +152,7 @@ export const body: ArticleBody = [
         note: "1 learner, no course map",
       },
     ],
+    say: "Ask every institute one question: how many minutes will I speak?",
     source:
       "Learn With Smile estimate from a 40–45 minute speaking pool per class. [The arithmetic](/blog/speaking-minutes-in-a-60-minute-class).",
   },

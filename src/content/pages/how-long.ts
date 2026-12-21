@@ -1,5 +1,5 @@
 import type { ArticleBody } from "@/content/blog/blocks";
-import { LINEUP, fullCourseText } from "@/lib/fees";
+import { COURSE_COLOR, LINEUP, fullCourseText } from "@/lib/fees";
 
 /**
  * /how-long-to-learn-spoken-english
@@ -23,24 +23,29 @@ export const body: ArticleBody = [
       {
         value: "3 months",
         label: "Communication Fundamentals",
+        color: COURSE_COLOR["communication-fundamentals"],
         note: `Full sentences · 3 × 60 min a week · ${fullCourseText(LINEUP["communication-fundamentals"])} in all`,
       },
       {
         value: "3 months",
         label: "Interactive Speaking",
+        color: COURSE_COLOR["interactive-speaking"],
         note: `Less freezing · 2 × 90 min a week · ${fullCourseText(LINEUP["interactive-speaking"])} in all`,
       },
       {
         value: "4 months",
         label: "Intermediate English Communication",
+        color: COURSE_COLOR["intermediate-english"],
         note: `B1 towards upper intermediate · 2 × 90 min a week · ${fullCourseText(LINEUP["intermediate-english"])} in all`,
       },
       {
         value: "4 weeks",
         label: "GDPI & Interview Preparation",
+        color: COURSE_COLOR["gdpi-preparation"],
         note: `Before an interview · 13 classes · ${fullCourseText(LINEUP["gdpi-preparation"])} once`,
       },
     ],
+    say: "Three or four months, not 30 days. Need longer? Extend a month at a time.",
     source:
       "Learn With Smile programmes, December 2026. Monthly courses are extendable. Fees inclusive of taxes.",
   },
@@ -122,6 +127,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "A 3-month map if you are rebuilding the basics" },
   {
     t: "timeline",
+    say: "One module a month. Month 3 is everyday conversation: family, shops, the phone.",
     items: [
       {
         when: "Month 1",

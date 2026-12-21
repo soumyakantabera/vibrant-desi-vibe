@@ -1,5 +1,6 @@
 import type { ArticleBody } from "@/content/blog/blocks";
 import {
+  COURSE_COLOR,
   LINEUP,
   LINEUP_ORDER,
   admissionCaption,
@@ -235,7 +236,7 @@ export const body: ArticleBody = [
         label: c.name,
         value: fullCourseInr(c),
         display: fullCourseText(c),
-        ours: true,
+        color: COURSE_COLOR[slug],
         note: c.months
           ? `${c.months} × ${c.monthly}, paid one month at a time`
           : `Once, ${c.formatShort}`,
@@ -243,6 +244,7 @@ export const body: ArticleBody = [
     }),
     caption:
       "Monthly courses are paid one month at a time and can be extended if you need more time.",
+    say: "Compare the whole course, not just the monthly number.",
     source: "Learn With Smile fee list and programme lengths, December 2026.",
   },
 

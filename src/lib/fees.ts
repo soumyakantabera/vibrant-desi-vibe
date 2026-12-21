@@ -260,3 +260,11 @@ export function fullCourseInr(c: CourseFacts): number {
 export function fullCourseText(c: CourseFacts): string {
   return `₹${fullCourseInr(c).toLocaleString("en-IN")}`;
 }
+
+/** Each course's chart colour, as in the programme deck (GDPI blue: navy fails as a chart hue). */
+export const COURSE_COLOR = {
+  "communication-fundamentals": "green",
+  "intermediate-english": "violet",
+  "interactive-speaking": "saffron",
+  "gdpi-preparation": "blue",
+} as const satisfies Record<CourseSlug, "green" | "blue" | "saffron" | "violet">;

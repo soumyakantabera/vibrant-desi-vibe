@@ -44,6 +44,9 @@ export type Block =
  * (8–10 minutes is drawn from 8 to 10). `ours` marks the Learn With Smile row.
  * Only numbers the site already states and sources: no invented data.
  */
+/** The four chart hues (site tiles), validated for colourblind separation. */
+export type VizColor = "green" | "blue" | "saffron" | "violet";
+
 export type BarsBlock = {
   t: "bars";
   title?: string;
@@ -55,25 +58,30 @@ export type BarsBlock = {
     display: string;
     ours?: boolean;
     note?: string;
+    color?: VizColor;
   }[];
   /** Scale maximum; defaults to the largest value. */
   max?: number;
   caption?: string;
   /** Where the numbers come from and when they were checked. */
   source?: string;
+  /** Mithu's one-line takeaway, shown in a speech bubble. */
+  say?: string;
 };
 
 /** Two to four headline numbers. */
 export type StatsBlock = {
   t: "stats";
-  items: { value: string; label: string; note?: string }[];
+  items: { value: string; label: string; note?: string; color?: VizColor }[];
   source?: string;
+  say?: string;
 };
 
 /** A month-by-month (or week-by-week) path. */
 export type TimelineBlock = {
   t: "timeline";
-  items: { when: string; title: string; text: string }[];
+  items: { when: string; title: string; text: string; color?: VizColor }[];
+  say?: string;
 };
 
 export type ArticleBody = Block[];
@@ -125,13 +133,16 @@ export function countWords(body: ArticleBody): number {
         if (b.title) strings.push(b.title);
         if (b.caption) strings.push(b.caption);
         if (b.source) strings.push(b.source);
+        if (b.say) strings.push(b.say);
         for (const r of b.rows) strings.push(r.label, r.display, r.note ?? "");
         break;
       case "stats":
         if (b.source) strings.push(b.source);
+        if (b.say) strings.push(b.say);
         for (const it of b.items) strings.push(it.value, it.label, it.note ?? "");
         break;
       case "timeline":
+        if (b.say) strings.push(b.say);
         for (const it of b.items) strings.push(it.when, it.title, it.text);
         break;
       case "cta":

@@ -48,6 +48,7 @@ export const body: ArticleBody = [
       { label: "Group class, 8–12 learners", low: 4, value: 6, display: "4–6 min" },
       { label: "City classroom, 25–40 learners", low: 1, value: 2, display: "1–2 min" },
     ],
+    say: "Count the faces in the room. Fewer faces, more minutes on the mic for you.",
     source:
       "Learn With Smile estimate: a 40–45 minute speaking pool in a 60-minute class, divided by the learners who get a turn.",
   },
@@ -79,6 +80,7 @@ export const body: ArticleBody = [
       { label: "30-student room", low: 1, value: 1.5, display: "about 1–1.5 hours" },
     ],
     max: 8,
+    say: "Same 50 hours of class. Several times more of it is you speaking.",
     source: "The per-class estimates above, over about 3 live hours a week for 4 months.",
   },
 

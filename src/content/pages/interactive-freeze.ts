@@ -24,6 +24,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "The 3-month path" },
   {
     t: "timeline",
+    say: "One theme a month, ending with your own presentation.",
     items: [
       {
         when: "Month 1",
