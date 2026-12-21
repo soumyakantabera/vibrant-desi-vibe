@@ -71,7 +71,7 @@ export const body: ArticleBody = [
       [
         "cannot hold a basic conversation yet",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "₹1,499/month · most stay 4–6 months",
+        "₹1,499/month · 3-month course, extendable",
       ],
       [
         "speak with errors and fillers",

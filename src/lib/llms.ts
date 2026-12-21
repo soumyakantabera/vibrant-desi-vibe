@@ -204,7 +204,7 @@ function courseFitCheck() {
         right_if: r.forLine,
         monthly_inr: r.monthly,
         format: r.format,
-        typical_stay: r.stay,
+        course_length: r.stay,
       };
     }),
     what_it_asks: FIT_DEMANDS,
@@ -274,7 +274,7 @@ const KEY_FACTS = [
   groupFeeLine(),
   `Courses: ${LINEUP_ORDER.map((slug) => {
     const c = LINEUP[slug];
-    return `${c.name}: ${c.monthly}, ${c.format}, most learners stay ${c.stayShort} (${abs(c.path)})`;
+    return `${c.name}: ${c.monthly}, ${c.format}, ${c.stayShort} course (${abs(c.path)})`;
   }).join(". ")}.`,
   "Format: 100% live online with a named teacher, about 6 learners, the same teacher, a spiral curriculum (topics come back week after week). Classes are in English; in Communication Fundamentals the teacher can explain in Hindi or Bengali when a learner is stuck. Recordings are shared.",
   BOLO_LINE,
@@ -330,7 +330,7 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
   {
     q: "How long does it take to speak English confidently?",
     a: `It depends on the starting point. ${LINEUP_ORDER.filter((slug) => LINEUP[slug].perWeek)
-      .map((slug) => `${LINEUP[slug].name}: most learners stay ${LINEUP[slug].stayShort}`)
+      .map((slug) => `${LINEUP[slug].name}: ${LINEUP[slug].stayShort}, extendable`)
       .join("; ")}. Fluency in 30 days is marketing.`,
     source: "/how-long-to-learn-spoken-english",
   },
@@ -742,7 +742,7 @@ export function buildLlmsTxt(updated: string): string {
     "",
     ...LINEUP_ORDER.map((slug) => {
       const c = LINEUP[slug];
-      return `- [${c.name}](${abs(c.path)}): ${c.monthly}, ${c.format}. Most learners stay ${c.stayShort}. ${c.forWhom}`;
+      return `- [${c.name}](${abs(c.path)}): ${c.monthly}, ${c.format}. Course length: ${c.stayShort}. ${c.forWhom}`;
     }),
     `- Demo Class: ${DEMO_SESSION.rule} ${abs(DEMO_SESSION.path)}`,
     "",

@@ -43,7 +43,7 @@ function Page() {
   const page = PAGES[PATH];
   return (
     <GuidePage
-      eyebrow="Honest timelines · 3–6 / 4–6 / 8–12 months"
+      eyebrow="Course lengths · 3 / 3 / 4 months"
       breadcrumb="How Long to Learn Spoken English"
       h1={
         <>
@@ -51,7 +51,7 @@ function Page() {
           <span className="text-sunshine">Months, Not 30 Days</span>
         </>
       }
-      standfirst="Full sentences about your work in 4–6 months if you understand English. Less freezing in 3–6 months if your grammar is fine. Speaking minutes, not brochure months."
+      standfirst="Full sentences about your work: a 3-month course if you understand English. Less freezing: a 3-month course if your grammar is fine. Speaking minutes, not brochure months."
       heroImage={IMG.spokenEnglish}
       heroAlt="Indian adult practising spoken English in a live online class"
       lastUpdated={UPDATED}

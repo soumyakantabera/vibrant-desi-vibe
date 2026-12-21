@@ -85,9 +85,9 @@ export const body: ArticleBody = [
     caption: admissionCaption(),
     head: ["Course", "Duration", "Fee"],
     rows: [
-      ["Communication Fundamentals", "3 × 60 min a week; most stay 4–6 months", "₹1,499/month"],
-      ["Intermediate English Communication", "2 × 90 min a week; 8–12 months", "₹1,999/month"],
-      ["Interactive Speaking", "2 × 90 min a week; 3–6 months", "₹1,599/month"],
+      ["Communication Fundamentals", "3 × 60 min a week; 3 months, extendable", "₹1,499/month"],
+      ["Intermediate English Communication", "2 × 90 min a week; 4 months, extendable", "₹1,999/month"],
+      ["Interactive Speaking", "2 × 90 min a week; 3 months, extendable", "₹1,599/month"],
       ["GDPI & Interview Preparation", "13 classes in 4 weeks", "₹4,999 (one fee)"],
     ],
   },

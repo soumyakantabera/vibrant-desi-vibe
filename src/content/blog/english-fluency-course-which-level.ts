@@ -51,25 +51,25 @@ export const body: ArticleBody = [
   {
     t: "table",
     caption: "Fees inclusive of taxes. Live online, about 6 per batch, 2 or 3 classes a week.",
-    head: ["Your gap", "Course", "Format and fee", "Most learners stay"],
+    head: ["Your gap", "Course", "Format and fee", "Course length"],
     rows: [
       [
         "Building sentences",
         "[Communication Fundamentals](/course-communication-fundamentals)",
         "3 × 60 min a week · ₹1,499/month",
-        "4–6 months",
+        "3 months, extendable",
       ],
       [
         "Accuracy and flow",
         "[Intermediate English Communication](/course-intermediate-english)",
         "2 × 90 min a week · ₹1,999/month",
-        "8–12 months",
+        "4 months, extendable",
       ],
       [
         "Speaking under pressure",
         "[Interactive Speaking](/course-interactive-speaking)",
         "2 × 90 min a week · ₹1,599/month",
-        "3–6 months",
+        "3 months, extendable",
       ],
       [
         "Answers under judgement",

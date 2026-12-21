@@ -17,7 +17,7 @@ export const COURSES: Record<string, CourseData> = {
     footerImage: IMG.studentLaptop2,
     duration: "3 classes a week · 60 min each",
     durationQualifier:
-      "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
+      "A 3-month course: 3 live classes a week of 60 minutes. Extendable if you need more time.",
     format: "Live batch · about 6 learners",
     price: "₹1,499/month",
     liveNote:
@@ -32,21 +32,37 @@ export const COURSES: Record<string, CourseData> = {
     ],
     modules: [
       {
-        title: "Introduce yourself",
+        title: "Module 1 · Build the Base",
         items: [
-          "Name, city, studies or work, in 3–4 sentences",
-          "The sentence patterns you will use every week",
-          "Pronunciation of the words you say most",
-          "Speaking turns with correction, every class",
+          "To be: am, is, are",
+          "Sentence building",
+          "Nouns & articles",
+          "Pronouns & possessives",
+          "This, that, these, those",
+          "Formal vs. informal greetings",
         ],
       },
       {
-        title: "Describe your studies or work",
+        title: "Module 2 · Daily Life English",
         items: [
-          "Present tenses through your own routine",
-          "Linking words: and, but, because, so",
-          "Explaining what you do, step by step",
-          "Answering follow-up questions",
+          "Present simple tense",
+          "Verbs: go, have, do",
+          "Always, usually, never",
+          "Prepositions: in, on, at",
+          "Common phrasal verbs",
+          "Meetings: simple phrases & updates",
+        ],
+      },
+      {
+        title: "Module 3 · Real Conversations",
+        items: [
+          "Family, friends & home",
+          "Shopping & prices",
+          "Asking directions",
+          "Requests: can, could",
+          "Weather & feelings",
+          "Phone etiquette",
+          "Interview: tell me about yourself",
         ],
       },
       {
@@ -65,24 +81,6 @@ export const COURSES: Record<string, CourseData> = {
           "Agreeing and disagreeing politely",
           "Speaking for 60 seconds on a familiar topic",
           "Listening to others and responding",
-        ],
-      },
-      {
-        title: "Ask questions",
-        items: [
-          "Question forms that do not sound like translation",
-          "Asking for clarification at work or college",
-          "Polite requests: can, could, would",
-          "Keeping a conversation going",
-        ],
-      },
-      {
-        title: "Phone and video calls",
-        items: [
-          "Opening and closing a call",
-          "Asking someone to repeat or slow down",
-          "Leaving a short message",
-          "A short call with correction afterwards",
         ],
       },
     ],
@@ -109,7 +107,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "How long will it take me?",
-        a: "Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping; starting from the basics takes longer. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
+        a: "Communication Fundamentals is a 3-month course: Build the Base, Daily Life English, then Real Conversations. If you need more time, you extend it month by month. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
       },
       {
         q: "I am in a Basic Spoken English batch. What happens to me?",
@@ -131,65 +129,85 @@ export const COURSES: Record<string, CourseData> = {
     visuals: {
       classBlocks: [
         {
-          label: "Speaking job",
+          label: "Basics brush-up + speaking",
           minutes: 60,
           detail:
-            "One speaking job per class (introduce yourself, describe your work, give an opinion, a short call). Everyone speaks several times, with correction.",
+            "Every class starts with a basics brush-up, then speaking: reading, speaking and listening. Everyone speaks several times, with correction.",
           tone: "indigo",
         },
       ],
       skills: [
+        { label: "Reading", icon: "book" },
         { label: "Speaking", icon: "record_voice_over" },
         { label: "Listening", icon: "headset" },
-        { label: "Pronunciation", icon: "mic" },
       ],
       medium: ["In English", "Hindi or Bengali help when stuck"],
-      facts: ["3 classes a week", "About 6 learners", "Same teacher", "Evening batches"],
+      facts: ["3 months, extendable", "3 classes a week", "About 6 learners", "Same teacher"],
       roadmap: [
         {
           from: 1,
-          to: 2,
-          title: "Full sentences",
-          goal: "Introduce yourself and describe your day and your work in full sentences.",
+          to: 1,
+          title: "Build the Base",
+          goal: "Build correct sentences about yourself and the people and things around you.",
           tone: "coral",
           tracks: [
             {
-              skill: "Speaking",
-              items: ["Self-introduction", "Your routine", "Your studies or work"],
+              skill: "Grammar",
+              items: [
+                "To be: am, is, are",
+                "Sentence building",
+                "Nouns & articles",
+                "Pronouns & possessives",
+                "This, that, these, those",
+              ],
             },
+            { skill: "Speaking", items: ["Formal vs. informal greetings"] },
+          ],
+        },
+        {
+          from: 2,
+          to: 2,
+          title: "Daily Life English",
+          goal: "Talk about your routine, your day and your work in simple, correct English.",
+          tone: "indigo",
+          tracks: [
             {
               skill: "Grammar",
-              items: ["Present simple and continuous", "Sentence patterns", "Linking words"],
+              items: [
+                "Present simple tense",
+                "Verbs: go, have, do",
+                "Always, usually, never",
+                "Prepositions: in, on, at",
+                "Common phrasal verbs",
+              ],
             },
+            { skill: "Speaking", items: ["Meetings: simple phrases & updates"] },
           ],
         },
         {
           from: 3,
-          to: 4,
-          title: "Stories and opinions",
-          goal: "Tell what happened and say what you think, with a reason.",
-          tone: "indigo",
-          tracks: [
-            { skill: "Speaking", items: ["A short story in the past", "A 60-second opinion"] },
-            { skill: "Grammar", items: ["Past tense", "Questions", "Can, could, would"] },
-          ],
-        },
-        {
-          from: 5,
-          to: 6,
-          title: "Two minutes without stopping",
-          goal: "Talk for 2 minutes about your studies or work, and handle a short call.",
+          to: 3,
+          title: "Real Conversations",
+          goal: "Handle the everyday conversations: at home, in a shop, on the phone, in an interview.",
           tone: "brand",
           tracks: [
             {
               skill: "Speaking",
-              items: ["Two-minute talk", "Phone and video calls", "Follow-up questions"],
+              items: [
+                "Family, friends & home",
+                "Shopping & prices",
+                "Asking directions",
+                "Requests: can, could",
+                "Weather & feelings",
+                "Phone etiquette",
+                "Interview: tell me about yourself",
+              ],
             },
           ],
         },
       ],
       roadmapNote:
-        "Topics come back every few weeks, harder each time, so you keep what you learn. Most learners need 4–6 months.",
+        "A 3-month course, one module a month. Every class is a basics brush-up, then speaking. The course is extendable: if you need more time, you extend month by month.",
     },
     metaDescription:
       "Brush up the basics, then speak in every class. Live online, 3 classes a week, about 6 learners, the same teacher.",
@@ -206,7 +224,8 @@ export const COURSES: Record<string, CourseData> = {
     midImage: IMG.girlReading,
     footerImage: IMG.teacherWoman,
     duration: "2 classes a week · 90 min each",
-    durationQualifier: "Most learners need 8–12 months to move from B1 to upper intermediate.",
+    durationQualifier:
+      "A 4-month course: 2 live classes a week of 90 minutes. Extendable if you need more time.",
     format: "Live batch · about 6 learners",
     price: "₹1,999/month",
     liveNote:
@@ -321,7 +340,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Reading", icon: "book" },
       ],
       medium: ["In English"],
-      facts: ["2 classes a week", "About 6 learners", "Continuous course", "Evening batches"],
+      facts: ["4 months, extendable", "2 classes a week", "About 6 learners", "Evening batches"],
       roadmap: [
         {
           from: 1,
@@ -444,7 +463,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "How long will it take me?",
-        a: "Most learners need 8–12 months of classes and practice to move from B1 to upper intermediate. The course is continuous and billed one month at a time, so you stay as long as you need.",
+        a: "Intermediate English Communication is a 4-month course: Foundation, Expanding & Connecting, then Fluency & Confidence. It is billed one month at a time, and if you need more time, you extend it month by month.",
       },
     ],
     metaDescription:
@@ -462,7 +481,8 @@ export const COURSES: Record<string, CourseData> = {
     midImage: IMG.girlReading,
     footerImage: IMG.groupClass,
     duration: "2 classes a week · 90 min each",
-    durationQualifier: "Most learners notice a real difference in 3–6 months.",
+    durationQualifier:
+      "A 3-month course: 2 live classes a week of 90 minutes. Extendable if you need more time.",
     format: "Live batch · about 6 learners",
     price: "₹1,599/month",
     liveNote:
@@ -479,6 +499,38 @@ export const COURSES: Record<string, CourseData> = {
       "Present an idea with a clear beginning, middle and action",
     ],
     modules: [
+      {
+        title: "Month 1 · Confident Conversations",
+        items: [
+          "Icebreakers & small talk",
+          "Active listening",
+          "Pronunciation & rhythm",
+          "Overcoming hesitation",
+          "Daily speaking routine",
+          "Formal introductions at work",
+        ],
+      },
+      {
+        title: "Month 2 · Expanding Expression",
+        items: [
+          "Opinions & polite debate",
+          "Group discussions",
+          "Storytelling techniques",
+          "Idioms & role-plays",
+          "Handling interruptions",
+          "Team meetings & status updates",
+        ],
+      },
+      {
+        title: "Month 3 · Spontaneous Speaking",
+        items: [
+          "Impromptu speaking",
+          "Public speaking basics",
+          "Thinking on your feet",
+          "Networking simulations",
+          "Final presentation",
+        ],
+      },
       {
         title: "Warm-Ups & Word Games",
         items: [
@@ -555,6 +607,10 @@ export const COURSES: Record<string, CourseData> = {
         q: "Are the classes daily?",
         a: "No. Interactive Speaking has 2 live classes a week, 90 minutes each. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review. Before an interview, GDPI & Interview Preparation runs 13 classes in 4 weeks.",
       },
+      {
+        q: "How long is the course?",
+        a: "Interactive Speaking is a 3-month course, one theme a month: Confident Conversations, Expanding Expression, then Spontaneous Speaking, ending with a final presentation. If you need more time, you extend it month by month.",
+      },
     ],
     visuals: {
       classBlocks: [
@@ -572,7 +628,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Listening", icon: "headset" },
       ],
       medium: ["In English"],
-      facts: ["2 classes a week", "About 6 learners", "Evening batches"],
+      facts: ["3 months, extendable", "2 classes a week", "About 6 learners", "Evening batches"],
       roadmap: [
         {
           from: 1,
@@ -587,6 +643,7 @@ export const COURSES: Record<string, CourseData> = {
                 "Icebreakers & small talk",
                 "Overcoming hesitation",
                 "A speaking routine between classes",
+                "Formal introductions at work",
               ],
             },
             { skill: "Listening", items: ["Active listening"] },

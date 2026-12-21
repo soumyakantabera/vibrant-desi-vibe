@@ -9,7 +9,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** If you understand English but cannot yet speak in full sentences, most adults need **4–6 months** of live classes (3 a week) to talk for 2 minutes about their studies or work without stopping. Moving from around B1 to upper intermediate takes **8–12 months**. If your grammar is fine and you freeze under pressure, most learners notice a real difference in **3–6 months**. Anyone selling fluency in 30 days is selling a course, not a result.",
+    text: "**Short answer.** If you understand English but cannot yet speak in full sentences, start with Communication Fundamentals: a **3-month** course of live classes (3 a week). Moving from around B1 to upper intermediate is Intermediate English Communication, a **4-month** course. If your grammar is fine and you freeze under pressure, Interactive Speaking is a **3-month** course. Every monthly course is extendable if you need more time. Anyone selling fluency in 30 days is selling a course, not a result.",
   },
   {
     t: "p",
@@ -19,25 +19,25 @@ export const body: ArticleBody = [
   { t: "h2", text: "The three clocks, in numbers" },
   {
     t: "table",
-    caption: "Typical ranges for an Indian adult attending live classes. Individual results vary.",
-    head: ["Goal", "Starting point", "Typical time", "What “done” looks like"],
+    caption: "Course lengths for the December 2026 programmes. Monthly courses are extendable. Individual results vary.",
+    head: ["Goal", "Starting point", "Course length", "What “done” looks like"],
     rows: [
       [
         "Speaking in full sentences (Communication Fundamentals)",
         "Understand English, cannot form a full spoken sentence",
-        "4–6 months",
+        "3 months, extendable",
         "Introduce yourself, explain your work or studies, 2 minutes on a topic",
       ],
       [
         "Correct, complete English (Intermediate English Communication)",
         "Around B1: you talk, with errors and fillers",
-        "8–12 months",
+        "4 months, extendable",
         "Connected speech, fewer errors, 2–3 minute presentation with Q&A",
       ],
       [
         "Workplace speaking (Interactive Speaking)",
         "Can chat, freeze in meetings",
-        "3–6 months",
+        "3 months, extendable",
         "Updates, client calls, emails, a 5-minute presentation",
       ],
       [
@@ -56,15 +56,15 @@ export const body: ArticleBody = [
   { t: "h2", text: "Why “30 days fluent” is a marketing unit, not a learning unit" },
   {
     t: "p",
-    text: "Rebuilding the basics needs sounds, 1,000+ words, tense patterns, and the habit of opening their mouth. That is not a 30-day stack. What *can* move in 30 days is hesitation: if you already have the language and you are just afraid to use it. That is a different problem, and it is the one [Interactive Speaking](/course-interactive-speaking) is for (₹1,599/month; most learners stay 3–6 months).",
+    text: "Rebuilding the basics needs sounds, 1,000+ words, tense patterns, and the habit of opening their mouth. That is not a 30-day stack. What *can* move in 30 days is hesitation: if you already have the language and you are just afraid to use it. That is a different problem, and it is the one [Interactive Speaking](/course-interactive-speaking) is for (₹1,599/month; a 3-month course).",
   },
   {
     t: "ul",
     items: [
       "**30 days:** confidence and a few set phrases, if you already understand English.",
-      "**3–6 months:** speaking under pressure at work, if you can already hold a five-minute chat.",
-      "**4–6 months:** full sentences about your work or studies, if you understand English but do not yet speak it, with live correction 3 times a week.",
-      "**8–12 months:** from around B1 to upper intermediate: fewer errors, longer answers.",
+      "**3 months (Interactive Speaking):** speaking under pressure at work, if you can already hold a five-minute chat.",
+      "**3 months (Communication Fundamentals):** full sentences about your work or studies, if you understand English but do not yet speak it, with live correction 3 times a week. Extend if you need more time.",
+      "**4 months (Intermediate English Communication):** from around B1 towards upper intermediate: fewer errors, longer answers.",
     ],
   },
 
@@ -89,13 +89,13 @@ export const body: ArticleBody = [
     text: "Online 1:1 (EngVarta from about ₹108/session, Cambly ₹5,999–₹10,999 a month for 15–30 minutes a day) can move hesitation faster *if you already have language*. They do not give a course plan. You practise what you can already say. That is why people who cannot yet build sentences stall on them.",
   },
 
-  { t: "h2", text: "A 6-month map if you are rebuilding the basics" },
+  { t: "h2", text: "A 3-month map if you are rebuilding the basics" },
   {
     t: "ol",
     items: [
-      "**Months 1–2:** the brush-up: present and past, everyday and work words, a 30-second self-intro. Goal: finish a sentence.",
-      "**Months 3–4:** questions, role-plays from real days, 1,200 words, 90-second topic. Goal: hold a phone call.",
-      "**Months 5–6:** group discussion, 2-minute talk, error log of *your* five habits. Goal: speak without translating in your head, then move to Intermediate English Communication.",
+      "**Month 1, Build the Base:** to be (am, is, are), sentence building, nouns and articles, pronouns and possessives, formal and informal greetings. Goal: finish a sentence.",
+      "**Month 2, Daily Life English:** present simple, go, have and do, always, usually and never, in, on and at, common phrasal verbs, simple meeting phrases. Goal: describe your day and your work.",
+      "**Month 3, Real Conversations:** family and home, shopping, directions, requests with can and could, phone etiquette, and “tell me about yourself”. Goal: hold an everyday conversation, then move to Intermediate English Communication. Extend a month if you need more time.",
     ],
   },
   {

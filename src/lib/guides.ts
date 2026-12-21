@@ -325,7 +325,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/how-long-to-learn-spoken-english",
     title: "How long it takes",
-    sub: "4–6 months to speak in full sentences. 3 months at work. Not 30 days.",
+    sub: "3 months to speak in full sentences. 3 months at work. Not 30 days.",
     icon: "clock",
     color: "indigo",
     group: "money",

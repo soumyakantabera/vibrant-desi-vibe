@@ -92,7 +92,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     standfirst:
       "You understand more than you can say. Brush up the basics, then build full sentences. Communication Fundamentals: 3 live classes a week, about 6 learners, ₹1,499/month.",
     shortAnswer:
-      "If you understand English but cannot yet finish a sentence out loud, start with Communication Fundamentals: a brush-up of the basics, then full sentences about your work or studies. 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. Most learners stay 4–6 months.",
+      "If you understand English but cannot yet finish a sentence out loud, start with Communication Fundamentals: a brush-up of the basics, then full sentences about your work or studies. 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A 3-month course, extendable.",
     image: IMG.spokenEnglish,
     alt: "Adult learner practising spoken English in a small live online class",
     waMessage:
@@ -127,7 +127,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ["Classes", "3 live classes a week, 60 minutes each"],
           ["Batch", "About 6 learners, the same named teacher"],
           ["Fee", "₹1,499/month, inclusive of taxes, paid one month at a time"],
-          ["How long", "Most learners stay 4–6 months, then move to Intermediate"],
+          ["How long", "3 months, extendable; then Intermediate"],
           ["Who", "Learners 16+ in India who understand English but struggle to speak it"],
         ],
       },
@@ -202,7 +202,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     standfirst:
       "You can say the sentence. It just comes out with the wrong tense, three ums and no link to the next idea. That is intermediate, and it is a different problem from not having the sentences yet.",
     shortAnswer:
-      "If simple sentences work but accuracy and flow do not, you need grammar and speaking in the same class, not a basics course, not a speaking club. Our Intermediate English Communication is 2 live classes a week of 90 minutes (30 min grammar, then an hour of use), ₹1,999/month inclusive of taxes, about 6 learners. Most learners need 8–12 months to reach upper intermediate.",
+      "If simple sentences work but accuracy and flow do not, you need grammar and speaking in the same class, not a basics course, not a speaking club. Our Intermediate English Communication is 2 live classes a week of 90 minutes (30 min grammar, then an hour of use), ₹1,999/month inclusive of taxes, about 6 learners. It is a 4-month course, extendable if you need more time.",
     image: IMG.speaking,
     alt: "Adult learner with headphones in a live intermediate spoken English class",
     waMessage: "Hi, I'd like a course consultation for Intermediate English Communication.",
@@ -321,7 +321,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "Not native-level English in a few months. Connected, more accurate speech in 8–12 months: yes.",
+          "Not native-level English in a few months. Connected, more accurate speech in a 4-month course, extended if you need it: yes.",
           "No certificate or band score. Exam English is a separate paper; we do not sell IELTS.",
           "No job outcome. Clearer English removes one barrier; it is not a placement.",
         ],
@@ -339,7 +339,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "How to speak English fluently",
     h1Accent: "Minutes, not 30-day ads",
     standfirst:
-      "Fluency is the minutes you spoke, corrected, and spoke again. If you understand English but cannot speak yet, full sentences take about 4–6 months of live classes: ₹1,499/month, around 6 learners, inclusive of taxes.",
+      "Fluency is the minutes you spoke, corrected, and spoke again. If you understand English but cannot speak yet, Communication Fundamentals is a 3-month course of live classes, extendable: ₹1,499/month, around 6 learners, inclusive of taxes.",
     shortAnswer:
       "Speak in short turns, get the same errors corrected, and follow a map. Full sentences take months, not 30 days. A batch of around 6 beats a room of 30. Drills you can do on your own are below; pay only if you need a seat.",
     image: IMG.speaking,
@@ -378,9 +378,9 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "Understand English but cannot finish a sentence → [Communication Fundamentals](/course-communication-fundamentals), most stay 4–6 months.",
-          "Simple sentences work, flow does not → [Intermediate English Communication](/course-intermediate-english), 8–12 months, ₹1,999/month.",
-          "Have the words, freeze anyway → [Interactive Speaking](/interactive-english-class-hesitation), 3–6 months, ₹1,599/month.",
+          "Understand English but cannot finish a sentence → [Communication Fundamentals](/course-communication-fundamentals), 3-month course, extendable.",
+          "Simple sentences work, flow does not → [Intermediate English Communication](/course-intermediate-english), 4-month course, ₹1,999/month.",
+          "Have the words, freeze anyway → [Interactive Speaking](/interactive-english-class-hesitation), 3-month course, ₹1,599/month.",
           "Meetings and calls → [Interactive Speaking](/course-interactive-speaking), ₹1,599/month. Work emails → [Intermediate](/course-intermediate-english).",
         ],
       },
@@ -417,7 +417,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Small live batch (Learn With Smile)",
             "Correction, a map, and people to talk to",
-            "Fixed slots, 3 classes a week; ₹1,499/month, most stay 4–6 months",
+            "Fixed slots, 3 classes a week; ₹1,499/month, 3-month course, extendable",
           ],
         ],
       },
@@ -717,7 +717,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "p",
-        text: "₹1,499/month inclusive of taxes; most learners stay 4–6 months. The teacher can explain in Hindi or Bengali when a concept stalls. [Course page](/course-communication-fundamentals).",
+        text: "₹1,499/month inclusive of taxes; it is a 3-month course, extendable. The teacher can explain in Hindi or Bengali when a concept stalls. [Course page](/course-communication-fundamentals).",
       },
       { t: "h2", text: "Intermediate English Communication: 2 × 90 minutes a week" },
       {
@@ -738,12 +738,12 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "p",
-        text: "₹1,999/month inclusive of taxes; 8–12 months to upper intermediate. [Course page](/course-intermediate-english).",
+        text: "₹1,999/month inclusive of taxes; a 4-month course, extendable. [Course page](/course-intermediate-english).",
       },
       { t: "h2", text: "Interactive Speaking: 2 × 90 minutes of speaking" },
       {
         t: "p",
-        text: "No grammar lecture. Debates, stories, role-plays, team meetings, status updates, client calls, presentations and interview rounds: with you on the mic in every block. ₹1,599/month inclusive of taxes; most learners notice a real difference in 3–6 months. [Course page](/course-interactive-speaking).",
+        text: "No grammar lecture. Debates, stories, role-plays, team meetings, status updates, client calls, presentations and interview rounds: with you on the mic in every block. ₹1,599/month inclusive of taxes; a 3-month course, extendable. [Course page](/course-interactive-speaking).",
       },
       { t: "h2", text: "Between classes" },
       {

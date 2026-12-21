@@ -140,7 +140,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "How much does a full course cost at Learn With Smile?",
-        a: "Inclusive of taxes and paid monthly: Communication Fundamentals ₹1,499/month (most stay 4–6 months), Intermediate English Communication ₹1,999/month (8–12 months), Interactive Speaking ₹1,599/month (3–6 months), and GDPI & Interview Preparation ₹4,999 once for 13 classes in 4 weeks. No EMI or auto-debit.",
+        a: "Inclusive of taxes and paid monthly: Communication Fundamentals ₹1,499/month (3-month course, extendable), Intermediate English Communication ₹1,999/month (4-month course), Interactive Speaking ₹1,599/month (3-month course), and GDPI & Interview Preparation ₹4,999 once for 13 classes in 4 weeks. No EMI or auto-debit.",
       },
       {
         q: "Who should not join a spoken English course yet?",

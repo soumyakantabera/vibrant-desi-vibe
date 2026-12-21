@@ -4,7 +4,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** Hesitation in speaking English, the freeze, is usually a habit, not a vocabulary hole. If you know the words and still go silent, you need a room where you talk every hour (games, debates, 1-minute prompts), not another grammar PDF. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 2 live classes a week; most learners stay 3–6 months.",
+    text: "**Short answer.** Hesitation in speaking English, the freeze, is usually a habit, not a vocabulary hole. If you know the words and still go silent, you need a room where you talk every hour (games, debates, 1-minute prompts), not another grammar PDF. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 2 live classes a week; a 3-month course, extendable.",
   },
   {
     t: "p",

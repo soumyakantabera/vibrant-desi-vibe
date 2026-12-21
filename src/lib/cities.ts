@@ -272,7 +272,7 @@ export const CITIES: CityRecord[] = [
       },
       {
         q: "Which course suits a Chennai IT employee who freezes on calls?",
-        a: "Interactive Speaking: 2 live classes a week of 90 minutes, ₹1,599/month inclusive of taxes, about 6 learners; most notice a real difference in 3–6 months. It drills meetings, client calls and presentations until speaking under pressure feels routine.",
+        a: "Interactive Speaking: 2 live classes a week of 90 minutes, ₹1,599/month inclusive of taxes, about 6 learners; a 3-month course, extendable. It drills meetings, client calls and presentations until speaking under pressure feels routine.",
       },
     ],
   },
@@ -638,19 +638,19 @@ export function cityBody(city: CityRecord): ArticleBody {
         [
           "You understand English but cannot speak in full sentences",
           "[Communication Fundamentals](/course-communication-fundamentals)",
-          "3 × 60 min a week; most stay 4–6 months",
+          "3 × 60 min a week; 3 months, extendable",
           "₹1,499/month",
         ],
         [
           "Sentences work; tenses, flow and work writing do not",
           "[Intermediate English Communication](/course-intermediate-english)",
-          "2 × 90 min a week; 8–12 months",
+          "2 × 90 min a week; 4 months, extendable",
           "₹1,999/month",
         ],
         [
           "Your grammar is fine but you freeze in meetings and calls",
           "[Interactive Speaking](/course-interactive-speaking)",
-          "2 × 90 min a week; 3–6 months",
+          "2 × 90 min a week; 3 months, extendable",
           "₹1,599/month",
         ],
         [

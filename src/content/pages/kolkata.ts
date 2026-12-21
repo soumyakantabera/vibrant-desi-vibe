@@ -123,17 +123,17 @@ export const body: ArticleBody = [
     rows: [
       [
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "3 × 60 min a week · most stay 4–6 months · Bengali help when stuck",
+        "3 × 60 min a week · 3 months, extendable · Bengali help when stuck",
         "₹1,499/month",
       ],
       [
         "[Intermediate English Communication](/course-intermediate-english)",
-        "2 × 90 min a week · 8–12 months",
+        "2 × 90 min a week · 4 months, extendable",
         "₹1,999/month",
       ],
       [
         "[Interactive Speaking](/course-interactive-speaking)",
-        "2 × 90 min a week · 3–6 months",
+        "2 × 90 min a week · 3 months, extendable",
         "₹1,599/month",
       ],
       [

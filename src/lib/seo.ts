@@ -185,7 +185,7 @@ const HOME_FAQS: Faq[] = (() => {
     },
     {
       q: "How long will it take me?",
-      a: `It depends on where you start. Most learners stay ${F.stayShort} in ${F.name}, ${M.stayShort} in ${M.name} and ${S.stayShort} in ${S.name}. ${G.name} runs ${G.stayShort} before your interview. These are typical stays, not promises; the teacher gives you a timeline after hearing you speak.`,
+      a: `Each course has a set length: ${F.name} runs ${F.stayShort}, ${M.name} ${M.stayShort} and ${S.name} ${S.stayShort}. ${G.name} runs ${G.stayShort} before your interview. The monthly courses are extendable: if you need more time, you extend month by month. The teacher tells you which course fits after hearing you speak.`,
     },
     {
       q: "Can the teacher explain in Hindi or Bengali?",
@@ -1019,7 +1019,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "How soon can I expect to see real improvement in my spoken English?",
-        a: "Most learners notice a genuine difference in confidence and sentence fluency within 6–8 weeks of regular live classes, roughly 12–16 sessions in. Speaking in full sentences about your work typically takes 4–6 months of Communication Fundamentals (3 live classes a week), with practice in Bolo between classes.",
+        a: "Most learners notice a genuine difference in confidence and sentence fluency within 6–8 weeks of regular live classes, roughly 12–16 sessions in. Communication Fundamentals is a 3-month course (3 live classes a week), extendable if you need more time to speak in full sentences about your work, with practice in Bolo between classes.",
       },
       {
         q: "I studied in a Hindi or Bengali school, not an English one. Can I still get results like these?",
@@ -1466,7 +1466,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "How much does Business English cost at Learn With Smile?",
-        a: "Business English is taught inside two courses. Meetings, client calls and presentations: Interactive Speaking, ₹1,599 per month inclusive of taxes, usually 3–6 months, 2 live classes a week of 90 minutes, about 6 learners. Workplace emails and tone: Intermediate English Communication, ₹1,999 per month, usually 8–12 months. There is no material fee. Chat on WhatsApp.",
+        a: "Business English is taught inside two courses. Meetings, client calls and presentations: Interactive Speaking, ₹1,599 per month inclusive of taxes, a 3-month course, 2 live classes a week of 90 minutes, about 6 learners. Workplace emails and tone: Intermediate English Communication, ₹1,999 per month, a 4-month course. There is no material fee. Chat on WhatsApp.",
       },
       {
         q: "Does the course include scheduled 1:1 feedback?",
@@ -1483,7 +1483,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/how-long-to-learn-spoken-english",
     title: "How Long to Learn Spoken English: Honest Timelines",
     description:
-      "Full sentences in 4–6 months if you understand English; B1 to upper intermediate in 8–12; less freezing in 3–6. Why 30-day fluency is marketing.",
+      "Course lengths: 3 months for full sentences, 4 months from B1 towards upper intermediate, 3 months for less freezing. Why 30-day fluency is marketing.",
     shortTitle: "How Long to Learn Spoken English",
     keywords: [
       "how many months to speak english fluently india",
@@ -1495,11 +1495,11 @@ const RAW_PAGES: Record<string, PageSeo> = {
     dateModified: "2026-12-17",
     changefreq: "monthly",
     summary:
-      "Time-to-speaking guide for learners in India who already understand English. Full spoken sentences about work or studies: 4–6 months in Communication Fundamentals (3 × 60 min a week, ₹1,499/month). Around B1 to upper intermediate: 8–12 months in Intermediate English Communication (₹1,999/month). Speaking under pressure: 3–6 months in Interactive Speaking (₹1,599/month). Speaking minutes matter more than calendar months. Batch of around 6, 2 or 3 live classes a week.",
+      "Time-to-speaking guide for learners in India who already understand English. Full spoken sentences about work or studies: Communication Fundamentals, a 3-month course (3 × 60 min a week, ₹1,499/month). Around B1 to upper intermediate: Intermediate English Communication, a 4-month course (₹1,999/month). Speaking under pressure: Interactive Speaking, a 3-month course (₹1,599/month). All extendable. Speaking minutes matter more than calendar months. Batch of around 6, 2 or 3 live classes a week.",
     faqs: [
       {
         q: "How long does it take to learn to speak English?",
-        a: "If you understand English but cannot yet speak in full sentences, most adults need 4–6 months of live classes (3 a week, about 6 learners) to talk for 2 minutes about their studies or work without stopping. Moving from around B1 to upper intermediate usually takes 8–12 months. That assumes you actually speak in class: in a 25–40 student room the same calendar can deliver a tenth of the speaking minutes.",
+        a: "If you understand English but cannot yet speak in full sentences, start with Communication Fundamentals, a 3-month course of live classes (3 a week, about 6 learners). Moving from around B1 to upper intermediate is Intermediate English Communication, a 4-month course. Both are extendable if you need more time. That assumes you actually speak in class: in a 25–40 student room the same calendar can deliver a tenth of the speaking minutes.",
       },
       {
         q: "Can I become fluent in English in 30 days?",
@@ -1507,7 +1507,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "How long are the Learn With Smile courses?",
-        a: "The courses are continuous and paid one month at a time. Communication Fundamentals: 3 live classes a week of 60 minutes, ₹1,499/month; most learners stay 4–6 months, then move to Intermediate. Intermediate English Communication: 2 classes a week of 90 minutes, ₹1,999/month; 8–12 months to upper intermediate. Interactive Speaking: 2 classes a week of 90 minutes, ₹1,599/month; most notice a real difference in 3–6 months. GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999. All inclusive of taxes.",
+        a: "Each course has a set length and is paid one month at a time; you can extend it if you need more time. Communication Fundamentals: 3 live classes a week of 60 minutes, ₹1,499/month; a 3-month course, then Intermediate. Intermediate English Communication: 2 classes a week of 90 minutes, ₹1,999/month; a 4-month course, extendable. Interactive Speaking: 2 classes a week of 90 minutes, ₹1,599/month; a 3-month course, extendable. GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999. All inclusive of taxes.",
       },
     ],
   },
@@ -1632,12 +1632,12 @@ const RAW_PAGES: Record<string, PageSeo> = {
     priority: 0.8,
     changefreq: "monthly",
     summary:
-      "Hesitation in speaking English (freezing) is a habit, not a vocabulary hole. Interactive Speaking (most learners stay 3–6 months), ₹1,599/month, about 6 learners: games, debates, 1-minute prompts so you talk every hour. Spoken English first if you still cannot form a sentence.",
+      "Hesitation in speaking English (freezing) is a habit, not a vocabulary hole. Interactive Speaking (a 3-month course), ₹1,599/month, about 6 learners: games, debates, 1-minute prompts so you talk every hour. Spoken English first if you still cannot form a sentence.",
     dateModified: "2026-12-19",
     faqs: [
       {
         q: "I know English but freeze when I speak. Which class should I take?",
-        a: "Interactive Speaking. You already have the words; the checking step between thinking and speaking is the freeze. The class is games, debates, role-plays and 1-minute prompts in a batch of around 6, ₹1,599/month inclusive of taxes; most learners stay 3–6 months. Ananya’s standup story is this problem. If you cannot yet form a sentence, start with Spoken English instead.",
+        a: "Interactive Speaking. You already have the words; the checking step between thinking and speaking is the freeze. The class is games, debates, role-plays and 1-minute prompts in a batch of around 6, ₹1,599/month inclusive of taxes; a 3-month course. Ananya’s standup story is this problem. If you cannot yet form a sentence, start with Spoken English instead.",
       },
       {
         q: "Is an interactive English class just games, or will I actually speak?",
@@ -1783,7 +1783,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "How long does it take?",
-        a: `${LINEUP["interactive-speaking"].timeline} In ${LINEUP["intermediate-english"].name}, most learners need 8–12 months to move from B1 to upper intermediate.`,
+        a: `${LINEUP["interactive-speaking"].timeline} ${LINEUP["intermediate-english"].timeline}`,
       },
     ],
   },
@@ -1818,7 +1818,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Is Spoken English enough for client-facing work?",
-        a: "If you cannot yet hold a simple conversation, start with Spoken English for 6 months. Client-call drills on a sentence you cannot build yet will only deepen the freeze. If chat is already fine, Interactive Speaking (Business English) is the room.",
+        a: "If you cannot yet hold a simple conversation, start with Spoken English (Communication Fundamentals), a 3-month course. Client-call drills on a sentence you cannot build yet will only deepen the freeze. If chat is already fine, Interactive Speaking (Business English) is the room.",
       },
       {
         q: "Do I need accent training for client calls?",
@@ -1973,7 +1973,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/spoken-english.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For learners 16+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. Most learners need 4–6 months before they can talk for 2 minutes about their studies or work without stopping.",
+      "Communication Fundamentals: ₹1,499/month inclusive of taxes, 3 live classes a week of 60 minutes, about 6 learners, the same teacher. For learners 16+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. A 3-month course in three modules (Build the Base, Daily Life English, Real Conversations), extendable if you need more time.",
     extraFaqs: [
       {
         q: "What does Communication Fundamentals cost?",
@@ -1998,7 +1998,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/intermediate-english.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. The course is continuous: most learners need 8–12 months to move from B1 to upper intermediate.",
+      "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. A 4-month course, extendable if you need more time.",
     extraFaqs: [
       {
         q: "What does Intermediate English Communication cost?",
@@ -2018,7 +2018,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogImage: "/og/interactive-speaking.jpg",
     dateModified: "2026-12-16",
     summary:
-      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. Most learners notice a real difference in 3–6 months.",
+      "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. A 3-month course, one theme a month (Confident Conversations, Expanding Expression, Spontaneous Speaking), extendable if you need more time.",
     extraFaqs: [
       {
         q: "How do I stop freezing when I speak English under pressure?",
@@ -2030,7 +2030,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       },
       {
         q: "How long until I notice a difference?",
-        a: "Most learners notice a real difference in 3–6 months of regular attendance. It depends on coming to both classes a week and practising between them. We do not promise fluency in a set number of days.",
+        a: "Interactive Speaking is a 3-month course, one theme a month, extendable if you need more time. Progress depends on coming to both classes a week and practising between them. We do not promise fluency in a set number of days.",
       },
       {
         q: "What does Interactive Speaking cost?",

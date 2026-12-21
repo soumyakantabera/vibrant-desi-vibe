@@ -173,7 +173,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "And no fee changes the timeline. If you understand English but cannot yet speak in full sentences, full sentences about your work take about 4–6 months of consistent live classes; around B1 to upper intermediate takes 8–12 months. Paying three times more does not compress that. Anyone promising fluency in 30 days is selling you something, at any price.",
+    text: "And no fee changes the timeline. If you understand English but cannot yet speak in full sentences, Communication Fundamentals is a 3-month course of consistent live classes; around B1 towards upper intermediate is a 4-month course. Paying three times more does not compress that. Anyone promising fluency in 30 days is selling you something, at any price.",
   },
 
   { t: "h2", text: "Where free actually wins" },
@@ -194,19 +194,19 @@ export const body: ArticleBody = [
     rows: [
       [
         "Communication Fundamentals",
-        "3 × 60 min a week; most stay 4–6 months",
+        "3 × 60 min a week; 3 months, extendable",
         "Live batch, about 6 learners",
         "₹1,499/month",
       ],
       [
         "Intermediate English Communication",
-        "2 × 90 min a week; 8–12 months",
+        "2 × 90 min a week; 4 months, extendable",
         "Live batch, about 6 learners",
         "₹1,999/month",
       ],
       [
         "Interactive Speaking",
-        "2 × 90 min a week; 3–6 months",
+        "2 × 90 min a week; 3 months, extendable",
         "Live batch, about 6 learners",
         "₹1,599/month",
       ],

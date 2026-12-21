@@ -57,7 +57,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Communication Fundamentals: when building sentences is the gap" },
   {
     t: "p",
-    text: "Communication Fundamentals starts with a complete brush-up of the basics, then sentence patterns, everyday and work vocabulary, and longer answers. It is for learners who learnt English at school and lost it, people who read more than they speak, and anyone who still translates in their head. Most learners stay 4–6 months, then move to Intermediate. You speak in every class, in a batch of around 6, and the teacher can explain a word or grammar point in Hindi or Bengali when you are stuck. See [how long it takes](/how-long-to-learn-spoken-english) and Kavya’s story on [real results](/success-stories).",
+    text: "Communication Fundamentals starts with a complete brush-up of the basics, then sentence patterns, everyday and work vocabulary, and longer answers. It is for learners who learnt English at school and lost it, people who read more than they speak, and anyone who still translates in their head. It is a 3-month course, extendable, and then most learners move to Intermediate. You speak in every class, in a batch of around 6, and the teacher can explain a word or grammar point in Hindi or Bengali when you are stuck. See [how long it takes](/how-long-to-learn-spoken-english) and Kavya’s story on [real results](/success-stories).",
   },
 
   { t: "h2", text: "Interactive English: when freeze is the gap" },
@@ -78,7 +78,7 @@ export const body: ArticleBody = [
     items: [
       "Do not buy IELTS because a cousin went abroad. Sit it with the test board when a **form** asks: we do not sell that paper.",
       "Do not buy 1:1 chat apps if you cannot form a sentence yet. There is nothing to practise.",
-      "Do not buy a one-month fluency pack. Speaking comfortably about your work usually takes 4–6 months of live classes if you are rebuilding the basics.",
+      "Do not buy a one-month fluency pack. Rebuilding the basics is a 3-month course of live classes, extended if you need more time.",
       "GDPI & Interview Preparation is for people who already speak and have an interview or admission round in the next few weeks: 13 classes in 4 weeks, ₹4,999. Sneha’s story is that lane. If you cannot form a sentence yet, start with Communication Fundamentals.",
     ],
   },
