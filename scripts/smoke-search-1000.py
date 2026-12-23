@@ -164,7 +164,7 @@ NATIONAL = [
     ("english conversation for hr phone screen", "/blog/english-conversation-practice-dialogues", "hr", None),
     ("how to speak english fluently", "/how-to-speak-english-fluently", "fluent", "₹999"),
     ("can i learn english in 30 days", "/how-to-speak-english-fluently", "30 days", None),
-    ("english speaking test online free", "/english-speaking-level-test", "level", "₹1,499"),
+    ("english speaking test online free", "/english-speaking-level-test", "level", "₹1,399"),
     ("check my english speaking level", "/english-speaking-level-test", "a1", None),
     ("english speaking test in hindi", "/english-speaking-level-test", "level", None),
     ("english bolne ka level test", "/english-speaking-level-test", "level", None),

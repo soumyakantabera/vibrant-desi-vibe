@@ -60,6 +60,13 @@ const C: Record<Paint, { solid: string; soft: string; tail: string; ring: string
       ring: "border-tile-saffron/35",
       mark: "bg-[linear-gradient(#fbdcc4,#fbdcc4)]",
     },
+    red: {
+      solid: "bg-tile-red",
+      soft: "bg-terra-soft",
+      tail: "bg-tile-red/45",
+      ring: "border-tile-red/35",
+      mark: "bg-[linear-gradient(#f8d3da,#f8d3da)]",
+    },
     violet: {
       solid: "bg-tile-violet",
       soft: "bg-plum-soft",

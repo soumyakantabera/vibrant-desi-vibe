@@ -94,8 +94,8 @@ export const body: ArticleBody = [
     label: "Batch of six",
     lines: [
       "25 minutes ÷ 6 students ≈ **4–5 minutes** of speaking per class",
-      "× 13 classes a month (3 a week) ≈ **~55 minutes** a month",
-      "₹1,499 ÷ 55 ≈ **₹27 per minute of your own speech**",
+      "× 12 classes a month (3 a week) ≈ **~50 minutes** a month",
+      "₹1,399 ÷ 50 ≈ **₹28 per minute of your own speech**",
     ],
   },
   {
@@ -201,10 +201,16 @@ export const body: ArticleBody = [
     head: ["Course", "Duration", "Format", "Fee"],
     rows: [
       [
+        "Basic Spoken English",
+        "2 × 90 min a week; 6 months",
+        "Live batch, about 6 learners, explained in Hindi or Bengali",
+        "₹1,199/month",
+      ],
+      [
         "Communication Fundamentals",
         "3 × 60 min a week; 3 months, extendable",
         "Live batch, about 6 learners",
-        "₹1,499/month",
+        "₹1,399/month",
       ],
       [
         "Intermediate English Communication",

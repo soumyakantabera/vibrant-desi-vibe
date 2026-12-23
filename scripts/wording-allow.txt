@@ -172,3 +172,4 @@ src/lib/courses.ts:Not for complete beginners.
 src/lib/courses.ts:Not complete beginners. Communication Fundamentals
 # Required audience line on the Class 12 guides (December 2026)
 src/content/pages/class-12-guides.ts:Not a beginner course.
+src/lib/course-fit.ts:if (/beginner|hindi|bengali/

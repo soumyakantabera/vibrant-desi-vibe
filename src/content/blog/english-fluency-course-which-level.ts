@@ -56,7 +56,7 @@ export const body: ArticleBody = [
       [
         "Building sentences",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "3 × 60 min a week · ₹1,499/month",
+        "3 × 60 min a week · ₹1,399/month",
         "3 months, extendable",
       ],
       [

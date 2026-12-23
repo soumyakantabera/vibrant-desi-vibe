@@ -120,7 +120,7 @@ function Visuals({ level }: { level: BoloLevel }) {
             <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/70">
               All of it, every month
             </span>
-            <span className="text-3xl font-extrabold">From ₹1,499/month</span>
+            <span className="text-3xl font-extrabold">From ₹1,199/month</span>
             <span className="block text-sm text-white/80">
               Communication Fundamentals · inclusive of taxes
             </span>

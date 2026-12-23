@@ -16,14 +16,14 @@ const NEXT: { icon: IconName; title: string; line: string; to: string; hash?: st
   },
   {
     icon: "translate",
-    title: "Hindi or Bengali help",
-    line: "Communication Fundamentals: the teacher can explain in Hindi or Bengali when you are stuck.",
-    to: "/course-communication-fundamentals",
-    hash: "hindi-bengali-support",
+    title: "Learn from Hindi or Bengali",
+    line: "Basic Spoken English: the teacher explains in Hindi or Bengali and you speak in English.",
+    to: "/course-spoken-english",
+    hash: "learn-from",
   },
   {
     icon: "book",
-    title: "All four courses",
+    title: "All five courses",
     line: "Fees, classes a week and who each one is for, on one page.",
     to: "/english-class-fees-india",
     hash: "fees",
@@ -48,7 +48,8 @@ export function ClosedPage(_props: { path: string }) {
               This page has <span className="text-sunshine">closed</span>
             </h1>
             <p className="mt-5 text-lg text-white/95">
-              Classes are now in English for learners 16+. Existing learners finish as promised.
+              The course you are looking for has a new page: Basic Spoken English, explained in
+              Hindi or Bengali, for learners 16+.
             </p>
             <div className="mt-7">
               <ConsultCta tone="dark" chatMessage={WA} facts={false} levelTest />

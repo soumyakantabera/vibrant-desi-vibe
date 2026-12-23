@@ -187,7 +187,7 @@ export function PackageBand({ title }: { title?: string }) {
             One fee · the complete package
           </p>
           <h2 className="mt-2 font-extrabold text-ink section-title">
-            {title ?? <>Live classes, the Bolo app and the same teacher, from ₹1,499/month.</>}
+            {title ?? <>Live classes, the Bolo app and the same teacher, from ₹1,199/month.</>}
           </h2>
         </div>
         <Link
@@ -1062,6 +1062,7 @@ export function MarketCompare() {
 /* --------------------------------------------------------------- pricing */
 
 const PLAN_ORDER: FeeSlug[] = [
+  "spoken-english",
   "communication-fundamentals",
   "intermediate-english",
   "interactive-speaking",
@@ -1081,8 +1082,21 @@ type PlanCopy = {
 };
 
 const PLAN_COPY: Record<FeeSlug, PlanCopy> = {
-  "communication-fundamentals": {
+  "spoken-english": {
     tag: "Start here",
+    icon: "translate",
+    image: IMG.spokenEnglish,
+    for: "You cannot make simple English sentences yet and want help in Hindi or Bengali.",
+    highlights: [
+      "Explained in Hindi or Bengali, spoken in English",
+      "30 minutes of grammar, then an hour of speaking",
+      "Introduce yourself, talk about your day, make a call",
+    ],
+    path: "/course-spoken-english",
+    tone: "terra",
+  },
+  "communication-fundamentals": {
+    tag: "Brush up",
     icon: "mic",
     image: IMG.spokenEnglish,
     for: "You know some English and want to speak it. Starts with a complete brush-up of the basics.",
@@ -1302,7 +1316,7 @@ export function ConsultStrip() {
 
 function CourseGuideLink({ slug }: { slug: FeeSlug }) {
   const cls = "font-bold text-brand-deep underline underline-offset-4 hover:text-brand";
-  if (slug === "communication-fundamentals")
+  if (slug === "spoken-english" || slug === "communication-fundamentals")
     return (
       <Link to="/how-to-speak-english-fluently" className={cls}>
         How to speak English fluently: the guide

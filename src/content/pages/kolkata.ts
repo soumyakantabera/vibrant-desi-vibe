@@ -50,7 +50,7 @@ export const body: ArticleBody = [
       ["Your speaking time in a 60-min class", "1–2 minutes", "8–10 minutes"],
       ["Commute, 2 or 3 times a week", "45–90 min each way", "None"],
       ["Class recordings", "Rarely", "Every class"],
-      ["Fee", "₹1,500–₹6,000 for 3 months", "From ₹1,499/month, inclusive of taxes"],
+      ["Fee", "₹1,500–₹6,000 for 3 months", "From ₹1,199/month, inclusive of taxes"],
     ],
   },
   {
@@ -122,9 +122,14 @@ export const body: ArticleBody = [
     head: ["Course", "Classes", "Fee"],
     rows: [
       [
+        "[Basic Spoken English](/course-spoken-english)",
+        "2 × 90 min a week · 6 months · explained in Bengali or Hindi",
+        "₹1,199/month",
+      ],
+      [
         "[Communication Fundamentals](/course-communication-fundamentals)",
         "3 × 60 min a week · 3 months, extendable · Bengali help when stuck",
-        "₹1,499/month",
+        "₹1,399/month",
       ],
       [
         "[Intermediate English Communication](/course-intermediate-english)",

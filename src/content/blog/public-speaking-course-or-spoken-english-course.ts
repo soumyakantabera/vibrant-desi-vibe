@@ -77,7 +77,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "you cannot build the sentences",
-        "[Communication Fundamentals](/course-communication-fundamentals) · ₹1,499/month",
+        "[Communication Fundamentals](/course-communication-fundamentals) · ₹1,399/month",
       ],
       [
         "the sentences come out with errors and fillers",

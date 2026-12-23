@@ -31,13 +31,14 @@ const MAIN: NavItem[] = [
 ];
 
 const COURSE_ICON: Record<CourseSlug, IconName> = {
+  "spoken-english": "translate",
   "communication-fundamentals": "mic",
   "intermediate-english": "trend",
   "interactive-speaking": "headset",
   "gdpi-preparation": "messages",
 };
 
-/** The four courses in ladder order, with format and fee from src/lib/fees.ts. */
+/** The five courses in ladder order, with format and fee from src/lib/fees.ts. */
 const ENGLISH_COURSES: { to: string; label: string; icon: IconName; inr: string }[] =
   LINEUP_ORDER.map((slug) => {
     const c = LINEUP[slug];

@@ -45,7 +45,7 @@ export type Block =
  * Only numbers the site already states and sources: no invented data.
  */
 /** The four chart hues (site tiles), validated for colourblind separation. */
-export type VizColor = "green" | "blue" | "saffron" | "violet";
+export type VizColor = "green" | "blue" | "saffron" | "violet" | "red";
 
 export type BarsBlock = {
   t: "bars";

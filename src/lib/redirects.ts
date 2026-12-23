@@ -20,21 +20,15 @@ export const REDIRECTS: Record<string, string> = {
   "/english-speaking-test-bengali": "/english-speaking-level-test",
   // /course-business-english redirected to Interactive Speaking from 4 to
   // 29 Nov 2026. It is a page again: the Business English landing page.
-  // Basic Spoken English and its Hindi-, Bengali- and Marathi-medium versions
-  // closed in December 2026. Their addresses go straight to Communication
-  // Fundamentals (Hindi and Bengali to its "Hindi and Bengali support"
-  // section). `?via=` lets <WaSourceTag> name the old address in the first
-  // WhatsApp message, so lead quality from these addresses can be checked for
-  // a month (if they still bring mostly beginners, noindex them instead).
-  // Current Basic learners finish their batches as promised.
   // December 2026 audit: the IT professionals and software engineers pages
   // shared over half their wording; they are one page now.
   "/english-for-it-professionals-india": "/english-for-software-engineers-india",
-  "/course-spoken-english": "/course-communication-fundamentals?via=basic",
-  "/course-spoken-english-hindi":
-    "/course-communication-fundamentals?via=hindi#hindi-bengali-support",
-  "/course-spoken-english-bengali":
-    "/course-communication-fundamentals?via=bengali#hindi-bengali-support",
+  // Basic Spoken English reopened on 23 December 2026 as one page with a Hindi
+  // and a Bengali block; the old per-language addresses land on those blocks.
+  "/course-spoken-english-hindi": "/course-spoken-english#hindi",
+  "/course-spoken-english-bengali": "/course-spoken-english#bengali",
+  // No Marathi teaching: still Communication Fundamentals. `?via=` lets
+  // <WaSourceTag> name the old address in the first WhatsApp message.
   "/course-spoken-english-marathi": "/course-communication-fundamentals?via=marathi",
   // The 2-month Interview Preparation course was retired December 2026. The
   // 1-month GDPI course teaches the same HR round (intro, strengths, why us)
@@ -56,6 +50,5 @@ export const REDIRECTS: Record<string, string> = {
 export const MOVED_MARKDOWN = [
   "/book-free-demo",
   "/free-consultation",
-  "/course-spoken-english",
   "/spoken-english-classes-delhi",
 ] as const;

@@ -79,17 +79,17 @@ fi
 if ! grep -q 'g.page' dist/index.html; then
   echo "::error::index.html is missing Google Business sameAs"; exit 1
 fi
-if ! grep -q '₹1,499' dist/course-communication-fundamentals.html; then
-  echo "::error::Communication Fundamentals page missing ₹1,499"; exit 1
+if ! grep -q '₹1,399' dist/course-communication-fundamentals.html; then
+  echo "::error::Communication Fundamentals page missing ₹1,399"; exit 1
 fi
 # One list, India only, in rupees. No foreign price in titles, machine files
 # or the script bundle. Another company's "$10/hour" stays.
 if grep -E '<title>[^<]*(\$49|\$79|\$99|USD)' dist/*.html; then
   echo "::error::A page title left the India rupee price"; exit 1
 fi
-for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-communication-fundamentals.html; do
-  if ! grep -q '₹1,499' "$f"; then
-    echo "::error::$f is missing the ₹1,499 starting fee"; exit 1
+for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-spoken-english.html; do
+  if ! grep -q '₹1,199' "$f"; then
+    echo "::error::$f is missing the ₹1,199 starting fee"; exit 1
   fi
   if sed 's/~\?\$10\/hour//g' "$f" | grep -qE '\$49|\$79|\$89|\$99|USD'; then
     echo "::error::$f has a foreign price; courses are India only"; exit 1

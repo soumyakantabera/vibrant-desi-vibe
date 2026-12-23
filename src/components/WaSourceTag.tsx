@@ -14,9 +14,6 @@ const HAS_PAGE_TAG = /\(From the /;
  */
 const VIA_KEY = "lws-via";
 const VIA_LABEL: Record<string, string> = {
-  basic: "the old Basic Spoken English page",
-  hindi: "the old Hindi-medium course page",
-  bengali: "the old Bengali-medium course page",
   marathi: "the old Marathi-medium course page",
 };
 

@@ -239,8 +239,19 @@ export const COURSE_PACKAGE: Record<
     videoTag: VideoCourse;
   }
 > = {
+  "spoken-english": {
+    live: "Two 90-minute classes a week: 30 minutes on one pattern, explained in Hindi or Bengali, then an hour of speaking it in English with correction.",
+    portal:
+      "Everyday words, short sentence patterns, reading aloud and your first recorded answers.",
+    videos:
+      "How to start speaking, grammar you actually use, and what to say when your mind goes blank.",
+    review:
+      "Every week your teacher reviews your reading aloud and recorded sentences, and points out what to say again.",
+    teacher: "The same teacher every class, who can explain in Hindi or Bengali.",
+    videoTag: "Fundamentals",
+  },
   "communication-fundamentals": {
-    live: "Three 60-minute classes a week. Each class sets one speaking job (introduce yourself, describe your work, give an opinion, a short phone call) and everyone speaks several times with correction.",
+    live: "Three 60-minute classes a week, 12 a month. Each class sets one speaking job (introduce yourself, describe your work, give an opinion, a short phone call) and everyone speaks several times with correction.",
     portal:
       "Sentence patterns and words for the week's speaking job, reading aloud and short recorded answers.",
     videos:
@@ -313,5 +324,5 @@ export const MARKET_PRICE: [string, string, string, string] = [
   "₹299–₹2,500 / month",
   "₹2,700–₹5,500 / month",
   "₹1,500–₹6,000 / 3 months",
-  "₹1,499–₹1,999 / month",
+  "₹1,199–₹1,999 / month",
 ];

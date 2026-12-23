@@ -33,7 +33,7 @@ export function stateBody(st: StateInfo): ArticleBody {
   return [
     {
       t: "p",
-      text: `**Short answer.** ${st.intro} Learn With Smile teaches live online in batches of about 6: [${mc.label}](${mc.path}) is ₹1,499/month inclusive of taxes, 3 live classes a week, with practice in the [Bolo app](/bolo) and a weekly teacher review.`,
+      text: `**Short answer.** ${st.intro} Learn With Smile teaches live online in batches of about 6: [${mc.label}](${mc.path}) is ₹1,399/month inclusive of taxes, 3 live classes a week, with practice in the [Bolo app](/bolo) and a weekly teacher review.`,
     },
     { t: "h2", text: `Where English matters in ${st.name}` },
     {
@@ -56,7 +56,7 @@ export function stateBody(st: StateInfo): ArticleBody {
         ...st.prices.map((p) => [p.what, p.range]),
         [
           "**Learn With Smile**: live batch of about 6 + Bolo app + weekly review + same teacher",
-          "**₹1,499/month** (Communication Fundamentals, 3 classes a week)",
+          "**₹1,399/month** (Communication Fundamentals, 3 classes a week)",
         ],
       ],
     },

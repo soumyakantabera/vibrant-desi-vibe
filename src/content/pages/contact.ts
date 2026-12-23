@@ -42,7 +42,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Fees are on the [fees page](/english-class-fees-india): from ₹1,499/month inclusive of taxes, billed one month at a time.",
+    text: "Fees are on the [fees page](/english-class-fees-india): from ₹1,199/month inclusive of taxes, billed one month at a time.",
   },
 
   { t: "h2", text: "Complaints and policies" },

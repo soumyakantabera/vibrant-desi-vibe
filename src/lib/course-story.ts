@@ -32,12 +32,50 @@ export type CourseStory = {
   next: { slug: CourseSlug; why: string } | null;
 };
 
+const B = LINEUP["spoken-english"];
 const F = LINEUP["communication-fundamentals"];
 const M = LINEUP["intermediate-english"];
 const S = LINEUP["interactive-speaking"];
 const G = LINEUP["gdpi-preparation"];
 
 export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
+  "spoken-english": {
+    searchLine: "Learn spoken English from Hindi or Bengali, from the first sentence",
+    answer: `${B.name} is for learners in India who cannot make simple English sentences yet: the teacher explains in Hindi or Bengali, and you say it in English. It runs live online, 2 live classes a week of 90 minutes, in a batch of about 6 with the same teacher.`,
+    person:
+      "Someone who thinks in Hindi or Bengali and knows English words, but not how to join them.",
+    moment: "They know what they want to say. The English sentence does not come.",
+    forYou: [
+      "You cannot make simple English sentences yet",
+      "You want explanations in Hindi or Bengali",
+      "You learn better in a small batch than from an app",
+      "You can come to 2 live classes a week",
+    ],
+    notForYou: [
+      `You already speak in simple sentences: take ${F.name}`,
+      "You want a class taught only in English",
+      "You are under 16",
+      "You want a class every day",
+    ],
+    inClass: [
+      {
+        title: "30 minutes: one pattern",
+        body: "The teacher explains one grammar point in Hindi or Bengali, with sentences you will use this week.",
+      },
+      {
+        title: "60 minutes: you speak",
+        body: "Questions, short turns and role-plays in English. About 6 in the batch, so your turn keeps coming back.",
+      },
+      {
+        title: "Corrected as you speak",
+        body: "The teacher fixes the sentence and you say it again. Old patterns return in later classes.",
+      },
+    ],
+    next: {
+      slug: "communication-fundamentals",
+      why: `Most learners move on to ${F.name} once simple sentences come easily.`,
+    },
+  },
   "communication-fundamentals": {
     searchLine: "Spoken English for learners who want to speak, not just read",
     answer: `${F.name} is for learners in India who know some English and want to speak it: it starts with a complete brush-up of the basics, then you speak in every class. It runs live online, ${F.format}, in a batch of about 6 with the same teacher.`,
@@ -51,7 +89,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
       "You can come to 3 live classes a week",
     ],
     notForYou: [
-      "You cannot read simple English yet",
+      `You cannot read simple English yet: start with ${B.name}`,
       "You are under 16",
       "You want a class every day",
       `Your grammar is fine and you only freeze under pressure: take ${S.name}`,

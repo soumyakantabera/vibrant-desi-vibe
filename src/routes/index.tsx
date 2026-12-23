@@ -462,7 +462,7 @@ function WhoFor() {
 /* 3 ─ Choose your course ──────────────────────────────────────────────── */
 
 /** Desktop: each card a step higher than the last, so the row reads as a ladder. */
-const RISE = ["lg:mt-24", "lg:mt-16", "lg:mt-8", "lg:mt-0"];
+const RISE = ["lg:mt-24", "lg:mt-[4.5rem]", "lg:mt-12", "lg:mt-6", "lg:mt-0"];
 
 function feeParts(c: CourseFacts): { big: string; small: string } {
   return c.perWeek === null
@@ -474,12 +474,12 @@ function Courses() {
   return (
     <section id="pricing" className="section scroll-mt-20 bg-paper" data-cta-location="pricing">
       <div className="container-x">
-        <span className="eyebrow">Four courses, one ladder</span>
+        <span className="eyebrow">Five courses, one ladder</span>
         <h2 className="section-title mt-3 max-w-2xl">Choose your course</h2>
         <p className="mt-2 text-sm font-semibold text-ink/70 md:text-base">
           A teacher tells you which step is yours before you join.
         </p>
-        <ol id="all-courses" className="mt-8 grid gap-4 lg:grid-cols-4 lg:gap-5">
+        <ol id="all-courses" className="mt-8 grid gap-4 lg:grid-cols-5 lg:gap-4">
           {LINEUP_ORDER.map((slug, i) => {
             const c = LINEUP[slug];
             const golden = slug === "gdpi-preparation";
@@ -510,7 +510,7 @@ function Courses() {
                       </span>
                     ) : (
                       <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-deep">
-                        {c.minLevel ? `From ${c.minLevel}` : "Basics brush-up"}
+                        {c.minLevel ? `From ${c.minLevel}` : c.startLabel}
                       </span>
                     )}
                   </span>

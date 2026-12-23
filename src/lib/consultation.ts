@@ -24,6 +24,7 @@ import { CONSULT_SUBTITLE, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 export const CONSULTATION_PATH = "/course-consultation";
 
+const B = LINEUP["spoken-english"];
 const F = LINEUP["communication-fundamentals"];
 const M = LINEUP["intermediate-english"];
 const S = LINEUP["interactive-speaking"];
@@ -79,7 +80,7 @@ export const CONSULTATION_PROOF: {
     icon: "book",
     kicker: "Get",
     title: "One course, in writing",
-    body: "Course, batch and fee on WhatsApp the same day. Or an honest “not yet”.",
+    body: "Course, batch and fee on WhatsApp the same day. Or an honest answer that we are not the right fit.",
     tone: "indigo",
   },
   {
@@ -106,8 +107,8 @@ export const CONSULTATION_WALK_AWAY: {
   {
     icon: "check",
     color: "sunshine",
-    title: "One course, not four",
-    body: `${F.name}, ${M.name}, ${S.name} or ${G.name}: one of them, with the batch, slot and fee in writing on WhatsApp the same day. Or an honest “not yet” and why.`,
+    title: "One course, not five",
+    body: `${B.name}, ${F.name}, ${M.name}, ${S.name} or ${G.name}: one of them, with the batch, slot and fee in writing on WhatsApp the same day. Or an honest “we are not the right fit” and why.`,
   },
   {
     icon: "book",
@@ -203,7 +204,7 @@ export const CONSULTATION_QUERIES: { icon: IconName; text: string }[] = [
   { icon: "clock", text: "Which evening batch fits around my job or college?" },
   {
     icon: "languages",
-    text: `Can the teacher explain in Hindi or Bengali when I'm stuck? (In ${F.name}, yes; classes are in English.)`,
+    text: `Can the teacher explain in Hindi or Bengali when I'm stuck? (Yes: ${B.name} is explained in Hindi or Bengali, and in ${F.name} the teacher can help when you are stuck.)`,
   },
   {
     icon: "clipboard",
@@ -253,8 +254,7 @@ export const CONSULTATION_VS_MARKET: {
     them: "1:1 call apps",
     theirSession:
       "No level check. You pick a 15-minute call and talk. Useful once you can already speak.",
-    weDoInstead:
-      "A teacher hears your level first and places you in one course, or says “not yet”.",
+    weDoInstead: "A teacher hears your level first and places you in one course.",
   },
   {
     icon: "globe",
@@ -289,7 +289,7 @@ export const CONSULTATION_VS_MARKET: {
 export const CONSULTATION_FAQS: { q: string; a: string }[] = [
   {
     q: "What happens in the live course consultation?",
-    a: "It is a live session in a small group with an English teacher. Each person speaks for about a minute about their studies or work and hears their level. The teacher explains how the courses work and answers questions. The same day, you get your course, batch and fee in writing on WhatsApp, or an honest “not yet”.",
+    a: "It is a live session in a small group with an English teacher. Each person speaks for about a minute about their studies or work and hears their level. The teacher explains how the courses work and answers questions. The same day, you get your course, batch and fee in writing on WhatsApp, or an honest answer that we are not the right fit.",
   },
   {
     q: "Is the consultation free?",
@@ -305,7 +305,7 @@ export const CONSULTATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do you decide which course I should take?",
-    a: `From how you speak, not from a brochure. Know some English but need the basics again, or freeze when you speak → ${F.name} (${F.monthly}, 3 live classes a week). Talk about familiar topics with errors → ${M.name} (${M.monthly}, 2 a week). Grammar fine, freeze under pressure → ${S.name} (${S.monthly}, 2 a week). Interview or admission round within weeks → ${G.name} (${G.display}, 13 classes in 4 weeks). If you cannot yet make simple sentences, we say “not yet” and point you to starter guides.`,
+    a: `From how you speak, not from a brochure. Starting with first sentences → ${B.name} (${B.monthly}, 2 a week, explained in Hindi or Bengali). Know some English but need the basics again, or freeze when you speak → ${F.name} (${F.monthly}, 3 live classes a week). Talk about familiar topics with errors → ${M.name} (${M.monthly}, 2 a week). Grammar fine, freeze under pressure → ${S.name} (${S.monthly}, 2 a week). Interview or admission round within weeks → ${G.name} (${G.display}, 13 classes in 4 weeks).`,
   },
   {
     q: "Is the consultation a class or a demo?",

@@ -87,11 +87,11 @@ export const LEVEL_BANDS: LevelBand[] = [
     id: "a1",
     min: 0,
     max: 2,
-    name: "Not yet",
+    name: "First sentences",
     cefr: "around A1",
-    headline: "Not yet. Our live classes would move too fast for you right now.",
+    headline: "Start from the first sentence, with help in Hindi or Bengali.",
     meaning:
-      "Our courses are for learners who already understand English and cannot speak it yet. Read and listen to simple English for a few weeks, then take this check again. You can also send a voice note and a teacher will tell you honestly where you stand.",
+      "You know some words, but the sentence does not come yet. Basic Spoken English builds it step by step: the teacher explains in Hindi or Bengali and you speak in English.",
   },
   {
     id: "a2",
@@ -124,7 +124,7 @@ export const LEVEL_BANDS: LevelBand[] = [
   },
 ];
 
-export type LevelRoomId = "fundamentals" | "intermediate" | "interactive" | "gdpi";
+export type LevelRoomId = "basic" | "fundamentals" | "intermediate" | "interactive" | "gdpi";
 export type LevelRoom = { id: LevelRoomId; path: string; title: string; fee: string };
 
 const room = (id: LevelRoomId, slug: keyof typeof LINEUP, fee: string): LevelRoom => ({
@@ -135,6 +135,7 @@ const room = (id: LevelRoomId, slug: keyof typeof LINEUP, fee: string): LevelRoo
 });
 
 export const LEVEL_ROOMS: Record<LevelRoomId, LevelRoom> = {
+  basic: room("basic", "spoken-english", `2 × 90 min a week · ${LINEUP["spoken-english"].monthly}`),
   fundamentals: room(
     "fundamentals",
     "communication-fundamentals",
@@ -161,19 +162,13 @@ export function bandFor(score: number): LevelBand {
   return LEVEL_BANDS.find((b) => score >= b.min && score <= b.max) ?? LEVEL_BANDS[0];
 }
 
-/** Where a "not yet" result sends people: a plain guide, no booking. */
-export const NOT_YET_GUIDE = {
-  path: "/how-long-to-learn-spoken-english",
-  title: "How long spoken English takes",
-};
-
 /**
  * One course per result. GDPI only for an interview within a month at the top
- * band. Scores 0-2 get no course: the answer is "not yet", with no booking.
+ * band. Scores 0-2 start with Basic Spoken English.
  */
-export function roomFor(score: number, goal: LevelGoal, deadline: LevelDeadline): LevelRoom | null {
+export function roomFor(score: number, goal: LevelGoal, deadline: LevelDeadline): LevelRoom {
   const band = bandFor(score);
-  if (band.id === "a1") return null;
+  if (band.id === "a1") return LEVEL_ROOMS.basic;
   if (band.id === "a2") return LEVEL_ROOMS.fundamentals;
   if (band.id === "b1") return LEVEL_ROOMS.intermediate;
   return goal === "interviews" && deadline === "1m" ? LEVEL_ROOMS.gdpi : LEVEL_ROOMS.interactive;
@@ -211,7 +206,7 @@ export const LEVEL_KEY_ROWS: string[][] = LEVEL_BANDS.map((b) => [
   bandRange(b),
   `${b.name} (${b.cefr})`,
   b.id === "a1"
-    ? "No course yet: a starter guide, or a voice note to a teacher"
+    ? `${R.basic.title}: ${R.basic.fee}`
     : b.id === "b1"
       ? `${R.intermediate.title}: ${R.intermediate.fee}`
       : b.id === "b2"

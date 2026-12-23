@@ -424,8 +424,13 @@ function ChipBand({
  */
 export const LADDER: { slug: string; step: string; who: string }[] = [
   {
-    slug: "communication-fundamentals",
+    slug: "spoken-english",
     step: "Start here",
+    who: "First sentences, explained in Hindi or Bengali",
+  },
+  {
+    slug: "communication-fundamentals",
+    step: "Brush up",
     who: "Knows some English, needs the basics brushed up",
   },
   {

@@ -131,7 +131,7 @@ const DECISION_POSTS: BlogPost[] = [
       "how many hours to learn english speaking",
     ],
     shortAnswer:
-      "It is worth it if you have one clear goal, can attend 2 or 3 fixed live classes a week for months, practise 15–20 minutes between classes, and can pay month by month (from ₹1,499/month here, inclusive of taxes). If three of the seven checks fail, wait.",
+      "It is worth it if you have one clear goal, can attend 2 or 3 fixed live classes a week for months, practise 15–20 minutes between classes, and can pay month by month (from ₹1,199/month here, inclusive of taxes). If three of the seven checks fail, wait.",
     sources: [SRC.niti, SRC.ets, SRC.cambridgeHours],
     faqs: [
       {
@@ -140,7 +140,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "How much does a full course cost at Learn With Smile?",
-        a: "Inclusive of taxes and paid monthly: Communication Fundamentals ₹1,499/month (3-month course, extendable), Intermediate English Communication ₹1,999/month (4-month course), Interactive Speaking ₹1,599/month (3-month course), and GDPI & Interview Preparation ₹4,999 once for 13 classes in 4 weeks. No EMI or auto-debit.",
+        a: "Inclusive of taxes and paid monthly: Basic Spoken English ₹1,199/month (6-month course), Communication Fundamentals ₹1,399/month (3-month course, extendable), Intermediate English Communication ₹1,999/month (4-month course), Interactive Speaking ₹1,599/month (3-month course), and GDPI & Interview Preparation ₹4,999 once for 13 classes in 4 weeks. No EMI or auto-debit.",
       },
       {
         q: "Who should not join a spoken English course yet?",
@@ -177,7 +177,7 @@ const DECISION_POSTS: BlogPost[] = [
       "which english course should i take",
     ],
     shortAnswer:
-      "Can't build sentences yet: Communication Fundamentals (₹1,499/month, 3 × 60 min a week, starting with a brush-up). Errors and fillers: Intermediate English Communication (₹1,999/month, 2 × 90 min a week). Know it but freeze: Interactive Speaking (₹1,599/month, 2 × 90 min a week). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks).",
+      "First sentences, from Hindi or Bengali: Basic Spoken English (₹1,199/month, 2 × 90 min a week). Understand but can't build sentences yet: Communication Fundamentals (₹1,399/month, 3 × 60 min a week, starting with a brush-up). Errors and fillers: Intermediate English Communication (₹1,999/month, 2 × 90 min a week). Know it but freeze: Interactive Speaking (₹1,599/month, 2 × 90 min a week). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks).",
     sources: [SRC.cambridgeHours],
     faqs: [
       {
@@ -352,7 +352,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a course to improve communication skills in English?",
-        a: "Learn With Smile’s Interactive Speaking (2 live classes a week, ₹1,599/month inclusive of taxes, about 6 learners) practises meetings, calls, presentations and polite disagreement. If full sentences are still hard, Communication Fundamentals (₹1,499/month) comes first.",
+        a: "Learn With Smile’s Interactive Speaking (2 live classes a week, ₹1,599/month inclusive of taxes, about 6 learners) practises meetings, calls, presentations and polite disagreement. If full sentences are still hard, Communication Fundamentals (₹1,399/month) comes first.",
       },
     ],
     howTo: {
@@ -453,7 +453,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a spoken English course taught in Hindi?",
-        a: "The class is in English, with support in Hindi. In Learn With Smile’s Communication Fundamentals the teacher can explain in Hindi when a concept stalls, then moves you back to English. 3 live classes a week, ₹1,499/month inclusive of taxes, in a batch of about 6 learners.",
+        a: "The class is in English, with support in Hindi. In Learn With Smile’s Communication Fundamentals the teacher can explain in Hindi when a concept stalls, then moves you back to English. 3 live classes a week, ₹1,399/month inclusive of taxes, in a batch of about 6 learners.",
       },
     ],
     howTo: {
@@ -585,7 +585,7 @@ const RAW_POSTS: BlogPost[] = [
     datePublished: "2026-09-02",
     dateModified: "2026-12-17",
     readingTime: 6,
-    wordCount: 1152,
+    wordCount: 1218,
     relatedCourses: ["/course-communication-fundamentals"],
     keywords: [
       "how to choose spoken english class india",
@@ -654,7 +654,7 @@ const RAW_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Should I take Spoken English or IELTS first?",
-        a: "If you cannot finish a sentence on a phone call, start with Communication Fundamentals (3 live classes a week, ₹1,499/month, about 6 learners). If a university, visa or HR form asks for a band, sit IELTS with the test board — we do not sell that paper. Most Indian job interviews hear you speak; they do not ask for an IELTS PDF.",
+        a: "If you cannot finish a sentence on a phone call, start with Communication Fundamentals (3 live classes a week, ₹1,399/month, about 6 learners). If a university, visa or HR form asks for a band, sit IELTS with the test board — we do not sell that paper. Most Indian job interviews hear you speak; they do not ask for an IELTS PDF.",
       },
       {
         q: "Is IELTS useful for a job in India?",

@@ -1,6 +1,7 @@
 import { COURSES } from "@/lib/courses";
 import { courseFaqs } from "@/lib/course-seo";
 import { COURSE_FEE } from "@/lib/fees";
+import { MONTH_PLAN } from "@/lib/month-plan";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 import { faqAnchor, moduleAnchor, monthAnchor } from "@/lib/anchors";
 
@@ -13,6 +14,7 @@ import { faqAnchor, moduleAnchor, monthAnchor } from "@/lib/anchors";
  */
 
 export const DEEP_LINK_COURSES = [
+  "spoken-english",
   "communication-fundamentals",
   "intermediate-english",
   "interactive-speaking",
@@ -40,12 +42,15 @@ export function courseDeepLinks(slug: string): {
     { label: "Overview", href: at("overview"), kind: "section" },
     { label: `Fee: ${d.price}, ${d.duration}`, href: at("fees"), kind: "section" },
   ];
-  if (d.native) {
-    links.push({ label: d.native.linkLabel, href: at(d.native.anchor), kind: "section" });
+  for (const n of d.native ?? []) {
+    links.push({ label: n.linkLabel, href: at(n.anchor), kind: "section" });
   }
   links.push({ label: "In short", href: at("in-short"), kind: "section" });
   links.push({ label: "For you, and not for you", href: at("for-you"), kind: "section" });
   links.push({ label: "What happens in a class", href: at("in-class"), kind: "section" });
+  if (feeKey in MONTH_PLAN) {
+    links.push({ label: "Example weekly plan", href: at("month-plan"), kind: "section" });
+  }
   links.push({ label: "What you will be able to do", href: at("outcomes"), kind: "section" });
   if (d.visuals) {
     links.push({ label: "Honest timeline, month by month", href: at("roadmap"), kind: "section" });

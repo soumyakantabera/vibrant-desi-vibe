@@ -88,23 +88,23 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     eyebrow: "Brush up the basics",
     breadcrumb: "Spoken English for beginners",
     h1: "Spoken English for beginners in India",
-    h1Accent: "Not from zero: full sentences",
+    h1Accent: "Two places to start",
     standfirst:
-      "You understand more than you can say. Brush up the basics, then build full sentences. Communication Fundamentals: 3 live classes a week, about 6 learners, ₹1,499/month.",
+      "First sentences: Basic Spoken English, explained in Hindi or Bengali, 2 live classes a week, ₹1,199/month. You understand more than you can say: Communication Fundamentals: 3 live classes a week, about 6 learners, ₹1,399/month.",
     shortAnswer:
-      "If you understand English but cannot yet finish a sentence out loud, start with Communication Fundamentals: a brush-up of the basics, then full sentences about your work or studies. 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A 3-month course, extendable.",
+      "If you are starting with first sentences, take Basic Spoken English: 2 × 90-minute live classes a week, explained in Hindi or Bengali, ₹1,199/month. If you understand English but cannot yet finish a sentence out loud, start with Communication Fundamentals: a brush-up of the basics, then full sentences about your work or studies. 3 × 60-minute live classes a week, about 6 learners, ₹1,399/month inclusive of taxes. A 3-month course, extendable.",
     image: IMG.spokenEnglish,
     alt: "Adult learner practising spoken English in a small live online class",
     waMessage:
       "Hi, I understand English but struggle to speak. I'd like a course consultation for Communication Fundamentals.",
     ctaTitle: "Not sure where you start?",
     ctaBody:
-      "Take the short level check. A teacher hears your English and tells you if Fundamentals fits, or if Interactive Speaking would suit you better.",
+      "Take the short level check. A teacher hears your English and tells you if Basic or Fundamentals fits, or if Interactive Speaking would suit you better.",
     faqTitle: "Starting spoken English: questions",
     body: [
       {
         t: "p",
-        text: "Most adults who search for \u201cspoken English for beginners\u201d are not starting from zero. They studied English at school, read it at work, follow a film with subtitles, and still **cannot finish a sentence out loud**. They freeze in an interview, a phone call or a two-minute turn. That is [Communication Fundamentals](/course-communication-fundamentals). If you already have the words and freeze anyway, go to [Interactive Speaking](/interactive-english-class-hesitation). If a form asks for a band, sit IELTS with the test board: we do not sell that paper.",
+        text: "Most adults who search for \u201cspoken English for beginners\u201d are not starting from zero. They studied English at school, read it at work, follow a film with subtitles, and still **cannot finish a sentence out loud**. They freeze in an interview, a phone call or a two-minute turn. That is [Communication Fundamentals](/course-communication-fundamentals). If you do need to start with first sentences, [Basic Spoken English](/course-spoken-english) is explained in Hindi or Bengali. If you already have the words and freeze anyway, go to [Interactive Speaking](/interactive-english-class-hesitation). If a form asks for a band, sit IELTS with the test board: we do not sell that paper.",
       },
       { t: "h2", text: "What Fundamentals covers" },
       {
@@ -126,7 +126,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         rows: [
           ["Classes", "3 live classes a week, 60 minutes each"],
           ["Batch", "About 6 learners, the same named teacher"],
-          ["Fee", "₹1,499/month, inclusive of taxes, paid one month at a time"],
+          ["Fee", "₹1,399/month, inclusive of taxes, paid one month at a time"],
           ["How long", "3 months, extendable; then Intermediate"],
           ["Who", "Learners 16+ in India who understand English but struggle to speak it"],
         ],
@@ -147,7 +147,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ],
           [
             "Learn With Smile, ~6 learners",
-            "8–10 minutes an hour, a named teacher, ₹1,499/mo inclusive of taxes.",
+            "8–10 minutes an hour, a named teacher, ₹1,399/mo inclusive of taxes.",
           ],
         ],
       },
@@ -233,7 +233,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "You could not finish 60 seconds, or stopped to translate every sentence",
             "Beginner",
-            "[Communication Fundamentals](/course-communication-fundamentals): 3 × 60 min a week, ₹1,499/month",
+            "[Communication Fundamentals](/course-communication-fundamentals): 3 × 60 min a week, ₹1,399/month",
           ],
           [
             "You finished, but with 8+ fillers, tense slips and almost no connectors",
@@ -339,7 +339,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "How to speak English fluently",
     h1Accent: "Minutes, not 30-day ads",
     standfirst:
-      "Fluency is the minutes you spoke, corrected, and spoke again. If you understand English but cannot speak yet, Communication Fundamentals is a 3-month course of live classes, extendable: ₹1,499/month, around 6 learners, inclusive of taxes.",
+      "Fluency is the minutes you spoke, corrected, and spoke again. If you understand English but cannot speak yet, Communication Fundamentals is a 3-month course of live classes, extendable: ₹1,399/month, around 6 learners, inclusive of taxes.",
     shortAnswer:
       "Speak in short turns, get the same errors corrected, and follow a map. Full sentences take months, not 30 days. A batch of around 6 beats a room of 30. Drills you can do on your own are below; pay only if you need a seat.",
     image: IMG.speaking,
@@ -373,7 +373,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "When a paid class is the cheaper path" },
       {
         t: "p",
-        text: "Free fails when you do not know what to practise next, when nobody names the error, or when you skip days. A live batch of around 6 from ₹1,499/month inclusive of taxes buys those three things. If you already have them, [practise on your own](/free-english-speaking-practice-vs-paid-class).",
+        text: "Free fails when you do not know what to practise next, when nobody names the error, or when you skip days. A live batch of around 6 from ₹1,199/month inclusive of taxes buys those three things. If you already have them, [practise on your own](/free-english-speaking-practice-vs-paid-class).",
       },
       {
         t: "ul",
@@ -417,7 +417,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Small live batch (Learn With Smile)",
             "Correction, a map, and people to talk to",
-            "Fixed slots, 3 classes a week; ₹1,499/month, 3-month course, extendable",
+            "Fixed slots, 3 classes a week; ₹1,399/month, 3-month course, extendable",
           ],
         ],
       },
@@ -449,7 +449,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "Spoken English for freshers in India",
     h1Accent: "The 60-second chair",
     standfirst:
-      "Campus intro, HR screen, tell-me-about-yourself. Communication Fundamentals at ₹1,499/month if you cannot speak in full sentences yet; GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) if you can talk but freeze in HR. Inclusive of taxes. No placement promise.",
+      "Campus intro, HR screen, tell-me-about-yourself. Communication Fundamentals at ₹1,399/month if you cannot speak in full sentences yet; GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) if you can talk but freeze in HR. Inclusive of taxes. No placement promise.",
     shortAnswer:
       "If you cannot hold a two-minute conversation, take Communication Fundamentals first. If you can talk and still freeze in HR rounds, take GDPI & Interview Preparation (4 weeks). If the freeze is everywhere, not just interviews, Interactive Speaking. IELTS is for forms, not most Indian campus drives, and we do not sell it.",
     image: IMG.interview,
@@ -472,7 +472,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "You cannot finish a sentence on a phone call",
             "Communication Fundamentals, 3 × 60 min a week, ~6 learners",
-            "₹1,499/month",
+            "₹1,399/month",
           ],
           [
             "You can chat, HR screens still collapse",
@@ -606,7 +606,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           "One month at a time. Never several months upfront.",
           "No auto-debit, no UPI mandate, no loans, no EMI.",
           "Paid through Razorpay: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard, RuPay.",
-          "Fees are inclusive of taxes: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks).",
+          "Fees are inclusive of taxes: Basic Spoken English ₹1,199/month, Communication Fundamentals ₹1,399/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks).",
         ],
       },
       { t: "h2", text: "How refunds work" },
@@ -672,7 +672,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Step 4: Pay the first month" },
       {
         t: "p",
-        text: "You get a Razorpay link on WhatsApp: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard or RuPay. One month at a time, inclusive of taxes: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999, Interactive Speaking ₹1,599 a month; GDPI & Interview Preparation ₹4,999 for its 4 weeks. No auto-debit, no loans. Cancel before the month's first class for a full refund ([refunds](/refunds)).",
+        text: "You get a Razorpay link on WhatsApp: UPI, Google Pay, PhonePe, Paytm, Visa, Mastercard or RuPay. One month at a time, inclusive of taxes: Basic Spoken English ₹1,199/month, Communication Fundamentals ₹1,399/month, Intermediate English Communication ₹1,999, Interactive Speaking ₹1,599 a month; GDPI & Interview Preparation ₹4,999 for its 4 weeks. No auto-debit, no loans. Cancel before the month's first class for a full refund ([refunds](/refunds)).",
       },
       { t: "h2", text: "After you join" },
       {
@@ -717,7 +717,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       },
       {
         t: "p",
-        text: "₹1,499/month inclusive of taxes; it is a 3-month course, extendable. The teacher can explain in Hindi or Bengali when a concept stalls. [Course page](/course-communication-fundamentals).",
+        text: "₹1,399/month inclusive of taxes; it is a 3-month course, extendable. The teacher can explain in Hindi or Bengali when a concept stalls. [Course page](/course-communication-fundamentals).",
       },
       { t: "h2", text: "Intermediate English Communication: 2 × 90 minutes a week" },
       {
@@ -768,7 +768,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "Online vs offline spoken English classes",
     h1Accent: "Count the minutes, not the whiteboard",
     standfirst:
-      "A 25–40 student room plus a commute is a different product from a live batch of around 6 from ₹1,499/month inclusive of taxes. We sell the online row and say so.",
+      "A 25–40 student room plus a commute is a different product from a live batch of around 6 from ₹1,199/month inclusive of taxes. We sell the online row and say so.",
     shortAnswer:
       "Online small-batch usually wins on speaking minutes and commute. Offline still wins on sitting in the same room as peers. Ask the cap before you ask the fee. Kids need a children’s platform either way.",
     image: IMG.studentLaptop,
@@ -795,7 +795,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Fee band",
             "₹1,500–₹6,000 / 3 months, GST extra often",
-            "₹1,499/mo Fundamentals, inclusive of taxes",
+            "₹1,399/mo Fundamentals, inclusive of taxes",
           ],
           ["Peer energy", "Same room", "Debates, prompts, WhatsApp group"],
           ["Campus", "Walk-in centre", "Online: join from home"],
@@ -893,7 +893,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "**A map.** Communication Fundamentals, then Intermediate, or Interactive Speaking if you freeze: you are not guessing. From ₹1,499/month.",
+          "**A map.** Communication Fundamentals, then Intermediate, or Interactive Speaking if you freeze: you are not guessing. From ₹1,199/month.",
           "**A named teacher** who heard last Tuesday’s error.",
           "**A seat** in a batch of around 6, so you cannot hide. Inclusive of taxes. No material fee.",
         ],
@@ -985,7 +985,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     standfirst:
       "Market: ₹8,000–₹35,000 for a full course, often 20–40 in a room, plus the exam fee. ₹19,000 from April 2026, paid to IDP. Learn With Smile does not sell IELTS as a course. If you cannot hold a conversation yet, start with Spoken English.",
     shortAnswer:
-      "Budget ₹8,000–₹35,000 for coaching plus the exam fee: ₹19,000 for Academic or General Training since 1 April 2026, paid to IDP. Learn With Smile does not run an IELTS room. If you cannot hold a conversation yet, do not buy IELTS first: start with Communication Fundamentals at ₹1,499/month.",
+      "Budget ₹8,000–₹35,000 for coaching plus the exam fee: ₹19,000 for Academic or General Training since 1 April 2026, paid to IDP. Learn With Smile does not run an IELTS room. If you cannot hold a conversation yet, do not buy IELTS first: start with Communication Fundamentals at ₹1,399/month.",
     image: IMG.ielts,
     alt: "IELTS candidate preparing Writing Task 2 with a teacher",
     waMessage:
@@ -1014,7 +1014,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ["1:1 online tutor", "₹500–₹2,000 / session", "Minutes, variable marking"],
           [
             "Learn With Smile",
-            "Does not sell IELTS: spoken English from ₹1,499/month",
+            "Does not sell IELTS: spoken English from ₹1,199/month",
             "~6 learners, live speaking",
           ],
         ],

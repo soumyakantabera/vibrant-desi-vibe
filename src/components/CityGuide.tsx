@@ -19,7 +19,7 @@ export function CityGuide({ slug }: { slug: string }) {
         </>
       }
       standfirst={`Live online classes for students and working adults in ${city.name}: interviews, meetings and presentations. Small batches, the same teacher.`}
-      shortAnswer={`Our office is in Kolkata; all classes are live online. Learners join from anywhere in ${city.name}: about 6 in a batch, 2 or 3 classes a week, from ₹1,499/month inclusive of taxes. You skip ${city.commute}.`}
+      shortAnswer={`Our office is in Kolkata; all classes are live online. Learners join from anywhere in ${city.name}: about 6 in a batch, 2 or 3 classes a week, from ₹1,199/month inclusive of taxes. You skip ${city.commute}.`}
       heroImage={IMG.groupClass}
       heroAlt={`${city.name} learners in a live online English class`}
       lastUpdated={page?.dateModified}
@@ -40,7 +40,7 @@ export function CityGuide({ slug }: { slug: string }) {
  */
 function CityFacts({ name }: { name: string }) {
   const facts: [IconName, string][] = [
-    ["rupee", "From ₹1,499/month, all-inclusive"],
+    ["rupee", "From ₹1,199/month, all-inclusive"],
     ["users", "About 6 learners, same teacher"],
     ["globe", "Live online; office in Kolkata"],
     ["clock", "2 or 3 classes a week"],

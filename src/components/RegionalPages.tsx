@@ -19,7 +19,7 @@ export function StatePage({ slug }: { slug: string }) {
         </>
       }
       standfirst={`Live online classes for students and working adults in ${st.cities.slice(0, 3).join(", ")} and the rest of ${st.name}: interviews, meetings and presentations. Small batches, the same teacher.`}
-      shortAnswer={`${st.intro} Our office is in Kolkata; all classes are live online, from ₹1,499/month inclusive of taxes.`}
+      shortAnswer={`${st.intro} Our office is in Kolkata; all classes are live online, from ₹1,199/month inclusive of taxes.`}
       heroImage={IMG.groupClass}
       heroAlt={`Learners from ${st.name} in a live online English class`}
       lastUpdated={page?.dateModified}

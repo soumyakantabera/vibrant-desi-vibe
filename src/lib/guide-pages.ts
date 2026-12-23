@@ -36,7 +36,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Level check", path: LEVEL_TEST_PATH },
     ],
     summary:
-      "The 1-minute spoken English self-check: 4 can-do questions scored 2/1/0 (out of 8), then goal, deadline and whether you can attend 2 or 3 fixed live classes a week. Seven taps. 0–2 around A1 and 3–4 around A2 → Communication Fundamentals ₹1,499/month (A1 starts with the brush-up); 5–6 around B1 → Intermediate English Communication ₹1,999/month; 7–8 around B1+ to B2 → Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) for an interview within a month. The result opens WhatsApp with every answer written in: book a live course consultation or send a 2-minute voice note for a teacher's review within 24 hours. A rough level, not a certificate. English only.",
+      "The 1-minute spoken English self-check: 4 can-do questions scored 2/1/0 (out of 8), then goal, deadline and whether you can attend 2 or 3 fixed live classes a week. Seven taps. 0–2 around A1 → Basic Spoken English ₹1,199/month; 3–4 around A2 → Communication Fundamentals ₹1,399/month; 5–6 around B1 → Intermediate English Communication ₹1,999/month; 7–8 around B1+ to B2 → Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) for an interview within a month. The result opens WhatsApp with every answer written in: book a live course consultation or send a 2-minute voice note for a teacher's review within 24 hours. A rough level, not a certificate. English only.",
     faqs: [
       {
         q: "How can I check my English speaking level online?",
@@ -52,7 +52,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What English speaking level do I need for a job in India?",
-        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this check that is roughly 5–8 out of 8. Below that, start with Communication Fundamentals; at 7–8 with an interview within a month, GDPI & Interview Preparation.",
+        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this check that is roughly 5–8 out of 8. Below that, start with Basic Spoken English or Communication Fundamentals; at 7–8 with an interview within a month, GDPI & Interview Preparation.",
       },
       {
         q: "What do A1, A2, B1 and B2 mean?",
@@ -60,7 +60,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What should I do after the level check?",
-        a: "Tap Book a consultation: WhatsApp opens with your score, goal, deadline and fixed-class answer written in, and we reply with the next session's time. Or tap Send a voice note and record 2 minutes about your studies or work; a teacher replies within 24 hours. Fees start at ₹1,499/month inclusive of taxes, billed one month at a time.",
+        a: "Tap Book a consultation: WhatsApp opens with your score, goal, deadline and fixed-class answer written in, and we reply with the next session's time. Or tap Send a voice note and record 2 minutes about your studies or work; a teacher replies within 24 hours. Fees start at ₹1,199/month inclusive of taxes, billed one month at a time.",
       },
     ],
   },
@@ -100,7 +100,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "Should I take a loan or EMI to pay for an English course?",
-        a: "Usually not. A spoken English course is a monthly habit, not a one-off purchase; a loan locks you into a year whether or not the class works for you. Learn With Smile never offers or arranges a loan or EMI: fees start at ₹1,499 a month, inclusive of taxes.",
+        a: "Usually not. A spoken English course is a monthly habit, not a one-off purchase; a loan locks you into a year whether or not the class works for you. Learn With Smile never offers or arranges a loan or EMI: fees start at ₹1,199 a month, inclusive of taxes.",
       },
       {
         q: "How do I stop an English app subscription from renewing?",
@@ -164,11 +164,11 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     changefreq: "weekly",
     dateModified: "2026-12-17",
     summary:
-      "Hub for every long-form English class guide: fees, fit, time, audience, cities, and what the course consultation delivers. From ₹1,499/month inclusive of taxes, batches of around 6.",
+      "Hub for every long-form English class guide: fees, fit, time, audience, cities, and what the course consultation delivers. From ₹1,199/month inclusive of taxes, batches of around 6.",
     faqs: [
       {
         q: "Where should I start if I want a live English class in India?",
-        a: "If you understand English but cannot finish a sentence aloud, start with Communication Fundamentals (3 classes a week, ₹1,499/month, about 6 learners). If basic sentences work but grammar and flow do not, take Intermediate English Communication (₹1,999/month). If you freeze with words you already have, or meetings and calls are the gap, take Interactive Speaking (₹1,599/month). Unsure? Book a course consultation: a teacher names the bottleneck and suggests one course. Fees, comparisons and city pages are linked from this hub. Chat on WhatsApp; we reply 10am–midnight IST every day.",
+        a: "If you are starting with first sentences, start with Basic Spoken English (2 classes a week, explained in Hindi or Bengali, ₹1,199/month). If you understand English but cannot finish a sentence aloud, start with Communication Fundamentals (3 classes a week, ₹1,399/month, about 6 learners). If basic sentences work but grammar and flow do not, take Intermediate English Communication (₹1,999/month). If you freeze with words you already have, or meetings and calls are the gap, take Interactive Speaking (₹1,599/month). Unsure? Book a course consultation: a teacher names the bottleneck and suggests one course. Fees, comparisons and city pages are linked from this hub. Chat on WhatsApp; we reply 10am–midnight IST every day.",
       },
       {
         q: "What do I get in the course consultation?",
@@ -221,7 +221,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/spoken-english-for-beginners-india",
     title: "Understand English but Cannot Speak It? | Fundamentals",
     description:
-      "Understand English but cannot speak it? Brush up the basics, then full sentences. 3 live classes a week, about 6 learners, ₹1,499/month. Hindi, Bengali support.",
+      "First sentences from Hindi or Bengali, or a brush-up of the English you know. Live small batches, about 6 learners, from ₹1,199/month. See where to start.",
     shortTitle: "Beginners",
     keywords: [
       "spoken english for beginners in india",
@@ -237,15 +237,15 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Beginners", path: "/spoken-english-for-beginners-india" },
     ],
     summary:
-      "Spoken English for learners who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,499/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. A 3-month course, extendable. Hindi and Bengali support inside the course.",
+      "Two starting places. Basic Spoken English for first sentences: 2 × 90-minute live classes a week, explained in Hindi or Bengali, ₹1,199/month. For learners who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,399/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. A 3-month course, extendable. Hindi and Bengali support inside the course.",
     faqs: [
       {
         q: "Can a complete beginner learn spoken English online in India?",
-        a: 'Not with us. Communication Fundamentals is for learners who understand English but cannot speak it yet; if you cannot read simple English, the level check says "not yet" before you pay. For that stage a small room where you speak every hour helps. Learn With Smile Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,499/month inclusive of taxes, about 6 learners; it is a 3-month course, extendable. 30-day fluency is marketing.',
+        a: "Yes. Basic Spoken English starts with first sentences: 2 live classes a week of 90 minutes, about 6 learners, explained in Hindi or Bengali, ₹1,199/month inclusive of taxes, a 6-month course. If you already understand English but cannot speak it, Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,399/month inclusive of taxes, about 6 learners; it is a 3-month course, extendable. 30-day fluency is marketing.",
       },
       {
         q: "I studied in a Hindi or Bengali school. Can I still join?",
-        a: "Yes. Most of our learners did. The class is English; when a concept stalls the teacher explains in Hindi or Bengali, then you go back to English. That support is part of Communication Fundamentals.",
+        a: "Yes. Most of our learners did. The class is English; when a concept stalls the teacher explains in Hindi or Bengali, then you go back to English. That support is part of Communication Fundamentals. If you want the whole class explained in your language, choose Basic Spoken English.",
       },
       {
         q: "What will I be able to do after 6 months?",
@@ -305,7 +305,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/how-to-speak-english-fluently",
     title: "How to Speak English Fluently in India",
     description:
-      "Fluency is minutes you spoke, not 30-day ads. Full sentences in a 3-month live course, around 6 learners, from ₹1,499/mo. Drills you can start today.",
+      "Fluency is minutes you spoke, not 30-day ads. Full sentences in a 3-month live course, around 6 learners, from ₹1,199/mo. Drills you can start today.",
     shortTitle: "Speak fluently",
     keywords: [
       "how to speak english fluently",
@@ -359,7 +359,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/spoken-english-for-freshers-india",
     title: "Spoken English for Freshers | Interview Ready",
     description:
-      "Campus intro, HR screen, 60-second chair. GDPI & Interview Preparation ₹4,999 for 4 weeks, or Fundamentals ₹1,499/mo, around 6 learners. No job promise.",
+      "Campus intro, HR screen, 60-second chair. GDPI & Interview Preparation ₹4,999 for 4 weeks, or Fundamentals ₹1,399/mo, around 6 learners. No job promise.",
     shortTitle: "Freshers",
     keywords: [
       "spoken english for freshers",
@@ -379,7 +379,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     faqs: [
       {
         q: "Which English course should a fresher take in India?",
-        a: "If you cannot hold a two-minute conversation, take Communication Fundamentals (₹1,499/month, 3 classes a week). If you can talk and still bomb HR screens, take GDPI & Interview Preparation (13 classes in 4 weeks, ₹4,999): 60-second intro, STAR, recorded mocks. Both are live, about 6 learners, inclusive of taxes. We do not promise a job.",
+        a: "If you cannot hold a two-minute conversation, take Communication Fundamentals (₹1,399/month, 3 classes a week). If you can talk and still bomb HR screens, take GDPI & Interview Preparation (13 classes in 4 weeks, ₹4,999): 60-second intro, STAR, recorded mocks. Both are live, about 6 learners, inclusive of taxes. We do not promise a job.",
       },
       {
         q: "Do I need IELTS for campus placements in India?",
@@ -410,7 +410,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/answers",
     title: "Answers: Fees, Syllabus, Roadmap and FAQs by Link",
     description:
-      "Every Learn With Smile answer with its own link: fees, month-by-month roadmaps, syllabus modules and every course question. Live online, from ₹1,499/mo.",
+      "Every Learn With Smile answer with its own link: fees, month-by-month roadmaps, syllabus modules and every course question. Live online, from ₹1,199/mo.",
     shortTitle: "Answers",
     keywords: [
       "learn with smile answers",
@@ -427,7 +427,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     faqs: [
       {
         q: "Who is Learn With Smile not for?",
-        a: "Anyone under 16, anyone who wants a daily class, anyone who needs an IELTS, PTE or TOEFL score or a certificate, anyone who wants 1:1 private tutoring or a walk-in classroom, and learners outside India. It is also not for someone who cannot read simple English yet. A teacher tells you in the consultation if a course is not right for you.",
+        a: "Anyone under 16, anyone who wants a daily class, anyone who needs an IELTS, PTE or TOEFL score or a certificate, anyone who wants 1:1 private tutoring or a walk-in classroom, and learners outside India. A teacher tells you in the consultation if a course is not right for you.",
       },
       {
         q: "Do you offer IELTS or PTE coaching?",
@@ -447,14 +447,14 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "How much do the courses cost?",
-        a: "Inclusive of taxes and paid one month at a time: Communication Fundamentals ₹1,499/month, Interactive Speaking ₹1,599/month, Intermediate English Communication ₹1,999/month, and GDPI & Interview Preparation ₹4,999 once. No loans, no auto-debit.",
+        a: "Inclusive of taxes and paid one month at a time: Basic Spoken English ₹1,199/month, Communication Fundamentals ₹1,399/month, Interactive Speaking ₹1,599/month, Intermediate English Communication ₹1,999/month, and GDPI & Interview Preparation ₹4,999 once. No loans, no auto-debit.",
       },
     ],
   },
   "/is-learn-with-smile-genuine": {
     path: "/is-learn-with-smile-genuine",
     title: "Is Learn With Smile Genuine? Reviews, Fees, Refunds",
-    description: `Registered in Kolkata (GSTIN), 7 years, ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. Monthly billing, no auto-debit, refund rule in writing. From ₹1,499/mo.`,
+    description: `Registered in Kolkata (GSTIN), 7 years, ${RATING.value}★ from ${RATING.count} ${RATING.source} reviews. Monthly billing, no auto-debit, refund rule in writing. From ₹1,199/mo.`,
     shortTitle: "Is it genuine?",
     keywords: [
       "is learn with smile genuine",
@@ -495,7 +495,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/how-to-join-learn-with-smile",
     title: "How to Join Learn With Smile | 4 Steps on WhatsApp",
     description:
-      "Take the level check, book a course consultation, pick an afternoon, evening or night IST batch, pay one month via Razorpay. From ₹1,499/mo. No auto-debit.",
+      "Take the level check, book a course consultation, pick an afternoon, evening or night IST batch, pay one month via Razorpay. From ₹1,199/mo. No auto-debit.",
     shortTitle: "How to join",
     keywords: [
       "how to join learn with smile",
@@ -537,7 +537,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/what-happens-in-a-live-english-class",
     title: "What Happens in One Live English Class (90 Minutes)",
     description:
-      "One live class: about 6 learners, the same teacher, a grammar brush-up then speaking (or all speaking in Interactive), then Bolo practice. From ₹1,499/mo.",
+      "One live class: about 6 learners, the same teacher, a grammar brush-up then speaking (or all speaking in Interactive), then Bolo practice. From ₹1,199/mo.",
     shortTitle: "Inside one class",
     keywords: [
       "what happens in online spoken english class",
@@ -579,7 +579,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/online-vs-offline-spoken-english-classes",
     title: "Online vs Offline Spoken English Classes",
     description:
-      "Online small-batch vs a 25–40 student room: commute, mic time, GST. Live from ₹1,499/mo, around 6 learners, inclusive of taxes. Honest trade-offs for India.",
+      "Online small-batch vs a 25–40 student room: commute, mic time, GST. Live from ₹1,199/mo, around 6 learners, inclusive of taxes. Honest trade-offs for India.",
     shortTitle: "Online vs offline",
     keywords: [
       "online vs offline spoken english classes",
@@ -603,7 +603,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "Which is cheaper, online or offline spoken English classes?",
-        a: "On the brochure, offline centres often look cheaper: ₹1,500–₹6,000 for three months in a city classroom of 25–40. Add commute time and the minutes you actually speak (1–2 an hour in a big room, 8–10 in a batch of about 6) and an online small batch usually costs less per minute of speaking. Learn With Smile Communication Fundamentals is ₹1,499/month, inclusive of taxes.",
+        a: "On the brochure, offline centres often look cheaper: ₹1,500–₹6,000 for three months in a city classroom of 25–40. Add commute time and the minutes you actually speak (1–2 an hour in a big room, 8–10 in a batch of about 6) and an online small batch usually costs less per minute of speaking. Learn With Smile Basic Spoken English is ₹1,199/month and Communication Fundamentals ₹1,399/month, inclusive of taxes.",
       },
     ],
   },
@@ -627,7 +627,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Free vs paid", path: "/free-english-speaking-practice-vs-paid-class" },
     ],
     summary:
-      "When podcasts, AI voice chat and exchange partners are enough, and when a live seat from ₹1,499/month is the cheaper way to actually speak. Written by a provider, and says so.",
+      "When podcasts, AI voice chat and exchange partners are enough, and when a live seat from ₹1,199/month is the cheaper way to actually speak. Written by a provider, and says so.",
     faqs: [
       {
         q: "Can I learn spoken English for free in India?",
@@ -643,7 +643,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/ielts-coaching-fees-india",
     title: "IELTS Coaching Fees India 2026 | Market Guide",
     description:
-      "IELTS coaching in India: ₹8,000–₹35,000 typical plus the exam fee. Learn With Smile does not sell IELTS. Spoken English from ₹1,499/mo if speaking is the gap.",
+      "IELTS coaching in India: ₹8,000–₹35,000 typical plus the exam fee. Learn With Smile does not sell IELTS. Spoken English from ₹1,199/mo if speaking is the gap.",
     shortTitle: "IELTS fees",
     keywords: [
       "ielts coaching fees in india",
@@ -663,7 +663,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     faqs: [
       {
         q: "How much does IELTS coaching cost in India in 2026?",
-        a: "Full IELTS courses typically run ₹8,000–₹35,000, with large-institute classrooms at the higher end and 20–40 students per batch. The IELTS exam fee is separate: ₹19,000 since April 2026, paid to IDP, the IELTS provider in India. Learn With Smile does not sell IELTS as a course. If you cannot yet hold a conversation, start with Spoken English at ₹1,499/month.",
+        a: "Full IELTS courses typically run ₹8,000–₹35,000, with large-institute classrooms at the higher end and 20–40 students per batch. The IELTS exam fee is separate: ₹19,000 since April 2026, paid to IDP, the IELTS provider in India. Learn With Smile does not sell IELTS as a course. If you cannot yet hold a conversation, start with Spoken English at ₹1,399/month.",
       },
       {
         q: "Does IELTS coaching guarantee Band 7?",
@@ -710,7 +710,7 @@ function cityPage(city: (typeof CITIES)[number]): PageSeo {
       { name: "Guides", path: "/guides" },
       { name: city.name, path: city.path },
     ],
-    summary: `Live online spoken English for students and working adults in ${city.name}, ${city.state}: interviews, meetings and presentations. About 6 learners, the same teacher, 2 or 3 classes a week, from ₹1,499/month inclusive of taxes. Our office is in Kolkata; all classes are live online.`,
+    summary: `Live online spoken English for students and working adults in ${city.name}, ${city.state}: interviews, meetings and presentations. About 6 learners, the same teacher, 2 or 3 classes a week, from ₹1,199/month inclusive of taxes. Our office is in Kolkata; all classes are live online.`,
     faqs: cityFaqs(city),
   };
 }

@@ -115,12 +115,18 @@ jobs:
           grep -q 'Choose your course' dist/index.html
           grep -q 'id="all-courses"' dist/index.html
           grep -q 'href="/course-communication-fundamentals"' dist/index.html
-          if grep -Eq 'href="/course-spoken-english(-hindi|-bengali|-marathi)?"' dist/index.html; then
+          grep -q 'href="/course-spoken-english"' dist/index.html
+          grep -q '₹1,199' dist/course-spoken-english.html
+          grep -q 'id="hindi"' dist/course-spoken-english.html
+          grep -q 'id="bengali"' dist/course-spoken-english.html
+          grep -q 'id="month-plan"' dist/course-communication-fundamentals.html
+          grep -q '12 classes a month' dist/course-communication-fundamentals.html
+          if grep -Eq 'href="/course-spoken-english-(hindi|bengali|marathi)"' dist/index.html; then
             echo "::error::The homepage still links to a retired Basic course address"
             exit 1
           fi
-          for old in course-spoken-english course-spoken-english-hindi course-spoken-english-bengali course-spoken-english-marathi; do
-            grep -q 'url=/course-communication-fundamentals?via=' "dist/$old.html"
+          for old in course-spoken-english-hindi course-spoken-english-bengali course-spoken-english-marathi; do
+            grep -Eq 'url=/course-(spoken-english#(hindi|bengali)|communication-fundamentals\?via=marathi)' "dist/$old.html"
             if grep -q "/$old<" dist/sitemap.xml dist/llms.txt dist/llms-full.txt dist/chatgpt-actions.md; then
               echo "::error::/$old is still listed in the sitemap or the AI files"
               exit 1
@@ -177,9 +183,9 @@ jobs:
             echo "::error::A page title left the India rupee price"
             exit 1
           fi
-          for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-communication-fundamentals.html; do
-            if ! grep -q '₹1,499' "$f"; then
-              echo "::error::$f is missing the ₹1,499 starting fee"
+          for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-spoken-english.html; do
+            if ! grep -q '₹1,199' "$f"; then
+              echo "::error::$f is missing the ₹1,199 starting fee"
               exit 1
             fi
             if sed 's/~\?\$10\/hour//g' "$f" | grep -qE '\$49|\$79|\$89|\$99|USD'; then

@@ -317,7 +317,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/english-class-fees-india",
     title: "Fees in India",
-    sub: "From ₹1,499/month inclusive of taxes. What ₹800 vs ₹8,000/month actually buys.",
+    sub: "From ₹1,199/month inclusive of taxes. What ₹800 vs ₹8,000/month actually buys.",
     icon: "rupee",
     color: "sunshine",
     group: "money",
@@ -437,7 +437,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-for-homemakers-india",
     title: "Daytime batches (closed)",
-    sub: "Daytime IST batches. From shops to school meetings. ₹1,499/mo.",
+    sub: "Daytime IST batches. From shops to school meetings. ₹1,399/mo.",
     icon: "diversity_3",
     color: "coral",
     group: "audience",
