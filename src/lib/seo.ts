@@ -23,6 +23,7 @@
  * it is advice, not a class — or the snippet over-promises.
  */
 
+import { examFaq } from "@/lib/monthly-exam";
 import { verificationMeta } from "@/lib/analytics";
 import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
 import { LINEUP, publishedFeeLock } from "@/lib/fees";
@@ -756,7 +757,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: GDPI.path,
     title: "GDPI and Interview Preparation in English: 4-Week Course",
     description:
-      "One-to-one sessions, then group discussions and mock panels, in the month before your interview or admission round.",
+      "Live online GDPI course: 13 classes in 4 weeks, group discussion and interview practice, 4 recorded mock interviews, batch of 6–8. ₹4,999 inclusive of taxes.",
     ogDescription: "Walk into the panel having already done it.",
     shortTitle: "GDPI Preparation",
     keywords: [
@@ -2087,8 +2088,10 @@ for (const [slug, seo] of Object.entries(COURSE_SEO)) {
     `${seo.shortTitle.toLowerCase()} with practice app`,
     "spoken english course with practice app and teacher review",
   ];
+  seo.summary = `${seo.summary} The teacher takes an exam at the end of every month: 1 hour, with written, interactive, speaking and listening parts.`;
   seo.extraFaqs = [
     ...(seo.extraFaqs ?? []),
+    examFaq(seo.shortTitle),
     {
       q: `What practice comes with ${seo.shortTitle}?`,
       a: `Bolo, the Learn With Smile practice app, at ${L.badge} level: ${path}, whenever you want; short video lessons such as ${videos}; and a weekly teacher review of the reading and speaking you send (this level focuses on ${L.review.tipLabel.toLowerCase()}). It is included in the course fee.`,

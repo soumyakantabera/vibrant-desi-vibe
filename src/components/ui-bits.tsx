@@ -41,14 +41,12 @@ export function SectionHeader({
   eyebrowTone = "default",
   title,
   subtitle,
-  align = "center",
   invert,
 }: {
   eyebrow?: ReactNode;
   eyebrowTone?: "default" | "sun" | "coral" | "indigo" | "white";
   title: ReactNode;
   subtitle?: ReactNode;
-  align?: "center" | "left";
   invert?: boolean;
 }) {
   const ebClass =
@@ -62,7 +60,7 @@ export function SectionHeader({
             ? "eyebrow eyebrow-white"
             : "eyebrow";
   return (
-    <div className={`${align === "center" ? "text-center mx-auto" : ""} max-w-3xl mb-6 md:mb-8`}>
+    <div className="mb-6 max-w-3xl md:mb-8">
       {eyebrow && <span className={ebClass}>{eyebrow}</span>}
       <h2 className={`section-title mt-3 ${invert ? "text-cream" : ""}`}>{title}</h2>
       {subtitle && (
@@ -86,29 +84,29 @@ export function FeatureCard({
   children: ReactNode;
 }) {
   const ringMap = {
-    brand: "bg-brand-soft text-brand-deep",
-    sunshine: "bg-[#F6EBD3] text-[#6A4A10]",
-    coral: "bg-[#F3E2DC] text-[#8A3626]",
-    indigo: "bg-[#E3E9F1] text-[#263F63]",
-    sage: "bg-[#E6F0EA] text-brand-deep",
+    brand: "bg-white text-brand-deep",
+    sunshine: "bg-white text-amber-ink",
+    coral: "bg-white text-terra-ink",
+    indigo: "bg-white text-slate-ink",
+    sage: "bg-white text-brand-deep",
   } as const;
   const cardMap = {
-    brand: "border-brand/20 bg-[#F3F8F4]",
-    sunshine: "border-sunshine/40 bg-[#FBF6EA]",
-    coral: "border-coral/25 bg-[#FAF2EF]",
-    indigo: "border-indigo-pop/25 bg-[#F2F5F9]",
-    sage: "border-brand/15 bg-[#EEF6F1]",
+    brand: "border-brand/20 bg-brand-soft",
+    sunshine: "border-sunshine/40 bg-amber-soft",
+    coral: "border-coral/25 bg-terra-soft",
+    indigo: "border-indigo-pop/25 bg-slate-soft",
+    sage: "border-brand/15 bg-brand-soft",
   } as const;
   const titleMap = {
     brand: "text-brand-deep",
-    sunshine: "text-[#6A4A10]",
-    coral: "text-[#8A3626]",
-    indigo: "text-[#263F63]",
+    sunshine: "text-amber-ink",
+    coral: "text-terra-ink",
+    indigo: "text-slate-ink",
     sage: "text-brand-deep",
   } as const;
   return (
     <div
-      className={`card-soft flex h-full flex-col ${cardMap[color]} transition hover:-translate-y-1 hover:shadow-lg`}
+      className={`card-soft flex h-full flex-col ${cardMap[color]} transition hover:-translate-y-1 hover:shadow-xl`}
     >
       <div
         className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl ${ringMap[color]}`}
@@ -134,24 +132,24 @@ export function GuidesStrip({
 }) {
   const tones = {
     brand: {
-      card: "border-brand/20 bg-[#F3F8F4]",
-      icon: "bg-brand-soft text-brand-deep",
+      card: "border-brand/20 bg-brand-soft",
+      icon: "bg-white text-brand-deep",
       title: "text-brand-deep",
     },
     sunshine: {
-      card: "border-sunshine/40 bg-[#FBF6EA]",
-      icon: "bg-[#F6EBD3] text-[#6A4A10]",
-      title: "text-[#6A4A10]",
+      card: "border-sunshine/40 bg-amber-soft",
+      icon: "bg-white text-amber-ink",
+      title: "text-amber-ink",
     },
     coral: {
-      card: "border-coral/25 bg-[#FAF2EF]",
-      icon: "bg-[#F3E2DC] text-[#8A3626]",
-      title: "text-[#8A3626]",
+      card: "border-coral/25 bg-terra-soft",
+      icon: "bg-white text-terra-ink",
+      title: "text-terra-ink",
     },
     indigo: {
-      card: "border-indigo-pop/25 bg-[#F2F5F9]",
-      icon: "bg-[#E3E9F1] text-[#263F63]",
-      title: "text-[#263F63]",
+      card: "border-indigo-pop/25 bg-slate-soft",
+      icon: "bg-white text-slate-ink",
+      title: "text-slate-ink",
     },
   } as const;
 
@@ -166,7 +164,7 @@ export function GuidesStrip({
               <Link
                 key={g.to}
                 to={g.to}
-                className={`group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition hover:-translate-y-1 hover:shadow-lg ${tone.card}`}
+                className={`group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition hover:-translate-y-1 hover:shadow-xl ${tone.card}`}
               >
                 <span className={`mb-3 grid h-10 w-10 place-items-center rounded-xl ${tone.icon}`}>
                   <Icon name={g.icon} size={18} />
@@ -183,7 +181,7 @@ export function GuidesStrip({
           })}
         </div>
         <SwipeHint label="Swipe for more guides" />
-        <div className="mt-8 text-center">
+        <div className="mt-8">
           <Link to="/guides" className="btn btn-outline btn-sm">
             All English class guides <Icon name="arrow-right" size={14} />
           </Link>
@@ -194,10 +192,10 @@ export function GuidesStrip({
 }
 
 const CITY_TONES = [
-  "border-brand/25 bg-[#F3F8F4] text-brand-deep",
-  "border-sunshine/40 bg-[#FBF6EA] text-[#6A4A10]",
-  "border-coral/25 bg-[#FAF2EF] text-[#8A3626]",
-  "border-indigo-pop/25 bg-[#F2F5F9] text-[#263F63]",
+  "border-brand/25 bg-brand-soft text-brand-deep",
+  "border-sunshine/40 bg-amber-soft text-amber-ink",
+  "border-coral/25 bg-terra-soft text-terra-ink",
+  "border-indigo-pop/25 bg-slate-soft text-slate-ink",
 ] as const;
 
 export function CoverageStrip({ invert = false }: { invert?: boolean }) {
@@ -205,9 +203,9 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
   const heading = invert ? "text-cream" : "text-ink";
   const body = invert ? "text-white/90" : "text-ink/75";
   return (
-    <section className={invert ? "bg-brand-deep py-12 md:py-14" : "bg-[#F7F4EE] py-12 md:py-14"}>
+    <section className={invert ? "bg-brand-deep section-tight" : "bg-paper section-tight"}>
       <div className="container-x">
-        <p className={`font-display text-[11px] font-bold uppercase tracking-wider ${label}`}>
+        <p className={`font-display text-[12px] font-bold uppercase tracking-wider ${label}`}>
           From Kolkata
         </p>
         <h2 className={`section-title mt-2 max-w-3xl font-display font-extrabold ${heading}`}>
@@ -217,7 +215,7 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
           About 6 learners in a live batch. Same teacher. Afternoon, evening and night IST. One fee
           in rupees, the same in every city.
         </p>
-        <p className={`mt-4 font-display text-[11px] font-bold uppercase tracking-wider ${label}`}>
+        <p className={`mt-4 font-display text-[12px] font-bold uppercase tracking-wider ${label}`}>
           States
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -225,7 +223,7 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
             const page = STATE_PAGE_PATHS[state];
             // Noindexed state pages stay reachable by address but are not linked here.
             const href = page && !isNoindex(page) ? page : undefined;
-            const cls = `inline-flex rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[i % CITY_TONES.length]}`;
+            const cls = `inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[i % CITY_TONES.length]}`;
             return href ? (
               <Link key={state} to={href} className={`${cls} hover:underline`}>
                 {state}
@@ -237,14 +235,14 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
             );
           })}
         </div>
-        <p className={`mt-4 font-display text-[11px] font-bold uppercase tracking-wider ${label}`}>
+        <p className={`mt-4 font-display text-[12px] font-bold uppercase tracking-wider ${label}`}>
           Cities
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {COVERAGE_CITIES.map((city, i) => {
             const page = CITY_PATHS[city] ?? CITY_STATE_PATHS[city];
             const href = page && !isNoindex(page) ? page : undefined;
-            const cls = `inline-flex rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[(i + 1) % CITY_TONES.length]}`;
+            const cls = `inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[(i + 1) % CITY_TONES.length]}`;
             return href ? (
               <Link key={city} to={href} className={`${cls} hover:underline`}>
                 {city}
@@ -319,9 +317,9 @@ export function Stat({ num, label }: { num: string; label: string }) {
 
 export function MottoBand({ children }: { children: ReactNode }) {
   return (
-    <div className="hero-light border-y border-border bg-paper py-8 md:py-10">
+    <div className="bg-brand-deep section-tight">
       <div className="container-x">
-        <blockquote className="font-display text-xl md:text-3xl font-extrabold text-ink text-center leading-tight">
+        <blockquote className="font-display text-xl md:text-3xl font-extrabold text-white leading-tight">
           {children}
         </blockquote>
       </div>

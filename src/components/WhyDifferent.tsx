@@ -50,13 +50,13 @@ const STACK: {
     body: "Tips to start speaking, grammar, fluency",
   },
   {
-    tone: "bg-[#7A5AF0]",
+    tone: "bg-tile-violet",
     icon: "review",
     title: "Weekly teacher review",
     body: "Your recordings, checked every week",
   },
   {
-    tone: "bg-[#CC3A55]",
+    tone: "bg-tile-red",
     icon: "teacher",
     title: "Same teacher",
     body: "Hindi or Bengali help when needed",
@@ -169,10 +169,14 @@ export function WhyDifferent({
   visuals?: boolean;
 }) {
   return (
-    <section className="section bg-white" id="why-different" aria-labelledby="why-different-title">
+    <section
+      className="section bg-brand-soft"
+      id="why-different"
+      aria-labelledby="why-different-title"
+    >
       <div className="container-x">
         <div className="mb-8 max-w-3xl">
-          <span className="inline-flex items-center gap-2 label-shape bg-brand-soft px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-deep">
+          <span className="inline-flex items-center gap-2 label-shape bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-deep">
             Why we're different
           </span>
           <h2 id="why-different-title" className="section-title mt-3 font-bold text-ink">
@@ -187,7 +191,7 @@ export function WhyDifferent({
         {table && (
           <>
             {/* desktop table */}
-            <VizIn className="hidden overflow-hidden rounded-3xl border border-border lg:block">
+            <VizIn className="hidden overflow-hidden rounded-2xl border border-border bg-white shadow-md lg:block">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">
                   How the main ways to learn spoken English in India compare
@@ -292,7 +296,7 @@ export function WhyDifferent({
         )}
 
         {!compact && (
-          <div className="mt-8 grid gap-6 rounded-3xl bg-paper p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+          <div className="mt-8 grid gap-6 rounded-2xl bg-paper p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
             <div>
               <h3 className="text-xl font-bold text-ink">
                 Practice materials and the Bolo app, included
@@ -314,14 +318,12 @@ export function WhyDifferent({
           </div>
         )}
 
-        <p className="mt-6 max-w-3xl font-semibold text-ink">
-          {BOLO_LINE}{" "}
-          {compact && (
-            <WaButton message={WA} variant="wa" size="sm" goal="why_different" className="mt-3">
-              Ask on WhatsApp
-            </WaButton>
-          )}
-        </p>
+        <p className="mt-6 max-w-3xl font-semibold text-ink">{BOLO_LINE} </p>
+        {compact && (
+          <WaButton message={WA} variant="wa" size="sm" goal="why_different" className="mt-4">
+            Ask on WhatsApp
+          </WaButton>
+        )}
       </div>
     </section>
   );

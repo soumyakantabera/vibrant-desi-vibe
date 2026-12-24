@@ -65,6 +65,9 @@ jobs:
       - name: Wording check (December 2026 cleanup)
         run: bash scripts/wording-check.sh
 
+      - name: Shared style (no one-off colours, corners, shadows or text sizes, CLAUDE.md)
+        run: python3 -I scripts/check-style.py
+
       - name: Build and prerender every public page
         env:
           BASE_PATH: /
@@ -72,6 +75,9 @@ jobs:
 
       - name: SEO, schema and AI-file audit
         run: python3 -I scripts/seo-audit.py dist
+
+      - name: Alt text on every picture (mandatory, CLAUDE.md)
+        run: python3 -I scripts/check-alt-text.py dist
 
       - name: Content smoke test (WhatsApp CTAs, fit check, fees, AI files)
         run: python3 -I scripts/smoke-content.py dist

@@ -2,9 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { BrandIcon } from "./BrandIcon";
 import { FactBlocks, type FactBlock } from "./FactBlocks";
 import { Icon } from "./Icon";
+import { LevelStarter } from "./LevelStarter";
 import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref } from "@/lib/whatsapp";
 import { CONSULTATION_PATH } from "@/lib/consultation";
-import { LEVEL_OPTIONS, LEVEL_QUESTIONS, LEVEL_TEST_PATH } from "@/lib/level-test";
+import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { nextDatesLine } from "@/lib/batch-dates";
 import { usePageLabel } from "@/lib/use-page-label";
 
@@ -24,7 +25,6 @@ export function ConsultCta({
   message,
   chatMessage,
   tone = "light",
-  align = "left",
   facts = true,
   factsText,
   levelTest = false,
@@ -39,11 +39,10 @@ export function ConsultCta({
   chatMessage?: string;
   /** "dark" on green or ink backgrounds. */
   tone?: "light" | "dark";
-  align?: "left" | "center";
   /** Show the facts line under the buttons. */
   facts?: boolean;
   factsText?: string;
-  /** Add a "Check your level" button beside WhatsApp (course heroes). */
+  /** Page heads: one full-width button, then the level test (question 1 on phones, a link on wider screens) and WhatsApp. */
   levelTest?: boolean;
   /** Course slug, so the hero can show that course's next batch date. */
   courseSlug?: string;
@@ -55,28 +54,34 @@ export function ConsultCta({
 }) {
   const page = usePageLabel();
   const dark = tone === "dark";
-  const center = align === "center";
   const sub = dark ? "text-white/85" : "text-ink/70";
   const dates = nextDatesLine(courseSlug);
   return (
     <div
-      className={`consult-cta w-full ${levelTest ? "max-w-2xl" : ""} ${center ? "text-center" : ""} ${className}`}
+      className={`consult-cta w-full ${levelTest ? "max-w-2xl" : ""} ${className}`}
       data-consult-cta
     >
-      <div
-        className={`flex flex-col gap-3 ${levelTest ? "" : "sm:flex-row sm:items-start"} ${center && !levelTest ? "sm:justify-center" : ""}`}
-      >
+      <div className={`flex flex-col gap-3 ${levelTest ? "" : "sm:flex-row sm:items-start"}`}>
         <div className={levelTest ? "w-full" : "w-full sm:w-auto"}>
           <Link
             to={CONSULTATION_PATH}
             hash="level-test"
-            className={`btn btn-sun btn-lg consult-btn w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
+            className={`btn btn-sun btn-lg w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
             data-cta-goal="consultation"
           >
             <Icon name="compass" size={19} />
-            <span>{DEMO_CTA}</span>
+            <span className="leading-tight">
+              {DEMO_CTA}
+              {levelTest && (
+                <span className="block text-[13px] font-semibold sm:hidden">
+                  {CONSULT_SUBTITLE}
+                </span>
+              )}
+            </span>
           </Link>
-          <p className={`mt-1.5 text-center text-[13px] font-semibold ${sub}`}>
+          <p
+            className={`${levelTest ? "hidden sm:block" : ""} mt-1.5 text-center text-[13px] font-semibold ${sub}`}
+          >
             {CONSULT_SUBTITLE}
           </p>
         </div>
@@ -95,54 +100,37 @@ export function ConsultCta({
         <p className={`mt-2 text-center text-[13px] font-semibold ${sub}`}>{dates}</p>
       )}
       {levelTest && (
-        <div
-          className={`mt-2.5 rounded-2xl p-2 sm:p-2.5 ${dark ? "quick-check" : "bg-amber-soft"}`}
-        >
-          <p
-            className={`text-[13px] font-display font-bold leading-snug ${dark ? "text-white" : "text-ink"}`}
-          >
-            Can you {LEVEL_QUESTIONS[0].charAt(0).toLowerCase()}
-            {LEVEL_QUESTIONS[0].slice(1).replace(/\.$/, "?")}
-          </p>
-          <div className="mt-2 grid grid-cols-3 gap-1.5 sm:gap-2">
-            {LEVEL_OPTIONS.map((o) => (
-              <a
-                key={o.points}
-                href={`${LEVEL_TEST_PATH}?q1=${o.points}#level-test`}
-                className={`btn qc-btn qc-${o.points} min-h-[40px] justify-center px-2 text-center text-[13px]`}
-                data-cta-goal="hero_quick_check"
-              >
-                {o.label}
-              </a>
-            ))}
-          </div>
-          <Link
-            to={LEVEL_TEST_PATH}
-            hash="level-test"
-            className="btn qc-full mt-1.5 min-h-[40px] w-full justify-center text-[13px]"
-            data-cta-goal="level_test"
-          >
-            <Icon name="target" size={16} />
-            <span>Take the full level test</span>
-            <span className="font-semibold opacity-70">· 1 min, 7 taps</span>
-          </Link>
-        </div>
+        <LevelStarter courseSlug={courseSlug} chat={chatHref(chatMessage ?? message, page)} />
       )}
       {levelTest ? (
-        <p className={`mt-1 ${center ? "" : "text-center"}`}>
-          <a
-            href={chatHref(chatMessage ?? message, page)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 px-2 text-[15px] font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-brand-deep"}`}
-            data-cta-goal="whatsapp_chat"
-          >
-            <BrandIcon name="whatsapp" size={16} color={dark ? "#ffffff" : "#0b6e3a"} />
-            <span>or ask on WhatsApp</span>
-          </a>
-        </p>
+        <ul
+          className={`mt-2 hidden flex-wrap justify-center gap-x-6 text-[15px] sm:flex font-semibold ${dark ? "text-white" : "text-brand-deep"}`}
+        >
+          <li>
+            <Link
+              to={LEVEL_TEST_PATH}
+              hash="level-test"
+              className="inline-flex min-h-[44px] items-center gap-1.5 underline underline-offset-4"
+              data-cta-goal="level_test"
+            >
+              <Icon name="target" size={16} /> Check your level in 1 minute
+            </Link>
+          </li>
+          <li>
+            <a
+              href={chatHref(chatMessage ?? message, page)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 underline underline-offset-4"
+              data-cta-goal="whatsapp_chat"
+            >
+              <BrandIcon name="whatsapp" size={16} color={dark ? "#ffffff" : "#0b6e3a"} />
+              {CHAT_CTA}
+            </a>
+          </li>
+        </ul>
       ) : (
-        <p className={`mt-2 sm:hidden ${center ? "" : "text-center"}`}>
+        <p className="mt-2 text-center sm:hidden">
           <a
             href={chatHref(chatMessage ?? message, page)}
             target="_blank"
@@ -157,7 +145,7 @@ export function ConsultCta({
       {facts &&
         (factsText ? (
           <p
-            className={`mt-3 text-sm leading-relaxed ${dark ? "text-white/90" : "text-ink/75"} ${center ? "mx-auto max-w-xl" : "max-w-xl"}`}
+            className={`mt-3 text-sm leading-relaxed ${dark ? "text-white/90" : "text-ink/75"} max-w-xl`}
           >
             {factsText}
           </p>
@@ -165,7 +153,7 @@ export function ConsultCta({
           <FactBlocks
             tone={tone}
             items={factItems}
-            className={`mt-3 text-left ${center ? "mx-auto max-w-2xl" : "max-w-2xl"} ${factsClassName}`}
+            className={`mt-3 max-w-2xl text-left ${factsClassName}`}
           />
         ))}
     </div>
@@ -187,7 +175,7 @@ export function ConsultButton({
     <Link
       to={CONSULTATION_PATH}
       hash="level-test"
-      className={`btn btn-sun ${size === "lg" ? "btn-lg" : ""} consult-btn ${className}`}
+      className={`btn btn-sun ${size === "lg" ? "btn-lg" : ""} ${className}`}
       data-cta-goal="consultation"
     >
       <Icon name="compass" size={size === "lg" ? 19 : 16} />

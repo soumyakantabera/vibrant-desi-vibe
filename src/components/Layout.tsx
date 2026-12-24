@@ -15,18 +15,21 @@ export function Layout({
   waMessage,
   footerImage,
   fabChat,
+  levelLink = false,
 }: {
   children: ReactNode;
   waMessage?: string;
   footerImage?: string;
   /** Replaces the phone bar's generic chat button (and keeps the consultation). */
   fabChat?: FabChat;
+  /** Course pages: the closing band also offers the 1-minute level check. */
+  levelLink?: boolean;
 }) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:rounded-lg focus:bg-sunshine focus:px-3 focus:py-2 focus:font-display focus:font-bold focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:rounded-xl focus:bg-sunshine focus:px-3 focus:py-2 focus:font-display focus:font-bold focus:text-ink"
       >
         Skip to content
       </a>
@@ -37,7 +40,7 @@ export function Layout({
       <SectionRise />
       <SwipeNudge />
       <OpenAnchor />
-      <ConsultOffer message={waMessage} />
+      <ConsultOffer message={waMessage} levelLink={levelLink} />
       <Footer image={footerImage} />
       <WhatsAppFab message={waMessage} chat={fabChat} />
       <AiArrival />

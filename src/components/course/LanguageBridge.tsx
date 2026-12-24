@@ -63,7 +63,7 @@ function Row({ parts, lang }: { parts: Part[]; lang: string }) {
 
 function Swap({ lang }: { lang: NativeSection["lang"] }) {
   return (
-    <figure className="rounded-3xl bg-white p-4 md:p-6">
+    <figure className="rounded-2xl bg-white p-4 md:p-6">
       <figcaption className="font-display text-lg font-extrabold text-ink">
         {`One sentence, from ${NAME[lang]} to English`}
       </figcaption>
@@ -101,7 +101,7 @@ function Swap({ lang }: { lang: NativeSection["lang"] }) {
 function Fade({ lang }: { lang: NativeSection["lang"] }) {
   // Drawn as a shape, without numbers: the mix depends on the batch.
   return (
-    <figure className="mt-4 rounded-3xl bg-white p-4 md:p-6">
+    <figure className="mt-4 rounded-2xl bg-white p-4 md:p-6">
       <figcaption className="font-display text-lg font-extrabold text-ink">
         {`Less ${NAME[lang]}, more English, month by month`}
       </figcaption>
@@ -143,24 +143,9 @@ function Fade({ lang }: { lang: NativeSection["lang"] }) {
   );
 }
 
-/** The two pictures for one language, for its own course page. */
-export function LanguageVisuals({ lang }: { lang: NativeSection["lang"] }) {
-  return (
-    <section
-      className="section bg-bolo-mint/50"
-      aria-label={`From ${NAME[lang]} to English, in pictures`}
-    >
-      <div className="container-x grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
-        <Swap lang={lang} />
-        <div className="-mt-4">
-          <Fade lang={lang} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function LanguageBridge({ native }: { native: NativeSection[] }) {
+  /** A page for one language: no picker, and no link to itself. */
+  const only = native.length === 1 ? native[0].lang : null;
   // null until the page is live: the prerendered HTML shows every language.
   const [lang, setLang] = useState<NativeSection["lang"] | null>(null);
   useEffect(() => {
@@ -185,28 +170,30 @@ export function LanguageBridge({ native }: { native: NativeSection[] }) {
     >
       <div className="container-x">
         <h2 id="learn-from-title" className="section-title font-bold text-ink">
-          Learn English from Hindi or Bengali
+          {only ? `From ${NAME[only]} to English` : "Learn English from Hindi or Bengali"}
         </h2>
         <p className="mt-3 max-w-2xl text-ink/85 md:text-lg">
           The teacher explains in your language. You speak in English.
         </p>
-        <div className="mt-5 flex gap-2" role="group" aria-label="Choose your language">
-          {native.map((n) => (
-            <button
-              key={n.lang}
-              type="button"
-              aria-pressed={lang === n.lang}
-              onClick={() => setLang(n.lang)}
-              className={`min-h-[48px] rounded-full px-5 font-display font-extrabold transition-colors ${
-                lang === n.lang
-                  ? "bg-brand-deep text-white"
-                  : "bg-white text-ink hover:bg-brand-soft"
-              }`}
-            >
-              {NAME[n.lang]} · <span lang={n.lang}>{SELF[n.lang]}</span>
-            </button>
-          ))}
-        </div>
+        {!only && (
+          <div className="mt-5 flex gap-2" role="group" aria-label="Choose your language">
+            {native.map((n) => (
+              <button
+                key={n.lang}
+                type="button"
+                aria-pressed={lang === n.lang}
+                onClick={() => setLang(n.lang)}
+                className={`min-h-[48px] rounded-full px-5 font-display font-extrabold transition-colors ${
+                  lang === n.lang
+                    ? "bg-brand-deep text-white"
+                    : "bg-white text-ink hover:bg-brand-soft"
+                }`}
+              >
+                {NAME[n.lang]} · <span lang={n.lang}>{SELF[n.lang]}</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {native.map((n) => (
           <div
@@ -220,7 +207,7 @@ export function LanguageBridge({ native }: { native: NativeSection[] }) {
                 <Swap lang={n.lang} />
                 <Fade lang={n.lang} />
               </div>
-              <div lang={n.lang} className="rounded-3xl bg-white p-5 md:p-7">
+              <div lang={n.lang} className="rounded-2xl bg-white p-5 md:p-7">
                 <h3 className="font-display text-2xl font-extrabold leading-snug text-ink">
                   {n.heading}
                 </h3>
@@ -241,14 +228,16 @@ export function LanguageBridge({ native }: { native: NativeSection[] }) {
                     </div>
                   ))}
                 </dl>
-                <a
-                  href={`/course-spoken-english-${n.anchor}`}
-                  lang="en"
-                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-bold text-bolo-teal hover:underline"
-                >
-                  {`Basic Spoken English, ${NAME[n.lang]} to English`}
-                  <Icon name="arrow-right" size={16} />
-                </a>
+                {!only && (
+                  <a
+                    href={`/course-spoken-english-${n.anchor}`}
+                    lang="en"
+                    className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-bold text-bolo-teal hover:underline"
+                  >
+                    {`Basic Spoken English, ${NAME[n.lang]} to English`}
+                    <Icon name="arrow-right" size={16} />
+                  </a>
+                )}
                 <div className="mt-4">
                   <WaButton message={n.waMessage} variant="wa" size="lg" goal={`native_${n.lang}`}>
                     {n.cta}

@@ -133,13 +133,7 @@ function Page() {
     <Layout waMessage={waMessage} footerImage={IMG.speaking}>
       <section className="hero-teal relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.speaking}
-            alt="Indian professionals comparing live English class options"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.speaking} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="hero-bob container-x pt-8 pb-10 md:py-20 max-w-3xl text-cream">
@@ -184,7 +178,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section bg-paper">
         <div className="container-x">
           <CompareDiff />
           <p className="eyebrow mt-10">Online 2026. Named brands.</p>
@@ -207,7 +201,7 @@ function Page() {
         </div>
       </section>
 
-      <article className="section pt-0">
+      <article className="section bg-white">
         <div className="container-x max-w-5xl">
           <ArticleBody body={body} />
           <ArticleEndBox text={articleEnd(body).text} />
@@ -221,21 +215,6 @@ function Page() {
         subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day."
         waMessage={waMessage}
       />
-
-      <section
-        className="hero-light relative overflow-hidden py-14 md:py-16"
-        data-cta-location="final_cta"
-      >
-        <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x max-w-2xl text-center text-cream">
-          <h2 className="text-cream section-title">Compare in a class.</h2>
-          <p className="mt-3 text-white">
-            About 6 learners. Basic, Communication Fundamentals, Intermediate, Interactive Speaking
-            and GDPI & Interview Preparation, from ₹1,199/month inclusive of taxes.
-          </p>
-          <ConsultCta tone="dark" align="center" chatMessage={waMessage} facts={false} />
-        </div>
-      </section>
     </Layout>
   );
 }

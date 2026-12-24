@@ -1,22 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ConsultButton } from "@/components/ConsultCta";
+import { ConsultCta } from "@/components/ConsultCta";
 import { PAGES, RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
-import {
-  SectionHeader,
-  FeatureCard,
-  WaButton,
-  GuidesStrip,
-  CoverageStrip,
-} from "@/components/ui-bits";
+import { SectionHeader, FeatureCard, GuidesStrip, CoverageStrip } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
-import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
+import { HonestBill } from "@/components/snapshots/PageSnapshots";
 import { BoloMention } from "@/components/bolo/BoloSections";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
-import { CHAT_CTA, CHAT_MSG } from "@/lib/whatsapp";
-import { feeHeadline } from "@/lib/fees";
 
 export const Route = createFileRoute("/why-us")({
   component: Page,
@@ -102,16 +94,10 @@ function Page() {
     <Layout waMessage={wa} footerImage={IMG.liveClass}>
       <section className="hero-teal relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.liveClass}
-            alt="Live online English class with a teacher and Indian learners"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.liveClass} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x grid items-start gap-10 pt-6 pb-14 md:pt-8 md:pb-20 lg:grid-cols-[1.3fr_1fr]">
+        <div className="container-x grid items-start gap-6 md:gap-10 pt-6 pb-8 md:pt-8 md:pb-20 lg:grid-cols-[1.3fr_1fr]">
           <div className="hero-bob min-w-0 w-full text-cream">
             <span className="eyebrow eyebrow-white">
               <Icon name="shield" size={14} /> Why Us · Quality + Proof
@@ -124,45 +110,23 @@ function Page() {
               A teacher who knows your name. 500+ learners, 7 years, about 6 in a batch. You speak
               every class. Kolkata and live online across India. From ₹1,199/mo, inclusive of taxes.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <WaButton message={wa} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <ConsultButton size="lg" />
-              <Link to="/english-institute-comparison-india" className="btn btn-white btn-lg">
-                Compare the market
+            <p className="mt-3 text-base text-white/90">
+              Every monthly course includes live classes with the same teacher, the Bolo practice
+              app and a weekly review of your speaking.{" "}
+              <Link
+                to="/english-institute-comparison-india"
+                className="font-semibold text-sunshine underline underline-offset-4"
+              >
+                Compare us with other institutes
               </Link>
+            </p>
+            <div className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta tone="dark" message={wa} facts={false} levelTest />
             </div>
           </div>
           <div className="flex w-full min-w-0 justify-center lg:block">
             <div className="relative w-full max-w-[28rem] lg:max-w-none">
-              <SnapshotCard
-                badge={`Why ${RATING.count} Google reviews`}
-                eyebrow="What you actually get"
-                headline={feeHeadline("₹1,199/month")}
-                subnote="inclusive of taxes · Kolkata-born · heard across India"
-                rows={[
-                  {
-                    tone: "brand",
-                    icon: SnapIcons.cap,
-                    big: "100%",
-                    small: "Live teacher. Knows your name.",
-                  },
-                  {
-                    tone: "indigo",
-                    icon: SnapIcons.refresh,
-                    big: "1 min",
-                    small: "Level check, then a teacher hears you",
-                  },
-                  {
-                    tone: "coral",
-                    icon: SnapIcons.people,
-                    big: "You speak",
-                    small: "A group of around 6 — not the back row",
-                  },
-                ]}
-                footer={`${RATING_DISPLAY} ${RATING.source} · 11 states · 10am–midnight IST every day`}
-              />
+              <HonestBill />
               <BoloMention />
             </div>
           </div>
@@ -171,7 +135,7 @@ function Page() {
 
       <CoverageStrip />
 
-      <section className="section bg-cream">
+      <section className="section bg-white">
         <div className="container-x">
           <SectionHeader
             eyebrow="The honest market"
@@ -196,7 +160,7 @@ function Page() {
               </article>
             ))}
           </div>
-          <p className="mx-auto mt-5 max-w-3xl text-center text-sm text-ink/70">
+          <p className="mt-5 max-w-3xl text-sm text-ink/70">
             Figures are typical public ranges in 2026, not a ranking. Brand scores are their own
             published ratings. Ours is the Google Business Profile figure we actually have:{" "}
             {RATING_DISPLAY} from {RATING.count} reviews —{" "}
@@ -213,7 +177,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section pt-4 md:pt-6" id="what-you-get">
+      <section className="section bg-paper" id="what-you-get">
         <div className="container-x">
           <SectionHeader
             eyebrow="Why learners choose us"
@@ -262,37 +226,11 @@ function Page() {
       <FaqSection
         faqs={PAGES["/why-us"].faqs ?? []}
         eyebrow="Why Us FAQs"
+        className="section bg-paper"
         title="How We Teach — Questions Answered"
         subtitle="From ₹1,199/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6."
         waMessage="Hi, I want a course consultation to know how your spoken English classes work."
       />
-
-      <section className="hero-light section bg-paper">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <SmartImage
-            src={IMG.womanLaptop}
-            alt="Teacher giving live feedback during an online English class"
-            className="h-[280px] w-full rounded-3xl shadow-2xl md:h-[360px]"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            position="center 22%"
-          />
-          <div className="text-cream">
-            <h2 className="text-cream section-title">Ready to start?</h2>
-            <p className="mt-3 text-white/95">
-              Chat on WhatsApp. 7 years, 500+ learners, from ₹1,199/mo, inclusive of taxes.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <WaButton message={wa} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <ConsultButton size="lg" />
-              <Link to="/english-class-fees-india" className="btn btn-ghost-white">
-                See fees in India
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }

@@ -32,17 +32,14 @@ export function CourseFitCheck({
       <p className="text-xs font-display font-extrabold uppercase tracking-[0.14em] text-brand-deep">
         Before you join
       </p>
-      <h2
-        id="course-fit-check-title"
-        className="mt-2 font-display text-2xl font-extrabold leading-snug text-ink md:text-[1.75rem]"
-      >
+      <h2 id="course-fit-check-title" className="section-title mt-2 text-ink">
         Is this right for you?
       </h2>
       <p className="mt-2 text-ink/90 leading-relaxed">
         Here is what each course takes, so you can decide before you message us.
       </p>
 
-      <div className="mt-5 overflow-x-auto rounded-2xl border border-brand/30 bg-white shadow-sm">
+      <div className="mt-5 overflow-x-auto rounded-2xl border border-brand/30 bg-white shadow-md">
         <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             Course, who it is for, monthly fee and format, inclusive of taxes
@@ -108,7 +105,7 @@ export function CourseFitCheck({
 
 /** Column label shown above each cell when a row stacks on a phone. */
 const STACK_LABEL =
-  "max-sm:before:block max-sm:before:text-[11px] max-sm:before:font-display max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink/60 max-sm:before:content-[attr(data-label)]";
+  "max-sm:before:block max-sm:before:text-[12px] max-sm:before:font-display max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink/60 max-sm:before:content-[attr(data-label)]";
 
 function FitList({ title, items, dot }: { title: string; items: readonly string[]; dot: string }) {
   return (

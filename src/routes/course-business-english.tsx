@@ -1,6 +1,9 @@
+import { EXAM_FORMAT } from "@/lib/monthly-exam";
 import { createFileRoute } from "@tanstack/react-router";
 
+import { MonthlyExam } from "@/components/course/MonthlyExam";
 import { GuidePage } from "@/components/GuidePage";
+import { DeskPlanner } from "@/components/snapshots/CourseSnapshots";
 import { IMG } from "@/lib/images";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/business-english";
@@ -67,6 +70,7 @@ function Page() {
         </>
       }
       standfirst={`Taught live in ${S.name} (${S.monthly}) and ${M.name} (${M.monthly}). 2 classes a week, about 6 in a batch.`}
+      snapshot={<DeskPlanner />}
       heroImage={IMG.businessEnglish}
       heroAlt="Indian professional speaking in a live online Business English class"
       lastUpdated={UPDATED}
@@ -76,6 +80,13 @@ function Page() {
       waMessage={waConsult("Business English")}
       ctaTitle="Bring a meeting or call from this week"
       ctaBody="We will practise it in a live batch of about 6."
-    />
+    >
+      <MonthlyExam
+        green
+        answer={`Business English is taught inside ${S.name} and ${M.name}. In both, your teacher takes an exam at the end of every month, on what you did in class that month. ${EXAM_FORMAT}`}
+        paper="Business English"
+        topics={["Team meetings", "Status updates", "Client calls", "Work emails"]}
+      />
+    </GuidePage>
   );
 }

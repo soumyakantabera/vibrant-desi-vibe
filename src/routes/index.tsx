@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { Deferred } from "@/components/Deferred";
 import { FaqSection } from "@/components/FaqSection";
+import { GoogleG } from "@/components/BrandIcon";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
 import { ConsultCta } from "@/components/ConsultCta";
@@ -101,13 +102,7 @@ function Hero() {
   return (
     <section className="hero-teal relative overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <SmartImage
-          src={IMG.heroClass}
-          alt="Learners in a live online class"
-          fill
-          priority
-          sizes="100vw"
-        />
+        <SmartImage src={IMG.heroClass} fill priority sizes="100vw" />
         <div className="absolute inset-0 hero-veil" />
       </div>
       <div className="container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-10 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
@@ -123,6 +118,12 @@ function Hero() {
             {HEADLINE_LEAD} <span className="text-sunshine">{HEADLINE_FOCUS}</span>
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/90 md:text-base">
+            Learn With Smile teaches spoken English online to learners aged 16 and above across
+            India. There are four monthly courses, from first sentences in Hindi or Bengali to
+            speaking under pressure, and a 4-week interview and group discussion course. Monthly
+            batches have about 6 learners and meet 2 or 3 times a week.
+          </p>
           <div className="mt-6" data-cta-location="hero">
             {/* The desktop snapshot repeats the facts and rating; with a teacher
                 video in its place, keep them here on every screen. */}
@@ -137,7 +138,7 @@ function Hero() {
             href={RATING.readUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`mt-4 inline-flex ${video ? "" : "lg:hidden"} min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15`}
+            className={`mt-4 hidden sm:inline-flex ${video ? "" : "lg:hidden"} min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15`}
           >
             <span className="flex text-sunshine" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -241,40 +242,16 @@ const SEATS: { name: string; bg: string; look: AvatarLook; you?: boolean }[] = [
   },
 ];
 
-/** Google's four-colour "G" mark, for the reviews link. */
-function GoogleG({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
-      <path
-        fill="#EA4335"
-        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
-      />
-      <path
-        fill="#4285F4"
-        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
-      />
-      <path
-        fill="#34A853"
-        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
-      />
-    </svg>
-  );
-}
-
 function HeroSnapshot() {
   const lead = EDUCATORS[EDUCATOR_ORDER[0]];
   const team = EDUCATOR_ORDER.map((id) => EDUCATORS[id]);
   return (
     <div className="snap-stage relative hidden lg:block" aria-label="Inside a live class">
       <div className="snap-back" aria-hidden="true" />
-      <aside className="hero-snapshot relative rounded-3xl bg-white p-4">
+      <aside className="hero-snapshot relative rounded-2xl bg-white p-4">
         <div className="snap-window rounded-2xl p-2.5">
           <div className="flex items-center justify-between gap-3 px-1 pb-2">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
@@ -322,7 +299,7 @@ function HeroSnapshot() {
               </span>
               <span className="min-w-0">
                 <strong className="block text-[13px] font-extrabold leading-tight">{f.top}</strong>
-                <span className="snap-sub block text-[11.5px] leading-snug">{f.sub}</span>
+                <span className="snap-sub block text-[12px] leading-snug">{f.sub}</span>
               </span>
             </li>
           ))}
@@ -334,7 +311,7 @@ function HeroSnapshot() {
                 <img
                   key={e.id}
                   src={e.image}
-                  alt=""
+                  alt={e.name}
                   width={26}
                   height={26}
                   loading="lazy"
@@ -346,7 +323,7 @@ function HeroSnapshot() {
               <strong className="block whitespace-nowrap text-[13px] font-extrabold">
                 Our teachers
               </strong>
-              <span className="snap-cta-sub block text-[11px] font-semibold">
+              <span className="snap-cta-sub block text-[12px] font-semibold">
                 {lead.name.split(" ")[0]} and team
               </span>
             </span>
@@ -360,7 +337,7 @@ function HeroSnapshot() {
             rel="noopener noreferrer"
             className="snap-cta snap-cta-google group"
           >
-            <GoogleG className="h-7 w-7 shrink-0 rounded-full bg-white p-1 shadow-sm" />
+            <GoogleG className="h-7 w-7 shrink-0 rounded-full bg-white p-1 shadow-md" />
             <span className="min-w-0 leading-tight">
               <strong className="flex items-center gap-1 text-[13px] font-extrabold">
                 {RATING.value}
@@ -370,7 +347,7 @@ function HeroSnapshot() {
                   ))}
                 </span>
               </strong>
-              <span className="snap-cta-sub block text-[11px] font-semibold">
+              <span className="snap-cta-sub block text-[12px] font-semibold">
                 {RATING.count} {RATING.source} reviews
               </span>
             </span>
@@ -399,7 +376,7 @@ const AUDIENCE: { icon: IconName; who: string; when: string; cls: string; ico: s
     who: "Job seekers",
     when: "Interviews in English",
     cls: "bg-amber-soft",
-    ico: "text-[#B87700]",
+    ico: "text-amber-ink",
   },
   {
     icon: "messages",
@@ -421,7 +398,7 @@ const NOT_FOR = ["Not daily classes", "Not outside India"];
 
 function WhoFor() {
   return (
-    <section className="bg-white py-12 md:py-16" aria-labelledby="who-for">
+    <section className="bg-white section-tight" aria-labelledby="who-for">
       <div className="container-x">
         <h2 id="who-for" className="section-title max-w-2xl">
           Who it is for
@@ -448,7 +425,7 @@ function WhoFor() {
           {NOT_FOR.map((n) => (
             <li
               key={n}
-              className="inline-flex items-center gap-1.5 label-shape border border-coral/35 bg-white px-3 py-1.5 text-[13px] font-bold text-[#A2402C]"
+              className="inline-flex items-center gap-1.5 label-shape border border-coral/35 bg-white px-3 py-1.5 text-[13px] font-bold text-terra-ink"
             >
               <Icon name="ban" size={14} /> {n}
             </li>
@@ -488,10 +465,10 @@ function Courses() {
               <li key={slug} className={`relative ${RISE[i]}`}>
                 <Link
                   to={c.path}
-                  className={`group flex h-full flex-col rounded-2xl border-2 p-5 transition hover:-translate-y-0.5 hover:shadow-lg ${
+                  className={`group flex h-full flex-col rounded-2xl border-2 p-5 transition hover:-translate-y-0.5 hover:shadow-xl ${
                     golden
                       ? "border-sunshine bg-amber-soft"
-                      : "border-transparent bg-white shadow-sm"
+                      : "border-transparent bg-white shadow-md"
                   }`}
                   {...(golden ? { "data-golden-course": "" } : {})}
                 >
@@ -505,7 +482,7 @@ function Courses() {
                       {i + 1}
                     </span>
                     {golden ? (
-                      <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-sunshine">
+                      <span className="rounded-full bg-ink px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-wide text-sunshine">
                         Golden course
                       </span>
                     ) : (
@@ -580,7 +557,7 @@ const STEPS: { icon: IconName; title: string; sub: string; to?: string }[] = [
 
 function HowItWorks() {
   return (
-    <section className="bg-white py-12 md:py-16" aria-labelledby="how">
+    <section className="bg-white section-tight" aria-labelledby="how">
       <div className="container-x">
         <h2 id="how" className="section-title">
           How it works
@@ -588,7 +565,7 @@ function HowItWorks() {
         <ol className="mt-7 grid gap-3 md:grid-cols-3 md:gap-5">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-4 rounded-2xl bg-paper p-4 md:flex-col md:p-6">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-deep font-display text-xl font-extrabold text-[#FFD479]">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-deep font-display text-xl font-extrabold text-sunshine-light">
                 {i + 1}
               </span>
               <span className="min-w-0">
@@ -624,7 +601,7 @@ const CLASS_LINES = [
 function InsideClass() {
   const clip = PROOF_MEDIA.classClip;
   return (
-    <section id="inside-a-class" className="scroll-mt-24 bg-ink py-12 text-white md:py-16">
+    <section id="inside-a-class" className="scroll-mt-24 bg-brand-deep section-tight text-white">
       <div
         className={`container-x grid gap-8 ${clip ? "lg:grid-cols-[1fr_1.1fr] lg:items-center" : ""}`}
       >
@@ -635,7 +612,7 @@ function InsideClass() {
             className={`mt-7 grid gap-px overflow-hidden rounded-2xl bg-white/15 ${clip ? "" : "md:grid-cols-3"}`}
           >
             {CLASS_LINES.map((l) => (
-              <li key={l.big} className="bg-ink p-5 md:p-6">
+              <li key={l.big} className="bg-brand-deep p-5 md:p-6">
                 <strong className="block font-display text-3xl font-extrabold leading-none text-sunshine md:text-4xl">
                   {l.big}
                 </strong>
@@ -745,12 +722,12 @@ function Stories() {
         </h2>
         <ul className="mt-7 grid gap-4 md:grid-cols-2">
           {stories.map((s) => (
-            <li key={s.name} className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
+            <li key={s.name} className="rounded-2xl bg-white p-5 shadow-md md:p-6">
               <span className="flex items-center gap-3">
                 {s.photo && (
                   <img
                     src={s.photo}
-                    alt=""
+                    alt={`${s.name}, Learn With Smile learner`}
                     width={48}
                     height={48}
                     loading="lazy"
@@ -764,7 +741,7 @@ function Stories() {
               </span>
               <dl className="mt-4 grid gap-2 text-[15px]">
                 <div className="rounded-xl bg-terra-soft px-3 py-2">
-                  <dt className="text-xs font-bold uppercase tracking-wide text-[#A2402C]">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-terra-ink">
                     Before
                   </dt>
                   <dd className="text-ink">{s.problem}</dd>
@@ -872,7 +849,7 @@ function Included() {
   return (
     <section className="section bg-paper" aria-labelledby="included">
       <div className="container-x grid gap-4 lg:grid-cols-[1fr_1.6fr] lg:items-stretch lg:gap-5">
-        <div className="flex flex-col justify-between gap-5 rounded-3xl bg-brand-deep p-6 text-white md:p-8">
+        <div className="flex flex-col justify-between gap-5 rounded-2xl bg-brand-deep p-6 text-white md:p-8">
           <div>
             <span className="eyebrow eyebrow-white">What's included</span>
             <h2 id="included" className="section-title mt-3 text-white">
@@ -884,7 +861,9 @@ function Included() {
             <strong className="block font-display text-5xl font-extrabold leading-none">
               {FROM_FEE.display}
             </strong>
-            <span className="mt-1 block font-semibold text-[#FFD479]">a month, taxes included</span>
+            <span className="mt-1 block font-semibold text-sunshine-light">
+              a month, taxes included
+            </span>
           </p>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -905,7 +884,7 @@ function Included() {
             return (
               <li
                 key={it.top}
-                className={`rounded-2xl bg-white shadow-sm ${n === INCLUDED.length - 1 ? "sm:col-span-2" : ""}`}
+                className={`rounded-2xl bg-white shadow-md ${n === INCLUDED.length - 1 ? "sm:col-span-2" : ""}`}
               >
                 {it.to ? (
                   <Link

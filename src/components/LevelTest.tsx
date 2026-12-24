@@ -227,7 +227,7 @@ export function LevelTest({ className = "" }: { className?: string }) {
       id="level-test"
       data-level-test=""
       aria-labelledby="level-test-title"
-      className={`lt ${className || "mb-10"} scroll-mt-20 overflow-hidden rounded-[2rem] bg-white shadow-lg ring-1 ring-ink/5`}
+      className={`lt ${className || "mb-10"} scroll-mt-20 overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-ink/5`}
     >
       <div className="flex items-center justify-between gap-3 bg-tile-green px-4 py-3 md:px-6">
         <h2
@@ -236,7 +236,7 @@ export function LevelTest({ className = "" }: { className?: string }) {
         >
           1-minute level check
         </h2>
-        <span className="shrink-0 whitespace-nowrap label-shape bg-white px-2.5 py-1 text-xs font-display font-extrabold text-[#0a5c55]">
+        <span className="shrink-0 whitespace-nowrap label-shape bg-white px-2.5 py-1 text-xs font-display font-extrabold text-bolo-teal-deep">
           7 taps
         </span>
       </div>
@@ -269,7 +269,7 @@ function Intro({ s }: { s: TestState }) {
           className="text-xl font-display font-extrabold leading-snug text-ink outline-none md:text-2xl"
         >
           Find your spoken English level in 1 minute.{" "}
-          <span className="text-[#0a5c55]">Then hear it from a teacher.</span>
+          <span className="text-bolo-teal-deep">Then hear it from a teacher.</span>
         </h3>
         <p className="mt-2 text-sm text-ink/75">
           For learners in India, from first sentences to interviews.
@@ -418,7 +418,7 @@ function Choice({
       disabled={disabled}
       onClick={onClick}
       className={`flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 py-2 text-left text-[15px] font-display font-bold text-ink transition-[filter] hover:brightness-[0.97] ${t.soft} ${
-        on ? "lt-pulse ring-2 ring-[#0a5c55]" : ""
+        on ? "lt-pulse ring-2 ring-bolo-teal-deep" : ""
       }`}
     >
       <span
@@ -428,7 +428,7 @@ function Choice({
         <Icon name={icon} size={20} />
       </span>
       <span className="flex-1">{children}</span>
-      {on && <Icon name="check" size={20} className="text-[#0a5c55]" />}
+      {on && <Icon name="check" size={20} className="text-bolo-teal-deep" />}
     </button>
   );
 }
@@ -454,7 +454,7 @@ function StarProgress({ s }: { s: TestState }) {
                     filled
                       ? "bg-sunshine text-ink"
                       : current
-                        ? "bg-[#0a5c55] text-white"
+                        ? "bg-bolo-teal-deep text-white"
                         : "bg-slate-soft text-ink/40"
                   }`}
                 >
@@ -591,7 +591,7 @@ function Result({ s }: { s: TestState }) {
         <p className="mt-1 flex items-center gap-2 font-display font-extrabold text-ink">
           <span
             aria-hidden="true"
-            className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${t.solid}`}
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${t.solid}`}
           >
             <Icon name="school" size={17} />
           </span>
@@ -633,7 +633,7 @@ function Result({ s }: { s: TestState }) {
           href={chatHref(undefined, page)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] items-center gap-1.5 font-display font-bold text-[#0b6e3a] underline underline-offset-4"
+          className="inline-flex min-h-[48px] items-center gap-1.5 font-display font-bold text-brand-deep underline underline-offset-4"
           data-cta-goal="level_test_chat"
         >
           <BrandIcon name="whatsapp" size={16} color="#0b6e3a" /> {CHAT_CTA.replace("Ask", "ask")}

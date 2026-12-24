@@ -24,19 +24,18 @@ export function CourseEducator({
   const title = courseTitle ?? course?.title ?? e.courses[0].title;
   const firstName = e.name.split(" ")[0];
   return (
-    <section className="section bg-brand-soft/30" id="educator" aria-labelledby="educator-heading">
+    <section className="section bg-paper" id="educator" aria-labelledby="educator-heading">
       <div className="container-x grid md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr] gap-8 lg:gap-12 items-center">
         <SmartImage
           src={e.image}
           alt={`${e.name}, ${e.role} at Learn With Smile`}
           ratio="4/5"
           position="top"
-          className="rounded-3xl shadow-lg w-full max-w-[220px] md:max-w-[300px] mx-auto"
+          className="rounded-2xl shadow-md w-full max-w-[168px] md:max-w-[300px]"
           sizes="(min-width: 768px) 300px, 80vw"
         />
         <div>
           <SectionHeader
-            align="left"
             eyebrow={
               <>
                 <Icon name="user" size={12} /> Your teacher
@@ -103,7 +102,7 @@ export function CourseTeachers({
   if (educators.length === 1)
     return <CourseEducator educator={educators[0]} slug={slug} courseTitle={courseTitle} />;
   return (
-    <section className="section bg-brand-soft/30" id="educator" aria-labelledby="educator-heading">
+    <section className="section bg-paper" id="educator" aria-labelledby="educator-heading">
       <div className="container-x">
         <SectionHeader
           eyebrow={
@@ -115,9 +114,9 @@ export function CourseTeachers({
           title={<span id="educator-heading">Who teaches {courseTitle}</span>}
           subtitle="The same teachers for your whole batch."
         />
-        <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-3">
           {educators.map((e) => (
-            <li key={e.id} className="flex flex-col rounded-3xl border border-border bg-white p-5">
+            <li key={e.id} className="flex flex-col rounded-2xl border border-border bg-white p-5">
               <SmartImage
                 src={e.image}
                 alt={`${e.name}, ${e.id === "sunanda" ? "Lead Educator" : "Co-Educator"} at Learn With Smile`}

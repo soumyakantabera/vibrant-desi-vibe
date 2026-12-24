@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { imageMeta, imageSources } from "@/lib/images";
+import { imageMeta, imageSources, photoAlt } from "@/lib/images";
 import { wasPainted } from "@/lib/painted-images";
 
 /**
@@ -25,7 +25,7 @@ import { wasPainted } from "@/lib/painted-images";
  */
 export function SmartImage({
   src,
-  alt,
+  alt = photoAlt(src),
   className = "",
   imgClassName = "",
   fill = false,
@@ -36,7 +36,8 @@ export function SmartImage({
   style,
 }: {
   src: string;
-  alt: string;
+  /** What the photo shows. Leave out for site photos: PHOTO_ALT describes them. */
+  alt?: string;
   /** Classes for the frame — this is the element that owns the layout box. */
   className?: string;
   /** Extra classes for the <img> itself (object-position, hover zoom, …). */

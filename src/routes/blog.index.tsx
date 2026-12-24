@@ -1,3 +1,4 @@
+import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_URL, abs, blogPath, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
@@ -5,6 +6,7 @@ import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { tagStyle } from "@/lib/tones";
 import { IMG } from "@/lib/images";
+import { FrontPage } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
 import { getPostsSorted } from "@/lib/blog";
 
@@ -77,29 +79,33 @@ function Page() {
     >
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.blogDesk}
-            alt="Student reading and taking notes for English practice"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.blogDesk} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="hero-bob container-x pt-10 pb-12 md:py-24 text-cream max-w-3xl">
-          <span className="eyebrow eyebrow-white">Blog</span>
-          <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
-            Choose the right course, <span className="text-sunshine">then practise</span>
-          </h1>
-          <p className="mt-5 text-lg text-white">
-            Guides for learners choosing an English course: which one fits, what it costs and what
-            it asks of you. Written by the teachers who run the live classes.
-          </p>
+        <div className="container-x grid items-center gap-6 md:gap-10 pt-5 pb-8 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+          <div className="hero-bob min-w-0 text-cream">
+            <span className="eyebrow eyebrow-white">Blog</span>
+            <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
+              Choose the right course, <span className="text-sunshine">then practise</span>
+            </h1>
+            <p className="mt-5 text-lg text-white">
+              Guides for learners choosing an English course: which one fits, what it costs and what
+              it asks of you. Written by the teachers who run the live classes.
+            </p>
+            <p className="mt-3 text-base text-white/90">
+              Topics include group discussions, HR rounds, office meetings, and how to stop
+              translating from Hindi or Bengali in your head.
+            </p>
+            <div className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta tone="dark" facts={false} levelTest />
+            </div>
+          </div>
+          <FrontPage posts={(decide.length ? decide : posts).slice(0, 3)} total={posts.length} />
         </div>
       </section>
 
       {decide.length > 0 && (
-        <section className="section pb-0">
+        <section className="section bg-paper">
           <div className="container-x">
             <SectionHeader
               eyebrow="Choosing a course? Start here"
@@ -146,7 +152,6 @@ function Page() {
                 >
                   <SmartImage
                     src={IMG[p.img as keyof typeof IMG] ?? IMG.blogDesk}
-                    alt={p.imgAlt}
                     className="mb-3 w-full rounded-xl"
                     ratio="4/3"
                     imgClassName="group-hover:scale-105 transition duration-500"
@@ -166,7 +171,7 @@ function Page() {
                     <time dateTime={p.datePublished}>{formatDate(p.datePublished)}</time> ·{" "}
                     {p.readingTime} min read
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-brand font-display font-bold text-sm">
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-brand-deep font-display font-bold text-sm">
                     Read the article <Icon name="arrow-right" size={14} />
                   </span>
                 </Link>

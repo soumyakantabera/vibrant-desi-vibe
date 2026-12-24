@@ -6,7 +6,7 @@ import type { ProofVideo as Video } from "@/lib/proof-media";
  */
 export function ProofVideo({ video, className = "" }: { video: Video; className?: string }) {
   return (
-    <figure className={`overflow-hidden rounded-3xl bg-ink shadow-xl ${className}`}>
+    <figure className={`overflow-hidden rounded-2xl bg-ink shadow-xl ${className}`}>
       <video
         className="aspect-video w-full"
         controls

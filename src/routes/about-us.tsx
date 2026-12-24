@@ -1,8 +1,7 @@
-import { ConsultButton } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
-import { SectionHeader, FeatureCard, WaButton, MottoBand } from "@/components/ui-bits";
+import { SectionHeader, FeatureCard, MottoBand } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
@@ -91,7 +90,7 @@ function Page() {
     >
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage src={IMG.team} alt="Indian learners community" fill priority sizes="100vw" />
+          <SmartImage src={IMG.team} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="hero-bob container-x pt-10 pb-12 md:py-24 text-cream max-w-3xl">
@@ -113,13 +112,11 @@ function Page() {
         <div className="container-x grid lg:grid-cols-2 gap-10 items-center">
           <SmartImage
             src={IMG.studentLaptop2}
-            alt="Indian student learning"
-            className="rounded-3xl shadow-lg h-[400px] w-full"
+            className="rounded-2xl shadow-md h-56 md:h-[400px] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
           <div>
             <SectionHeader
-              align="left"
               eyebrow="Our Story"
               title="Why We Started Learn With Smile"
               subtitle="Because complex teaching was leaving good students behind."
@@ -146,7 +143,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section bg-brand-soft/40">
+      <section className="section bg-paper">
         <div className="container-x">
           <SectionHeader
             eyebrow="11 Learning Features"
@@ -167,7 +164,7 @@ function Page() {
         "Speak today. <em className="text-sunshine">Lead tomorrow.</em> Build your future with us."
       </MottoBand>
 
-      <section className="bg-white py-14 md:py-16">
+      <section className="bg-white section-tight">
         <div className="container-x grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {[
             { num: "7", label: "Years teaching", tone: "bg-tile-green" },
@@ -186,23 +183,6 @@ function Page() {
               <p className="mt-2 text-sm font-semibold text-white/90 md:text-base">{s.label}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-x text-center">
-          <h2 className="section-title">Ready to learn the smile way?</h2>
-          <p className="mt-3 text-ink/85 max-w-xl mx-auto">Chat on WhatsApp.</p>
-          <div className="mt-6 flex flex-wrap gap-3 justify-center">
-            <ConsultButton size="lg" />
-            <WaButton
-              message="Hi, I want a course consultation to choose my spoken English course."
-              variant="wa"
-              size="lg"
-            >
-              Chat on WhatsApp
-            </WaButton>
-          </div>
         </div>
       </section>
     </Layout>

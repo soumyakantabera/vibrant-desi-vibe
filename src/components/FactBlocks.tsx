@@ -10,9 +10,9 @@ export type FactBlock = {
 };
 
 const LIGHT = {
-  sun: "bg-amber-soft border-sunshine/45 text-[#6A4A10]",
+  sun: "bg-amber-soft border-sunshine/45 text-amber-ink",
   brand: "bg-brand-soft border-brand/25 text-brand-deep",
-  indigo: "bg-slate-soft border-indigo-pop/25 text-[#1F3D8F]",
+  indigo: "bg-slate-soft border-indigo-pop/25 text-slate-ink",
 } as const;
 const LIGHT_ICON = {
   sun: "bg-sunshine text-ink",
@@ -84,7 +84,7 @@ export function FactBlocks({
                 {f.top}
               </strong>
               <span
-                className={`block text-[11px] leading-snug sm:text-[11.5px] ${dark ? DARK_SUB[f.tone] : "opacity-85"}`}
+                className={`block text-[12px] leading-snug sm:text-[12px] ${dark ? DARK_SUB[f.tone] : "opacity-85"}`}
               >
                 {f.sub}
               </span>

@@ -20,8 +20,8 @@ export function SpeechBubble({
     tone === "teal"
       ? "bg-bolo-teal text-white border-bolo-teal-deep"
       : tone === "mithu"
-        ? "bg-[#FFF3EF] text-ink border-[#F2C2B6]"
-        : "bg-white text-ink border-[#D5E7E4]";
+        ? "bg-terra-soft text-ink border-border"
+        : "bg-white text-ink border-border";
   const tailPos =
     tail === "left"
       ? "-left-[7px] top-5 border-b-2 border-l-2"
@@ -30,11 +30,11 @@ export function SpeechBubble({
         : "-bottom-[7px] left-8 border-b-2 border-r-2";
   return (
     <p
-      className={`bubble-in relative w-fit max-w-[19rem] rounded-2xl border-2 px-4 py-2.5 text-[0.95rem] font-bold leading-snug shadow-[0_10px_24px_-18px_rgba(20,33,61,.6)] ${skin} ${className}`}
+      className={`bubble-in relative w-fit max-w-[19rem] rounded-2xl border-2 px-4 py-2.5 text-[0.95rem] font-bold leading-snug shadow-md ${skin} ${className}`}
     >
       <span
         aria-hidden="true"
-        className={`absolute h-3 w-3 rotate-45 ${tailPos} ${tone === "teal" ? "bg-bolo-teal border-bolo-teal-deep" : tone === "mithu" ? "bg-[#FFF3EF] border-[#F2C2B6]" : "bg-white border-[#D5E7E4]"}`}
+        className={`absolute h-3 w-3 rotate-45 ${tailPos} ${tone === "teal" ? "bg-bolo-teal border-bolo-teal-deep" : tone === "mithu" ? "bg-terra-soft border-border" : "bg-white border-border"}`}
       />
       <span className="relative">{children}</span>
     </p>

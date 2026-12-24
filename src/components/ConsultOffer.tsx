@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Icon } from "@/components/Icon";
 import { ConsultCta } from "@/components/ConsultCta";
 import { CONSULTATION, CONSULTATION_PATH, CONSULTATION_PROOF } from "@/lib/consultation";
+import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { DEMO_SESSION } from "@/lib/demo-session";
 
 /** Pages that mention the ₹199 Demo Class: home, courses, fees, consultation. */
@@ -15,9 +16,12 @@ const DEMO_PAGES = /^\/(?:$|course-|english-class-fees-india|course-consultation
  */
 export function ConsultOffer({
   message,
+  levelLink = false,
 }: {
   /** Page-specific WhatsApp message, so the lead says which page it came from. */
   message?: string;
+  /** Also link the 1-minute level check. */
+  levelLink?: boolean;
   /** Kept for old call sites. */
   tone?: "sun" | "deep";
   compact?: boolean;
@@ -27,11 +31,11 @@ export function ConsultOffer({
   // The consultation page already ends with the self-check and its FAQ.
   if (path.replace(/\/$/, "") === CONSULTATION_PATH) return null;
   return (
-    <section className="bg-brand-deep py-12 text-white md:py-20" data-cta-location="consult_offer">
+    <section className="section-tight bg-brand-deep text-white" data-cta-location="consult_offer">
       <div className="container-x">
-        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[1.05fr_1fr] md:gap-12">
+        <div className="grid gap-8 md:grid-cols-[1.05fr_1fr] md:gap-12">
           <div>
-            <p className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#FFD479]">
+            <p className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-sunshine-light">
               Live course consultation
             </p>
             <h2 className="section-title mt-2 font-display font-extrabold text-white">
@@ -64,6 +68,16 @@ export function ConsultOffer({
           <div className="md:pt-8">
             <ConsultCta message={message} tone="dark" />
             <div className="mt-5 flex flex-col gap-1 border-t border-white/15 pt-4 text-sm">
+              {levelLink && (
+                <Link
+                  to={LEVEL_TEST_PATH}
+                  className="inline-flex min-h-[48px] items-center gap-1.5 font-semibold text-white underline underline-offset-4"
+                  data-cta-goal="level_check"
+                >
+                  <Icon name="target" size={15} /> Not sure of your course? Check your level in 1
+                  minute, no sign-up
+                </Link>
+              )}
               <Link
                 to="/course-consultation"
                 className="inline-flex min-h-[48px] items-center gap-1.5 font-semibold text-white underline underline-offset-4"

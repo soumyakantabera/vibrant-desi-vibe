@@ -111,7 +111,7 @@ export function FeeStrip({ waMessage }: { waMessage?: string }) {
         <WaButton
           message={waMessage ?? DEMO_MSG}
           variant="sun"
-          className="btn-chunky w-full"
+          className="w-full"
           goal="free_consultation"
         >
           {DEMO_CTA}
@@ -119,7 +119,7 @@ export function FeeStrip({ waMessage }: { waMessage?: string }) {
         <WaButton
           message={waMessage ?? CHAT_MSG}
           variant="outline"
-          className="btn-chunky w-full"
+          className="w-full"
           goal="mid_article_chat"
         >
           {CHAT_CTA}
@@ -223,13 +223,16 @@ function BlockView({ block, section }: { block: Block; section: number }) {
       // columns never scroll sideways on a phone. The explicit roles keep the
       // table semantics that `display: block` would otherwise drop.
       return (
-        <figure className="mt-6">
+        <figure
+          className="mt-6"
+          aria-label={block.caption ? undefined : `Table: ${block.head.filter(Boolean).join(", ")}`}
+        >
           <div
             data-swipe=""
             tabIndex={0}
             role="region"
             aria-label="Table (scrolls sideways)"
-            className={`overflow-x-auto rounded-2xl border bg-white shadow-sm ${t.border}`}
+            className={`overflow-x-auto rounded-2xl border bg-white shadow-md ${t.border}`}
           >
             <table role="table" className="w-full text-sm text-left border-collapse">
               <thead className="max-sm:sr-only">
@@ -261,7 +264,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
                         className={`px-4 py-3 text-ink/90 max-sm:block max-sm:py-1 ${
                           i === 0
                             ? `font-semibold text-ink max-sm:font-display max-sm:font-bold ${t.text}`
-                            : "max-sm:before:block max-sm:before:text-[11px] max-sm:before:font-display max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink/60 max-sm:before:content-[attr(data-label)]"
+                            : "max-sm:before:block max-sm:before:text-[12px] max-sm:before:font-display max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink/60 max-sm:before:content-[attr(data-label)]"
                         }`}
                       >
                         {inline(cell)}
@@ -312,7 +315,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
                     <span className="sr-only">:</span>
                   </span>{" "}
                   <span
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-[15px] leading-relaxed text-ink shadow-sm ${
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-[15px] leading-relaxed text-ink shadow-md ${
                       left ? "rounded-tl-sm bg-white" : "rounded-tr-sm bg-brand-soft"
                     }`}
                   >
@@ -411,7 +414,7 @@ export function ArticleToc({ items }: { items: { id: string; text: string }[] })
               className="group inline-flex items-center gap-2.5 py-1.5 text-sm text-ink font-display font-semibold hover:text-brand-deep"
             >
               <span
-                className={`grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs ${tone(i).solid}`}
+                className={`grid h-6 w-6 shrink-0 place-items-center rounded-sm text-xs ${tone(i).solid}`}
               >
                 {i + 1}
               </span>

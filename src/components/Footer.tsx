@@ -17,9 +17,8 @@ import { IMG } from "@/lib/images";
 import { CONTACT } from "@/lib/seo";
 import { FOOTER_GUIDES } from "@/lib/guides";
 
-const TRACKS = [{ to: "/english-career", label: "English & Career Hub" }];
-
-const ENGLISH = [
+const COURSES = [
+  { to: "/english-career", label: "All courses" },
   { to: "/course-spoken-english", label: "Basic Spoken English" },
   { to: "/course-spoken-english-hindi", label: "Basic: Hindi to English" },
   { to: "/course-spoken-english-bengali", label: "Basic: Bengali to English" },
@@ -58,29 +57,29 @@ export function Footer({ image }: { image?: string }) {
   const showDeveloper = !POLICY_PATHS.has(pathname);
   const wa = waLink(withPageTag(CHAT_MSG, pageLabel(pathname)));
   return (
-    <footer className="hero-light bg-paper text-ink pt-16 pb-24 sm:pb-8" data-cta-location="footer">
+    <footer className="bg-paper text-ink pt-12 pb-24 sm:pb-8 md:pt-14" data-cta-location="footer">
       <div className="container-x">
-        <div className="grid lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 mb-12">
+        <div className="grid lg:grid-cols-[1.4fr_1fr_1fr_1fr] mb-10 gap-10">
           <div>
             <div className="flex items-center gap-2.5 mb-4">
               <Logo size={42} />
               <div>
                 <div className="font-display font-extrabold text-xl">
-                  Learn With <span className="text-sunshine">Smile</span>
+                  Learn With <span className="text-brand">Smile</span>
                 </div>
-                <div className="text-xs text-white/85">
+                <div className="text-xs text-ink/70">
                   7 years · about 6 a batch · live online across India
                 </div>
               </div>
             </div>
-            <p className="text-white/90 text-sm leading-relaxed mb-5">
+            <p className="text-ink/80 text-sm leading-relaxed mb-5">
               500+ learners. 7 years. About 6 in a batch, the same teacher. From ₹1,199/month,
               inclusive of taxes. Office in Kolkata; classes live online across India.
             </p>
             <SmartImage
               src={image || IMG_DEFAULT}
               alt="Indian students learning online"
-              className="rounded-2xl border border-cream/15 mb-5 w-full h-40"
+              className="rounded-2xl border border-border mb-5 w-full h-40"
               sizes="(min-width: 1024px) 30vw, 100vw"
             />
             <a
@@ -92,29 +91,29 @@ export function Footer({ image }: { image?: string }) {
               <BrandIcon name="whatsapp" size={18} color="#053b1e" /> {CHAT_CTA}
             </a>
           </div>
-          <FooterCol title="Tracks" items={[...TRACKS, ...COMPANY.slice(0, 2)]} />
-          <FooterCol title="English & Career" items={ENGLISH} />
+          <FooterCol title="Courses" items={COURSES} />
+          <FooterCol title="Company" items={COMPANY} />
           <FooterCol title="Guides" items={GUIDES} />
         </div>
-        <div className="grid md:grid-cols-2 gap-6 pt-8 border-t border-cream/15">
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90">
+        <div className="border-t border-border pt-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/80">
             <a
               href={CALL_LINK}
-              className="inline-flex items-center gap-2 py-2 hover:text-sunshine sm:py-0"
+              className="inline-flex items-center gap-2 py-2 hover:text-brand sm:py-0"
             >
               <Icon name="phone" size={16} />
               Call fallback: {WHATSAPP_DISPLAY}
             </a>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="inline-flex items-center gap-2 py-2 hover:text-sunshine sm:py-0"
+              className="inline-flex items-center gap-2 py-2 hover:text-brand sm:py-0"
             >
               <Icon name="mail" size={16} />
               {CONTACT.email}
             </a>
             <Link
               to="/spoken-english-classes-kolkata"
-              className="inline-flex items-start gap-2 py-2 hover:text-sunshine sm:py-0"
+              className="inline-flex items-start gap-2 py-2 hover:text-brand sm:py-0"
             >
               <Icon name="home" size={16} className="mt-0.5 shrink-0" />
               <span>
@@ -129,33 +128,22 @@ export function Footer({ image }: { image?: string }) {
             <Link
               to="/privacy"
               hash="cookies"
-              className="inline-flex items-center gap-2 py-2 hover:text-sunshine sm:py-0"
+              className="inline-flex items-center gap-2 py-2 hover:text-brand sm:py-0"
             >
               <Icon name="shield" size={16} />
               No tracking cookies
             </Link>
           </div>
-          <div className="flex flex-wrap md:justify-end gap-4">
-            {COMPANY.map((c) => (
-              <Link
-                key={c.to}
-                to={c.to}
-                className="inline-block py-2.5 text-sm text-white/90 hover:text-sunshine sm:py-0"
-              >
-                {c.label}
-              </Link>
-            ))}
-          </div>
         </div>
-        <div className="mt-8 pt-6 border-t border-cream/15">
+        <div className="mt-6 pt-6 border-t border-border">
           <PaymentTrust tone="light" />
         </div>
-        <div className="mt-8 pt-6 border-t border-cream/15 text-xs leading-relaxed text-white/80 space-y-3">
-          <p className="text-cream/95 font-semibold">
+        <div className="mt-6 pt-6 border-t border-border text-xs leading-relaxed text-ink/70 space-y-3">
+          <p className="text-ink font-semibold">
             <EnrolmentNote />
           </p>
           <address className="not-italic space-y-0.5">
-            <p className="uppercase tracking-wide text-cream/90 font-display font-bold">
+            <p className="uppercase tracking-wide text-ink font-display font-bold">
               {CONTACT.legalName}
             </p>
             <p>GSTIN {CONTACT.gstin}</p>
@@ -163,18 +151,18 @@ export function Footer({ image }: { image?: string }) {
               Reg. Address: {CONTACT.street}, {CONTACT.locality} — {CONTACT.postalCode}
             </p>
             <p>
-              <a href={CALL_LINK} className="hover:text-sunshine">
+              <a href={CALL_LINK} className="hover:text-brand">
                 +91 9674479949
               </a>
             </p>
             <p>
-              <a href={`mailto:${CONTACT.email}`} className="hover:text-sunshine">
+              <a href={`mailto:${CONTACT.email}`} className="hover:text-brand">
                 {CONTACT.email}
               </a>
             </p>
           </address>
         </div>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-white/80">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-ink/70">
           <div className="space-y-1">
             <p>© {new Date().getFullYear()} Learn With Smile. All rights reserved.</p>
             {showDeveloper ? (
@@ -184,30 +172,28 @@ export function Footer({ image }: { image?: string }) {
               </p>
             ) : null}
             <p className="flex flex-wrap gap-x-4 pt-1 sm:gap-y-1">
-              <Link to="/privacy" className="inline-flex items-center hover:text-sunshine">
+              <Link to="/privacy" className="inline-flex items-center hover:text-brand">
                 Privacy
               </Link>
-              <Link to="/terms" className="inline-flex items-center hover:text-sunshine">
+              <Link to="/terms" className="inline-flex items-center hover:text-brand">
                 Terms
               </Link>
-              <Link to="/refunds" className="inline-flex items-center hover:text-sunshine">
+              <Link to="/refunds" className="inline-flex items-center hover:text-brand">
                 Refunds
               </Link>
-              <Link to="/child-protection" className="inline-flex items-center hover:text-sunshine">
+              <Link to="/child-protection" className="inline-flex items-center hover:text-brand">
                 Child protection
               </Link>
               <Link
                 to="/privacy"
                 hash="grievance-officer"
-                className="inline-flex items-center hover:text-sunshine"
+                className="inline-flex items-center hover:text-brand"
               >
                 Grievance Officer
               </Link>
             </p>
           </div>
-          <p className="font-display font-semibold text-cream/90">
-            Real teachers · Ask on WhatsApp
-          </p>
+          <p className="font-display font-semibold text-ink">Real teachers · Ask on WhatsApp</p>
         </div>
       </div>
     </footer>
@@ -226,16 +212,16 @@ function EnrolmentNote() {
 function FooterCol({ title, items }: { title: string; items: { to: string; label: string }[] }) {
   return (
     <div>
-      <div className="font-display font-bold text-cream text-sm uppercase tracking-wider mb-4">
+      <div className="font-display font-bold text-ink text-sm uppercase tracking-wider mb-4">
         {title}
       </div>
-      <ul className="sm:space-y-2.5">
+      <ul className="grid grid-cols-2 gap-x-4 sm:block sm:space-y-2.5">
         {items.map((i) => (
           <li key={i.to}>
-            {/* Phones: a ~40px touch row per link; desktop spacing unchanged. */}
+            {/* Phones: two columns, a ~40px touch row per link. */}
             <Link
               to={i.to}
-              className="inline-block py-2.5 text-sm text-white/90 hover:text-sunshine sm:py-0"
+              className="inline-block py-2.5 text-sm text-ink/80 hover:text-brand sm:py-0"
             >
               {i.label}
             </Link>

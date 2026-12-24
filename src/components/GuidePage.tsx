@@ -48,8 +48,10 @@ export function GuidePage({
   lastUpdated,
   lang,
   packageBand = true,
+  faqOnPaper = false,
   beforeBody,
   heroCta,
+  snapshot,
   children,
 }: {
   eyebrow: string;
@@ -72,10 +74,14 @@ export function GuidePage({
   lang?: string;
   /** Off on pages that already show the full pricing grid. */
   packageBand?: boolean;
+  /** Pale grey FAQ, for a page whose last section before it is white. */
+  faqOnPaper?: boolean;
   /** Interactive block shown first, above the short answer (the level test, city facts). */
   beforeBody?: ReactNode;
   /** A jump button in the hero, e.g. straight down to the level test. */
   heroCta?: { href: string; label: string };
+  /** Tilted picture beside the hero text (src/components/snapshots). */
+  snapshot?: ReactNode;
   /** The "take the free level test" card after the article. Off on the test pages. */
   /** Kept for old call sites; the end box replaced the level-test promo. */
   levelTestPromo?: boolean;
@@ -94,55 +100,65 @@ export function GuidePage({
           <SmartImage src={heroImage} alt={heroAlt} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="hero-bob container-x pt-8 pb-10 md:py-20 max-w-3xl text-cream" lang={lang}>
-          <nav aria-label="Breadcrumb" className="text-sm text-white/90">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link to="/" className="hover:underline">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link to="/guides" className="hover:underline">
-                  Guides
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-sunshine font-semibold">{breadcrumb}</li>
-            </ol>
-          </nav>
-          <span className="eyebrow eyebrow-white mt-5">{eyebrow}</span>
-          <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{h1}</h1>
-          <p className="mt-5 text-lg text-white/95">{standfirst}</p>
-          {heroCta ? (
-            <a href={heroCta.href} className="btn btn-sun btn-lg mt-6 inline-flex">
-              {heroCta.label} <Icon name="arrow-right" size={18} className="rotate-90" />
-            </a>
-          ) : (
-            <div lang="en-IN" className="mt-7">
-              <div data-cta-location="hero">
-                <ConsultCta tone="dark" chatMessage={waMessage} facts={false} levelTest />
+        <div
+          className={
+            snapshot
+              ? "container-x grid items-center gap-6 pt-5 pb-8 md:gap-10 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14"
+              : "container-x max-w-3xl pt-8 pb-10 md:py-20"
+          }
+        >
+          <div className="hero-bob min-w-0 text-cream" lang={lang}>
+            <nav aria-label="Breadcrumb" className="text-sm text-white/90">
+              <ol className="flex flex-wrap items-center gap-2">
+                <li>
+                  <Link to="/" className="hover:underline">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link to="/guides" className="hover:underline">
+                    Guides
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li className="text-sunshine font-semibold">{breadcrumb}</li>
+              </ol>
+            </nav>
+            <span className="eyebrow eyebrow-white mt-5">{eyebrow}</span>
+            <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{h1}</h1>
+            <p className="mt-5 text-lg text-white/95">{standfirst}</p>
+            {heroCta ? (
+              <a href={heroCta.href} className="btn btn-sun btn-lg mt-6 inline-flex">
+                {heroCta.label} <Icon name="arrow-right" size={18} className="rotate-90" />
+              </a>
+            ) : (
+              <div lang="en-IN" className="mt-7">
+                <div data-cta-location="hero">
+                  <ConsultCta tone="dark" chatMessage={waMessage} facts={false} levelTest />
+                </div>
+                <p className="mt-4 text-sm text-white/95">
+                  <a
+                    href={RATING.readUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden font-semibold text-sunshine hover:underline sm:inline"
+                  >
+                    ★ {RATING.value} · {RATING.count} {RATING.source} reviews
+                  </a>{" "}
+                  <span className="hidden sm:inline">· </span>
+                  <TeacherPromise />
+                </p>
               </div>
-              <p className="mt-5 text-sm text-white/95">
-                <a
-                  href={RATING.readUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-sunshine hover:underline"
-                >
-                  ★ {RATING.value} · {RATING.count} {RATING.source} reviews
-                </a>{" "}
-                · <TeacherPromise />
+            )}
+            {lastUpdated && (
+              <p className="mt-4 text-sm text-white/80">
+                Last updated <time dateTime={lastUpdated}>{formatIsoDate(lastUpdated)}</time>. Fees
+                and institute bands checked against public 2026 prices.
               </p>
-            </div>
-          )}
-          {lastUpdated && (
-            <p className="mt-4 text-sm text-white/80">
-              Last updated <time dateTime={lastUpdated}>{formatIsoDate(lastUpdated)}</time>. Fees
-              and institute bands checked against public 2026 prices.
-            </p>
-          )}
+            )}
+          </div>
+          {snapshot}
         </div>
       </section>
 
@@ -174,6 +190,7 @@ export function GuidePage({
       <div lang={lang}>
         <FaqSection
           faqs={faqs}
+          className={faqOnPaper ? "section bg-paper" : "section bg-white"}
           eyebrow="FAQs"
           title={faqTitle}
           subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST."

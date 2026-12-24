@@ -52,7 +52,7 @@ export const T: Record<
     soft: "bg-slate-soft",
     deep: "bg-tile-blue",
     solid: "bg-indigo-pop",
-    text: "text-[#1F3D63]",
+    text: "text-slate-ink",
     icon: "text-white",
     bar: "bg-tile-blue",
   },
@@ -60,7 +60,7 @@ export const T: Record<
     soft: "bg-amber-soft",
     deep: "bg-tile-saffron",
     solid: "bg-sunshine",
-    text: "text-[#6A4A10]",
+    text: "text-amber-ink",
     icon: "text-ink",
     bar: "bg-tile-saffron",
   },
@@ -68,7 +68,7 @@ export const T: Record<
     soft: "bg-plum-soft",
     deep: "bg-tile-violet",
     solid: "bg-plum",
-    text: "text-[#4E3470]",
+    text: "text-plum-ink",
     icon: "text-white",
     bar: "bg-tile-violet",
   },
@@ -76,7 +76,7 @@ export const T: Record<
     soft: "bg-teal-soft",
     deep: "bg-tile-teal",
     solid: "bg-teal",
-    text: "text-[#145A5F]",
+    text: "text-bolo-teal-deep",
     icon: "text-white",
     bar: "bg-tile-teal",
   },
@@ -84,7 +84,7 @@ export const T: Record<
     soft: "bg-terra-soft",
     deep: "bg-tile-red",
     solid: "bg-coral",
-    text: "text-[#8A3626]",
+    text: "text-terra-ink",
     icon: "text-ink",
     bar: "bg-tile-red",
   },
@@ -109,10 +109,10 @@ export function Chip({
 }) {
   const box =
     size === "lg"
-      ? "h-14 w-14 rounded-2xl"
+      ? "h-14 w-14 rounded-xl"
       : size === "sm"
         ? "h-9 w-9 rounded-xl"
-        : "h-11 w-11 rounded-2xl";
+        : "h-11 w-11 rounded-xl";
   const px = size === "lg" ? 28 : size === "sm" ? 18 : 22;
   return (
     <span
@@ -138,26 +138,20 @@ export function Head({
   tone,
   title,
   sub,
-  align = "left",
   aside,
 }: {
   eyebrow: ReactNode;
   tone?: Tone;
   title: ReactNode;
   sub?: ReactNode;
-  align?: "left" | "center";
   aside?: ReactNode;
 }) {
   return (
-    <div
-      className={`mb-8 flex flex-col gap-5 md:mb-10 ${align === "center" ? "items-center text-center" : "lg:flex-row lg:items-end lg:justify-between"}`}
-    >
-      <div
-        className={`flex max-w-3xl flex-col gap-3 ${align === "center" ? "items-center" : "items-start"}`}
-      >
+    <div className="mb-6 flex flex-col gap-5 md:mb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex max-w-3xl flex-col items-start gap-3">
         <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
         <h2 className="section-title font-bold text-ink">{title}</h2>
-        {sub && <p className="text-base text-ink/75 md:text-lg">{sub}</p>}
+        {sub && <p className="text-sm text-ink/85 md:text-base">{sub}</p>}
       </div>
       {aside}
     </div>
@@ -180,7 +174,7 @@ function usePrefersReducedMotion(): boolean {
  */
 export function PackageBand({ title }: { title?: string }) {
   return (
-    <section className="border-y border-border bg-paper pt-12 md:pt-14" data-package="band">
+    <section className="bg-paper pt-12 md:pt-14" data-package="band">
       <div className="container-x mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-deep">
@@ -246,7 +240,7 @@ export function PackageStrip({ bare = false }: { bare?: boolean }) {
             return (
               <div
                 key={key}
-                className={`lift-card viz-pop relative isolate min-h-40 overflow-hidden rounded-2xl p-4 text-white shadow-[0_16px_34px_-24px_rgba(19,33,47,.6)] lg:min-h-48 ${T[tone].deep}`}
+                className={`lift-card viz-pop relative isolate min-h-40 overflow-hidden rounded-2xl p-4 text-white shadow-md lg:min-h-48 ${T[tone].deep}`}
                 style={d(i * 80)}
               >
                 {/* One large watermark in the bottom-left corner, bleeding a
@@ -382,7 +376,7 @@ export function WeekStrip() {
                 onClick={() => choose(i)}
                 aria-pressed={on}
                 style={d(i * 70)}
-                className={`viz-pop relative flex items-center gap-3 overflow-hidden rounded-2xl border-2 p-3.5 text-left transition lg:min-h-[12.5rem] lg:flex-col lg:items-start lg:p-5 ${on ? `${T[tone].soft} border-current ${T[tone].text} -translate-y-1 shadow-[0_18px_40px_-28px_rgba(19,33,47,.45)]` : "border-border bg-white hover:border-ink/25"}`}
+                className={`viz-pop relative flex items-center gap-3 overflow-hidden rounded-2xl border-2 p-3.5 text-left transition lg:min-h-[12.5rem] lg:flex-col lg:items-start lg:p-5 ${on ? `${T[tone].soft} border-current ${T[tone].text} -translate-y-1 shadow-md` : "border-border bg-white hover:border-ink/25"}`}
               >
                 <span className="w-10 shrink-0 text-xs font-bold uppercase tracking-[0.12em] text-ink/60 lg:w-auto">
                   {day.day}
@@ -417,7 +411,7 @@ export function WeekStrip() {
         </VizIn>
 
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div className="rounded-3xl border border-border bg-white p-6 md:p-7" aria-live="polite">
+          <div className="rounded-2xl border border-border bg-white p-6 md:p-7" aria-live="polite">
             <span
               className={`text-xs font-bold uppercase tracking-[0.14em] ${T[dayTone(sel)].text}`}
             >
@@ -430,7 +424,7 @@ export function WeekStrip() {
             </p>
           </div>
 
-          <VizIn className="rounded-3xl border border-border bg-white p-5 md:p-6">
+          <VizIn className="rounded-2xl border border-border bg-white p-5 md:p-6">
             <div className="mb-3 flex items-baseline justify-between gap-3">
               <h3 className="text-base font-bold md:text-lg">Your practice, day by day</h3>
               <span className="text-xs font-semibold text-ink/60">Example week</span>
@@ -440,7 +434,7 @@ export function WeekStrip() {
               tabIndex={0}
               role="region"
               aria-label="Your practice, day by day (scrolls sideways)"
-              className="overflow-x-auto"
+              className="relative overflow-x-auto"
             >
               <table className="w-full min-w-[26rem] table-fixed border-separate border-spacing-1.5 text-xs">
                 <caption className="sr-only">Which practice happens on which day</caption>
@@ -453,7 +447,7 @@ export function WeekStrip() {
                       <th
                         key={w.day}
                         scope="col"
-                        className={`rounded-md py-0.5 font-semibold transition-colors ${ci === picked ? "bg-ink text-white" : "text-ink/60"}`}
+                        className={`rounded-sm py-0.5 font-semibold transition-colors ${ci === picked ? "bg-ink text-white" : "text-ink/60"}`}
                       >
                         {w.day}
                       </th>
@@ -478,7 +472,7 @@ export function WeekStrip() {
                           >
                             <span
                               style={d(ri * 90 + ci * 35)}
-                              className={`viz-dot block h-6 rounded-md ${on ? T[row.tone].deep : "bg-muted"}`}
+                              className={`viz-dot block h-6 rounded-sm ${on ? T[row.tone].deep : "bg-muted"}`}
                             >
                               <span className="sr-only">{on ? "Yes" : "No"}</span>
                             </span>
@@ -494,7 +488,7 @@ export function WeekStrip() {
               {[
                 { n: 2, l: "live classes", c: "text-brand-deep" },
                 { n: 7, l: "days of Bolo practice", c: "text-bolo-teal" },
-                { n: 1, l: "teacher review", c: "text-[#4E3470]" },
+                { n: 1, l: "teacher review", c: "text-plum-ink" },
               ].map((s) => (
                 <p key={s.l}>
                   <CountUp value={s.n} className={`block text-3xl font-extrabold ${s.c}`} />
@@ -712,14 +706,14 @@ export function TipsTiles() {
                 type="button"
                 aria-pressed={flipped}
                 onClick={() => setOpen(flipped ? null : n)}
-                className="viz-pop flip-tile h-52 text-left"
+                className="viz-pop flip-tile h-40 text-left sm:h-52"
                 style={d(n * 80)}
               >
                 <span
                   className={`flip-inner relative block h-full w-full ${flipped ? "is-flipped" : ""}`}
                 >
                   <span
-                    className={`flip-face absolute inset-0 flex flex-col justify-between rounded-3xl p-6 text-white ${T[tip.tone].deep}`}
+                    className={`flip-face absolute inset-0 flex flex-col justify-between rounded-2xl p-5 text-white sm:p-6 ${T[tip.tone].deep}`}
                   >
                     <span className="flex items-center justify-between">
                       <Chip tone={tip.tone} icon={tip.icon} />
@@ -734,13 +728,13 @@ export function TipsTiles() {
                       </span>
                     </span>
                   </span>
-                  <span className="flip-face flip-back absolute inset-0 flex flex-col justify-between rounded-3xl border border-border bg-white p-6">
+                  <span className="flip-face flip-back absolute inset-0 flex flex-col justify-between rounded-2xl border border-border bg-white p-5 sm:p-6">
                     <span
                       className={`text-xs font-bold uppercase tracking-[0.14em] ${T[tip.tone].text}`}
                     >
                       {tip.title}
                     </span>
-                    <span className="text-lg leading-snug text-ink">{tip.trick}</span>
+                    <span className="text-base leading-snug text-ink sm:text-lg">{tip.trick}</span>
                     <span
                       className={`h-1.5 w-12 rounded-full ${T[tip.tone].bar}`}
                       aria-hidden="true"
@@ -858,7 +852,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
             return (
               <article
                 key={`${course}-${v.title}`}
-                className="slide-in flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-border bg-white transition hover:-translate-y-1 hover:shadow-[0_22px_44px_-32px_rgba(19,33,47,.5)] sm:w-[19rem]"
+                className="slide-in flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-white transition hover:-translate-y-1 hover:shadow-xl sm:w-[19rem]"
                 style={{ animationDelay: `${n * 50}ms` }}
               >
                 <div className={`relative h-40 overflow-hidden ${T[tone].deep}`}>
@@ -869,7 +863,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
                     {v.cat}
                   </span>
                   <span
-                    className={`absolute bottom-3 left-4 grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_12px_28px_-14px_rgba(0,0,0,.6)] ${T[tone].text}`}
+                    className={`absolute bottom-3 left-4 grid h-11 w-11 place-items-center rounded-full bg-white shadow-md ${T[tone].text}`}
                   >
                     <Icon name="play" size={22} />
                   </span>
@@ -915,7 +909,7 @@ function MarkIcon({ m }: { m: Mark }) {
     );
   if (m === "part")
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6A4A10]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-ink">
         <span className="h-5 w-5 rounded-full border-2 border-sunshine bg-[linear-gradient(90deg,var(--sunshine)_50%,transparent_50%)]" />
         Partly
       </span>
@@ -940,7 +934,7 @@ export function MarketCompare() {
         />
 
         <div className="grid gap-5 lg:grid-cols-2">
-          <VizIn className="rounded-3xl border border-border bg-white p-6 md:p-7">
+          <VizIn className="rounded-2xl border border-border bg-white p-6 md:p-7">
             <div className="flex items-center gap-3">
               <Chip tone="green" icon="speak" size="sm" />
               <h3 className="text-lg font-bold md:text-xl">
@@ -971,7 +965,7 @@ export function MarketCompare() {
             </div>
           </VizIn>
 
-          <div className="rounded-3xl border border-border bg-white p-6 md:p-7">
+          <div className="rounded-2xl border border-border bg-white p-6 md:p-7">
             <div className="flex items-center gap-3">
               <Chip tone="blue" icon="trend" size="sm" />
               <h3 className="text-lg font-bold md:text-xl">
@@ -999,7 +993,7 @@ export function MarketCompare() {
           tabIndex={0}
           role="region"
           aria-label="Learning options compared (scrolls sideways)"
-          className="mt-5 overflow-x-auto rounded-3xl border border-border bg-white"
+          className="mt-5 overflow-x-auto rounded-2xl border border-border bg-white"
         >
           <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
             <caption className="sr-only">Learning options compared by category</caption>
@@ -1170,7 +1164,7 @@ export function PricingGrid() {
             <article
               key={slug}
               style={d(i * 90)}
-              className="viz-pop group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-[0_16px_40px_-32px_rgba(19,33,47,.45)] transition hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(19,33,47,.5)]"
+              className="viz-pop group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
             >
               {/* Header: the course photo at low opacity under the course
                   colour, its own icon and its step on the ladder. */}
@@ -1179,7 +1173,6 @@ export function PricingGrid() {
               >
                 <SmartImage
                   src={copy.image}
-                  alt=""
                   fill
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 84vw"
                   className="!absolute inset-0 -z-10 opacity-25 mix-blend-luminosity transition duration-500 group-hover:opacity-35"
@@ -1191,7 +1184,7 @@ export function PricingGrid() {
                   className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-black/45 via-black/20 to-transparent"
                 />
                 <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white shadow-[0_10px_24px_-12px_rgba(0,0,0,.55)]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white shadow-md">
                     <Icon name={copy.icon} size={26} className={T[copy.tone].text} />
                   </span>
                   <span className="label-shape bg-white/95 px-3 py-1 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
@@ -1250,7 +1243,7 @@ export function PricingGrid() {
       <SwipeHint label="Swipe to compare courses" />
 
       {/* What every course includes — said once, not three times. */}
-      <div className="mt-6 rounded-3xl border border-border bg-white p-5 md:p-6">
+      <div className="mt-6 rounded-2xl border border-border bg-white p-5 md:p-6">
         <p className="text-center font-display text-sm font-extrabold uppercase tracking-[0.14em] text-ink/70">
           Every course includes, in the one monthly fee
         </p>
@@ -1293,7 +1286,7 @@ export function PricingGrid() {
 /** Undecided path under the price cards: the live course consultation (not a class). */
 export function ConsultStrip() {
   return (
-    <div className="mt-5 flex flex-col gap-4 rounded-3xl border border-border bg-terra-soft p-6 md:flex-row md:items-center md:justify-between md:p-7">
+    <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-border bg-terra-soft p-6 md:flex-row md:items-center md:justify-between md:p-7">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
         <Chip tone="terra" icon="compass" />
         <p className="text-ink/80">
@@ -1348,7 +1341,7 @@ function CourseGuideLink({ slug }: { slug: FeeSlug }) {
 /** Empty shelf: Mithu asleep. Used when a filter returns nothing. */
 export function BoloEmpty() {
   return (
-    <div className="flex w-full shrink-0 flex-col items-center gap-2 rounded-3xl border border-dashed border-border bg-paper px-6 py-8 text-center">
+    <div className="flex w-full shrink-0 flex-col items-center gap-2 rounded-2xl border border-dashed border-border bg-paper px-6 py-8 text-center">
       <MithuMacaw pose="sleep" size={110} decorative />
       <p className="font-bold text-ink">{BOLO_LINES.empty}</p>
     </div>
@@ -1356,67 +1349,18 @@ export function BoloEmpty() {
 }
 
 export function CourseIncluded({ slug }: { slug: FeeSlug }) {
-  const pkg = COURSE_PACKAGE[slug];
   const fee = COURSE_FEE[slug];
-  const topics = VIDEO_TOPICS.filter((v) => v.tags.includes(pkg.videoTag)).slice(0, 4);
   return (
     <section className="section bg-paper" id="included">
       <div className="container-x">
         <Head eyebrow="Fees & what's included" title={`${fee.name}: one monthly fee`} />
         <FeeBox slug={slug} />
-        <VizIn className="grid gap-4 md:grid-cols-2">
-          {(
-            [
-              { key: "live", label: "Live classes", body: pkg.live },
-              { key: "teacher", label: "Same teacher", body: pkg.teacher },
-            ] as const
-          ).map(({ key, label, body }, i) => {
-            const tone = PART[key].tone;
-            return (
-              <article
-                key={key}
-                style={d(i * 90)}
-                className={`viz-pop flex flex-col gap-3 rounded-3xl p-6 ${i === 0 ? `${T[tone].deep} text-white` : T[tone].soft}`}
-              >
-                <div className="flex items-center gap-3">
-                  <Chip tone={tone} icon={PART[key].icon} />
-                  <h3 className={`text-lg font-bold ${i === 0 ? "text-white" : T[tone].text}`}>
-                    {label}
-                  </h3>
-                </div>
-                <p className={i === 0 ? "text-white/90" : "text-ink/85"}>{body}</p>
-              </article>
-            );
-          })}
-        </VizIn>
         <div className="mt-4">
           <BoloCourseCard slug={slug} />
         </div>
         <p className="mt-5 text-sm text-ink/75">
           Before you join, read: <CourseGuideLink slug={slug} />
         </p>
-        <div className="mt-5 rounded-3xl border border-border bg-white p-5 md:p-6">
-          <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#6A4A10]">
-            In Bolo · Watch: videos picked for this course
-          </p>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {topics.map((t, n) => {
-              const tone = CAT_TONE[n % CAT_TONE.length];
-              return (
-                <li
-                  key={t.title}
-                  className={`flex items-start gap-3 rounded-2xl p-3.5 ${T[tone].soft}`}
-                >
-                  <Chip tone={tone} icon="play" size="sm" />
-                  <span>
-                    <strong className="block text-sm text-ink">{t.title}</strong>
-                    <span className={`text-xs font-semibold ${T[tone].text}`}>{t.cat}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
       </div>
     </section>
   );

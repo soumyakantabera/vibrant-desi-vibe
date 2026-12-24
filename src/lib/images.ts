@@ -91,6 +91,36 @@ const META_BY_URL: Record<string, ImageMeta> = {
   [educatorSneha]: IMAGE_META["educator-sneha.jpg"],
 };
 
+/**
+ * What each site photo shows (mandatory, see CLAUDE.md). One plain phrase per
+ * photo, used wherever a page gives no alt text of its own. These are stock
+ * scenes: never call the people our learners or teachers.
+ */
+const PHOTO_ALT: Record<string, string> = {
+  [heroClass]: "Students with laptops in a classroom, with a video call on the screen in front",
+  [studentLaptop]: "Young woman smiling at a desk with a laptop and an open notebook",
+  [graduation]: "Graduates in black gowns throwing their caps in the air at sunset",
+  [teacher]: "Woman in a red sari teaching an online class from her desk, learners on her screen",
+  [dataAnalyst]: "Man in an office working with charts on two monitors",
+  [interview]: "Candidate and interviewer shaking hands across an office",
+  [founder]: "Sunanda Dey, lead educator at Learn With Smile",
+  [speaking]: "Woman in a headset and a pink sari taking an online class on a laptop",
+  [group]: "Six students around a table with laptops and notebooks on a campus",
+  [presentation]: "Woman presenting charts on a wall screen in a meeting room",
+  [ielts]: "Man in headphones practising speaking into a microphone in front of a laptop",
+  [spokenEnglish]: "Woman smiling on a sofa at home with a laptop, taking an online class",
+  [businessEnglish]: "Man in glasses explaining something with his hands on a laptop video call",
+  [interactiveSpeaking]: "Laptop showing a video call with six people talking and smiling",
+  [careerCounselling]: "Two women in an office, one holding a folder, ready to talk",
+  [educatorJanvi]: "Janvi B., teacher at Learn With Smile",
+  [educatorAryakanya]: "Aryakanya H., teacher at Learn With Smile",
+  [educatorSneha]: "Sneha C., teacher at Learn With Smile",
+};
+
+export function photoAlt(src: string): string {
+  return PHOTO_ALT[src] ?? "";
+}
+
 /* ------------------------------------------------------- modern formats */
 
 /**

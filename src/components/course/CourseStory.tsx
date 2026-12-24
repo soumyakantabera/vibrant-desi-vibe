@@ -2,14 +2,10 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { ProofVideo } from "@/components/ProofVideo";
-import { BrandIcon } from "@/components/BrandIcon";
 import { SectionHeader } from "@/components/ui-bits";
-import { COURSE_STORY } from "@/lib/course-story";
+import { COURSE_STORY, type CourseStory } from "@/lib/course-story";
 import { LINEUP, type CourseSlug } from "@/lib/fees";
-import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { PROOF_MEDIA } from "@/lib/proof-media";
-import { usePageLabel } from "@/lib/use-page-label";
-import { CHAT_CTA, VOICE_NOTE_LINE, chatHref, voiceHref } from "@/lib/whatsapp";
 
 /**
  * The course-page template's own blocks, in order (strategy, "Template for
@@ -22,15 +18,15 @@ import { CHAT_CTA, VOICE_NOTE_LINE, chatHref, voiceHref } from "@/lib/whatsapp";
  */
 
 /** Two sentences AI assistants can quote, the person, and the video slot. */
-export function CourseAnswer({ slug }: { slug: CourseSlug }) {
-  const s = COURSE_STORY[slug];
+export function CourseAnswer({ slug, story }: { slug: CourseSlug; story?: CourseStory }) {
+  const s = story ?? COURSE_STORY[slug];
   const video = PROOF_MEDIA.courseVideos[slug];
   // Two sentences: who it is for (bold), then the format.
   const cut = s.answer.search(/(?<=[.:])\s+(?=It |Week )/);
   const first = cut > 0 ? s.answer.slice(0, cut) : s.answer;
   const rest = cut > 0 ? s.answer.slice(cut + 1) : "";
   return (
-    <section className="bg-white py-10 md:py-14" id="in-short">
+    <section className="bg-white section-tight" id="in-short">
       <div
         className={`container-x grid gap-6 ${video ? "lg:grid-cols-[1.1fr_1fr] lg:items-center" : "lg:grid-cols-[1.25fr_1fr]"}`}
       >
@@ -78,7 +74,7 @@ function StoryChip({
           txt: "text-brand-deep",
         }
       : {
-          box: "bg-[#FFF1EC]",
+          box: "bg-terra-soft",
           chip: "bg-coral-deep text-white",
           txt: "text-coral-deep",
         };
@@ -96,8 +92,16 @@ function StoryChip({
 }
 
 /** For you / not for you, side by side on a computer. */
-export function CourseFit({ slug, after }: { slug: CourseSlug; after?: ReactNode }) {
-  const s = COURSE_STORY[slug];
+export function CourseFit({
+  slug,
+  story,
+  after,
+}: {
+  slug: CourseSlug;
+  story?: CourseStory;
+  after?: ReactNode;
+}) {
+  const s = story ?? COURSE_STORY[slug];
   return (
     <section className="section bg-paper" id="for-you" aria-labelledby="for-you-title">
       <div className="container-x">
@@ -105,7 +109,7 @@ export function CourseFit({ slug, after }: { slug: CourseSlug; after?: ReactNode
           eyebrow="Is it your course?"
           title={<span id="for-you-title">For you, and not for you</span>}
         />
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <FitList
             title="For you if"
             items={s.forYou}
@@ -118,7 +122,7 @@ export function CourseFit({ slug, after }: { slug: CourseSlug; after?: ReactNode
             title="Not for you if"
             items={s.notForYou}
             icon="close"
-            box="bg-[#FFF7F4]"
+            box="bg-terra-soft"
             head="text-coral-deep"
             chip="bg-coral-deep text-white"
           />
@@ -145,7 +149,7 @@ function FitList({
   chip: string;
 }) {
   return (
-    <div className={`rounded-3xl p-5 md:p-6 ${box}`}>
+    <div className={`rounded-2xl p-5 md:p-6 ${box}`}>
       <h3 className={`font-display text-lg font-extrabold ${head}`}>{title}</h3>
       <ul className="mt-3 grid gap-2.5">
         {items.map((t) => (
@@ -164,8 +168,16 @@ function FitList({
 }
 
 /** What happens in a class: three numbered steps, then the class clip if there is one. */
-export function CourseInClass({ slug, children }: { slug: CourseSlug; children?: ReactNode }) {
-  const s = COURSE_STORY[slug];
+export function CourseInClass({
+  slug,
+  story,
+  children,
+}: {
+  slug: CourseSlug;
+  story?: CourseStory;
+  children?: ReactNode;
+}) {
+  const s = story ?? COURSE_STORY[slug];
   const c = LINEUP[slug];
   const clip = PROOF_MEDIA.classClip;
   const tones = ["bg-brand", "bg-indigo-pop", "bg-tile-saffron"];
@@ -178,11 +190,11 @@ export function CourseInClass({ slug, children }: { slug: CourseSlug; children?:
           title={<span id="in-class-title">What happens in a class</span>}
           subtitle={`${c.format}, live, with the same teacher.`}
         />
-        <ol className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+        <ol className="grid gap-4 md:grid-cols-3">
           {s.inClass.map((step, i) => (
-            <li key={step.title} className="rounded-3xl bg-paper p-5">
+            <li key={step.title} className="rounded-2xl bg-paper p-5">
               <span
-                className={`grid h-10 w-10 place-items-center rounded-2xl font-display text-lg font-extrabold text-white ${tones[i % tones.length]}`}
+                className={`grid h-10 w-10 place-items-center rounded-full font-display text-lg font-extrabold text-white ${tones[i % tones.length]}`}
               >
                 {i + 1}
               </span>
@@ -191,7 +203,7 @@ export function CourseInClass({ slug, children }: { slug: CourseSlug; children?:
             </li>
           ))}
         </ol>
-        {clip && <ProofVideo video={clip} className="mx-auto mt-6 max-w-3xl" />}
+        {clip && <ProofVideo video={clip} className="mt-6 max-w-3xl" />}
         {children}
       </div>
     </section>
@@ -203,9 +215,11 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
   const c = LINEUP[slug];
   const next = COURSE_STORY[slug].next;
   return (
-    <div className="mx-auto mb-8 grid max-w-5xl gap-4 md:grid-cols-[auto_1fr]">
-      <div className="dark-tile rounded-3xl bg-brand-deep px-6 py-5 text-white">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#FFD479]">Course length</p>
+    <div className="mb-8 grid gap-4 md:grid-cols-[auto_1fr]">
+      <div className="dark-tile rounded-2xl bg-brand-deep px-6 py-5 text-white">
+        <p className="text-xs font-bold uppercase tracking-wider text-sunshine-light">
+          Course length
+        </p>
         <p className="mt-1 whitespace-nowrap font-display text-4xl font-extrabold leading-none text-white">
           {c.stayShort}
         </p>
@@ -213,7 +227,7 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
           extendable if you need more time
         </p>
       </div>
-      <div className="flex flex-col justify-center gap-3 rounded-3xl bg-paper p-5">
+      <div className="flex flex-col justify-center gap-3 rounded-2xl bg-paper p-5">
         <p className="text-[15px] leading-snug text-ink/90" data-course-timeline="">
           {c.timeline}
         </p>
@@ -242,9 +256,9 @@ export function CourseStories({ slug }: { slug: CourseSlug }) {
           eyebrowTone="coral"
           title={<span id="stories-title">Where they were stuck, and what changed</span>}
         />
-        <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-3">
           {stories.map((s) => (
-            <li key={s.name} className="rounded-3xl bg-paper p-5">
+            <li key={s.name} className="rounded-2xl bg-paper p-5">
               <p className="font-display font-bold text-ink">{s.name}</p>
               <p className="text-sm text-ink/70">{s.role}</p>
               <p className="mt-3 text-[15px] text-ink/85">
@@ -258,65 +272,6 @@ export function CourseStories({ slug }: { slug: CourseSlug }) {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/** Closing call to action: check your level. */
-export function CourseLevelCta({ slug, waMessage }: { slug: CourseSlug; waMessage: string }) {
-  const c = LINEUP[slug];
-  const page = usePageLabel();
-  return (
-    <section className="bg-white py-10 md:py-14" data-cta-location="final_cta" id="check-level">
-      <div className="container-x">
-        <div className="grid gap-6 rounded-3xl bg-[#FFF8E6] p-6 md:grid-cols-[1.4fr_1fr] md:items-center md:p-8">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#8A4B00]">
-              Before you book
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-extrabold leading-tight text-ink md:text-3xl">
-              Not sure {c.name} is your course? Check your level.
-            </h2>
-            <ul className="mt-4 grid gap-2 text-[15px] text-ink/85">
-              <li className="flex items-start gap-2">
-                <Icon name="clock" size={17} className="mt-0.5 shrink-0 text-[#8A4B00]" />A 1-minute
-                self-check, no sign-up
-              </li>
-              <li className="flex items-start gap-2">
-                <Icon name="mic" size={17} className="mt-0.5 shrink-0 text-[#8A4B00]" />
-                <a
-                  href={voiceHref()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-goal="voice_note"
-                  className="underline underline-offset-4"
-                >
-                  {VOICE_NOTE_LINE}
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row lg:justify-end">
-            <Link
-              to={LEVEL_TEST_PATH}
-              className="btn btn-sun btn-lg w-full sm:w-auto"
-              data-cta-goal="level_check"
-            >
-              <Icon name="target" size={19} /> Check your level
-            </Link>
-            <a
-              href={chatHref(waMessage, page)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-lg btn-outline-wa w-full whitespace-nowrap sm:w-auto"
-              data-cta-goal="whatsapp_chat"
-            >
-              <BrandIcon name="whatsapp" size={18} color="#128C4A" />
-              <span>{CHAT_CTA}</span>
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );

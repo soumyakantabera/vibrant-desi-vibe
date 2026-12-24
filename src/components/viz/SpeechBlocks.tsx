@@ -18,7 +18,7 @@ import type {
  * contract: list markup, so the .md twin reads every row as text.
  */
 
-const CARD = `relative mt-8 overflow-hidden rounded-[1.75rem] border-2 border-ink/10 bg-paper p-5 md:p-7 ${PAPER}`;
+const CARD = `relative mt-8 overflow-hidden rounded-2xl border-2 border-ink/10 bg-paper p-5 md:p-7 ${PAPER}`;
 
 const ROLE: Record<WordRole, { chip: string; dot: string }> = {
   who: { chip: `${C.blue.soft} ${C.blue.ring}`, dot: C.blue.solid },
@@ -27,7 +27,7 @@ const ROLE: Record<WordRole, { chip: string; dot: string }> = {
     chip: `${C.saffron.soft} border-tile-saffron font-extrabold underline decoration-2 underline-offset-4`,
     dot: C.saffron.solid,
   },
-  rest: { chip: "bg-white border-ink/15", dot: "bg-[#8a93a3]" },
+  rest: { chip: "bg-white border-ink/15", dot: "bg-stone" },
 };
 
 export function WordOrderFigure({ block }: { block: WordOrderBlock }) {
@@ -92,7 +92,7 @@ export function ClockFigure({ block }: { block: ClockBlock }) {
           {block.parts.map((p, i) => (
             <span
               key={p.label}
-              className={`viz-bar grid place-items-center rounded-lg font-display text-sm font-extrabold text-white [text-shadow:0_1px_1px_rgba(0,0,0,.25)] ${paint(p.color, i).solid}`}
+              className={`viz-bar grid place-items-center rounded-xl font-display text-sm font-extrabold text-white [text-shadow:0_1px_1px_rgba(0,0,0,.25)] ${paint(p.color, i).solid}`}
               style={{ flexGrow: p.seconds, flexBasis: 0, "--d": `${i * 160}ms` } as CSSProperties}
             >
               {p.seconds}s

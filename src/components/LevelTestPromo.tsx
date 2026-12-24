@@ -52,19 +52,3 @@ export function LevelTestPromo() {
     </aside>
   );
 }
-
-/**
- * The small see-through level-test button beside the WhatsApp buttons in the
- * hero of the course pages and the courses hub — secondary to WhatsApp.
- */
-export function LevelTestButton({ className = "" }: { className?: string }) {
-  return (
-    <Link
-      to={LEVEL_TEST_PATH}
-      className={`btn btn-sm border-2 border-white/55 bg-white/10 text-white hover:bg-white/20 ${className}`}
-      data-cta-goal="level_test_open"
-    >
-      <Icon name="target" size={16} /> Not sure? Level check · 1 min
-    </Link>
-  );
-}

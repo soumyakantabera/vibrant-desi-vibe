@@ -94,7 +94,7 @@ export function BoloPhone({
       onMouseEnter={autoplay ? () => setPaused(true) : undefined}
       onMouseLeave={autoplay ? () => setPaused(false) : undefined}
     >
-      <div className="relative flex h-[610px] flex-col overflow-hidden rounded-[2.1rem] bg-white text-ink">
+      <div className="relative flex h-[520px] md:h-[610px] flex-col overflow-hidden rounded-[2.1rem] bg-white text-ink">
         {/* status bar + notch */}
         <div className="relative flex h-9 shrink-0 items-center justify-between px-6 text-[11px] font-bold text-ink">
           <span>9:41</span>

@@ -27,7 +27,7 @@ export function FeeBox({ slug }: { slug: FeeSlug }) {
   ];
   return (
     <div
-      className="mb-8 grid gap-5 rounded-3xl border-2 border-brand/25 bg-white p-4 sm:p-5 md:p-7 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-10"
+      className="mb-8 grid gap-5 rounded-2xl border-2 border-brand/25 bg-white p-4 sm:p-5 md:p-7 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-10"
       data-cta-location="fee_box"
     >
       <div>

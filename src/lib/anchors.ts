@@ -21,7 +21,7 @@ export function monthAnchor(fromMonth: number): string {
   return `month-${fromMonth}`;
 }
 
-/** Syllabus module card on a course page: `syllabus-` + the module title slug. */
+/** Syllabus module on a course page: `syllabus-` + the module title slug. */
 export function moduleAnchor(title: string): string {
   return `syllabus-${headingId(title)}`.slice(0, 72).replace(/-+$/g, "");
 }

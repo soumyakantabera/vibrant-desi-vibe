@@ -19,7 +19,7 @@ const DEEP: Record<Deep, { bg: string; text: string; hex: string }> = {
   violet: { bg: "bg-tile-violet", text: "text-tile-violet", hex: "var(--tile-violet)" },
   teal: { bg: "bg-tile-teal", text: "text-tile-teal", hex: "var(--tile-teal)" },
   red: { bg: "bg-tile-red", text: "text-tile-red", hex: "var(--tile-red)" },
-  slate: { bg: "bg-[#475569]", text: "text-[#475569]", hex: "#475569" },
+  slate: { bg: "bg-graphite", text: "text-graphite", hex: "#475569" },
 };
 
 function Eyebrow({ children, tone }: { children: ReactNode; tone: Deep }) {
@@ -515,15 +515,15 @@ export function MarketGap() {
           {GAP_TILES.map((t, i) => (
             <article
               key={t.who}
-              className={`viz-pop flex flex-col gap-3 rounded-3xl p-6 text-white shadow-[0_22px_44px_-30px_rgba(19,33,47,.7)] ${DEEP[t.tone].bg} ${t.tone === "green" ? "ring-4 ring-tile-green/25" : ""}`}
+              className={`viz-pop flex flex-col gap-3 rounded-2xl p-6 text-white shadow-xl ${DEEP[t.tone].bg} ${t.tone === "green" ? "ring-4 ring-tile-green/25" : ""}`}
               style={d(i * 110)}
             >
               {t.tone === "green" ? (
-                <span className="w-fit rounded-[16px] ring-2 ring-white/40">
+                <span className="w-fit rounded-xl ring-2 ring-white/40">
                   <Logo size={48} />
                 </span>
               ) : (
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/15">
                   <Icon name={t.icon} size={26} />
                 </span>
               )}
@@ -533,7 +533,7 @@ export function MarketGap() {
                 {t.gets}
               </p>
               {/* Pure white: the theme's tinted white is 4.36:1 on the violet tile. */}
-              <p className="flex items-start gap-2 text-[#ffffff]">
+              <p className="flex items-start gap-2 text-white">
                 <Icon
                   name={t.tone === "green" ? "spark" : "x-circle"}
                   size={20}
@@ -547,14 +547,14 @@ export function MarketGap() {
         <SwipeHint />
 
         <div className="mt-6 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
-          <div className="rounded-3xl border border-border bg-paper p-5 md:p-7">
+          <div className="rounded-2xl border border-border bg-paper p-5 md:p-7">
             <h3 className="text-xl font-extrabold md:text-2xl">Price vs what you actually get</h3>
             <p className="mb-3 mt-1 text-ink/70">
               Higher is more complete. Further left costs less. The top-left corner was empty.
             </p>
             <PositionChart />
           </div>
-          <div className="rounded-3xl border border-border bg-paper p-5 md:p-7">
+          <div className="rounded-2xl border border-border bg-paper p-5 md:p-7">
             <h3 className="text-xl font-extrabold md:text-2xl">Where the gap is</h3>
             <p className="mb-3 mt-1 text-ink/70">
               Each option covers one or two circles. The middle is what learners keep asking for.
@@ -568,7 +568,7 @@ export function MarketGap() {
           tabIndex={0}
           role="region"
           aria-label="Where the gap is (scrolls sideways)"
-          className="mt-6 overflow-x-auto rounded-3xl border border-border bg-white"
+          className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white"
         >
           <table className="w-full min-w-[60rem] border-collapse text-left">
             <caption className="sr-only">Learn With Smile compared with named providers</caption>
@@ -585,7 +585,7 @@ export function MarketGap() {
                   >
                     {b.us ? (
                       <span className="flex items-center gap-2.5">
-                        <span className="shrink-0 rounded-[14px] ring-2 ring-white/40">
+                        <span className="shrink-0 rounded-xl ring-2 ring-white/40">
                           <Logo size={36} />
                         </span>
                         {b.name}
@@ -667,7 +667,7 @@ export function MarketGap() {
         <TrademarkNotice className="mt-2" />
 
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
-          <VizIn className="rounded-3xl border border-border bg-paper p-6 md:p-7">
+          <VizIn className="rounded-2xl border border-border bg-paper p-6 md:p-7">
             <h3 className="text-xl font-extrabold">Your speaking minutes per hour of class</h3>
             <p className="mt-1 text-ink/70">
               Our published estimate: 40–45 minutes of each hour go to learners, shared by the
@@ -699,7 +699,7 @@ export function MarketGap() {
               ))}
             </div>
           </VizIn>
-          <div className="rounded-3xl border border-border bg-paper p-6 md:p-7">
+          <div className="rounded-2xl border border-border bg-paper p-6 md:p-7">
             <h3 className="text-xl font-extrabold">Hours you actually speak, over 4 months</h3>
             <p className="mb-4 mt-1 text-ink/70">
               2 or 3 classes a week. The Bolo app comes on top of this, whenever you want.
@@ -734,7 +734,7 @@ export function GoogleProof() {
   return (
     <section className="section bg-paper" id="reviews">
       <div className="container-x grid grid-cols-[minmax(0,1fr)] items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-        <VizIn className="flex flex-col justify-between gap-6 rounded-[2rem] bg-white p-7 shadow-[0_30px_60px_-45px_rgba(19,33,47,.55)] md:p-9">
+        <VizIn className="flex flex-col justify-between gap-6 rounded-2xl bg-white p-7 shadow-xl md:p-9">
           <div className="flex flex-col gap-3">
             <Eyebrow tone="saffron">Google reviews</Eyebrow>
             <h2 className="text-ink section-title">What learners say on Google</h2>
@@ -750,7 +750,7 @@ export function GoogleProof() {
               />
             </div>
             <div>
-              <span className="flex gap-1 text-[#E8A317]" aria-hidden="true">
+              <span className="flex gap-1" style={{ color: "var(--sunshine)" }} aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Icon key={i} name="star" size={26} variant="fill" />
                 ))}
@@ -788,10 +788,10 @@ export function GoogleProof() {
           {PROOF.map((p, i) => (
             <div
               key={p.label}
-              className={`viz-pop flex flex-col justify-between gap-4 rounded-[1.75rem] p-6 text-white shadow-[0_22px_44px_-30px_rgba(19,33,47,.7)] md:p-7 ${DEEP[p.tone].bg}`}
+              className={`viz-pop flex flex-col justify-between gap-4 rounded-2xl p-6 text-white shadow-xl md:p-7 ${DEEP[p.tone].bg}`}
               style={d(i * 110)}
             >
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/15">
                 <Icon name={p.icon} size={26} />
               </span>
               <p>

@@ -1,11 +1,12 @@
-import { ConsultButton } from "@/components/ConsultCta";
+import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { PAGES, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
-import { SectionHeader, WaButton } from "@/components/ui-bits";
+import { SectionHeader } from "@/components/ui-bits";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { IMG } from "@/lib/images";
+import { RailTickets } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
 
 export const Route = createFileRoute("/success-stories")({
@@ -72,24 +73,28 @@ function Page() {
     >
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.graduation}
-            alt="Indian graduates celebrating after completing their course"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.graduation} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="hero-bob container-x pt-10 pb-12 md:py-24 text-cream max-w-3xl">
-          <span className="eyebrow eyebrow-white">★ Real Outcomes</span>
-          <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
-            Real Indian Learners. <span className="text-sunshine">Real Results.</span>
-          </h1>
-          <p className="mt-5 text-lg text-white">
-            Career switches. Client meetings. Tax desks. Court briefs. Bank promotions. Named
-            people. Named cities. Every story below is a verified Learn With Smile learner.
-          </p>
+        <div className="container-x grid items-center gap-6 md:gap-10 pt-5 pb-8 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+          <div className="hero-bob min-w-0 text-cream">
+            <span className="eyebrow eyebrow-white">★ Real Outcomes</span>
+            <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
+              Real Indian Learners. <span className="text-sunshine">Real Results.</span>
+            </h1>
+            <p className="mt-5 text-lg text-white">
+              Career switches. Client meetings. Tax desks. Court briefs. Bank promotions. Named
+              people. Named cities. Every story below is a verified Learn With Smile learner.
+            </p>
+            <p className="mt-3 text-base text-white/90">
+              They learnt in live online spoken English classes with Learn With Smile, in batches of
+              about 6 with the same teacher.
+            </p>
+            <div className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta tone="dark" facts={false} levelTest />
+            </div>
+          </div>
+          <RailTickets />
         </div>
       </section>
 
@@ -98,8 +103,8 @@ function Page() {
           <SectionHeader
             eyebrowTone="coral"
             eyebrow="Verified Stories"
-            title="6 Stories — Swipe or Scroll"
-            subtitle="Spoken, workplace, standups and interviews in the live rooms. Named learners. On mobile, swipe. On desktop, a grid."
+            title="6 learner stories"
+            subtitle="Spoken, workplace, standups and interviews in the live rooms. Named learners."
           />
           <TestimonialSlider items={STORIES} />
         </div>
@@ -107,30 +112,12 @@ function Page() {
 
       <FaqSection
         faqs={PAGES["/success-stories"].faqs ?? []}
+        className="section bg-paper"
         eyebrow="Results FAQs"
         title="Do Online English Classes Actually Change Careers?"
         subtitle="What our learners achieved, and what English can and cannot do for you."
         waMessage="Hi, I read the success stories and I want a course consultation for spoken English."
       />
-
-      <section className="section bg-brand-soft/40">
-        <div className="container-x text-center">
-          <h2 className="section-title">Want to be the next story?</h2>
-          <p className="mt-3 text-ink/85 max-w-xl mx-auto">
-            Tell us your goal — we'll match you to the right course.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3 justify-center">
-            <ConsultButton size="lg" />
-            <WaButton
-              message="Hi, I want a course consultation to choose my spoken English course."
-              variant="wa"
-              size="lg"
-            >
-              Chat on WhatsApp
-            </WaButton>
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }

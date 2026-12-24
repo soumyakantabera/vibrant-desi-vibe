@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ConsultButton } from "@/components/ConsultCta";
+import { ConsultCta } from "@/components/ConsultCta";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
-import { SectionHeader, WaButton } from "@/components/ui-bits";
+import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
-import { LevelTestButton } from "@/components/LevelTestPromo";
-import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
+import { MetroMap } from "@/components/snapshots/PageSnapshots";
 import { BoloMention } from "@/components/bolo/BoloSections";
 import { COURSES } from "@/lib/courses";
 import { IMG } from "@/lib/images";
@@ -15,8 +14,6 @@ import { PaymentTrust } from "@/components/PaymentTrust";
 import { CourseLadder } from "@/components/CourseVisuals";
 import { PAGES, abs, pageHead, COURSE_SEO } from "@/lib/seo";
 import { COURSE_CATEGORIES, type CourseSlug } from "@/lib/course-categories";
-import { CHAT_CTA } from "@/lib/whatsapp";
-import { feeHeadline } from "@/lib/fees";
 import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
 import { GDPI } from "@/lib/gdpi";
 
@@ -69,10 +66,10 @@ function Page() {
     <Layout waMessage={wa} footerImage={IMG.groupClass}>
       <section className="hero-teal relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <SmartImage src={IMG.speaking} alt="English class India" fill priority sizes="100vw" />
+          <SmartImage src={IMG.speaking} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-start">
+        <div className="container-x pt-6 pb-8 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-6 md:gap-10 items-start">
           <div className="hero-bob text-cream min-w-0 w-full">
             <span className="eyebrow eyebrow-white">
               <Icon name="mic" size={14} /> English & Career
@@ -92,67 +89,14 @@ function Page() {
               daily. Basic Spoken English is explained in Hindi or Bengali; Communication
               Fundamentals starts with a complete brush-up of the basics.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs font-display font-bold">
-              {COURSE_CATEGORIES.flatMap((g) => [...g.slugs]).map((slug) => {
-                const c = COURSES[slug];
-                return (
-                  <span
-                    key={slug}
-                    className="inline-flex items-center gap-1.5 label-shape bg-cream/10 border border-cream/20 px-2.5 py-1 text-white"
-                  >
-                    {c.title} · {c.price}
-                  </span>
-                );
-              })}
-              <Link
-                to="/course-gdpi-preparation"
-                className="gold-chip inline-flex items-center gap-1.5 label-shape px-2.5 py-1"
-              >
-                ★ GDPI Preparation · ₹4,999 for 4 weeks
-              </Link>
+            <div className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta tone="dark" message={wa} facts={false} levelTest />
             </div>
-
-            <div className="mt-6 flex flex-wrap gap-3" data-cta-location="hero">
-              <WaButton message={wa} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <ConsultButton size="lg" />
-              <LevelTestButton />
-            </div>
-            <PaymentTrust tone="dark" className="mt-4" />
-            <p className="mt-3 text-sm font-semibold text-white/95">
-              Message anytime. We reply 10am–midnight IST every day.
-            </p>
+            <PaymentTrust tone="dark" className="mt-3" />
           </div>
           <div className="w-full min-w-0 flex justify-center lg:block">
             <div className="relative w-full max-w-[28rem] lg:max-w-none">
-              <SnapshotCard
-                badge="Live · English Track"
-                eyebrow="Whole track from"
-                headline={feeHeadline("₹1,199/month")}
-                subnote="₹1,199–₹1,999/month · inclusive of taxes · Razorpay"
-                rows={[
-                  {
-                    tone: "brand",
-                    icon: SnapIcons.book,
-                    big: "5 programmes",
-                    small: "Learners 16+ · live rooms",
-                  },
-                  {
-                    tone: "indigo",
-                    icon: SnapIcons.people,
-                    big: "Small rooms",
-                    small: "Around 6 learners · never mixed",
-                  },
-                  {
-                    tone: "coral",
-                    icon: SnapIcons.spark,
-                    big: "WhatsApp",
-                    small: "Fees, slots and recordings",
-                  },
-                ]}
-                footer="Message Anytime · Replies 10am–midnight IST every day"
-              />
+              <MetroMap />
               <BoloMention />
             </div>
           </div>
@@ -190,7 +134,7 @@ function Page() {
                 className="scroll-mt-28"
               >
                 <div className="mb-5 flex items-start gap-3">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-deep">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-deep">
                     <Icon name={group.icon} size={22} />
                   </span>
                   <div>
@@ -225,7 +169,7 @@ function Page() {
                           <span className="h-9 w-9 rounded-xl flex items-center justify-center bg-brand-soft text-brand-deep">
                             <Icon name={c.icon} size={20} />
                           </span>
-                          <span className="pill bg-slate-soft text-[#1F3D63] border-indigo-pop/25">
+                          <span className="pill bg-slate-soft text-slate-ink border-indigo-pop/25">
                             {c.price}
                           </span>
                           <span className="pill bg-brand-soft text-brand-deep">{c.duration}</span>
@@ -259,7 +203,7 @@ function Page() {
                       <Link
                         key={to}
                         to={to}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-sm hover:underline"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-md hover:underline"
                       >
                         {label} <Icon name="arrow-right" size={14} />
                       </Link>
@@ -285,31 +229,6 @@ function Page() {
         subtitle="Basic, Fundamentals, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
         waMessage="Hi, I want a course consultation to choose my spoken English course."
       />
-
-      <section className="hero-light section bg-paper">
-        <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
-          <SmartImage
-            src={IMG.womanOffice}
-            alt="Indian professional"
-            className="rounded-3xl shadow-2xl h-[360px] w-full"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-          <div className="text-cream">
-            <h2 className="text-cream section-title">Not sure which course fits?</h2>
-            <p className="mt-3 text-white/95">
-              Tell us the goal — interview, office promotion, daily confidence — we'll recommend the
-              right course during 10am–midnight IST every day on WhatsApp.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <WaButton message={wa} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <ConsultButton size="lg" />
-            </div>
-            <PaymentTrust tone="light" className="mt-5" />
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }
