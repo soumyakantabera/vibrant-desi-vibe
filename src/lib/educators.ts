@@ -201,11 +201,16 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
   sneha: {
     id: "sneha",
     name: "Sneha C.",
-    role: "Co-Educator · GDPI & Interview Preparation",
-    jobTitle: "Co-Educator, GDPI & Interview Preparation",
+    role: "Co-Educator · Basic Spoken English",
+    jobTitle: "Co-Educator, Basic Spoken English",
     image: IMG.educatorSneha,
     ogImage: "/og/educator-sneha.jpg",
     courses: [
+      {
+        slug: "spoken-english",
+        title: "Basic Spoken English",
+        href: "/course-spoken-english",
+      },
       {
         slug: "gdpi-preparation",
         title: "GDPI & Interview Preparation",
@@ -213,8 +218,12 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       },
     ],
     headline:
-      "Runs group discussions, HR rounds and mock panels, so your first real panel is not your first one.",
-    bio: 'Sneha C. teaches GDPI & Interview Preparation at Learn With Smile, with Aryakanya H. and lead educator Sunanda Dey. She runs group discussions, HR and manager rounds and full mock panels in batches of 6–8, and fixes the exact slips Hindi and Bengali speakers make in interview answers, such as mixing up he and she, "I am having" for "I have", and word-for-word translation. The rounds and the feedback are in English.',
+      "Explains in Hindi or Bengali, then has you say it in English, from the first sentence.",
+    sharedLine: {
+      "gdpi-preparation":
+        "Runs group discussions, HR rounds and mock panels, so your first real panel is not your first one.",
+    },
+    bio: 'Sneha C. teaches Basic Spoken English at Learn With Smile, for learners who are starting from their first sentences. She explains in Hindi or Bengali and you speak in English, in 2 live classes a week with about 6 learners. She corrects the slips Hindi and Bengali speakers often make, such as mixing up he and she, "I am having" for "I have", and word-for-word translation. She also teaches GDPI & Interview Preparation with Aryakanya H. and lead educator Sunanda Dey, in batches of 6–8, where the rounds and the feedback are in English.',
     background: [
       "Trained in the Learn With Smile live-class method",
       "Fluent in English, Hindi and Bengali",
@@ -222,17 +231,19 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       "Mentored by lead educator Sunanda Dey",
     ],
     focus: [
+      "First English sentences, explained in Hindi or Bengali",
+      "Word order: from Hindi or Bengali to English",
+      "Common slips of Hindi and Bengali speakers",
+      "Everyday talk: family, shopping, phone calls",
       "Group discussion practice",
       "HR and manager round answers",
       "Full mock panels, with feedback on each answer",
-      "Short, clear answers under pressure",
-      "Common slips of Hindi and Bengali speakers",
     ],
     promises: [
-      "Your own answers, not a generic question list",
-      "Feedback after every mock round",
+      "You make sentences about your own life and work",
+      "In interview batches, feedback after every mock round",
       "No judgement for a vernacular-medium background",
-      "The same teachers for your whole batch",
+      "The same teacher for your whole Basic batch",
     ],
     languages: [
       { label: "English", code: "en-IN" },
@@ -241,7 +252,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
     ],
     icon: "languages",
     waMessage:
-      "Hi, I'd like to join a course consultation for GDPI & Interview Preparation (teacher: Sneha). My interview or admission date: ___.",
+      "Hi, I'd like to join a course consultation for Basic Spoken English (teacher: Sneha). I speak: Hindi / Bengali. My goal: ___.",
   },
 };
 

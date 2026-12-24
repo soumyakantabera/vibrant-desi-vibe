@@ -987,10 +987,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ],
     ogImage: "/og/founder.jpg",
     priority: 0.6,
-    dateModified: "2026-11-24",
+    dateModified: "2026-12-24",
     changefreq: "monthly",
     summary:
-      "Educator profiles: lead educator Sunanda Dey (Intermediate English Communication, GDPI & Interview Preparation) and co-educators Aryakanya H. (Communication Fundamentals, GDPI), Janvi B. (Interactive Speaking) and Sneha C. (GDPI & Interview Preparation). Each batch keeps the same teacher.",
+      "Educator profiles: lead educator Sunanda Dey (Intermediate English Communication, GDPI & Interview Preparation) and co-educators Aryakanya H. (Communication Fundamentals, GDPI), Janvi B. (Interactive Speaking) and Sneha C. (Basic Spoken English, GDPI). Each batch keeps the same teacher.",
   },
 
   "/success-stories": {

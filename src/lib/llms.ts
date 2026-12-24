@@ -1130,7 +1130,11 @@ export function buildLlmsJson(updated: string): string {
         url: abs("/educator#aryakanya"),
       },
       { name: "Janvi B.", course: "Interactive Speaking", url: abs("/educator#janvi") },
-      { name: "Sneha C.", course: "GDPI & Interview Preparation", url: abs("/educator#sneha") },
+      {
+        name: "Sneha C.",
+        course: "Basic Spoken English; GDPI & Interview Preparation",
+        url: abs("/educator#sneha"),
+      },
     ],
     rating: { value: RATING.value, count: RATING.count, source: RATING.source },
     offer: {
