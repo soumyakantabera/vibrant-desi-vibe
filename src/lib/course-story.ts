@@ -114,8 +114,9 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     },
   },
   "intermediate-english": {
-    searchLine: "All four skills for working adults, towards upper intermediate",
-    answer: `${M.name} is for working adults and postgraduates at around B1 whose English gets by but has errors that hold them back in emails, meetings and interviews. It runs live online, ${M.format}, in a batch of about 6 with the same teacher.`,
+    searchLine:
+      "Intermediate spoken English course online: grammar, speaking and emails for working adults",
+    answer: `${M.name} is for working adults and postgraduates at around B1 who speak English but keep repeating the same grammar mistakes in meetings, emails and interviews. It runs live online, ${M.format}, in a batch of about 6 with the same teacher, at ${M.monthly} for a ${M.months}-month course.`,
     person: "A working professional or postgraduate who gets by in English at work or college.",
     moment:
       "The email goes out with a tense slip, the meeting point comes out flat, and the better role goes to someone who sounds finished.",
@@ -151,8 +152,9 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     },
   },
   "interactive-speaking": {
-    searchLine: "Spoken English for interviews, meetings and group discussions",
-    answer: `${S.name} is for job seekers and working adults whose grammar is mostly fine but who freeze, ramble or go silent under pressure. It runs live online, ${S.format}: timed turns, group discussions, mock meetings and interview rounds in a batch of about 6.`,
+    searchLine:
+      "Live English speaking course for people who freeze in meetings, client calls and interviews",
+    answer: `${S.name} is for job seekers and working adults whose grammar is mostly fine but who freeze, ramble or go silent under pressure. It runs live online, ${S.format}: timed turns, group discussions, mock meetings and interview rounds in a batch of about 6, at ${S.monthly} for a ${S.months}-month course.`,
     person:
       "A job seeker, a professional on client calls, or a founder pitching, whose English is fine on paper.",
     moment: "Then the panel asks a follow-up, the client pushes back, and the words stop coming.",
