@@ -1,5 +1,13 @@
 # What each buyer is thinking, and whether we can answer (24 December 2026)
 
+> **Update, 24 December 2026.** Competitor pages and Google autocomplete were read later the same day. They sharpen the Interactive and Intermediate buyers.
+>
+> - The difference in one line: **freezes under pressure: Interactive. Makes the same mistakes again and again: Intermediate.**
+> - Buyers do not search by our course names. "Interactive English" and "Intermediate English" mostly bring up Class 11 and 12 textbooks. Start with the problem, then name the course.
+> - Google suggests these phrases in India: "how to speak in meetings with confidence", "english speaking course for working professionals", "how to avoid grammar mistakes while speaking english", "advanced spoken english course".
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 Rule from the owner: **no daily class and no daily practice.** Live classes are 2 or 3 a week. Bolo is there between classes, whenever the learner wants. If someone is happy with that, they join. If not, we say so politely and let them go.
 
 ## How sure is this?
@@ -28,6 +36,9 @@ Rule from the owner: **no daily class and no daily practice.** Live classes are 
 
 | Buyer | In their mind | What we can say | What we cannot |
 | --- | --- | --- | --- |
+| Comparing us with one-to-one (Spoken Mentor, Speaking Fever; ₹3,999 for 20 short classes) | "For a bit more I get the teacher to myself." | Other learners interrupt and disagree, as in a real meeting. Same teacher, billed monthly, about half the price per live hour | We cannot say you speak more minutes here. One-to-one gives more |
+| Wants a cheaper first try (rivals: ₹11, ₹49 or ₹69) | "Why is your demo ₹199 with no refund?" | It is a full class, and the fee is adjusted if you join within 48 hours. The level check, voice-note review and consultation cost nothing | A refund, unless the owner changes the rule |
+| Needs a certificate for the office | "HR will ask for proof." | What the course covers and how the monthly exam works | A certificate. Several rivals give one |
 | Parent paying for a son or daughter (16+) | "Will he actually attend? Is it genuine?" | Fee, teacher, timing and refund rule in writing. The learner must talk to the teacher | We cannot make an unwilling learner speak |
 | Shift worker | "My timing changes every week." | Afternoon, evening and night batches; recordings for revision | A fixed seat for a shift that keeps changing |
 | Price comparer | "Another place is ₹500 less." | What the fee includes, and that taxes are in it | We do not match prices or give a special discount on chat |
