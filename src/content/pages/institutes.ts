@@ -11,7 +11,7 @@ import { COMPARE_BLURB, COMPARE_REVISED_LABEL } from "@/lib/compare";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: `**We sell one of the rows.** Learn With Smile is a live online English school for learners 16+ in India, from ₹1,499/month inclusive of taxes. **${COMPARE_BLURB}** This page is a fit-guide, not a ranking.`,
+    text: `**We sell one of the rows.** Learn With Smile is a live online English school for learners 16+ in India, from ₹1,199/month inclusive of taxes. **${COMPARE_BLURB}** This page is a fit-guide, not a ranking.`,
   },
   {
     t: "p",
@@ -26,7 +26,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "Learn With Smile (us)",
-        "₹1,499–₹1,999/mo inclusive of taxes",
+        "₹1,199–₹1,999/mo inclusive of taxes",
         "Learners 16+. Live ≈6. Named teacher. No material fee.",
         "Live course consultation, no charge. Not a class.",
       ],
@@ -85,7 +85,8 @@ export const body: ArticleBody = [
     caption: admissionCaption(),
     head: ["Course", "Duration", "Fee"],
     rows: [
-      ["Communication Fundamentals", "3 × 60 min a week; 3 months, extendable", "₹1,499/month"],
+      ["Basic Spoken English", "2 × 90 min a week; 6 months", "₹1,199/month"],
+      ["Communication Fundamentals", "3 × 60 min a week; 3 months, extendable", "₹1,399/month"],
       [
         "Intermediate English Communication",
         "2 × 90 min a week; 4 months, extendable",
@@ -176,7 +177,7 @@ export const body: ArticleBody = [
     t: "ul",
     items: [
       "A visa, university or some HR forms ask for **IELTS** (or similar). That score comes from the test board, not from any school. We do not sell IELTS as a course. Sit the paper when the form asks.",
-      "A **brand-name CEFR module** (₹8,900–₹10,350 for 15–22.5 hours on its India pricing pages) is a different product: you are buying that classroom and syllabus. We train speaking from ₹1,499/month, inclusive of taxes.",
+      "A **brand-name CEFR module** (₹8,900–₹10,350 for 15–22.5 hours on its India pricing pages) is a different product: you are buying that classroom and syllabus. We train speaking from ₹1,199/month, inclusive of taxes.",
       "You want **daily 1:1** and already speak. An app like EngVarta is cheaper per talking minute. Use it as reps. Use us for the course map and live correction.",
       "The student is a **child**: a kids platform, not an adult batch of around 6.",
       "You want a **walk-in classroom** in Barrackpore or Salt Lake: a franchise centre is the product. Our classes are online.",

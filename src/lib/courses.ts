@@ -1,25 +1,27 @@
 import type { CourseData } from "@/components/CoursePage";
+import { BASIC_COURSE } from "@/lib/basic-course";
 import { IMG } from "@/lib/images";
 
 export const COURSES: Record<string, CourseData> = {
+  "spoken-english": BASIC_COURSE,
   "communication-fundamentals": {
     slug: "communication-fundamentals",
     title: "Communication Fundamentals",
     tagline:
-      "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each, about 6 learners, the same teacher. ₹1,499/month, inclusive of taxes.",
+      "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each: 12 classes a month. About 6 learners, the same teacher. ₹1,399/month, inclusive of taxes.",
     entry:
-      "For learners who understand English but cannot speak it yet. You need to read simple English. Not for complete beginners.",
+      "For learners who understand English but cannot speak it yet. You need to read simple English. If you cannot yet, start with Basic Spoken English.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "mic",
     heroImage: IMG.spokenEnglish,
     midImage: IMG.womanLaptop,
     footerImage: IMG.studentLaptop2,
-    duration: "3 classes a week · 60 min each",
+    duration: "3 classes a week · 60 min each · 12 a month",
     durationQualifier:
-      "A 3-month course: 3 live classes a week of 60 minutes. Extendable if you need more time.",
+      "A 3-month course: 3 live classes a week of 60 minutes, 12 classes a month. Extendable if you need more time.",
     format: "Live batch · about 6 learners",
-    price: "₹1,499/month",
+    price: "₹1,399/month",
     liveNote:
       "✓ Live online · ✓ Classes in English · ✓ 3 classes a week · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     outcomes: [
@@ -87,7 +89,7 @@ export const COURSES: Record<string, CourseData> = {
     faqs: [
       {
         q: "How often are the classes?",
-        a: "3 live classes a week of 60 minutes at fixed times, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
+        a: "3 live classes a week of 60 minutes at fixed times, 12 classes a month, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
       },
       {
         q: "Who is Communication Fundamentals for?",
@@ -95,7 +97,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "I only know a little English. Can I join?",
-        a: 'Not complete beginners. Communication Fundamentals is for learners who understand English but cannot speak it yet. If you cannot read simple English, the level check and the teacher will tell you "not yet" before you pay anything.',
+        a: "If you read simple English and understand it when you hear it, yes. If you cannot make simple sentences yet, start with Basic Spoken English: ₹1,199/month, 2 classes a week of 90 minutes, explained in Hindi or Bengali.",
       },
       {
         q: "Are the classes daily?",
@@ -109,10 +111,6 @@ export const COURSES: Record<string, CourseData> = {
         q: "How long will it take me?",
         a: "Communication Fundamentals is a 3-month course: Build the Base, Daily Life English, then Real Conversations. If you need more time, you extend it month by month. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
       },
-      {
-        q: "I am in a Basic Spoken English batch. What happens to me?",
-        a: "Nothing changes for you. Basic Spoken English closed to new learners in December 2026; current Basic learners finish their batches as promised, with the same teacher, at their current fee.",
-      },
     ],
     prerequisites:
       "You can read simple English and understand it when you hear it. For learners 16+.",
@@ -123,7 +121,7 @@ export const COURSES: Record<string, CourseData> = {
       points: [
         "The explanation is short; then you say the sentence again in English.",
         "The level check and the voice-note review are in English.",
-        "Already in a Basic Spoken English batch? You finish it as promised, with the same teacher.",
+        "Want the whole class explained in Hindi or Bengali? Take Basic Spoken English.",
       ],
     },
     visuals: {
@@ -142,7 +140,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Listening", icon: "headset" },
       ],
       medium: ["In English", "Hindi or Bengali help when stuck"],
-      facts: ["3 months, extendable", "3 classes a week", "About 6 learners", "Same teacher"],
+      facts: ["3 months, extendable", "12 classes a month", "About 6 learners", "Same teacher"],
       roadmap: [
         {
           from: 1,
@@ -207,7 +205,7 @@ export const COURSES: Record<string, CourseData> = {
         },
       ],
       roadmapNote:
-        "A 3-month course, one module a month. Every class is a basics brush-up, then speaking. The course is extendable: if you need more time, you extend month by month.",
+        "A 3-month course, one module and 12 classes a month. Every class is a basics brush-up, then speaking. The course is extendable: if you need more time, you extend month by month.",
     },
     metaDescription:
       "Brush up the basics, then speak in every class. Live online, 3 classes a week, about 6 learners, the same teacher.",

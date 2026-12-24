@@ -36,7 +36,10 @@ export type Block =
   | { t: "cta"; course: string }
   | BarsBlock
   | StatsBlock
-  | TimelineBlock;
+  | TimelineBlock
+  | WordOrderBlock
+  | ClockBlock
+  | PathBlock;
 
 /**
  * A bar chart (December 2026). Rows render as a list of "label: display" lines,
@@ -45,7 +48,7 @@ export type Block =
  * Only numbers the site already states and sources: no invented data.
  */
 /** The four chart hues (site tiles), validated for colourblind separation. */
-export type VizColor = "green" | "blue" | "saffron" | "violet";
+export type VizColor = "green" | "blue" | "saffron" | "violet" | "red";
 
 export type BarsBlock = {
   t: "bars";
@@ -81,6 +84,37 @@ export type StatsBlock = {
 export type TimelineBlock = {
   t: "timeline";
   items: { when: string; title: string; text: string; color?: VizColor }[];
+  say?: string;
+};
+
+/** What a word is doing in the sentence; each role keeps one colour. */
+export type WordRole = "who" | "action" | "rest";
+
+/** One idea in two or three languages, with the action word marked in each. */
+export type WordOrderBlock = {
+  t: "wordorder";
+  title: string;
+  /** Legend words for the three roles, in the page's own language. */
+  legend: Record<WordRole, string>;
+  sets: { name: string; lang: string; words: { text: string; role: WordRole }[] }[][];
+  say?: string;
+};
+
+/** A spoken answer drawn as seconds: how long each part should take. */
+export type ClockBlock = {
+  t: "clock";
+  title: string;
+  parts: { seconds: number; label: string; line: string; color?: VizColor }[];
+  say?: string;
+};
+
+/** Yes/no questions that end at a course. `no` or `yes` holds the exit. */
+export type PathBlock = {
+  t: "path";
+  title: string;
+  steps: { q: string; exitOn: "yes" | "no"; exit: string }[];
+  /** Where you land when no question sent you out. */
+  end: string;
   say?: string;
 };
 
@@ -144,6 +178,21 @@ export function countWords(body: ArticleBody): number {
       case "timeline":
         if (b.say) strings.push(b.say);
         for (const it of b.items) strings.push(it.when, it.title, it.text);
+        break;
+      case "wordorder":
+        strings.push(b.title, ...Object.values(b.legend));
+        for (const row of b.sets.flat()) strings.push(row.name, ...row.words.map((w) => w.text));
+        if (b.say) strings.push(b.say);
+        break;
+      case "clock":
+        strings.push(b.title);
+        for (const x of b.parts) strings.push(`${x.seconds} sec`, x.label, x.line);
+        if (b.say) strings.push(b.say);
+        break;
+      case "path":
+        strings.push(b.title, b.end);
+        for (const x of b.steps) strings.push(x.q, x.exitOn, x.exit);
+        if (b.say) strings.push(b.say);
         break;
       case "cta":
         break;

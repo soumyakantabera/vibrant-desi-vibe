@@ -80,7 +80,7 @@ export const CITIES: CityRecord[] = [
       },
       {
         q: "I work at a bank in Mumbai. Spoken English or a Business English course?",
-        a: "If daily conversation is already fine but you freeze when explaining a product, a charge or a delay to a customer, take Interactive Speaking (₹1,599/month, 2 classes a week). It carries our Business English work: client calls, meetings and explaining a product. If full sentences are still hard, start with Communication Fundamentals (₹1,499/month, 3 classes a week). Both are live, about 6 learners, inclusive of taxes.",
+        a: "If daily conversation is already fine but you freeze when explaining a product, a charge or a delay to a customer, take Interactive Speaking (₹1,599/month, 2 classes a week). It carries our Business English work: client calls, meetings and explaining a product. If full sentences are still hard, start with Communication Fundamentals (₹1,399/month, 3 classes a week). Both are live, about 6 learners, inclusive of taxes.",
       },
     ],
   },
@@ -182,7 +182,7 @@ export const CITIES: CityRecord[] = [
     localFaqs: [
       {
         q: "I work in pharma in Hyderabad. Which course helps with audits and client calls?",
-        a: "If everyday conversation is fine and the difficulty is explaining work clearly in meetings, calls and emails, Interactive Speaking (₹1,599/month). If you cannot yet speak in full sentences, start with Communication Fundamentals (₹1,499/month). Both live, about 6 learners, inclusive of taxes. We teach communication, not regulatory content.",
+        a: "If everyday conversation is fine and the difficulty is explaining work clearly in meetings, calls and emails, Interactive Speaking (₹1,599/month). If you cannot yet speak in full sentences, start with Communication Fundamentals (₹1,399/month). Both live, about 6 learners, inclusive of taxes. We teach communication, not regulatory content.",
       },
       {
         q: "Is the Hindi bridge a problem if I mainly speak Telugu?",
@@ -225,7 +225,7 @@ export const CITIES: CityRecord[] = [
     localFaqs: [
       {
         q: "Are there spoken English classes in Pune with fees listed?",
-        a: "Yes. Learn With Smile publishes its fees: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks). All inclusive of taxes, about 6 learners, live online. Pune learners pay the same as everyone else in India.",
+        a: "Yes. Learn With Smile publishes its fees: Basic Spoken English ₹1,199/month, Communication Fundamentals ₹1,399/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks). All inclusive of taxes, about 6 learners, live online. Pune learners pay the same as everyone else in India.",
       },
     ],
   },
@@ -316,7 +316,7 @@ export const CITIES: CityRecord[] = [
     localFaqs: [
       {
         q: "I run a family business in Ahmedabad. Which course helps with buyer calls?",
-        a: "If basic conversation is fine but calls with buyers feel stiff, Interactive Speaking (₹1,599/month) practises calls, negotiation phrases and presentations. If full sentences are still hard, start with Communication Fundamentals (₹1,499/month). Both live, about 6 learners, inclusive of taxes.",
+        a: "If basic conversation is fine but calls with buyers feel stiff, Interactive Speaking (₹1,599/month) practises calls, negotiation phrases and presentations. If full sentences are still hard, start with Communication Fundamentals (₹1,399/month). Both live, about 6 learners, inclusive of taxes.",
       },
       {
         q: "Can the teacher explain in Gujarati?",
@@ -364,7 +364,7 @@ export const CITIES: CityRecord[] = [
     localFaqs: [
       {
         q: "I know grammar from exam preparation but cannot speak. Where do I start?",
-        a: "Usually Intermediate English Communication (₹1,999/month) or Interactive Speaking (₹1,599/month), because the rules exist and the speaking does not. If even simple sentences are hard to say aloud, start with Communication Fundamentals at ₹1,499/month. The 1-minute level check at /course-consultation suggests one.",
+        a: "Usually Intermediate English Communication (₹1,999/month) or Interactive Speaking (₹1,599/month), because the rules exist and the speaking does not. If even simple sentences are hard to say aloud, start with Communication Fundamentals at ₹1,399/month. The 1-minute level check at /course-consultation suggests one.",
       },
       {
         q: "Is an online class better than a Boring Road coaching centre?",
@@ -413,7 +413,7 @@ export const CITIES: CityRecord[] = [
     localFaqs: [
       {
         q: "I work in a Jaipur hotel. Which English course fits?",
-        a: "If you can manage basic guest conversations but freeze on complaints or long questions, Interactive Speaking (₹1,599/month) practises exactly those situations. If guest conversations are still hard, start with Communication Fundamentals (₹1,499/month). Both live online, about 6 learners, inclusive of taxes.",
+        a: "If you can manage basic guest conversations but freeze on complaints or long questions, Interactive Speaking (₹1,599/month) practises exactly those situations. If guest conversations are still hard, start with Communication Fundamentals (₹1,399/month). Both live online, about 6 learners, inclusive of taxes.",
       },
       {
         q: "Do classes fit around hotel or shop shift timings?",
@@ -454,13 +454,13 @@ export const CITIES: CityRecord[] = [
       { t: "h2", text: "Taught through Hindi" },
       {
         t: "p",
-        text: "In [Communication Fundamentals](/course-communication-fundamentals) the teacher can explain in Hindi when a concept is not landing and then moves you back to English: same course and fee, ₹1,499/month.",
+        text: "In [Communication Fundamentals](/course-communication-fundamentals) the teacher can explain in Hindi when a concept is not landing and then moves you back to English: same course and fee, ₹1,399/month.",
       },
     ],
     localFaqs: [
       {
         q: "Can the teacher explain in Hindi for Lucknow learners?",
-        a: "Yes, in Communication Fundamentals, when you are stuck; the class stays in English. 3 live classes a week, ₹1,499/month inclusive of taxes, about 6 learners per batch.",
+        a: "Yes, in Communication Fundamentals, when you are stuck; the class stays in English. 3 live classes a week, ₹1,399/month inclusive of taxes, about 6 learners per batch.",
       },
       {
         q: "I have a bank interview coming up. Which course?",
@@ -561,11 +561,11 @@ export function cityFaqs(city: CityRecord): Faq[] {
     },
     {
       q: `How much do spoken English classes cost in ${city.name}?`,
-      a: `Offline centres in ${city.name} generally charge ₹1,500–₹6,000 for a 3-month spoken English course, often in batches of 25–40. Learn With Smile's Communication Fundamentals is ₹1,499 a month in a batch of about 6, inclusive of taxes, ${admissionShort()}. Intermediate English Communication is ₹1,999 a month, Interactive Speaking ₹1,599 a month, and GDPI & Interview Preparation ₹4,999 for 4 weeks. The fee is the same in ${city.name} as anywhere else in India.`,
+      a: `Offline centres in ${city.name} generally charge ₹1,500–₹6,000 for a 3-month spoken English course, often in batches of 25–40. Learn With Smile's Communication Fundamentals is ₹1,399 a month in a batch of about 6, inclusive of taxes, ${admissionShort()}. Intermediate English Communication is ₹1,999 a month, Interactive Speaking ₹1,599 a month, and GDPI & Interview Preparation ₹4,999 for 4 weeks. The fee is the same in ${city.name} as anywhere else in India.`,
     },
     {
       q: "Are the classes daily?",
-      a: "No. Communication Fundamentals has 3 live classes a week of 60 minutes; Intermediate English Communication and Interactive Speaking have 2 a week of 90 minutes. You practise in the Bolo app between classes, whenever it suits you, and your teacher reviews it every week.",
+      a: "No. Communication Fundamentals has 3 live classes a week of 60 minutes; Basic Spoken English, Intermediate English Communication and Interactive Speaking have 2 a week of 90 minutes. You practise in the Bolo app between classes, whenever it suits you, and your teacher reviews it every week.",
     },
     {
       q: `What batch timings work with a ${city.name} job?`,
@@ -639,7 +639,7 @@ export function cityBody(city: CityRecord): ArticleBody {
           "You understand English but cannot speak in full sentences",
           "[Communication Fundamentals](/course-communication-fundamentals)",
           "3 × 60 min a week; 3 months, extendable",
-          "₹1,499/month",
+          "₹1,399/month",
         ],
         [
           "Sentences work; tenses, flow and work writing do not",

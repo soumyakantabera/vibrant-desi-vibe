@@ -12,6 +12,7 @@ export function ConfiguredGuide({ path }: { path: string }) {
   if (!page || !view) return createElement("p", null, "Guide missing.");
   return (
     <GuidePage
+      lang={page.lang}
       eyebrow={view.eyebrow}
       breadcrumb={view.breadcrumb}
       h1={

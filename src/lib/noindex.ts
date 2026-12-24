@@ -15,8 +15,6 @@ export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   "/blog/daily-english-speaking-practice-routine",
   "/blog/band-7-writing-4-paragraph-template",
   "/ielts-coaching-fees-india",
-  // December 2026 audit: it answered "yes" to complete beginners.
-  "/spoken-english-for-beginners-india",
   // Step 7: state pages and the four wave-2 cities. One office (Kolkata) and
   // live online classes make these near-duplicates of each other; the seven
   // wave-1 cities (Kolkata, Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune,
@@ -42,11 +40,10 @@ export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   "/spoken-english-classes-lucknow",
   "/spoken-english-classes-jaipur",
   "/spoken-english-classes-ahmedabad",
-  // Step 8: closed offers (Hindi- and Bengali-language guides, the medium
-  // page, daytime batches). Each renders <ClosedPage>; keep them live until
+  // Step 8: closed offers (the medium page, daytime batches). The first-sentences,
+  // Hindi and Bengali guides came back on 24 December 2026 with Basic
+  // Spoken English. Each renders <ClosedPage>; keep them live until
   // at least March 2027.
-  "/spoken-english-in-hindi",
-  "/spoken-english-in-bengali",
   "/english-hindi-bengali-medium",
   "/spoken-english-for-homemakers-india",
 ]);

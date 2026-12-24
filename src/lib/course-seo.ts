@@ -139,12 +139,14 @@ export function courseSeo(d: CourseData) {
       url,
       image: [abs(ogImage)],
       // Courses are taught in English; the page itself stays en-IN.
-      inLanguage: d.native ? `${d.native.lang}-IN` : "en-IN",
-      ...(d.native ? { availableLanguage: [`${d.native.lang}-IN`, "en-IN"] } : {}),
+      inLanguage: "en-IN",
+      ...(d.native ? { availableLanguage: ["en-IN", ...d.native.map((n) => `${n.lang}-IN`)] } : {}),
       educationalLevel:
-        (d.feeSlug ?? d.slug) === "communication-fundamentals"
-          ? "Elementary (A1–A2)"
-          : "Intermediate",
+        d.slug === "spoken-english"
+          ? "Starter (A1)"
+          : d.slug === "communication-fundamentals"
+            ? "Elementary (A1–A2)"
+            : "Intermediate",
       ...(d.prerequisites ? { coursePrerequisites: d.prerequisites } : {}),
       typicalAgeRange: "16+",
       teaches: d.outcomes,
@@ -210,7 +212,7 @@ export function courseSeo(d: CourseData) {
     path,
     // Hand-written in COURSE_SEO rather than assembled here: the generated
     // "<title> Online \u2014 <price>, About 6 Learners per Batch | Learn With Smile" form ran
-    // to 70\u201387 characters and truncated in the SERP on all four courses.
+    // to 70\u201387 characters and truncated in the SERP on every course.
     title: extra?.title ?? d.title,
     description: extra?.description ?? d.metaDescription,
     ogImage,

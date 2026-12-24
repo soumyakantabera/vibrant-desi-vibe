@@ -38,7 +38,7 @@ export function stateHead(slug: string) {
       },
       offers: {
         "@type": "Offer",
-        price: 1499,
+        price: 1399,
         priceCurrency: "INR",
         valueAddedTaxIncluded: true,
         url: abs("/course-communication-fundamentals"),

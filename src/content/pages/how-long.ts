@@ -10,7 +10,7 @@ import { COURSE_COLOR, LINEUP, fullCourseText } from "@/lib/fees";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** If you understand English but cannot yet speak in full sentences, start with Communication Fundamentals: a **3-month** course of live classes (3 a week). Moving from around B1 to upper intermediate is Intermediate English Communication, a **4-month** course. If your grammar is fine and you freeze under pressure, Interactive Speaking is a **3-month** course. Every monthly course is extendable if you need more time. Anyone selling fluency in 30 days is selling a course, not a result.",
+    text: "**Short answer.** If you are starting with first sentences, [Basic Spoken English](/course-spoken-english) is a **6-month** course, explained in Hindi or Bengali (2 classes a week). If you understand English but cannot yet speak in full sentences, start with Communication Fundamentals: a **3-month** course of live classes (3 a week). Moving from around B1 to upper intermediate is Intermediate English Communication, a **4-month** course. If your grammar is fine and you freeze under pressure, Interactive Speaking is a **3-month** course. Every monthly course is extendable if you need more time. Anyone selling fluency in 30 days is selling a course, not a result.",
   },
   {
     t: "p",
@@ -20,6 +20,12 @@ export const body: ArticleBody = [
   {
     t: "stats",
     items: [
+      {
+        value: "6 months",
+        label: "Basic Spoken English",
+        color: COURSE_COLOR["spoken-english"],
+        note: `First sentences · 2 × 90 min a week · ${fullCourseText(LINEUP["spoken-english"])} in all`,
+      },
       {
         value: "3 months",
         label: "Communication Fundamentals",
@@ -45,18 +51,24 @@ export const body: ArticleBody = [
         note: `Before an interview · 13 classes · ${fullCourseText(LINEUP["gdpi-preparation"])} once`,
       },
     ],
-    say: "Three or four months, not 30 days. Need longer? Extend a month at a time.",
+    say: "Three to six months, not 30 days. Need longer? Extend a month at a time.",
     source:
       "Learn With Smile programmes, December 2026. Monthly courses are extendable. Fees inclusive of taxes.",
   },
 
-  { t: "h2", text: "The three clocks, in numbers" },
+  { t: "h2", text: "The clocks, in numbers" },
   {
     t: "table",
     caption:
       "Course lengths for the December 2026 programmes. Monthly courses are extendable. Individual results vary.",
     head: ["Goal", "Starting point", "Course length", "What “done” looks like"],
     rows: [
+      [
+        "First sentences (Basic Spoken English)",
+        "Starting out; you want Hindi or Bengali explanations",
+        "6 months, paid monthly",
+        "Introduce yourself and handle everyday talk in simple sentences",
+      ],
       [
         "Speaking in full sentences (Communication Fundamentals)",
         "Understand English, cannot form a full spoken sentence",
@@ -85,7 +97,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Learn With Smile prices those clocks as: Communication Fundamentals **₹1,499/month** (3 × 60 min a week), Intermediate English Communication **₹1,999/month** (2 × 90 min a week), Interactive Speaking **₹1,599/month** (2 × 90 min a week), GDPI & Interview Preparation **₹4,999** for 13 classes in 4 weeks. Inclusive of taxes, paid one month at a time. Batch of around 6. 2 or 3 live classes a week.",
+    text: "Learn With Smile prices those clocks as: Basic Spoken English **₹1,199/month** (2 × 90 min a week), Communication Fundamentals **₹1,399/month** (3 × 60 min a week), Intermediate English Communication **₹1,999/month** (2 × 90 min a week), Interactive Speaking **₹1,599/month** (2 × 90 min a week), GDPI & Interview Preparation **₹4,999** for 13 classes in 4 weeks. Inclusive of taxes, paid one month at a time. Batch of around 6. 2 or 3 live classes a week.",
   },
 
   { t: "h2", text: "Why “30 days fluent” is a marketing unit, not a learning unit" },
@@ -99,6 +111,7 @@ export const body: ArticleBody = [
       "**30 days:** confidence and a few set phrases, if you already understand English.",
       "**3 months (Interactive Speaking):** speaking under pressure at work, if you can already hold a five-minute chat.",
       "**3 months (Communication Fundamentals):** full sentences about your work or studies, if you understand English but do not yet speak it, with live correction 3 times a week. Extend if you need more time.",
+      "**6 months (Basic Spoken English):** everyday talk in simple sentences, starting from Hindi or Bengali.",
       "**4 months (Intermediate English Communication):** from around B1 towards upper intermediate: fewer errors, longer answers.",
     ],
   },

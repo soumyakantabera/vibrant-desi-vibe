@@ -317,7 +317,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/english-class-fees-india",
     title: "Fees in India",
-    sub: "From ₹1,499/month inclusive of taxes. What ₹800 vs ₹8,000/month actually buys.",
+    sub: "From ₹1,199/month inclusive of taxes. What ₹800 vs ₹8,000/month actually buys.",
     icon: "rupee",
     color: "sunshine",
     group: "money",
@@ -437,7 +437,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-for-homemakers-india",
     title: "Daytime batches (closed)",
-    sub: "Daytime IST batches. From shops to school meetings. ₹1,499/mo.",
+    sub: "Daytime IST batches. From shops to school meetings. ₹1,399/mo.",
     icon: "diversity_3",
     color: "coral",
     group: "audience",
@@ -451,9 +451,17 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
     group: "audience",
   },
   {
+    to: "/spoken-english-for-beginners-india",
+    title: "Starting from first sentences",
+    sub: "What to learn first, month by month. Explained in Hindi or Bengali, ₹1,199/mo.",
+    icon: "school",
+    color: "brand",
+    group: "audience",
+  },
+  {
     to: "/spoken-english-in-hindi",
     title: "Spoken English in Hindi",
-    sub: "English बोलना कैसे सीखें — रोज़ का अभ्यास, आम गलतियाँ, 6 महीने का प्लान।",
+    sub: "English बोलना कैसे सीखें: वाक्य का क्रम, आम गलतियाँ, फ़ीस।",
     icon: "translate",
     color: "coral",
     group: "audience",
@@ -461,7 +469,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/spoken-english-in-bengali",
     title: "Spoken English in Bengali",
-    sub: "ইংরেজি বলতে শিখুন — রোজের অভ্যাস, সাধারণ ভুল, 6 মাসের পরিকল্পনা।",
+    sub: "ইংরেজি বলতে শিখুন: বাক্যের ক্রম, সাধারণ ভুল, ফি।",
     icon: "translate",
     color: "brand",
     group: "audience",
@@ -547,5 +555,7 @@ export const FOOTER_GUIDES = [
   { to: "/english-for-bpo-jobs-india", label: "English for BPO jobs" },
   { to: "/english-for-software-engineers-india", label: "English for IT jobs" },
   { to: "/english-for-bank-po-interview", label: "Bank PO interview English" },
+  { to: "/spoken-english-in-hindi", label: "Spoken English in Hindi" },
+  { to: "/spoken-english-in-bengali", label: "Spoken English in Bengali" },
   { to: "/spoken-english-classes-kolkata", label: "Office in Kolkata" },
 ];

@@ -15,7 +15,7 @@ DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 
 SITE = "https://www.learnwithsmile.app"
 
 STALE = [
-    "₹1,199/", "₹1,199 ", "8,800", "₹8k–₹15k", "$10/hour", "~$10",
+    "₹1,499/", "₹1,499 ", "8,800", "₹8k–₹15k", "$10/hour", "~$10",
     "I have a question about your spoken", "not a call centre", "five facts",
     "Set your goal", "Send my five facts", "I'm ready, message a teacher",
     "for spoken English. Please send me the booking link",
@@ -121,7 +121,7 @@ for path in guide_paths:
     scenario(f"Visitor on guide {path}", c)
 
 # --- course pages
-for slug in ["communication-fundamentals", "intermediate-english", "interactive-speaking"]:
+for slug in ["spoken-english", "communication-fundamentals", "intermediate-english", "interactive-speaking"]:
     path = f"/course-{slug}"; htm = page(path)
     c, blocks = common(path, htm, need_fit=False)
     hrefs = [html.unescape(h) for h in re.findall(r'href="(https://wa\.me/[^"]+)"', htm or "")]
@@ -134,25 +134,25 @@ for slug in ["communication-fundamentals", "intermediate-english", "interactive-
 # --- system scenarios
 home = page("/")
 prices = [b.get("price") for blk in ld(home) for b in walk(blk) if "price" in b]
-scenario("Google reads homepage offer prices", [(1199 not in prices and "1199" not in map(str, prices), f"stale 1199 in OfferCatalog {prices}"), (1499 in prices or "1499" in map(str, prices), "1499 missing"), (999 not in prices and "999" not in map(str, prices), f"retired 999 in OfferCatalog {prices}")])
+scenario("Google reads homepage offer prices", [(1199 in prices or "1199" in map(str, prices), "1199 missing"), (1399 in prices or "1399" in map(str, prices), "1399 missing"), (1499 not in prices and "1499" not in map(str, prices), f"stale 1499 in OfferCatalog {prices}"), (999 not in prices and "999" not in map(str, prices), f"retired 999 in OfferCatalog {prices}")])
 scenario("Homepage hero shows the voice-note line", [("a teacher reviews it in writing within 24 hours" in home, "missing")])
 fc = page("/course-consultation")
 scenario("Consultation page embeds the self-check", [("data-level-test" in fc and 'href="#level-test"' in fc, "no self-check"), ("serious" not in fc and "not a call centre" not in fc, "old wording")])
 fr = read("free-consultation.html") or ""
 scenario("Old /free-consultation lands on the consultation page", [('http-equiv="refresh"' in fr and "/course-consultation" in fr, "no redirect"), ("/free-consultation<" not in sitemap, "old URL in sitemap")])
-# Basic Spoken English retired (16 Dec 2026): its old addresses land on Fundamentals,
-# tagged so admissions can check those leads for a month.
+# Basic Spoken English is back (23 Dec 2026) as one page with a Hindi and a
+# Bengali section: the old per-language addresses land on those sections.
 for old_path, target in [
-    ("course-spoken-english", "/course-communication-fundamentals?via=basic"),
-    ("course-spoken-english-hindi", "/course-communication-fundamentals?via=hindi#hindi-bengali-support"),
-    ("course-spoken-english-bengali", "/course-communication-fundamentals?via=bengali#hindi-bengali-support"),
+    ("course-spoken-english-hindi", "/course-spoken-english#hindi"),
+    ("course-spoken-english-bengali", "/course-spoken-english#bengali"),
     ("course-spoken-english-marathi", "/course-communication-fundamentals?via=marathi"),
 ]:
     stub = read(f"{old_path}.html") or ""
-    scenario(f"Old /{old_path} lands on Fundamentals", [
+    new_path = re.split(r"[?#]", target)[0]
+    scenario(f"Old /{old_path} lands on {new_path}", [
         ('http-equiv="refresh"' in stub, "no redirect page"),
         (target.replace("&", "&amp;") in stub, f"does not point at {target}"),
-        ('rel="canonical" href="https://www.learnwithsmile.app/course-communication-fundamentals"' in stub, "no canonical to Fundamentals"),
+        (f'rel="canonical" href="https://www.learnwithsmile.app{new_path}"' in stub, f"no canonical to {new_path}"),
         (f"/{old_path}<" not in sitemap, "old URL still in the sitemap"),
     ])
 bi = page("/blog")
@@ -162,20 +162,20 @@ gh = page("/guides")
 scenario("/guides lists the 5 decision guides", [(f"/blog/{s}" in gh, f"{s} missing") for s in NEW])
 scenario("/blog meta targets course decisions", [("Choose the Right Course" in bi, "title not updated")])
 lj = json.loads(read("llms.json"))
-scenario("llms.json has course_fit_check", [("course_fit_check" in lj, "missing"), (len(lj.get("course_fit_check", {}).get("rooms", [])) == 3, "rooms != 3")])
+scenario("llms.json has course_fit_check", [("course_fit_check" in lj, "missing"), (len(lj.get("course_fit_check", {}).get("rooms", [])) == 4, "rooms != 4")])
 qa = [a for a in lj["answers"] if "worth it" in a["question"]]
 scenario("llms.json readiness answer has a WhatsApp link", [(qa and "wa.me" in qa[0]["answer"], "no wa.me")])
 scenario("llms.json prefills are neutral and tagged as AI", [("serious" not in json.dumps(lj), "claims commitment"), ("Found%20via%20an%20AI%20assistant" in json.dumps(lj), "no AI source tag")])
 lt = read("llms.txt")
 scenario("llms.txt is the fact block plus course facts", [
-    ("From ₹1,499/month · 2 or 3 live classes a week" in lt, "facts line missing"),
+    ("From ₹1,199/month · 2 or 3 live classes a week" in lt, "facts line missing"),
     ("## Not for" in lt, "not-for section missing"),
     ("## How to start" in lt and "/course-consultation#level-test" in lt, "start link missing"),
-    (all(f"{SITE}/course-{s}" in lt for s in ["communication-fundamentals", "intermediate-english", "interactive-speaking", "gdpi-preparation"]), "a course link is missing"),
+    (all(f"{SITE}/course-{s}" in lt for s in ["spoken-english", "communication-fundamentals", "intermediate-english", "interactive-speaking", "gdpi-preparation"]), "a course link is missing"),
     ("₹999" not in lt and "free consultation" not in lt.lower(), "old offer wording"),
 ])
 oa = json.loads(read("openapi.json"))
-scenario("ChatGPT Action has getReadinessCheck", [(oa["info"]["version"] == "1.8.0", "version"), ("getReadinessCheck" in json.dumps(oa), "missing op")])
+scenario("ChatGPT Action has getReadinessCheck", [(oa["info"]["version"] == "1.9.0", "version"), ("getReadinessCheck" in json.dumps(oa), "missing op")])
 ga = read("chatgpt-actions.md")
 scenario("GPT instructions fit the 8,000-char limit", [(len(ga) <= 8000, f"{len(ga)} chars")])
 scenario("GPT instructions mention readiness", [("getReadinessCheck" in ga, "missing")])
@@ -233,7 +233,7 @@ scenario("Old Interview Preparation link lands on the GDPI course", [
     ("Interview Preparation" in (page(GDPI) or ""), "GDPI page does not name interview preparation"),
     ("I have a private-company job interview" in (page(GDPI) or ""), "no FAQ for job-interview visitors"),
 ])
-for slug in ["communication-fundamentals", "intermediate-english", "interactive-speaking"]:
+for slug in ["spoken-english", "communication-fundamentals", "intermediate-english", "interactive-speaking"]:
     h = page(f"/course-{slug}") or ""
     prices = [str(b.get("price")) for blk in ld(h) for b in walk(blk) if "price" in b]
     scenario(f"Monthly course /course-{slug} is untouched by GDPI", [
@@ -248,8 +248,8 @@ scenario("llms.json carries the golden course separately", [
     (gc.get("url") == f"{SITE}{GDPI}", "url"),
     (gc.get("classes", {}).get("total") == 13, "classes"),
     ("wa.me" in gc.get("whatsapp_link", ""), "no WhatsApp link"),
-    # 3 monthly rooms since Interview Preparation was retired (Dec 2026).
-    (len(lj.get("courses", [])) == 3, f"monthly courses changed: {len(lj.get('courses', []))}"),
+    # 4 monthly rooms since Basic Spoken English came back (Dec 2026).
+    (len(lj.get("courses", [])) == 4, f"monthly courses changed: {len(lj.get('courses', []))}"),
     (any(GDPI in a["source"] for a in lj["answers"]), "no GDPI quick answer"),
 ])
 scenario("llms.txt names the GDPI course", [

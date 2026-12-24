@@ -24,8 +24,8 @@ const ROWS = [
     icon: "smile" as const,
     tag: "Us",
     title: "Learn With Smile",
-    fee: "₹1,499–₹1,999/mo, tax incl.",
-    body: "Named live teacher. About 6 in a batch. Four courses with a clear next step. Learners 16+ in India. 500+ learners, 7 years. The consultation is advice, not a free class.",
+    fee: "₹1,199–₹1,999/mo, tax incl.",
+    body: "Named live teacher. About 6 in a batch. Five courses with a clear next step. Learners 16+ in India. 500+ learners, 7 years. The consultation is advice, not a free class.",
   },
   {
     color: "indigo" as const,
@@ -230,8 +230,8 @@ function Page() {
         <div className="container-x max-w-2xl text-center text-cream">
           <h2 className="text-cream section-title">Compare in a class.</h2>
           <p className="mt-3 text-white">
-            About 6 learners. Communication Fundamentals, Intermediate, Interactive Speaking and
-            GDPI & Interview Preparation, from ₹1,499/month inclusive of taxes.
+            About 6 learners. Basic, Communication Fundamentals, Intermediate, Interactive Speaking
+            and GDPI & Interview Preparation, from ₹1,199/month inclusive of taxes.
           </p>
           <ConsultCta tone="dark" align="center" chatMessage={waMessage} facts={false} />
         </div>

@@ -81,15 +81,16 @@ function Page() {
               Speak Better English. <span className="text-sunshine">Master In-Demand Skills.</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-white">
-              Three live courses for learners who want to speak English, not just read it:
-              Communication Fundamentals, Intermediate English Communication and Interactive
-              Speaking, plus the 4-week GDPI & Interview Preparation course. Business English
-              (meetings, calls and emails) is taught inside Interactive Speaking and Intermediate.
-              From ₹1,499/month, inclusive of taxes.
+              Four monthly live courses for learners who want to speak English, not just read it:
+              Basic Spoken English, Communication Fundamentals, Intermediate English Communication
+              and Interactive Speaking, plus the 4-week GDPI & Interview Preparation course.
+              Business English (meetings, calls and emails) is taught inside Interactive Speaking
+              and Intermediate. From ₹1,199/month, inclusive of taxes.
             </p>
             <p className="mt-3 text-sm text-white/90 max-w-2xl">
               For learners 16+: about 6 learners, the same teacher, 2 or 3 live classes a week. Not
-              daily. Communication Fundamentals starts with a complete brush-up of the basics.
+              daily. Basic Spoken English is explained in Hindi or Bengali; Communication
+              Fundamentals starts with a complete brush-up of the basics.
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-display font-bold">
               {COURSE_CATEGORIES.flatMap((g) => [...g.slugs]).map((slug) => {
@@ -128,13 +129,13 @@ function Page() {
               <SnapshotCard
                 badge="Live · English Track"
                 eyebrow="Whole track from"
-                headline={feeHeadline("₹1,499/month")}
-                subnote="₹1,499–₹1,999/month · inclusive of taxes · Razorpay"
+                headline={feeHeadline("₹1,199/month")}
+                subnote="₹1,199–₹1,999/month · inclusive of taxes · Razorpay"
                 rows={[
                   {
                     tone: "brand",
                     icon: SnapIcons.book,
-                    big: "4 programmes",
+                    big: "5 programmes",
                     small: "Learners 16+ · live rooms",
                   },
                   {
@@ -162,8 +163,8 @@ function Page() {
         <div className="container-x">
           <SectionHeader
             eyebrow="Clear Categories"
-            title="Live courses in small rooms · From ₹1,499/month, inclusive of taxes"
-            subtitle="Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and format."
+            title="Live courses in small rooms · From ₹1,199/month, inclusive of taxes"
+            subtitle="Basic Spoken English, Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and format."
           />
           {/* Work & Career is now one course: GDPI & Interview Preparation
               (the 2-month Interview Preparation course was retired Dec 2026).
@@ -250,14 +251,14 @@ function Page() {
                       Think in Hindi or Bengali?
                     </span>
                     <a
-                      href="/course-communication-fundamentals#hindi-bengali-support"
+                      href="/course-spoken-english#learn-from"
                       className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-sm hover:underline"
                     >
-                      Hindi and Bengali support <Icon name="arrow-right" size={14} />
+                      Learn from Hindi or Bengali <Icon name="arrow-right" size={14} />
                     </a>
                     <span className="w-full text-sm text-ink/75 sm:w-auto">
-                      In Communication Fundamentals, the teacher can explain in Hindi or Bengali
-                      when an idea does not land. The speaking stays in English.
+                      In Basic Spoken English, the teacher explains in Hindi or Bengali and you
+                      speak in English.
                     </span>
                   </div>
                 )}
@@ -273,7 +274,7 @@ function Page() {
         faqs={PAGES["/english-career"].faqs ?? []}
         eyebrow="Course FAQs"
         title="Choosing Between Our Courses"
-        subtitle="Fundamentals, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
+        subtitle="Basic, Fundamentals, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
         waMessage="Hi, I want a course consultation to choose my spoken English course."
       />
 

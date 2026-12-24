@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
-import { SectionHeader, WaButton } from "@/components/ui-bits";
+import { SectionHeader } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
 import { Reveal } from "@/components/Reveal";
@@ -17,6 +17,9 @@ import {
   CourseStories,
   CourseTimeline,
 } from "@/components/course/CourseStory";
+import { LanguageBridge } from "@/components/course/LanguageBridge";
+import { MonthPlan } from "@/components/course/MonthPlan";
+import { MONTH_PLAN } from "@/lib/month-plan";
 import { COURSE_FEE, LINEUP, type CourseSlug, type FeeSlug } from "@/lib/fees";
 
 const isPackageSlug = (slug: string): slug is FeeSlug => slug in COURSE_FEE;
@@ -65,7 +68,7 @@ export type CourseData = {
   /** Fee and package this course shares, when it is a variant of another course. */
   feeSlug?: FeeSlug;
   /** Native-language block; the page stays English-primary. */
-  native?: NativeSection;
+  native?: NativeSection[];
   title: string;
   tagline: string;
   category: string;
@@ -95,6 +98,43 @@ export type CourseData = {
 };
 
 const RELATED_GUIDES: Record<string, { href: string; title: string; description: string }[]> = {
+  "spoken-english": [
+    {
+      href: "/spoken-english-in-hindi",
+      title: "Spoken English in Hindi (हिंदी में)",
+      description: "Word order, common mistakes and fees, written in Hindi.",
+    },
+    {
+      href: "/spoken-english-in-bengali",
+      title: "Spoken English in Bengali (বাংলায়)",
+      description: "Word order, common mistakes and fees, written in Bengali.",
+    },
+    {
+      href: "/blog/basic-spoken-english-or-communication-fundamentals",
+      title: "Basic or Fundamentals: which first?",
+      description: "Two starting courses side by side, and three questions to decide.",
+    },
+    {
+      href: "/english-speaking-level-test",
+      title: "1-minute English level check",
+      description: "See where you would start before you book. No sign-up.",
+    },
+    {
+      href: "/course-communication-fundamentals",
+      title: "Next step: Communication Fundamentals",
+      description: "3 classes a week in English, once simple sentences come easily.",
+    },
+    {
+      href: "/how-long-to-learn-spoken-english",
+      title: "How long spoken English takes",
+      description: "Course lengths and what each one gets you to.",
+    },
+    {
+      href: "/spoken-business-or-interactive-english",
+      title: "Which English class do I need?",
+      description: "Five courses, one table: find your gap.",
+    },
+  ],
   "communication-fundamentals": [
     {
       href: "/english-speaking-level-test",
@@ -124,6 +164,11 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
   ],
   "intermediate-english": [
     {
+      href: "/blog/english-mistakes-at-work",
+      title: "English mistakes at work",
+      description: "The errors experienced professionals repeat, and a two-week way to stop yours.",
+    },
+    {
       href: "/intermediate-spoken-english-course-india",
       title: "Intermediate spoken English, explained",
       description:
@@ -147,6 +192,21 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
   ],
   "interactive-speaking": [
+    {
+      href: "/blog/how-to-speak-to-senior-management-in-english",
+      title: "Speaking to senior management",
+      description: "Status, risk, ask: a 45-second update and lines for when they interrupt.",
+    },
+    {
+      href: "/blog/english-for-new-managers",
+      title: "English for new managers",
+      description: "Giving work, giving feedback and saying no to your team.",
+    },
+    {
+      href: "/blog/appraisal-discussion-in-english",
+      title: "Appraisal discussion in English",
+      description: "Your results in two sentences each, and how to ask for a raise.",
+    },
     {
       href: "/interactive-english-class-hesitation",
       title: "Interactive English when you freeze",
@@ -204,56 +264,6 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
   ],
 };
-
-/** The learner's-language block: short, real text, marked with its own lang. */
-function NativeBlock({ native }: { native: NativeSection }) {
-  return (
-    <section
-      className="section bg-bolo-mint/50"
-      lang={native.lang}
-      aria-labelledby="native-heading"
-      id={native.anchor}
-    >
-      <div className="container-x grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
-        <div>
-          <span className="inline-flex items-center label-shape bg-white px-3 py-1.5 text-xs font-extrabold text-bolo-teal">
-            {native.label}
-          </span>
-          <h2 id="native-heading" className="mt-3 font-bold text-ink section-title">
-            {native.heading}
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink/85">{native.intro}</p>
-          <ul className="mt-5 flex flex-col gap-2.5">
-            {native.points.map((p) => (
-              <li key={p} className="flex items-start gap-2.5 text-ink/85">
-                <Icon name="check" size={20} className="mt-0.5 shrink-0 text-bolo-teal" />
-                {p}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6">
-            <WaButton
-              message={native.waMessage}
-              variant="wa"
-              size="lg"
-              goal={`native_${native.lang}`}
-            >
-              {native.cta}
-            </WaButton>
-          </div>
-        </div>
-        <dl className="flex flex-col gap-3">
-          {native.faqs.map((f) => (
-            <div key={f.q} className="rounded-2xl border border-[#BFE6E0] bg-white p-5">
-              <dt className="font-bold text-ink">{f.q}</dt>
-              <dd className="mt-1.5 text-ink/80">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
 
 function SupportBlock({ support }: { support: SupportSection }) {
   return (
@@ -405,7 +415,7 @@ export function CoursePage({
                     icon: "calendar",
                     tone: "brand",
                     top: facts.formatShort,
-                    sub: "live classes",
+                    sub: facts.perMonth ? `${facts.perMonth} live classes a month` : "live classes",
                   },
                   {
                     icon: "users",
@@ -452,8 +462,11 @@ export function CoursePage({
       >
         <div className="container-x flex gap-2 overflow-x-auto py-2.5 text-sm font-display font-bold no-scrollbar">
           {[
+            data.native && { href: "#learn-from", label: "हिंदी · বাংলা" },
             story && { href: "#for-you", label: "For you?" },
             story && { href: "#in-class", label: "In a class" },
+            isPackageSlug(feeKey) &&
+              MONTH_PLAN[feeKey] && { href: "#month-plan", label: "Weekly plan" },
             data.visuals && { href: "#roadmap", label: "Timeline" },
             isPackageSlug(feeKey) && { href: "#included", label: "Fees" },
             { href: "#syllabus", label: "Syllabus" },
@@ -478,13 +491,15 @@ export function CoursePage({
           stories, fee box, FAQ, check your level. */}
       {story && <CourseAnswer slug={feeKey as CourseSlug} />}
 
-      {data.native && <NativeBlock native={data.native} />}
+      {data.native && <LanguageBridge native={data.native} />}
 
       {story && <CourseFit slug={feeKey as CourseSlug} />}
 
       {data.support && <SupportBlock support={data.support} />}
 
       {story && <CourseInClass slug={feeKey as CourseSlug} />}
+
+      {isPackageSlug(feeKey) && <MonthPlan slug={feeKey} />}
 
       {/* CURRICULUM */}
       <section className="section bg-brand-soft/40" id="syllabus">

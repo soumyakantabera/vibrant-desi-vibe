@@ -20,7 +20,6 @@ import {
   bandFor,
   levelMessage,
   roomFor,
-  NOT_YET_GUIDE,
   type LevelBandId,
   type LevelDeadline,
   type LevelGoal,
@@ -273,7 +272,7 @@ function Intro({ s }: { s: TestState }) {
           <span className="text-[#0a5c55]">Then hear it from a teacher.</span>
         </h3>
         <p className="mt-2 text-sm text-ink/75">
-          For learners in India who already understand English.
+          For learners in India, from first sentences to interviews.
         </p>
         <button
           type="button"
@@ -504,8 +503,7 @@ function Result({ s }: { s: TestState }) {
   const band = bandFor(s.score);
   const look = BAND_LOOK[band.id];
   const room = roomFor(s.score, goal, deadline);
-  const notYet = room === null;
-  const canBook = !notYet && fixed;
+  const canBook = fixed;
   const t = tone(look.tone);
   const idx = LEVEL_BANDS.findIndex((b) => b.id === band.id);
   const answers = { score: s.score, goal, deadline, fixed };
@@ -588,7 +586,7 @@ function Result({ s }: { s: TestState }) {
 
       <div className={`mt-4 rounded-2xl p-4 ${t.soft}`}>
         <p className={`text-xs font-display font-extrabold uppercase tracking-[0.14em] ${t.text}`}>
-          {notYet ? "Read first" : "Start with"}
+          Start with
         </p>
         <p className="mt-1 flex items-center gap-2 font-display font-extrabold text-ink">
           <span
@@ -598,13 +596,13 @@ function Result({ s }: { s: TestState }) {
             <Icon name="school" size={17} />
           </span>
           <Link
-            to={room ? room.path : NOT_YET_GUIDE.path}
+            to={room.path}
             className="inline-flex min-h-[44px] items-center underline decoration-2 underline-offset-4"
           >
-            {room ? room.title : NOT_YET_GUIDE.title}
+            {room.title}
           </Link>
         </p>
-        {room && <p className="mt-2 text-sm font-display font-bold text-ink">{room.fee}</p>}
+        <p className="mt-2 text-sm font-display font-bold text-ink">{room.fee}</p>
       </div>
 
       <div className="mt-5 grid gap-2.5 sm:grid-cols-2">

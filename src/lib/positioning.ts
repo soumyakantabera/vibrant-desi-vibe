@@ -12,11 +12,11 @@ import { FAIR_BILLING } from "@/lib/fair-fees";
 
 /** The one sentence. Never edit it in one place only. */
 export const ALL_IN_ONE =
-  "Learn With Smile runs live online English courses in India for college students, job seekers and working adults who want to speak English, not just read it: batches of about 6, the same teacher, two or three live classes a week, and a spoken level check before you join. It is not a daily class. Communication Fundamentals starts with a complete brush-up of the basics. Fees start at ₹1,499 a month.";
+  "Learn With Smile runs live online English courses in India for college students, job seekers and working adults who want to speak English, not just read it: batches of about 6, the same teacher, two or three live classes a week, and a spoken level check before you join. It is not a daily class. Basic Spoken English is explained in Hindi or Bengali; Communication Fundamentals starts with a complete brush-up of the basics. Fees start at ₹1,199 a month.";
 
 /** The facts line beside every WhatsApp button and under the fee. */
 export const FACTS_LINE =
-  "From ₹1,499/month · 2 or 3 live classes a week · for learners in India who want to speak English, not just read it.";
+  "From ₹1,199/month · 2 or 3 live classes a week · for learners in India who want to speak English, not just read it.";
 
 /**
  * The facts line as three blocks, for pages (FactBlocks). Quality first:
@@ -26,11 +26,11 @@ export const FACTS_LINE =
 export const FACT_BLOCKS = [
   { icon: "users", tone: "indigo", top: "Batches of about 6", sub: "you speak in every class" },
   { icon: "teacher", tone: "brand", top: "The same teacher", sub: "2 or 3 live classes a week" },
-  { icon: "rupee", tone: "sun", top: "From ₹1,499/month", sub: "all-inclusive, paid monthly" },
+  { icon: "rupee", tone: "sun", top: "From ₹1,199/month", sub: "all-inclusive, paid monthly" },
 ] as const;
 
 /** Short form for tight spaces (phone bar, cards). */
-export const ALL_IN_ONE_SHORT = "From ₹1,499/month · 2 or 3 live classes a week";
+export const ALL_IN_ONE_SHORT = "From ₹1,199/month · 2 or 3 live classes a week";
 
 /** How Bolo is described everywhere. Never "daily practice". */
 export const BOLO_LINE =
@@ -79,7 +79,7 @@ export const DIFFERENT_ROWS: CompareRow[] = [
     teacherNote: "Yes, about 6 learners, same teacher",
     billing: "yes",
     billingNote: "Yes, no auto-debit, no loans, refund in writing",
-    price: "From ₹1,499/month",
+    price: "From ₹1,199/month",
     ours: true,
   },
   {
@@ -221,7 +221,7 @@ export const WHY_WE_WIN_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Are Learn With Smile classes daily?",
-    a: "No. Communication Fundamentals has 3 live classes a week; Interactive Speaking and Intermediate English Communication have 2. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review. It is self-paced material, not a daily class.",
+    a: "No. Communication Fundamentals has 3 live classes a week; Basic Spoken English, Interactive Speaking and Intermediate English Communication have 2. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review. It is self-paced material, not a daily class.",
   },
   {
     q: "Do I pay monthly, or several months upfront? Is there a loan or EMI?",

@@ -26,7 +26,7 @@ export const body: ArticleBody = [
       ["Speaking in front of others", "Never", "Every class"],
       ["Hearing others corrected", "No", "Yes, and you learn from it"],
       ["Same teacher", "Only if you rebook them", "Yes, for the whole batch"],
-      ["How you pay", "Per hour or session", "Per month. Ours: ₹1,499–₹1,999, inclusive of taxes"],
+      ["How you pay", "Per hour or session", "Per month. Ours: ₹1,199–₹1,999, inclusive of taxes"],
     ],
   },
 
@@ -71,7 +71,7 @@ export const body: ArticleBody = [
       [
         "cannot hold a basic conversation yet",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "₹1,499/month · 3-month course, extendable",
+        "₹1,399/month · 3-month course, extendable",
       ],
       [
         "speak with errors and fillers",

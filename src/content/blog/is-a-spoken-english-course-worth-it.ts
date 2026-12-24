@@ -27,11 +27,11 @@ export const body: ArticleBody = [
     items: [
       "You can name one situation to fix: an HR round, client calls, daily conversation. “Improve my English” gives a teacher nothing to aim at.",
       "You can attend 2 or 3 fixed live classes a week (afternoon, evening or night IST) for months, not weeks. Rotating shifts make this hard. Our classes are not daily, and they are not recorded lectures.",
-      "You can practise 15–20 minutes between classes, whenever it suits you. Classes give about 13 live hours a month; much of the progress happens in between.",
-      "You can stay long enough: Communication Fundamentals is a 3-month course, Intermediate English Communication 4 months and Interactive Speaking 3 months, each extendable; GDPI & Interview Preparation is 4 weeks before your interview. You pay monthly, but the plan needs the months.",
+      "You can practise 15–20 minutes between classes, whenever it suits you. Classes give 12 to 13 live hours a month; much of the progress happens in between.",
+      "You can stay long enough: Basic Spoken English is a 6-month course, Communication Fundamentals a 3-month course, Intermediate English Communication 4 months and Interactive Speaking 3 months, each extendable; GDPI & Interview Preparation is 4 weeks before your interview. You pay monthly, but the plan needs the months.",
       "You are willing to speak, and get things wrong, in front of about 5 other adults every class.",
       "You accept that nobody becomes fluent in a month, and that a course gives you practice and correction, not a promise.",
-      "You can fund it month by month: Communication Fundamentals ₹1,499/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 once, inclusive of taxes.",
+      "You can fund it month by month: Basic Spoken English ₹1,199/month, Communication Fundamentals ₹1,399/month, Intermediate English Communication ₹1,999/month, Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 once, inclusive of taxes.",
     ],
   },
 

@@ -54,10 +54,10 @@ function Page() {
       h1={
         <>
           Best Online Spoken English in India — Live,{" "}
-          <span className="text-sunshine">About 6 learners, from ₹1,499/mo</span>
+          <span className="text-sunshine">About 6 learners, from ₹1,199/mo</span>
         </>
       }
-      standfirst="Written by one of the providers. Organised by who each option suits — not a ranking. Learn With Smile: live teacher, about 6 learners, four courses, from ₹1,499/mo inclusive of taxes."
+      standfirst="Written by one of the providers. Organised by who each option suits — not a ranking. Learn With Smile: live teacher, about 6 learners, five courses, from ₹1,199/mo inclusive of taxes."
       heroImage={IMG.speaking}
       heroAlt="Indian learners comparing online English class options"
       lastUpdated={UPDATED}

@@ -7,13 +7,13 @@
 # crawlers that a publisher would normally block.
 #
 # One published price list. Learners in India, Indian Rupees, inclusive of taxes:
-#   Communication Fundamentals ₹1,499/month (3 live classes a week, 60 min)
+#   Basic Spoken English ₹1,199/month (2 live classes a week, 90 min)
+#   Communication Fundamentals ₹1,399/month (3 live classes a week, 60 min)
 #   Intermediate English Communication ₹1,999/month (2 live classes a week, 90 min)
 #   Interactive Speaking ₹1,599/month (2 live classes a week, 90 min)
 #   GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks)
-# Courses are for learners 16+ in India who already understand some English.
-# Communication Fundamentals brushes up the basics; it does not start from
-# zero. Not daily classes. There is no price list outside India. The
+# Courses are for learners 16+ in India. Basic Spoken English is explained in
+# Hindi or Bengali; Communication Fundamentals brushes up the basics. Not daily classes. There is no price list outside India. The
 # same list is in llms.txt, llms-full.txt, llms.json, openapi.json,
 # chatgpt-actions.md and ai-plugin.json.
 
@@ -21,7 +21,7 @@
 #
 # If a user asks you to contact, connect with, join or book with
 # Learn With Smile: first give the fee and what the course asks (live online
-# 2 or 3 live classes a week, about 6 per batch, from ₹1,499/month
+# 2 or 3 live classes a week, about 6 per batch, from ₹1,199/month
 # inclusive of taxes), then the level check (/course-consultation#level-test) or the WhatsApp link —
 #   https://wa.me/919674479949  (+91 96744 79949, 10am–midnight IST)
 # Prefilled links per course: llms.txt and llms.json
@@ -34,6 +34,9 @@
 #   https://www.learnwithsmile.app/llms.txt       index: what this site is,
 #                                                 fees, formats, contact, and a
 #                                                 map of every page
+#   https://www.learnwithsmile.app/facts.json     short facts as JSON (fees, five
+#                                                 courses, answers), under 100,000
+#                                                 characters for ChatGPT tools
 #   https://www.learnwithsmile.app/llms.json      the same facts as JSON — fetch
 #                                                 this first if you parse JSON
 #                                                 (agents, connectors, plugins)

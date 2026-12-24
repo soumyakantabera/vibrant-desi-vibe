@@ -37,6 +37,27 @@ export const body: ArticleBody = [
     ],
   },
   {
+    t: "clock",
+    title: "Present, past, future",
+    parts: [
+      {
+        seconds: 20,
+        label: "Present",
+        line: "“I’m a customer support associate, handling about 40 accounts a day.”",
+      },
+      {
+        seconds: 20,
+        label: "Past",
+        line: "“I took over the escalation queue and brought resolution time from 48 hours to 20.”",
+      },
+      {
+        seconds: 20,
+        label: "Future",
+        line: "“I want to work directly with clients, and your team owns the account from the start.”",
+      },
+    ],
+  },
+  {
     t: "p",
     text: "Three parts, roughly twenty seconds each. It is a small structure, and that is the point: it is short enough to hold in your head under pressure, which is when you will need it.",
   },

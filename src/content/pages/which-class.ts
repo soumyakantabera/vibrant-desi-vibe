@@ -7,14 +7,14 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** If you understand English but cannot hold a conversation yet, start with [Communication Fundamentals](/course-communication-fundamentals) (3 × 60 min a week, ₹1,499/month, inclusive of taxes): it begins with a complete brush-up of the basics. If basic sentences work but tenses, flow and fillers do not, take [Intermediate English Communication](/course-intermediate-english) (2 × 90 min a week, ₹1,999/month). If you know the words but freeze, take [Interactive Speaking](/course-interactive-speaking) (2 × 90 min a week, ₹1,599/month). Meetings and calls are practised in Interactive Speaking; work emails are in Intermediate. If you can talk and still fail the interview, and it is weeks away, take [GDPI & Interview Preparation](/course-gdpi-preparation) (13 classes in 4 weeks, ₹4,999). Sit an exam course only if a form asks for the exam.",
+    text: "**Short answer.** If you are starting with first sentences and want them explained in Hindi or Bengali, start with [Basic Spoken English](/course-spoken-english) (2 × 90 min a week, ₹1,199/month). If you understand English but cannot hold a conversation yet, start with [Communication Fundamentals](/course-communication-fundamentals) (3 × 60 min a week, ₹1,399/month, inclusive of taxes): it begins with a complete brush-up of the basics. If basic sentences work but tenses, flow and fillers do not, take [Intermediate English Communication](/course-intermediate-english) (2 × 90 min a week, ₹1,999/month). If you know the words but freeze, take [Interactive Speaking](/course-interactive-speaking) (2 × 90 min a week, ₹1,599/month). Meetings and calls are practised in Interactive Speaking; work emails are in Intermediate. If you can talk and still fail the interview, and it is weeks away, take [GDPI & Interview Preparation](/course-gdpi-preparation) (13 classes in 4 weeks, ₹4,999). Sit an exam course only if a form asks for the exam.",
   },
   {
     t: "p",
-    text: "Most people buy the wrong class because the internet sells “English” as one product. It is four different gaps, and each has its own course. This page is the picker. All four are live online, 2 or 3 classes a week, for learners in India who already understand English.",
+    text: "Most people buy the wrong class because the internet sells “English” as one product. It is five different gaps, and each has its own course. This page is the picker. All five are live online, with about 6 learners, for learners in India.",
   },
 
-  { t: "h2", text: "The four courses, in one table" },
+  { t: "h2", text: "The five courses, in one table" },
   {
     t: "table",
     caption:
@@ -22,9 +22,15 @@ export const body: ArticleBody = [
     head: ["If this is you", "Take this", "Time & fee", "Done looks like"],
     rows: [
       [
+        "Starting with first sentences, and want Hindi or Bengali explanations",
+        "Basic Spoken English",
+        "2 × 90 min a week · ₹1,199/month, inclusive of taxes",
+        "Introduce yourself and handle everyday talk in simple sentences",
+      ],
+      [
         "Understand English, but cannot form a full spoken sentence",
         "Communication Fundamentals",
-        "3 × 60 min a week · ₹1,499/month, inclusive of taxes",
+        "3 × 60 min a week · ₹1,399/month, inclusive of taxes",
         "A brush-up of the basics, then 2 minutes about your work or studies without stopping",
       ],
       [
@@ -79,13 +85,13 @@ export const body: ArticleBody = [
       "Do not buy IELTS because a cousin went abroad. Sit it with the test board when a **form** asks: we do not sell that paper.",
       "Do not buy 1:1 chat apps if you cannot form a sentence yet. There is nothing to practise.",
       "Do not buy a one-month fluency pack. Rebuilding the basics is a 3-month course of live classes, extended if you need more time.",
-      "GDPI & Interview Preparation is for people who already speak and have an interview or admission round in the next few weeks: 13 classes in 4 weeks, ₹4,999. Sneha’s story is that lane. If you cannot form a sentence yet, start with Communication Fundamentals.",
+      "GDPI & Interview Preparation is for people who already speak and have an interview or admission round in the next few weeks: 13 classes in 4 weeks, ₹4,999. Sneha’s story is that lane. If you cannot form a sentence yet, start with Basic Spoken English.",
     ],
   },
 
   {
     t: "p",
-    text: "Working late or on shifts? IST afternoon, evening and night batches: [English for working professionals](/english-for-working-professionals-india). Think in Hindi or Bengali? In Communication Fundamentals the teacher can [explain in Hindi or Bengali](/course-communication-fundamentals#hindi-bengali-support) when you are stuck; classes and speaking practice are in English.",
+    text: "Working late or on shifts? IST afternoon, evening and night batches: [English for working professionals](/english-for-working-professionals-india). Think in Hindi or Bengali? [Basic Spoken English](/course-spoken-english#learn-from) is explained in your language throughout. In Communication Fundamentals the teacher can [explain in Hindi or Bengali](/course-communication-fundamentals#hindi-bengali-support) when you are stuck; classes and speaking practice are in English.",
   },
 
   { t: "h2", text: "How the course consultation places you: vs a pitch" },
@@ -98,7 +104,7 @@ export const body: ArticleBody = [
     items: [
       "**You speak for about a minute.** About your studies or work, and the problem: freeze, standup, HR screen, client call, visa form.",
       "**The teacher tells you your level.** In plain words, with the one gap holding you back.",
-      "**You get one recommendation the same day** (Communication Fundamentals, Intermediate, Interactive Speaking, GDPI & Interview Preparation, sit IELTS with the test board, or an honest “not yet”) with the batch and fee in writing on WhatsApp.",
+      "**You get one recommendation the same day** (Basic Spoken English, Communication Fundamentals, Intermediate, Interactive Speaking, GDPI & Interview Preparation, sit IELTS with the test board, or an honest “we are not the right fit”) with the batch and fee in writing on WhatsApp.",
       "**Every question you brought gets an answer.** Fees, GST, missed classes, certificate, refunds. If we cannot answer it live, we send it on WhatsApp after.",
     ],
   },

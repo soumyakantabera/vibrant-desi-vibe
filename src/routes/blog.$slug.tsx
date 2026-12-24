@@ -12,11 +12,12 @@ import { WaButton } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { COURSES } from "@/lib/courses";
+import { LINEUP } from "@/lib/fees";
 import { getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { ARTICLE_BODIES } from "@/content/blog";
 import { articleToc } from "@/content/blog/blocks";
 import { blogPostHead } from "@/lib/seo";
-import { CHAT_MSG } from "@/lib/whatsapp";
+import { CHAT_MSG, waConsult } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -43,7 +44,11 @@ function BlogPostPage() {
   const body = ARTICLE_BODIES[post.slug] ?? [];
   const related = getRelatedPosts(post.slug, 2);
   const heroImage = IMG[post.img as keyof typeof IMG] ?? IMG.blogDesk;
-  const waMessage = "Hi, I read your blog and I want a course consultation for spoken English.";
+  // Names the post's first course and asks for goal, deadline and class days,
+  // so a blog lead arrives as easy to place as one from a course page.
+  const waMessage = waConsult(
+    Object.values(LINEUP).find((c) => c.path === post.relatedCourses[0])?.name,
+  );
   const toc = articleToc(body);
 
   return (

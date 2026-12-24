@@ -37,12 +37,14 @@ const TAB_TONE: Record<BoloTabKey, Tone> = { practice: "teal", watch: "amber", r
 
 /** The pose each course's Bolo tile shows. */
 export const COURSE_POSE: Record<FeeSlug, BoloPose> = {
+  "spoken-english": "wave",
   "communication-fundamentals": "talk",
   "intermediate-english": "read",
   "interactive-speaking": "cheer",
 };
 
 const PLAN_PATH: Record<FeeSlug, string> = {
+  "spoken-english": "/course-spoken-english",
   "communication-fundamentals": "/course-communication-fundamentals",
   "intermediate-english": "/course-intermediate-english",
   "interactive-speaking": "/course-interactive-speaking",

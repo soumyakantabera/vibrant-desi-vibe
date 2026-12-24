@@ -58,7 +58,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
     faqs: [
       {
         q: "Do I need to know a lot of English before I join?",
-        a: 'You need to read simple English and understand it when you hear it. If you cannot yet, the level check says "not yet" and a teacher tells you the same before you pay anything.',
+        a: "You need to read simple English and understand it when you hear it. If you cannot yet, start with Basic Spoken English, which is explained in Hindi or Bengali: 2 live classes a week, ₹1,199/month.",
       },
       {
         q: "I studied in a Hindi or Bengali school. Is that a problem?",
@@ -107,7 +107,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
       },
       {
         q: "What if I cannot yet speak in full sentences?",
-        a: 'Then GDPI & Interview Preparation is too fast for you right now. Take the level check; a result of "not yet" is honest, and a teacher can tell you where to start.',
+        a: "Then GDPI & Interview Preparation is too fast for you right now. Take the level check: it points you to Basic Spoken English or Communication Fundamentals, and a teacher confirms it.",
       },
       {
         q: "How often are the classes?",
@@ -187,7 +187,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
       },
       {
         q: "What if my English is not good enough yet?",
-        a: 'Interactive Speaking is for people who can already put sentences together and freeze or lose words under pressure. Take the level check; if it says "not yet", a teacher tells you honestly and points you to a starting place.',
+        a: "Interactive Speaking is for people who can already put sentences together and freeze or lose words under pressure. Take the level check; if sentences are still the gap, it points you to Basic Spoken English or Communication Fundamentals first.",
       },
       {
         q: "How often are the classes?",
@@ -262,7 +262,7 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Is this the right course for you?" },
       {
         t: "p",
-        text: '[Communication Fundamentals](/course-communication-fundamentals) is for learners who understand English and cannot speak it yet. If you cannot read simple English, the [level check](/english-speaking-level-test) says "not yet" and tells you where to start instead. A teacher hears you in the consultation before you pay anything.',
+        text: "[Communication Fundamentals](/course-communication-fundamentals) is for learners who understand English and cannot speak it yet. If you cannot read simple English, start with [Basic Spoken English](/course-spoken-english), explained in Hindi or Bengali. A teacher hears you in the consultation before you pay anything.",
       },
       { t: "cta", course: "/course-communication-fundamentals" },
     ],
@@ -452,7 +452,7 @@ export const CLASS_12_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Is this the right course for you?" },
       {
         t: "p",
-        text: '[Interactive Speaking](/course-interactive-speaking) is for learners whose English is mostly fine and who freeze, ramble or go silent under pressure. If you cannot yet put sentences together, the [level check](/english-speaking-level-test) says "not yet" and a teacher tells you where to start. We do not find jobs for anyone or promise one.',
+        text: "[Interactive Speaking](/course-interactive-speaking) is for learners whose English is mostly fine and who freeze, ramble or go silent under pressure. If you cannot yet put sentences together, the [level check](/english-speaking-level-test) points you to an earlier course. We do not find jobs for anyone or promise one.",
       },
       { t: "cta", course: "/course-interactive-speaking" },
     ],

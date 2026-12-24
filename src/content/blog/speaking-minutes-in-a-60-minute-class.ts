@@ -87,7 +87,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What the institutes are actually selling" },
   {
     t: "p",
-    text: "Franchise classrooms in Kolkata, Pune, Chennai (Veta-style 2–4 months, ₹3,500–₹10,000) sell **presence**. Exam shops (EEC-style spoken English around ₹7,500) sell **a visa stack**. Native apps sell **minutes**. We sell **minutes + a course plan**, 2 or 3 live classes a week, from ₹1,499/month inclusive of taxes, with about 6 learners per batch.",
+    text: "Franchise classrooms in Kolkata, Pune, Chennai (Veta-style 2–4 months, ₹3,500–₹10,000) sell **presence**. Exam shops (EEC-style spoken English around ₹7,500) sell **a visa stack**. Native apps sell **minutes**. We sell **minutes + a course plan**, 2 or 3 live classes a week, from ₹1,199/month inclusive of taxes, with about 6 learners per batch.",
   },
   {
     t: "p",
@@ -107,7 +107,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Cost per speaking minute, roughly" },
   {
     t: "p",
-    text: "A ₹1,499/month batch of around 6, three 60-minute classes a week, is about 8–10 minutes of you per hour: call it 110 minutes of you a month. That is roughly ₹13–₹14 a speaking minute, inclusive of taxes, plus hearing five classmates and a teacher correcting the same mistake every week. A 30-student ₹2,000/month room can be more expensive per minute you actually spoke. 1:1 at ₹108/15 min is ~₹7 a minute and has no course plan. Pick the unit you are buying.",
+    text: "A ₹1,399/month batch of around 6, twelve 60-minute classes a month, is about 8–10 minutes of you per hour: 96–120 minutes of you a month. That is roughly ₹12–₹15 a speaking minute, inclusive of taxes, plus hearing five classmates and a teacher correcting the same mistake every week. A 30-student ₹2,000/month room can be more expensive per minute you actually spoke. 1:1 at ₹108/15 min is ~₹7 a minute and has no course plan. Pick the unit you are buying.",
   },
   { t: "h2", text: "Online vs a city classroom" },
   {

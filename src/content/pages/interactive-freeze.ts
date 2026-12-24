@@ -18,7 +18,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "If you **cannot** form the sentence yet, start with [Spoken English](/course-communication-fundamentals) first. Interactive assumes there is language to retrieve. The picker is [which class you need](/spoken-business-or-interactive-english).",
+    text: "If you **cannot** form the sentence yet, start with [Basic Spoken English](/course-spoken-english) first. Interactive assumes there is language to retrieve. The picker is [which class you need](/spoken-business-or-interactive-english).",
   },
 
   { t: "h2", text: "The 3-month path" },

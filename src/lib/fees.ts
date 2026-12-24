@@ -3,10 +3,9 @@
  * block, the llms files and the ChatGPT action (December 2026 reset; plan in
  * WORDING-CLEANUP-IMPLEMENTATION-PLAN.md).
  *
- * Four courses, India only, fees in rupees inclusive of taxes, billed one
- * month at a time. Basic Spoken English and the Hindi- and Bengali-medium
- * courses closed in December 2026: their addresses redirect to Communication
- * Fundamentals, and current Basic learners finish their batches as promised.
+ * Five courses, India only, fees in rupees inclusive of taxes, billed one
+ * month at a time. Basic Spoken English, taught through Hindi or Bengali,
+ * reopened on 23 December 2026 at ₹1,199 (2 x 90 min a week).
  *
  * Fees are stated calmly and once per screen, always next to what they
  * include. Never "only ₹…", never a strike-through, never a price per class.
@@ -14,6 +13,7 @@
 
 /** Monthly courses. GDPI is a one-off fee and lives in src/lib/gdpi.ts. */
 export type FeeSlug =
+  | "spoken-english"
   | "communication-fundamentals"
   | "intermediate-english"
   | "interactive-speaking";
@@ -28,7 +28,7 @@ export type CourseFacts = {
   /** Rupees, inclusive of taxes. Monthly, except GDPI (once). */
   inr: number;
   display: string;
-  /** "₹1,499/month", or "₹4,999 once" for GDPI. */
+  /** "₹1,399/month", or "₹4,999 once" for GDPI. */
   monthly: string;
   /** Class format, as every page states it. */
   format: string;
@@ -48,6 +48,10 @@ export type CourseFacts = {
   months: number | null;
   /** Minutes in one live class (GDPI mixes 60-minute 1:1 and 90-minute group classes). */
   classMinutes: number | null;
+  /** Live classes in a four-week month, where the course promises a number. */
+  perMonth?: number;
+  /** Badge on course cards when there is no CEFR minimum. */
+  startLabel?: string;
   /** Format in a few words, for blocks ("3 × 60 min a week"). */
   formatShort: string;
   /** One short line under the course title (the page's preview line). */
@@ -59,30 +63,58 @@ export type CourseFacts = {
 };
 
 export const LINEUP: Record<CourseSlug, CourseFacts> = {
+  "spoken-english": {
+    slug: "spoken-english",
+    name: "Basic Spoken English",
+    path: "/course-spoken-english",
+    inr: 1199,
+    display: "₹1,199",
+    monthly: "₹1,199/month",
+    format: "2 live classes a week, 90 minutes each, explained in Hindi or Bengali",
+    perWeek: 2,
+    stay: "6 months, extendable if you need more time",
+    timeline:
+      "The course runs 6 months: 2 live classes a week of 90 minutes. If you need more time, you extend it month by month.",
+    entry: "no spoken English needed: the course starts from the first sentence",
+    minLevel: null,
+    stayShort: "6 months",
+    months: 6,
+    classMinutes: 90,
+    perMonth: 8,
+    startLabel: "Hindi · Bengali",
+    formatShort: "2 × 90 min a week",
+    heroLine: "Learn from Hindi or Bengali. Speak in English.",
+    forWhom:
+      "Learners who cannot make simple English sentences yet and want the teacher to explain in Hindi or Bengali.",
+    notFor:
+      "Learners who already speak in simple sentences (Communication Fundamentals), anyone under 16, and anyone who wants a daily class.",
+  },
   "communication-fundamentals": {
     slug: "communication-fundamentals",
     name: "Communication Fundamentals",
     path: "/course-communication-fundamentals",
-    inr: 1499,
-    display: "₹1,499",
-    monthly: "₹1,499/month",
-    format: "3 live classes a week, 60 minutes each",
+    inr: 1399,
+    display: "₹1,399",
+    monthly: "₹1,399/month",
+    format: "3 live classes a week, 60 minutes each: 12 classes a month",
     perWeek: 3,
     stay: "3 months, extendable if you need more time",
     timeline:
-      "The course runs 3 months: 3 live classes a week of 60 minutes. If you need more time, you extend it month by month.",
+      "The course runs 3 months: 3 live classes a week of 60 minutes, 12 classes a month. If you need more time, you extend it month by month.",
     entry:
       "any level, from a little English: the course starts with a complete brush-up of the basics",
     minLevel: null,
     stayShort: "3 months",
     months: 3,
     classMinutes: 60,
+    perMonth: 12,
+    startLabel: "Basics brush-up",
     formatShort: "3 × 60 min a week",
     heroLine: "Brush up the basics. Then speak in every class.",
     forWhom:
       "Learners who know some English, or learnt it at school and lost it, and want to speak it with confidence.",
     notFor:
-      "People who cannot read simple English yet, anyone under 16, and anyone who wants a daily class.",
+      "People who cannot read simple English yet (start with Basic Spoken English), anyone under 16, and anyone who wants a daily class.",
   },
   "intermediate-english": {
     slug: "intermediate-english",
@@ -158,6 +190,7 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
 
 /** Ladder order, used for course cards and lists. */
 export const LINEUP_ORDER: CourseSlug[] = [
+  "spoken-english",
   "communication-fundamentals",
   "intermediate-english",
   "interactive-speaking",
@@ -169,29 +202,34 @@ export const COURSE_FEE: Record<
   FeeSlug,
   { name: string; inr: number; display: string; monthly: string; format: string; stay: string }
 > = Object.fromEntries(
-  (["communication-fundamentals", "intermediate-english", "interactive-speaking"] as FeeSlug[]).map(
-    (s) => {
-      const c = LINEUP[s];
-      return [
-        s,
-        {
-          name: c.name,
-          inr: c.inr,
-          display: c.display,
-          monthly: c.monthly,
-          format: c.format,
-          stay: c.stay,
-        },
-      ];
-    },
-  ),
+  (
+    [
+      "spoken-english",
+      "communication-fundamentals",
+      "intermediate-english",
+      "interactive-speaking",
+    ] as FeeSlug[]
+  ).map((s) => {
+    const c = LINEUP[s];
+    return [
+      s,
+      {
+        name: c.name,
+        inr: c.inr,
+        display: c.display,
+        monthly: c.monthly,
+        format: c.format,
+        stay: c.stay,
+      },
+    ];
+  }),
 ) as Record<
   FeeSlug,
   { name: string; inr: number; display: string; monthly: string; format: string; stay: string }
 >;
 
-/** Lowest monthly fee, for "From ₹1,499 a month". */
-export const FROM_FEE = { inr: 1499, display: "₹1,499", monthly: "₹1,499/month" } as const;
+/** Lowest monthly fee, for "From ₹1,199 a month". */
+export const FROM_FEE = { inr: 1199, display: "₹1,199", monthly: "₹1,199/month" } as const;
 
 /** The ₹199 Demo Class fee. Rule and booking: src/lib/demo-session.ts. */
 export const DEMO_FEE = { inr: 199, display: "₹199" } as const;
@@ -233,7 +271,8 @@ export function publishedFeeLock(): string {
   const l = LINEUP;
   return (
     "One published price list. Fees in Indian rupees, inclusive of taxes, for learners in India: " +
-    `${l["communication-fundamentals"].name} ${l["communication-fundamentals"].monthly} (3 live classes a week); ` +
+    `${l["spoken-english"].name} ${l["spoken-english"].monthly} (2 live classes a week, explained in Hindi or Bengali); ` +
+    `${l["communication-fundamentals"].name} ${l["communication-fundamentals"].monthly} (3 live classes a week, 12 a month); ` +
     `${l["interactive-speaking"].name} ${l["interactive-speaking"].monthly} (2 live classes a week); ` +
     `${l["intermediate-english"].name} ${l["intermediate-english"].monthly} (2 live classes a week); ` +
     `${l["gdpi-preparation"].name} ${l["gdpi-preparation"].display} for the 4-week course; ` +
@@ -242,7 +281,7 @@ export function publishedFeeLock(): string {
   );
 }
 
-/** "₹1,499/month" → big "₹1,499", suffix " /month", for fee headlines. */
+/** "₹1,399/month" → big "₹1,399", suffix " /month", for fee headlines. */
 export function feeHeadline(inr: string): { big: string; suffix?: string } {
   const match = inr.match(/(₹[\d,]+)\s*(.*)/);
   if (!match) return { big: inr };
@@ -263,8 +302,9 @@ export function fullCourseText(c: CourseFacts): string {
 
 /** Each course's chart colour, as in the programme deck (GDPI blue: navy fails as a chart hue). */
 export const COURSE_COLOR = {
+  "spoken-english": "red",
   "communication-fundamentals": "green",
   "intermediate-english": "violet",
   "interactive-speaking": "saffron",
   "gdpi-preparation": "blue",
-} as const satisfies Record<CourseSlug, "green" | "blue" | "saffron" | "violet">;
+} as const satisfies Record<CourseSlug, "green" | "blue" | "saffron" | "violet" | "red">;

@@ -156,7 +156,7 @@ function Page() {
             One lead educator. <span className="text-sunshine">A team of trained teachers.</span>
           </h1>
           <p className="mt-4 text-lg text-white">
-            {`Sunanda Dey is the lead educator and teaches Intermediate English Communication. Aryakanya H. teaches Communication Fundamentals, Janvi B. teaches Interactive Speaking, and Sunanda, Aryakanya and Sneha C. teach GDPI & Interview Preparation together. Every batch keeps the same teacher. About 6 in a batch, from ${FROM_FEE.monthly}, inclusive of taxes.`}
+            {`Sunanda Dey is the lead educator and teaches Intermediate English Communication. Sneha C. teaches Basic Spoken English, Aryakanya H. teaches Communication Fundamentals, Janvi B. teaches Interactive Speaking, and Sunanda, Aryakanya and Sneha C. teach GDPI & Interview Preparation together. Every batch keeps the same teacher. About 6 in a batch, from ${FROM_FEE.monthly}, inclusive of taxes.`}
           </p>
         </div>
       </section>

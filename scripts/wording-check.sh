@@ -29,7 +29,6 @@ checks=(
   "fluent in N / in N days|fluent in [0-9]+|in [0-9]+ days"
   "beginner(s)|\\bbeginners?\\b"
   "streak|streak"
-  "Basic Spoken English|basic spoken english"
 )
 
 total=0

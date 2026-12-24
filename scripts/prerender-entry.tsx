@@ -32,6 +32,7 @@ export {
   buildLlmsFullTxt,
   LLMS_PART_FILES,
   buildLlmsJson,
+  buildFactsJson,
   buildOpenApi,
   buildAiPlugin,
   buildGptInstructions,

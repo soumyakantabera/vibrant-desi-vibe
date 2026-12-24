@@ -20,6 +20,7 @@
 import { LINEUP } from "@/lib/fees";
 
 export const FIT_COURSE_SLUGS = [
+  "spoken-english",
   "communication-fundamentals",
   "intermediate-english",
   "interactive-speaking",
@@ -28,6 +29,8 @@ export type FitCourseSlug = (typeof FIT_COURSE_SLUGS)[number];
 
 /** Who each room is for, in one line the learner can test themselves against. */
 const FIT_LINE: Record<FitCourseSlug, string> = {
+  "spoken-english":
+    "You cannot make simple English sentences yet and want help in Hindi or Bengali.",
   "communication-fundamentals":
     "You understand simple English but stop after a sentence or two when you speak.",
   "intermediate-english": "You get by in simple sentences, with errors and fillers.",
@@ -57,18 +60,17 @@ export function fitRow(slug: FitCourseSlug): FitRow {
   };
 }
 
-/** What every room asks of the learner. Same for all four. */
+/** What every room asks of the learner. Same for all of them. */
 export const FIT_DEMANDS = [
   "Two or three live classes a week, at a fixed time.",
   "A little practice between classes, with a weekly teacher review.",
   "Speaking up in front of about 5 others, mistakes and all.",
-  "Paying monthly for the length of the course (3 or 4 months), extended if you need more time.",
+  "Paying monthly for the length of the course (3 to 6 months), extended if you need more time.",
 ];
 
 /** Who should not message us for a course. */
 export const FIT_NOT_FOR = [
   "Under 16s. Batches are for learners 16+.",
-  'Anyone who cannot read simple English yet. If the level check says "not yet", a teacher tells you where to start before you pay.',
   "Anyone after an IELTS score or a certificate.",
   "Anyone who wants 1:1 lessons or a classroom.",
   "Anyone hoping for fluency in a few weeks.",
@@ -113,7 +115,10 @@ export function fitSlugsForPath(path: string): FitCourseSlug[] {
   if (/workplace|working-professional/.test(p)) {
     return ["intermediate-english", "interactive-speaking"];
   }
-  if (/beginner|homemaker|hindi|bengali|bpo/.test(p)) {
+  if (/beginner|hindi|bengali/.test(p)) {
+    return ["spoken-english", "communication-fundamentals"];
+  }
+  if (/homemaker|bpo/.test(p)) {
     return ["communication-fundamentals", "intermediate-english"];
   }
   return [...FIT_COURSE_SLUGS];

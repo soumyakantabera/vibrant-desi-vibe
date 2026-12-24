@@ -31,6 +31,22 @@ import { body as fluencyLevel } from "./english-fluency-course-which-level";
 import { body as tutorVsGroup } from "./online-english-tutor-vs-group-class";
 import { body as selfPacedVsLive } from "./self-paced-english-course-vs-live-class";
 import { body as publicSpeaking } from "./public-speaking-course-or-spoken-english-course";
+import { body as leadPost1 } from "./i-understand-english-but-cannot-speak";
+import { body as leadPost2 } from "./how-to-stop-translating-in-your-head";
+import { body as leadPost3 } from "./basic-spoken-english-or-communication-fundamentals";
+import { body as leadPost4 } from "./job-change-interview-english";
+import { body as leadPost5 } from "./hr-round-questions-and-answers-in-english";
+import { body as leadPost6 } from "./how-to-speak-in-a-group-discussion";
+import { body as leadPost7 } from "./english-for-parent-teacher-meetings";
+import { body as leadPost8 } from "./english-for-shop-owners-and-small-business";
+import { body as leadPost9 } from "./recorded-video-interview-in-english";
+import { body as leadPost10 } from "./mba-personal-interview-questions-in-english";
+import { body as leadPost11 } from "./how-to-speak-to-senior-management-in-english";
+import { body as leadPost12 } from "./english-for-new-managers";
+import { body as leadPost13 } from "./english-mistakes-at-work";
+import { body as leadPost14 } from "./appraisal-discussion-in-english";
+import { body as leadPost15 } from "./daily-english-class-or-2-3-a-week";
+import { body as leadPost16 } from "./is-a-live-english-class-right-for-you";
 
 export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   "5-speaking-habits-that-killed-my-hesitation": speakingHabits,
@@ -53,4 +69,20 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   "online-english-tutor-vs-group-class": tutorVsGroup,
   "self-paced-english-course-vs-live-class": selfPacedVsLive,
   "public-speaking-course-or-spoken-english-course": publicSpeaking,
+  "i-understand-english-but-cannot-speak": leadPost1,
+  "how-to-stop-translating-in-your-head": leadPost2,
+  "basic-spoken-english-or-communication-fundamentals": leadPost3,
+  "job-change-interview-english": leadPost4,
+  "hr-round-questions-and-answers-in-english": leadPost5,
+  "how-to-speak-in-a-group-discussion": leadPost6,
+  "english-for-parent-teacher-meetings": leadPost7,
+  "english-for-shop-owners-and-small-business": leadPost8,
+  "recorded-video-interview-in-english": leadPost9,
+  "mba-personal-interview-questions-in-english": leadPost10,
+  "how-to-speak-to-senior-management-in-english": leadPost11,
+  "english-for-new-managers": leadPost12,
+  "english-mistakes-at-work": leadPost13,
+  "appraisal-discussion-in-english": leadPost14,
+  "daily-english-class-or-2-3-a-week": leadPost15,
+  "is-a-live-english-class-right-for-you": leadPost16,
 };

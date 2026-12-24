@@ -60,7 +60,7 @@ const FACTS: [IconName, string][] = [
   ["location_on", "Office: 75/2/4 Raja Ram Mohan Roy Road"],
   ["computer", "Classes live online"],
   ["calendar", "2 or 3 a week"],
-  ["rupee", "From ₹1,499 a month, all-inclusive"],
+  ["rupee", "From ₹1,199 a month, all-inclusive"],
   ["user", "Learners 16+"],
   ["star", `${RATING.value} from ${RATING.count} ${RATING.source} reviews`],
 ];
@@ -79,6 +79,7 @@ const WHO: [IconName, string, string][] = [
 
 /** Block 6: one Kolkata line per course. */
 const KOLKATA_LINE: Record<CourseSlug, string> = {
+  "spoken-english": "Learn English from Bengali or Hindi, from the first sentence.",
   "communication-fundamentals":
     "The teacher can explain in Bengali when you're stuck; the class is in English.",
   "interactive-speaking": "Client calls and team meetings, in real time.",
@@ -223,7 +224,7 @@ function Page() {
       <section className="section">
         <div className="container-x max-w-5xl">
           <p className="eyebrow">Courses</p>
-          <h2 className="section-title mt-2">Four courses, the same fee as anywhere in India</h2>
+          <h2 className="section-title mt-2">Five courses, the same fee as anywhere in India</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {LINEUP_ORDER.map((slug, i) => {
               const c = LINEUP[slug];

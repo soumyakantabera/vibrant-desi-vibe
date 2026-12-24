@@ -73,6 +73,7 @@ import { Route as EnglishForBankPoInterviewRouteImport } from './routes/english-
 import { Route as EnglishClassFeesIndiaRouteImport } from './routes/english-class-fees-india'
 import { Route as EnglishCareerRouteImport } from './routes/english-career'
 import { Route as EducatorRouteImport } from './routes/educator'
+import { Route as CourseSpokenEnglishRouteImport } from './routes/course-spoken-english'
 import { Route as CourseIntermediateEnglishRouteImport } from './routes/course-intermediate-english'
 import { Route as CourseInteractiveSpeakingRouteImport } from './routes/course-interactive-speaking'
 import { Route as CourseGdpiPreparationRouteImport } from './routes/course-gdpi-preparation'
@@ -461,6 +462,11 @@ const EducatorRoute = EducatorRouteImport.update({
   path: '/educator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CourseSpokenEnglishRoute = CourseSpokenEnglishRouteImport.update({
+  id: '/course-spoken-english',
+  path: '/course-spoken-english',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CourseIntermediateEnglishRoute =
   CourseIntermediateEnglishRouteImport.update({
     id: '/course-intermediate-english',
@@ -588,6 +594,7 @@ export interface FileRoutesByFullPath {
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
+  '/course-spoken-english': typeof CourseSpokenEnglishRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -674,6 +681,7 @@ export interface FileRoutesByTo {
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
+  '/course-spoken-english': typeof CourseSpokenEnglishRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -761,6 +769,7 @@ export interface FileRoutesById {
   '/course-gdpi-preparation': typeof CourseGdpiPreparationRoute
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
+  '/course-spoken-english': typeof CourseSpokenEnglishRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -849,6 +858,7 @@ export interface FileRouteTypes {
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
+    | '/course-spoken-english'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -935,6 +945,7 @@ export interface FileRouteTypes {
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
+    | '/course-spoken-english'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -1021,6 +1032,7 @@ export interface FileRouteTypes {
     | '/course-gdpi-preparation'
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
+    | '/course-spoken-english'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -1108,6 +1120,7 @@ export interface RootRouteChildren {
   CourseGdpiPreparationRoute: typeof CourseGdpiPreparationRoute
   CourseInteractiveSpeakingRoute: typeof CourseInteractiveSpeakingRoute
   CourseIntermediateEnglishRoute: typeof CourseIntermediateEnglishRoute
+  CourseSpokenEnglishRoute: typeof CourseSpokenEnglishRoute
   EducatorRoute: typeof EducatorRoute
   EnglishCareerRoute: typeof EnglishCareerRoute
   EnglishClassFeesIndiaRoute: typeof EnglishClassFeesIndiaRoute
@@ -1626,6 +1639,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/course-spoken-english': {
+      id: '/course-spoken-english'
+      path: '/course-spoken-english'
+      fullPath: '/course-spoken-english'
+      preLoaderRoute: typeof CourseSpokenEnglishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/course-intermediate-english': {
       id: '/course-intermediate-english'
       path: '/course-intermediate-english'
@@ -1789,6 +1809,7 @@ const rootRouteChildren: RootRouteChildren = {
   CourseGdpiPreparationRoute: CourseGdpiPreparationRoute,
   CourseInteractiveSpeakingRoute: CourseInteractiveSpeakingRoute,
   CourseIntermediateEnglishRoute: CourseIntermediateEnglishRoute,
+  CourseSpokenEnglishRoute: CourseSpokenEnglishRoute,
   EducatorRoute: EducatorRoute,
   EnglishCareerRoute: EnglishCareerRoute,
   EnglishClassFeesIndiaRoute: EnglishClassFeesIndiaRoute,

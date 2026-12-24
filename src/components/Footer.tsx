@@ -20,6 +20,7 @@ import { FOOTER_GUIDES } from "@/lib/guides";
 const TRACKS = [{ to: "/english-career", label: "English & Career Hub" }];
 
 const ENGLISH = [
+  { to: "/course-spoken-english", label: "Basic Spoken English" },
   { to: "/course-communication-fundamentals", label: "Communication Fundamentals" },
   { to: "/course-intermediate-english", label: "Intermediate English Communication" },
   { to: "/course-interactive-speaking", label: "Interactive Speaking" },
@@ -71,7 +72,7 @@ export function Footer({ image }: { image?: string }) {
               </div>
             </div>
             <p className="text-white/90 text-sm leading-relaxed mb-5">
-              500+ learners. 7 years. About 6 in a batch, the same teacher. From ₹1,499/month,
+              500+ learners. 7 years. About 6 in a batch, the same teacher. From ₹1,199/month,
               inclusive of taxes. Office in Kolkata; classes live online across India.
             </p>
             <SmartImage

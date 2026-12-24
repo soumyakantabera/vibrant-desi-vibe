@@ -37,7 +37,7 @@ const FOR: { icon: IconName; text: string }[] = [
   { icon: "school", text: "Placement students and job seekers" },
   { icon: "computer", text: "Working professionals" },
   { icon: "rocket", text: "Self-employed people" },
-  { icon: "messages", text: "Adults in India who already understand English" },
+  { icon: "messages", text: "Adults in India starting from Hindi or Bengali" },
 ];
 
 function Page() {

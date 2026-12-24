@@ -79,17 +79,17 @@ fi
 if ! grep -q 'g.page' dist/index.html; then
   echo "::error::index.html is missing Google Business sameAs"; exit 1
 fi
-if ! grep -q '₹1,499' dist/course-communication-fundamentals.html; then
-  echo "::error::Communication Fundamentals page missing ₹1,499"; exit 1
+if ! grep -q '₹1,399' dist/course-communication-fundamentals.html; then
+  echo "::error::Communication Fundamentals page missing ₹1,399"; exit 1
 fi
 # One list, India only, in rupees. No foreign price in titles, machine files
 # or the script bundle. Another company's "$10/hour" stays.
 if grep -E '<title>[^<]*(\$49|\$79|\$99|USD)' dist/*.html; then
   echo "::error::A page title left the India rupee price"; exit 1
 fi
-for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-communication-fundamentals.html; do
-  if ! grep -q '₹1,499' "$f"; then
-    echo "::error::$f is missing the ₹1,499 starting fee"; exit 1
+for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/chatgpt-actions.md dist/ai-plugin.json dist/robots.txt dist/index.html dist/course-spoken-english.html; do
+  if ! grep -q '₹1,199' "$f"; then
+    echo "::error::$f is missing the ₹1,199 starting fee"; exit 1
   fi
   if sed 's/~\?\$10\/hour//g' "$f" | grep -qE '\$49|\$79|\$89|\$99|USD'; then
     echo "::error::$f has a foreign price; courses are India only"; exit 1
@@ -158,12 +158,18 @@ grep -q 'how-to-improve-communication-skills-in-english' dist/llms.json || { ech
 
 # Noindexed pages (December 2026, src/lib/noindex.ts): live and crawlable, but
 # marked noindex and absent from the sitemap and the llms files.
-for p in blog/daily-use-english-sentences-with-hindi blog/daily-english-speaking-practice-routine blog/band-7-writing-4-paragraph-template ielts-coaching-fees-india spoken-english-for-beginners-india spoken-english-classes-bengaluru spoken-english-classes-hyderabad spoken-english-classes-chennai spoken-english-classes-maharashtra spoken-english-classes-uttar-pradesh spoken-english-classes-bihar spoken-english-classes-madhya-pradesh spoken-english-classes-rajasthan spoken-english-classes-karnataka spoken-english-classes-telangana spoken-english-classes-jharkhand spoken-english-classes-gujarat spoken-english-classes-tamil-nadu spoken-english-classes-assam spoken-english-classes-ahmedabad spoken-english-classes-patna spoken-english-classes-jaipur spoken-english-classes-lucknow spoken-english-in-hindi spoken-english-in-bengali english-hindi-bengali-medium spoken-english-for-homemakers-india; do
+for p in blog/daily-use-english-sentences-with-hindi blog/daily-english-speaking-practice-routine blog/band-7-writing-4-paragraph-template ielts-coaching-fees-india spoken-english-classes-bengaluru spoken-english-classes-hyderabad spoken-english-classes-chennai spoken-english-classes-maharashtra spoken-english-classes-uttar-pradesh spoken-english-classes-bihar spoken-english-classes-madhya-pradesh spoken-english-classes-rajasthan spoken-english-classes-karnataka spoken-english-classes-telangana spoken-english-classes-jharkhand spoken-english-classes-gujarat spoken-english-classes-tamil-nadu spoken-english-classes-assam spoken-english-classes-ahmedabad spoken-english-classes-patna spoken-english-classes-jaipur spoken-english-classes-lucknow english-hindi-bengali-medium spoken-english-for-homemakers-india; do
   test -s "dist/$p.html" || { echo "::error::missing dist/$p.html"; exit 1; }
   grep -q 'name="robots" content="noindex, follow"' "dist/$p.html" || { echo "::error::$p is not noindexed"; exit 1; }
   for f in sitemap.xml llms.txt llms.json; do
     if grep -q "/$p[<)\"]" "dist/$f"; then echo "::error::$p still in $f"; exit 1; fi
   done
+done
+# Reopened 24 December 2026 with Basic Spoken English: in search and in llms.
+for p in spoken-english-for-beginners-india spoken-english-in-hindi spoken-english-in-bengali; do
+  grep -q 'content="index, follow' "dist/$p.html" || { echo "::error::$p is not indexable"; exit 1; }
+  grep -q "/$p<" dist/sitemap.xml || { echo "::error::$p not in sitemap"; exit 1; }
+  grep -q "/$p" dist/llms.txt || { echo "::error::$p not in llms.txt"; exit 1; }
 done
 # /spoken-english-classes-delhi moved to Delhi NCR in December 2026.
 grep -q 'url=/spoken-english-classes-delhi-ncr' dist/spoken-english-classes-delhi.html || { echo "::error::Delhi redirect missing"; exit 1; }

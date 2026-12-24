@@ -194,3 +194,10 @@ Fill in `src/lib/proof-media.ts` or send the files:
 - Shrinking pages loses rankings: compare word counts before and after for every kept page.
 - `routeTree.gen.ts` is generated. New routes are added as files and the generator rebuilds it.
 - FAQ markup must match visible text word for word, or the SEO audit fails.
+
+## Update, 23 December 2026: Basic Spoken English is back
+
+- Basic Spoken English returns at ₹1,199/month: 2 live classes a week, 90 minutes each, explained in Hindi or Bengali. One page, `/course-spoken-english`, with a section per language (`#hindi`, `#bengali`). The old Hindi and Bengali addresses redirect there.
+- Communication Fundamentals is ₹1,399/month: 3 live classes a week, 60 minutes each, 12 a month.
+- This replaces "not for complete beginners" and the level test's "not yet" result: a score of 0–2 now points to Basic. The wording check no longer bans the course name.
+- The example month and its forecast live in `src/lib/month-plan.ts`; the speaking-time estimate is the one already published (8–10 minutes an hour).

@@ -37,6 +37,7 @@ const {
   buildLlmsFullTxt,
   LLMS_PART_FILES,
   buildLlmsJson,
+  buildFactsJson,
   buildOpenApi,
   buildAiPlugin,
   buildGptInstructions,
@@ -503,6 +504,7 @@ for (const [part, file] of Object.entries(LLMS_PART_FILES)) {
   writeFile(file, buildLlmsFullTxt(docs, today, part));
 }
 writeFile("llms.json", llmsJson);
+writeFile("facts.json", buildFactsJson(today));
 {
   const abs = (p) => `${SITE_URL}${p === "/" ? "" : p}`;
   const total = pageAnchors.reduce((n, p) => n + p.anchors.length, 0);
@@ -585,16 +587,17 @@ const rupeeLists = [
   "llms.txt",
   "llms-full.txt",
   "llms.json",
+  "facts.json",
   "openapi.json",
   "chatgpt-actions.md",
   "ai-plugin.json",
   "robots.txt",
   "index.html",
-  "course-communication-fundamentals.html",
+  "course-spoken-english.html",
 ];
 for (const rel of rupeeLists) {
   const text = fs.readFileSync(path.join(DIST, rel), "utf8").replace(COMPETITOR_HOURLY, "");
-  if (!text.includes("₹1,499")) leaks.push(`${rel} missing the ₹1,499 starting fee`);
+  if (!text.includes("₹1,199")) leaks.push(`${rel} missing the ₹1,199 starting fee`);
   if (/\$49|\$79|\$89|\$99|\bUSD\b/.test(text)) leaks.push(`${rel} has a foreign price`);
 }
 if (leaks.length) {

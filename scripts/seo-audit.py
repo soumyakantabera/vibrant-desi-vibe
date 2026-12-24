@@ -76,8 +76,9 @@ locs = [l.replace(SITE, "") or "/" for l in re.findall(r"<loc>([^<]+)</loc>", si
 titles: dict[str, list[str]] = defaultdict(list)
 descs: dict[str, list[str]] = defaultdict(list)
 FEES = {
-    "Basic Spoken English": "₹999",
-    "Intermediate Spoken English": "₹1,999",
+    "Basic Spoken English": "₹1,199",
+    "Communication Fundamentals": "₹1,399",
+    "Intermediate English Communication": "₹1,999",
     "Interactive Speaking": "₹1,599",
     "Business English": "₹2,499",
 }
@@ -247,12 +248,20 @@ for path, ops in api.get("paths", {}).items():
     for verb, op in ops.items():
         if not isinstance(op, dict):
             continue
+        body = read(f"{D}{path}")
+        if not body:
+            err(f"openapi {verb} {path}: file is missing")
+        elif len(body) > 100_000:
+            err(f"openapi {verb} {path}: response {len(body)} chars (ChatGPT limit 100,000)")
         if not op.get("operationId"):
             err(f"openapi {verb} {path}: no operationId")
         if len(op.get("description", "")) > 300:
             err(f"openapi {verb} {path}: description {len(op['description'])} chars (GPT limit 300)")
         if len(op.get("summary", "")) > 300:
             err(f"openapi {verb} {path}: summary too long")
+facts = json.loads(read(f"{D}/facts.json"))
+if len(facts.get("courses", [])) != 5:
+    err(f"facts.json lists {len(facts.get('courses', []))} courses, not 5")
 if not api.get("servers"):
     err("openapi.json: no servers")
 plugin = json.loads(read(f"{D}/ai-plugin.json"))
@@ -273,6 +282,7 @@ for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ChatGPT-User", "
 
 # SEM readiness: head terms → landing page
 SEM = {
+    "basic spoken english": "/course-spoken-english",
     "communication fundamentals": "/course-communication-fundamentals",
     "intermediate english communication": "/course-intermediate-english",
     "interactive speaking": "/course-interactive-speaking",

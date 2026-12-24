@@ -19,6 +19,7 @@ import {
 import { CONSULTATION } from "@/lib/consultation";
 import { tone } from "@/lib/tones";
 import { BarsFigure, StatTiles, TimelineFigure } from "@/components/viz/DataBlocks";
+import { ClockFigure, PathFigure, WordOrderFigure } from "@/components/viz/SpeechBlocks";
 
 /**
  * Renders an article body (see src/content/blog/blocks.ts).
@@ -349,6 +350,15 @@ function BlockView({ block, section }: { block: Block; section: number }) {
 
     case "timeline":
       return <TimelineFigure block={block} t={t} />;
+
+    case "wordorder":
+      return <WordOrderFigure block={block} />;
+
+    case "clock":
+      return <ClockFigure block={block} />;
+
+    case "path":
+      return <PathFigure block={block} />;
 
     case "cta":
       // Rendered once at the end of the page by <ArticleEndBox> (December
