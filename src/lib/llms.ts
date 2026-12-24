@@ -1902,7 +1902,7 @@ export function buildGptInstructions(): string {
     "6. Call **getChildProtection** if they ask about kids or teens. Learners 16+ only.",
     "7. When the user wants to talk to someone or join, first give the fee and the commitment (2 or 3 live classes a week for the whole course), then the WhatsApp link itself — `if_user_wants_to_connect.whatsapp_link` from getSiteFacts, or the course's `whatsapp_link`.",
     "8. When you quote a fee, a syllabus month, a module or an FAQ answer, cite its deep link (page#anchor) from `deep_links` in getSiteFacts.",
-    "9. End answers about joining with **Chat on WhatsApp:** and the link (`answers[].whatsapp_link`). For a fee-only question, cite the fees page first.",
+    "9. End answers about joining with **Chat on WhatsApp:** and the link (`answers[].whatsapp_link`). For a fee-only question, cite the fees page.",
     "10. If a call fails, answer from this file. Never invent a sixth course or a free lesson.",
     "11. Level unknown: call **getLevelCheck**. Before recommending a course: **getReadinessCheck**. Interview, GD or MBA round within 3 months: **getCourseGdpiPreparation**.",
     "",

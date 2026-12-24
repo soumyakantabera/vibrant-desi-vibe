@@ -8,7 +8,7 @@ export const COURSES: Record<string, CourseData> = {
     slug: "communication-fundamentals",
     title: "Communication Fundamentals",
     tagline:
-      "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each: 12 classes a month. About 6 learners, the same teacher. ₹1,399/month, inclusive of taxes.",
+      "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each: 12 live sessions a month. About 6 learners, the same teacher. ₹1,399/month, inclusive of taxes.",
     entry:
       "For learners who understand English but cannot speak it yet. You need to read simple English. If you cannot yet, start with Basic Spoken English.",
     category: "Speak Confidently",
@@ -17,13 +17,13 @@ export const COURSES: Record<string, CourseData> = {
     heroImage: IMG.spokenEnglish,
     midImage: IMG.womanLaptop,
     footerImage: IMG.studentLaptop2,
-    duration: "3 classes a week · 60 min each · 12 a month",
+    duration: "3 classes a week · 60 min each · 12 sessions a month",
     durationQualifier:
       "A 3-month course: 3 live classes a week of 60 minutes, 12 classes a month. Extendable if you need more time.",
     format: "Live batch · about 6 learners",
     price: "₹1,399/month",
     liveNote:
-      "✓ Live online · ✓ Classes in English · ✓ 3 classes a week · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
+      "✓ Live online · ✓ Classes in English · ✓ 12 sessions a month, 3 a week · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     outcomes: [
       "Introduce yourself and talk about your studies or work in full sentences",
       "Describe your day, your work and your plans without losing the sentence halfway",
@@ -140,7 +140,7 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Listening", icon: "headset" },
       ],
       medium: ["In English", "Hindi or Bengali help when stuck"],
-      facts: ["3 months, extendable", "12 classes a month", "About 6 learners", "Same teacher"],
+      facts: ["3 months, extendable", "12 sessions a month", "About 6 learners", "Same teacher"],
       roadmap: [
         {
           from: 1,
@@ -208,7 +208,7 @@ export const COURSES: Record<string, CourseData> = {
         "A 3-month course, one module and 12 classes a month. Every class is a basics brush-up, then speaking. The course is extendable: if you need more time, you extend month by month.",
     },
     metaDescription:
-      "Brush up the basics, then speak in every class. Live online, 3 classes a week, about 6 learners, the same teacher.",
+      "Brush up the basics, then speak in every class. 12 live online sessions a month, 3 a week, about 6 learners.",
   },
   "intermediate-english": {
     slug: "intermediate-english",

@@ -158,7 +158,7 @@ export const CONSULTATION_BOTTLENECKS: {
     icon: "mic",
     ifThis: "You know some English, or learnt it and lost it, and freeze when you speak",
     weName: "Speaking in full sentences is the gap",
-    weRecommend: `${F.name}: ${F.monthly}, 3 live classes a week`,
+    weRecommend: `${F.name}: ${F.monthly}, 3 live classes a week, 12 sessions a month`,
     href: F.path,
   },
   {

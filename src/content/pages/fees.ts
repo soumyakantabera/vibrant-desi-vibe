@@ -208,7 +208,7 @@ export const body: ArticleBody = [
       ],
       [
         "Communication Fundamentals",
-        "3 × 60 min a week; 3 months, extendable",
+        "3 × 60 min a week, 12 sessions a month; 3 months, extendable",
         "Live batch, about 6 learners",
         "₹1,399/month",
       ],

@@ -96,7 +96,7 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     inr: 1399,
     display: "₹1,399",
     monthly: "₹1,399/month",
-    format: "3 live classes a week, 60 minutes each: 12 classes a month",
+    format: "3 live classes a week, 60 minutes each: 12 sessions a month",
     perWeek: 3,
     stay: "3 months, extendable if you need more time",
     timeline:
@@ -109,7 +109,7 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     classMinutes: 60,
     perMonth: 12,
     startLabel: "Basics brush-up",
-    formatShort: "3 × 60 min a week",
+    formatShort: "3 × 60 min a week, 12 sessions a month",
     heroLine: "Brush up the basics. Then speak in every class.",
     forWhom:
       "Learners who know some English, or learnt it at school and lost it, and want to speak it with confidence.",

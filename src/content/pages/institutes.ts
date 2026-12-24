@@ -86,7 +86,11 @@ export const body: ArticleBody = [
     head: ["Course", "Duration", "Fee"],
     rows: [
       ["Basic Spoken English", "2 × 90 min a week; 6 months", "₹1,199/month"],
-      ["Communication Fundamentals", "3 × 60 min a week; 3 months, extendable", "₹1,399/month"],
+      [
+        "Communication Fundamentals",
+        "3 × 60 min a week, 12 sessions a month; 3 months, extendable",
+        "₹1,399/month",
+      ],
       [
         "Intermediate English Communication",
         "2 × 90 min a week; 4 months, extendable",

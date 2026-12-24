@@ -89,7 +89,7 @@ export const body: ArticleBody = [
       [
         "Recall: you understand, but cannot say it",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "3 × 60 min a week · ₹1,399/month",
+        "3 × 60 min a week, 12 sessions a month · ₹1,399/month",
       ],
       [
         "Accuracy: tenses, flow and fillers",

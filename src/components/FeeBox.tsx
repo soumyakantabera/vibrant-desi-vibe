@@ -16,7 +16,7 @@ export function FeeBox({ slug }: { slug: FeeSlug }) {
   // A course with a set number of classes a month states it; the others get
   // weekly minutes × 52 weeks ÷ 12 months, in hours.
   const live = c.perMonth
-    ? `${c.perMonth} live classes a month, ${(c.perMonth * minutes) / 60} hours with the same teacher`
+    ? `${c.perMonth} live sessions a month, ${(c.perMonth * minutes) / 60} hours with the same teacher`
     : `About ${Math.round((perWeek * minutes * 52) / 12 / 60)} live hours a month with the same teacher`;
   const items = [
     live,
