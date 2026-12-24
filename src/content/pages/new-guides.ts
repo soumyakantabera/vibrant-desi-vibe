@@ -31,28 +31,28 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "After your CAT result: GD and interview preparation in English",
     h1Accent: "Use the weeks before the calls",
     standfirst:
-      "The score decides who is called. What you say in the group discussion and the interview decides what happens next. Four weeks of live practice, about 6 learners: GDPI & Interview Preparation, ₹4,999.",
+      "The score decides who is called. What you say in the group discussion and the interview decides what happens next. Four weeks of live practice, 6–8 learners in a batch: GDPI & Interview Preparation, ₹4,999.",
     shortAnswer:
-      "Once your result is out, spend the gap before the calls on speaking, not only on reading about interviews. If you already speak English and a GD or interview is within a month or two, GDPI & Interview Preparation is 13 live classes in 4 weeks, about 6 learners, ₹4,999 inclusive of taxes. It trains the round, not CAT content. Check the official result date with the exam body.",
+      "Once your result is out, spend the gap before the calls on speaking, not only on reading about interviews. If you already speak English and a GD or interview is within a month or two, GDPI & Interview Preparation is 13 live classes in 4 weeks, 4 of them one-to-one and 9 in a batch of 6–8, ₹4,999 inclusive of taxes. It trains the round, not CAT content. Check the official result date with the exam body.",
     image: IMG.interview,
     alt: "A mock interview panel in a live online class",
     waMessage:
       "Hi, my CAT result is out and I'd like a course consultation for GDPI & Interview Preparation. My interview or GD date: ___.",
-    ctaTitle: "Interview within a month?",
+    ctaTitle: "Interview in the next three months?",
     ctaBody:
       "Take the short level check first. If you already speak well, a teacher confirms GDPI & Interview Preparation in the consultation. If not, you hear that before you pay.",
     faqTitle: "After your CAT result: questions",
     body: [
       {
         t: "p",
-        text: "A result gives you a number. The next stage asks for something else: a clear two-minute introduction, an answer to \u201cwhy this programme?\u201d, and a few sentences in a group discussion that someone remembers. All three are spoken English under pressure, and all three improve with practice that someone corrects. This page covers what to do in the weeks between your result and your calls. We do not teach CAT content; [GDPI & Interview Preparation](/course-gdpi-preparation) trains the rounds.",
+        text: "A result gives you a number. The next stage asks for something else: a clear 60-second introduction, an answer to \u201cwhy this programme?\u201d, and a few sentences in a group discussion that someone remembers. All three are spoken English under pressure, and all three improve with practice that someone corrects. This page covers what to do in the weeks between your result and your calls. We do not teach CAT content; [GDPI & Interview Preparation](/course-gdpi-preparation) trains the rounds.",
       },
       { t: "h2", text: "A rough calendar" },
       {
         t: "ol",
         items: [
           "**Result week.** Write your introduction and read it aloud. Record yourself once. It will sound different from how it reads.",
-          "**Weeks 1 to 2.** Prepare answers to the questions every panel asks: tell me about yourself, why this programme, strengths and weaknesses, a failure, where you see yourself. Short answers, one real example each.",
+          "**Weeks 1 to 2.** Prepare [answers to the questions every panel asks](/blog/mba-personal-interview-questions-in-english): tell me about yourself, why this programme, strengths and weaknesses, a failure, where you see yourself. Short answers, one real example each.",
           "**Weeks 2 to 3.** Practise group discussion with other people, out loud. Entering the discussion, adding a point, and disagreeing politely matter more than the number of words you speak.",
           "**Call week.** Mock interviews with someone who stops you and says what went wrong. Do not memorise answers word for word; keep the first sentence and your example.",
         ],
@@ -73,7 +73,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         head: ["What", "GDPI & Interview Preparation"],
         rows: [
           ["Classes", "13 live classes in 4 weeks"],
-          ["Batch", "About 6 learners"],
+          ["Batch", "6–8 learners in the 9 group classes; the other 4 are one-to-one"],
           ["Fee", "₹4,999, inclusive of taxes"],
           ["For", "Adults who already speak English and have a GD or interview within a few weeks"],
           ["Not for", "CAT content, or anyone who cannot yet speak in full sentences"],

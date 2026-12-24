@@ -720,6 +720,321 @@ const LEAD_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "mba-personal-interview-questions-in-english",
+    title: "MBA Personal Interview Questions in English: Answers You Can Say Aloud",
+    seoTitle: "MBA Personal Interview Questions and Answers in English",
+    description:
+      "Why MBA, why this institute, a gap year, low marks: short answers in plain English, what to say when you do not know, and a four-week practice plan.",
+    excerpt:
+      "The panel has read your form. How to say your story in English, with openings for the questions people fear.",
+    tag: "Interview English",
+    img: "interview",
+    imgAlt: "Candidate answering a panel in an MBA personal interview",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 644,
+    relatedCourses: ["/course-gdpi-preparation", "/course-interactive-speaking"],
+    keywords: [
+      "mba personal interview questions and answers",
+      "why mba answer in english",
+      "gap year answer in mba interview",
+      "iim interview english preparation",
+    ],
+    shortAnswer:
+      "Answer the question in your first sentence, then give one true example. Keep “tell me about yourself” to 60 seconds. For “why MBA”, name something you cannot do today and want to learn. For a gap or low marks, say what happened, what you did and what has changed, in three sentences. If you do not know, say so and stop.",
+    faqs: [
+      {
+        q: "How long should my answers be in an MBA interview?",
+        a: "About 30 to 60 seconds for most questions. Give the answer first and one example. The panel will ask for more if they want it.",
+      },
+      {
+        q: "Can I speak in Hindi in an MBA interview?",
+        a: "Expect English unless your institute says otherwise, and check your call letter. If you lose a word, use a simpler English one. Short, clear sentences are fine.",
+      },
+      {
+        q: "How should I explain a gap year?",
+        a: "Say why you took it, what you did in that time, and what you would do differently. Keep it to three true sentences and let the panel ask for details.",
+      },
+      {
+        q: "Does Learn With Smile prepare students for IIM interviews?",
+        a: "GDPI & Interview Preparation trains how you speak in the group discussion and the personal interview: 13 live classes in 4 weeks, ₹4,999. We do not teach exam content, current-affairs coaching for a particular institute, or promise a seat.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-speak-to-senior-management-in-english",
+    title: "How to Speak to Senior Management in English: Status, Risk, Ask",
+    seoTitle: "How to Speak to Senior Management in English",
+    description:
+      "A director asks for an update and you start from the beginning. A 45-second order that works, lines for interruptions, and how to disagree politely.",
+    excerpt:
+      "Same project, different listener. What to say first, how to drop the technical words, and what to do when they cut in.",
+    tag: "Workplace English",
+    img: "business",
+    imgAlt: "Employee giving a short update to senior managers in a meeting",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 548,
+    relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
+    keywords: [
+      "how to talk to senior management in english",
+      "how to give update to leadership",
+      "explain technical work to non technical people",
+      "how to speak confidently with senior managers",
+    ],
+    shortAnswer:
+      "Give the answer first. Say the status in one sentence, then the reason, the risk and what you need, in about 45 seconds. Replace technical words with what changed for the customer or the company. If a senior person interrupts, answer their question and ask whether to continue. Keep the details ready for questions.",
+    faqs: [
+      {
+        q: "How do I stop freezing when a senior person asks me something?",
+        a: "Have one sentence ready before every meeting: where your work stands today. When the question comes, say that sentence first. It gives you time to think about the rest.",
+      },
+      {
+        q: "What should I say when I do not know the answer?",
+        a: "“I don’t have that number here. I’ll send it by 4 today.” Give a time and keep it.",
+      },
+      {
+        q: "How do I disagree with my director politely?",
+        a: "Agree with the aim, give one fact, and offer a choice: “I also want this out in March. Testing takes three weeks. Can we release the first part in March?”",
+      },
+      {
+        q: "Which course helps with speaking to senior people?",
+        a: "Interactive Speaking: status updates, client calls, interruptions and presentations, 2 live classes a week of 90 minutes, ₹1,599/month for a 3-month course. If grammar still slips in long answers, start with Intermediate English Communication, ₹1,999/month.",
+      },
+    ],
+  },
+  {
+    slug: "english-for-new-managers",
+    title: "English for New Managers: Giving Work, Giving Feedback, Saying No",
+    seoTitle: "English for New Managers: Feedback, Delegation, Saying No",
+    description:
+      "You now start the difficult conversations, in English. Clear lines for giving work, a two-minute feedback talk, one-to-ones and saying no to your team.",
+    excerpt:
+      "The conversations nobody trains you for when you get promoted, with lines you can say on Monday.",
+    tag: "Workplace English",
+    img: "team",
+    imgAlt: "New team lead talking to a team member across a desk",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 503,
+    relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
+    keywords: [
+      "english for managers",
+      "how to give feedback in english",
+      "how to delegate work in english",
+      "communication skills for new managers",
+    ],
+    shortAnswer:
+      "Say the task, the date and what finished work looks like. For feedback, state the fact, say what it caused, ask what happened and agree one next step, in about two minutes and in private. When you say no, give the reason and another option. Ask open questions in one-to-ones and wait for the answer.",
+    faqs: [
+      {
+        q: "How do I give negative feedback in English without sounding rude?",
+        a: "Talk about the work: “Yesterday’s report had last month’s figures.” Say what it caused, ask what happened, and agree a next step. Avoid “always”, “never” and “careless”.",
+      },
+      {
+        q: "How do I tell a senior team member what to do?",
+        a: "Ask for their view first, then be clear about the decision: “How would you do this?” and later “Let’s go with your plan, and I need it by Wednesday.”",
+      },
+      {
+        q: "Should I speak to my team in English or Hindi?",
+        a: "Use the language everyone in the room shares. Use English when someone does not follow Hindi, and for what you write down.",
+      },
+      {
+        q: "Is there a course for new managers?",
+        a: "We have no separate management course. Interactive Speaking (₹1,599/month, 2 live classes a week, 3 months) practises meetings, disagreement and role-plays where the other person pushes back. It trains your speaking and does not teach management.",
+      },
+    ],
+  },
+  {
+    slug: "english-mistakes-at-work",
+    title: "English Mistakes at Work: What Experienced Professionals Still Get Wrong",
+    seoTitle: "English Mistakes at Work and How to Correct Them",
+    description:
+      "You work in English and people understand you, but the same mistakes repeat. Correct “revert back”, “discuss about”, tense slips, and find your own three.",
+    excerpt:
+      "Nobody at work will tell you. The ones worth fixing first, why they matter, and a two-week way to stop them.",
+    tag: "Workplace English",
+    img: "womanOffice",
+    imgAlt: "Professional reviewing an email at an office desk",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 516,
+    relatedCourses: ["/course-intermediate-english", "/course-interactive-speaking"],
+    keywords: [
+      "common english mistakes at work",
+      "common mistakes in professional english",
+      "do the needful correct english",
+      "how to improve english grammar for office",
+    ],
+    shortAnswer:
+      "Fix the mistakes you repeat, not all of them. Common ones are “discuss about” (discuss), “revert back” (get back to you), “I am working here since 2021” (I have worked here since) and “I have sent it yesterday” (I sent it yesterday). Record two minutes about your work, mark what repeats, and practise three correct sentences for two weeks.",
+    faqs: [
+      {
+        q: "Is “do the needful” wrong?",
+        a: "It is common in Indian offices and not a grammar mistake. It is unclear, because it does not say what to do, and people outside India may not know it. Name the action and the date.",
+      },
+      {
+        q: "What should I say instead of “revert back”?",
+        a: "“I will get back to you by Friday” or “I will reply by Friday.” In software, “revert the change” is correct.",
+      },
+      {
+        q: "How do I correct mistakes I have made for years?",
+        a: "Choose three, write the correct sentence for each about your real work, and say them aloud before a call whenever you remember. After two weeks, record yourself again and compare.",
+      },
+      {
+        q: "Which course fixes grammar for working professionals?",
+        a: "Intermediate English Communication: grammar and an hour of using it in every class, workplace email and tone, 2 live classes a week of 90 minutes, ₹1,999/month for a 4-month course. A teacher hears you before you pay.",
+      },
+    ],
+  },
+  {
+    slug: "appraisal-discussion-in-english",
+    title: "Appraisal Discussion in English: Talk About Your Work and Ask for a Raise",
+    seoTitle: "Appraisal Discussion in English: What to Say",
+    description:
+      "How to describe your results without boasting, ask for a raise in three sentences, reply when the answer is no, and question a rating calmly.",
+    excerpt:
+      "One meeting decides your year. Prepare three facts, one request and your second reply.",
+    tag: "Workplace English",
+    img: "womanLaptop",
+    imgAlt: "Employee preparing notes for an appraisal discussion",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 503,
+    relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
+    keywords: [
+      "appraisal discussion in english",
+      "how to ask for salary hike in english",
+      "what to say in performance review",
+      "self appraisal speaking examples",
+    ],
+    shortAnswer:
+      "Speak to your manager a few weeks before the review. Bring three results you can prove, each in two sentences: what you did and what changed. Ask for the raise once, with a figure, and then wait. If the answer is no, ask what decided it and what they need to see by a date, and send a short note the same day.",
+    faqs: [
+      {
+        q: "How do I ask for a salary hike in English?",
+        a: "“My role has grown this year. I’d like my salary to reflect that. I was hoping for around ___. What is possible in this cycle?” Say it once and wait for the answer.",
+      },
+      {
+        q: "When should I talk about my appraisal?",
+        a: "A few weeks before ratings close. For a March cycle, ask for 15 minutes in January or February. Check your own company’s dates.",
+      },
+      {
+        q: "What if my manager says my communication is weak?",
+        a: "Ask which part and for one example. Speaking up in meetings, writing email and presenting to clients need different practice.",
+      },
+      {
+        q: "Can a course help before my appraisal?",
+        a: "It can help you say your results clearly and handle the reply. Interactive Speaking is a 3-month course, ₹1,599/month, 2 live classes a week, so start early. No course can promise a raise.",
+      },
+    ],
+  },
+  {
+    slug: "daily-english-class-or-2-3-a-week",
+    title: "Daily English Class or 2–3 Classes a Week: Which Suits You?",
+    seoTitle: "Daily English Class or 2–3 Classes a Week?",
+    description:
+      "We do not run daily classes. How our week of 2 or 3 live classes works, what Bolo is for in between, and when a daily class elsewhere suits you more.",
+    excerpt: "A straight answer on daily classes, including when you should choose someone else.",
+    tag: "Guides",
+    img: "liveClass",
+    imgAlt: "Live online English class with a small group",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 2,
+    wordCount: 413,
+    relatedCourses: [
+      "/course-communication-fundamentals",
+      "/course-interactive-speaking",
+      "/course-spoken-english",
+    ],
+    keywords: [
+      "daily english speaking class online",
+      "how many english classes per week",
+      "english class 2 days a week",
+      "spoken english class timing for working people",
+    ],
+    shortAnswer:
+      "Learn With Smile does not have daily classes. You get 2 or 3 live classes a week, and Bolo, our practice app, is there in between whenever you want. This suits people with a job or college who can keep fixed times. If you want a teacher every single day, choose another institute.",
+    faqs: [
+      {
+        q: "Are your classes daily?",
+        a: "No. Communication Fundamentals has 3 live classes a week. Basic Spoken English, Interactive Speaking and Intermediate have 2. GDPI & Interview Preparation has 13 classes in 4 weeks.",
+      },
+      {
+        q: "What do I do on the days without a class?",
+        a: "Whatever suits you. Bolo is a practice library you open when you want to, and nothing is compulsory. Your teacher reviews what you send once a week.",
+      },
+      {
+        q: "Can I pay extra for a class every day?",
+        a: "No, we do not offer it. If you need a daily class, another institute will suit you better.",
+      },
+      {
+        q: "Will I improve with only 2 classes a week?",
+        a: "It depends on how much you speak in class, whether you attend, and what you do between classes. We do not promise fluency by a date. A teacher tells you your level in the consultation, before you pay.",
+      },
+    ],
+  },
+  {
+    slug: "is-a-live-english-class-right-for-you",
+    title: "Is a Live English Class Right for You? Yes, Maybe or No",
+    seoTitle: "Is a Live English Class Right for You? Yes, Maybe, No",
+    description:
+      "Afraid of being laughed at, short of time, senior at work, or quit before? Find your situation and read whether our live classes fit, including when not.",
+    excerpt:
+      "The worries people bring to us, with a straight answer to each. Some of the answers are no.",
+    tag: "Guides",
+    img: "groupClass",
+    imgAlt: "Small group of adult learners in an English class",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 534,
+    relatedCourses: [
+      "/course-interactive-speaking",
+      "/course-intermediate-english",
+      "/course-communication-fundamentals",
+    ],
+    keywords: [
+      "should i join english speaking course",
+      "is spoken english class right for me",
+      "shy to join english class",
+      "english course for senior employees",
+    ],
+    shortAnswer:
+      "A live class suits you if you have a clear reason, can attend 2 or 3 fixed classes a week and are ready to speak in a small group. Talk to a teacher first if your shift changes, your interview is next week or you quit a course before. Choose something else if you want a daily class, a certificate or a promise of a job.",
+    faqs: [
+      {
+        q: "I am shy. Will the teacher force me to speak?",
+        a: "Everyone gets a turn, and speaking is the point of the class. The batch is about 6 people at a similar level. Try the consultation first, where you speak for about a minute.",
+      },
+      {
+        q: "I left a course before. Should I try again?",
+        a: "Only if the reason has changed. If the time did not suit you then, choose a batch you can really attend. You pay one month at a time.",
+      },
+      {
+        q: "Will my office know that I am taking classes?",
+        a: "Nobody at your office hears about it from us. You choose what to tell the batch about your work.",
+      },
+      {
+        q: "What if I decide not to join?",
+        a: "That is fine. The level check and the consultation have no charge.",
+      },
+    ],
+  },
 ];
 
 const RAW_POSTS: BlogPost[] = [

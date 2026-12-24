@@ -47,6 +47,32 @@ Each is also plain text in the HTML and the `.md` copy, so search engines and as
 
 Still hidden on purpose: state pages, near-duplicate city pages, daily-sentence posts, IELTS fees, and the medium and daytime pages.
 
+## Second pass: serious buyers for the higher courses (24 December 2026)
+
+Every lead path was tested in a browser, then the market for Intermediate, Interactive and GDPI was searched. What each buyer thinks, and whether we can answer, is in `BUYER-MINDS-DEC-2026.md`.
+
+**Leaks found and fixed**
+
+| Problem | Fix |
+| --- | --- |
+| Level check: a strong speaker with an interview in 1–3 months was sent to Interactive, though the GDPI page says to join about 4 weeks before | Now GDPI for interviews within 3 months at score 7–8 |
+| Every blog message was the same line, with no course, goal or date | Names the post's course and asks for goal, deadline and class days |
+| The WhatsApp icon in the phone bar sent a general question even on course pages | Uses the page's own message |
+| The CAT page said "about 6 learners" for GDPI | 9 group classes of 6–8, and 4 one-to-one |
+
+`bun scripts/check-lead-paths.ts dist` now tests all of this on every build.
+
+**What the search showed**
+
+- **MBA interviews are the nearest season.** CAT 2026 results are expected by early January, with interviews mostly February to April. Prep sites give different dates; only the institutes' own notices count. Listed GD-PI prices run from about ₹2,500 to ₹30,000, so ₹4,999 needs no discount.
+- **Appraisals.** Career sites advise raising it 60 to 90 days before the review: January and February for an April cycle.
+- **Working professionals** see mostly general institutes. Few pages found speak to managers or experienced staff.
+- **Reply speed** is the most repeated advice for education enquiries. The numbers come from companies selling WhatsApp tools, so treat them as opinion.
+
+**New pages:** MBA interview questions, speaking to senior management, new managers, appraisal discussion, English mistakes at work, daily or 2–3 classes, and is a live class right for you.
+
+**Do this in January:** post the MBA and appraisal pages on LinkedIn and the Google Business Profile; ask past GDPI and Interactive learners for one introduction each; write to 10 college placement cells and MBA clubs with the GDPI page. Label these chats separately and count attended consultations.
+
 ## What only the owner can do, in this order
 
 1. **Merge the pull request.** Nothing above works until it is live.
@@ -72,6 +98,10 @@ Search summaries, 24 December 2026; the pages themselves were not opened.
 - Courses and fees seen in results: [EEC](https://eecglobal.com/spoken-english/for-housewives), [EngVarta](https://engvarta.com/english-speaking-course/), [Spoken Mentor](https://spokenmentor.com/), [Skillninja](https://skillninja.in/english-for-housewives/)
 - Hindi and Bengali word order and articles: [LASSN, Hindi](https://lassn.org.uk/wp-content/uploads/2026/01/L1-Hindi.pdf), [Wokingham, Bengali and Sylheti](https://wsh.wokingham.gov.uk/sites/schoolshub/files/2023-10/Bengali%20and%20Sylheti.pdf)
 - What AI answers cite, vendor studies that disagree with each other: [Fractl](https://www.frac.tl/ai-overview-optimization/), [Suff Digital](https://www.suffdigital.com/resources/data-studies/user-generated-content-ai-sources), [Profound](https://www.tryprofound.com/blog/youtube-is-the-most-cited-domain-in-google-ai-overviews-and-ai-mode)
+- MBA 2027 dates: [MBA Compass](https://mbacompass.in/article/iim-interview-dates-2027-timeline-shortlist-final-offer), [TalkDrill](https://www.talkdrill.com/blog/exams/mba-interview/)
+- GD-PI prices: [IMS](https://www.imsindia.com/pi-wat-gd-pro-online-coaching-2027/), [PrepLab](https://gdpi.preplab.co.in/), [MBAUniverse](https://www.mbauniverse.com/gd-pi-wat-coaching-courses)
+- Appraisal timing: [Taggd](https://taggd.in/blogs/how-to-ask-for-appraisal/)
+- Reply speed, vendor blogs: [Vivelead](https://vivelead.com/blog/edtech-lead-to-enrollment-india/), [Kipps](https://www.kipps.ai/blog/whatsapp-for-education-coaching-institutes)
 - Recorded interviews and scoring, mostly prep blogs: [The Interview Guys](https://blog.theinterviewguys.com/cognizant-assessment-versant-mettle-interview-questions-2026/)
 
 None of these figures is used on the site.

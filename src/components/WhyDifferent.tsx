@@ -22,7 +22,7 @@ import {
  */
 
 const WA =
-  "Hi, I want spoken English practice with a live teacher. Please share the course and fee.";
+  "Hi, I want spoken English practice with a live teacher. Please share the course and fee. My goal: ___. My deadline: ___.";
 
 /** What one monthly fee buys — the all-in-one stack. */
 const STACK: {

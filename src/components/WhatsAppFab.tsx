@@ -85,7 +85,7 @@ export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabCha
         <span className="text-[11.5px] font-semibold opacity-90">{CONSULT_SUBTITLE_SHORT}</span>
       </Link>
       <a
-        href={chatHref(chat?.message, page)}
+        href={chatHref(chat?.message ?? message, page)}
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={hidden ? -1 : undefined}

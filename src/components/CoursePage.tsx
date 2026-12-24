@@ -164,6 +164,11 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
   ],
   "intermediate-english": [
     {
+      href: "/blog/english-mistakes-at-work",
+      title: "English mistakes at work",
+      description: "The errors experienced professionals repeat, and a two-week way to stop yours.",
+    },
+    {
       href: "/intermediate-spoken-english-course-india",
       title: "Intermediate spoken English, explained",
       description:
@@ -187,6 +192,21 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
   ],
   "interactive-speaking": [
+    {
+      href: "/blog/how-to-speak-to-senior-management-in-english",
+      title: "Speaking to senior management",
+      description: "Status, risk, ask: a 45-second update and lines for when they interrupt.",
+    },
+    {
+      href: "/blog/english-for-new-managers",
+      title: "English for new managers",
+      description: "Giving work, giving feedback and saying no to your team.",
+    },
+    {
+      href: "/blog/appraisal-discussion-in-english",
+      title: "Appraisal discussion in English",
+      description: "Your results in two sentences each, and how to ask for a raise.",
+    },
     {
       href: "/interactive-english-class-hesitation",
       title: "Interactive English when you freeze",

@@ -35,7 +35,7 @@ Reply to every direct WhatsApp link (Google Business Profile, Instagram) with on
 - Keep one tally a day: date, new chats, chats per label. A sheet with eight columns is enough.
 
 **Week 2: switch on the free channels.**
-- Google Business Profile: set the booking or chat button to the Google Maps link below. Add the four courses as services with fees. Post once a week (templates below). Ask every learner who finishes a month for a review, and reply to each review within 48 hours.
+- Google Business Profile: set the booking or chat button to the Google Maps link below. Add the five courses as services with fees (Basic ₹1,199, Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999). Post once a week (templates below). Ask every learner who finishes a month for a review, and reply to each review within 48 hours.
 - Put the Instagram link in the Instagram bio and the YouTube link in every video description.
 - Send the referral message to current learners (template below).
 
@@ -66,7 +66,10 @@ Level check for bios and posts: https://www.learnwithsmile.app/english-speaking-
 Only add a reward (for example a fee discount for both) if you decide to fund one; the site does not promise any.
 
 **Google Business post (weekly):**
-> [One tip from this week's Short, in two lines.] Live online spoken English for students and working adults, from ₹1,499/month, 2 or 3 classes a week, not daily. Office on Raja Ram Mohan Roy Road, Kolkata. Book a consultation on WhatsApp.
+> [One tip from this week's Short, in two lines.] Live online spoken English for students and working adults, from ₹1,199/month, 2 or 3 classes a week, not daily. Office on Raja Ram Mohan Roy Road, Kolkata. Book a consultation on WhatsApp.
+
+**Google Business post for the higher courses (January to March):**
+> [One line from this week's Short: an interview answer or a meeting line.] Interview or GD in the next few weeks? 13 live classes in 4 weeks, ₹4,999. Freezing in meetings and client calls? Interactive Speaking, ₹1,599/month. Take the 1-minute level check first.
 
 **WhatsApp Business greeting (auto-reply to a first message):**
 > Thanks for messaging Learn With Smile. A teacher replies between 10am and midnight IST. To help us place you, send your goal, your deadline, and whether you can attend 2 or 3 fixed live classes a week. Or send a 2-minute voice note and a teacher will review it in writing within 24 hours.

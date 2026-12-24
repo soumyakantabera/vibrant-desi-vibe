@@ -36,7 +36,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Level check", path: LEVEL_TEST_PATH },
     ],
     summary:
-      "The 1-minute spoken English self-check: 4 can-do questions scored 2/1/0 (out of 8), then goal, deadline and whether you can attend 2 or 3 fixed live classes a week. Seven taps. 0–2 around A1 → Basic Spoken English ₹1,199/month; 3–4 around A2 → Communication Fundamentals ₹1,399/month; 5–6 around B1 → Intermediate English Communication ₹1,999/month; 7–8 around B1+ to B2 → Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) for an interview within a month. The result opens WhatsApp with every answer written in: book a live course consultation or send a 2-minute voice note for a teacher's review within 24 hours. A rough level, not a certificate. English only.",
+      "The 1-minute spoken English self-check: 4 can-do questions scored 2/1/0 (out of 8), then goal, deadline and whether you can attend 2 or 3 fixed live classes a week. Seven taps. 0–2 around A1 → Basic Spoken English ₹1,199/month; 3–4 around A2 → Communication Fundamentals ₹1,399/month; 5–6 around B1 → Intermediate English Communication ₹1,999/month; 7–8 around B1+ to B2 → Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) for an interview within 3 months. The result opens WhatsApp with every answer written in: book a live course consultation or send a 2-minute voice note for a teacher's review within 24 hours. A rough level, not a certificate. English only.",
     faqs: [
       {
         q: "How can I check my English speaking level online?",
@@ -52,7 +52,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What English speaking level do I need for a job in India?",
-        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this check that is roughly 5–8 out of 8. Below that, start with Basic Spoken English or Communication Fundamentals; at 7–8 with an interview within a month, GDPI & Interview Preparation.",
+        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this check that is roughly 5–8 out of 8. Below that, start with Basic Spoken English or Communication Fundamentals; at 7–8 with an interview within 3 months, GDPI & Interview Preparation.",
       },
       {
         q: "What do A1, A2, B1 and B2 mean?",
@@ -246,7 +246,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     path: "/after-cat-result-gd-pi-preparation",
     title: "After Your CAT Result: GD and Interview Preparation in English",
     description:
-      "CAT result out? A calendar for the weeks before GD and interview calls, and the English problems to fix first. Live online, about 6 learners.",
+      "CAT result out? A calendar for the weeks before GD and interview calls, and the English problems to fix first. Live online, 6–8 learners in a batch.",
     shortTitle: "After your CAT result",
     keywords: [
       "cat result next steps",
@@ -257,13 +257,13 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-24",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "After your CAT result", path: "/after-cat-result-gd-pi-preparation" },
     ],
     summary:
-      "What to do between a CAT result and the GD and interview rounds, for candidates who already speak English and want to do it well under pressure. GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999, about 6 learners. It trains speaking in the rounds, not CAT scores or exam content. Check the official result date with the exam body.",
+      "What to do between a CAT result and the GD and interview rounds, for candidates who already speak English and want to do it well under pressure. GDPI & Interview Preparation: 13 classes in 4 weeks (4 one-to-one, 9 in a batch of 6–8), ₹4,999. It trains speaking in the rounds, not CAT scores or exam content. Check the official result date with the exam body.",
     faqs: [
       {
         q: "When should I start GD and interview preparation?",
@@ -279,7 +279,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "What does it cost and how long is it?",
-        a: "₹4,999 inclusive of taxes for 13 classes in 4 weeks, in a batch of about 6 learners. Check the level check first; a teacher hears you before you pay.",
+        a: "₹4,999 inclusive of taxes for 13 classes in 4 weeks: 4 one-to-one and 9 in a batch of 6–8. Take the level check first; a teacher hears you before you pay.",
       },
     ],
   },

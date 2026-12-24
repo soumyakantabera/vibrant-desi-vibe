@@ -163,15 +163,19 @@ export function bandFor(score: number): LevelBand {
 }
 
 /**
- * One course per result. GDPI only for an interview within a month at the top
- * band. Scores 0-2 start with Basic Spoken English.
+ * One course per result. GDPI only at the top band, for a placement or
+ * interview within 3 months: the course is 4 weeks and its page says to join
+ * about 4 weeks before (24 December 2026; it was "within 1 month", which sent
+ * people with interviews in 1-3 months to a 3-month course). Scores 0-2 start
+ * with Basic Spoken English.
  */
 export function roomFor(score: number, goal: LevelGoal, deadline: LevelDeadline): LevelRoom {
   const band = bandFor(score);
   if (band.id === "a1") return LEVEL_ROOMS.basic;
   if (band.id === "a2") return LEVEL_ROOMS.fundamentals;
   if (band.id === "b1") return LEVEL_ROOMS.intermediate;
-  return goal === "interviews" && deadline === "1m" ? LEVEL_ROOMS.gdpi : LEVEL_ROOMS.interactive;
+  const soon = deadline === "1m" || deadline === "1-3m";
+  return goal === "interviews" && soon ? LEVEL_ROOMS.gdpi : LEVEL_ROOMS.interactive;
 }
 
 export type LevelAnswers = {
@@ -210,6 +214,6 @@ export const LEVEL_KEY_ROWS: string[][] = LEVEL_BANDS.map((b) => [
     : b.id === "b1"
       ? `${R.intermediate.title}: ${R.intermediate.fee}`
       : b.id === "b2"
-        ? `${R.interactive.title}: ${R.interactive.fee} (interview within a month: ${R.gdpi.title}, ${R.gdpi.fee})`
+        ? `${R.interactive.title}: ${R.interactive.fee} (interview within 3 months: ${R.gdpi.title}, ${R.gdpi.fee})`
         : `${R.fundamentals.title}: ${R.fundamentals.fee}`,
 ]);

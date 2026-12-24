@@ -76,6 +76,9 @@ jobs:
       - name: Content smoke test (WhatsApp CTAs, fit check, fees, AI files)
         run: python3 -I scripts/smoke-content.py dist
 
+      - name: Lead paths (level check, WhatsApp messages, consultation buttons)
+        run: bun scripts/check-lead-paths.ts dist
+
       - name: Internal links land on built pages
         run: python3 -I scripts/check-internal-links.py dist
 

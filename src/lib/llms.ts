@@ -196,6 +196,14 @@ const DECISION_GUIDES = [
     q: "Basic Spoken English or Communication Fundamentals?",
     path: "/blog/basic-spoken-english-or-communication-fundamentals",
   },
+  {
+    q: "Daily class or 2-3 classes a week?",
+    path: "/blog/daily-english-class-or-2-3-a-week",
+  },
+  {
+    q: "Is a live class right for me at all?",
+    path: "/blog/is-a-live-english-class-right-for-you",
+  },
   { q: "Which of the five courses?", path: "/spoken-business-or-interactive-english" },
 ];
 
@@ -375,6 +383,21 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
     q: "How can I improve my communication skills in English?",
     a: "Lead with the point, use short sentences, pause instead of fillers, check understanding out loud and ask one follow-up question. Practise these in real speaking turns with someone correcting you.",
     source: "/blog/how-to-improve-communication-skills-in-english",
+  },
+  {
+    q: "How do I prepare for an MBA personal interview in English?",
+    a: `Keep the introduction to 60 seconds, answer "why MBA" with something you cannot do today, and explain a gap or low marks in three true sentences. ${LINEUP["gdpi-preparation"].name} practises the group discussion and panel in 13 live classes over 4 weeks, ${LINEUP["gdpi-preparation"].display}. It does not teach exam content or promise a seat.`,
+    source: "/blog/mba-personal-interview-questions-in-english",
+  },
+  {
+    q: "How should I speak to senior management in English?",
+    a: `Give the status first, then the reason, the risk and what you need, in about 45 seconds. ${LINEUP["interactive-speaking"].name} (${LINEUP["interactive-speaking"].monthly}) practises updates, interruptions and client calls.`,
+    source: "/blog/how-to-speak-to-senior-management-in-english",
+  },
+  {
+    q: "I already work in English but my grammar slips. Which course?",
+    a: `${LINEUP["intermediate-english"].name}: ${LINEUP["intermediate-english"].formatShort}, ${LINEUP["intermediate-english"].monthly}, for working adults around B1. Grammar and an hour of using it in every class, with workplace email and tone.`,
+    source: "/blog/english-mistakes-at-work",
   },
   {
     q: "Do you have interview preparation?",
