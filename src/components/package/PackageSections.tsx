@@ -1349,67 +1349,18 @@ export function BoloEmpty() {
 }
 
 export function CourseIncluded({ slug }: { slug: FeeSlug }) {
-  const pkg = COURSE_PACKAGE[slug];
   const fee = COURSE_FEE[slug];
-  const topics = VIDEO_TOPICS.filter((v) => v.tags.includes(pkg.videoTag)).slice(0, 4);
   return (
     <section className="section bg-paper" id="included">
       <div className="container-x">
         <Head eyebrow="Fees & what's included" title={`${fee.name}: one monthly fee`} />
         <FeeBox slug={slug} />
-        <VizIn className="grid gap-4 md:grid-cols-2">
-          {(
-            [
-              { key: "live", label: "Live classes", body: pkg.live },
-              { key: "teacher", label: "Same teacher", body: pkg.teacher },
-            ] as const
-          ).map(({ key, label, body }, i) => {
-            const tone = PART[key].tone;
-            return (
-              <article
-                key={key}
-                style={d(i * 90)}
-                className={`viz-pop flex flex-col gap-3 rounded-3xl p-6 ${i === 0 ? `${T[tone].deep} text-white` : T[tone].soft}`}
-              >
-                <div className="flex items-center gap-3">
-                  <Chip tone={tone} icon={PART[key].icon} />
-                  <h3 className={`text-lg font-bold ${i === 0 ? "text-white" : T[tone].text}`}>
-                    {label}
-                  </h3>
-                </div>
-                <p className={i === 0 ? "text-white/90" : "text-ink/85"}>{body}</p>
-              </article>
-            );
-          })}
-        </VizIn>
         <div className="mt-4">
           <BoloCourseCard slug={slug} />
         </div>
         <p className="mt-5 text-sm text-ink/75">
           Before you join, read: <CourseGuideLink slug={slug} />
         </p>
-        <div className="mt-5 rounded-3xl border border-border bg-white p-5 md:p-6">
-          <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#6A4A10]">
-            In Bolo · Watch: videos picked for this course
-          </p>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {topics.map((t, n) => {
-              const tone = CAT_TONE[n % CAT_TONE.length];
-              return (
-                <li
-                  key={t.title}
-                  className={`flex items-start gap-3 rounded-2xl p-3.5 ${T[tone].soft}`}
-                >
-                  <Chip tone={tone} icon="play" size="sm" />
-                  <span>
-                    <strong className="block text-sm text-ink">{t.title}</strong>
-                    <span className={`text-xs font-semibold ${T[tone].text}`}>{t.cat}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
       </div>
     </section>
   );

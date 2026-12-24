@@ -105,7 +105,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
       },
       {
         title: "Corrected as you speak",
-        body: "The teacher fixes the sentence, you say it again. Topics come back every few weeks, harder each time.",
+        body: "The teacher hears where you pause and why, fixes the sentence, and you say it again. Topics come back every few weeks, harder each time.",
       },
     ],
     next: {
@@ -138,11 +138,11 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
       },
       {
         title: "An hour of use",
-        body: "Discussion, listening tasks, short writing and reading, all built on that structure.",
+        body: "Timed turns, debates, listening to real clips, 2–3 minute presentations, short writing and reading, all built on that structure.",
       },
       {
         title: "It comes back",
-        body: "The same point returns weeks later, harder, so you keep it and the teacher hears whether it stuck.",
+        body: "The same point returns weeks later, harder, so you keep it. The teacher tracks your grammar and your fillers week by week.",
       },
     ],
     next: {
@@ -171,7 +171,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     inClass: [
       {
         title: "No grammar lesson",
-        body: "The full 90 minutes is speaking: timed turns, debates, mock meetings, interview rounds, presentations.",
+        body: "The full 90 minutes is speaking: timed turns, debates, stories, role-plays, mock meetings, status updates, client calls, interview rounds, presentations.",
       },
       {
         title: "Many turns each",
@@ -179,7 +179,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
       },
       {
         title: "Pressure, then feedback",
-        body: "The teacher tracks your pauses and fillers week by week and tells you what changed.",
+        body: "The teacher notices when the freeze starts and why, tracks your pauses and fillers week by week, and tells you what changed.",
       },
     ],
     next: {

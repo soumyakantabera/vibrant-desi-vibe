@@ -14,7 +14,6 @@ import {
   CourseAnswer,
   CourseFit,
   CourseInClass,
-  CourseLevelCta,
   CourseStories,
   CourseTimeline,
 } from "@/components/course/CourseStory";
@@ -36,7 +35,6 @@ import { RATING } from "@/lib/rating";
 import { courseFaqs } from "@/lib/course-seo";
 import { examAnswer } from "@/lib/monthly-exam";
 import { FaqItem } from "@/components/FaqSection";
-import { moduleAnchor } from "@/lib/anchors";
 
 export type Module = { title: string; items: string[] };
 export type Project = { title: string; brief: string; deliverable: string };
@@ -454,7 +452,7 @@ export function CoursePage({
   const facts = isPackageSlug(feeKey) ? LINEUP[feeKey] : null;
   const faqs = courseFaqs(data);
   return (
-    <Layout waMessage={waPrimary} footerImage={data.footerImage}>
+    <Layout waMessage={waPrimary} footerImage={data.footerImage} levelLink>
       {/* HERO */}
       <section className="hero-teal relative overflow-hidden" id="overview">
         <div className="absolute inset-0 z-0">
@@ -561,9 +559,8 @@ export function CoursePage({
             isPackageSlug(feeKey) &&
               MONTH_PLAN[feeKey] && { href: "#month-plan", label: "Weekly plan" },
             facts?.months && { href: "#monthly-exam", label: "Monthly exam" },
-            data.visuals && { href: "#roadmap", label: "Timeline" },
-            isPackageSlug(feeKey) && { href: "#included", label: "Fees" },
             { href: "#syllabus", label: "Syllabus" },
+            isPackageSlug(feeKey) && { href: "#included", label: "Fees" },
             faqs.length > 0 && { href: "#faq", label: "FAQ" },
           ]
             .filter((l): l is { href: string; label: string } => Boolean(l))
@@ -611,42 +608,12 @@ export function CoursePage({
           />
         )}
 
-        {/* CURRICULUM */}
-        <section className="section" id="syllabus">
-          <div className="container-x">
-            <SectionHeader
-              eyebrow="Curriculum"
-              eyebrowTone="indigo"
-              title={`Full ${name} Syllabus`}
-              subtitle="Every module is taught live, and each one comes back later, harder, so you keep it."
-            />
-            <Reveal stagger className="grid md:grid-cols-2 gap-5">
-              {data.modules.map((m, i) => (
-                <article key={m.title} id={moduleAnchor(m.title)} className="card-soft">
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="h-9 w-9 rounded-full bg-indigo-pop/10 text-indigo-pop font-display font-extrabold flex items-center justify-center">
-                      {i + 1}
-                    </span>
-                    <h3 className="text-ink text-lg font-display font-bold">{m.title}</h3>
-                  </div>
-                  <ul className="space-y-2 text-sm text-ink/90">
-                    {m.items.map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <Icon name="check" size={14} className="text-brand shrink-0 mt-0.5" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </Reveal>
-          </div>
-        </section>
-
+        {/* Syllabus on its timeline, one section. */}
         {data.visuals && (
           <Roadmap
-            title={data.title}
+            name={name}
             visuals={data.visuals}
+            modules={data.modules}
             lead={story ? <CourseTimeline slug={feeKey as CourseSlug} /> : undefined}
           />
         )}
@@ -654,11 +621,13 @@ export function CoursePage({
         {/* OUTCOMES */}
         <section className="section" id="outcomes">
           <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
-            <SmartImage
-              src={data.midImage}
-              className="rounded-3xl shadow-lg h-52 md:h-[360px] w-full"
-              sizes="(min-width: 1024px) 45vw, 100vw"
-            />
+            <div className="hidden md:block">
+              <SmartImage
+                src={data.midImage}
+                className="rounded-2xl shadow-md h-[360px] w-full"
+                sizes="(min-width: 1024px) 45vw, 100vw"
+              />
+            </div>
             <div>
               <SectionHeader
                 eyebrow="What You'll Achieve"
@@ -743,19 +712,26 @@ export function CoursePage({
                 title={`Practise ${name} Between Classes`}
                 subtitle="Short lessons to read before your consultation or between classes."
               />
-              <div className="grid md:grid-cols-2 gap-4">
+              <ul className="grid gap-2 md:grid-cols-2 md:gap-4">
                 {RELATED_GUIDES[data.slug].map((guide) => (
-                  <a key={guide.href} href={guide.href} className="card-soft group">
-                    <h3 className="font-display font-bold text-ink group-hover:text-brand">
-                      {guide.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-ink/85">{guide.description}</p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand">
-                      Read the guide <Icon name="arrow-right" size={15} />
-                    </span>
-                  </a>
+                  <li key={guide.href}>
+                    <a
+                      href={guide.href}
+                      className="group flex h-full min-h-[52px] items-center justify-between gap-3 rounded-xl border border-border bg-white px-4 py-2.5 md:p-5"
+                    >
+                      <span>
+                        <span className="block font-display text-base font-bold leading-snug text-ink group-hover:text-brand">
+                          {guide.title}
+                        </span>
+                        <span className="mt-1.5 hidden text-sm text-ink/85 md:block">
+                          {guide.description}
+                        </span>
+                      </span>
+                      <Icon name="arrow-right" size={16} className="shrink-0 text-brand" />
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </section>
         )}
@@ -769,11 +745,13 @@ export function CoursePage({
                   title={`${name} — Questions & Answers`}
                   subtitle="Anything else? Message anytime: WhatsApp replies 10am–midnight IST."
                 />
-                <SmartImage
-                  src={data.footerImage}
-                  className="rounded-2xl shadow-md h-48 md:h-60 w-full"
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                />
+                <div className="hidden md:block">
+                  <SmartImage
+                    src={data.footerImage}
+                    className="rounded-2xl shadow-md h-60 w-full"
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                  />
+                </div>
               </div>
               <div className="space-y-3">
                 {/* Open by default: the answers stay in the DOM either way, but an
@@ -785,8 +763,6 @@ export function CoursePage({
             </div>
           </section>
         )}
-
-        {story && <CourseLevelCta slug={feeKey as CourseSlug} waMessage={waPrimary} />}
       </div>
     </Layout>
   );

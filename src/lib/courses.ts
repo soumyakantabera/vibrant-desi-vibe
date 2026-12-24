@@ -504,7 +504,7 @@ export const COURSES: Record<string, CourseData> = {
           "Active listening",
           "Pronunciation & rhythm",
           "Overcoming hesitation",
-          "Daily speaking routine",
+          "A speaking routine between classes",
           "Formal introductions at work",
         ],
       },

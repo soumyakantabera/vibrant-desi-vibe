@@ -14,7 +14,8 @@ import {
 /**
  * An example month: a calendar of the classes, the topics week by week and a
  * forecast of what adds up by the end of each week. Every week's topics and
- * numbers are in the HTML; choosing a week only highlights it.
+ * numbers are in the HTML; choosing a week highlights it, and on a phone shows
+ * only that one.
  */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -186,8 +187,8 @@ export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlan
             {plan.weeks.map((w, i) => (
               <li
                 key={w.title}
-                className={`rounded-2xl border-2 p-4 transition-colors md:p-5 ${
-                  i === week ? "border-brand bg-white" : "border-transparent bg-paper"
+                className={`rounded-2xl border-2 p-4 transition-colors md:block md:p-5 ${
+                  i === week ? "border-brand bg-white" : "hidden border-transparent bg-paper"
                 }`}
               >
                 <h3 className="font-display text-lg font-extrabold text-ink">

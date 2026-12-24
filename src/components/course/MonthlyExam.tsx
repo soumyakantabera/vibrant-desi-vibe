@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { SectionHeader } from "@/components/ui-bits";
-import { VizIn } from "@/components/viz/Viz";
 
 /**
  * The monthly exam, on every course page: the teacher takes it, at the end of
@@ -24,7 +23,7 @@ export function MonthlyExam({
   paper: string;
   /** What the month's classes covered, one line each. */
   topics: string[];
-  /** Course length; draws one exam per month. Leave out when it is one month. */
+  /** Course length, for the "3 months, 3 exams" line. Leave out when it is one month. */
   months?: number | null;
   /** Soft green section, for a page whose neighbours are white and grey. */
   green?: boolean;
@@ -70,43 +69,29 @@ export function MonthlyExam({
             </div>
           </figure>
 
-          <ol className="exam-steps">
-            <li>
-              <b>You come to class</b>
-              The month&apos;s live classes, with the same teacher.
-            </li>
-            <li>
-              <b>Your teacher takes the exam</b>
-              At the end of the month, on what you did in class.
-            </li>
-            <li>
-              <b>You see what stuck</b>
-              And what still needs practice.
-            </li>
-          </ol>
+          <div>
+            <ol className="exam-steps">
+              <li>
+                <b>You come to class</b>
+                The month&apos;s live classes, with the same teacher.
+              </li>
+              <li>
+                <b>Your teacher takes the exam</b>
+                At the end of the month, on what you did in class.
+              </li>
+              <li>
+                <b>You see what stuck</b>
+                And what still needs practice.
+              </li>
+            </ol>
+            {months ? (
+              <p className="mt-5 inline-flex items-center gap-2 font-display text-lg font-extrabold text-ink">
+                <Icon name="trophy" size={20} className="text-tile-saffron" />
+                {`${months} months, ${months} exams: one at the end of each month`}
+              </p>
+            ) : null}
+          </div>
         </div>
-
-        {months ? (
-          <figure className="exam-year">
-            <figcaption>{`${months} months, ${months} exams`}</figcaption>
-            <VizIn as="ol" className="exam-months" style={{ "--n": months }}>
-              {Array.from({ length: months }, (_, i) => (
-                <li key={i} className="viz-pop">
-                  <b>{`Month ${i + 1}`}</b>
-                  <span className="exam-dots" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="exam-stub">
-                    <Icon name="trophy" size={16} /> Exam
-                  </span>
-                </li>
-              ))}
-            </VizIn>
-          </figure>
-        ) : null}
       </div>
     </section>
   );
