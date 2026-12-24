@@ -23,6 +23,7 @@ import { MONTH_PLAN } from "@/lib/month-plan";
 import { COURSE_FEE, LINEUP, type CourseSlug, type FeeSlug } from "@/lib/fees";
 
 const isPackageSlug = (slug: string): slug is FeeSlug => slug in COURSE_FEE;
+import { CourseSnapshot } from "@/components/snapshots/CourseSnapshots";
 import { CourseLadder, Roadmap, type CourseVisuals } from "@/components/CourseVisuals";
 import { ConsultCta } from "@/components/ConsultCta";
 import { FactBlocks } from "@/components/FactBlocks";
@@ -389,7 +390,7 @@ export function CoursePage({
           <SmartImage src={data.heroImage} alt={data.title} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid gap-10 items-start">
+        <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid gap-10 items-center lg:grid-cols-[1.25fr_1fr] lg:gap-14">
           <div className="hero-bob min-w-0 text-cream">
             <Link
               to="/english-career"
@@ -463,6 +464,7 @@ export function CoursePage({
               </span>
             </p>
           </div>
+          {isPackageSlug(feeKey) && <CourseSnapshot slug={feeKey} />}
         </div>
       </section>
 

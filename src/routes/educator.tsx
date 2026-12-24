@@ -1,5 +1,5 @@
-import { FROM_FEE } from "@/lib/fees";
-import { ConsultButton } from "@/components/ConsultCta";
+import { FROM_FEE, LINEUP, LINEUP_ORDER } from "@/lib/fees";
+import { ConsultButton, ConsultCta } from "@/components/ConsultCta";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import {
@@ -8,11 +8,13 @@ import {
   EDUCATOR_ORDER,
   educatorPersonLd,
   type Educator,
+  educatorsForCourse,
 } from "@/lib/educators";
 import { Layout } from "@/components/Layout";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
+import { Blackboard } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
 import { CHAT_CTA } from "@/lib/whatsapp";
 
@@ -131,6 +133,14 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
   );
 }
 
+/** First names per course, for the blackboard. */
+const TIMETABLE = LINEUP_ORDER.map((slug) => ({
+  course: LINEUP[slug].name,
+  teachers: educatorsForCourse(slug)
+    .map((e) => e.name.split(" ")[0])
+    .join(", "),
+}));
+
 function Page() {
   return (
     <Layout
@@ -148,16 +158,22 @@ function Page() {
           />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="hero-bob container-x pt-10 pb-12 md:py-24 text-cream max-w-3xl">
-          <span className="eyebrow eyebrow-white">
-            <Icon name="heart" size={14} /> Meet the Educators
-          </span>
-          <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
-            One lead educator. <span className="text-sunshine">A team of trained teachers.</span>
-          </h1>
-          <p className="mt-4 text-lg text-white">
-            {`Sunanda Dey is the lead educator and teaches Intermediate English Communication. Sneha C. teaches Basic Spoken English, Aryakanya H. teaches Communication Fundamentals, Janvi B. teaches Interactive Speaking, and Sunanda, Aryakanya and Sneha C. teach GDPI & Interview Preparation together. Every batch keeps the same teacher. About 6 in a batch, from ${FROM_FEE.monthly}, inclusive of taxes.`}
-          </p>
+        <div className="container-x grid items-center gap-10 pt-10 pb-12 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+          <div className="hero-bob min-w-0 text-cream">
+            <span className="eyebrow eyebrow-white">
+              <Icon name="heart" size={14} /> Meet the Educators
+            </span>
+            <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
+              One lead educator. <span className="text-sunshine">A team of trained teachers.</span>
+            </h1>
+            <p className="mt-4 text-lg text-white">
+              {`Sunanda Dey is the lead educator and teaches Intermediate English Communication. Sneha C. teaches Basic Spoken English, Aryakanya H. teaches Communication Fundamentals, Janvi B. teaches Interactive Speaking, and Sunanda, Aryakanya and Sneha C. teach GDPI & Interview Preparation together. Every batch keeps the same teacher. About 6 in a batch, from ${FROM_FEE.monthly}, inclusive of taxes.`}
+            </p>
+            <div className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta tone="dark" facts={false} levelTest />
+            </div>
+          </div>
+          <Blackboard rows={TIMETABLE} />
         </div>
       </section>
 

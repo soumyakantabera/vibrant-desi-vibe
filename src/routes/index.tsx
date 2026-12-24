@@ -123,6 +123,12 @@ function Hero() {
             {HEADLINE_LEAD} <span className="text-sunshine">{HEADLINE_FOCUS}</span>
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/90 md:text-base">
+            Learn With Smile teaches spoken English online to learners aged 16 and above across
+            India. There are four monthly courses, from first sentences in Hindi or Bengali to
+            speaking under pressure, and a 4-week interview and group discussion course. Monthly
+            batches have about 6 learners and meet 2 or 3 times a week.
+          </p>
           <div className="mt-6" data-cta-location="hero">
             {/* The desktop snapshot repeats the facts and rating; with a teacher
                 video in its place, keep them here on every screen. */}

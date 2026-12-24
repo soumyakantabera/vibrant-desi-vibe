@@ -281,13 +281,6 @@ export function publishedFeeLock(): string {
   );
 }
 
-/** "₹1,399/month" → big "₹1,399", suffix " /month", for fee headlines. */
-export function feeHeadline(inr: string): { big: string; suffix?: string } {
-  const match = inr.match(/(₹[\d,]+)\s*(.*)/);
-  if (!match) return { big: inr };
-  return { big: match[1], suffix: match[2] ? ` ${match[2]}` : undefined };
-}
-
 /**
  * Full-course fee: monthly fee × course months, or the one GDPI fee. Inclusive
  * of taxes. The programme deck (December 2026) prints the same totals.

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
+import { DeskPlanner } from "@/components/snapshots/CourseSnapshots";
 import { IMG } from "@/lib/images";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/business-english";
@@ -67,6 +68,7 @@ function Page() {
         </>
       }
       standfirst={`Taught live in ${S.name} (${S.monthly}) and ${M.name} (${M.monthly}). 2 classes a week, about 6 in a batch.`}
+      snapshot={<DeskPlanner />}
       heroImage={IMG.businessEnglish}
       heroAlt="Indian professional speaking in a live online Business English class"
       lastUpdated={UPDATED}

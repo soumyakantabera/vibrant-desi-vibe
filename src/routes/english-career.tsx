@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ConsultButton } from "@/components/ConsultCta";
+import { ConsultButton, ConsultCta } from "@/components/ConsultCta";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
-import { LevelTestButton } from "@/components/LevelTestPromo";
-import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
+import { MetroMap } from "@/components/snapshots/PageSnapshots";
 import { BoloMention } from "@/components/bolo/BoloSections";
 import { COURSES } from "@/lib/courses";
 import { IMG } from "@/lib/images";
@@ -16,7 +15,6 @@ import { CourseLadder } from "@/components/CourseVisuals";
 import { PAGES, abs, pageHead, COURSE_SEO } from "@/lib/seo";
 import { COURSE_CATEGORIES, type CourseSlug } from "@/lib/course-categories";
 import { CHAT_CTA } from "@/lib/whatsapp";
-import { feeHeadline } from "@/lib/fees";
 import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
 import { GDPI } from "@/lib/gdpi";
 
@@ -92,67 +90,14 @@ function Page() {
               daily. Basic Spoken English is explained in Hindi or Bengali; Communication
               Fundamentals starts with a complete brush-up of the basics.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs font-display font-bold">
-              {COURSE_CATEGORIES.flatMap((g) => [...g.slugs]).map((slug) => {
-                const c = COURSES[slug];
-                return (
-                  <span
-                    key={slug}
-                    className="inline-flex items-center gap-1.5 label-shape bg-cream/10 border border-cream/20 px-2.5 py-1 text-white"
-                  >
-                    {c.title} · {c.price}
-                  </span>
-                );
-              })}
-              <Link
-                to="/course-gdpi-preparation"
-                className="gold-chip inline-flex items-center gap-1.5 label-shape px-2.5 py-1"
-              >
-                ★ GDPI Preparation · ₹4,999 for 4 weeks
-              </Link>
+            <div className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta tone="dark" message={wa} facts={false} levelTest />
             </div>
-
-            <div className="mt-6 flex flex-wrap gap-3" data-cta-location="hero">
-              <WaButton message={wa} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <ConsultButton size="lg" />
-              <LevelTestButton />
-            </div>
-            <PaymentTrust tone="dark" className="mt-4" />
-            <p className="mt-3 text-sm font-semibold text-white/95">
-              Message anytime. We reply 10am–midnight IST every day.
-            </p>
+            <PaymentTrust tone="dark" className="mt-3" />
           </div>
           <div className="w-full min-w-0 flex justify-center lg:block">
             <div className="relative w-full max-w-[28rem] lg:max-w-none">
-              <SnapshotCard
-                badge="Live · English Track"
-                eyebrow="Whole track from"
-                headline={feeHeadline("₹1,199/month")}
-                subnote="₹1,199–₹1,999/month · inclusive of taxes · Razorpay"
-                rows={[
-                  {
-                    tone: "brand",
-                    icon: SnapIcons.book,
-                    big: "5 programmes",
-                    small: "Learners 16+ · live rooms",
-                  },
-                  {
-                    tone: "indigo",
-                    icon: SnapIcons.people,
-                    big: "Small rooms",
-                    small: "Around 6 learners · never mixed",
-                  },
-                  {
-                    tone: "coral",
-                    icon: SnapIcons.spark,
-                    big: "WhatsApp",
-                    small: "Fees, slots and recordings",
-                  },
-                ]}
-                footer="Message Anytime · Replies 10am–midnight IST every day"
-              />
+              <MetroMap />
               <BoloMention />
             </div>
           </div>

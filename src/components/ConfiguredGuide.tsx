@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { GuidePage } from "@/components/GuidePage";
 import { NEW_GUIDE_VIEWS } from "@/content/pages/new-guides";
 import { LanguageVisuals } from "@/components/course/LanguageBridge";
+import { RoadSign } from "@/components/snapshots/CourseSnapshots";
 import { ProofVideo } from "@/components/ProofVideo";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 import { PAGES } from "@/lib/seo";
@@ -11,8 +12,10 @@ export function ConfiguredGuide({ path }: { path: string }) {
   const page = PAGES[path];
   const view = NEW_GUIDE_VIEWS[path];
   if (!page || !view) return createElement("p", null, "Guide missing.");
+  const road = ROAD_LANG[path];
   return (
     <GuidePage
+      snapshot={road && <RoadSign lang={road} />}
       lang={page.lang}
       eyebrow={view.eyebrow}
       breadcrumb={view.breadcrumb}
@@ -39,6 +42,12 @@ export function ConfiguredGuide({ path }: { path: string }) {
     </GuidePage>
   );
 }
+
+/** The two Basic course pages taught through one language. */
+const ROAD_LANG: Record<string, "hi" | "bn" | undefined> = {
+  "/course-spoken-english-hindi": "hi",
+  "/course-spoken-english-bengali": "bn",
+};
 
 /** Guides that carry a 3–5 minute teacher video slot (the Class 12 guides). */
 const GUIDE_VIDEO_PATHS = new Set([

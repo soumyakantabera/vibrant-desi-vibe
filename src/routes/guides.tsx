@@ -7,6 +7,7 @@ import { ConsultCta } from "@/components/ConsultCta";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
+import { Bookshelf } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
 import { GUIDE_CARDS, GUIDE_GROUPS } from "@/lib/guides";
 import { tone } from "@/lib/tones";
@@ -38,6 +39,12 @@ export const Route = createFileRoute("/guides")({
   },
 });
 
+const BOOKS = GUIDE_GROUPS.map((g) => ({
+  id: g.id,
+  title: g.title,
+  count: GUIDE_CARDS.filter((c) => c.group === g.id).length,
+}));
+
 function Page() {
   return (
     <Layout
@@ -55,25 +62,36 @@ function Page() {
           />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="hero-bob container-x pt-8 pb-10 md:py-20 max-w-3xl text-cream">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/90">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link to="/" className="hover:underline">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-sunshine font-semibold">Guides</li>
-            </ol>
-          </nav>
-          <span className="eyebrow eyebrow-white mt-5">Guides</span>
-          <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
-            English class guides — <span className="text-sunshine">fees, fit, cities</span>
-          </h1>
-          <p className="mt-5 text-lg text-white/95">
-            Which course fits, what it costs, how long it takes. Straight answers before you pay.
-          </p>
+        <div className="container-x grid items-center gap-10 pt-8 pb-10 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+          <div className="hero-bob min-w-0 text-cream">
+            <nav aria-label="Breadcrumb" className="text-sm text-white/90">
+              <ol className="flex flex-wrap items-center gap-2">
+                <li>
+                  <Link to="/" className="hover:underline">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li className="text-sunshine font-semibold">Guides</li>
+              </ol>
+            </nav>
+            <span className="eyebrow eyebrow-white mt-5">Guides</span>
+            <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
+              English class guides — <span className="text-sunshine">fees, fit, cities</span>
+            </h1>
+            <p className="mt-5 text-lg text-white/95">
+              Which course fits, what it costs, how long it takes. Straight answers before you pay.
+            </p>
+            <p className="mt-3 text-base text-white/90">
+              Learn With Smile runs live online spoken English classes across India, in batches of
+              about 6 with the same teacher. These guides cover courses, fees, workplace English,
+              interviews and cities.
+            </p>
+            <div className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta tone="dark" facts={false} levelTest />
+            </div>
+          </div>
+          <Bookshelf books={BOOKS} />
         </div>
       </section>
 

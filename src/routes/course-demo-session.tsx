@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { Icon } from "@/components/Icon";
+import { AdmitOne } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { FaqSection } from "@/components/FaqSection";
@@ -73,53 +74,56 @@ function DemoSessionPage() {
           />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x pt-8 pb-10 sm:py-16 md:py-24">
-          <div className="hero-bob text-cream max-w-3xl">
-            <span className="eyebrow eyebrow-white">
-              <Icon name="play" size={14} /> One live class
-            </span>
-            <h1 className="mt-4 text-3xl font-extrabold leading-[1.05] text-cream sm:text-4xl md:text-6xl">
-              Demo Class: <span className="text-sunshine">see the class before you join</span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-white sm:text-lg">
-              {fee(
-                "One real live class of the course a teacher placed you in, for ₹199. Join within 48 hours and it is adjusted in your fee.",
-              )}
+        <div className="container-x grid items-center gap-10 pt-8 pb-10 sm:py-16 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+          <div className="min-w-0">
+            <div className="hero-bob text-cream max-w-3xl">
+              <span className="eyebrow eyebrow-white">
+                <Icon name="play" size={14} /> One live class
+              </span>
+              <h1 className="mt-4 text-3xl font-extrabold leading-[1.05] text-cream sm:text-4xl md:text-6xl">
+                Demo Class: <span className="text-sunshine">see the class before you join</span>
+              </h1>
+              <p className="mt-4 max-w-2xl text-base text-white sm:text-lg">
+                {fee(
+                  "One real live class of the course a teacher placed you in, for ₹199. Join within 48 hours and it is adjusted in your fee.",
+                )}
+              </p>
+            </div>
+            <div className="mt-6 grid w-full max-w-md grid-cols-1 overflow-hidden rounded-2xl text-left min-[420px]:grid-cols-2">
+              <div className="bg-brand-deep px-4 py-3 text-white">
+                <p className="text-[11px] font-display font-bold uppercase leading-tight tracking-[0.12em] text-white/90">
+                  One class
+                </p>
+                <p className="mt-1 font-display text-3xl font-extrabold leading-none text-white sm:text-4xl">
+                  {fee("₹199")}
+                </p>
+                <p className="mt-1 text-xs font-semibold text-white/90">
+                  60 or 90 min · tax included
+                </p>
+              </div>
+              <div className="border-t-2 border-ink/10 bg-paper px-4 py-3 text-ink min-[420px]:border-t-0 min-[420px]:border-l-2">
+                <p className="text-[11px] font-display font-bold uppercase leading-tight tracking-[0.12em]">
+                  If you join
+                </p>
+                <p className="mt-1 font-display text-xl font-extrabold leading-tight sm:text-2xl">
+                  Adjusted in your fee
+                </p>
+                <p className="mt-1 text-xs font-semibold">within 48 hours</p>
+              </div>
+            </div>
+            <div className="mt-7" data-cta-location="hero">
+              {book}
+            </div>
+            <p className="mt-3 max-w-xl text-sm font-semibold text-white/95">
+              After your level check.{" "}
+              <Link to={LEVEL_TEST_PATH} className="text-sunshine underline">
+                Not checked yet? Start here
+              </Link>
+              .
             </p>
+            <PaymentTrust tone="dark" className="mt-4" />
           </div>
-          <div className="mt-6 grid w-full max-w-md grid-cols-1 overflow-hidden rounded-2xl text-left min-[420px]:grid-cols-2">
-            <div className="bg-brand-deep px-4 py-3 text-white">
-              <p className="text-[11px] font-display font-bold uppercase leading-tight tracking-[0.12em] text-white/90">
-                One class
-              </p>
-              <p className="mt-1 font-display text-3xl font-extrabold leading-none text-white sm:text-4xl">
-                {fee("₹199")}
-              </p>
-              <p className="mt-1 text-xs font-semibold text-white/90">
-                60 or 90 min · tax included
-              </p>
-            </div>
-            <div className="border-t-2 border-ink/10 bg-paper px-4 py-3 text-ink min-[420px]:border-t-0 min-[420px]:border-l-2">
-              <p className="text-[11px] font-display font-bold uppercase leading-tight tracking-[0.12em]">
-                If you join
-              </p>
-              <p className="mt-1 font-display text-xl font-extrabold leading-tight sm:text-2xl">
-                Adjusted in your fee
-              </p>
-              <p className="mt-1 text-xs font-semibold">within 48 hours</p>
-            </div>
-          </div>
-          <div className="mt-7" data-cta-location="hero">
-            {book}
-          </div>
-          <p className="mt-3 max-w-xl text-sm font-semibold text-white/95">
-            After your level check.{" "}
-            <Link to={LEVEL_TEST_PATH} className="text-sunshine underline">
-              Not checked yet? Start here
-            </Link>
-            .
-          </p>
-          <PaymentTrust tone="dark" className="mt-4" />
+          <AdmitOne />
         </div>
       </section>
 

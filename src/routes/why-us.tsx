@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ConsultButton } from "@/components/ConsultCta";
+import { ConsultButton, ConsultCta } from "@/components/ConsultCta";
 import { PAGES, RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
@@ -11,12 +11,11 @@ import {
   CoverageStrip,
 } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
-import { SnapshotCard, SnapIcons } from "@/components/SnapshotCard";
+import { HonestBill } from "@/components/snapshots/PageSnapshots";
 import { BoloMention } from "@/components/bolo/BoloSections";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
 import { CHAT_CTA, CHAT_MSG } from "@/lib/whatsapp";
-import { feeHeadline } from "@/lib/fees";
 
 export const Route = createFileRoute("/why-us")({
   component: Page,
@@ -124,45 +123,23 @@ function Page() {
               A teacher who knows your name. 500+ learners, 7 years, about 6 in a batch. You speak
               every class. Kolkata and live online across India. From ₹1,199/mo, inclusive of taxes.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <WaButton message={wa} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <ConsultButton size="lg" />
-              <Link to="/english-institute-comparison-india" className="btn btn-white btn-lg">
-                Compare the market
+            <p className="mt-3 text-base text-white/90">
+              Every monthly course includes live classes with the same teacher, the Bolo practice
+              app and a weekly review of your speaking.{" "}
+              <Link
+                to="/english-institute-comparison-india"
+                className="font-semibold text-sunshine underline underline-offset-4"
+              >
+                Compare us with other institutes
               </Link>
+            </p>
+            <div className="mt-6 max-w-xl" data-cta-location="hero">
+              <ConsultCta tone="dark" message={wa} facts={false} levelTest />
             </div>
           </div>
           <div className="flex w-full min-w-0 justify-center lg:block">
             <div className="relative w-full max-w-[28rem] lg:max-w-none">
-              <SnapshotCard
-                badge={`Why ${RATING.count} Google reviews`}
-                eyebrow="What you actually get"
-                headline={feeHeadline("₹1,199/month")}
-                subnote="inclusive of taxes · Kolkata-born · heard across India"
-                rows={[
-                  {
-                    tone: "brand",
-                    icon: SnapIcons.cap,
-                    big: "100%",
-                    small: "Live teacher. Knows your name.",
-                  },
-                  {
-                    tone: "indigo",
-                    icon: SnapIcons.refresh,
-                    big: "1 min",
-                    small: "Level check, then a teacher hears you",
-                  },
-                  {
-                    tone: "coral",
-                    icon: SnapIcons.people,
-                    big: "You speak",
-                    small: "A group of around 6 — not the back row",
-                  },
-                ]}
-                footer={`${RATING_DISPLAY} ${RATING.source} · 11 states · 10am–midnight IST every day`}
-              />
+              <HonestBill />
               <BoloMention />
             </div>
           </div>

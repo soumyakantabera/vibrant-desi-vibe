@@ -22,6 +22,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./styles/mascots.css";
+@import "./styles/snapshots.css";
 
 @layer base {
   button:not(:disabled),
@@ -1690,59 +1691,6 @@ html.js [data-viz="in"] .viz-draw {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     0 6px 16px -8px rgba(0, 0, 0, 0.45);
-}
-/* Quick-check answers: green yes, sunshine maybe, coral not yet. Ink text
-   on light, saturated fills stays above 7:1. */
-.btn.qc-btn {
-  color: var(--ink);
-  border: 0;
-  border-radius: 100vmax;
-  font-weight: 800;
-}
-.btn.qc-2 {
-  background: #3ee08a;
-}
-.btn.qc-2:hover {
-  background: #5cf09e;
-}
-.btn.qc-1 {
-  background: var(--sunshine);
-}
-.btn.qc-1:hover {
-  background: #ffb51f;
-}
-.btn.qc-0 {
-  background: #ff9a8a;
-}
-.btn.qc-0:hover {
-  background: #ffb0a3;
-}
-.btn.qc-full {
-  background: #ffffff;
-  color: var(--ink);
-  border: 0;
-  border-radius: 100vmax;
-  font-weight: 800;
-}
-.btn.qc-full:hover {
-  background: #fff7df;
-}
-.btn.qc-btn,
-.btn.qc-full {
-  padding: 0.5rem 0.6rem;
-  line-height: 1.15;
-}
-.hero-teal .btn.qc-btn,
-.hero-teal .btn.qc-btn *,
-.hero-teal .btn.qc-full,
-.hero-teal .btn.qc-full * {
-  color: var(--ink);
-}
-/* The one-question level check in the hero: a bright card, not a grey veil. */
-.quick-check {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 /* Desktop hero snapshot: a white class window tilted left side up, floating
    over a brand-green card. Theme colours only. */

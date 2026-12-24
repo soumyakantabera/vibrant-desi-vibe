@@ -14,9 +14,10 @@ import { FaqSection } from "@/components/FaqSection";
 import { usePhone } from "@/hooks/use-phone";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { SmartImage } from "@/components/SmartImage";
-import { CountUp, VizIn } from "@/components/viz/Viz";
+import { VizIn } from "@/components/viz/Viz";
 import { GdpiCalendar } from "@/components/gdpi/GdpiCalendar";
 import { GdpiFee } from "@/components/gdpi/GdpiGolden";
+import { CallLetter } from "@/components/snapshots/CallLetter";
 import { IMG } from "@/lib/images";
 import { CourseTeachers } from "@/components/CourseEducator";
 import { CourseAnswer, CourseLevelCta } from "@/components/course/CourseStory";
@@ -115,84 +116,6 @@ function jumpTo(e: { preventDefault: () => void }, href: string) {
 }
 
 /* ------------------------------------------------------------------ hero */
-
-function PassCard() {
-  const rows: { k: string; v: string; dot: string }[] = [
-    { k: "Duration", v: "1 month", dot: "bg-brand" },
-    { k: "Live classes", v: "13 · 3–4 a week", dot: "bg-teal" },
-    { k: "Week 1", v: "4 × private 1:1", dot: "bg-sunshine" },
-    { k: "Weeks 2–4", v: "9 × HR, GD & panel", dot: "bg-indigo-pop" },
-    { k: "Batch", v: "6–8 learners", dot: "bg-coral" },
-  ];
-  return (
-    <VizIn eager className="brut relative overflow-hidden" aria-label="Course at a glance">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand-soft"
-      />
-      <div className="relative p-5 md:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <span className="brut-tag">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-wa opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-wa" />
-            </span>
-            Enrolling · next batch
-          </span>
-          <span className="brut-sticker-r rounded-2xl px-3 py-2 text-center font-display font-extrabold leading-tight text-ink shadow-[0_14px_28px_-14px_rgba(242,164,15,.95)] g-private">
-            ₹0
-            <span className="block text-[0.65rem] tracking-widest uppercase">admission</span>
-          </span>
-        </div>
-        <p className="mt-3 text-xs font-bold uppercase tracking-wider text-ink/80">
-          GDPI Preparation · full month
-        </p>
-        <p className="mt-1 brut-num text-6xl md:text-7xl g-text">
-          <CountUp value={GDPI.fee} prefix="₹" />
-        </p>
-        <p className="mt-2 text-sm font-semibold text-ink/80">
-          {`Inclusive of taxes · ${GDPI.classes} live classes in 4 weeks`}
-        </p>
-        <dl className="mt-5 grid gap-2.5 border-t border-border pt-4">
-          {rows.map((r, i) => (
-            <div
-              key={r.k}
-              className="viz-pop flex items-center justify-between gap-3"
-              style={d(120 + i * 70)}
-            >
-              <dt className="flex items-center gap-2.5 text-sm font-semibold text-ink/80">
-                <span className={`h-2.5 w-2.5 rounded-full ${r.dot}`} />
-                {r.k}
-              </dt>
-              <dd className="font-display font-extrabold text-ink">{r.v}</dd>
-            </div>
-          ))}
-        </dl>
-        {/* The whole month as one strip of 13 gradient bars. */}
-        <div className="mt-5" aria-hidden="true">
-          <div className="grid grid-cols-13 items-end gap-1.5">
-            {GDPI_WEEKS.flatMap((w) => w.classes).map((c, i) => (
-              <span
-                key={c.n}
-                className={`viz-col rounded-md ${KIND_STYLE[c.kind].fill} ${c.kind === "mock" ? "h-14" : c.kind === "private" ? "h-8" : "h-11"}`}
-                style={d(300 + i * 45)}
-              />
-            ))}
-          </div>
-          <div className="mt-2 grid grid-cols-[4fr_3fr_3fr_3fr] gap-1.5 text-center text-[0.7rem] font-display font-bold uppercase tracking-wider text-ink/80">
-            <span>Week 1 · 1:1</span>
-            <span>Week 2</span>
-            <span>Week 3</span>
-            <span>Week 4</span>
-          </div>
-        </div>
-      </div>
-      <div className="relative bg-gradient-to-r from-brand to-teal px-5 py-2.5 text-center text-xs font-bold tracking-wide text-white">
-        No admission fee · No registration fee · One payment
-      </div>
-    </VizIn>
-  );
-}
 
 /**
  * The page's paired buttons: book the course consultation (through the level
@@ -297,9 +220,7 @@ function Hero() {
           </p>
           <PaymentTrust tone="dark" className="mt-4" />
         </div>
-        <div className="relative mx-auto w-full max-w-[28rem]">
-          <PassCard />
-        </div>
+        <CallLetter />
       </div>
     </section>
   );

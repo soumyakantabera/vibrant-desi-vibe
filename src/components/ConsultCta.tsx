@@ -4,7 +4,7 @@ import { FactBlocks, type FactBlock } from "./FactBlocks";
 import { Icon } from "./Icon";
 import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref } from "@/lib/whatsapp";
 import { CONSULTATION_PATH } from "@/lib/consultation";
-import { LEVEL_OPTIONS, LEVEL_QUESTIONS, LEVEL_TEST_PATH } from "@/lib/level-test";
+import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { nextDatesLine } from "@/lib/batch-dates";
 import { usePageLabel } from "@/lib/use-page-label";
 
@@ -43,7 +43,7 @@ export function ConsultCta({
   /** Show the facts line under the buttons. */
   facts?: boolean;
   factsText?: string;
-  /** Add a "Check your level" button beside WhatsApp (course heroes). */
+  /** Page heads: one full-width button, then the level test and WhatsApp as two text links. */
   levelTest?: boolean;
   /** Course slug, so the hero can show that course's next batch date. */
   courseSlug?: string;
@@ -94,53 +94,33 @@ export function ConsultCta({
       {levelTest && dates && (
         <p className={`mt-2 text-center text-[13px] font-semibold ${sub}`}>{dates}</p>
       )}
-      {levelTest && (
-        <div
-          className={`mt-2.5 rounded-2xl p-2 sm:p-2.5 ${dark ? "quick-check" : "bg-amber-soft"}`}
-        >
-          <p
-            className={`text-[13px] font-display font-bold leading-snug ${dark ? "text-white" : "text-ink"}`}
-          >
-            Can you {LEVEL_QUESTIONS[0].charAt(0).toLowerCase()}
-            {LEVEL_QUESTIONS[0].slice(1).replace(/\.$/, "?")}
-          </p>
-          <div className="mt-2 grid grid-cols-3 gap-1.5 sm:gap-2">
-            {LEVEL_OPTIONS.map((o) => (
-              <a
-                key={o.points}
-                href={`${LEVEL_TEST_PATH}?q1=${o.points}#level-test`}
-                className={`btn qc-btn qc-${o.points} min-h-[40px] justify-center px-2 text-center text-[13px]`}
-                data-cta-goal="hero_quick_check"
-              >
-                {o.label}
-              </a>
-            ))}
-          </div>
-          <Link
-            to={LEVEL_TEST_PATH}
-            hash="level-test"
-            className="btn qc-full mt-1.5 min-h-[40px] w-full justify-center text-[13px]"
-            data-cta-goal="level_test"
-          >
-            <Icon name="target" size={16} />
-            <span>Take the full level test</span>
-            <span className="font-semibold opacity-70">· 1 min, 7 taps</span>
-          </Link>
-        </div>
-      )}
       {levelTest ? (
-        <p className={`mt-1 ${center ? "" : "text-center"}`}>
-          <a
-            href={chatHref(chatMessage ?? message, page)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 px-2 text-[15px] font-semibold underline underline-offset-4 ${dark ? "text-white" : "text-brand-deep"}`}
-            data-cta-goal="whatsapp_chat"
-          >
-            <BrandIcon name="whatsapp" size={16} color={dark ? "#ffffff" : "#0b6e3a"} />
-            <span>or ask on WhatsApp</span>
-          </a>
-        </p>
+        <ul
+          className={`mt-2 flex flex-wrap justify-center gap-x-6 text-[15px] font-semibold ${dark ? "text-white" : "text-brand-deep"}`}
+        >
+          <li>
+            <Link
+              to={LEVEL_TEST_PATH}
+              hash="level-test"
+              className="inline-flex min-h-[44px] items-center gap-1.5 underline underline-offset-4"
+              data-cta-goal="level_test"
+            >
+              <Icon name="target" size={16} /> Check your level in 1 minute
+            </Link>
+          </li>
+          <li>
+            <a
+              href={chatHref(chatMessage ?? message, page)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 underline underline-offset-4"
+              data-cta-goal="whatsapp_chat"
+            >
+              <BrandIcon name="whatsapp" size={16} color={dark ? "#ffffff" : "#0b6e3a"} />
+              {CHAT_CTA}
+            </a>
+          </li>
+        </ul>
       ) : (
         <p className={`mt-2 sm:hidden ${center ? "" : "text-center"}`}>
           <a

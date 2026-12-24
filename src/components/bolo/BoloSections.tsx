@@ -198,9 +198,6 @@ export function BoloHero() {
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <TryBoloButton size="lg" />
-            <WaButton message={BOLO_WA} variant="wa" size="lg" goal="bolo_hero">
-              Ask about Bolo on WhatsApp
-            </WaButton>
             <Link to="/course-consultation" className="btn btn-outline btn-lg">
               Book a consultation
             </Link>
@@ -217,7 +214,9 @@ export function BoloHero() {
           </div>
         </div>
         <div>
-          <LazyBoloPhone label="Bolo app preview" />
+          <div className="bolo-tilt">
+            <LazyBoloPhone label="Bolo app preview" />
+          </div>
           <Illustration>Illustration with sample content. Try the grammar question.</Illustration>
         </div>
       </div>

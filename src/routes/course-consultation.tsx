@@ -5,6 +5,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { Icon, type IconName } from "@/components/Icon";
 import { Layout } from "@/components/Layout";
 import { LevelTest } from "@/components/LevelTest";
+import { PrescriptionPad } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
 import {
   CONSULTATION,
@@ -55,50 +56,53 @@ function Page() {
           />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x relative max-w-3xl pt-8 pb-10 text-cream md:py-20">
-          <span className="eyebrow eyebrow-white">
-            <Icon name="compass" size={14} /> Live course consultation
-          </span>
-          <h1 className="mt-3 text-[2rem] leading-[1.08] text-cream md:text-6xl">
-            Talk to an English teacher <span className="text-sunshine">before you join.</span>
-          </h1>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {CONSULTATION.pills.map((pill, i) => (
-              <li
-                key={pill}
-                className={`label-shape px-3 py-1.5 text-xs font-display font-extrabold ${
-                  ["tint-red", "tint-blue", "tint-saffron", "tint-violet"][i % 4]
-                }`}
-              >
-                <span>{pill}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 max-w-md" data-consult-cta>
-            <a
-              href="#level-test"
-              className="btn btn-sun btn-lg consult-btn w-full"
-              data-cta-goal="consultation"
-            >
-              <Icon name="compass" size={19} />
-              <span>{DEMO_CTA}</span>
-            </a>
-            <p className="mt-1.5 text-center text-[13px] font-semibold text-white">
-              {CONSULT_SUBTITLE}
-            </p>
-            <p className="mt-1 text-center text-sm">
+        <div className="container-x grid items-center gap-10 pt-8 pb-10 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+          <div className="min-w-0 text-cream">
+            <span className="eyebrow eyebrow-white">
+              <Icon name="compass" size={14} /> Live course consultation
+            </span>
+            <h1 className="mt-3 text-[2rem] leading-[1.08] text-cream md:text-6xl">
+              Talk to an English teacher <span className="text-sunshine">before you join.</span>
+            </h1>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {CONSULTATION.pills.map((pill, i) => (
+                <li
+                  key={pill}
+                  className={`label-shape px-3 py-1.5 text-xs font-display font-extrabold ${
+                    ["tint-red", "tint-blue", "tint-saffron", "tint-violet"][i % 4]
+                  }`}
+                >
+                  <span>{pill}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 max-w-md" data-consult-cta>
               <a
-                href={chatHref(undefined, page)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-display font-bold text-white underline underline-offset-4"
-                data-cta-goal="whatsapp_chat"
+                href="#level-test"
+                className="btn btn-sun btn-lg consult-btn w-full"
+                data-cta-goal="consultation"
               >
-                <BrandIcon name="whatsapp" size={16} color="#ffffff" /> or{" "}
-                {CHAT_CTA.replace("Ask", "ask")}
+                <Icon name="compass" size={19} />
+                <span>{DEMO_CTA}</span>
               </a>
-            </p>
+              <p className="mt-1.5 text-center text-[13px] font-semibold text-white">
+                {CONSULT_SUBTITLE}
+              </p>
+              <p className="mt-1 text-center text-sm">
+                <a
+                  href={chatHref(undefined, page)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-display font-bold text-white underline underline-offset-4"
+                  data-cta-goal="whatsapp_chat"
+                >
+                  <BrandIcon name="whatsapp" size={16} color="#ffffff" /> or{" "}
+                  {CHAT_CTA.replace("Ask", "ask")}
+                </a>
+              </p>
+            </div>
           </div>
+          <PrescriptionPad />
         </div>
       </section>
 
