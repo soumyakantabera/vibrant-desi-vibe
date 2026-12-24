@@ -1674,11 +1674,13 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/english-for-working-professionals-india": {
     path: "/english-for-working-professionals-india",
-    title: "English for Working Professionals India",
+    title: "English Speaking Course for Working Professionals",
     description:
-      "Keep the job, speak better English. Live afternoon, evening and night IST batches of about 6. Interactive Speaking ₹1,599, Intermediate ₹1,999 a month.",
+      "Live online English speaking course for working professionals in India: evening and night batches of about 6, for meetings and grammar. From ₹1,599/month.",
     shortTitle: "Working professionals",
     keywords: [
+      "english speaking course for working professionals",
+      "english speaking course for working professionals online",
       "english classes for working professionals india",
       "evening spoken english classes india",
       "evening english class for job holders",
@@ -1693,6 +1695,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
     dateModified: "2026-12-24",
     faqs: [
       {
+        q: "Which English speaking course is right for working professionals?",
+        a: "Choose by the problem. If you know the point but freeze in meetings and calls, Interactive Speaking: ₹1,599/month, 3 months. If you speak easily but repeat the same grammar mistakes, Intermediate English Communication: ₹1,999/month, 4 months. Both have 2 live classes a week of 90 minutes, about 6 learners. A teacher hears you before you pay.",
+      },
+      {
         q: "Can I learn English while working a full-time job in India?",
         a: "Yes. Learn With Smile runs afternoon, evening and night live batches on IST. The class is live; the recording is revision if a release or a shift overruns. Interactive Speaking (₹1,599/month) is for freezing in meetings and calls; Intermediate English Communication (₹1,999/month) is for the same grammar mistakes coming back. If full sentences are still shaky, start with Communication Fundamentals (₹1,399/month). About 6 learners. Aditya did Business English while in a back-office role and moved to BI Analyst. Vikram cleared a bank promotion board in Delhi.",
       },
@@ -1706,7 +1712,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Can I improve my English while working full time?",
-        a: "Yes, if the plan fits a working week: two live classes and about 15 minutes a day. Learn With Smile runs afternoon, evening and night batches for this reason. Recordings help when a shift overruns, but speaking practice only happens live.",
+        a: "Yes, if the plan fits a working week: 2 or 3 live classes a week, with practice in between whenever you have time. Learn With Smile runs afternoon, evening and night batches for this reason. Recordings help when a shift overruns, but speaking practice only happens live.",
       },
     ],
   },

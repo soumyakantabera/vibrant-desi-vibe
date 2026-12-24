@@ -854,10 +854,10 @@ const LEAD_POSTS: BlogPost[] = [
   },
   {
     slug: "english-mistakes-at-work",
-    title: "English Mistakes at Work: What Experienced Professionals Still Get Wrong",
-    seoTitle: "English Mistakes at Work and How to Correct Them",
+    title: "How to Avoid Grammar Mistakes While Speaking English at Work",
+    seoTitle: "How to Avoid Grammar Mistakes While Speaking English",
     description:
-      "You work in English and people understand you, but the same mistakes repeat. Correct “revert back”, “discuss about”, tense slips, and find your own three.",
+      "The same grammar mistakes keep coming out at work? Find your three, fix “discuss about” and tense slips, and learn what to do when you hear one mid-sentence.",
     excerpt:
       "Nobody at work will tell you. The ones worth fixing first, why they matter, and a two-week way to stop them.",
     tag: "Workplace English",
@@ -866,18 +866,28 @@ const LEAD_POSTS: BlogPost[] = [
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
     dateModified: "2026-12-24",
-    readingTime: 3,
-    wordCount: 516,
+    readingTime: 4,
+    wordCount: 729,
     relatedCourses: ["/course-intermediate-english", "/course-interactive-speaking"],
     keywords: [
+      "how to avoid grammar mistakes while speaking english",
+      "how to correct grammar mistakes while speaking",
       "common english mistakes at work",
       "common mistakes in professional english",
       "do the needful correct english",
       "how to improve english grammar for office",
     ],
     shortAnswer:
-      "Fix the mistakes you repeat, not all of them. Common ones are “discuss about” (discuss), “revert back” (get back to you), “I am working here since 2021” (I have worked here since) and “I have sent it yesterday” (I sent it yesterday). Record two minutes about your work, mark what repeats, and practise three correct sentences for two weeks.",
+      "Find the three mistakes you repeat, practise the correct sentence for each about your own work, and speak in shorter sentences. Common ones are “discuss about” (discuss), “revert back” (get back to you), “I am working here since 2021” (I have worked here since) and “I have sent it yesterday” (I sent it yesterday). To find yours, record two minutes about your work and mark what comes up twice.",
     faqs: [
+      {
+        q: "How can I avoid grammar mistakes while speaking English?",
+        a: "Record two minutes of yourself, find the three mistakes that repeat, and practise the correct sentence for each about your real work. Speak in shorter sentences, and say the time word first (“Yesterday I sent it”), because it reminds you of the tense.",
+      },
+      {
+        q: "Should I correct myself in the middle of a call?",
+        a: "Yes, once, if the mistake changes the fact, such as when something happened. Say the right version and continue. If the meaning is clear, let it go.",
+      },
       {
         q: "Is “do the needful” wrong?",
         a: "It is common in Indian offices and not a grammar mistake. It is unclear, because it does not say what to do, and people outside India may not know it. Name the action and the date.",
@@ -1496,24 +1506,29 @@ const RAW_POSTS: BlogPost[] = [
   },
   {
     slug: "english-for-office-meetings",
-    title: "English for Office Meetings: 12 Phrases You Can Actually Use",
-    seoTitle: "English for Office Meetings: Practical Phrases",
+    title: "How to Speak in Meetings With Confidence: Phrases for the Office",
+    seoTitle: "How to Speak in Meetings With Confidence, in English",
     description:
-      "Practical English for entering meetings, giving updates, clarifying, disagreeing and closing with decisions — written for Indian working professionals.",
+      "Speak up in meetings without freezing: prepare one point, enter with a short sentence, then stop. Phrases for updates, questions, disagreeing and closing.",
     excerpt:
-      "Useful meeting English for updates, questions and disagreement — without corporate jargon.",
+      "What to say when your mind goes blank, and plain sentences for updates, questions and disagreeing.",
     tag: "Workplace English",
     img: "presentation",
     imgAlt: "Indian professional speaking during an online office meeting",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-24",
     readingTime: 6,
-    wordCount: 950,
-    relatedCourses: ["/course-interactive-speaking"],
-    keywords: ["english for office meetings india", "meeting phrases for indian professionals"],
+    wordCount: 1151,
+    relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
+    keywords: [
+      "how to speak in meetings with confidence",
+      "how to speak up in meetings",
+      "english for office meetings india",
+      "meeting phrases for indian professionals",
+    ],
     shortAnswer:
-      "Enter, update, clarify, disagree, close. Twelve ordinary sentences beat corporate vocabulary you cannot retrieve when three people are waiting.",
+      "Prepare one point before the meeting. Enter with a short sentence such as “Can I add one point here?” Say the point first, then one reason, and stop. If your mind goes blank, say “Let me start with the main point” and give the result in one line. Ordinary sentences are easier to find under pressure than corporate vocabulary.",
     howTo: {
       name: "Speak in an office meeting in English",
       description:
@@ -1528,6 +1543,14 @@ const RAW_POSTS: BlogPost[] = [
       ],
     },
     faqs: [
+      {
+        q: "Why do I freeze in meetings when I know English?",
+        a: "Knowing English and finding a sentence while people wait are different skills. In a meeting you listen, think and speak at once. Short prepared entry lines help, and so does practice with people who interrupt you. Reading more grammar usually does not fix this one.",
+      },
+      {
+        q: "Which course helps me speak confidently in meetings?",
+        a: "Interactive Speaking, if you know the point but freeze: 2 live classes a week of 90 minutes, about 6 learners, ₹1,599/month for a 3-month course. If you speak but repeat the same grammar mistakes, Intermediate English Communication, ₹1,999/month. A teacher hears you before you pay.",
+      },
       {
         q: "How do I speak up in an office meeting in English?",
         a: "Prepare one outcome you need from the meeting, then use a short entry sentence such as “Can I add one point here?” and make a single point. A short sentence you can retrieve under pressure is worth more than an impressive one that disappears when three people are waiting.",

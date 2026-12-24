@@ -185,6 +185,8 @@ Then search "learn with smile spoken english fees" once a week. Stop when no res
 
 **Done:** 22 work, professional and interview pages name their own course and fee in the shared parts (`src/lib/work-pages.ts`); the articles among them link to `/course-business-english`; the comparison page has the four rivals, and says Cambly sells small groups. **Not done:** the work question at the top of the two course pages.
 
+**Four pages rewritten the same day** so each answers one buyer question first: `/blog/english-for-office-meetings` (speak in meetings with confidence), `/blog/english-mistakes-at-work` (avoid grammar mistakes while speaking), `/english-for-working-professionals-india` (which course suits working professionals) and `/intermediate-spoken-english-course-india` (intermediate or advanced). Addresses did not change. Compare their Search Console queries four weeks after they go live.
+
 - On work and professional pages, the first fee should be **₹1,599 or ₹1,999**, with the course named beside it.
 - Link every work post to `/course-business-english`.
 - On the two course pages, open with a work question. Example: "Can you explain a delay to a client without preparing first?"
