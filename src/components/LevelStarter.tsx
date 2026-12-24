@@ -1,4 +1,4 @@
-import { BrandIcon } from "./BrandIcon";
+import { BrandIcon, GoogleG } from "./BrandIcon";
 import { Icon } from "./Icon";
 import { LEVEL_OPTIONS, LEVEL_QUESTIONS, LEVEL_TAPS, LEVEL_TEST_PATH } from "@/lib/level-test";
 import { RATING } from "@/lib/rating";
@@ -44,7 +44,7 @@ const question = `Can you ${LEVEL_QUESTIONS[0].charAt(0).toLowerCase()}${LEVEL_Q
 export function LevelStarter({ courseSlug, chat }: { courseSlug?: string; chat: string }) {
   const here = STEPS.find((s) => s.slug === courseSlug);
   return (
-    <div className="mt-3 sm:hidden">
+    <div className="mx-auto mt-3 max-w-[20.5rem] min-[350px]:px-2 sm:hidden">
       <div className="rounded-2xl bg-white p-3 text-ink shadow-md" data-level-starter="">
         <p className="flex items-center justify-between gap-2 text-xs font-bold text-ink/75">
           <span className="inline-flex items-center gap-1.5 text-brand-deep">
@@ -90,7 +90,7 @@ export function LevelStarter({ courseSlug, chat }: { courseSlug?: string; chat: 
                 {s.level}
               </span>
               <span
-                className={`mt-1 block rounded-sm py-0.5 text-[12px] leading-tight tracking-tight ${here === s ? "bg-ink font-bold text-white" : "font-semibold text-ink/80"}`}
+                className={`mt-1 block rounded-sm py-0.5 text-[12px] leading-tight tracking-tight ${here === s ? "-mx-0.5 bg-ink font-bold text-white" : "font-semibold text-ink/80"}`}
               >
                 {s.course}
               </span>
@@ -99,30 +99,37 @@ export function LevelStarter({ courseSlug, chat }: { courseSlug?: string; chat: 
         </ol>
       </div>
 
-      <div className="mt-2 grid grid-cols-[1.25fr_1fr] gap-2 text-white">
+      <div className="mt-2 grid grid-cols-[1fr_auto] gap-2 text-white">
         <a
           href={chat}
           target="_blank"
           rel="noopener noreferrer"
           data-cta-goal="whatsapp_chat"
-          className="flex min-h-12 items-center gap-2 rounded-xl bg-white/15 px-2.5 py-1 leading-tight"
+          className="flex min-h-12 items-center gap-1.5 rounded-xl bg-wa px-2 py-1 leading-tight text-ink shadow-md"
         >
-          <BrandIcon name="whatsapp" size={22} color="#ffffff" />
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white">
+            <BrandIcon name="whatsapp" size={18} />
+          </span>
           <span className="text-[12px]">
-            <b className="block text-white">{CHAT_CTA}</b>Reply within 24 hours
+            <b className="block">{CHAT_CTA}</b>Reply in 24 hours
           </span>
         </a>
         <a
           href={RATING.readUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-12 items-center gap-2 rounded-xl bg-white/15 px-2.5 py-1 leading-tight"
+          className="flex min-h-12 items-center gap-1.5 rounded-xl bg-tile-blue px-2 py-1 leading-tight text-white shadow-md"
         >
-          <span className="inline-flex items-center gap-0.5 font-display text-lg font-extrabold text-sunshine">
-            {RATING.value}
-            <Icon name="star" size={15} variant="fill" />
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white">
+            <GoogleG className="h-4 w-4" />
           </span>
-          <span className="text-[12px] text-white">{`${RATING.count} ${RATING.source} reviews`}</span>
+          <span className="text-[12px]">
+            <b className="flex items-center gap-1">
+              {RATING.value} <Icon name="star" size={13} variant="fill" className="text-sunshine" />{" "}
+              {RATING.source}
+            </b>
+            {`${RATING.count} reviews`}
+          </span>
         </a>
       </div>
     </div>
