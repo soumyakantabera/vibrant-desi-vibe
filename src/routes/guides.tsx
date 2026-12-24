@@ -4,7 +4,6 @@ import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
 import { ConsultCta } from "@/components/ConsultCta";
-import { PaymentTrust } from "@/components/PaymentTrust";
 import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { Bookshelf } from "@/components/snapshots/PageSnapshots";
@@ -120,26 +119,6 @@ function Page() {
           </section>
         );
       })}
-
-      <section
-        className="hero-light section-tight relative overflow-hidden"
-        data-cta-location="final_cta"
-      >
-        <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x text-cream">
-          <h2 className="text-cream section-title">Still not sure which room?</h2>
-          <p className="mb-6 mt-3 max-w-2xl text-white">
-            Book a course consultation. A teacher hears your English, names the gap and suggests one
-            course, or tells you that you do not need one yet.
-          </p>
-          <ConsultCta
-            tone="dark"
-            chatMessage="Hi, I read your guides and I'd like a course consultation."
-            facts={false}
-          />
-          <PaymentTrust tone="light" className="mt-8" />
-        </div>
-      </section>
       <FaqSection faqs={PAGES["/guides"].faqs ?? []} title="Before you pick a guide" />
     </Layout>
   );

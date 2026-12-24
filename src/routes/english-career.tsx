@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ConsultButton, ConsultCta } from "@/components/ConsultCta";
+import { ConsultCta } from "@/components/ConsultCta";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
-import { SectionHeader, WaButton } from "@/components/ui-bits";
+import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { MetroMap } from "@/components/snapshots/PageSnapshots";
 import { BoloMention } from "@/components/bolo/BoloSections";
@@ -14,7 +14,6 @@ import { PaymentTrust } from "@/components/PaymentTrust";
 import { CourseLadder } from "@/components/CourseVisuals";
 import { PAGES, abs, pageHead, COURSE_SEO } from "@/lib/seo";
 import { COURSE_CATEGORIES, type CourseSlug } from "@/lib/course-categories";
-import { CHAT_CTA } from "@/lib/whatsapp";
 import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
 import { GDPI } from "@/lib/gdpi";
 
@@ -230,30 +229,6 @@ function Page() {
         subtitle="Basic, Fundamentals, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
         waMessage="Hi, I want a course consultation to choose my spoken English course."
       />
-
-      <section className="section bg-brand-soft">
-        <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
-          <SmartImage
-            src={IMG.womanOffice}
-            className="rounded-2xl shadow-xl h-52 md:h-[360px] w-full"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-          <div>
-            <h2 className="section-title">Not sure which course fits?</h2>
-            <p className="mt-3 text-ink/85">
-              Tell us the goal — interview, office promotion, daily confidence — we'll recommend the
-              right course during 10am–midnight IST every day on WhatsApp.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <WaButton message={wa} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <ConsultButton size="lg" />
-            </div>
-            <PaymentTrust className="mt-5" />
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }

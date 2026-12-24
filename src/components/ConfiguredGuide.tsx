@@ -10,6 +10,7 @@ export function ConfiguredGuide({ path }: { path: string }) {
   const page = PAGES[path];
   const view = NEW_GUIDE_VIEWS[path];
   if (!page || !view) return createElement("p", null, "Guide missing.");
+  const video = PROOF_MEDIA.guideVideos[path];
   return (
     <GuidePage
       lang={page.lang}
@@ -31,39 +32,16 @@ export function ConfiguredGuide({ path }: { path: string }) {
       waMessage={view.waMessage}
       ctaTitle={view.ctaTitle}
       ctaBody={view.ctaBody}
-      faqOnPaper={GUIDE_VIDEO_PATHS.has(path)}
+      faqOnPaper={!!video}
     >
-      {GUIDE_VIDEO_PATHS.has(path) && <GuideVideo path={path} title={page.shortTitle} />}
-    </GuidePage>
-  );
-}
-
-/** Guides that carry a 3–5 minute teacher video slot (the Class 12 guides). */
-const GUIDE_VIDEO_PATHS = new Set([
-  "/spoken-english-after-class-12",
-  "/college-admission-interview-english",
-  "/first-year-college-english",
-  "/first-job-interview-after-12th",
-]);
-
-/** The teacher video once it exists; until then a plain placeholder block. */
-function GuideVideo({ path, title }: { path: string; title: string }) {
-  const video = PROOF_MEDIA.guideVideos[path];
-  return (
-    <section className="section bg-white" aria-label="Teacher video">
-      <div className="container-x max-w-3xl">
-        {video ? (
-          <ProofVideo video={video} />
-        ) : (
-          <div className="rounded-2xl border border-dashed border-ink/20 bg-brand-soft/40 p-6 text-center">
-            <p className="font-display font-extrabold text-ink">Teacher video</p>
-            <p className="mt-1 text-sm text-ink/75">
-              A 3–5 minute class clip on {title.toLowerCase()}, with the teacher's corrections, will
-              appear here.
-            </p>
+      {/* The teacher video, once one is set for this guide in proof-media.ts. */}
+      {video && (
+        <section className="section bg-white" aria-label="Teacher video">
+          <div className="container-x max-w-3xl">
+            <ProofVideo video={video} />
           </div>
-        )}
-      </div>
-    </section>
+        </section>
+      )}
+    </GuidePage>
   );
 }

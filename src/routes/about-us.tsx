@@ -1,8 +1,7 @@
-import { ConsultButton } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
-import { SectionHeader, FeatureCard, WaButton, MottoBand } from "@/components/ui-bits";
+import { SectionHeader, FeatureCard, MottoBand } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
@@ -184,23 +183,6 @@ function Page() {
               <p className="mt-2 text-sm font-semibold text-white/90 md:text-base">{s.label}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="section bg-brand-soft">
-        <div className="container-x">
-          <h2 className="section-title">Ready to learn the smile way?</h2>
-          <p className="mt-3 text-ink/85 max-w-xl">Chat on WhatsApp.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <ConsultButton size="lg" />
-            <WaButton
-              message="Hi, I want a course consultation to choose my spoken English course."
-              variant="wa"
-              size="lg"
-            >
-              Chat on WhatsApp
-            </WaButton>
-          </div>
         </div>
       </section>
     </Layout>

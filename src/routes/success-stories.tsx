@@ -1,9 +1,9 @@
-import { ConsultButton, ConsultCta } from "@/components/ConsultCta";
+import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { PAGES, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
-import { SectionHeader, WaButton } from "@/components/ui-bits";
+import { SectionHeader } from "@/components/ui-bits";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { IMG } from "@/lib/images";
 import { RailTickets } from "@/components/snapshots/PageSnapshots";
@@ -103,8 +103,8 @@ function Page() {
           <SectionHeader
             eyebrowTone="coral"
             eyebrow="Verified Stories"
-            title="6 Stories — Swipe or Scroll"
-            subtitle="Spoken, workplace, standups and interviews in the live rooms. Named learners. On mobile, swipe. On desktop, a grid."
+            title="6 learner stories"
+            subtitle="Spoken, workplace, standups and interviews in the live rooms. Named learners."
           />
           <TestimonialSlider items={STORIES} />
         </div>
@@ -118,25 +118,6 @@ function Page() {
         subtitle="What our learners achieved, and what English can and cannot do for you."
         waMessage="Hi, I read the success stories and I want a course consultation for spoken English."
       />
-
-      <section className="section bg-brand-soft">
-        <div className="container-x">
-          <h2 className="section-title">Want to be the next story?</h2>
-          <p className="mt-3 text-ink/85 max-w-xl">
-            Tell us your goal — we'll match you to the right course.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <ConsultButton size="lg" />
-            <WaButton
-              message="Hi, I want a course consultation to choose my spoken English course."
-              variant="wa"
-              size="lg"
-            >
-              Chat on WhatsApp
-            </WaButton>
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }

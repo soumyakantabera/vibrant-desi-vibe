@@ -1,5 +1,5 @@
 import { FROM_FEE, LINEUP, LINEUP_ORDER } from "@/lib/fees";
-import { ConsultButton, ConsultCta } from "@/components/ConsultCta";
+import { ConsultCta } from "@/components/ConsultCta";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import {
@@ -234,26 +234,6 @@ function Page() {
             {CO_EDUCATORS.map((e, i) => (
               <EducatorCard key={e.id} educator={e} reverse={i % 2 === 0} />
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="hero-light section relative overflow-hidden">
-        <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x relative">
-          <h2 className="text-cream section-title">Talk to the educators directly.</h2>
-          <p className="mt-3 text-white max-w-xl">
-            Tell us your goal and we'll match you to the right teacher. We reply on WhatsApp.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <WaButton
-              message="Hi, I want a course consultation with Sunanda for spoken English."
-              variant="wa"
-              size="lg"
-            >
-              {CHAT_CTA}
-            </WaButton>
-            <ConsultButton size="lg" />
           </div>
         </div>
       </section>

@@ -1,21 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ConsultButton, ConsultCta } from "@/components/ConsultCta";
+import { ConsultCta } from "@/components/ConsultCta";
 import { PAGES, RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
-import {
-  SectionHeader,
-  FeatureCard,
-  WaButton,
-  GuidesStrip,
-  CoverageStrip,
-} from "@/components/ui-bits";
+import { SectionHeader, FeatureCard, GuidesStrip, CoverageStrip } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { HonestBill } from "@/components/snapshots/PageSnapshots";
 import { BoloMention } from "@/components/bolo/BoloSections";
 import { IMG } from "@/lib/images";
 import { SmartImage } from "@/components/SmartImage";
-import { CHAT_CTA, CHAT_MSG } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/why-us")({
   component: Page,
@@ -238,32 +231,6 @@ function Page() {
         subtitle="From ₹1,199/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6."
         waMessage="Hi, I want a course consultation to know how your spoken English classes work."
       />
-
-      <section className="section bg-brand-soft">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <SmartImage
-            src={IMG.womanLaptop}
-            className="h-52 w-full rounded-2xl shadow-xl md:h-[360px]"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            position="center 22%"
-          />
-          <div>
-            <h2 className="section-title">Ready to start?</h2>
-            <p className="mt-3 text-ink/85">
-              Chat on WhatsApp. 7 years, 500+ learners, from ₹1,199/mo, inclusive of taxes.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <WaButton message={wa} variant="wa" size="lg">
-                {CHAT_CTA}
-              </WaButton>
-              <ConsultButton size="lg" />
-              <Link to="/english-class-fees-india" className="btn btn-outline">
-                See fees in India
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }

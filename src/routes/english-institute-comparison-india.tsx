@@ -215,21 +215,6 @@ function Page() {
         subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day."
         waMessage={waMessage}
       />
-
-      <section
-        className="hero-light section-tight relative overflow-hidden"
-        data-cta-location="final_cta"
-      >
-        <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x text-cream">
-          <h2 className="text-cream section-title">Compare in a class.</h2>
-          <p className="mb-6 mt-3 max-w-2xl text-white">
-            About 6 learners. Basic, Communication Fundamentals, Intermediate, Interactive Speaking
-            and GDPI & Interview Preparation, from ₹1,199/month inclusive of taxes.
-          </p>
-          <ConsultCta tone="dark" chatMessage={waMessage} facts={false} />
-        </div>
-      </section>
     </Layout>
   );
 }
