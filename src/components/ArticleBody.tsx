@@ -223,7 +223,10 @@ function BlockView({ block, section }: { block: Block; section: number }) {
       // columns never scroll sideways on a phone. The explicit roles keep the
       // table semantics that `display: block` would otherwise drop.
       return (
-        <figure className="mt-6">
+        <figure
+          className="mt-6"
+          aria-label={block.caption ? undefined : `Table: ${block.head.filter(Boolean).join(", ")}`}
+        >
           <div
             data-swipe=""
             tabIndex={0}

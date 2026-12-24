@@ -101,13 +101,7 @@ function Hero() {
   return (
     <section className="hero-teal relative overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <SmartImage
-          src={IMG.heroClass}
-          alt="Learners in a live online class"
-          fill
-          priority
-          sizes="100vw"
-        />
+        <SmartImage src={IMG.heroClass} fill priority sizes="100vw" />
         <div className="absolute inset-0 hero-veil" />
       </div>
       <div className="container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-10 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
@@ -340,7 +334,7 @@ function HeroSnapshot() {
                 <img
                   key={e.id}
                   src={e.image}
-                  alt=""
+                  alt={e.name}
                   width={26}
                   height={26}
                   loading="lazy"
@@ -756,7 +750,7 @@ function Stories() {
                 {s.photo && (
                   <img
                     src={s.photo}
-                    alt=""
+                    alt={`${s.name}, Learn With Smile learner`}
                     width={48}
                     height={48}
                     loading="lazy"

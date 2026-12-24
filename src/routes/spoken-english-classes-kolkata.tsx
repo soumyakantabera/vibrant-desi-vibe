@@ -95,13 +95,7 @@ function Page() {
       {/* 1. Hero */}
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.groupClass}
-            alt="Kolkata learners in a live online English class"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.groupClass} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="hero-bob container-x pt-8 pb-10 md:py-20 max-w-3xl text-cream">

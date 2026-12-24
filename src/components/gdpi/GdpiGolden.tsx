@@ -48,12 +48,7 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
   return (
     <article className="gold-card" aria-labelledby="gdpi-golden-title" data-golden-course>
       <div className="gold-photo">
-        <SmartImage
-          src={IMG.interview}
-          alt="A mock interview panel in a live online class"
-          fill
-          sizes="(min-width: 1024px) 38vw, 100vw"
-        />
+        <SmartImage src={IMG.interview} fill sizes="(min-width: 1024px) 38vw, 100vw" />
         <span aria-hidden="true" className="gold-veil" />
         <div className="relative flex h-full flex-col justify-between gap-6 p-6 md:p-7">
           <GoldenBadge />

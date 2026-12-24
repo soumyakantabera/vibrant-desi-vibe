@@ -1179,7 +1179,6 @@ export function PricingGrid() {
               >
                 <SmartImage
                   src={copy.image}
-                  alt=""
                   fill
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 84vw"
                   className="!absolute inset-0 -z-10 opacity-25 mix-blend-luminosity transition duration-500 group-hover:opacity-35"

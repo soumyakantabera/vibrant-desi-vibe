@@ -91,7 +91,7 @@ function Page() {
     >
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage src={IMG.team} alt="Indian learners community" fill priority sizes="100vw" />
+          <SmartImage src={IMG.team} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="hero-bob container-x pt-10 pb-12 md:py-24 text-cream max-w-3xl">
@@ -113,7 +113,6 @@ function Page() {
         <div className="container-x grid lg:grid-cols-2 gap-10 items-center">
           <SmartImage
             src={IMG.studentLaptop2}
-            alt="Indian student learning"
             className="rounded-3xl shadow-lg h-[400px] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />

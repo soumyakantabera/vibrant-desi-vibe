@@ -17,6 +17,7 @@ export function Logo({ size = 40 }: { size?: number }) {
       viewBox="0 0 56 56"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
       aria-label="Learn With Smile"
     >
       <defs>

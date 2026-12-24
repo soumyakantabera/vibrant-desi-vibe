@@ -79,13 +79,7 @@ function Page() {
     >
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.blogDesk}
-            alt="Student reading and taking notes for English practice"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.blogDesk} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-10 pt-10 pb-12 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
@@ -158,7 +152,6 @@ function Page() {
                 >
                   <SmartImage
                     src={IMG[p.img as keyof typeof IMG] ?? IMG.blogDesk}
-                    alt={p.imgAlt}
                     className="mb-3 w-full rounded-xl"
                     ratio="4/3"
                     imgClassName="group-hover:scale-105 transition duration-500"

@@ -1,6 +1,5 @@
 import { body as bengaliBody } from "@/content/pages/spoken-english-in-bengali";
 import { body as hindiBody } from "@/content/pages/spoken-english-in-hindi";
-import { BASIC_LANGUAGE_VIEWS } from "@/content/pages/basic-language-pages";
 import { CLASS_12_VIEWS } from "@/content/pages/class-12-guides";
 import type { ArticleBody } from "@/content/blog/blocks";
 import { IMG } from "@/lib/images";
@@ -25,7 +24,6 @@ export type GuideView = {
 
 export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
   ...CLASS_12_VIEWS,
-  ...BASIC_LANGUAGE_VIEWS,
   "/after-cat-result-gd-pi-preparation": {
     path: "/after-cat-result-gd-pi-preparation",
     eyebrow: "GD and interview preparation",

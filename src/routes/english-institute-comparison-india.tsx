@@ -133,13 +133,7 @@ function Page() {
     <Layout waMessage={waMessage} footerImage={IMG.speaking}>
       <section className="hero-teal relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.speaking}
-            alt="Indian professionals comparing live English class options"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.speaking} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="hero-bob container-x pt-8 pb-10 md:py-20 max-w-3xl text-cream">

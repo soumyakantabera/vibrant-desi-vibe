@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { MonthlyExam } from "@/components/course/MonthlyExam";
 import { GuidePage } from "@/components/GuidePage";
 import { DeskPlanner } from "@/components/snapshots/CourseSnapshots";
 import { IMG } from "@/lib/images";
@@ -78,6 +79,12 @@ function Page() {
       waMessage={waConsult("Business English")}
       ctaTitle="Bring a meeting or call from this week"
       ctaBody="We will practise it in a live batch of about 6."
-    />
+    >
+      <MonthlyExam
+        answer={`Business English is taught inside ${S.name} and ${M.name}. In both, your teacher takes an exam at the end of every month, on what you did in class that month.`}
+        paper="Business English"
+        topics={["Team meetings", "Status updates", "Client calls", "Work emails"]}
+      />
+    </GuidePage>
   );
 }

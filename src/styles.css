@@ -1675,23 +1675,6 @@ html.js [data-viz="in"] .viz-draw {
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
 }
-/* Fact tiles are solid, saturated tiles (not see-through) so they read as
-   clearly as the buttons: deep enough for white text at 4.5:1 or better,
-   with a light inner highlight so they look lit, not flat. */
-.fact-tile.fact-saffron {
-  background: linear-gradient(135deg, #c84b00, #a83d00);
-}
-.fact-tile.fact-red {
-  background: linear-gradient(135deg, #c9375a, #a5223d);
-}
-.fact-tile.fact-blue {
-  background: linear-gradient(135deg, #3a66f0, #2347c8);
-}
-.fact-tile {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 6px 16px -8px rgba(0, 0, 0, 0.45);
-}
 /* Desktop hero snapshot: a white class window tilted left side up, floating
    over a brand-green card. Theme colours only. */
 .snap-stage {

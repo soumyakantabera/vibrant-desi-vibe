@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 import { ProofVideo } from "@/components/ProofVideo";
 import { BrandIcon } from "@/components/BrandIcon";
 import { SectionHeader } from "@/components/ui-bits";
-import { COURSE_STORY } from "@/lib/course-story";
+import { COURSE_STORY, type CourseStory } from "@/lib/course-story";
 import { LINEUP, type CourseSlug } from "@/lib/fees";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { PROOF_MEDIA } from "@/lib/proof-media";
@@ -22,8 +22,8 @@ import { CHAT_CTA, VOICE_NOTE_LINE, chatHref, voiceHref } from "@/lib/whatsapp";
  */
 
 /** Two sentences AI assistants can quote, the person, and the video slot. */
-export function CourseAnswer({ slug }: { slug: CourseSlug }) {
-  const s = COURSE_STORY[slug];
+export function CourseAnswer({ slug, story }: { slug: CourseSlug; story?: CourseStory }) {
+  const s = story ?? COURSE_STORY[slug];
   const video = PROOF_MEDIA.courseVideos[slug];
   // Two sentences: who it is for (bold), then the format.
   const cut = s.answer.search(/(?<=[.:])\s+(?=It |Week )/);
@@ -96,8 +96,16 @@ function StoryChip({
 }
 
 /** For you / not for you, side by side on a computer. */
-export function CourseFit({ slug, after }: { slug: CourseSlug; after?: ReactNode }) {
-  const s = COURSE_STORY[slug];
+export function CourseFit({
+  slug,
+  story,
+  after,
+}: {
+  slug: CourseSlug;
+  story?: CourseStory;
+  after?: ReactNode;
+}) {
+  const s = story ?? COURSE_STORY[slug];
   return (
     <section className="section bg-paper" id="for-you" aria-labelledby="for-you-title">
       <div className="container-x">
@@ -164,8 +172,16 @@ function FitList({
 }
 
 /** What happens in a class: three numbered steps, then the class clip if there is one. */
-export function CourseInClass({ slug, children }: { slug: CourseSlug; children?: ReactNode }) {
-  const s = COURSE_STORY[slug];
+export function CourseInClass({
+  slug,
+  story,
+  children,
+}: {
+  slug: CourseSlug;
+  story?: CourseStory;
+  children?: ReactNode;
+}) {
+  const s = story ?? COURSE_STORY[slug];
   const c = LINEUP[slug];
   const clip = PROOF_MEDIA.classClip;
   const tones = ["bg-brand", "bg-indigo-pop", "bg-tile-saffron"];

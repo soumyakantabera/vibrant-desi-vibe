@@ -91,8 +91,7 @@ export function CompareDiff() {
                     {row.us ? (
                       <img
                         src={lwsIcon}
-                        alt=""
-                        aria-hidden
+                        alt="Learn With Smile logo"
                         width={24}
                         height={24}
                         className="h-6 w-6 rounded-md"

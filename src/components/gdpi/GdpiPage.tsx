@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { MonthlyExam } from "@/components/course/MonthlyExam";
 import {
   useRef,
   useState,
@@ -72,6 +73,7 @@ const JUMP = [
   { href: "#fit", label: "For you?" },
   { href: "#map", label: "13-class map" },
   { href: "#format", label: "1:1 → group" },
+  { href: "#monthly-exam", label: "Exam" },
   { href: "#rounds", label: "Your rounds" },
   { href: "#interview-guide", label: "Interview answers" },
   { href: "#tracks", label: "Job or MBA" },
@@ -89,13 +91,8 @@ const TRACK_PHOTO = [IMG.graduation, IMG.manOffice, IMG.womanOffice];
 /** Full-bleed photo behind a dark band; the band's gradient sits on top. */
 function BandPhoto({ src, soft = false }: { src: string; soft?: boolean }) {
   return (
-    <div className="absolute inset-0 z-0" aria-hidden="true">
-      <SmartImage
-        src={src}
-        alt=""
-        fill
-        sizes={soft ? "(min-width: 768px) 28rem, 100vw" : "100vw"}
-      />
+    <div className="absolute inset-0 z-0">
+      <SmartImage src={src} fill sizes={soft ? "(min-width: 768px) 28rem, 100vw" : "100vw"} />
       <div className={`absolute inset-0 ${soft ? "band-gradient-soft" : "band-gradient"}`} />
     </div>
   );
@@ -151,13 +148,7 @@ function Hero() {
   return (
     <section className="hero-teal relative overflow-hidden" id="overview">
       <div className="absolute inset-0 z-0">
-        <SmartImage
-          src={IMG.interview}
-          alt="Job interview practice with a panel"
-          fill
-          priority
-          sizes="100vw"
-        />
+        <SmartImage src={IMG.interview} fill priority sizes="100vw" />
         <div className="absolute inset-0 hero-veil" />
       </div>
       <div className="container-x relative z-10 pt-8 pb-16 md:pt-12 md:pb-24 grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-14 items-center">
@@ -448,7 +439,7 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
           style={{ ...d(wi * 140), ...place(0) }}
         >
           <div className="face g-photo g-tile relative flex h-full flex-col justify-between gap-3 overflow-hidden p-5 md:p-4">
-            <SmartImage src={WEEK_PHOTO[wi]} alt="" fill sizes="(min-width: 768px) 13rem, 90vw" />
+            <SmartImage src={WEEK_PHOTO[wi]} fill sizes="(min-width: 768px) 13rem, 90vw" />
             <span aria-hidden="true" className={`absolute inset-0 veil-w${w.week}`} />
             <div className="relative">
               <span className="week-kicker">Week</span>
@@ -981,12 +972,7 @@ function Tracks() {
                 style={d(i * 110)}
               >
                 <div className="g-photo relative flex min-h-[11rem] flex-col justify-end overflow-hidden px-6 py-5">
-                  <SmartImage
-                    src={TRACK_PHOTO[i]}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                  />
+                  <SmartImage src={TRACK_PHOTO[i]} fill sizes="(min-width: 768px) 33vw, 100vw" />
                   <span aria-hidden="true" className={`absolute inset-0 ${t.veil}`} />
                   <span className="relative inline-flex self-start label-shape bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                     {t.tag}
@@ -1024,7 +1010,6 @@ function Tracks() {
           <div className="brut overflow-hidden">
             <SmartImage
               src={IMG.groupClass}
-              alt="Learners in a live online group class"
               className="h-64 md:h-80 w-full"
               sizes="(min-width: 768px) 50vw, 100vw"
             />
@@ -1209,7 +1194,7 @@ const ROUND_GROUPS = [
 function RoundBand({ g }: { g: (typeof ROUND_GROUPS)[number] }) {
   return (
     <span className="round-band g-photo">
-      <SmartImage src={g.photo} alt="" fill sizes="(min-width: 768px) 70vw, 100vw" />
+      <SmartImage src={g.photo} fill sizes="(min-width: 768px) 70vw, 100vw" />
       <span aria-hidden="true" className={`absolute inset-0 ${g.veil}`} />
       <span className="relative inline-flex items-center gap-2 text-white">
         <span className="grid h-8 w-8 place-items-center rounded-xl bg-white/20">
@@ -1624,12 +1609,7 @@ function Counts() {
               >
                 {lead ? (
                   <>
-                    <SmartImage
-                      src={IMG.interview}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 20vw, 100vw"
-                    />
+                    <SmartImage src={IMG.interview} fill sizes="(min-width: 768px) 20vw, 100vw" />
                     <span aria-hidden="true" className="absolute inset-0 z-[-1] veil-count" />
                   </>
                 ) : null}
@@ -2215,12 +2195,7 @@ function Kit() {
           {/* Lead card in the official look: photo, veil, gradient frame. */}
           <li className="viz-pop brut brut-hover col-span-2 overflow-hidden lg:row-span-2">
             <div className="g-photo relative flex h-full min-h-[15rem] flex-col justify-end p-6 md:p-7">
-              <SmartImage
-                src={IMG.girlReading}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
+              <SmartImage src={IMG.girlReading} fill sizes="(min-width: 1024px) 50vw, 100vw" />
               <span aria-hidden="true" className="absolute inset-0 veil-green" />
               <span className="relative inline-flex self-start label-shape bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                 Your interview folder
@@ -2522,6 +2497,12 @@ export function GdpiPage() {
         <Rounds />
         <InterviewGuide />
         <Tracks />
+        <MonthlyExam
+          title="Four weeks, then the exam"
+          answer={`${G.name} is one month long, so there is one exam, in week 4: the full mock round with your teacher, on the same scorecard as week 2.`}
+          paper="Full mock, week 4"
+          topics={GDPI_WEEKS.map((w) => w.name)}
+        />
         <Scorecard />
         <CountBack />
         <Counts />

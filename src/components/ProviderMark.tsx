@@ -18,8 +18,7 @@ const LOGO_URL: Record<string, string> = Object.fromEntries(
 );
 
 /**
- * Decorative: the provider's name is always written next to the mark, so the
- * image carries no alt text of its own (a screen reader would read it twice).
+ * The provider's logo, beside its written name.
  */
 export function ProviderMark({ slug, name }: { slug: string; name: string }) {
   const url = LOGO_URL[slug];
@@ -27,8 +26,7 @@ export function ProviderMark({ slug, name }: { slug: string; name: string }) {
     return (
       <img
         src={url}
-        alt=""
-        aria-hidden
+        alt={`${name} logo`}
         title={name}
         height={24}
         className="h-6 w-auto max-w-[6.5rem] shrink-0 object-contain object-left"

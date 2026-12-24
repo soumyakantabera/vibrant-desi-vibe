@@ -560,6 +560,8 @@ const ATTRS = `(?:\\s(?:[^>"']|"[^"]*"|'[^']*')*)?`;
 
 const RE = {
   comment: /<!--[\s\S]*?-->/g,
+  picture: new RegExp(`<(svg|aside|figure|div)(${ATTRS})>`, "gi"),
+  label: /aria-label="([^"]*)"/i,
   dropped: new RegExp(`<(script|style|svg|noscript|template)${ATTRS}>[\\s\\S]*?</\\1>`, "gi"),
   span: new RegExp(`<span(${ATTRS})>([^<]*)</span>`, "gi"),
   anchor: new RegExp(`<a(${ATTRS})>([\\s\\S]*?)</a>`, "gi"),
@@ -706,6 +708,13 @@ export function htmlToMarkdown(html: string): string {
   // React emits `<!-- -->` between adjacent text nodes; those nodes are meant
   // to be flush, so the comment goes away without leaving a space behind.
   s = s.replace(RE.comment, "");
+  // Drawn visuals go into the Markdown as their label; their markup is dropped.
+  s = s.replace(RE.picture, (match, tag: string, attrs: string) => {
+    const label = RE.label.exec(attrs)?.[1];
+    if (!label || !/role="img"|tilt-card|exam-stage/.test(attrs)) return match;
+    const text = `<p>Picture: ${label}</p>`;
+    return tag === "svg" ? text + match : match + text;
+  });
   s = s.replace(RE.dropped, " ");
   s = dropHiddenElements(s);
   s = s.replace(RE.span, (match, attrs: string, text: string) =>

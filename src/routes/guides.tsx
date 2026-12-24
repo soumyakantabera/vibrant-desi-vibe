@@ -53,13 +53,7 @@ function Page() {
     >
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.blogDesk}
-            alt="Learner reading English class guides on a laptop"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.blogDesk} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-10 pt-8 pb-10 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14">

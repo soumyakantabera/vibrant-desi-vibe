@@ -13,6 +13,7 @@ import {
   CONTENT_REVISED,
   CONSULTATION_KEYWORDS,
   COURSE_SEO,
+  PAGES,
   SITE_NAME,
   SITE_URL,
   abs,
@@ -48,6 +49,9 @@ function workloadISO(d: string): string | undefined {
  * the structured data as not matching the page.
  */
 export function courseFaqs(d: CourseData) {
+  // A course page listed in PAGES (Basic, by language) keeps its own questions there.
+  const own = PAGES[`/course-${d.slug}`]?.faqs;
+  if (own) return own;
   // 5–8 questions per course (wording plan): the course's own, then the cost
   // and practice answers. The site-wide fee list lives on /fees.
   const faqs = [...(d.faqs ?? []), ...(COURSE_SEO[d.slug]?.extraFaqs ?? [])];
@@ -57,7 +61,8 @@ export function courseFaqs(d: CourseData) {
 export function courseSeo(d: CourseData) {
   const path = `/course-${d.slug}`;
   const url = abs(path);
-  const extra = COURSE_SEO[d.slug];
+  const page = PAGES[path];
+  const extra = COURSE_SEO[d.slug] ?? page;
   const price = parsePrice(d.price);
   const facts =
     (d.feeSlug ?? d.slug) in LINEUP ? LINEUP[(d.feeSlug ?? d.slug) as CourseSlug] : null;
@@ -68,7 +73,7 @@ export function courseSeo(d: CourseData) {
     : workloadISO(facts?.stayShort ?? d.duration);
   const faqs = courseFaqs(d);
   const ogImage = extra?.ogImage ?? "/og/default.jpg";
-  const teacher = educatorForCourse(d.slug) ?? EDUCATORS.sunanda;
+  const teacher = educatorForCourse(d.feeSlug ?? d.slug) ?? EDUCATORS.sunanda;
 
   // Batch days and total sessions vary. Do not turn the visible maximum of two
   // classes per week into an exact repeatCount or invent a future batch date.
@@ -142,12 +147,13 @@ export function courseSeo(d: CourseData) {
       inLanguage: "en-IN",
       ...(d.native ? { availableLanguage: ["en-IN", ...d.native.map((n) => `${n.lang}-IN`)] } : {}),
       educationalLevel:
-        d.slug === "spoken-english"
+        (d.feeSlug ?? d.slug) === "spoken-english"
           ? "Starter (A1)"
           : d.slug === "communication-fundamentals"
             ? "Elementary (A1–A2)"
             : "Intermediate",
       ...(d.prerequisites ? { coursePrerequisites: d.prerequisites } : {}),
+      ...(d.feeSlug ? { isPartOf: { "@id": `${abs(`/course-${d.feeSlug}`)}#course` } } : {}),
       typicalAgeRange: "16+",
       teaches: d.outcomes,
       timeRequired: workload,
@@ -200,8 +206,10 @@ export function courseSeo(d: CourseData) {
     },
     breadcrumbLd([
       { name: "Home", path: "/" },
-      { name: "English & Career Courses", path: "/english-career" },
-      { name: extra?.shortTitle ?? d.title, path },
+      ...(page?.breadcrumb ?? [
+        { name: "English & Career Courses", path: "/english-career" },
+        { name: extra?.shortTitle ?? d.title, path },
+      ]),
     ]),
   ];
 

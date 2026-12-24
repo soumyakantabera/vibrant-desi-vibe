@@ -3,7 +3,13 @@ import { Icon } from "@/components/Icon";
 import { SectionHeader } from "@/components/ui-bits";
 import { VizIn } from "@/components/viz/Viz";
 import { LINEUP, type FeeSlug } from "@/lib/fees";
-import { DAY_NAMES, DAYS_NOTE, MONTH_PLAN, TALK_PER_HOUR } from "@/lib/month-plan";
+import {
+  DAY_NAMES,
+  DAYS_NOTE,
+  MONTH_PLAN,
+  TALK_PER_HOUR,
+  type MonthPlanData,
+} from "@/lib/month-plan";
 
 /**
  * An example month: a calendar of the classes, the topics week by week and a
@@ -12,8 +18,8 @@ import { DAY_NAMES, DAYS_NOTE, MONTH_PLAN, TALK_PER_HOUR } from "@/lib/month-pla
  */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-export function MonthPlan({ slug }: { slug: FeeSlug }) {
-  const plan = MONTH_PLAN[slug];
+export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlanData }) {
+  const plan = own ?? MONTH_PLAN[slug];
   const c = LINEUP[slug];
   const [week, setWeek] = useState(0);
   if (!plan || !c.classMinutes) return null;

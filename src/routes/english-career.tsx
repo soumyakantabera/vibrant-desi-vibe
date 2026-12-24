@@ -67,7 +67,7 @@ function Page() {
     <Layout waMessage={wa} footerImage={IMG.groupClass}>
       <section className="hero-teal relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <SmartImage src={IMG.speaking} alt="English class India" fill priority sizes="100vw" />
+          <SmartImage src={IMG.speaking} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-start">
@@ -235,7 +235,6 @@ function Page() {
         <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
           <SmartImage
             src={IMG.womanOffice}
-            alt="Indian professional"
             className="rounded-3xl shadow-2xl h-[360px] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />

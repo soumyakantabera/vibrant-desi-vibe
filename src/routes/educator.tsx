@@ -149,13 +149,7 @@ function Page() {
     >
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.teacherWoman}
-            alt="Learn With Smile educators teaching a live online English class"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.teacherWoman} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-10 pt-10 pb-12 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
@@ -200,7 +194,6 @@ function Page() {
                   >
                     <SmartImage
                       src={e.image}
-                      alt=""
                       ratio="1/1"
                       position="top"
                       className="rounded-lg w-full"

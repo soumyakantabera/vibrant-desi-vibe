@@ -101,13 +101,7 @@ function Page() {
     <Layout waMessage={wa} footerImage={IMG.liveClass}>
       <section className="hero-teal relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.liveClass}
-            alt="Live online English class with a teacher and Indian learners"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.liveClass} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-start gap-10 pt-6 pb-14 md:pt-8 md:pb-20 lg:grid-cols-[1.3fr_1fr]">
@@ -248,7 +242,6 @@ function Page() {
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
           <SmartImage
             src={IMG.womanLaptop}
-            alt="Teacher giving live feedback during an online English class"
             className="h-[280px] w-full rounded-3xl shadow-2xl md:h-[360px]"
             sizes="(min-width: 1024px) 45vw, 100vw"
             position="center 22%"

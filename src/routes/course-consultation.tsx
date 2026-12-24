@@ -47,13 +47,7 @@ function Page() {
     <Layout waMessage={DEMO_MSG} footerImage={IMG.womanLaptop}>
       <section className="hero-teal relative">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.womanLaptop}
-            alt="Adult learner on a laptop before a live English course consultation"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.womanLaptop} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-10 pt-8 pb-10 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14">

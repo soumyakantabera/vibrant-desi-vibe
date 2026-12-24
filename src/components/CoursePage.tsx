@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { CourseIncluded } from "@/components/package/PackageSections";
 import { CourseEducator } from "@/components/CourseEducator";
 import { EDUCATORS, educatorForCourse } from "@/lib/educators";
+import type { LanguageCourse } from "@/lib/basic-language-courses";
 import { COURSE_STORY } from "@/lib/course-story";
 import {
   CourseAnswer,
@@ -18,12 +19,14 @@ import {
   CourseTimeline,
 } from "@/components/course/CourseStory";
 import { LanguageBridge } from "@/components/course/LanguageBridge";
+import { LanguageSlips } from "@/components/course/LanguageSlips";
+import { MonthlyExam } from "@/components/course/MonthlyExam";
 import { MonthPlan } from "@/components/course/MonthPlan";
 import { MONTH_PLAN } from "@/lib/month-plan";
 import { COURSE_FEE, LINEUP, type CourseSlug, type FeeSlug } from "@/lib/fees";
 
 const isPackageSlug = (slug: string): slug is FeeSlug => slug in COURSE_FEE;
-import { CourseSnapshot } from "@/components/snapshots/CourseSnapshots";
+import { CourseSnapshot, RoadSign } from "@/components/snapshots/CourseSnapshots";
 import { CourseLadder, Roadmap, type CourseVisuals } from "@/components/CourseVisuals";
 import { ConsultCta } from "@/components/ConsultCta";
 import { FactBlocks } from "@/components/FactBlocks";
@@ -31,6 +34,7 @@ import { LevelBar } from "@/components/LevelBar";
 import { waConsult } from "@/lib/whatsapp";
 import { RATING } from "@/lib/rating";
 import { courseFaqs } from "@/lib/course-seo";
+import { examAnswer } from "@/lib/monthly-exam";
 import { faqAnchor, moduleAnchor } from "@/lib/anchors";
 
 export type Module = { title: string; items: string[] };
@@ -71,6 +75,8 @@ export type CourseData = {
   /** Native-language block; the page stays English-primary. */
   native?: NativeSection[];
   title: string;
+  /** Used inside headings when the full title is too long for them. */
+  shortName?: string;
   tagline: string;
   category: string;
   categoryColor: "brand" | "indigo";
@@ -144,6 +150,65 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
       href: "/spoken-business-or-interactive-english",
       title: "Which English class do I need?",
       description: "Five courses, one table: find your gap.",
+    },
+  ],
+  "spoken-english-hindi": [
+    {
+      href: "/spoken-english-in-hindi",
+      title: "Spoken English in Hindi (हिंदी में)",
+      description: "Word order, common mistakes and fees, written in Hindi.",
+    },
+    {
+      href: "/blog/stop-translating-from-hindi-when-speaking-english",
+      title: "Stop translating from Hindi",
+      description: "How to start the sentence in English instead of moving it across.",
+    },
+    {
+      href: "/course-communication-fundamentals",
+      title: "Next step: Communication Fundamentals",
+      description: "3 classes a week in English, once simple sentences come easily.",
+    },
+    {
+      href: "/english-speaking-level-test",
+      title: "1-minute English level check",
+      description: "See where you would start before you book. No sign-up.",
+    },
+    {
+      href: "/course-spoken-english-bengali",
+      title: "More comfortable in Bengali?",
+      description: "The same course in a separate Bengali batch.",
+    },
+  ],
+  "spoken-english-bengali": [
+    {
+      href: "/spoken-english-in-bengali",
+      title: "Spoken English in Bengali (বাংলায়)",
+      description: "Word order, common mistakes and fees, written in Bengali.",
+    },
+    {
+      href: "/blog/english-mistakes-bengali-speakers-make",
+      title: "English mistakes Bengali speakers make",
+      description: "The slips that stay for years, and how to correct them.",
+    },
+    {
+      href: "/course-communication-fundamentals",
+      title: "Next step: Communication Fundamentals",
+      description: "3 classes a week in English, once simple sentences come easily.",
+    },
+    {
+      href: "/english-speaking-level-test",
+      title: "1-minute English level check",
+      description: "See where you would start before you book. No sign-up.",
+    },
+    {
+      href: "/spoken-english-classes-kolkata",
+      title: "Our office in Kolkata",
+      description: "Visit by appointment. Every class is live online.",
+    },
+    {
+      href: "/course-spoken-english-hindi",
+      title: "More comfortable in Hindi?",
+      description: "The same course in a separate Hindi batch.",
     },
   ],
   "communication-fundamentals": [
@@ -368,17 +433,22 @@ function jumpTo(e: { preventDefault: () => void }, href: string) {
 
 export function CoursePage({
   data,
+  language,
   related,
 }: {
   data: CourseData;
+  /** Set on the pages of Basic Spoken English for one teaching language. */
+  language?: LanguageCourse;
   /** Optional cross-sell shown above the syllabus; only pages that pass it change. */
   related?: ReactNode;
 }) {
   const shownTagline = data.tagline;
   const feeKey = data.feeSlug ?? data.slug;
-  const story = feeKey in COURSE_STORY ? COURSE_STORY[feeKey as CourseSlug] : null;
+  const story =
+    language?.story ?? (feeKey in COURSE_STORY ? COURSE_STORY[feeKey as CourseSlug] : null);
+  const name = data.shortName ?? data.title;
   // The course's own teacher; a course with none assigned shows the lead educator.
-  const teacher = educatorForCourse(data.slug) ?? (story ? EDUCATORS.sunanda : undefined);
+  const teacher = educatorForCourse(feeKey) ?? (story ? EDUCATORS.sunanda : undefined);
   const waPrimary = data.waDemo ?? waConsult(data.title);
   const facts = isPackageSlug(feeKey) ? LINEUP[feeKey] : null;
   const faqs = courseFaqs(data);
@@ -387,7 +457,7 @@ export function CoursePage({
       {/* HERO */}
       <section className="hero-teal relative overflow-hidden" id="overview">
         <div className="absolute inset-0 z-0">
-          <SmartImage src={data.heroImage} alt={data.title} fill priority sizes="100vw" />
+          <SmartImage src={data.heroImage} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid gap-10 items-center lg:grid-cols-[1.25fr_1fr] lg:gap-14">
@@ -407,7 +477,7 @@ export function CoursePage({
               )}
             </h1>
             <p className="mt-3 max-w-xl font-display text-lg font-bold text-sunshine md:text-xl">
-              {facts?.heroLine ?? shownTagline}
+              {language?.heroLine ?? facts?.heroLine ?? shownTagline}
             </p>
             {facts?.minLevel && <LevelBar min={facts.minLevel} className="mt-3 md:mt-5" />}
             {facts && (
@@ -464,7 +534,11 @@ export function CoursePage({
               </span>
             </p>
           </div>
-          {isPackageSlug(feeKey) && <CourseSnapshot slug={feeKey} />}
+          {language ? (
+            <RoadSign lang={language.lang} />
+          ) : (
+            isPackageSlug(feeKey) && <CourseSnapshot slug={feeKey} />
+          )}
         </div>
       </section>
 
@@ -476,11 +550,16 @@ export function CoursePage({
       >
         <div className="container-x flex gap-2 overflow-x-auto py-2.5 text-sm font-display font-bold no-scrollbar">
           {[
-            data.native && { href: "#learn-from", label: "हिंदी · বাংলা" },
+            data.native && {
+              href: "#learn-from",
+              label: language ? `From ${language.name}` : "हिंदी · বাংলা",
+            },
+            language && { href: "#slips", label: "Common slips" },
             story && { href: "#for-you", label: "For you?" },
             story && { href: "#in-class", label: "In a class" },
             isPackageSlug(feeKey) &&
               MONTH_PLAN[feeKey] && { href: "#month-plan", label: "Weekly plan" },
+            facts?.months && { href: "#monthly-exam", label: "Monthly exam" },
             data.visuals && { href: "#roadmap", label: "Timeline" },
             isPackageSlug(feeKey) && { href: "#included", label: "Fees" },
             { href: "#syllabus", label: "Syllabus" },
@@ -503,17 +582,32 @@ export function CoursePage({
       {/* The template (strategy, "Template for every course page"): answer,
           for you / not for you, inside a class, honest timeline, teacher,
           stories, fee box, FAQ, check your level. */}
-      {story && <CourseAnswer slug={feeKey as CourseSlug} />}
+      {story && <CourseAnswer slug={feeKey as CourseSlug} story={story} />}
 
       {data.native && <LanguageBridge native={data.native} />}
 
-      {story && <CourseFit slug={feeKey as CourseSlug} />}
+      {language && <LanguageSlips course={language} />}
+
+      {story && <CourseFit slug={feeKey as CourseSlug} story={story} />}
 
       {data.support && <SupportBlock support={data.support} />}
 
-      {story && <CourseInClass slug={feeKey as CourseSlug} />}
+      {story && <CourseInClass slug={feeKey as CourseSlug} story={story} />}
 
-      {isPackageSlug(feeKey) && <MonthPlan slug={feeKey} />}
+      {isPackageSlug(feeKey) && <MonthPlan slug={feeKey} plan={language?.plan} />}
+
+      {facts?.months && (
+        <MonthlyExam
+          answer={examAnswer(data.title)}
+          paper={`${name}, month 1`}
+          topics={
+            (language?.plan ?? (isPackageSlug(feeKey) ? MONTH_PLAN[feeKey] : undefined))?.weeks.map(
+              (w) => w.title,
+            ) ?? data.modules.slice(0, 4).map((m) => m.title)
+          }
+          months={facts.months}
+        />
+      )}
 
       {/* CURRICULUM */}
       <section className="section bg-brand-soft/40" id="syllabus">
@@ -521,7 +615,7 @@ export function CoursePage({
           <SectionHeader
             eyebrow="Curriculum"
             eyebrowTone="indigo"
-            title={`Full ${data.title} Syllabus`}
+            title={`Full ${name} Syllabus`}
             subtitle="Every module is taught live, and each one comes back later, harder, so you keep it."
           />
           <Reveal stagger className="grid md:grid-cols-2 gap-5">
@@ -560,7 +654,6 @@ export function CoursePage({
         <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
           <SmartImage
             src={data.midImage}
-            alt={`${data.title} outcomes`}
             className="rounded-3xl shadow-lg h-[360px] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
@@ -600,7 +693,7 @@ export function CoursePage({
       </section>
 
       {/* The teacher, named, with a photo. */}
-      {teacher && <CourseEducator educator={teacher} slug={data.slug} courseTitle={data.title} />}
+      {teacher && <CourseEducator educator={teacher} slug={feeKey} courseTitle={data.title} />}
 
       {story && <CourseStories slug={feeKey as CourseSlug} />}
 
@@ -649,7 +742,7 @@ export function CoursePage({
             <SectionHeader
               eyebrow="Guides"
               eyebrowTone="indigo"
-              title={`Practise ${data.title} Between Classes`}
+              title={`Practise ${name} Between Classes`}
               subtitle="Short lessons to read before your consultation or between classes."
             />
             <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
@@ -676,12 +769,11 @@ export function CoursePage({
               <SectionHeader
                 align="left"
                 eyebrow="FAQs"
-                title={`${data.title} — Questions & Answers`}
+                title={`${name} — Questions & Answers`}
                 subtitle="Anything else? Message anytime: WhatsApp replies 10am–midnight IST."
               />
               <SmartImage
                 src={data.footerImage}
-                alt={`${data.title} live online class`}
                 className="rounded-2xl shadow-md h-60 w-full"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />

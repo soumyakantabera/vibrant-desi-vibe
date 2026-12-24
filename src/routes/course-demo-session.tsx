@@ -65,13 +65,7 @@ function DemoSessionPage() {
     <Layout footerImage={IMG.teacherWoman}>
       <section className="hero-teal relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <SmartImage
-            src={IMG.heroClass}
-            alt="Live online English class in session"
-            fill
-            priority
-            sizes="100vw"
-          />
+          <SmartImage src={IMG.heroClass} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-10 pt-8 pb-10 sm:py-16 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
@@ -164,7 +158,6 @@ function DemoSessionPage() {
           </div>
           <SmartImage
             src={IMG.groupClass}
-            alt="Small live batch in an online English class"
             className="h-[320px] w-full rounded-3xl shadow-lg"
             sizes="(min-width: 1024px) 40vw, 100vw"
           />
