@@ -1,5 +1,15 @@
 # SEO / AEO Audit — learnwithsmile.app
 
+> **Update, 24 December 2026.** This is the August 2026 record. The 404 and blank-page faults it describes are fixed: on 24 December all 98 sitemap pages on the live site returned 200 with readable text.
+>
+> - **Fees and offer below are old.** Now: Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199. Batches are "about 6", not "max 6".
+> - **Correction to section 3:** `Google-Extended` does not control AI Overviews or AI Mode. Those follow normal Googlebot access.
+> - **Section 6 keywords are too broad for the higher courses.** Google autocomplete in India shows "english speaking course for working professionals", "how to speak in meetings with confidence" and "how to avoid grammar mistakes while speaking english".
+> - Google says its Search ignores `llms.txt`. Keep the files for other tools; do not expect them to help in Google.
+> - Leading with the lowest price (section 7) is now a known problem on work pages: it makes the ₹1,599 and ₹1,999 courses look like a beginner class.
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 Target market: **India**. Audited August 2026. Covers technical crawlability,
 metadata, structured data, AI-assistant visibility (AEO), keyword targeting,
 competitor positioning, and the A/B testing setup added alongside.

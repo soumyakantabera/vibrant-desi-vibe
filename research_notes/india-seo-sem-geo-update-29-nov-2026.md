@@ -1,5 +1,15 @@
 # India SEO, SEM and AI-search update (29 November 2026)
 
+> **Update, 24 December 2026.** **Do not use the ₹999 Basic fee in this note.** The owner set Basic back to ₹1,199 in December. Other corrections:
+>
+> - All fees: Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199. The site sells to India only; there is no outside-India price list.
+> - Checklist item 1 (custom GPT) is closed: the date has passed.
+> - The "ChatGPT 79%" figure is out of date. Statcounter for November shows Gemini 70.9% and ChatGPT 5.8%, but only because ChatGPT stopped sending its name with many visits. **Use neither figure.**
+> - The core-update advice changes: November ran 10 to 24 November and December ended on 18 December, with a spam update on 8 to 9 December. The "compare 1–14 December" test is spoiled. Start a new baseline from 19 December.
+> - City pages in the sitemap are now Kolkata, Mumbai, Pune and Delhi NCR only.
+>
+> Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
+
 Follows `seo-sem-geo-plan-26-nov-2026.md`. That plan still holds: ad groups,
 negative keywords, the serious-learner filter and the weekly measures. This
 note adds what changed in the market in the last few weeks, what was fixed in
@@ -98,6 +108,8 @@ One page per intent, so pages don't compete.
 | Communication      | how to improve communication skills (9,900)                                                                                  | `/blog/how-to-improve-communication-skills-in-english`                           |
 | Price              | spoken english classes fees (480) · spoken english course fees (480)                                                         | `/english-class-fees-india`                                                      |
 | Medium             | spoken english in hindi · english bolna kaise sikhe · spoken english in bengali                                              | `/spoken-english-in-hindi`, `/spoken-english-in-bengali`, the two medium courses |
+| **Work, freezing** _(added 24 Dec, autocomplete, no volume)_ | english speaking course for working professionals · how to speak in meetings with confidence | `/english-for-working-professionals-india`, `/blog/english-for-office-meetings` |
+| **Work, grammar slips** _(added 24 Dec, autocomplete, no volume)_ | how to avoid grammar mistakes while speaking english · advanced spoken english course | `/blog/english-mistakes-at-work`, `/intermediate-spoken-english-course-india` |
 | Cities             | Pune (~4,800) · Chennai (~2,500) · Jaipur (~1,500) · Patna (~1,400) · Ahmedabad (~1,000)                                     | the city pages                                                                   |
 
 **Hinglish and voice.** Vendor estimates say about a third of Indian voice
@@ -123,7 +135,7 @@ order of expected cost per serious lead:
 
 1. **Google Search, phrase and exact match only**, the 26 Nov ad groups. Ads now also show in AI Mode in India ([Google](https://blog.google/products/ads-commerce/ads-in-ai-mode-global/)). Leave **AI Max off** at first: it widens matching, which is the opposite of the serious-learner filter. Google's "+27% conversions" figure is Google's own data, measured on non-retail advertisers.
 2. **Microsoft Ads**: import the Google campaign. It covers Bing and Copilot. Claims that clicks are 20–40% cheaper are untraced, and there is no Indian benchmark ([Searchlab](https://searchlab.nl/en/statistics/microsoft-ads-statistics-2026)), so test with ₹300/day for two weeks.
-3. **ChatGPT Ads**: only if Ads Manager is open to Indian advertisers, with a ₹725/day minimum test. Point the ad at `/blog/is-a-spoken-english-course-worth-it` and put the commitment in the copy ("2 live classes a week, ₹999/month"), so people who can't keep it don't tap.
+3. **ChatGPT Ads**: only if Ads Manager is open to Indian advertisers, with a ₹725/day minimum test. Point the ad at `/blog/is-a-spoken-english-course-worth-it` and put the commitment in the copy ("2 live classes a week, ₹1,599/month"), so people who can't keep it don't tap.
 
 ASCI rules as before: no "best", "No. 1", "guaranteed"; rupee figures exactly
 as on the page, "inclusive of taxes".
@@ -134,15 +146,15 @@ as on the page, "inclusive of taxes".
 
 | #   | Action                                                                                                                                                                                                                                          | Time        | Why now                                                                       |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------- |
-| 1   | If a Learn With Smile Custom GPT exists: migrate it to a plugin before **11 Dec**, using `/chatgpt-actions.md` as the skill                                                                                                                     | 20 min      | The Action stops working on 11 Dec                                            |
-| 2   | **Claim the ChatGPT Business Hub profile** as an online business. Same name, phone, fees and "about 6 per batch" as `/llms.txt`                                                                                                                 | 30 min      | New, and ChatGPT is ~79% of AI-chat use in India                              |
-| 3   | Search Console: request indexing for `/` and `/english-class-fees-india`; resubmit `sitemap.xml`                                                                                                                                                | 10 min      | New homepage title and the ₹999 Basic fee; Google's copy may still say ₹1,199 |
+| 1   | ~~Migrate the custom GPT before 11 Dec~~ **Closed 24 Dec: the date has passed**                                                                                                                     | 20 min      | The Action stops working on 11 Dec                                            |
+| 2   | **Claim the ChatGPT Business Hub profile** as an online business. Same name, phone, fees and "about 6 per batch" as `/llms.txt`. **24 Dec:** OpenAI has published no country list; search your own name there first                                                                                                                 | 30 min      | New, and ChatGPT is ~79% of AI-chat use in India                              |
+| 3   | Search Console: request indexing for `/` and `/english-class-fees-india`; resubmit `sitemap.xml`                                                                                                                                                | 10 min      | **24 Dec:** search results still show ₹999 and ₹1,499. The right Basic fee is ₹1,199 |
 | 4   | Bing Webmaster: submit the same URLs; in AI Performance, filter to Commercial and Local intent                                                                                                                                                  | 10 min      | Copilot and ChatGPT search ground on Bing                                     |
-| 5   | Justdial, UrbanPro and Sulekha: claim or refresh listings with ₹999/month, "live online, about 6 per batch" and the site URL                                                                                                                    | 1 afternoon | India's version of the Yelp effect; both cited in AI Overviews                |
+| 5   | Justdial, UrbanPro and Sulekha: claim or refresh listings with the five current fees (Basic is ₹1,199/month), "live online, about 6 per batch" and the site URL                                                                                                                    | 1 afternoon | India's version of the Yelp effect; both cited in AI Overviews                |
 | 6   | Ask every learner enrolled since September for an honest Google review                                                                                                                                                                          | ongoing     | Reviews are the most consistent AI ranking input                              |
 | 7   | One 3–5 minute YouTube video per decision guide, with the guide's URL in the description                                                                                                                                                        | 1/week      | YouTube is the most-cited source in this category's AI Overviews              |
 | 8   | Send the profile URLs from 5 and 7 so they can go into `SAME_AS`                                                                                                                                                                                | 2 min       | Ties the brand entity together                                                |
-| 9   | Monthly AI test (ChatGPT, Gemini, Copilot, AI Mode): "best online spoken English class India small batch", "spoken English course fees per month", "English bolna kaise sikhe online class". Note whether we appear and **which fee is quoted** | 20 min      | Catches stale ₹1,199 answers                                                  |
+| 9   | Monthly AI test (ChatGPT, Gemini, Copilot, AI Mode): "best online spoken English class India small batch", "spoken English course fees per month", "English bolna kaise sikhe online class". Note whether we appear and **which fee is quoted** | 20 min      | **24 Dec:** catches stale ₹999 and ₹1,499 answers. Ask each question three times                                                  |
 
 ## 6. Measure (adds to the 26 Nov table)
 
@@ -151,5 +163,5 @@ as on the page, "inclusive of taxes".
 | AI impressions for `/`, the fees page and the 5 decision guides | Search Console → Generative AI report                        | Up from zero |
 | Copilot citations, Commercial + Local intent only               | Bing → AI Performance                                        | Any, then up |
 | ChatGPT mentions and website clicks, last 28 days               | Business Hub insights                                        | Any, then up |
-| Homepage clicks for "spoken english" queries                    | Search Console → Performance, compare 1–14 Dec with 1–14 Nov | Up           |
+| Homepage clicks for "spoken english" queries                    | Search Console → Performance, start from 19 Dec (core updates spoiled earlier weeks) | Up           |
 | First WhatsApp messages naming ChatGPT / Gemini / Copilot       | WhatsApp labels                                              | Up           |

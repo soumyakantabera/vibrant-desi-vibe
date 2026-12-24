@@ -1,5 +1,15 @@
 # Learn With Smile — Final WhatsApp, SEO & AI Search Growth Audit
 
+> **Update, 24 December 2026.** This is the 2 September 2026 record. WhatsApp first is still right. The offer it describes is not.
+>
+> - **Old:** the ₹0 live class, "max 6" and ₹999. Now: a no-charge consultation (not a class) and Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199.
+> - **Old:** `/book-free-demo` is now `/course-consultation`; Interview Preparation is now `/course-gdpi-preparation`.
+> - **Still true, and still open:** search results show old prices. On 24 December they showed ₹999, ₹1,199 and ₹1,499 for us at the same time. Request a fresh crawl before the January 2027 Google core update.
+> - **Competitors have moved.** Speaking Fever has a ₹11 refundable trial, Spoken Mentor ₹49, EngVarta ₹69 refundable. Dated prices are in the new note.
+> - **Count differently:** attended consultations and enrolments for each course, not chats.
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 Audit date: 2 September 2026  
 Market: India, online delivery; business operations handled internationally  
 Primary conversion: qualified WhatsApp conversation  

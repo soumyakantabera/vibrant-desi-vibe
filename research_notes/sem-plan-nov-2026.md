@@ -1,5 +1,12 @@
 # Paid search plan — Google Ads (prepared 3 Nov 2026, not yet live)
 
+> **Update, 24 December 2026.** Still superseded, and still not live: paid ads are off by owner decision. Use the ad groups in `seo-sem-geo-plan-26-nov-2026.md`, which now has two groups for working professionals.
+>
+> - Add negatives for "class 11", "class 12", "textbook" and "ncert". Google suggests school books for "interactive english" and "intermediate english".
+> - Fees: Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199.
+>
+> Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
+
 > **Superseded 26 Nov 2026** by `seo-sem-geo-plan-26-nov-2026.md`. Fees below
 > are out of date (Basic is ₹1,199/month, not ₹999) and the Marathi-medium page
 > now redirects to Basic Spoken English. Use the new plan's ad groups and negatives.

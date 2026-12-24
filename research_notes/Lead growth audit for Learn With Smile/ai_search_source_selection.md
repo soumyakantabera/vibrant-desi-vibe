@@ -1,5 +1,15 @@
 # How Google AI features, ChatGPT, Copilot, Perplexity and Gemini choose which providers to cite and recommend (2025–2026), and how to measure AI-referred leads
 
+> **Update, 24 December 2026.** The main finding stands: normal SEO, clear facts and outside mentions. New evidence:
+>
+> - **Google (2 December):** Search ignores `llms.txt`; no chunking, no page per keyword variation, and fake mentions do not help. ([Google](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide))
+> - **ChatGPT (October study, 158,099 answers):** it cites what its own search brings back, and pages whose title and paragraphs match the question are cited more. ([arXiv](https://arxiv.org/abs/2610.15033))
+> - **Answers vary:** the same question gave the same businesses 20 to 33% of the time. Ask three times. ([BrightLocal](https://www.brightlocal.com/research/local-ai-visibility-study/))
+> - **Measuring got harder:** ChatGPT sent many visits without a source from about 9 October, so visit counts and Statcounter shares are too low. ([LLM Pulse](https://llmpulse.ai/blog/chatgpt-referral-traffic-fell/))
+> - Search Console now shows clicks for AI results (reported 1 December).
+>
+> Current plan: [competitor and search note, 24 December 2026](../seo-geo-competitor-update-24-dec-2026.md).
+
 Research date: 2026-10-08. Method: WebSearch only, because WebFetch/DNS failed in this environment. Most figures come from search-result summaries of the pages linked below, not from reading the full original reports. Before quoting an exact number externally, check the original. Labels used: **[Official]** means a statement from the platform owner. **[Vendor study]** means research by an SEO or GEO tool company, which has a commercial interest. **[Blog]** means a secondary or marketing source.
 
 ---

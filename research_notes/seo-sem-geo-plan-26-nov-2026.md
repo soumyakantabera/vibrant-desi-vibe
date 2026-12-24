@@ -1,5 +1,16 @@
 # SEO, SEM and AI-search plan: serious learners only (26 November 2026)
 
+> **Update, 24 December 2026.** The negative keywords and the "serious learners only" rule still hold. Paid ads stay off by owner decision. These lines changed.
+>
+> - Classes are **2 or 3 a week with no daily practice**. Ignore "daily practice" in the goal below.
+> - Fees: Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199.
+> - Do not add Q&A to the Google profile: the feature was removed. Use services, description and posts.
+> - The custom GPT step is closed (ended 11 December).
+> - `/course-interview-preparation` is now `/course-gdpi-preparation`.
+> - If ads are ever tested, start with the working-professional group added in section 2, not the ₹1,199 course.
+>
+> Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
+
 Supersedes the ad groups and fees in `sem-plan-nov-2026.md` (that file still
 names a Marathi-medium page that now redirects, and the old ₹999 fee).
 Research and sources: `market-research-serious-learners-nov-2026.md`.
@@ -41,7 +52,9 @@ Volumes: OpenRush, India, monthly, November 2026 (run Keyword Planner too).
 | Hindi medium | spoken english in hindi · english speaking course in hindi | — | /course-spoken-english-hindi |
 | Bengali medium | spoken english in bengali · bengali to english speaking course | — | /course-spoken-english-bengali |
 | Freeze / work | english speaking confidence course · business english course online india | — | /course-interactive-speaking |
-| Interviews | english for job interview · interview english course online | — | /course-interview-preparation |
+| Interviews | english for job interview · interview english course online | — | /course-gdpi-preparation |
+| **Working professionals (added 24 Dec)** | english speaking course for working professionals · how to speak confidently in meetings · business communication course | Autocomplete only; volume not known | /english-for-working-professionals-india |
+| **Same mistakes at work (added 24 Dec)** | how to avoid grammar mistakes while speaking english · advanced spoken english course · intermediate spoken english course | Autocomplete only; volume not known | /course-intermediate-english |
 | Price intent | spoken english classes fees · spoken english course fees | 480 · 480 | /english-class-fees-india |
 
 **Note:** do not bid on competitor brand names (Coursera, Udemy, British
@@ -60,7 +73,7 @@ teacher job · kids · for kids · class 1 … class 12 · school · homework ·
 answers · "class 3 answers" · 15 august speech · speech · essay · grammar
 worksheet · meaning · translation · translator · ielts · pte · toefl ·
 in tamil · in telugu · in malayalam · in kannada · in marathi (no medium) ·
-near me offline · rapidex pdf
+near me offline · rapidex pdf · **class 11 · class 12 · textbook · workbook · guide pdf · ncert** (added 24 Dec: "interactive english" and "intermediate english" mostly mean school books)
 
 ### Ad copy that pre-qualifies
 
@@ -87,8 +100,8 @@ quality with the generic WhatsApp button.
 2. Sitemaps → resubmit `sitemap.xml` (100 URLs now).
 3. In 2–3 weeks, Performance → filter the 5 new pages; check queries vs the
    targets in section 2.
-4. Google Business Profile: update services with the four fees; add a Q&A
-   "Who is this not for?" using the fit-check wording; post once a month
+4. Google Business Profile: update services with all five fees and one line on who each course
+   is for and not for (Q&A was removed from profiles); post once a month
    linking /blog/is-a-spoken-english-course-worth-it.
 
 ## 4. Bing and Copilot: owner steps
@@ -102,9 +115,9 @@ quality with the generic WhatsApp button.
 
 ## 5. AI assistants (GEO): owner steps
 
-1. ChatGPT: if a Custom GPT is published, re-import `/openapi.json` (v1.8.0)
-   and paste the new `/chatgpt-actions.md`. Note: OpenAI retires custom GPTs
-   on 11 December 2026; the files stay published for agents and connectors.
+1. ChatGPT: nothing to import. Custom GPTs ended on 11 December 2026; the
+   files stay published for agents and connectors. Check
+   chatgpt.com/business-hub for a listing in our name and claim it if shown.
 2. Off-site mentions drive AI recommendations more than on-site pages.
    Priority order, from `ai-offsite-plan-nov-2026.md`: Justdial and UrbanPro
    listings (both cited in Google AI Overviews for this category) with the

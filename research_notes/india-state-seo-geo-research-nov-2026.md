@@ -1,5 +1,14 @@
 # India state-by-state SEO / SEM / LLM / GEO research — November 2026
 
+> **Update, 24 December 2026.** Keep this as background on languages and jobs by state. Do not build from its action list.
+>
+> - **The state and language plan was dropped.** State pages are out of the sitemap, and there is no Marathi course. Basic is taught in Hindi or Bengali.
+> - **"₹999, lowest live price" is wrong now.** Basic is ₹1,199. We do not sell on being cheapest.
+> - **No daily practice promise.** Ignore "every day, with a streak".
+> - State pages do not bring Interactive or Intermediate buyers. They search by problem (meetings, grammar slips) and by role, in every city.
+>
+> Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
+
 Working notes for Learn With Smile. Live web searches run from a US-located
 search tool, so they show the open web (competitors, prices, news, language
 data), not the local Google results page a learner in a given city sees.

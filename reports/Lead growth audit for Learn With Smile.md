@@ -1,5 +1,13 @@
 # Fix the funnel, then earn outside proof
 
+> **Update, 24 December 2026.** Much of this report has been carried out. The remaining gap is its title: outside proof.
+>
+> - Fees and page addresses in it are old. Now: Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199; the consultation page is `/course-consultation`; the age is 16+.
+> - **Still open:** outreach to list sites, class clips, learner stories, and links to more than one outside profile.
+> - **New focus:** Interactive and Intermediate buyers, who today meet a beginner fee first on most work pages.
+>
+> Current plan: [competitor and search note, 24 December 2026](../research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 Learn With Smile's path to 100+ quality leads runs through three bottlenecks, and search rankings are not the biggest of them. The first is the conversion path: every main button sends the same WhatsApp message, the free consultation promises "see the course before you pay" while saying "not a class", and the proof (5.0★ from 125 reviews, 500+ learners) cannot be checked anywhere on the page. The second is WhatsApp operations: a 09:00–12:00 IST reply window means an evening enquiry waits 12–21 hours, and the best-known speed-to-lead research finds leads go cold within hours. The third is off-site authority: AI assistants and Google's AI features build "best spoken English classes" answers mostly from third-party listicles, review sites, YouTube and brand mentions, and Learn With Smile appears on none of them. The technical SEO and AI-crawler base is already strong, completed in the October 2026 audit, so more on-site schema or llms.txt work will add little. Because the site deliberately measures nothing, no baseline exists and no lead number can be forecast. The plan below therefore starts with a week of cheap fixes, including counting, then builds outside proof over three to six months. Two owner decisions shape most of it: what the free and ₹199 entry offers really are, and whether someone can answer WhatsApp outside 09:00–12:00.
 
 ## How to read this audit: what was checked in code and what is inferred

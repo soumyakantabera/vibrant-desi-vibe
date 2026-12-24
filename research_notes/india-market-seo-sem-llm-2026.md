@@ -1,5 +1,14 @@
 # India market research — SEO, SEM, LLMs and ChatGPT Actions (October 2026)
 
+> **Update, 24 December 2026.** This note launched Intermediate. The word-choice advice was right and Google autocomplete now supports it: "advanced spoken english course" and "how to avoid grammar mistakes while speaking english" are both suggested in India.
+>
+> - **Avoid "Intermediate English" alone.** It mostly suggests Class 11 and 12 study material.
+> - **Fresh prices, read on 24 December:** Enable Academy Intermediate ₹10,000 for 40 hours, 1 to 3 learners; Speaking Fever ₹3,999 for 20 classes; Spoken Mentor ₹3,999 for 20; WizMantra from ₹4,890 a month. Ours is ₹7,996 for 48 hours, about ₹167 an hour.
+> - Upspeakr may sell a group course at about ₹4,999 for 3 months (search summary only). If so, "well below every listing" is no longer true. Check before using that line.
+> - The outside-India price list and custom GPT Actions are gone. ChatGPT "79%" is out of date.
+>
+> Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
+
 Written for the Intermediate Spoken English launch. It feeds `INTERMEDIATE_KEYWORDS`,
 `CLUSTER_INTENT.intermediate` and `COURSE_SEO["intermediate-english"]` in `src/lib/seo.ts`,
 the new guide `/intermediate-spoken-english-course-india`, and the IndexNow workflow.

@@ -1,5 +1,14 @@
 # Learn With Smile — SEO, GEO & Conversion Audit
 
+> **Update, 24 December 2026.** This is the 1 September 2026 record. Do not follow its action list.
+>
+> - **Old:** ₹0 demo, phone-call buttons, ₹999, and the course prices in this file. Now: Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199.
+> - **Reversed:** IndexNow is live and runs on every deploy. The advice below not to use it no longer applies.
+> - **Moved:** `/book-free-demo` is now `/course-consultation`. The consultation is advice, not a class.
+> - **Done:** the `info@learnwithsmile.app` mailbox and the privacy, terms, refund and child-protection pages exist.
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 > Superseded for the current WhatsApp-first strategy by
 > [`WHATSAPP-SEO-GPT-GROWTH-AUDIT.md`](./WHATSAPP-SEO-GPT-GROWTH-AUDIT.md). This earlier report records the previous implementation phase, when call CTAs were still treated as a primary conversion path.
 

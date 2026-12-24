@@ -1,5 +1,18 @@
 # Competitor lead-generation and conversion tactics: India online spoken English (2025–2026)
 
+> **Update, 24 December 2026.** This time the competitor pages could be opened. These figures replace the older ones below.
+>
+> - **Speaking Fever:** one-to-one, 35 minutes. ₹3,999 for 20, ₹7,499 for 40, ₹9,999 for 60. Trial ₹11, refundable. Certificate.
+> - **Spoken Mentor:** one-to-one, 40 minutes. ₹3,999 for 20, ₹10,499 for 60. Trial ₹49. Certificate. Its page shows two different 6-month prices.
+> - **EngVarta:** voice only, 15 minutes. ₹2,700 for 25. Trial ₹69, refundable.
+> - **Enable Academy (new, nearest to us):** 1 to 3 learners, ₹10,000 for 40 hours over 3 months. Free demo. Certificate.
+> - **IIFLS Business English (new):** group ₹10,800 for 40 hours, one-to-one ₹15,800. Free demo.
+> - **Public Speaking Classes India (new):** up to 10, ₹11,999 plus GST for 32 hours. Free demo. **WizMantra:** from ₹4,890 for 20 half-hours, demo ₹299.
+> - **Correction to "Gaps" in section 7:** a small-group rival for adults does exist. It is Enable Academy.
+> - Tactic 7 (paid WhatsApp ads) stays off by owner decision.
+>
+> Current plan: [competitor and search note, 24 December 2026](../seo-geo-competitor-update-24-dec-2026.md).
+
 Research date: 8 Oct 2026. Method: WebSearch only (WebFetch unavailable), so most facts come from search-result snippets of competitor pages and third-party pages. I could not open live pages, so live pricing, form fields, chat widgets and ad libraries could not be inspected directly. Where a figure comes from a competitor's own site, it is marked **(self-reported)**. Dated or likely stale data is flagged **[STALE]**.
 
 ## 1. Offer and entry point (trial, demo, assessment, guarantees, pricing transparency)

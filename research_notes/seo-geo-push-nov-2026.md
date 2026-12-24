@@ -1,5 +1,15 @@
 # SEO + GEO push — 15 November 2026
 
+> **Update, 24 December 2026.** The volumes and the list of sites that AI Overviews cite are still the best figures we have. What changed:
+>
+> - The brand search now finds the site. On 24 December about 15 work-related searches (US search tool) found it once.
+> - Two of the new posts here, on daily sentences and daily routine, no longer fit: we do not promise daily practice. The daily-sentence posts are hidden from search on purpose.
+> - The city pages for Chennai, Jaipur, Patna, Ahmedabad and Lucknow are out of the sitemap.
+> - **These clusters bring free-lesson readers.** For the higher courses use the work phrases in the new note: meetings, working professionals, grammar slips, advanced spoken English.
+> - YouTube is still the top cited site. Make the first videos about meetings and work mistakes.
+>
+> Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
+
 Source: OpenRush (search index + live Google SERP + Google AI Overview citations), India, English.
 
 ## Where the site stands
@@ -32,7 +42,7 @@ YouTube videos dominate the SERPs for "daily english speaking practice" and "eng
 
 1. **Search Console**: verify the property, submit `sitemap.xml`, and request indexing for the three new posts and `/how-to-speak-english-fluently`. Connect it to OpenRush so the next review uses real click and impression data.
 2. **YouTube** (the most-cited source by a wide margin): a 3–5 minute video per new post (the 15-minute routine, 10 dialogues read aloud, daily sentences with Hindi), with a link to the post in the description.
-3. **Justdial and UrbanPro listings**: both are cited in AI Overviews for this category. Claim or refresh the listings with the ₹1,199/month fee, "online, about 6 per batch" and the site URL.
+3. **Justdial and UrbanPro listings**: both are cited in AI Overviews for this category. Claim or refresh the listings with all five current fees (Basic ₹1,199 to Intermediate ₹1,999 a month; GDPI ₹4,999), "online, about 6 per batch" and the site URL.
 4. **Quora**: answer "how to practise English speaking daily" and "daily use English sentences" questions with a real answer and one link to the matching post.
 5. **Instagram / Facebook**: post the tables (one situation per post) as carousels linking to the post.
 
