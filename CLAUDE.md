@@ -49,4 +49,10 @@ use the names below, and do not add a new value beside them.
   level test. Do not add loose links or lines beside them.
 - Drawings (the tilted snapshots, the phone in the Bolo pages) keep their own shapes.
 
-Older parts of the site still break some of these; bring a part in line when you touch it.
+`python3 -I scripts/check-style.py` checks colours, corners, shadows, text sizes, gradients and
+section backgrounds, and the pull request check fails on a new one-off. It needs no build. It does
+not check section order, button shapes or phone sizes, so look at those yourself.
+
+Older parts still break some of these. They are listed in `scripts/style-allow.txt`; bring a part
+in line when you touch it, then run the script with `--update` to shorten the list. Never use
+`--update` to let a new one-off in.

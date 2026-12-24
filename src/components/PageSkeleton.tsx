@@ -23,8 +23,8 @@ export function PageSkeleton() {
               <span className="skeleton skeleton-on-dark block h-6 w-40 rounded-full" />
               <span className="skeleton skeleton-on-dark block h-9 md:h-12 w-[92%] rounded-xl mt-5" />
               <span className="skeleton skeleton-on-dark block h-9 md:h-12 w-[70%] rounded-xl mt-3" />
-              <span className="skeleton skeleton-on-dark block h-5 w-[85%] rounded-lg mt-6" />
-              <span className="skeleton skeleton-on-dark block h-5 w-[60%] rounded-lg mt-2" />
+              <span className="skeleton skeleton-on-dark block h-5 w-[85%] rounded-xl mt-6" />
+              <span className="skeleton skeleton-on-dark block h-5 w-[60%] rounded-xl mt-2" />
               <div className="mt-7 flex flex-wrap gap-3">
                 <span className="skeleton skeleton-on-dark block h-12 w-44 rounded-full" />
                 <span className="skeleton skeleton-on-dark block h-12 w-44 rounded-full" />
@@ -40,14 +40,14 @@ export function PageSkeleton() {
         <section className="section">
           <div className="container-x">
             <span className="skeleton block h-8 w-64 rounded-xl mx-auto" />
-            <span className="skeleton block h-5 w-80 max-w-full rounded-lg mx-auto mt-4" />
+            <span className="skeleton block h-5 w-80 max-w-full rounded-xl mx-auto mt-4" />
             <div className="grid md:grid-cols-3 gap-5 mt-10">
               {[0, 1, 2].map((i) => (
                 <div key={i} className="card-soft">
                   <span className="skeleton block h-12 w-12 rounded-xl" />
-                  <span className="skeleton block h-5 w-3/4 rounded-lg mt-4" />
-                  <span className="skeleton block h-4 w-full rounded-lg mt-3" />
-                  <span className="skeleton block h-4 w-5/6 rounded-lg mt-2" />
+                  <span className="skeleton block h-5 w-3/4 rounded-xl mt-4" />
+                  <span className="skeleton block h-4 w-full rounded-xl mt-3" />
+                  <span className="skeleton block h-4 w-5/6 rounded-xl mt-2" />
                 </div>
               ))}
             </div>

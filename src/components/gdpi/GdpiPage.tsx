@@ -275,7 +275,7 @@ function Legend() {
       {(Object.keys(CLASS_KIND) as ClassKind[]).map((k) => (
         <li
           key={k}
-          className="inline-flex items-center gap-2 label-shape border border-border bg-white px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-ink shadow-sm"
+          className="inline-flex items-center gap-2 label-shape border border-border bg-white px-3 py-1.5 text-xs font-display font-bold uppercase tracking-wider text-ink shadow-md"
         >
           <span className={`inline-block h-3.5 w-3.5 rounded-full ${KIND_STYLE[k].fill}`} />
           {CLASS_KIND[k].label}

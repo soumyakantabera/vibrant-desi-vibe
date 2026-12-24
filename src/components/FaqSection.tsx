@@ -24,7 +24,7 @@ export function FaqSection({
   title = "Questions People Actually Ask",
   subtitle = "Straight answers. Message anytime; WhatsApp replies 10am–midnight IST.",
   waMessage = "Hi, I'd like to know about your spoken English courses.",
-  className = "section bg-cream",
+  className = "section bg-white",
   callout = false,
   peek = false,
   cta,
