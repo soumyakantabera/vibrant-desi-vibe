@@ -1513,7 +1513,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/english-institute-comparison-india",
     title: "Compare English Classes India | EngVarta, BC & More",
     description:
-      "Updated 17 Dec 2026. Live batches of 6 from ₹1,199/mo vs EngVarta, Cambly, PlanetSpark (kids), British Council and Veta: who each one fits.",
+      "Updated 24 Dec 2026. Fees and fit: our live batches of about 6 vs Speaking Fever, Spoken Mentor, EngVarta, Cambly, British Council and more.",
     shortTitle: "English Institutes in India, Compared",
     keywords: [
       "best spoken english institute in india 2026",
@@ -1524,16 +1524,21 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "learn with smile vs engvarta vs british council",
       "planetspark vs spoken english adults india",
       "planetspark for kids not adults",
+      "speaking fever vs spoken mentor",
       "italki vs preply vs live english batch india",
       "elsa duolingo vs live spoken english class",
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-24",
     summary:
-      "Named 2026 comparison: Learn With Smile from ₹1,199/month (about 6 learners, learners 16+ in India, 500+, 7 years) vs EngVarta (₹2,700 / 25 calls), Cambly (₹5,999–₹10,999/mo for 15–30 min a day), British Council (₹4,750 for 12 live hours online, up to ₹10,350 for 15 hours), Veta-style classrooms (₹3,500–₹10,000 / 2–4 months). Written by one of the providers.",
+      "Named 2026 comparison: Learn With Smile from ₹1,199/month (about 6 learners, learners 16+ in India, 500+, 7 years) vs EngVarta (₹2,700 / 25 calls), Cambly (₹5,999–₹10,999/mo for 15–30 min a day), British Council (₹4,750 for 12 live hours online, up to ₹10,350 for 15 hours), Veta-style classrooms (₹3,500–₹10,000 / 2–4 months). For working adults, fees read on 24 December 2026: Speaking Fever ₹3,999 for 20 one-to-one classes, Spoken Mentor ₹3,999 for 20, Enable Academy ₹10,000 for 40 hours (1 to 3 learners), IIFLS Business English ₹10,800 for 40 group hours; ours are Interactive Speaking ₹1,599/month and Intermediate ₹1,999/month. Written by one of the providers.",
     faqs: [
+      {
+        q: "One-to-one or a small group for a working professional?",
+        a: "One-to-one gives you more speaking time: Speaking Fever and Spoken Mentor both list ₹3,999 for 20 classes of 35 to 40 minutes (24 December 2026). A small group gives you other people who interrupt and disagree, as in a real meeting. Learn With Smile's Interactive Speaking is ₹1,599/month for 2 live classes a week of 90 minutes, about 6 learners. If you want only private classes, choose a one-to-one provider.",
+      },
       {
         q: "Which spoken English institute is best in India in 2026?",
         a: "There is no single best. EngVarta-style 1:1 (about ₹2,700 for 25 × 15-minute calls) fits hesitant people who already speak. Cambly (₹5,999–₹10,999/month for 15–30 minutes a day) fits fluent learners who want native chat. British Council modules (₹8,900–₹10,350 per 15–22.5 hours) fit people who need a recognised syllabus or certificate. Veta-style classrooms (₹3,500–₹10,000 for 2–4 months) fit people who want a neighbourhood room. Learn With Smile fits learners 16+ in India who want a named teacher, about 6 learners per batch and a course with a clear next step, from ₹1,199/month inclusive of taxes. We do not run kids or teen rooms: this comparison is about the adult room.",
@@ -1671,7 +1676,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/english-for-working-professionals-india",
     title: "English for Working Professionals India",
     description:
-      "Keep the job, speak better English. Live afternoon, evening and night IST batches of about 6, from ₹1,199/month inclusive of taxes.",
+      "Keep the job, speak better English. Live afternoon, evening and night IST batches of about 6. Interactive Speaking ₹1,599, Intermediate ₹1,999 a month.",
     shortTitle: "Working professionals",
     keywords: [
       "english classes for working professionals india",
@@ -1684,12 +1689,12 @@ const RAW_PAGES: Record<string, PageSeo> = {
     priority: 0.8,
     changefreq: "monthly",
     summary:
-      "Working professionals keep the job and still speak. Afternoon, evening and night IST live batches. Recording is revision if a shift overruns. Fundamentals ₹1,399/month, Interactive Speaking ₹1,599, Intermediate ₹1,999. About 6 learners. Replies 10am–midnight IST every day.",
-    dateModified: "2026-10-08",
+      "Working professionals keep the job and still speak. Afternoon, evening and night IST live batches. Recording is revision if a shift overruns. Interactive Speaking ₹1,599/month, Intermediate English Communication ₹1,999; Communication Fundamentals ₹1,399 if full sentences are still shaky. About 6 learners. Replies 10am–midnight IST every day.",
+    dateModified: "2026-12-24",
     faqs: [
       {
         q: "Can I learn English while working a full-time job in India?",
-        a: "Yes. Learn With Smile runs afternoon, evening and night live batches on IST. The class is live; the recording is revision if a release or a shift overruns. Basic Spoken English ₹1,199/month, Communication Fundamentals ₹1,399/month, Interactive Speaking ₹1,599/month, Intermediate English Communication ₹1,999/month. About 6 learners. Aditya did Business English while in a back-office role and moved to BI Analyst. Vikram cleared a bank promotion board in Delhi.",
+        a: "Yes. Learn With Smile runs afternoon, evening and night live batches on IST. The class is live; the recording is revision if a release or a shift overruns. Interactive Speaking (₹1,599/month) is for freezing in meetings and calls; Intermediate English Communication (₹1,999/month) is for the same grammar mistakes coming back. If full sentences are still shaky, start with Communication Fundamentals (₹1,399/month). About 6 learners. Aditya did Business English while in a back-office role and moved to BI Analyst. Vikram cleared a bank promotion board in Delhi.",
       },
       {
         q: "What if I miss a live English class because of a work shift?",

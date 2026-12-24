@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
+import { usePageFee } from "@/lib/use-page-fee";
 import { WaButton } from "@/components/ui-bits";
 import { VizIn } from "@/components/viz/Viz";
 import { BoloAppIcon } from "@/components/mascots/BoloAppIcon";
@@ -12,6 +13,7 @@ import {
   PRACTICE_MATERIALS,
   DIFFERENT_ROWS,
   PROVIDERS_CHECKED,
+  type CompareRow,
   type Mark,
 } from "@/lib/positioning";
 
@@ -168,6 +170,8 @@ export function WhyDifferent({
   /** The live-class view, the app reel and the fee stack. Off on guides. */
   visuals?: boolean;
 }) {
+  const fee = usePageFee();
+  const priceOf = (r: CompareRow) => (r.ours ? fee.price : r.price);
   return (
     <section
       className="section bg-brand-soft"
@@ -239,7 +243,7 @@ export function WhyDifferent({
                       <td className="px-5 py-4 text-ink/85">
                         <Cell mark={r.billing} note={r.billingNote} />
                       </td>
-                      <td className="px-5 py-4 font-bold text-ink">{r.price}</td>
+                      <td className="px-5 py-4 font-bold text-ink">{priceOf(r)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -263,7 +267,7 @@ export function WhyDifferent({
                   <p className="flex items-center gap-2 font-bold text-ink">
                     {r.ours && <BoloAppIcon size={22} />}
                     {r.what}
-                    <span className="ml-auto text-sm">{r.price}</span>
+                    <span className="ml-auto text-sm">{priceOf(r)}</span>
                   </p>
                   <div className="mt-2 grid gap-1.5 text-sm text-ink/80">
                     <Cell mark={r.teacher} note={`Teacher: ${r.teacherNote}`} />

@@ -37,7 +37,7 @@ export const NEEDS: Record<NeedKey, Need> = {
     label: "BPO / voice process",
     title: "English for BPO Jobs | Voice Round & Versant Prep",
     description:
-      "What the BPO voice round and Versant/SVAR spoken tests check, how to practise for them, and which live class fits. From ₹1,199/month, about 6 per batch.",
+      "What the BPO voice round and Versant/SVAR spoken tests check, how to practise for them, and which live class fits. From ₹1,399/month, about 6 per batch.",
     h1: "English for BPO and voice-process jobs",
     eyebrow: "Jobs · BPO / voice process",
     standfirst:

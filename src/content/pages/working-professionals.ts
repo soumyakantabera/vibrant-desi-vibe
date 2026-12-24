@@ -4,7 +4,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** You can keep the job and still speak better English. Learn With Smile runs **afternoon, evening and night** live batches on IST. The class is live. The recording is revision if a release or a shift overruns. Communication Fundamentals ₹1,399/mo, Interactive Speaking ₹1,599/mo, Intermediate ₹1,999/mo, inclusive of taxes. About 6 learners. Message anytime; we reply **10am–midnight IST every day**.",
+    text: "**Short answer.** You can keep the job and still speak better English. Learn With Smile runs **afternoon, evening and night** live batches on IST. The class is live. The recording is revision if a release or a shift overruns. Freeze in meetings and calls? Interactive Speaking, ₹1,599/mo. Same grammar mistakes again and again? Intermediate English Communication, ₹1,999/mo. Both inclusive of taxes. About 6 learners. Message anytime; we reply **10am–midnight IST every day**.",
   },
   {
     t: "p",
@@ -40,7 +40,8 @@ export const body: ArticleBody = [
     items: [
       "Full sentences still shaky → [Communication Fundamentals](/course-communication-fundamentals), 3 classes a week, ₹1,399/mo.",
       "You freeze on calls you could write → [Interactive Speaking](/course-interactive-speaking), 3-month course, extendable.",
-      "Meetings, clients, emails, updates → [Interactive Speaking](/course-interactive-speaking), ₹1,599/mo (emails: [Intermediate](/course-intermediate-english)). Then [client calls](/english-for-client-calls-india) and [presentations](/english-for-presentations-india).",
+      "The same grammar mistakes keep coming back → [Intermediate English Communication](/course-intermediate-english), ₹1,999/mo.",
+      "Meetings, clients, emails, updates → [Interactive Speaking](/course-interactive-speaking), ₹1,599/mo (emails: [Intermediate](/course-intermediate-english)). Both in one place: [Business English](/course-business-english). Then [client calls](/english-for-client-calls-india) and [presentations](/english-for-presentations-india).",
       "Need a teacher who can explain in Hindi or Bengali → [Communication Fundamentals](/course-communication-fundamentals) has that support.",
     ],
   },
@@ -48,7 +49,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What a working week can look like" },
   {
     t: "p",
-    text: "Two live hours. Ten to fifteen minutes a day: one voice note, one status update said out loud, one sentence reused from class. That is enough. More than that and people quit. [How long fluency takes](/how-long-to-learn-spoken-english) if you want the month-by-month map.",
+    text: "Two live classes of 90 minutes (three of 60 in Communication Fundamentals). Ten to fifteen minutes a day: one voice note, one status update said out loud, one sentence reused from class. That is enough. More than that and people quit. [How long fluency takes](/how-long-to-learn-spoken-english) if you want the month-by-month map.",
   },
   {
     t: "p",

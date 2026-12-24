@@ -357,7 +357,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "Is an intermediate course the same as an advanced spoken English course?",
-        a: "Many Indian institutes call the step after basic “advanced”. Here it is called Intermediate: grammar accuracy plus connected speech, debates and presentations. Workplace English (meetings, client calls, emails) is a separate room, Business English.",
+        a: "Many Indian institutes call the step after basic “advanced”. Here it is called Intermediate: grammar accuracy plus connected speech, debates and presentations. Workplace English (meetings, client calls, emails) is practised in Interactive Speaking.",
       },
     ],
   },

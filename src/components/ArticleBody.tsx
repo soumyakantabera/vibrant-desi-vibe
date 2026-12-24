@@ -1,8 +1,9 @@
-import { FROM_FEE } from "@/lib/fees";
+import { usePageFee } from "@/lib/use-page-fee";
+import { BUSINESS_ENGLISH_PATH } from "@/lib/work-pages";
 import { isNoindex } from "@/lib/noindex";
 import { endTextFor } from "@/lib/article-end";
 import { Fragment, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 
 import type { ArticleBody as ArticleBodyBlocks, Block } from "@/content/blog/blocks";
 import { headingId } from "@/content/blog/blocks";
@@ -99,13 +100,18 @@ function bold(text: string, nextKey: () => number): ReactNode[] {
  * Fees and the level test stay one tap away as text links.
  */
 export function FeeStrip({ waMessage }: { waMessage?: string }) {
+  const fee = usePageFee();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const linkBusiness = fee.work && !pathname.startsWith(BUSINESS_ENGLISH_PATH);
   return (
     <aside className={`mt-8 ${CALLOUT}`} data-cta-location="mid_article">
       <p className="font-display font-extrabold leading-snug text-ink">
         Want a teacher to practise this with you?
       </p>
       <p className="mt-1 text-sm leading-relaxed text-ink/85">
-        {`Live online classes 2 or 3 times a week, about 6 per batch, the same teacher. From ${FROM_FEE.monthly}, inclusive of taxes. ${VOICE_NOTE_LINE}`}
+        {fee.work
+          ? `Live online classes, ${fee.batch}, the same teacher. ${fee.sentence} ${VOICE_NOTE_LINE}`
+          : `Live online classes 2 or 3 times a week, about 6 per batch, the same teacher. ${fee.sentence} ${VOICE_NOTE_LINE}`}
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <WaButton
@@ -126,6 +132,14 @@ export function FeeStrip({ waMessage }: { waMessage?: string }) {
         </WaButton>
       </div>
       <p className="mt-3 text-sm text-ink/80">
+        {linkBusiness && (
+          <>
+            <Link to={BUSINESS_ENGLISH_PATH} className="article-link">
+              Business English: which course fits your work
+            </Link>
+            {" · "}
+          </>
+        )}
         <Link to="/english-class-fees-india" className="article-link">
           See courses and fees
         </Link>
