@@ -32,7 +32,7 @@ export function LanguageSlips({ course: c }: { course: LanguageCourse }) {
               </p>
               <div className="flex flex-1 flex-col gap-2 p-5">
                 <p className="text-[15px] text-ink/75">
-                  Word by word: <s className="decoration-coral-deep decoration-2">{s.wrong}</s>
+                  Common slip: <s className="decoration-coral-deep decoration-2">{s.wrong}</s>
                 </p>
                 <p className="flex items-start gap-2 font-display text-lg font-extrabold leading-snug text-ink">
                   <Icon name="check" size={20} className="mt-0.5 shrink-0 text-brand-deep" />
@@ -42,7 +42,7 @@ export function LanguageSlips({ course: c }: { course: LanguageCourse }) {
               </div>
             </li>
           ))}
-          <li className="rounded-3xl bg-amber-soft p-5">
+          <li className="rounded-3xl bg-brand-soft p-5">
             <h3 className="flex items-center gap-2 font-display text-lg font-extrabold text-ink">
               <Icon name="mic" size={20} /> Sounds to work on
             </h3>

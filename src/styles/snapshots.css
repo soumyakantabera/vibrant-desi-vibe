@@ -1498,7 +1498,7 @@
 
 /* Monthly exam ---------------------------------------------------------- */
 .exam-section {
-  background: #fff3d6;
+  background: var(--paper);
 }
 .exam-grid {
   display: grid;
@@ -1643,7 +1643,7 @@
   bottom: -0.4rem;
   left: 0.6rem;
   width: 3px;
-  background: #eec98a;
+  background: #cfdaea;
 }
 .exam-steps b {
   display: block;
