@@ -109,7 +109,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "This is our category, so weigh it accordingly. The argument for it is that it is the only format that gives you a syllabus *and* real speaking time *and* an Indian price at once. The argument against is that it is a fixed schedule: if you cannot commit to the same slot up to twice a week for three months, an on-demand app will serve you better than a course you stop attending.",
+    text: "This is our category, so weigh it accordingly. The argument for it is that it is the only format that gives you a syllabus *and* real speaking time *and* an Indian price at once. The argument against is that it is a fixed schedule: if you cannot attend the scheduled classes up to twice a week for three months, an on-demand app will serve you better than a course you stop attending.",
   },
 
   { t: "h3", text: "6. Large live batches" },
@@ -157,7 +157,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "If you only want the second one, a 1:1 app is cheaper and more flexible. If you need a certificate, we are the wrong choice outright. If the learner is a child, so are we. And if you cannot commit to a fixed weekly slot, do not buy a course: buy practice.",
+    text: "If you only want the second one, a 1:1 app is cheaper and more flexible. If you need a certificate, we are the wrong choice outright. If the learner is a child, so are we. And if you cannot attend the scheduled classes each week, do not buy a course: buy practice.",
   },
 
   { t: "h2", text: "How to actually decide, in one week" },

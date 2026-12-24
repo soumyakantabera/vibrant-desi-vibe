@@ -79,7 +79,7 @@ export const body: ArticleBody = [
       [
         "Learn With Smile live batch",
         "Afternoon, evening or night IST; about 6 learners",
-        "Fixed slots; group, not 1:1",
+        "Set weekly schedule; group, not 1:1",
       ],
     ],
   },

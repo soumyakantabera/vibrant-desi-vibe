@@ -48,7 +48,7 @@ export const body: ArticleBody = [
       ],
       [
         "0–2",
-        "Hold off on paying. Take the [1-minute level check](/english-speaking-level-test), practise on your own, and come back when you can keep a fixed slot.",
+        "Hold off on paying. Take the [1-minute level check](/english-speaking-level-test), practise on your own, and come back when you can attend every week.",
       ],
     ],
   },

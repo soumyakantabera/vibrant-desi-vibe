@@ -967,7 +967,7 @@ const LEAD_POSTS: BlogPost[] = [
       "spoken english class timing for working people",
     ],
     shortAnswer:
-      "Learn With Smile does not have daily classes. You get 2 or 3 live classes a week, and Bolo, our practice app, is there in between whenever you want. This suits people with a job or college who can keep fixed times. If you want a teacher every single day, choose another institute.",
+      "Learn With Smile does not have daily classes. You get 2 or 3 live classes a week, and Bolo, our practice app, is there in between whenever you want. This suits people with a job or college who can attend every week. If you want a teacher every single day, choose another institute.",
     faqs: [
       {
         q: "Are your classes daily?",

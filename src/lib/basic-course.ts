@@ -158,7 +158,7 @@ export const BASIC_COURSE: CourseData = {
     },
     {
       q: "How often are the classes?",
-      a: "2 live classes a week of 90 minutes at fixed times, not daily, in a batch of about 6 learners with the same teacher. Between classes you practise with the Bolo app whenever you like.",
+      a: "2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
     },
     {
       q: "Should I take Basic Spoken English or Communication Fundamentals?",

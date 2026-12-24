@@ -36,7 +36,7 @@ export const body: ArticleBody = [
     items: [
       "Your goal: a job interview, meetings and client calls, daily conversation, or something else.",
       "Your level: one line on what you can and cannot say in English today, or your [level-test](/english-speaking-level-test) score.",
-      "Your best time: afternoon, evening or night IST. Classes run 2 or 3 times a week in a fixed slot.",
+      "Your best time: afternoon, evening or night IST. Classes run 2 or 3 times a week on a schedule sent on WhatsApp.",
       "Whether you want explanations in English only, or in Hindi or Bengali.",
     ],
   },
