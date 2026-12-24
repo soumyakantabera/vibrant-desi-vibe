@@ -161,7 +161,7 @@ export function TryBoloButton({
 export function BoloHero() {
   const [ref, motion] = useInView<HTMLDivElement>();
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#E3F6F3_0%,#FFFFFF_78%)]">
+    <section className="relative overflow-hidden bg-brand-soft">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-bolo-teal/10"
@@ -189,7 +189,7 @@ export function BoloHero() {
             ].map((p) => (
               <li
                 key={p}
-                className="inline-flex items-center gap-1.5 label-shape border border-[#BFE6E0] bg-white px-3 py-1.5 text-sm font-bold text-ink"
+                className="inline-flex items-center gap-1.5 label-shape border border-border bg-white px-3 py-1.5 text-sm font-bold text-ink"
               >
                 <Icon name="check" size={16} className="text-bolo-teal" />
                 {p}
@@ -249,7 +249,7 @@ export function BoloThreeTabs() {
                 key={t.key}
                 id={t.key}
                 style={{ "--d": `${i * 90}ms` } as CSSProperties}
-                className="viz-pop flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-xl"
+                className="viz-pop flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xl"
               >
                 <div
                   className={`relative flex items-end justify-between gap-3 px-6 pt-6 ${T[tone].soft}`}
@@ -297,7 +297,7 @@ export function BoloThreeTabs() {
 
 export function BoloTryIt() {
   return (
-    <section className="section bg-bolo-mint/60" id="try">
+    <section className="section bg-brand-soft" id="try">
       <div className="container-x grid items-center gap-10 lg:grid-cols-[auto_1fr] lg:gap-16">
         <div className="order-2 lg:order-1">
           <LazyBoloPhone initial="practice" label="Bolo practice — try one question" />
@@ -364,7 +364,7 @@ export function BoloLevels() {
           <Head
             tone="teal"
             eyebrow="Bolo at your level"
-            title="Same app — practice set for your course"
+            title="See Bolo at your level"
             sub="Fundamentals learners build sentences; Intermediate works on conditionals and 90-second talks; Interactive keeps conversations going; Business and Interview practise the real lines you need."
           />
           <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Choose a level">
@@ -380,7 +380,7 @@ export function BoloLevels() {
               </button>
             ))}
           </div>
-          <div className="rounded-3xl border border-border bg-white p-5" aria-live="polite">
+          <div className="rounded-2xl border border-border bg-white p-5" aria-live="polite">
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-bolo-teal">
               {tab.course}
             </p>
@@ -426,7 +426,7 @@ export function BoloForCourses() {
         <Head
           tone="teal"
           eyebrow="Bolo for your course"
-          title="Same app, practice set for your course"
+          title="What you practise in Bolo, course by course"
           sub="Every course gets Bolo. What you practise inside it follows what you learn live."
         />
         <VizIn className="flex flex-wrap justify-center gap-4">
@@ -434,7 +434,7 @@ export function BoloForCourses() {
             <article
               key={slug}
               style={{ "--d": `${i * 70}ms` } as CSSProperties}
-              className="viz-pop flex w-full flex-col gap-3 rounded-3xl border border-border bg-white p-5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]"
+              className="viz-pop flex w-full flex-col gap-3 rounded-2xl border border-border bg-white p-5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]"
             >
               <div className="flex items-center gap-3">
                 <span className="grid h-16 w-16 shrink-0 place-items-end overflow-hidden rounded-2xl bg-bolo-mint">
@@ -478,10 +478,10 @@ export function MeetMascots() {
             return (
               <article
                 key={m.key}
-                className={`grid items-center gap-4 overflow-hidden rounded-3xl border bg-white p-6 sm:grid-cols-[auto_1fr] ${bolo ? "border-[#BFE6E0]" : "border-[#F2C2B6]"}`}
+                className={`grid items-center gap-4 overflow-hidden rounded-2xl border bg-white p-6 sm:grid-cols-[auto_1fr] ${bolo ? "border-border" : "border-border"}`}
               >
                 <span
-                  className={`grid place-items-center rounded-3xl p-2 ${bolo ? "bg-bolo-mint" : "bg-[#FFF3EF]"}`}
+                  className={`grid place-items-center rounded-2xl p-2 ${bolo ? "bg-bolo-mint" : "bg-terra-soft"}`}
                 >
                   {bolo ? (
                     <BoloParrot
@@ -501,7 +501,7 @@ export function MeetMascots() {
                 </span>
                 <div className="flex flex-col gap-2">
                   <span
-                    className={`text-xs font-extrabold uppercase tracking-[0.14em] ${bolo ? "text-bolo-teal" : "text-[#A11F1F]"}`}
+                    className={`text-xs font-extrabold uppercase tracking-[0.14em] ${bolo ? "text-bolo-teal" : "text-coral-deep"}`}
                   >
                     {m.bird}
                   </span>
@@ -536,7 +536,7 @@ export function BoloSteps() {
             <li
               key={s.title}
               style={{ "--d": `${i * 90}ms` } as CSSProperties}
-              className="viz-pop relative flex flex-col gap-2 rounded-3xl border border-border bg-white p-6"
+              className="viz-pop relative flex flex-col gap-2 rounded-2xl border border-border bg-white p-6"
             >
               <span className="grid h-11 w-11 place-items-center rounded-full bg-bolo-teal text-lg font-extrabold text-white">
                 {i + 1}
@@ -566,9 +566,9 @@ export function BoloCourseCard({ slug }: { slug: FeeSlug }) {
     <div
       ref={ref}
       data-motion={motion ? "on" : "off"}
-      className="grid items-center gap-5 rounded-3xl border border-[#BFE6E0] bg-bolo-mint/60 p-5 sm:grid-cols-[auto_1fr] md:p-6"
+      className="grid items-center gap-5 rounded-2xl border border-border bg-bolo-mint/60 p-5 sm:grid-cols-[auto_1fr] md:p-6"
     >
-      <span className="mx-auto grid h-28 w-28 place-items-end overflow-hidden rounded-3xl bg-white sm:mx-0">
+      <span className="mx-auto grid h-28 w-28 place-items-end overflow-hidden rounded-2xl bg-white sm:mx-0">
         <BoloParrot pose={COURSE_POSE[slug]} size={92} perch={false} decorative animated />
       </span>
       <div className="flex flex-col gap-2">
@@ -602,7 +602,7 @@ export function BoloMention({ className = "" }: { className?: string }) {
   return (
     <Link
       to="/bolo"
-      className={`group mt-3 flex items-center gap-3 rounded-2xl border border-[#BFE6E0] bg-white px-4 py-3 text-left shadow-md transition-colors duration-200 hover:border-bolo-teal ${className}`}
+      className={`group mt-3 flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-left shadow-md transition-colors duration-200 hover:border-bolo-teal ${className}`}
     >
       <BoloAppIcon size={36} />
       <span className="min-w-0 flex-1">

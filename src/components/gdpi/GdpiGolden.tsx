@@ -24,7 +24,7 @@ const FACTS = [
   { big: "₹0", small: "Admission fee" },
 ] as const;
 
-/** 13 bars: 4 private (gold), 9 group (gradient). */
+/** 13 bars: 4 private (gold), 9 group (green). */
 function MonthStrip() {
   return (
     <div className="gold-strip" aria-hidden="true">
@@ -56,7 +56,7 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
             <p className="font-display text-xs font-extrabold uppercase tracking-[0.18em] text-white/90">
               New · 1-month intensive
             </p>
-            <p className="mt-1 font-display text-5xl md:text-6xl font-extrabold leading-none text-white gold-price">
+            <p className="mt-1 font-display text-5xl md:text-6xl font-extrabold leading-none text-white">
               <GdpiFee />
             </p>
             <p className="mt-2 text-sm font-semibold text-white">
@@ -66,7 +66,7 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
         </div>
       </div>
       <div className="relative flex flex-col p-6 md:p-8">
-        <p className="font-display text-xs font-extrabold uppercase tracking-[0.18em] text-[#8a5300]">
+        <p className="font-display text-xs font-extrabold uppercase tracking-[0.18em] text-tile-saffron">
           Freshers · Job switchers · HR and GD rounds
         </p>
         <h3
@@ -96,13 +96,13 @@ export function GdpiGoldenCard({ goal = "gdpi_golden" }: { goal?: string }) {
         </dl>
         <div className="mt-5">
           <MonthStrip />
-          <p className="mt-1.5 flex justify-between text-[0.7rem] font-bold uppercase tracking-wider text-ink/65">
+          <p className="mt-1.5 flex justify-between text-[0.75rem] font-bold uppercase tracking-wider text-ink/65">
             <span>Week 1 · private</span>
             <span>Weeks 2–4 · group</span>
           </p>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Link to="/course-gdpi-preparation" className="gold-cta">
+          <Link to="/course-gdpi-preparation" className="btn btn-outline">
             See the 13-class map <Icon name="arrow-right" size={16} />
           </Link>
           <WaButton message={GDPI.waCurriculum} variant="wa" goal={goal}>
@@ -134,7 +134,7 @@ export function GdpiGoldenStrip({ context }: { context?: string }) {
           </p>
         </div>
       </div>
-      <Link to="/course-gdpi-preparation" className="gold-cta shrink-0">
+      <Link to="/course-gdpi-preparation" className="btn btn-outline shrink-0">
         See the course <Icon name="arrow-right" size={16} />
       </Link>
     </aside>

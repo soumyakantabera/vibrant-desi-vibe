@@ -792,6 +792,9 @@ section > .container-x {
 .course-bands > section:nth-of-type(even) .bg-paper {
   background: #fff;
 }
+.course-bands > section.band-deep {
+  background: var(--brand-deep);
+}
 
 /* Reusable utilities */
 @layer components {
@@ -2503,42 +2506,24 @@ main h1 {
   overscroll-behavior-x: contain;
 }
 
-/* ------------------------------------------------ GDPI: bold layer ---
-   /course-gdpi-preparation (Dec 2026). The site's own theme, pushed harder:
-   gradient frames (brand → teal → indigo), the deep-teal photo hero, soft
-   ink-tinted glow shadows, tinted gradient tiles and big display numerals.
-   No flat black outlines. Scoped to .gdpi so nothing else changes.
+/* ------------------------------------------------ GDPI page ---
+   /course-gdpi-preparation. Same shared style rules as the other courses
+   (flat fills, white cards, one shadow); only the infographics live here.
+   Scoped to .gdpi so nothing else changes.
    Text on every tile keeps WCAG AA (white on the deep fills, ink on the
    sunshine / coral / tint fills). */
 @layer components {
-  .gdpi {
-    /* Site colours only, no blend through purple: brand green → teal → indigo. */
-    --g-frame: linear-gradient(135deg, var(--brand) 0%, var(--teal) 45%, var(--indigo-pop) 100%);
-    --g-warm: linear-gradient(135deg, #f2a40f 0%, #e8735b 100%);
-    --g-glow: 0 34px 70px -38px rgba(20, 33, 61, 0.55), 0 12px 28px -18px rgba(4, 129, 91, 0.35);
-    --g-glow-hi: 0 44px 80px -36px rgba(20, 33, 61, 0.6), 0 18px 36px -16px rgba(20, 33, 61, 0.25);
-    --g-line: 3px;
-  }
-  /* Gradient-framed card: white face, gradient border, layered glow. */
+  /* White card. */
   .gdpi .brut {
-    border: var(--g-line) solid transparent;
+    border: 1px solid var(--border);
     border-radius: var(--corner-card);
-    background:
-      linear-gradient(#fff, #fff) padding-box,
-      var(--g-frame) border-box;
-    box-shadow: var(--g-glow);
-  }
-  .gdpi .brut-warm {
-    background:
-      linear-gradient(#fff, #fff) padding-box,
-      var(--g-warm) border-box;
+    background: #fff;
+    box-shadow: var(--lift-card);
   }
   .gdpi .brut-sm {
-    border: 2px solid transparent;
+    border: 1px solid var(--border);
     border-radius: var(--corner-small);
-    background:
-      linear-gradient(#fff, #fff) padding-box,
-      var(--g-frame) border-box;
+    background: #fff;
     box-shadow: var(--lift-card);
   }
   .gdpi .brut-hover {
@@ -2548,14 +2533,12 @@ main h1 {
   }
   .gdpi .brut-hover:hover {
     transform: translateY(-4px);
-    box-shadow: var(--g-glow-hi);
   }
-  /* Pill label: soft brand tint inside a thin gradient frame. */
+  /* Label. */
   .gdpi .brut-tag {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    border: 1.5px solid transparent;
     border-radius: 999px;
     padding: 0.3rem 0.75rem;
     font-family: var(--font-display);
@@ -2565,21 +2548,15 @@ main h1 {
     text-transform: uppercase;
     line-height: 1.3;
     color: var(--brand-deep);
-    background:
-      linear-gradient(#eefaf4, #eefaf4) padding-box,
-      var(--g-frame) border-box;
+    background: var(--brand-soft);
   }
   .gdpi .brut-tag-sun {
-    color: #5a3d06;
-    background:
-      linear-gradient(#fff4d6, #fff4d6) padding-box,
-      var(--g-warm) border-box;
+    color: var(--ink);
+    background: var(--sunshine);
   }
   .gdpi .brut-tag-glass {
     color: #fff;
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.16);
   }
   .gdpi .brut-sticker {
     transform: rotate(-3deg);
@@ -2594,106 +2571,50 @@ main h1 {
     line-height: 0.9;
     font-variant-numeric: tabular-nums;
   }
-  /* Gradient text for the loudest numbers and words. */
+  /* The loud half of a heading, and big numbers. */
   .gdpi .g-text {
-    background: var(--g-frame);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    color: var(--brand);
   }
   .gdpi .g-text-warm {
-    background: linear-gradient(100deg, #ffd36b 0%, #ffb35c 45%, #ff8f73 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    color: #ffd36b;
   }
-  /* Class-type fills: one gradient per type, used in every infographic. */
-  /* GDPI fills: flat colours, no stripes or gradients, same amber and blue as
-     the course-page fact tiles. */
-  /* GDPI hero stats: soft flat tints with a strong number, so they read as facts, not as the buttons below. */
-  .gdpi .gdpi-stat {
-    color: var(--ink);
-  }
-  .gdpi .stat-sun {
-    background: #fff1c7;
-  }
-  .gdpi .stat-sun .brut-num {
-    color: #9a5100;
-  }
-  .gdpi .stat-coral {
-    background: #ffe0d6;
-  }
-  .gdpi .stat-coral .brut-num {
-    color: #b4322a;
-  }
-  .gdpi .stat-sky {
-    background: #dde8ff;
-  }
-  .gdpi .stat-sky .brut-num {
-    color: #1d4ed8;
-  }
+  /* One flat colour per class type, used in every infographic. */
   .gdpi .g-private {
-    background: #f59e0b;
+    background: var(--sunshine);
     color: var(--ink);
   }
   .gdpi .g-gd {
-    background: #047551;
+    background: var(--tile-green);
     color: #fff;
   }
   .gdpi .g-pi {
-    background: #2563eb;
+    background: var(--tile-blue);
     color: #fff;
   }
   .gdpi .g-wat {
-    background: #9a5100;
+    background: var(--tile-saffron);
     color: #fff;
   }
   .gdpi .g-mock {
-    background: #ee8a72;
-    color: var(--ink);
+    background: var(--tile-red);
+    color: #fff;
   }
   .gdpi .g-tile {
     border-radius: var(--corner-card);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      var(--g-glow);
+    box-shadow: var(--lift-card);
   }
-  /* Deep teal band, same family as .hero-teal, with the site's grid texture. */
-  .gdpi .brut-band {
-    background:
-      radial-gradient(60% 80% at 100% 0%, rgba(47, 91, 234, 0.35) 0%, transparent 60%),
-      radial-gradient(50% 70% at 0% 100%, rgba(242, 164, 15, 0.18) 0%, transparent 60%),
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
-      linear-gradient(135deg, #023428 0%, #034a38 45%, #075f57 100%);
+  /* A photo under one flat colour. The photo is darkened first, so white text
+     passes on any picture. */
+  .gdpi .band-gradient,
+  .gdpi .band-gradient-soft {
+    background: color-mix(in srgb, var(--brand-deep) 80%, transparent);
   }
-  /* Photo bands: an existing site photo under the same teal gradient. */
-  .gdpi .brut-band > .container-x {
-    position: relative;
-    z-index: 1;
-  }
-  .gdpi .band-gradient {
-    background:
-      radial-gradient(60% 80% at 100% 0%, rgba(47, 91, 234, 0.4) 0%, transparent 60%),
-      radial-gradient(50% 70% at 0% 100%, rgba(242, 164, 15, 0.2) 0%, transparent 60%),
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
-      linear-gradient(
-        135deg,
-        rgba(2, 52, 40, 0.95) 0%,
-        rgba(3, 74, 56, 0.88) 45%,
-        rgba(7, 95, 87, 0.8) 100%
-      );
-  }
-  /* Photo tiles: picture fills the frame, a coloured gradient veil on top
-     carries the white text (veils stay dark enough for AA on any photo). */
   .gdpi .g-photo {
     isolation: isolate;
-    background: #0d1b33;
+    background: var(--ink);
   }
   .gdpi .g-photo .img-frame-fill img {
+    filter: brightness(0.55);
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .gdpi .g-photo:hover .img-frame-fill img,
@@ -2701,61 +2622,25 @@ main h1 {
     transform: scale(1.06);
   }
   .gdpi .veil-w1 {
-    background: linear-gradient(
-      160deg,
-      rgba(110, 55, 0, 0.94) 0%,
-      rgba(179, 95, 0, 0.82) 55%,
-      rgba(242, 164, 15, 0.55) 100%
-    );
+    background: color-mix(in srgb, var(--tile-saffron) 82%, transparent);
   }
   .gdpi .veil-w2 {
-    background: linear-gradient(
-      160deg,
-      rgba(2, 52, 40, 0.94) 0%,
-      rgba(3, 94, 67, 0.84) 55%,
-      rgba(11, 127, 115, 0.6) 100%
-    );
+    background: color-mix(in srgb, var(--tile-green) 82%, transparent);
   }
   .gdpi .veil-w3 {
-    background: linear-gradient(
-      160deg,
-      rgba(12, 20, 40, 0.95) 0%,
-      rgba(20, 33, 61, 0.82) 55%,
-      rgba(20, 33, 61, 0.45) 100%
-    );
+    background: color-mix(in srgb, var(--tile-blue) 82%, transparent);
   }
   .gdpi .veil-w4 {
-    background: linear-gradient(
-      160deg,
-      rgba(110, 32, 18, 0.94) 0%,
-      rgba(178, 58, 46, 0.84) 55%,
-      rgba(232, 115, 91, 0.55) 100%
-    );
+    background: color-mix(in srgb, var(--tile-red) 82%, transparent);
   }
-  /* Track headers keep the text at the bottom, so the veil is darkest there. */
   .gdpi .veil-navy {
-    background: linear-gradient(
-      to top,
-      rgba(12, 20, 40, 0.95) 0%,
-      rgba(20, 33, 61, 0.82) 55%,
-      rgba(20, 33, 61, 0.45) 100%
-    );
+    background: color-mix(in srgb, var(--tile-blue) 82%, transparent);
   }
   .gdpi .veil-green {
-    background: linear-gradient(
-      to top,
-      rgba(2, 52, 40, 0.96) 0%,
-      rgba(3, 94, 67, 0.8) 55%,
-      rgba(11, 127, 115, 0.35) 100%
-    );
+    background: color-mix(in srgb, var(--tile-green) 82%, transparent);
   }
   .gdpi .veil-coral {
-    background: linear-gradient(
-      to top,
-      rgba(110, 32, 18, 0.96) 0%,
-      rgba(178, 74, 48, 0.8) 55%,
-      rgba(232, 115, 91, 0.35) 100%
-    );
+    background: color-mix(in srgb, var(--tile-saffron) 82%, transparent);
   }
   /* ---- Class map flashcards (WeekDeck) ---- */
   .gdpi .deck-card {
@@ -2763,22 +2648,6 @@ main h1 {
     isolation: isolate;
     perspective: 1400px;
     border-radius: var(--corner-card);
-  }
-  /* Spinning gradient frame: shows on hover, focus and the top card. */
-  .gdpi .deck-card::before {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    z-index: -1;
-    border-radius: calc(var(--corner-card) + 4px);
-    background: conic-gradient(from var(--spin, 0deg), #04815b, #f2a40f, #e8735b, #2f5bea, #04815b);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    animation: frame-spin 4s linear infinite;
-  }
-  .gdpi .deck-card:hover::before,
-  .gdpi .deck-card:focus-within::before {
-    opacity: 1;
   }
   .gdpi .deck-card .face {
     border-radius: var(--corner-card);
@@ -2812,18 +2681,13 @@ main h1 {
   }
   .gdpi .flip > .face-back {
     transform: rotateY(180deg);
-    background:
-      linear-gradient(#fff, #fff) padding-box,
-      var(--g-frame) border-box;
+    background: #fff;
   }
   .gdpi .back-out {
     margin-top: auto;
     padding: 0.65rem 0.8rem;
     border-radius: var(--corner-small);
-    background:
-      linear-gradient(var(--amber-soft), var(--amber-soft)) padding-box,
-      var(--g-warm) border-box;
-    border: 2px solid transparent;
+    background: var(--amber-soft);
   }
   .gdpi .flip-chip {
     display: inline-flex;
@@ -2831,7 +2695,7 @@ main h1 {
     gap: 0.3rem;
     border-radius: 999px;
     padding: 0.25rem 0.6rem;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -2848,7 +2712,7 @@ main h1 {
     border-radius: 999px;
     padding: 0.2rem 0.6rem;
     font-family: var(--font-display);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -2867,19 +2731,6 @@ main h1 {
     line-height: 0.82;
     letter-spacing: -0.06em;
     color: #fff;
-    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.18);
-  }
-  .gdpi .week-num::after {
-    content: attr(data-n);
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: -1;
-    color: transparent;
-    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
-    text-shadow: none;
-    translate: 14px 10px;
-    animation: echo-drift 5s ease-in-out infinite;
   }
   .gdpi .deck-hint {
     display: inline-flex;
@@ -2892,14 +2743,9 @@ main h1 {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink);
-    background:
-      linear-gradient(#fff, #fff) padding-box,
-      var(--g-frame) border-box;
-    border: 2px solid transparent;
-    box-shadow: var(--g-glow);
-  }
-  .gdpi .deck-hint svg {
-    animation: chip-turn 2.4s ease-in-out infinite;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: var(--lift-card);
   }
   /* Drifting shapes behind the map. */
   .gdpi .map-objects {
@@ -2938,121 +2784,40 @@ main h1 {
   }
   .gdpi .obj-dots {
     width: 5rem;
-    top: 9rem;
-    left: 40%;
+    top: 13rem;
+    right: 3%;
     opacity: 0.25;
     animation: obj-drift 11s ease-in-out infinite;
   }
 
-  /* Phones: each week is a stacked deck. */
+  /* Phones: a plain list. One card a week: slim heading, a row per class. */
   @media (max-width: 767.98px) {
     .gdpi .deck {
-      display: grid;
-      padding-bottom: 3.25rem;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--corner-card);
+      background: #fff;
+      box-shadow: var(--lift-card);
     }
-    .gdpi .deck-classes {
-      display: contents;
+    .gdpi .deck-card,
+    .gdpi .deck-card .face {
+      border-radius: 0;
+      box-shadow: none;
     }
-    .gdpi .deck [data-card] {
-      grid-area: 1 / 1;
-      min-height: 15rem;
-      transform-origin: 50% 100%;
-      translate: var(--m-t);
-      rotate: var(--m-r);
-      scale: var(--m-s);
-      opacity: var(--m-o);
-      z-index: var(--m-z);
-      pointer-events: none;
+    .gdpi .deck-classes > * + * {
+      border-top: 1px solid var(--border);
     }
-    .gdpi .deck [data-card][data-top] {
-      pointer-events: auto;
-    }
-    .gdpi .deck [data-card]:not([data-top]) .face {
-      filter: saturate(0.8) brightness(0.97);
-    }
-    .gdpi .deck [data-card][data-top]::before {
-      opacity: 1;
-    }
-    .gdpi .deck [data-card] .face {
-      box-shadow: var(--lift-raised);
-    }
-    .gdpi .week-num {
-      font-size: 5.5rem;
-    }
-    .gdpi .week-num::after {
-      translate: 8px 6px;
-    }
-    .gdpi .back-out {
-      margin-top: 0.6rem;
-      padding: 0.45rem 0.7rem;
-    }
-    .gdpi .deck-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .gdpi .deck-arrow {
-      display: grid;
-      place-items: center;
-      width: 2.9rem;
-      height: 2.9rem;
-      border-radius: 999px;
-      color: var(--ink);
-      background:
-        linear-gradient(#fff, #fff) padding-box,
-        var(--g-frame) border-box;
-      border: 2.5px solid transparent;
-      box-shadow: var(--g-glow);
-      transition: scale 0.2s ease;
-    }
-    .gdpi .deck-arrow:active {
-      scale: 0.9;
-    }
-    .gdpi .swipe-dot {
-      position: relative;
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 999px;
-      background: rgba(20, 33, 61, 0.2);
-      transition:
-        width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-        background 0.35s ease;
-    }
-    .gdpi .swipe-dot::after {
-      content: "";
-      position: absolute;
-      inset: -0.75rem -0.5rem;
-    }
-    .gdpi .swipe-dot[aria-current] {
-      width: 1.6rem;
-      background: var(--g-frame);
-    }
-    .gdpi .obj-ring {
-      width: 6rem;
-      top: 1.5rem;
-      right: -1.5rem;
-    }
-    .gdpi .obj-dots,
-    .gdpi .obj-squiggle {
+    .gdpi .week-face .week-kicker {
       display: none;
     }
-  }
-  @keyframes frame-spin {
-    to {
-      --spin: 360deg;
+    .gdpi .week-num {
+      margin: 0;
+      font-size: 3rem;
     }
-  }
-  @keyframes echo-drift {
-    0%,
-    100% {
-      translate: 14px 10px;
-    }
-    50% {
-      translate: 20px 4px;
+    .gdpi .flip {
+      height: auto;
+      transform: none;
+      transform-style: flat;
     }
   }
   @keyframes chip-turn {
@@ -3091,27 +2856,12 @@ main h1 {
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .gdpi .deck-card::before,
-    .gdpi .week-num::after,
-    .gdpi .deck-hint svg,
     .gdpi .obj {
       animation: none;
     }
     .gdpi .flip {
       transition: none;
     }
-  }
-  .gdpi .brut-band .brut {
-    box-shadow:
-      0 40px 80px -40px rgba(0, 0, 0, 0.7),
-      0 0 0 6px rgba(255, 255, 255, 0.06);
-  }
-  .gdpi .brut-wash {
-    background:
-      radial-gradient(55% 80% at 0% 0%, var(--brand-soft) 0%, transparent 60%),
-      radial-gradient(50% 70% at 100% 10%, var(--slate-soft) 0%, transparent 60%),
-      radial-gradient(55% 80% at 100% 100%, var(--amber-soft) 0%, transparent 60%),
-      radial-gradient(50% 70% at 0% 100%, var(--teal-soft) 0%, transparent 60%), #ffffff;
   }
   .gdpi .brut-marquee {
     display: flex;
@@ -3128,38 +2878,6 @@ main h1 {
     outline: 3px solid var(--indigo-pop);
     outline-offset: 3px;
   }
-  /* Syllabus weeks on phones (SyllabusWeek renders this only there). */
-  .gdpi .week-peek.is-open .brut-caret {
-    transform: rotate(45deg);
-  }
-  .gdpi .week-peek-body {
-    overflow: hidden;
-    transition: max-height 0.5s var(--ease-pro);
-  }
-  .gdpi .week-peek.is-shut .week-peek-body {
-    max-height: 11rem;
-    -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
-  }
-  .gdpi .week-peek-more {
-    display: flex;
-    width: 100%;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    border-top: 1px dashed rgba(4, 129, 91, 0.25);
-    border-radius: 0 0 1.3rem 1.3rem;
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    font-weight: 800;
-    color: var(--brand-deep);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .gdpi .week-peek-body {
-      transition: none;
-    }
-  }
   .gdpi details[open] .brut-caret {
     transform: rotate(45deg);
   }
@@ -3175,34 +2893,6 @@ main h1 {
       transform: none;
     }
   }
-  @media (max-width: 640px) {
-    .gdpi {
-      --g-line: 2.5px;
-    }
-  }
-}
-
-/* GDPI flashcards. @property can't sit inside a layer: it lets the frame's
-   conic gradient angle animate. */
-@property --spin {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-/* Deck motion, unlayered so it outranks the .viz-pop entrance transition
-   (which would put its stagger delay on every swipe). */
-@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
-  html.js .gdpi .deck [data-card] {
-    transition:
-      opacity 0.45s ease,
-      transform 0.6s var(--ease-pro) var(--d, 0ms),
-      translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-      rotate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-      scale 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  html.js .gdpi .deck [data-card][data-drag] {
-    transition: none;
-  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -3212,31 +2902,13 @@ main h1 {
 --------------------------------------------------------------------------- */
 @layer components {
   .gold-card {
-    --gold: linear-gradient(
-      135deg,
-      #b35f00 0%,
-      #f2a40f 30%,
-      #ffe08a 50%,
-      #f2a40f 70%,
-      #b35f00 100%
-    );
     position: relative;
     display: grid;
     overflow: hidden;
-    border: 3px solid transparent;
+    border: 2px solid var(--sunshine);
     border-radius: var(--corner-card);
-    background:
-      radial-gradient(70% 90% at 100% 0%, #fff4d6 0%, transparent 60%) padding-box,
-      linear-gradient(#fffdf6, #fffaf0) padding-box,
-      var(--gold) border-box;
-    background-size:
-      auto,
-      auto,
-      200% 200%;
-    box-shadow:
-      0 30px 70px -36px rgba(179, 95, 0, 0.55),
-      0 0 0 6px rgba(242, 164, 15, 0.12);
-    animation: gold-sheen 6s ease-in-out infinite;
+    background: #fff;
+    box-shadow: var(--lift-card);
   }
   @media (min-width: 1024px) {
     .gold-card {
@@ -3247,20 +2919,15 @@ main h1 {
     position: relative;
     isolation: isolate;
     min-height: 15rem;
-    background: #3a2200;
+    background: var(--ink);
+  }
+  .gold-photo .img-frame-fill img {
+    filter: brightness(0.55);
   }
   .gold-veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(58, 30, 0, 0.94) 0%,
-      rgba(122, 62, 0, 0.72) 45%,
-      rgba(179, 95, 0, 0.35) 100%
-    );
-  }
-  .gold-price {
-    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+    background: color-mix(in srgb, var(--tile-saffron) 82%, transparent);
   }
   .gold-badge {
     display: inline-flex;
@@ -3270,21 +2937,17 @@ main h1 {
     border-radius: 999px;
     padding: 0.3rem 0.75rem;
     font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #3a2200;
-    background: linear-gradient(135deg, #ffe08a, #f2a40f);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.6),
-      0 6px 16px -8px rgba(179, 95, 0, 0.8);
+    color: var(--ink);
+    background: var(--sunshine);
   }
   .gold-fact {
     border-radius: var(--corner-small);
     padding: 0.7rem 0.8rem;
-    background: #fff;
-    border: 1.5px solid rgba(242, 164, 15, 0.45);
+    background: var(--amber-soft);
   }
   .gold-strip {
     display: grid;
@@ -3294,41 +2957,15 @@ main h1 {
   .gold-strip > span {
     height: 0.7rem;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--brand), var(--indigo-pop));
+    background: var(--tile-green);
   }
   .gold-strip > span.is-private {
-    background: linear-gradient(90deg, #f2a40f, #ffd166);
-  }
-  .gold-cta {
-    display: inline-flex;
-    min-height: 2.9rem;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 999px;
-    padding: 0.6rem 1.25rem;
-    font-family: var(--font-display);
-    font-weight: 800;
-    color: #2b1900;
-    background: linear-gradient(135deg, #ffd166 0%, #f2a40f 55%, #e08d00 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 10px 22px -12px rgba(179, 95, 0, 0.9);
-    transition:
-      translate 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-  .gold-cta:hover {
-    translate: 0 -2px;
-  }
-  .gold-cta:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 3px;
+    background: var(--sunshine);
   }
   .gold-chip {
     font-weight: 800;
-    color: #2b1900;
-    background: linear-gradient(135deg, #ffe08a, #f2a40f);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--ink);
+    background: var(--sunshine);
   }
   .gold-strip-card {
     display: flex;
@@ -3336,13 +2973,11 @@ main h1 {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    border: 2.5px solid transparent;
+    border: 2px solid var(--sunshine);
     border-radius: var(--corner-card);
     padding: 1.1rem 1.25rem;
-    background:
-      linear-gradient(#fffbef, #fffbef) padding-box,
-      linear-gradient(135deg, #b35f00, #f2a40f, #ffe08a, #f2a40f, #b35f00) border-box;
-    box-shadow: 0 22px 50px -32px rgba(179, 95, 0, 0.6);
+    background: #fff;
+    box-shadow: var(--lift-card);
   }
   .gold-icon {
     display: grid;
@@ -3351,31 +2986,8 @@ main h1 {
     width: 2.75rem;
     height: 2.75rem;
     border-radius: var(--corner-small);
-    color: #2b1900;
-    background: linear-gradient(135deg, #ffe08a, #f2a40f);
-  }
-  @keyframes gold-sheen {
-    0%,
-    100% {
-      background-position:
-        0 0,
-        0 0,
-        0% 50%;
-    }
-    50% {
-      background-position:
-        0 0,
-        0 0,
-        100% 50%;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .gold-card {
-      animation: none;
-    }
-    .gold-cta {
-      transition: none;
-    }
+    color: var(--ink);
+    background: var(--sunshine);
   }
 }
 
@@ -3426,12 +3038,7 @@ main h1 {
     z-index: -2;
   }
   .gdpi .veil-count {
-    background: linear-gradient(
-      to top,
-      rgba(2, 52, 40, 0.95) 0%,
-      rgba(3, 94, 67, 0.78) 55%,
-      rgba(11, 127, 115, 0.4) 100%
-    );
+    background: color-mix(in srgb, var(--tile-green) 82%, transparent);
   }
   .gdpi .count-tile.g-photo .text-white,
   .gdpi .count-tile.g-photo .text-white\/90 {
@@ -3474,12 +3081,12 @@ main h1 {
     white-space: nowrap;
   }
   .gdpi .round-head {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
   .gdpi .round-headrow {
-    background: linear-gradient(180deg, rgba(20, 33, 61, 0.035), transparent);
+    background: var(--paper);
   }
   .gdpi .round-pill {
     display: inline-flex;
@@ -3543,9 +3150,9 @@ main h1 {
     justify-self: start;
   }
   .gdpi .round-group-jobs {
-    --g-accent: var(--coral-deep);
-    --g-accent-soft: #fff1ec;
-    --g-accent-line: rgba(232, 115, 91, 0.25);
+    --g-accent: var(--tile-saffron);
+    --g-accent-soft: var(--terra-soft);
+    --g-accent-line: var(--border);
   }
   /* Interview-answer diagrams (InterviewGuide in GdpiPage.tsx). Real text, so
      search engines and assistants read the diagram as well as the answer. */
@@ -3554,7 +3161,7 @@ main h1 {
   }
   .gdpi .guide-viz figcaption {
     margin-top: 0.6rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -3565,7 +3172,7 @@ main h1 {
   }
   .gdpi .guide-lane-k {
     font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -3601,7 +3208,7 @@ main h1 {
     }
     .gdpi .guide-chain > li {
       padding: 0.28rem 0.5rem;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
     }
     .gdpi .guide-chain > li + li::before {
       left: -0.75rem;
@@ -3668,7 +3275,7 @@ main h1 {
     gap: 0.35rem;
     padding: 0.38rem 0.65rem;
     font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -3687,16 +3294,14 @@ main h1 {
     font-weight: 800;
     color: var(--brand-deep);
   }
-  /* The private-jobs track card leads the three: a warm frame and a badge. */
+  /* The private-jobs track card leads the three. */
   .gdpi .track-main {
-    box-shadow:
-      0 0 0 3px #f2a40f,
-      0 24px 48px -24px rgba(179, 95, 0, 0.55);
+    border: 2px solid var(--sunshine);
   }
   .gdpi .round-group-other {
-    --g-accent: var(--ink);
+    --g-accent: var(--tile-blue);
     --g-accent-soft: var(--slate-soft);
-    --g-accent-line: rgba(20, 33, 61, 0.15);
+    --g-accent-line: var(--border);
   }
   .gdpi .round-row > th {
     box-shadow: inset 4px 0 0 var(--g-accent);
@@ -3764,7 +3369,7 @@ main h1 {
   .gdpi .market-chip {
     border-radius: 999px;
     padding: 0.05rem 0.5rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.02em;
   }
@@ -3780,9 +3385,7 @@ main h1 {
     position: relative;
     height: 1.6rem;
     border-radius: 999px;
-    background:
-      repeating-linear-gradient(90deg, rgba(20, 33, 61, 0.07) 0 1px, transparent 1px 16.666%),
-      rgba(20, 33, 61, 0.035);
+    background: var(--paper);
   }
   /* Our fee, drawn through every row. */
   .gdpi .market-track::after {
@@ -3816,12 +3419,10 @@ main h1 {
     transform-origin: left center;
   }
   .gdpi .is-under .market-bar {
-    background: linear-gradient(90deg, var(--brand), var(--teal));
-    box-shadow: 0 6px 14px -8px rgba(11, 127, 115, 0.8);
+    background: var(--tile-green);
   }
   .gdpi .is-over .market-bar {
-    background: linear-gradient(90deg, var(--tile-red), var(--coral-deep));
-    box-shadow: 0 6px 14px -8px rgba(204, 58, 85, 0.75);
+    background: var(--tile-red);
   }
   .gdpi .market-val {
     position: absolute;
@@ -3850,9 +3451,6 @@ main h1 {
     background: var(--amber-soft);
     box-shadow: inset 0 0 0 1px rgba(242, 164, 15, 0.35);
   }
-  .gdpi .market-ours:hover {
-    background: #fdecc2;
-  }
   .gdpi .market-ours .market-track {
     background: rgba(242, 164, 15, 0.14);
   }
@@ -3877,7 +3475,7 @@ main h1 {
     position: relative;
     height: 1.2rem;
     margin-top: 0.4rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: rgba(20, 33, 61, 0.6);
   }
@@ -3916,10 +3514,10 @@ main h1 {
     border-radius: 999px;
   }
   .gdpi .market-legend .is-under::before {
-    background: linear-gradient(90deg, var(--brand), var(--teal));
+    background: var(--tile-green);
   }
   .gdpi .market-legend .is-over::before {
-    background: linear-gradient(90deg, var(--tile-red), var(--coral-deep));
+    background: var(--tile-red);
   }
   .gdpi .market-legend .is-ours::before {
     width: 0;
@@ -3932,28 +3530,6 @@ main h1 {
 /* GDPI page: fee, kit and price guide (layered so utilities win). */
 @layer components {
   /* ---- Fee */
-  .gdpi .fee-wash {
-    background:
-      radial-gradient(45% 60% at 0% 0%, var(--amber-soft) 0%, transparent 70%),
-      radial-gradient(40% 55% at 100% 8%, var(--slate-soft) 0%, transparent 70%),
-      radial-gradient(45% 50% at 100% 70%, var(--terra-soft) 0%, transparent 70%),
-      radial-gradient(40% 45% at 0% 95%, var(--brand-soft) 0%, transparent 70%), #fff;
-  }
-  /* Lighter veil for small photo panels: the photo shows, white text still reads. */
-  .gdpi .band-gradient-soft {
-    background:
-      linear-gradient(180deg, transparent 0%, rgba(2, 52, 40, 0.55) 100%),
-      linear-gradient(
-        135deg,
-        rgba(4, 129, 91, 0.55) 0%,
-        rgba(11, 127, 115, 0.35) 50%,
-        rgba(47, 91, 234, 0.45) 100%
-      );
-  }
-  .gdpi .band-gradient-soft ~ *,
-  .gdpi .g-photo .text-white {
-    text-shadow: 0 1px 3px rgba(2, 30, 24, 0.55);
-  }
   .gdpi .fee-slip-head {
     position: relative;
     display: flex;
@@ -3983,7 +3559,7 @@ main h1 {
     background: var(--brand-soft);
   }
   .gdpi .fee-val.is-paid {
-    color: #8a4a00;
+    color: var(--tile-saffron);
     background: var(--amber-soft);
   }
   .gdpi .fee-total {
@@ -3993,16 +3569,8 @@ main h1 {
     gap: 1rem;
     border-radius: var(--corner-card);
     padding: 0.9rem 1.1rem;
-    box-shadow: 0 14px 28px -18px rgba(179, 95, 0, 0.9);
   }
 
-  /* ---- Kit: tinted cards, one colour per item */
-  .gdpi .kit-wash {
-    background:
-      radial-gradient(45% 60% at 100% 0%, var(--brand-soft) 0%, transparent 70%),
-      radial-gradient(45% 60% at 0% 100%, var(--amber-soft) 0%, transparent 70%),
-      var(--paper, #f5f7fa);
-  }
   .gdpi .kit-card {
     position: relative;
     overflow: hidden;
@@ -4168,7 +3736,7 @@ main h1 {
     border-color: rgba(242, 164, 15, 0.55);
   }
   .gdpi .unit-tile.is-key .unit-num {
-    color: #8a4a00;
+    color: var(--tile-saffron);
   }
   .gdpi .price-guide-icon {
     color: var(--brand-deep);
@@ -4201,10 +3769,10 @@ main h1 {
     border-radius: 0.45rem 0.45rem 0.15rem 0.15rem;
   }
   .gdpi .faq-step.is-under .faq-step-bar {
-    background: linear-gradient(180deg, var(--brand), var(--teal));
+    background: var(--tile-green);
   }
   .gdpi .faq-step.is-over .faq-step-bar {
-    background: linear-gradient(180deg, var(--tile-red), var(--coral-deep));
+    background: var(--tile-red);
   }
   .gdpi .faq-step.is-ours .faq-step-bar {
     background: var(--sunshine);
@@ -4214,7 +3782,7 @@ main h1 {
   }
   .gdpi .faq-step-val {
     margin-bottom: 0.2rem;
-    font-size: 0.58rem;
+    font-size: 0.75rem;
     letter-spacing: -0.01em;
     font-weight: 800;
     color: var(--ink);
@@ -4222,7 +3790,7 @@ main h1 {
   .gdpi .faq-step-k {
     margin-top: 0.3rem;
     min-height: 2em;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.1;
     color: rgba(20, 33, 61, 0.72);
@@ -4232,7 +3800,7 @@ main h1 {
   }
   @media (min-width: 768px) {
     .gdpi .faq-step-val {
-      font-size: 0.66rem;
+      font-size: 0.75rem;
     }
   }
 
@@ -4251,11 +3819,11 @@ main h1 {
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     font-weight: 800;
     color: #fff;
     white-space: nowrap;
-    background: linear-gradient(90deg, var(--tile-red), var(--coral-deep));
+    background: var(--tile-red);
   }
   .gdpi .faq-unit-pin {
     position: absolute;
@@ -4263,7 +3831,7 @@ main h1 {
     translate: -50% -50%;
     border-radius: 999px;
     padding: 0.1rem 0.5rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     color: var(--ink);
     background: var(--sunshine);
@@ -4283,7 +3851,7 @@ main h1 {
     display: flex;
     align-items: center;
     padding: 0 0.6rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     white-space: nowrap;
   }
@@ -4294,7 +3862,7 @@ main h1 {
   .gdpi .faq-gst-tax {
     justify-content: center;
     color: var(--coral-deep);
-    background: repeating-linear-gradient(-45deg, var(--terra-soft) 0 5px, #fff 5px 10px);
+    background: var(--terra-soft);
   }
   .gdpi .faq-gst-ours {
     color: var(--ink);
@@ -4340,29 +3908,6 @@ main h1 {
   .gdpi .faq-tick.is-off {
     color: rgba(20, 33, 61, 0.3);
     background: rgba(20, 33, 61, 0.05);
-  }
-}
-
-/* GDPI page: the shared FAQ heading at this page's section-heading size.
-   Unlayered, because .section-title is unlayered. */
-.gdpi #faq .section-title {
-  font-size: 2.6rem;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-}
-@media (min-width: 640px) {
-  .gdpi #faq .section-title {
-    font-size: 3rem;
-  }
-}
-@media (min-width: 768px) {
-  .gdpi #faq .section-title {
-    font-size: 4.25rem;
-  }
-}
-@media (min-width: 1024px) {
-  .gdpi #faq .section-title {
-    font-size: 4.75rem;
   }
 }
 

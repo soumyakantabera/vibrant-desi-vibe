@@ -757,7 +757,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: GDPI.path,
     title: "GDPI and Interview Preparation in English: 4-Week Course",
     description:
-      "One-to-one sessions, then group discussions and mock panels, in the month before your interview or admission round.",
+      "Live online GDPI course: 13 classes in 4 weeks, group discussion and interview practice, 4 recorded mock interviews, batch of 6–8. ₹4,999 inclusive of taxes.",
     ogDescription: "Walk into the panel having already done it.",
     shortTitle: "GDPI Preparation",
     keywords: [

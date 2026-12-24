@@ -432,6 +432,10 @@ export const GDPI_FIT = {
 
 export const GDPI_FAQS: { q: string; a: string }[] = [
   {
+    q: "What does GDPI mean?",
+    a: "GDPI stands for group discussion and personal interview, the two speaking rounds in many campus placements and MBA admissions. In a group discussion, a small group talks through one topic while a panel marks each person. In a personal interview, the panel asks about your résumé, your choices and your goals. This course practises both, and the written round that often comes before them.",
+  },
+  {
     q: "What is the fee for GDPI Preparation, and is there an admission fee?",
     a: "₹4,999 for the full month, inclusive of taxes. There is no admission fee, no registration fee and no separate charge for study material or mock recordings.",
   },
@@ -446,6 +450,14 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
   {
     q: "How is the 1-month GDPI course structured?",
     a: "13 live classes over 4 weeks. Week 1 is four private one-to-one sessions of 60 minutes each on your résumé and answers, the last an intensive review of your English and communication. Weeks 2 to 4 are nine 90-minute group classes in a batch of 6 to 8 learners: written rounds, group discussions and group exercises, case rounds, extempore, HR and manager rounds, ending with full mock panels.",
+  },
+  {
+    q: "Is the GDPI course online, and how big is the batch?",
+    a: "Yes. All 13 classes are live online with a teacher, 17.5 hours in all. The four classes in week 1 are one-to-one. The nine group classes have 6 to 8 learners, so everyone speaks in every group discussion.",
+  },
+  {
+    q: "How is a group discussion marked?",
+    a: "In our classes, every group round is marked 1 to 5 on five lines: content (facts, examples and a clear point of view), initiation (opening or entering at the right moment), listening (building on others), leadership (steering the room without shouting) and summary (closing the discussion in 30 seconds). Week 4 uses the same sheet as week 2, so you can see what changed.",
   },
   {
     q: "How many mock interviews, written rounds and GDs do I get?",

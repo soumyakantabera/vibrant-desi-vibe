@@ -284,23 +284,23 @@ export function CourseLevelCta({ slug, waMessage }: { slug: CourseSlug; waMessag
   const c = LINEUP[slug];
   const page = usePageLabel();
   return (
-    <section className="bg-white section-tight" data-cta-location="final_cta" id="check-level">
+    <section className="section-tight" data-cta-location="final_cta" id="check-level">
       <div className="container-x">
-        <div className="grid gap-6 rounded-3xl bg-[#FFF8E6] p-6 md:grid-cols-[1.4fr_1fr] md:items-center md:p-8">
+        <div className="grid gap-6 rounded-2xl bg-brand-soft p-6 md:grid-cols-[1.4fr_1fr] md:items-center md:p-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#8A4B00]">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-deep">
               Before you book
             </p>
-            <h2 className="mt-2 font-display text-2xl font-extrabold leading-tight text-ink md:text-3xl">
+            <h2 className="section-title mt-2 font-extrabold text-ink">
               Not sure {c.name} is your course? Check your level.
             </h2>
             <ul className="mt-4 grid gap-2 text-[15px] text-ink/85">
               <li className="flex items-start gap-2">
-                <Icon name="clock" size={17} className="mt-0.5 shrink-0 text-[#8A4B00]" />A 1-minute
-                self-check, no sign-up
+                <Icon name="clock" size={17} className="mt-0.5 shrink-0 text-brand-deep" />A
+                1-minute self-check, no sign-up
               </li>
               <li className="flex items-start gap-2">
-                <Icon name="mic" size={17} className="mt-0.5 shrink-0 text-[#8A4B00]" />
+                <Icon name="mic" size={17} className="mt-0.5 shrink-0 text-brand-deep" />
                 <a
                   href={voiceHref()}
                   target="_blank"

@@ -1,12 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { MonthlyExam } from "@/components/course/MonthlyExam";
-import {
-  useRef,
-  useState,
-  type CSSProperties,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-} from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Layout } from "@/components/Layout";
 import { Icon, type IconName } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
@@ -52,13 +46,13 @@ import {
 /**
  * /course-gdpi-preparation
  *
- * The site's own theme, pushed harder: deep-teal photo hero, gradient-framed
- * cards (brand → teal → indigo), soft shadows, gradient tiles and big display
- * numerals. CSS: "GDPI: bold layer" in styles.css, scoped to .gdpi.
+ * Same shared style rules as the other courses (CLAUDE.md): flat fills, white
+ * cards, alternating section backgrounds. CSS for the infographics: "GDPI page"
+ * in styles.css, scoped to .gdpi.
  *
- * One gradient per class type, used the same way in every infographic:
- *   private 1:1 = sunshine · GD = brand green · PI = indigo
- *   written round / current affairs = saffron · full mock = coral
+ * One flat colour per class type, used the same way in every infographic:
+ *   private 1:1 = sunshine · GD = green · PI = blue
+ *   written round / current affairs = saffron · full mock = red
  */
 
 const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; icon: IconName }> = {
@@ -66,29 +60,30 @@ const KIND_STYLE: Record<ClassKind, { fill: string; text: string; sub: string; i
   gd: { fill: "g-gd", text: "text-white", sub: "text-white/90", icon: "messages" },
   pi: { fill: "g-pi", text: "text-white", sub: "text-white/90", icon: "mic" },
   wat: { fill: "g-wat", text: "text-white", sub: "text-white/90", icon: "pen" },
-  mock: { fill: "g-mock", text: "text-ink", sub: "text-ink/85", icon: "target" },
+  mock: { fill: "g-mock", text: "text-white", sub: "text-white/90", icon: "target" },
 };
 
 const JUMP = [
+  { href: "#facts", label: "Facts" },
   { href: "#fit", label: "For you?" },
-  { href: "#map", label: "13-class map" },
-  { href: "#format", label: "1:1 → group" },
+  { href: "#map", label: "Course plan" },
+  { href: "#format", label: "Batch size" },
   { href: "#monthly-exam", label: "Exam" },
-  { href: "#rounds", label: "Your rounds" },
+  { href: "#rounds", label: "Rounds" },
   { href: "#interview-guide", label: "Interview answers" },
   { href: "#tracks", label: "Job or MBA" },
   { href: "#fee", label: "Fee" },
-  { href: "#syllabus", label: "Week by week" },
+  { href: "#syllabus", label: "Syllabus" },
   { href: "#faq", label: "FAQ" },
 ];
 
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
-/* Existing site photos, each under its own gradient veil (CSS: .veil-*). */
+/* Existing site photos, each under one flat colour (CSS: .veil-*). */
 const WEEK_PHOTO = [IMG.teacherWoman, IMG.groupClass, IMG.studentLaptop, IMG.interview];
 const TRACK_PHOTO = [IMG.graduation, IMG.manOffice, IMG.womanOffice];
 
-/** Full-bleed photo behind a dark band; the band's gradient sits on top. */
+/** Full-bleed photo behind a dark band; one flat colour sits on top. */
 function BandPhoto({ src, soft = false }: { src: string; soft?: boolean }) {
   return (
     <div className="absolute inset-0 z-0">
@@ -174,13 +169,13 @@ function Hero() {
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
-              { n: "4", l: "private 1:1 classes", c: "stat-sun" },
-              { n: "9", l: "group HR, GD & panel classes", c: "stat-coral" },
-              { n: "6–8", l: "learners per batch", c: "stat-sky" },
+              { n: "4", l: "private 1:1 classes", c: "bg-tile-saffron" },
+              { n: "9", l: "group HR, GD & panel classes", c: "bg-tile-red" },
+              { n: "6–8", l: "learners per batch", c: "bg-tile-blue" },
             ].map((s) => (
-              <li key={s.l} className={`gdpi-stat shape-tile px-3 py-3 ${s.c}`}>
+              <li key={s.l} className={`shape-tile text-white px-3 py-3 ${s.c}`}>
                 <span className="brut-num block text-3xl md:text-4xl">{s.n}</span>
-                <span className="mt-1 block text-xs md:text-sm font-semibold leading-snug text-ink/80">
+                <span className="mt-1 block text-xs md:text-sm font-semibold leading-snug text-white">
                   {s.l}
                 </span>
               </li>
@@ -237,16 +232,16 @@ function Marquee() {
       {words.map((w) => (
         <li
           key={w}
-          className="flex items-center gap-5 px-5 font-display text-base md:text-lg font-extrabold uppercase tracking-wider text-ink"
+          className="flex items-center gap-5 px-5 font-display text-base md:text-lg font-extrabold uppercase tracking-wider text-white"
         >
           {w}
-          <span className="inline-block h-2.5 w-2.5 rotate-45 rounded-[2px] bg-gradient-to-br from-brand to-indigo-pop" />
+          <span className="inline-block h-2.5 w-2.5 rotate-45 bg-sunshine" />
         </li>
       ))}
     </ul>
   );
   return (
-    <div className="overflow-hidden bg-gradient-to-r from-[#ffd166] via-sunshine to-[#f4a07a] py-3">
+    <div className="overflow-hidden bg-tile-violet py-3">
       <div className="brut-marquee">
         {run(false)}
         {run(true)}
@@ -294,16 +289,14 @@ function BoldHeader({
   invert?: boolean;
 }) {
   return (
-    <div className="mb-8 md:mb-12 max-w-4xl">
+    <div className="mb-6 md:mb-10 max-w-4xl">
       <span className={`brut-tag ${invert ? "brut-tag-glass" : ""}`}>{tag}</span>
-      <h2
-        className={`mt-3 text-3xl sm:text-5xl md:text-[4.25rem] lg:text-[4.75rem] font-extrabold leading-[0.98] tracking-[-0.02em] ${invert ? "text-white" : "text-ink"}`}
-      >
+      <h2 className={`section-title mt-3 font-extrabold ${invert ? "text-white" : "text-ink"}`}>
         {title}
       </h2>
       {sub && (
         <p
-          className={`mt-5 max-w-3xl text-base md:text-xl leading-relaxed ${invert ? "text-white/90" : "text-ink/85"}`}
+          className={`mt-3 max-w-3xl text-base leading-relaxed ${invert ? "text-white/90" : "text-ink/85"}`}
         >
           {sub}
         </p>
@@ -332,88 +325,16 @@ function Legend() {
 
 type Week = (typeof GDPI_WEEKS)[number];
 
-/** Resting tilt of each card in a mobile deck, so the stack fans a little. */
-const DECK_TILT = [-3, 2.5, -2, 3.5, -2.5];
-const SWIPE_AT = 70;
-
 /**
- * One week of the map as flashcards.
- *
- * Desktop: the week card + 3 class cards in a grid; click a class card to
- * flip it to what happens in class and what you leave with.
- * Phones: the same four cards stacked as a deck. Swipe the top card away (or
- * use the arrows/dots), tap it to flip. The last card deals the deck again.
- * Positions come in as --m-* variables that only the phone CSS reads.
+ * One week of the plan. Phones: a plain list, week heading then every class as
+ * a row. From tablets up: the week card + its class cards in a grid; click a
+ * class card to flip it to what happens in class and what you leave with (the
+ * syllabus below has the same details in full on every screen).
  * CSS: .deck in src/styles.css.
  */
 function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
-  const count = w.classes.length + 1;
-  const [active, setActive] = useState(0);
   const [flipped, setFlipped] = useState<boolean[]>(() => w.classes.map(() => false));
-  const [dx, setDx] = useState(0);
-  const drag = useRef<{ x: number; y: number; on: boolean } | null>(null);
-  const swallowClick = useRef(false);
-
-  const go = (i: number) => {
-    setActive(((i % count) + count) % count);
-    setDx(0);
-  };
   const flip = (ci: number) => setFlipped((f) => f.map((v, j) => (j === ci ? !v : v)));
-  const phone = () => window.matchMedia("(max-width: 767.98px)").matches;
-
-  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!phone() || e.button !== 0) return;
-    drag.current = { x: e.clientX, y: e.clientY, on: false };
-  };
-  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const g = drag.current;
-    if (!g) return;
-    const mx = e.clientX - g.x;
-    const my = e.clientY - g.y;
-    if (!g.on) {
-      if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) {
-        drag.current = null; // a page scroll, not a swipe
-        return;
-      }
-      if (Math.abs(mx) < 8) return;
-      g.on = true;
-      e.currentTarget.setPointerCapture(e.pointerId);
-    }
-    setDx(mx);
-  };
-  const onPointerEnd = () => {
-    const g = drag.current;
-    drag.current = null;
-    if (!g?.on) return;
-    swallowClick.current = true;
-    if (dx <= -SWIPE_AT) go(active + 1);
-    else if (dx >= SWIPE_AT) go(active - 1);
-    else setDx(0);
-  };
-
-  const place = (i: number): CSSProperties => {
-    const k = i - active;
-    const v = (t: string, r: string, s: number, o: number, z: number) =>
-      ({
-        "--m-t": t,
-        "--m-r": r,
-        "--m-s": String(s),
-        "--m-o": String(o),
-        "--m-z": String(z),
-      }) as CSSProperties;
-    if (k < 0) return v("-135% -2rem", "-20deg", 0.9, 0, i);
-    if (k === 0) return v(`${dx}px 0`, `${dx * 0.06}deg`, 1, 1, 20);
-    const depth = Math.min(k, 3);
-    return v(`0 ${depth * 15}px`, `${DECK_TILT[i]}deg`, 1 - depth * 0.05, 1, 20 - k);
-  };
-  const cardState = (i: number) => ({
-    "data-card": "",
-    "data-top": i === active || undefined,
-    "data-drag": (i === active && drag.current?.on) || undefined,
-  });
-
-  const nowLabel =
-    active === 0 ? `Week ${w.week}` : `Class ${String(w.classes[active - 1].n).padStart(2, "0")}`;
 
   return (
     <div className="deck-wrap">
@@ -421,24 +342,10 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
         className="deck md:grid md:grid-cols-[13rem_1fr] gap-3 md:gap-4 items-stretch"
         role="group"
         aria-label={`Week ${w.week}: ${w.name}`}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onClickCapture={(e) => {
-          if (!swallowClick.current) return;
-          swallowClick.current = false;
-          e.stopPropagation();
-          e.preventDefault();
-        }}
       >
         {/* Week card */}
-        <div
-          {...cardState(0)}
-          className="deck-card viz-pop"
-          style={{ ...d(wi * 140), ...place(0) }}
-        >
-          <div className="face g-photo g-tile relative flex h-full flex-col justify-between gap-3 overflow-hidden p-5 md:p-4">
+        <div className="deck-card viz-pop" style={d(wi * 140)}>
+          <div className="face g-photo g-tile week-face relative flex h-full flex-col justify-between gap-3 overflow-hidden p-4 max-md:flex-row max-md:items-center max-md:justify-start max-md:gap-4 max-md:py-3">
             <SmartImage src={WEEK_PHOTO[wi]} fill sizes="(min-width: 768px) 13rem, 90vw" />
             <span aria-hidden="true" className={`absolute inset-0 veil-w${w.week}`} />
             <div className="relative">
@@ -448,20 +355,12 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
               </p>
             </div>
             <div className="relative">
-              <p className="font-display text-xl md:text-base font-extrabold text-white leading-tight">
+              <p className="font-display text-lg md:text-base font-extrabold text-white leading-tight">
                 {w.name}
               </p>
-              <p className="mt-2 text-xs font-bold uppercase tracking-wider text-white/90">
-                {w.format}
-              </p>
+              <p className="mt-1 text-xs font-bold text-white md:mt-2">{w.format}</p>
             </div>
           </div>
-          <button
-            type="button"
-            className="deck-hit md:hidden"
-            aria-label={`Week ${w.week}: next card`}
-            onClick={() => go(active + 1)}
-          />
         </div>
 
         {/* Class flashcards */}
@@ -473,47 +372,59 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
             const num = String(c.n).padStart(2, "0");
             const on = flipped[ci];
             return (
-              <li
-                key={c.n}
-                {...cardState(ci + 1)}
-                className="deck-card viz-pop"
-                style={{ ...d(wi * 140 + (ci + 1) * 80), ...place(ci + 1) }}
-              >
+              <li key={c.n} className="deck-card viz-pop" style={d(wi * 140 + (ci + 1) * 80)}>
                 <div className="flip" data-flipped={on || undefined}>
                   <div
-                    className={`face face-front g-tile relative flex flex-col overflow-hidden p-5 ${s.fill}`}
+                    className={`face face-front g-tile relative flex flex-col overflow-hidden p-5 max-md:flex-row max-md:items-center max-md:gap-3 max-md:bg-white max-md:p-3 ${s.fill}`}
                     aria-hidden={on || undefined}
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -right-6 -bottom-8 brut-num text-[7rem] md:text-[9rem] opacity-[0.14] text-white"
+                      className="pointer-events-none absolute -right-6 -bottom-8 hidden brut-num md:block text-[7rem] md:text-[9rem] opacity-[0.14] text-white"
                     >
                       {num}
                     </span>
-                    <div className="relative flex items-center justify-between gap-2">
+                    {/* Phones: the class number in its colour, beside the text. */}
+                    <span
+                      aria-hidden="true"
+                      className={`brut-num grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl md:hidden ${s.fill} ${s.text}`}
+                    >
+                      {c.n}
+                    </span>
+                    <div className="relative flex items-center justify-between gap-2 max-md:hidden">
                       <span className="inline-flex items-center gap-1.5 label-shape bg-white/90 px-2.5 py-1 text-xs font-display font-extrabold uppercase tracking-wider text-ink">
                         <Icon name={s.icon} size={13} />
                         {CLASS_KIND[c.kind].short}
                       </span>
                       <span className={`brut-num text-3xl ${s.text}`}>{num}</span>
                     </div>
-                    <h3
-                      className={`relative mt-3 text-xl font-display font-extrabold leading-snug ${s.text}`}
-                    >
-                      {c.title}
-                    </h3>
-                    <p className={`relative mt-1 text-sm font-semibold ${s.sub}`}>{c.line}</p>
-                    <div className="relative mt-auto flex items-end justify-between gap-3 pt-4">
-                      <p className={`text-xs font-bold uppercase tracking-wider ${s.text}`}>
-                        {c.kind === "private" ? "60 min · just you" : "90 min · 6–8 learners"}
+                    <div className="min-w-0 md:contents">
+                      <p
+                        className={`relative font-display text-base font-extrabold leading-snug max-md:text-ink! md:mt-3 md:text-xl ${s.text}`}
+                      >
+                        {c.title}
                       </p>
-                      <span className="flip-chip" aria-hidden="true">
-                        <Icon name="refresh" size={13} /> Flip
-                      </span>
+                      <p
+                        className={`relative text-sm font-medium max-md:text-ink/80! md:mt-1 md:font-semibold ${s.sub}`}
+                      >
+                        {c.line}
+                      </p>
+                      <div className="relative mt-auto flex items-end justify-between gap-3 md:pt-4">
+                        <p className={`text-xs font-bold max-md:text-ink/80! ${s.text}`}>
+                          <span className="md:hidden">{CLASS_KIND[c.kind].label} · </span>
+                          {c.kind === "private" ? "60 min" : "90 min"}
+                          <span className="max-md:hidden">
+                            {c.kind === "private" ? " · just you" : " · 6–8 learners"}
+                          </span>
+                        </p>
+                        <span className="flip-chip max-md:hidden" aria-hidden="true">
+                          <Icon name="refresh" size={13} /> Flip
+                        </span>
+                      </div>
                     </div>
                   </div>
                   <div
-                    className="face face-back brut relative flex flex-col p-4 md:p-5"
+                    className="face face-back brut relative hidden flex-col p-4 md:flex md:p-5"
                     aria-hidden={!on || undefined}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -552,7 +463,7 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
                 </div>
                 <button
                   type="button"
-                  className="deck-hit"
+                  className="deck-hit max-md:hidden"
                   aria-pressed={on}
                   aria-label={`Class ${c.n}, ${c.title}: ${on ? "show the front" : "flip to see what happens in class"}`}
                   onClick={() => flip(ci)}
@@ -562,49 +473,6 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
           })}
         </ol>
       </div>
-
-      {/* Phone controls */}
-      <div className="deck-bar md:hidden">
-        <button
-          type="button"
-          className="deck-arrow"
-          aria-label="Previous card"
-          onClick={() => go(active - 1)}
-        >
-          <Icon name="caret-left" size={18} />
-        </button>
-        <div className="flex flex-col items-center gap-1.5">
-          <p
-            className="text-xs font-extrabold uppercase tracking-wider text-ink"
-            aria-live="polite"
-          >
-            {nowLabel}{" "}
-            <span className="text-ink/50">
-              · {active + 1}/{count}
-            </span>
-          </p>
-          <div className="flex items-center gap-1.5">
-            {Array.from({ length: count }, (_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => go(i)}
-                aria-label={i === 0 ? `Week ${w.week} card` : `Class ${w.classes[i - 1].n}`}
-                aria-current={active === i || undefined}
-                className="swipe-dot"
-              />
-            ))}
-          </div>
-        </div>
-        <button
-          type="button"
-          className="deck-arrow deck-arrow-next"
-          aria-label={active === count - 1 ? "Deal the week again" : "Next card"}
-          onClick={() => go(active + 1)}
-        >
-          <Icon name={active === count - 1 ? "refresh" : "caret-right"} size={18} />
-        </button>
-      </div>
     </div>
   );
 }
@@ -612,43 +480,32 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
 /** Slow-drifting shapes behind the class map: decoration only. */
 function MapObjects() {
   return (
-    <div className="map-objects" aria-hidden="true">
+    <div className="map-objects max-md:hidden" aria-hidden="true">
       <svg className="obj obj-ring" viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id="obj-g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#04815b" />
-            <stop offset="0.5" stopColor="#0b7f73" />
-            <stop offset="1" stopColor="#2f5bea" />
-          </linearGradient>
-          <linearGradient id="obj-g2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffd166" />
-            <stop offset="1" stopColor="#e8735b" />
-          </linearGradient>
-        </defs>
         <circle
           cx="50"
           cy="50"
           r="38"
           fill="none"
-          stroke="url(#obj-g1)"
+          stroke="var(--brand)"
           strokeWidth="10"
           strokeDasharray="18 10"
         />
       </svg>
       <svg className="obj obj-star" viewBox="0 0 100 100">
-        <path d="M50 4 61 39 96 50 61 61 50 96 39 61 4 50 39 39Z" fill="url(#obj-g2)" />
+        <path d="M50 4 61 39 96 50 61 61 50 96 39 61 4 50 39 39Z" fill="var(--sunshine)" />
       </svg>
       <svg className="obj obj-squiggle" viewBox="0 0 160 40">
         <path
           d="M4 20c12-16 24-16 36 0s24 16 36 0 24-16 36 0 24 16 36 0"
           fill="none"
-          stroke="#e8735b"
+          stroke="var(--tile-red)"
           strokeWidth="8"
           strokeLinecap="round"
         />
       </svg>
       <svg className="obj obj-plus" viewBox="0 0 100 100">
-        <path d="M38 6h24v32h32v24H62v32H38V62H6V38h32Z" fill="#2f5bea" />
+        <path d="M38 6h24v32h32v24H62v32H38V62H6V38h32Z" fill="var(--tile-blue)" />
       </svg>
       <svg className="obj obj-dots" viewBox="0 0 100 100">
         {Array.from({ length: 16 }, (_, i) => (
@@ -657,7 +514,7 @@ function MapObjects() {
             cx={14 + (i % 4) * 24}
             cy={14 + Math.floor(i / 4) * 24}
             r="5"
-            fill="#04815b"
+            fill="var(--brand)"
           />
         ))}
       </svg>
@@ -667,25 +524,25 @@ function MapObjects() {
 
 function ClassMap() {
   return (
-    <section className="section brut-wash relative overflow-hidden" id="map">
+    <section className="section relative overflow-hidden" id="map">
       <MapObjects />
       <div className="container-x relative">
         <BoldHeader
-          tag="Infographic · the month"
+          tag="Course plan"
           title={
             <>
-              13 classes. 4 weeks. <span className="g-text">One grid.</span>
+              GDPI course plan: <span className="g-text">13 live classes in 4 weeks</span>
             </>
           }
-          sub="Every class has one job. Week 1 is yours alone; weeks 2–4 are the panel room. Flip any card to see what happens in that class."
+          sub="Week 1 is four private one-to-one classes on your résumé and answers. Weeks 2 to 4 are nine group classes: written rounds, group discussions, HR and manager rounds, then full mock panels."
         />
-        <Legend />
-        <p className="deck-hint mt-5" aria-hidden="true">
-          <Icon name="refresh" size={14} />
-          <span className="md:hidden">Swipe the deck · tap a card to flip</span>
-          <span className="hidden md:inline">Click a card to flip it</span>
+        <div className="max-md:hidden">
+          <Legend />
+        </div>
+        <p className="deck-hint mt-5 max-md:hidden" aria-hidden="true">
+          <Icon name="refresh" size={14} /> Click a card to flip it
         </p>
-        <VizIn className="mt-5 md:mt-6 space-y-8 md:space-y-4">
+        <VizIn className="mt-5 space-y-6 md:mt-6 md:space-y-4">
           {GDPI_WEEKS.map((w, wi) => (
             <WeekDeck key={w.week} week={w} wi={wi} />
           ))}
@@ -697,26 +554,6 @@ function ClassMap() {
 }
 
 /* --------------------------------------- infographic: 1:1 → round table */
-
-function GradDefs() {
-  return (
-    <defs>
-      <linearGradient id="gd-seat" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#059669" />
-        <stop offset="1" stopColor="#0b7f73" />
-      </linearGradient>
-      <linearGradient id="gd-sun" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#ffd166" />
-        <stop offset="1" stopColor="#f2a40f" />
-      </linearGradient>
-      <linearGradient id="gd-ring" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#04815b" />
-        <stop offset="0.5" stopColor="#0b7f73" />
-        <stop offset="1" stopColor="#2f5bea" />
-      </linearGradient>
-    </defs>
-  );
-}
 
 function RoundTable() {
   const cx = 150;
@@ -733,20 +570,26 @@ function RoundTable() {
       role="img"
       aria-label="Group discussion table with 6 to 8 seats and a teacher moderating"
     >
-      <GradDefs />
-      <circle cx={cx} cy={cy} r={60} fill="#fef4dc" stroke="url(#gd-ring)" strokeWidth={4} />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={60}
+        fill="var(--amber-soft)"
+        stroke="var(--brand)"
+        strokeWidth={4}
+      />
       <text
         x={cx}
         y={cy - 4}
         textAnchor="middle"
         fontSize="15"
         fontWeight="800"
-        fill="#14213d"
+        fill="var(--ink)"
         fontFamily="var(--font-display)"
       >
         GD TOPIC
       </text>
-      <text x={cx} y={cy + 16} textAnchor="middle" fontSize="12" fontWeight="600" fill="#14213d">
+      <text x={cx} y={cy + 16} textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--ink)">
         15 min · scored
       </text>
       {seats.map((s, i) => (
@@ -755,8 +598,8 @@ function RoundTable() {
             cx={s.x}
             cy={s.y}
             r={18}
-            fill={s.filled ? "url(#gd-seat)" : "#ffffff"}
-            stroke={s.filled ? "#ffffff" : "#04815b"}
+            fill={s.filled ? "var(--tile-green)" : "#ffffff"}
+            stroke={s.filled ? "#ffffff" : "var(--brand)"}
             strokeWidth={s.filled ? 3 : 2.5}
             strokeDasharray={s.filled ? undefined : "5 4"}
           />
@@ -766,7 +609,7 @@ function RoundTable() {
             textAnchor="middle"
             fontSize="14"
             fontWeight="800"
-            fill={s.filled ? "#ffffff" : "#035e43"}
+            fill={s.filled ? "#ffffff" : "var(--brand-deep)"}
             fontFamily="var(--font-display)"
           >
             {s.filled ? i + 1 : "+"}
@@ -774,14 +617,14 @@ function RoundTable() {
         </g>
       ))}
       <g className="viz-dot" style={d(1000)}>
-        <rect x={cx - 38} y={246} width={76} height={22} rx={11} fill="url(#gd-sun)" />
+        <rect x={cx - 38} y={246} width={76} height={22} rx={11} fill="var(--sunshine)" />
         <text
           x={cx}
           y={261}
           textAnchor="middle"
           fontSize="11"
           fontWeight="800"
-          fill="#14213d"
+          fill="var(--ink)"
           fontFamily="var(--font-display)"
         >
           TEACHER
@@ -799,15 +642,14 @@ function OneToOne() {
       role="img"
       aria-label="One-to-one session: you and the teacher over your résumé"
     >
-      <GradDefs />
       <rect
         x={66}
         y={112}
         width={168}
         height={48}
         rx={14}
-        fill="#fef4dc"
-        stroke="url(#gd-ring)"
+        fill="var(--amber-soft)"
+        stroke="var(--brand)"
         strokeWidth={3}
       />
       <text
@@ -816,33 +658,40 @@ function OneToOne() {
         textAnchor="middle"
         fontSize="13"
         fontWeight="800"
-        fill="#14213d"
+        fill="var(--ink)"
         fontFamily="var(--font-display)"
       >
         YOUR RÉSUMÉ
       </text>
       <path
         d="M150 94 V110 M150 162 V178"
-        stroke="url(#gd-ring)"
+        stroke="var(--brand)"
         strokeWidth={3}
         strokeLinecap="round"
       />
       <g className="viz-dot" style={d(150)}>
-        <circle cx={150} cy={58} r={36} fill="url(#gd-sun)" stroke="#ffffff" strokeWidth={4} />
+        <circle cx={150} cy={58} r={36} fill="var(--sunshine)" stroke="#ffffff" strokeWidth={4} />
         <text
           x={150}
           y={63}
           textAnchor="middle"
           fontSize="12"
           fontWeight="800"
-          fill="#14213d"
+          fill="var(--ink)"
           fontFamily="var(--font-display)"
         >
           TEACHER
         </text>
       </g>
       <g className="viz-dot" style={d(350)}>
-        <circle cx={150} cy={214} r={36} fill="url(#gd-seat)" stroke="#ffffff" strokeWidth={4} />
+        <circle
+          cx={150}
+          cy={214}
+          r={36}
+          fill="var(--tile-green)"
+          stroke="#ffffff"
+          strokeWidth={4}
+        />
         <text
           x={150}
           y={219}
@@ -862,22 +711,20 @@ function OneToOne() {
 function Format() {
   const privatePct = ((GDPI.privateClasses * GDPI.privateMinutes) / 60 / GDPI.liveHours) * 100;
   return (
-    <section className="section brut-band relative overflow-hidden" id="format">
-      <BandPhoto src={IMG.heroClass} />
+    <section className="section band-deep" id="format">
       <div className="container-x">
         <BoldHeader
           invert
-          tag="Infographic · the room"
+          tag="Batch size"
           title={
             <>
-              From <span className="g-text-warm">1</span> to{" "}
-              <span className="g-text-warm">6–8</span>.
+              One-to-one first, then a <span className="g-text-warm">batch of 6–8</span>
             </>
           }
-          sub="Week 1 the room is you and the teacher. Then it fills up, because a GD needs real voices to compete with."
+          sub="In week 1 it is only you and the teacher. From week 2 you practise with 6 to 8 learners, because a group discussion needs real voices to compete with."
         />
         <VizIn className="grid lg:grid-cols-[1fr_auto_1fr] gap-6 items-stretch">
-          <div className="brut brut-warm p-6">
+          <div className="brut p-6">
             <div className="flex items-center justify-between gap-2">
               <span className="brut-tag brut-tag-sun">Week 1 · private</span>
               <span className="brut-num text-2xl text-ink">4 × 60 min</span>
@@ -891,7 +738,7 @@ function Format() {
             </p>
           </div>
           <div className="flex items-center justify-center" aria-hidden="true">
-            <span className="g-private flex h-16 w-16 rotate-90 items-center justify-center rounded-full text-ink shadow-[0_0_0_8px_rgba(255,255,255,.08),0_18px_36px_-12px_rgba(242,164,15,.8)] lg:rotate-0">
+            <span className="g-private flex h-16 w-16 rotate-90 items-center justify-center rounded-full text-ink lg:rotate-0">
               <Icon name="arrow-right" size={30} />
             </span>
           </div>
@@ -951,13 +798,14 @@ function Format() {
 function Tracks() {
   const head = ["g-pi", "g-gd", "g-mock"] as const;
   return (
-    <section className="section bg-paper" id="tracks">
+    <section className="section" id="tracks">
       <div className="container-x">
         <BoldHeader
-          tag="Who it's for"
+          tag="Freshers · job switchers · MBA"
           title={
             <>
-              Freshers and switchers. <span className="g-text">One room.</span>
+              Interview practice for{" "}
+              <span className="g-text">freshers, job switchers and MBA aspirants</span>
             </>
           }
           sub="Most learners are freshers facing placement drives or working people switching jobs. Written rounds, GDs and extempore are shared; the hot seat splits by track, so a fresher is asked about projects and internships, and a switcher about results and notice period."
@@ -1058,13 +906,13 @@ function ScoreRows({ rows, fill }: { rows: readonly { k: string; d: string }[]; 
 
 function Scorecard() {
   return (
-    <section className="section bg-white" id="scorecard">
+    <section className="section" id="scorecard">
       <div className="container-x">
         <BoldHeader
-          tag="Infographic · how you're marked"
+          tag="How you are marked"
           title={
             <>
-              Same scorecard, <span className="g-text">every class.</span>
+              How your <span className="g-text">GD and interview</span> are marked
             </>
           }
           sub="Each group round and each mock interview is marked 1–5 on the same five lines. Week 4 is marked on the same sheet as week 2, so you can see what changed."
@@ -1114,17 +962,24 @@ function CountBack() {
       txt: "text-ink",
     },
     { day: "Day 8–21", t: "HR · GD · written", s: "6 group classes", c: "g-gd", txt: "text-white" },
-    { day: "Day 22–28", t: "Full mocks", s: "Recorded panels + kit", c: "g-mock", txt: "text-ink" },
+    {
+      day: "Day 22–28",
+      t: "Full mocks",
+      s: "Recorded panels + kit",
+      c: "g-mock",
+      txt: "text-white",
+    },
     { day: "Day 29+", t: "Your interview", s: "Walk in rehearsed", c: "g-pi", txt: "text-white" },
   ];
   return (
-    <section className="section brut-wash" id="when">
+    <section className="section" id="when">
       <div className="container-x">
         <BoldHeader
-          tag="Infographic · when to join"
+          tag="When to join"
           title={
             <>
-              Count back <span className="g-text">4 weeks</span> from your interview.
+              When should you join?{" "}
+              <span className="g-text">About 4 weeks before your interview</span>
             </>
           }
           sub="Start when you start applying or a placement drive is announced: job-switch interviews often come within 1–2 weeks of applying. Interview sooner than 4 weeks? Ask on WhatsApp before you pay."
@@ -1134,7 +989,7 @@ function CountBack() {
             {steps.map((s, i) => (
               <li
                 key={s.day}
-                className={`viz-pop relative rounded-[1.1rem] p-5 ${s.c}`}
+                className={`viz-pop relative rounded-xl p-5 ${s.c}`}
                 style={d(i * 120)}
               >
                 <p
@@ -1229,13 +1084,14 @@ function RoundPill({ kind, on, delay }: { kind: ClassKind; on: boolean; delay: n
 /** Which second round each exam runs, as a colour matrix. Data: GDPI_ROUNDS. */
 function Rounds() {
   return (
-    <section className="section bg-white" id="rounds">
+    <section className="section" id="rounds">
       <div className="container-x">
         <BoldHeader
-          tag="Infographic · your rounds"
+          tag="Interview rounds"
           title={
             <>
-              Know your round. <span className="g-text">Train for that one.</span>
+              Written test, GD or interview:{" "}
+              <span className="g-text">which rounds will you face?</span>
             </>
           }
           sub="Private-company hiring usually ends in manager and HR interviews, often after a written test and a GD in campus and mass-hiring drives. Job switchers mostly go straight to the interviews. The course trains all three rounds, and gives the interview the most time."
@@ -1411,7 +1267,7 @@ function TimeBar({
             style={{ width: `${p.w}%`, ...d(i * 120) }}
           >
             <span className="font-display font-extrabold">{p.k}</span>
-            <span className="text-[0.7rem] font-bold opacity-90">{p.v}</span>
+            <span className="text-[0.75rem] font-bold opacity-90">{p.v}</span>
           </div>
         ))}
       </div>
@@ -1524,13 +1380,13 @@ const INTERVIEW_GUIDES = [
  */
 function InterviewGuide() {
   return (
-    <section className="section brut-wash" id="interview-guide">
+    <section className="section" id="interview-guide">
       <div className="container-x">
         <BoldHeader
-          tag="Infographic · job interview answers"
+          tag="Interview answers"
           title={
             <>
-              The answers interviewers want, <span className="g-text">drawn.</span>
+              How to answer <span className="g-text">common job interview questions</span>
             </>
           }
           sub="Four questions every fresher and job switcher asks before an interview, answered in full. These are the shapes we drill in class, on your own résumé."
@@ -1583,16 +1439,16 @@ const COUNT_ROUNDS = GDPI_COUNTS.slice(0, 4).reduce((n, c) => n + Number(c.n), 0
 
 function Counts() {
   return (
-    <section className="section brut-wash" id="counts">
+    <section className="section" id="counts">
       <div className="container-x">
         <BoldHeader
-          tag="Counted, per learner"
+          tag="What you get"
           title={
             <>
-              Not “unlimited”. <span className="g-text">Counted.</span>
+              How many <span className="g-text">mock interviews and GDs</span> you get
             </>
           }
-          sub="Interview programmes are sold by the number of mocks. Here is ours, for one learner, in one month."
+          sub="One learner gets 4 recorded mock interviews, 3 marked written rounds, 5 GD, group-exercise or case rounds and 3 extempores in one month, plus 4 hours one-to-one."
         />
         <VizIn className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
           {GDPI_COUNTS.map((c, i) => {
@@ -1710,10 +1566,10 @@ function MarketChart() {
       >
         <li className="market-row market-ours">
           <div className="market-label">
-            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-[#8a4a00]">
+            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-tile-saffron">
               <Icon name="star" size={13} filled /> This course
             </span>
-            <span className="text-xs font-semibold text-[#8a4a00]">taxes included</span>
+            <span className="text-xs font-semibold text-tile-saffron">taxes included</span>
           </div>
           <div className="market-track" aria-hidden="true">
             <span className="market-pin" style={{ left: pct(fee) }}>
@@ -1977,14 +1833,14 @@ function PriceGuide() {
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-end">
         <div>
           <span className="brut-tag">Price guide · checked {GDPI_MARKET_CHECKED}</span>
-          <h3 className="mt-3 text-3xl md:text-5xl font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
+          <h3 className="mt-3 text-2xl md:text-4xl font-extrabold leading-tight text-ink">
             What interview prep costs <span className="g-text">in India</span>
           </h3>
           <p className="mt-2 text-ink/80">
             Public prices from providers&apos; own pages. Bands, not brands.
           </p>
         </div>
-        {/* Official look: gradient frame with a site photo beside the answer. */}
+        {/* A site photo beside the answer. */}
         <div className="brut grid overflow-hidden sm:grid-cols-[9rem_1fr]">
           <div className="g-photo relative min-h-[6.5rem]">
             <BandPhoto src={IMG.heroGrad} soft />
@@ -2070,7 +1926,7 @@ const FEE_TILES = [
 
 function Fee() {
   return (
-    <section className="section fee-wash" id="fee">
+    <section className="section" id="fee">
       <div className="container-x">
         <div className="grid lg:grid-cols-[1fr_1.05fr] gap-10 items-center">
           <div>
@@ -2078,7 +1934,7 @@ function Fee() {
               tag="Fee · no admission fee"
               title={
                 <>
-                  One fee. <span className="g-text">Nothing hidden.</span>
+                  GDPI course fee: <span className="g-text">₹4,999, taxes included</span>
                 </>
               }
               sub="₹4,999 covers the whole month: 4 private classes, 9 group classes, the question bank, the written-round marking and every recording. Inclusive of taxes."
@@ -2102,7 +1958,7 @@ function Fee() {
             <PaymentTrust className="mt-6" />
           </div>
           <VizIn className="brut brut-sticker-r relative mx-auto w-full max-w-md overflow-hidden">
-            {/* Official look: a site photo under the gradient veil. */}
+            {/* A site photo under a solid veil. */}
             <div className="fee-slip-head g-photo">
               <BandPhoto src={IMG.womanLaptop} soft />
               <div className="relative z-10 flex w-full items-end justify-between gap-3">
@@ -2181,18 +2037,18 @@ const KIT_KIND: ClassKind[] = ["mock", "private", "pi", "gd", "wat", "mock", "pi
 
 function Kit() {
   return (
-    <section className="section kit-wash" id="kit">
+    <section className="section" id="kit">
       <div className="container-x">
         <BoldHeader
-          tag="What you walk out with"
+          tag="What you keep"
           title={
             <>
-              <span className="g-text">8 things</span> in your folder by week 4.
+              8 things you keep <span className="g-text">for interview day</span>
             </>
           }
         />
         <VizIn as="ul" className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-          {/* Lead card in the official look: photo, veil, gradient frame. */}
+          {/* Lead card: a photo under a solid veil. */}
           <li className="viz-pop brut brut-hover col-span-2 overflow-hidden lg:row-span-2">
             <div className="g-photo relative flex h-full min-h-[15rem] flex-col justify-end p-6 md:p-7">
               <SmartImage src={IMG.girlReading} fill sizes="(min-width: 1024px) 50vw, 100vw" />
@@ -2221,7 +2077,7 @@ function Kit() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl bg-white/25 shadow-[inset_0_0_0_1px_rgba(255,255,255,.4)] ${s.text}`}
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl bg-white/25 ${s.text}`}
                 >
                   <Icon name={k.icon} size={22} />
                 </span>
@@ -2246,7 +2102,7 @@ function WeekHead({ w }: { w: Week }) {
   return (
     <>
       <span
-        className={`brut-num flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl ${w.week === 1 ? "g-private text-ink" : "g-gd text-white"}`}
+        className={`brut-num flex h-11 w-11 shrink-0 items-center justify-center self-start rounded-xl text-xl md:h-14 md:w-14 md:text-2xl ${w.week === 1 ? "g-private text-ink" : "g-gd text-white"}`}
       >
         {w.week}
       </span>
@@ -2306,99 +2162,27 @@ function WeekClasses({ w }: { w: Week }) {
   );
 }
 
-/** Closed height of a week on phones; keep in step with .week-peek-body in styles.css. */
-const WEEK_PEEK = "11rem";
-
-/**
- * One syllabus week. Desktop keeps the native disclosure. On phones a closed
- * week still shows the top of its first class, fading out, with a button to
- * see every class. Every class stays in the DOM either way.
- */
+/** One syllabus week: opens and closes; every class stays in the page's HTML. */
 function SyllabusWeek({ w }: { w: Week }) {
-  const phone = usePhone();
-  const [open, setOpen] = useState(w.week === 1);
-  const card = useRef<HTMLDivElement>(null);
-  const body = useRef<HTMLDivElement>(null);
-  const bodyId = `syllabus-week-${w.week}`;
-
-  // Animate max-height between the peek and the real content height. When the
-  // transition ends, an open week drops the limit so it reflows on rotate, and
-  // a shut one hands back to the stylesheet's peek height.
-  const toggle = (next: boolean) => {
-    const el = body.current;
-    if (el && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.style.maxHeight = `${next ? el.offsetHeight : el.scrollHeight}px`;
-      void el.offsetHeight;
-      el.style.maxHeight = next ? `${el.scrollHeight}px` : WEEK_PEEK;
-    }
-    if (!next) {
-      // Closing a long week from inside it: bring its header back into view.
-      const top = card.current?.getBoundingClientRect().top ?? 0;
-      if (top < 0) card.current?.scrollIntoView({ block: "start", behavior: "smooth" });
-    }
-    setOpen(next);
-  };
-
-  if (!phone) {
-    return (
-      <details className={`brut group ${w.week === 1 ? "brut-warm" : ""}`} open={w.week === 1}>
-        <summary className="flex cursor-pointer list-none items-center gap-4 rounded-[1.3rem] p-4 md:p-5">
-          <WeekHead w={w} />
-        </summary>
-        <WeekClasses w={w} />
-      </details>
-    );
-  }
-
   return (
-    <div
-      ref={card}
-      className={`brut week-peek scroll-mt-24 ${w.week === 1 ? "brut-warm" : ""} ${open ? "is-open" : "is-shut"}`}
-    >
-      <button
-        type="button"
-        className="flex w-full cursor-pointer items-center gap-4 rounded-[1.3rem] p-4 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand/30"
-        aria-expanded={open}
-        aria-controls={bodyId}
-        onClick={() => toggle(!open)}
-      >
+    <details className="brut group" open={w.week === 1}>
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl p-4 md:gap-4 md:p-5">
         <WeekHead w={w} />
-      </button>
-      <div
-        id={bodyId}
-        ref={body}
-        className="week-peek-body"
-        onTransitionEnd={(e) => {
-          if (e.target === e.currentTarget) e.currentTarget.style.maxHeight = open ? "none" : "";
-        }}
-      >
-        <WeekClasses w={w} />
-      </div>
-      {open ? null : (
-        <button
-          type="button"
-          className="week-peek-more"
-          aria-expanded={false}
-          aria-controls={bodyId}
-          onClick={() => toggle(true)}
-        >
-          See all {w.classes.length} classes{" "}
-          <Icon name="caret-right" size={14} className="rotate-90" />
-        </button>
-      )}
-    </div>
+      </summary>
+      <WeekClasses w={w} />
+    </details>
   );
 }
 
 function Syllabus() {
   return (
-    <section className="section bg-white" id="syllabus">
+    <section className="section" id="syllabus">
       <div className="container-x">
         <BoldHeader
-          tag="Syllabus · week by week"
+          tag="Syllabus"
           title={
             <>
-              What happens in <span className="g-text">each class.</span>
+              GDPI syllabus: <span className="g-text">what you do in each class</span>
             </>
           }
           sub="Open a week to see every class, what you practise and what you take away."
@@ -2413,19 +2197,108 @@ function Syllabus() {
   );
 }
 
+/* --------------------------------------------------- the course in facts */
+
+/** Short facts as a real table: what people and assistants look up first. */
+const COURSE_FACTS: { icon: IconName; bg: string; k: string; v: string }[] = [
+  {
+    icon: "calendar",
+    bg: "bg-tile-red",
+    k: "Length",
+    v: `${GDPI.weeks} weeks, ${GDPI.classes} live classes, ${GDPI.liveHours} hours`,
+  },
+  {
+    icon: "user",
+    bg: "bg-tile-saffron",
+    k: "One-to-one",
+    v: `${GDPI.privateClasses} classes of ${GDPI.privateMinutes} minutes, in week 1`,
+  },
+  {
+    icon: "users",
+    bg: "bg-tile-green",
+    k: "Group",
+    v: `${GDPI.groupClasses} classes of ${GDPI.groupMinutes} minutes, ${GDPI.batchMin} to ${GDPI.batchMax} learners`,
+  },
+  { icon: "video", bg: "bg-tile-blue", k: "Where", v: "Live online, with a teacher" },
+  {
+    icon: "mic",
+    bg: "bg-tile-violet",
+    k: "Mock interviews",
+    v: `${GDPI_COUNTS[0].n} recorded: ${GDPI_COUNTS[0].d}`,
+  },
+  {
+    icon: "messages",
+    bg: "bg-tile-green",
+    k: "Rounds practised",
+    v: "Group discussion, personal interview, written round, extempore",
+  },
+  { icon: "speak", bg: "bg-tile-red", k: "English needed", v: "You already speak in sentences" },
+  {
+    icon: "rupee",
+    bg: "bg-tile-saffron",
+    k: "Fee",
+    v: `${GDPI.feeText} once, inclusive of taxes, no admission fee`,
+  },
+];
+
+function Facts() {
+  return (
+    <section className="section" id="facts">
+      <div className="container-x">
+        <BoldHeader
+          tag="At a glance"
+          title={
+            <>
+              GDPI & Interview Preparation <span className="g-text">in 8 facts</span>
+            </>
+          }
+          sub="GDPI means group discussion and personal interview. This course practises both, with the written round, in the month before your date."
+        />
+        <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-md">
+          <table className="w-full text-left text-sm md:text-base">
+            <caption className="sr-only">GDPI & Interview Preparation: course facts</caption>
+            <tbody>
+              {COURSE_FACTS.map((r) => (
+                <tr key={r.k} className="border-t border-border first:border-t-0">
+                  <th
+                    scope="row"
+                    className="w-[42%] px-3 py-2.5 align-middle font-display font-bold text-ink md:w-[30%] md:px-5"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl text-white ${r.bg}`}
+                      >
+                        <Icon name={r.icon} size={16} />
+                      </span>
+                      {r.k}
+                    </span>
+                  </th>
+                  <td className="py-2.5 pr-3 align-middle text-ink/85 md:pr-5">{r.v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ----------------------------------------------------------- fit + compare */
 
 function Fit() {
   return (
-    <section className="section brut-wash" id="fit">
+    <section className="section" id="fit">
       <div className="container-x">
         <BoldHeader
-          tag="Honest fit check"
+          tag="Who it is for"
           title={
             <>
-              Is this the <span className="g-text">right room?</span>
+              Who should join this <span className="g-text">GDPI course?</span>
             </>
           }
+          sub="For freshers in campus placements, people switching jobs, and MBA or higher-studies aspirants with a group discussion (GD) or personal interview (PI) coming up. You should already speak in English sentences."
         />
         <div className="grid md:grid-cols-2 gap-6">
           <div className="brut p-6">
@@ -2443,14 +2316,14 @@ function Fit() {
               ))}
             </ul>
           </div>
-          <div className="brut brut-warm p-6">
+          <div className="brut p-6">
             <span className="brut-tag brut-tag-sun">
               <Icon name="ban" size={13} /> Not for you if
             </span>
             <ul className="mt-4 space-y-3">
               {GDPI_FIT.no.map((n) => (
                 <li key={n} className="flex gap-3 font-semibold text-ink">
-                  <span className="g-mock flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink">
+                  <span className="g-mock flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white">
                     <Icon name="close" size={14} />
                   </span>
                   {n}
@@ -2490,45 +2363,48 @@ export function GdpiPage() {
         <Hero />
         <Marquee />
         <JumpNav />
-        <CourseAnswer slug="gdpi-preparation" />
-        <Fit />
-        <ClassMap />
-        <Format />
-        <Rounds />
-        <InterviewGuide />
-        <Tracks />
-        <MonthlyExam
-          title="Four weeks, then the exam"
-          answer={`${G.name} is one month long, so there is one exam, in week 4: the full mock round with your teacher, on the same scorecard as week 2.`}
-          paper="Full mock, week 4"
-          topics={GDPI_WEEKS.map((w) => w.name)}
-        />
-        <Scorecard />
-        <CountBack />
-        <Counts />
-        <CourseTeachers
-          educators={educatorsForCourse("gdpi-preparation")}
-          slug="gdpi-preparation"
-          courseTitle={G.name}
-        />
-        <Fee />
-        <Kit />
-        <Syllabus />
-        <FaqSection
-          faqs={GDPI_FAQS}
-          title="Job Interview & GD Preparation: Questions & Answers"
-          waMessage={GDPI.waMessage}
-          className="section bg-white"
-          peek
-          promise={GDPI.promise}
-          cta={
-            <div className="flex flex-wrap justify-center gap-3">
-              <CurriculumCtas />
-            </div>
-          }
-        />
+        <div className="course-bands">
+          <CourseAnswer slug="gdpi-preparation" />
+          <Facts />
+          <Fit />
+          <ClassMap />
+          <Format />
+          <Rounds />
+          <InterviewGuide />
+          <Tracks />
+          <MonthlyExam
+            title="Four weeks, then the exam"
+            answer={`${G.name} is one month long, so there is one exam, in week 4: the full mock round with your teacher, on the same scorecard as week 2.`}
+            paper="Full mock, week 4"
+            topics={GDPI_WEEKS.map((w) => w.name)}
+          />
+          <Scorecard />
+          <CountBack />
+          <Counts />
+          <CourseTeachers
+            educators={educatorsForCourse("gdpi-preparation")}
+            slug="gdpi-preparation"
+            courseTitle={G.name}
+          />
+          <Fee />
+          <Kit />
+          <Syllabus />
+          <FaqSection
+            faqs={GDPI_FAQS}
+            title="GDPI and interview preparation: questions and answers"
+            waMessage={GDPI.waMessage}
+            className="section"
+            peek
+            promise={GDPI.promise}
+            cta={
+              <div className="flex flex-wrap justify-center gap-3">
+                <CurriculumCtas />
+              </div>
+            }
+          />
+          <CourseLevelCta slug="gdpi-preparation" waMessage={GDPI.waMessage} />
+        </div>
       </div>
-      <CourseLevelCta slug="gdpi-preparation" waMessage={GDPI.waMessage} />
     </Layout>
   );
 }
