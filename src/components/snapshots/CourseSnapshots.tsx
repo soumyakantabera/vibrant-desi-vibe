@@ -118,63 +118,49 @@ export function RoadSign({ lang }: { lang: keyof typeof ROAD }) {
   );
 }
 
-/* ------------------------------ Communication Fundamentals: a cassette */
+/* ------------- Communication Fundamentals: from your head to out loud */
 
-function Reel() {
-  return (
-    <svg viewBox="0 0 60 60" className="tape-reel" aria-hidden="true">
-      <circle cx="30" cy="30" r="28" />
-      {[0, 60, 120, 180, 240, 300].map((r) => (
-        <rect
-          key={r}
-          x="27"
-          y="5"
-          width="6"
-          height="11"
-          rx="1.5"
-          transform={`rotate(${r} 30 30)`}
-        />
-      ))}
-    </svg>
-  );
-}
-
-function Cassette() {
+/** The course's own problem: the words are there, the sentence is not. */
+function OutLoud() {
   return (
     <CourseCard
       back="sun"
-      panel="tape"
-      label="A cassette: basics on side A, your voice on side B"
-      line="Rewind the basics."
-      mark="Then press speak."
+      panel="aloud"
+      label="Asked about family, a learner has loose words in mind: my brother, office, Pune. Out loud they become: This is my brother. His office is in Pune."
+      line="The words are in your head."
+      mark="Now say them out loud."
       facts={[
         {
           icon: "read",
           tone: "blue",
-          top: "Side A: you revise",
+          top: "First, the basics again",
           sub: "I am, you are · a, an, the",
         },
-        { icon: "mic", tone: "violet", top: "Side B: you speak", sub: "Yourself, family, a call" },
+        { icon: "mic", tone: "violet", top: "Then, your turn", sub: "Yourself, family, a call" },
       ]}
       exam
     >
-      <div className="tape-label">
-        <p className="tape-title">
-          <b>A</b>
-          <span>Learn With Smile mixtape</span>
-        </p>
-        <div className="tape-stripes" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
+      <p className="aloud-ask">
+        <span>Teacher asks</span>
+        Tell us about your family.
+      </p>
+      <div className="aloud-head">
+        <span>In your head</span>
+        <ul>
+          <li>my brother…</li>
+          <li>office</li>
+          <li>is? in? at?</li>
+          <li>Pune</li>
+        </ul>
+      </div>
+      <div className="aloud-say">
+        <span>Out loud</span>
+        <p>“This is my brother. His office is in Pune.”</p>
+        <div className="aloud-wave" aria-hidden="true">
+          {[10, 18, 28, 16, 24, 34, 20, 12, 26, 32, 18, 28, 14, 22, 30, 16, 24, 12].map((h, k) => (
+            <i key={k} style={{ height: h }} />
+          ))}
         </div>
-        <div className="tape-window">
-          <Reel />
-          <span className="tape-film" aria-hidden="true" />
-          <Reel />
-        </div>
-        <p className="tape-foot">12 sessions a month · 60 min each</p>
       </div>
     </CourseCard>
   );
@@ -301,7 +287,7 @@ function Stopwatch() {
 
 const BY_COURSE: Record<FeeSlug, () => React.JSX.Element> = {
   "spoken-english": Copybook,
-  "communication-fundamentals": Cassette,
+  "communication-fundamentals": OutLoud,
   "intermediate-english": MarkedEmail,
   "interactive-speaking": Stopwatch,
 };

@@ -21,7 +21,7 @@ export function TiltStage({
   /** What the picture shows, for screen readers. */
   label: string;
   lean?: "right" | "left";
-  /** Class of the object itself: paper, blackboard, cassette. */
+  /** Class of the object itself: paper, blackboard, ticket. */
   card?: string;
   children: ReactNode;
 }) {
