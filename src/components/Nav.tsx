@@ -16,6 +16,8 @@ type NavItem = {
   desc?: ReactNode;
   /** Phone menu only: left out of the desktop bar (still in the footer). */
   menuOnly?: boolean;
+  /** Sits indented under the course above it. */
+  sub?: boolean;
 };
 
 const MAIN: NavItem[] = [
@@ -45,6 +47,22 @@ const ENGLISH_COURSES: { to: string; label: string; icon: IconName; inr: string 
     const when = c.perWeek ? `${c.perWeek} classes a week` : "13 classes in 4 weeks";
     return { to: c.path, label: c.name, icon: COURSE_ICON[slug], inr: `${when} · ${c.monthly}` };
   });
+
+/** Basic Spoken English by teaching language, listed under the course itself. */
+const BASIC_LANGUAGES: NavItem[] = [
+  {
+    to: "/course-spoken-english-hindi",
+    label: "Hindi to English",
+    desc: "Basic, in a separate Hindi batch",
+    sub: true,
+  },
+  {
+    to: "/course-spoken-english-bengali",
+    label: "Bengali to English",
+    desc: "Basic, in a separate Bengali batch",
+    sub: true,
+  },
+];
 
 /** On the home page, the logo and "Home" scroll back to the top instead of doing nothing. */
 function toTopOnHome(e: React.MouseEvent) {
@@ -93,12 +111,10 @@ export function Nav() {
   const coursesActive =
     location.pathname.startsWith("/course-") || location.pathname === "/english-career";
 
-  const courses: NavItem[] = ENGLISH_COURSES.map((c) => ({
-    to: c.to,
-    label: c.label,
-    icon: c.icon,
-    desc: c.inr,
-  }));
+  const courses: NavItem[] = ENGLISH_COURSES.flatMap((c) => [
+    { to: c.to, label: c.label, icon: c.icon, desc: c.inr },
+    ...(c.to === LINEUP["spoken-english"].path ? BASIC_LANGUAGES : []),
+  ]);
 
   return (
     <>
@@ -392,11 +408,13 @@ function CourseColumn({
             key={c.to}
             to={c.to}
             onClick={onPick}
-            className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition hover:bg-brand-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+            className={`group flex items-start gap-3 rounded-xl px-3 transition hover:bg-brand-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${c.sub ? "ml-11 rounded-l-none border-l-2 border-brand/25 py-1.5" : "py-2.5"}`}
           >
-            <span className={`h-8 w-8 shrink-0 rounded-lg ${iconBg} grid place-items-center`}>
-              {c.icon && <Icon name={c.icon} size={16} />}
-            </span>
+            {c.icon && (
+              <span className={`h-8 w-8 shrink-0 rounded-lg ${iconBg} grid place-items-center`}>
+                <Icon name={c.icon} size={16} />
+              </span>
+            )}
             <span className="min-w-0">
               <span className="block font-display font-semibold text-sm text-ink truncate group-hover:text-brand-deep">
                 {c.label}
@@ -460,11 +478,13 @@ function MobileCourseLink({
     <Link
       to={item.to}
       onClick={onClick}
-      className={`flex min-w-0 items-center gap-3 rounded-xl px-3 py-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${active ? "bg-brand-soft/70" : "hover:bg-white"}`}
+      className={`flex min-w-0 items-center gap-3 rounded-xl px-3 py-2.5 ${item.sub ? "ml-12 rounded-l-none border-l-2 border-brand/25" : ""} transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${active ? "bg-brand-soft/70" : "hover:bg-white"}`}
     >
-      <span className={`h-9 w-9 shrink-0 rounded-lg ${iconBg} grid place-items-center`}>
-        {item.icon && <Icon name={item.icon} size={16} />}
-      </span>
+      {item.icon && (
+        <span className={`h-9 w-9 shrink-0 rounded-lg ${iconBg} grid place-items-center`}>
+          <Icon name={item.icon} size={16} />
+        </span>
+      )}
       <span className="min-w-0 flex-1">
         <span className="block font-display font-semibold text-sm leading-snug text-ink">
           {item.label}
