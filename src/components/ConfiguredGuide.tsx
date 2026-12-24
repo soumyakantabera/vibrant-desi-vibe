@@ -31,6 +31,7 @@ export function ConfiguredGuide({ path }: { path: string }) {
       waMessage={view.waMessage}
       ctaTitle={view.ctaTitle}
       ctaBody={view.ctaBody}
+      faqOnPaper={GUIDE_VIDEO_PATHS.has(path)}
     >
       {GUIDE_VIDEO_PATHS.has(path) && <GuideVideo path={path} title={page.shortTitle} />}
     </GuidePage>
@@ -49,12 +50,12 @@ const GUIDE_VIDEO_PATHS = new Set([
 function GuideVideo({ path, title }: { path: string; title: string }) {
   const video = PROOF_MEDIA.guideVideos[path];
   return (
-    <section className="section" aria-label="Teacher video">
+    <section className="section bg-white" aria-label="Teacher video">
       <div className="container-x max-w-3xl">
         {video ? (
           <ProofVideo video={video} />
         ) : (
-          <div className="rounded-3xl border border-dashed border-ink/20 bg-brand-soft/40 p-6 text-center">
+          <div className="rounded-2xl border border-dashed border-ink/20 bg-brand-soft/40 p-6 text-center">
             <p className="font-display font-extrabold text-ink">Teacher video</p>
             <p className="mt-1 text-sm text-ink/75">
               A 3–5 minute class clip on {title.toLowerCase()}, with the teacher's corrections, will

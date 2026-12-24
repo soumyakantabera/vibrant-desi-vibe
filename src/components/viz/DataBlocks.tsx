@@ -35,10 +35,10 @@ export const C: Record<
   { solid: string; soft: string; tail: string; ring: string; mark: string }
 > = {
   gray: {
-    solid: "bg-[#8a93a3]",
-    soft: "bg-[#eef0f3]",
-    tail: "bg-[#8a93a3]/45",
-    ring: "border-[#8a93a3]/35",
+    solid: "bg-stone",
+    soft: "bg-paper",
+    tail: "bg-stone/45",
+    ring: "border-stone/35",
     mark: "bg-[linear-gradient(#dfe2e8,#dfe2e8)]",
   },
   green: {
@@ -122,7 +122,7 @@ export function BarsFigure({ block }: { block: BarsBlock; t?: Tone }) {
   return (
     <figure
       data-viz="bars"
-      className={`relative mt-8 overflow-hidden rounded-[1.75rem] border-2 border-ink/10 bg-paper p-5 md:p-7 ${PAPER}`}
+      className={`relative mt-8 overflow-hidden rounded-2xl border-2 border-ink/10 bg-paper p-5 md:p-7 ${PAPER}`}
     >
       <Title text={block.title} unit={block.unit} color={colors[ours >= 0 ? ours : 0]} />
       <VizIn as="ul" className="relative mt-5 space-y-5" role="list">
@@ -215,7 +215,7 @@ export function StatTiles({ block }: { block: StatsBlock; t?: Tone }) {
           return (
             <li
               key={s.label}
-              className={`viz-pop relative rounded-3xl border-2 p-5 shadow-md ${c.soft} ${c.ring} ${
+              className={`viz-pop relative rounded-2xl border-2 p-5 shadow-md ${c.soft} ${c.ring} ${
                 i % 2 ? "sm:rotate-[1.2deg]" : "sm:-rotate-[1.2deg]"
               }`}
               style={{ "--d": `${i * 100}ms` } as CSSProperties}
@@ -223,7 +223,7 @@ export function StatTiles({ block }: { block: StatsBlock; t?: Tone }) {
               {/* sticker tape */}
               <span
                 aria-hidden="true"
-                className="absolute -top-2.5 left-1/2 h-5 w-14 -translate-x-1/2 rotate-[-3deg] rounded-sm bg-white/85 shadow-sm"
+                className="absolute -top-2.5 left-1/2 h-5 w-14 -translate-x-1/2 rotate-[-3deg] rounded-sm bg-white/85 shadow-md"
               />
               <span
                 aria-hidden="true"
@@ -286,7 +286,7 @@ export function TimelineFigure({ block }: { block: TimelineBlock; t?: Tone }) {
               >
                 {i + 1}
               </span>
-              <div className={`rounded-3xl border-2 p-5 ${c.soft} ${c.ring}`}>
+              <div className={`rounded-2xl border-2 p-5 ${c.soft} ${c.ring}`}>
                 <span className="text-xs font-display font-extrabold uppercase tracking-wider text-ink/70">
                   {s.when}
                 </span>

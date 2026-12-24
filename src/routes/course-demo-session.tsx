@@ -85,7 +85,7 @@ function DemoSessionPage() {
             </div>
             <div className="mt-6 grid w-full max-w-md grid-cols-1 overflow-hidden rounded-2xl text-left min-[420px]:grid-cols-2">
               <div className="bg-brand-deep px-4 py-3 text-white">
-                <p className="text-[11px] font-display font-bold uppercase leading-tight tracking-[0.12em] text-white/90">
+                <p className="text-[12px] font-display font-bold uppercase leading-tight tracking-[0.12em] text-white/90">
                   One class
                 </p>
                 <p className="mt-1 font-display text-3xl font-extrabold leading-none text-white sm:text-4xl">
@@ -96,7 +96,7 @@ function DemoSessionPage() {
                 </p>
               </div>
               <div className="border-t-2 border-ink/10 bg-paper px-4 py-3 text-ink min-[420px]:border-t-0 min-[420px]:border-l-2">
-                <p className="text-[11px] font-display font-bold uppercase leading-tight tracking-[0.12em]">
+                <p className="text-[12px] font-display font-bold uppercase leading-tight tracking-[0.12em]">
                   If you join
                 </p>
                 <p className="mt-1 font-display text-xl font-extrabold leading-tight sm:text-2xl">
@@ -158,13 +158,13 @@ function DemoSessionPage() {
           </div>
           <SmartImage
             src={IMG.groupClass}
-            className="h-52 md:h-[320px] w-full rounded-3xl shadow-lg"
+            className="h-52 md:h-[320px] w-full rounded-2xl shadow-md"
             sizes="(min-width: 1024px) 40vw, 100vw"
           />
         </div>
       </section>
 
-      <section className="section bg-brand-soft/40">
+      <section className="section bg-paper">
         <div className="container-x">
           <h2 className="text-ink section-title">How you book the seat</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

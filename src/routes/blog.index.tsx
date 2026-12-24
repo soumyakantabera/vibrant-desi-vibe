@@ -105,7 +105,7 @@ function Page() {
       </section>
 
       {decide.length > 0 && (
-        <section className="section pb-0">
+        <section className="section bg-paper">
           <div className="container-x">
             <SectionHeader
               eyebrow="Choosing a course? Start here"
@@ -171,7 +171,7 @@ function Page() {
                     <time dateTime={p.datePublished}>{formatDate(p.datePublished)}</time> ·{" "}
                     {p.readingTime} min read
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-brand font-display font-bold text-sm">
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-brand-deep font-display font-bold text-sm">
                     Read the article <Icon name="arrow-right" size={14} />
                   </span>
                 </Link>

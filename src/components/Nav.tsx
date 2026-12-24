@@ -183,7 +183,7 @@ export function Nav() {
                   onMouseLeave={() => setCoursesOpen(false)}
                   className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[420px] max-w-[92vw]"
                 >
-                  <div className="rounded-2xl bg-white border border-border shadow-2xl overflow-hidden grid grid-cols-1">
+                  <div className="rounded-2xl bg-white border border-border shadow-xl overflow-hidden grid grid-cols-1">
                     <CourseColumn
                       title="Courses by Goal"
                       tone="brand"
@@ -256,7 +256,7 @@ export function Nav() {
           />
           <aside
             id="mobile-menu"
-            className="absolute right-0 top-0 h-full w-[92%] max-w-sm bg-cream shadow-2xl flex flex-col overflow-y-auto animate-in slide-in-from-right"
+            className="absolute right-0 top-0 h-full w-[92%] max-w-sm bg-cream shadow-xl flex flex-col overflow-y-auto animate-in slide-in-from-right"
           >
             {/* Header */}
             <div className="sticky top-0 z-10 bg-gradient-to-br from-brand-deep to-brand text-cream px-5 pt-5 pb-6">
@@ -389,10 +389,8 @@ function CourseColumn({
   items: NavItem[];
   onPick: () => void;
 }) {
-  const headBg =
-    tone === "brand" ? "bg-brand-soft text-brand-deep" : "bg-[#E3E9F1] text-indigo-pop";
-  const iconBg =
-    tone === "brand" ? "bg-brand-soft text-brand-deep" : "bg-[#E3E9F1] text-indigo-pop";
+  const headBg = tone === "brand" ? "bg-brand-soft text-brand-deep" : "bg-border text-indigo-pop";
+  const iconBg = tone === "brand" ? "bg-brand-soft text-brand-deep" : "bg-border text-indigo-pop";
   return (
     <div className="p-3">
       <Link
@@ -401,7 +399,7 @@ function CourseColumn({
         className={`flex items-center justify-between px-3 py-2 rounded-xl ${headBg} font-display font-bold text-xs uppercase tracking-wide`}
       >
         <span>{title}</span>
-        <span className="text-[10px] font-bold opacity-80">View all →</span>
+        <span className="text-[12px] font-bold opacity-80">View all →</span>
       </Link>
       <div className="mt-2 grid gap-1">
         {items.map((c) => (
@@ -412,7 +410,7 @@ function CourseColumn({
             className={`group flex items-start gap-3 rounded-xl px-3 transition hover:bg-brand-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${c.sub ? "ml-11 rounded-l-none border-l-2 border-brand/25 py-1.5" : "py-2.5"}`}
           >
             {c.icon && (
-              <span className={`h-8 w-8 shrink-0 rounded-lg ${iconBg} grid place-items-center`}>
+              <span className={`h-8 w-8 shrink-0 rounded-xl ${iconBg} grid place-items-center`}>
                 <Icon name={c.icon} size={16} />
               </span>
             )}
@@ -431,7 +429,7 @@ function CourseColumn({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mt-5 mb-2 px-2 text-[11px] font-display font-bold uppercase tracking-[0.12em] text-ink/75">
+    <div className="mt-5 mb-2 px-2 text-[12px] font-display font-bold uppercase tracking-[0.12em] text-ink/75">
       {children}
     </div>
   );
@@ -473,8 +471,7 @@ function MobileCourseLink({
   tone: "brand" | "indigo";
   onClick: () => void;
 }) {
-  const iconBg =
-    tone === "brand" ? "bg-brand-soft text-brand-deep" : "bg-[#E3E9F1] text-indigo-pop";
+  const iconBg = tone === "brand" ? "bg-brand-soft text-brand-deep" : "bg-border text-indigo-pop";
   return (
     <Link
       to={item.to}
@@ -482,7 +479,7 @@ function MobileCourseLink({
       className={`flex min-w-0 items-center gap-3 rounded-xl px-3 py-2.5 ${item.sub ? "ml-12 rounded-l-none border-l-2 border-brand/25" : ""} transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 ${active ? "bg-brand-soft/70" : "hover:bg-white"}`}
     >
       {item.icon && (
-        <span className={`h-9 w-9 shrink-0 rounded-lg ${iconBg} grid place-items-center`}>
+        <span className={`h-9 w-9 shrink-0 rounded-xl ${iconBg} grid place-items-center`}>
           <Icon name={item.icon} size={16} />
         </span>
       )}

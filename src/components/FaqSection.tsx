@@ -103,8 +103,8 @@ export function FaqSection({
  */
 export function FaqItem({ f, open }: { f: Faq; open: boolean }) {
   return (
-    <details id={faqAnchor(f.q)} className="card-soft group transition hover:shadow-lg" open={open}>
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
+    <details id={faqAnchor(f.q)} className="card-soft group transition hover:shadow-xl" open={open}>
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
         <h3 className="font-display text-base font-bold leading-snug text-ink">{f.q}</h3>
         <Icon
           name="arrow-right"

@@ -89,10 +89,14 @@ function Page() {
         </div>
       </section>
 
-      {GUIDE_GROUPS.map((group) => {
+      {GUIDE_GROUPS.map((group, gi) => {
         const cards = GUIDE_CARDS.filter((g) => g.group === group.id);
         return (
-          <section key={group.id} className="section pt-12 first:pt-16" id={group.id}>
+          <section
+            key={group.id}
+            className={`section ${gi % 2 ? "bg-paper" : "bg-white"}`}
+            id={group.id}
+          >
             <div className="container-x">
               <SectionHeader eyebrow="Guides" title={group.title} subtitle={group.blurb} />
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -100,7 +104,7 @@ function Page() {
                   <Link
                     key={g.to}
                     to={g.to}
-                    className={`group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition hover:shadow-lg ${tone(i).soft} ${tone(i).border}`}
+                    className={`group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition hover:shadow-xl ${tone(i).soft} ${tone(i).border}`}
                   >
                     <h3 className="font-display text-lg font-extrabold leading-tight text-ink">
                       {g.title}

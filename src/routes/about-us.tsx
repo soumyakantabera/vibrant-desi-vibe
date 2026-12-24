@@ -113,7 +113,7 @@ function Page() {
         <div className="container-x grid lg:grid-cols-2 gap-10 items-center">
           <SmartImage
             src={IMG.studentLaptop2}
-            className="rounded-3xl shadow-lg h-56 md:h-[400px] w-full"
+            className="rounded-2xl shadow-md h-56 md:h-[400px] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
           <div>
@@ -144,7 +144,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section bg-brand-soft/40">
+      <section className="section bg-paper">
         <div className="container-x">
           <SectionHeader
             eyebrow="11 Learning Features"
@@ -187,7 +187,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section bg-brand-soft">
         <div className="container-x">
           <h2 className="section-title">Ready to learn the smile way?</h2>
           <p className="mt-3 text-ink/85 max-w-xl">Chat on WhatsApp.</p>

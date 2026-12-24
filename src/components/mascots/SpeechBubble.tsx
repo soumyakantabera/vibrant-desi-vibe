@@ -20,8 +20,8 @@ export function SpeechBubble({
     tone === "teal"
       ? "bg-bolo-teal text-white border-bolo-teal-deep"
       : tone === "mithu"
-        ? "bg-[#FFF3EF] text-ink border-[#F2C2B6]"
-        : "bg-white text-ink border-[#D5E7E4]";
+        ? "bg-terra-soft text-ink border-border"
+        : "bg-white text-ink border-border";
   const tailPos =
     tail === "left"
       ? "-left-[7px] top-5 border-b-2 border-l-2"
@@ -34,7 +34,7 @@ export function SpeechBubble({
     >
       <span
         aria-hidden="true"
-        className={`absolute h-3 w-3 rotate-45 ${tailPos} ${tone === "teal" ? "bg-bolo-teal border-bolo-teal-deep" : tone === "mithu" ? "bg-[#FFF3EF] border-[#F2C2B6]" : "bg-white border-[#D5E7E4]"}`}
+        className={`absolute h-3 w-3 rotate-45 ${tailPos} ${tone === "teal" ? "bg-bolo-teal border-bolo-teal-deep" : tone === "mithu" ? "bg-terra-soft border-border" : "bg-white border-border"}`}
       />
       <span className="relative">{children}</span>
     </p>

@@ -100,7 +100,7 @@ export function WeekArc({
   const gap = 0.012;
   const n = days.length;
   return (
-    <VizIn eager className="rounded-[1.75rem] border border-border bg-white p-5 shadow-xl">
+    <VizIn eager className="rounded-2xl border border-border bg-white p-5 shadow-xl">
       <svg
         viewBox="0 0 340 188"
         className="h-auto w-full"

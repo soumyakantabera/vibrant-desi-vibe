@@ -29,7 +29,7 @@ export function Layout({
     <div className="min-h-screen flex flex-col bg-background">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:rounded-lg focus:bg-sunshine focus:px-3 focus:py-2 focus:font-display focus:font-bold focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:rounded-xl focus:bg-sunshine focus:px-3 focus:py-2 focus:font-display focus:font-bold focus:text-ink"
       >
         Skip to content
       </a>

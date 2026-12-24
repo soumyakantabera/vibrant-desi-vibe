@@ -69,7 +69,7 @@ export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlan
 
           <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
             {/* Calendar: weeks down, days across. */}
-            <VizIn className="rounded-3xl bg-paper p-4 md:p-6">
+            <VizIn className="rounded-2xl bg-paper p-4 md:p-6">
               <h3 className="font-display text-lg font-extrabold text-ink">
                 The month at a glance
               </h3>
@@ -90,7 +90,7 @@ export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlan
                           key={`${w}-${day}`}
                           title={`Class ${n}: ${wk.classes[at]}`}
                           style={d(w * 120 + di * 30)}
-                          className={`viz-pop grid h-11 place-items-center rounded-lg font-display text-base font-extrabold md:h-14 ${
+                          className={`viz-pop grid h-11 place-items-center rounded-xl font-display text-base font-extrabold md:h-14 ${
                             on ? "bg-tile-green text-white" : "bg-brand/20 text-brand-deep"
                           }`}
                         >
@@ -102,7 +102,7 @@ export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlan
                       <span
                         key={`${w}-${day}`}
                         title={review ? "Weekly teacher review" : "Bolo practice, if you want"}
-                        className={`grid h-11 place-items-center rounded-lg md:h-14 ${on ? "bg-white" : "bg-white/60"}`}
+                        className={`grid h-11 place-items-center rounded-xl md:h-14 ${on ? "bg-white" : "bg-white/60"}`}
                       >
                         {review ? (
                           <Icon name="review" size={18} className="text-tile-violet" />
@@ -131,7 +131,7 @@ export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlan
             </VizIn>
 
             {/* Forecast: running totals by week. */}
-            <VizIn className="flex flex-col rounded-3xl bg-brand-soft/60 p-4 md:p-6">
+            <VizIn className="flex flex-col rounded-2xl bg-brand-soft/60 p-4 md:p-6">
               <h3 className="font-display text-lg font-extrabold text-ink">
                 {`Forecast: end of week ${week + 1}`}
               </h3>
@@ -197,7 +197,7 @@ export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlan
                 <ul className="mt-3 grid gap-2">
                   {w.classes.map((topic, k) => (
                     <li key={topic} className="flex items-center gap-3 text-[15px] text-ink/90">
-                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-soft font-display text-sm font-extrabold text-brand-deep">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-brand-soft font-display text-sm font-extrabold text-brand-deep">
                         <span className="sr-only">Class </span>
                         {i * perWeek + k + 1}
                       </span>

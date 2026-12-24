@@ -142,7 +142,7 @@ function Page() {
 
       <CoverageStrip />
 
-      <section className="section bg-cream">
+      <section className="section bg-white">
         <div className="container-x">
           <SectionHeader
             eyebrow="The honest market"
@@ -184,7 +184,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section pt-4 md:pt-6" id="what-you-get">
+      <section className="section bg-paper" id="what-you-get">
         <div className="container-x">
           <SectionHeader
             eyebrow="Why learners choose us"
@@ -233,22 +233,23 @@ function Page() {
       <FaqSection
         faqs={PAGES["/why-us"].faqs ?? []}
         eyebrow="Why Us FAQs"
+        className="section bg-paper"
         title="How We Teach — Questions Answered"
         subtitle="From ₹1,199/mo, inclusive of taxes. 7 years, 500+ learners, live vs recorded, batch of around 6."
         waMessage="Hi, I want a course consultation to know how your spoken English classes work."
       />
 
-      <section className="hero-light section bg-paper">
+      <section className="section bg-brand-soft">
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
           <SmartImage
             src={IMG.womanLaptop}
-            className="h-52 w-full rounded-3xl shadow-2xl md:h-[360px]"
+            className="h-52 w-full rounded-2xl shadow-xl md:h-[360px]"
             sizes="(min-width: 1024px) 45vw, 100vw"
             position="center 22%"
           />
-          <div className="text-cream">
-            <h2 className="text-cream section-title">Ready to start?</h2>
-            <p className="mt-3 text-white/95">
+          <div>
+            <h2 className="section-title">Ready to start?</h2>
+            <p className="mt-3 text-ink/85">
               Chat on WhatsApp. 7 years, 500+ learners, from ₹1,199/mo, inclusive of taxes.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -256,7 +257,7 @@ function Page() {
                 {CHAT_CTA}
               </WaButton>
               <ConsultButton size="lg" />
-              <Link to="/english-class-fees-india" className="btn btn-ghost-white">
+              <Link to="/english-class-fees-india" className="btn btn-outline">
                 See fees in India
               </Link>
             </div>

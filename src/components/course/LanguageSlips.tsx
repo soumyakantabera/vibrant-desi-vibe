@@ -23,7 +23,7 @@ export function LanguageSlips({ course: c }: { course: LanguageCourse }) {
         />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.slips.map((s, i) => (
-            <li key={s.right} className="flex flex-col overflow-hidden rounded-3xl bg-paper">
+            <li key={s.right} className="flex flex-col overflow-hidden rounded-2xl bg-paper">
               <p
                 lang={c.lang}
                 className={`px-5 py-4 font-display text-xl font-extrabold leading-snug text-white ${TONES[i % TONES.length]}`}
@@ -42,7 +42,7 @@ export function LanguageSlips({ course: c }: { course: LanguageCourse }) {
               </div>
             </li>
           ))}
-          <li className="rounded-3xl bg-brand-soft p-5">
+          <li className="rounded-2xl bg-brand-soft p-5">
             <h3 className="flex items-center gap-2 font-display text-lg font-extrabold text-ink">
               <Icon name="mic" size={20} /> Sounds to work on
             </h3>

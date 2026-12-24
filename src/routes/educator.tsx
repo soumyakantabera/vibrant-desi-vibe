@@ -47,7 +47,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
         alt={`${e.name}, ${e.role} at Learn With Smile`}
         ratio="4/5"
         position="top"
-        className="rounded-3xl shadow-xl w-full max-w-[200px] md:max-w-[280px] md:mx-auto border-4 border-cream"
+        className="rounded-2xl shadow-xl w-full max-w-[200px] md:max-w-[280px] md:mx-auto border-4 border-cream"
         sizes="(min-width: 768px) 280px, 80vw"
       />
       <div>
@@ -75,7 +75,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
         </p>
 
         <div className="mt-5 grid sm:grid-cols-2 gap-3">
-          <div className="card-soft bg-brand-soft/30">
+          <div className="card-soft bg-brand-soft">
             <h3 className="font-display font-bold text-ink text-sm mb-2 flex items-center gap-2">
               <Icon name="trophy" size={16} className="text-brand" />{" "}
               {lead ? "Credentials" : "Background"}
@@ -104,7 +104,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
           </div>
         </div>
 
-        <div className="mt-4 card-soft bg-gradient-to-br from-brand-soft to-cream">
+        <div className="mt-4 card-soft bg-white">
           <h3 className="font-display font-bold text-ink mb-2 flex items-start gap-2">
             <Icon name="heart" size={16} className="mt-1 shrink-0 text-coral" />
             <span>
@@ -172,7 +172,7 @@ function Page() {
       </section>
 
       {/* Team strip: who teaches what, one tap to each profile */}
-      <section className="section pb-0">
+      <section className="section bg-paper">
         <div className="container-x">
           <SectionHeader
             eyebrow={
@@ -196,7 +196,7 @@ function Page() {
                       src={e.image}
                       ratio="1/1"
                       position="top"
-                      className="rounded-lg w-full"
+                      className="rounded-xl w-full"
                       sizes="(min-width: 768px) 200px, 45vw"
                     />
                     <span className="mt-3 block font-display font-bold text-ink">{e.name}</span>
@@ -218,7 +218,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section bg-brand-soft/40" aria-labelledby="co-educators-heading">
+      <section className="section bg-paper" aria-labelledby="co-educators-heading">
         <div className="container-x">
           <SectionHeader
             eyebrow={

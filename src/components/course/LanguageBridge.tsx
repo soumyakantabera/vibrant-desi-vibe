@@ -63,7 +63,7 @@ function Row({ parts, lang }: { parts: Part[]; lang: string }) {
 
 function Swap({ lang }: { lang: NativeSection["lang"] }) {
   return (
-    <figure className="rounded-3xl bg-white p-4 md:p-6">
+    <figure className="rounded-2xl bg-white p-4 md:p-6">
       <figcaption className="font-display text-lg font-extrabold text-ink">
         {`One sentence, from ${NAME[lang]} to English`}
       </figcaption>
@@ -101,7 +101,7 @@ function Swap({ lang }: { lang: NativeSection["lang"] }) {
 function Fade({ lang }: { lang: NativeSection["lang"] }) {
   // Drawn as a shape, without numbers: the mix depends on the batch.
   return (
-    <figure className="mt-4 rounded-3xl bg-white p-4 md:p-6">
+    <figure className="mt-4 rounded-2xl bg-white p-4 md:p-6">
       <figcaption className="font-display text-lg font-extrabold text-ink">
         {`Less ${NAME[lang]}, more English, month by month`}
       </figcaption>
@@ -207,7 +207,7 @@ export function LanguageBridge({ native }: { native: NativeSection[] }) {
                 <Swap lang={n.lang} />
                 <Fade lang={n.lang} />
               </div>
-              <div lang={n.lang} className="rounded-3xl bg-white p-5 md:p-7">
+              <div lang={n.lang} className="rounded-2xl bg-white p-5 md:p-7">
                 <h3 className="font-display text-2xl font-extrabold leading-snug text-ink">
                   {n.heading}
                 </h3>

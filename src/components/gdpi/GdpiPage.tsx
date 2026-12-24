@@ -1463,10 +1463,10 @@ function MarketChart() {
       >
         <li className="market-row market-ours">
           <div className="market-label">
-            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-tile-saffron">
+            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-amber-ink">
               <Icon name="star" size={13} filled /> This course
             </span>
-            <span className="text-xs font-semibold text-tile-saffron">taxes included</span>
+            <span className="text-xs font-semibold text-amber-ink">taxes included</span>
           </div>
           <div className="market-track" aria-hidden="true">
             <span className="market-pin" style={{ left: pct(fee) }}>

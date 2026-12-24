@@ -233,6 +233,12 @@
   --color-amber-soft: var(--amber-soft);
   --color-terra-soft: var(--terra-soft);
   --color-graphite: var(--graphite);
+  --color-stone: var(--stone);
+  --color-amber-ink: var(--amber-ink);
+  --color-terra-ink: var(--terra-ink);
+  --color-slate-ink: var(--slate-ink);
+  --color-plum-ink: var(--plum-ink);
+  --color-sunshine-light: var(--sunshine-light);
   --color-plum: var(--plum);
   --color-plum-soft: var(--plum-soft);
   --color-teal: var(--teal);
@@ -331,6 +337,14 @@
   --amber-soft: #fef4dc;
   --terra-soft: #fdecea;
   --graphite: #4a5568;
+  --stone: #8a93a3;
+  /* Text on the pale fills of the same name. */
+  --amber-ink: #6a4a10;
+  --terra-ink: #8a3626;
+  --slate-ink: #263f63;
+  --plum-ink: #4e3470;
+  /* Sunshine for text on dark green. */
+  --sunshine-light: #ffd36b;
   --plum: #7a5af0;
   --plum-soft: #f0ecfe;
   --teal: #0b7f73;
@@ -1644,17 +1658,15 @@ html.js [data-viz="in"] .viz-draw {
     background: linear-gradient(180deg, rgba(2, 52, 40, 0.8) 0%, rgba(3, 70, 53, 0.76) 100%);
   }
 }
-/* Hero tiles and blocks: the theme's tile colours at --tint-mix (50%)
-   opacity, so the hero photo shows through, with a light blur behind them
-   so faces and objects in the photo never break up the text. White text
-   stays 5:1 or better even over the brightest part of the phone veil.
+/* Hero tiles and blocks: the theme's tile colours solid, at
+   --tint-mix (100%).
    Buttons stay 100% solid, so they still read as the things to tap.
    .tint-* = level bands, the "Starts at" label and consultation pills;
    .fact-tile = the fee / format / batch tiles (src/components/FactBlocks.tsx),
    which stay solid at 100%. Text is locked with !important because dark bands (.bg-brand-deep li / span /
    strong) force their own text colour. */
 :root {
-  --tint-mix: 50%;
+  --tint-mix: 100%;
 }
 .tint-saffron {
   background: color-mix(in srgb, var(--tile-saffron) var(--tint-mix), transparent);
@@ -1705,7 +1717,7 @@ html.js [data-viz="in"] .viz-draw {
   position: absolute;
   inset: 2rem 0 0.25rem 1.75rem;
   border-radius: var(--corner-card);
-  background: linear-gradient(150deg, var(--brand) 0%, var(--brand-deep) 100%);
+  background: var(--brand);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   transform: rotate(-3.5deg);
   animation: snap-back 7s var(--ease-pro) infinite;
@@ -1731,7 +1743,7 @@ html.js [data-viz="in"] .viz-draw {
   border-radius: 9999px;
   background: rgba(242, 164, 15, 0.18);
   padding: 0.15rem 0.55rem;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #ffd36b;
 }
@@ -1748,7 +1760,7 @@ html.js [data-viz="in"] .viz-draw {
   border-radius: 6px;
   background: rgba(20, 33, 61, 0.72);
   padding: 1px 6px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: #fff;
 }
@@ -1937,7 +1949,7 @@ main:has([data-jump-links]) [id] {
 }
 /* The homepage "Live online…" pill: a quiet label, not a second headline. */
 .hero-eyebrow {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.32rem 0.7rem;
   gap: 0.35rem;
@@ -1945,7 +1957,6 @@ main:has([data-jump-links]) [id] {
 }
 @media (max-width: 639px) {
   .hero-eyebrow {
-    font-size: 0.625rem;
     letter-spacing: 0.06em;
   }
 }
@@ -3243,7 +3254,7 @@ main h1 {
     padding: 0.15rem 0.6rem;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--g-accent);
+    color: var(--terra-ink);
     background: var(--g-accent-soft);
   }
 
@@ -3475,7 +3486,7 @@ main h1 {
     background: var(--brand-soft);
   }
   .gdpi .fee-val.is-paid {
-    color: var(--tile-saffron);
+    color: var(--amber-ink);
     background: var(--amber-soft);
   }
   .gdpi .fee-total {

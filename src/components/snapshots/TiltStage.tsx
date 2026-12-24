@@ -36,13 +36,13 @@ export function TiltStage({
 }
 
 const BACK: Record<TiltBack, string> = {
-  green: "linear-gradient(150deg, #35c08f, var(--brand))",
-  blue: "linear-gradient(150deg, #86a4ff, var(--tile-blue))",
-  saffron: "linear-gradient(150deg, #ffb27a, #e8622a)",
-  violet: "linear-gradient(150deg, #b9a5ff, var(--tile-violet))",
-  teal: "linear-gradient(150deg, #7fdccb, #1a9c8d)",
-  red: "linear-gradient(150deg, #ff9d9d, #e2506a)",
-  sun: "linear-gradient(150deg, #ffdc7a, var(--sunshine))",
+  green: "var(--brand)",
+  blue: "var(--tile-blue)",
+  saffron: "var(--tile-saffron)",
+  violet: "var(--tile-violet)",
+  teal: "var(--tile-teal)",
+  red: "var(--tile-red)",
+  sun: "var(--sunshine)",
 };
 
 export type SnapFact = {

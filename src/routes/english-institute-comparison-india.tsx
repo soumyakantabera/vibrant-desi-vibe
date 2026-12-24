@@ -178,7 +178,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section bg-paper">
         <div className="container-x">
           <CompareDiff />
           <p className="eyebrow mt-10">Online 2026. Named brands.</p>
@@ -201,7 +201,7 @@ function Page() {
         </div>
       </section>
 
-      <article className="section pt-0">
+      <article className="section bg-white">
         <div className="container-x max-w-5xl">
           <ArticleBody body={body} />
           <ArticleEndBox text={articleEnd(body).text} />

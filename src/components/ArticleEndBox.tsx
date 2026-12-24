@@ -55,7 +55,7 @@ export function ArticleEndBox({
             href={chatHref(undefined, page)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-display font-bold text-[#0b6e3a] underline underline-offset-4"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-display font-bold text-brand-deep underline underline-offset-4"
             data-cta-goal="whatsapp_chat"
           >
             <BrandIcon name="whatsapp" size={16} color="#0b6e3a" /> or{" "}

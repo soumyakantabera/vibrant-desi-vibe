@@ -74,7 +74,7 @@ function StoryChip({
           txt: "text-brand-deep",
         }
       : {
-          box: "bg-[#FFF1EC]",
+          box: "bg-terra-soft",
           chip: "bg-coral-deep text-white",
           txt: "text-coral-deep",
         };
@@ -122,7 +122,7 @@ export function CourseFit({
             title="Not for you if"
             items={s.notForYou}
             icon="close"
-            box="bg-[#FFF7F4]"
+            box="bg-terra-soft"
             head="text-coral-deep"
             chip="bg-coral-deep text-white"
           />
@@ -149,7 +149,7 @@ function FitList({
   chip: string;
 }) {
   return (
-    <div className={`rounded-3xl p-5 md:p-6 ${box}`}>
+    <div className={`rounded-2xl p-5 md:p-6 ${box}`}>
       <h3 className={`font-display text-lg font-extrabold ${head}`}>{title}</h3>
       <ul className="mt-3 grid gap-2.5">
         {items.map((t) => (
@@ -192,7 +192,7 @@ export function CourseInClass({
         />
         <ol className="grid gap-4 md:grid-cols-3">
           {s.inClass.map((step, i) => (
-            <li key={step.title} className="rounded-3xl bg-paper p-5">
+            <li key={step.title} className="rounded-2xl bg-paper p-5">
               <span
                 className={`grid h-10 w-10 place-items-center rounded-full font-display text-lg font-extrabold text-white ${tones[i % tones.length]}`}
               >
@@ -216,8 +216,10 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
   const next = COURSE_STORY[slug].next;
   return (
     <div className="mb-8 grid gap-4 md:grid-cols-[auto_1fr]">
-      <div className="dark-tile rounded-3xl bg-brand-deep px-6 py-5 text-white">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#FFD479]">Course length</p>
+      <div className="dark-tile rounded-2xl bg-brand-deep px-6 py-5 text-white">
+        <p className="text-xs font-bold uppercase tracking-wider text-sunshine-light">
+          Course length
+        </p>
         <p className="mt-1 whitespace-nowrap font-display text-4xl font-extrabold leading-none text-white">
           {c.stayShort}
         </p>
@@ -225,7 +227,7 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
           extendable if you need more time
         </p>
       </div>
-      <div className="flex flex-col justify-center gap-3 rounded-3xl bg-paper p-5">
+      <div className="flex flex-col justify-center gap-3 rounded-2xl bg-paper p-5">
         <p className="text-[15px] leading-snug text-ink/90" data-course-timeline="">
           {c.timeline}
         </p>
@@ -256,7 +258,7 @@ export function CourseStories({ slug }: { slug: CourseSlug }) {
         />
         <ul className="grid gap-4 md:grid-cols-3">
           {stories.map((s) => (
-            <li key={s.name} className="rounded-3xl bg-paper p-5">
+            <li key={s.name} className="rounded-2xl bg-paper p-5">
               <p className="font-display font-bold text-ink">{s.name}</p>
               <p className="text-sm text-ink/70">{s.role}</p>
               <p className="mt-3 text-[15px] text-ink/85">

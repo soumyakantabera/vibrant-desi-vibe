@@ -133,7 +133,7 @@ export function ClassSplit({ title, visuals }: { title: string; visuals: CourseV
             {visuals.skills.map((s) => (
               <li
                 key={s.label}
-                className="flex w-[calc(50%-0.375rem)] flex-col items-center gap-2 md:w-[calc(25%-0.5625rem)] rounded-xl border border-indigo-pop/20 bg-[#F4F4FF] px-3 py-4 text-center"
+                className="flex w-[calc(50%-0.375rem)] flex-col items-center gap-2 md:w-[calc(25%-0.5625rem)] rounded-xl border border-indigo-pop/20 bg-slate-soft px-3 py-4 text-center"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-indigo-pop text-white">
                   <Icon name={s.icon} size={20} />
@@ -209,7 +209,7 @@ export function Roadmap({
               <span
                 key={i}
                 aria-hidden
-                className="block rounded-md bg-white border border-border py-1.5 text-center text-xs font-display font-bold text-ink/80"
+                className="block rounded-sm bg-white border border-border py-1.5 text-center text-xs font-display font-bold text-ink/80"
               >
                 {`M${i + 1}`}
               </span>
@@ -220,7 +220,7 @@ export function Roadmap({
               <span
                 key={p.title}
                 aria-hidden
-                className={`${TONE[p.tone].bar} block rounded-lg px-2 py-2 text-xs md:text-sm font-display font-bold truncate`}
+                className={`${TONE[p.tone].bar} block rounded-xl px-2 py-2 text-xs md:text-sm font-display font-bold truncate`}
                 style={{ gridColumn: `${p.from} / ${p.to + 1}` }}
                 title={p.title}
               >
@@ -387,7 +387,7 @@ export function CoverageMap({ title, visuals }: { title: string; visuals: Course
                             </span>
                           ) : (
                             <span
-                              className={`inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 font-display font-extrabold ${TONE[p.tone].bar}`}
+                              className={`inline-flex h-8 min-w-8 items-center justify-center rounded-xl px-2 font-display font-extrabold ${TONE[p.tone].bar}`}
                               style={{ opacity: 0.45 + 0.55 * (n / max) }}
                             >
                               {n}
@@ -438,7 +438,7 @@ function ChipBand({
   dark?: boolean;
 }) {
   return (
-    <div className={`rounded-2xl p-5 ${dark ? "bg-ink text-cream" : "bg-[#F4F4FF] text-ink"}`}>
+    <div className={`rounded-2xl p-5 ${dark ? "bg-ink text-cream" : "bg-slate-soft text-ink"}`}>
       <h3
         className={`flex items-center gap-2 font-display font-bold ${dark ? "text-cream" : "text-ink"}`}
       >
@@ -490,7 +490,7 @@ export const LADDER: { slug: string; step: string; who: string }[] = [
 export function CourseLadder({ highlight }: { highlight?: string }) {
   const rows = LADDER.map((r) => ({ ...r, course: COURSES[r.slug] })).filter((r) => r.course);
   return (
-    <section className="section bg-brand-soft/30" aria-labelledby="ladder-title">
+    <section className="section bg-paper" aria-labelledby="ladder-title">
       <div className="container-x">
         <SectionHeader
           eyebrow="The English Ladder"
@@ -506,7 +506,7 @@ export function CourseLadder({ highlight }: { highlight?: string }) {
               <li key={r.slug}>
                 <Link
                   to={`/course-${r.slug}` as "/course-communication-fundamentals"}
-                  className={`group flex items-center gap-3 rounded-xl border bg-white px-3 py-2.5 transition hover:-translate-y-0.5 hover:shadow-lg md:gap-4 md:p-4 ${
+                  className={`group flex items-center gap-3 rounded-xl border bg-white px-3 py-2.5 transition hover:-translate-y-0.5 hover:shadow-xl md:gap-4 md:p-4 ${
                     on ? "border-indigo-pop ring-2 ring-indigo-pop/30" : "border-border"
                   }`}
                   aria-current={on ? "page" : undefined}

@@ -57,6 +57,7 @@ function Page() {
   return (
     <GuidePage
       packageBand={false}
+      faqOnPaper
       eyebrow="Fees Guide"
       breadcrumb="Online English Class Fees in India"
       h1={

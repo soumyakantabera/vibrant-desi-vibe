@@ -55,10 +55,7 @@ function NotFoundComponent() {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
+          <Link to="/" className="btn btn-sun">
             Go home
           </Link>
           {/* A dead link should still reach a person. */}
@@ -66,15 +63,12 @@ function NotFoundComponent() {
             href={waLink(withPageTag(CHAT_MSG, "a missing (404)"))}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            className="btn btn-outline"
             data-cta-goal="whatsapp_chat"
           >
             Ask us on WhatsApp
           </a>
-          <Link
-            to="/bolo"
-            className="inline-flex items-center justify-center rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-          >
+          <Link to="/bolo" className="btn btn-outline">
             Meet Bolo
           </Link>
         </div>
@@ -102,14 +96,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn btn-sun"
           >
             Try again
           </button>
-          <a
-            href={withBasePath("/")}
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <a href={withBasePath("/")} className="btn btn-outline">
             Go home
           </a>
         </div>

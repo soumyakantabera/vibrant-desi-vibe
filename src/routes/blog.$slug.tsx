@@ -143,7 +143,7 @@ function BlogPostPage() {
       <PackageBand />
 
       {post.relatedCourses.length > 0 && (
-        <section className="section bg-brand-soft/40 pt-0">
+        <section className="section bg-brand-soft">
           <div className="container-x max-w-3xl">
             <h2 className="font-display font-extrabold text-ink section-title">
               Courses that cover this
@@ -207,6 +207,7 @@ function BlogPostPage() {
 
       <FaqSection
         faqs={post.faqs ?? []}
+        className="section bg-paper"
         title="Questions this article answers"
         waMessage={waMessage}
         callout

@@ -37,7 +37,7 @@ export function ProviderMark({ slug, name }: { slug: string; name: string }) {
   return (
     <span
       aria-hidden
-      className="grid h-6 w-6 shrink-0 place-items-center rounded-sm bg-ink/8 text-[11px] font-bold text-ink/70 ring-1 ring-ink/10"
+      className="grid h-6 w-6 shrink-0 place-items-center rounded-sm bg-ink/8 text-[12px] font-bold text-ink/70 ring-1 ring-ink/10"
     >
       {name.charAt(0).toUpperCase()}
     </span>

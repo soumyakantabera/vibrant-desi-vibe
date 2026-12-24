@@ -52,7 +52,7 @@ export const T: Record<
     soft: "bg-slate-soft",
     deep: "bg-tile-blue",
     solid: "bg-indigo-pop",
-    text: "text-[#1F3D63]",
+    text: "text-slate-ink",
     icon: "text-white",
     bar: "bg-tile-blue",
   },
@@ -60,7 +60,7 @@ export const T: Record<
     soft: "bg-amber-soft",
     deep: "bg-tile-saffron",
     solid: "bg-sunshine",
-    text: "text-[#6A4A10]",
+    text: "text-amber-ink",
     icon: "text-ink",
     bar: "bg-tile-saffron",
   },
@@ -68,7 +68,7 @@ export const T: Record<
     soft: "bg-plum-soft",
     deep: "bg-tile-violet",
     solid: "bg-plum",
-    text: "text-[#4E3470]",
+    text: "text-plum-ink",
     icon: "text-white",
     bar: "bg-tile-violet",
   },
@@ -76,7 +76,7 @@ export const T: Record<
     soft: "bg-teal-soft",
     deep: "bg-tile-teal",
     solid: "bg-teal",
-    text: "text-[#145A5F]",
+    text: "text-bolo-teal-deep",
     icon: "text-white",
     bar: "bg-tile-teal",
   },
@@ -84,7 +84,7 @@ export const T: Record<
     soft: "bg-terra-soft",
     deep: "bg-tile-red",
     solid: "bg-coral",
-    text: "text-[#8A3626]",
+    text: "text-terra-ink",
     icon: "text-ink",
     bar: "bg-tile-red",
   },
@@ -174,7 +174,7 @@ function usePrefersReducedMotion(): boolean {
  */
 export function PackageBand({ title }: { title?: string }) {
   return (
-    <section className="border-y border-border bg-paper pt-12 md:pt-14" data-package="band">
+    <section className="bg-paper pt-12 md:pt-14" data-package="band">
       <div className="container-x mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-deep">
@@ -411,7 +411,7 @@ export function WeekStrip() {
         </VizIn>
 
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div className="rounded-3xl border border-border bg-white p-6 md:p-7" aria-live="polite">
+          <div className="rounded-2xl border border-border bg-white p-6 md:p-7" aria-live="polite">
             <span
               className={`text-xs font-bold uppercase tracking-[0.14em] ${T[dayTone(sel)].text}`}
             >
@@ -424,7 +424,7 @@ export function WeekStrip() {
             </p>
           </div>
 
-          <VizIn className="rounded-3xl border border-border bg-white p-5 md:p-6">
+          <VizIn className="rounded-2xl border border-border bg-white p-5 md:p-6">
             <div className="mb-3 flex items-baseline justify-between gap-3">
               <h3 className="text-base font-bold md:text-lg">Your practice, day by day</h3>
               <span className="text-xs font-semibold text-ink/60">Example week</span>
@@ -447,7 +447,7 @@ export function WeekStrip() {
                       <th
                         key={w.day}
                         scope="col"
-                        className={`rounded-md py-0.5 font-semibold transition-colors ${ci === picked ? "bg-ink text-white" : "text-ink/60"}`}
+                        className={`rounded-sm py-0.5 font-semibold transition-colors ${ci === picked ? "bg-ink text-white" : "text-ink/60"}`}
                       >
                         {w.day}
                       </th>
@@ -472,7 +472,7 @@ export function WeekStrip() {
                           >
                             <span
                               style={d(ri * 90 + ci * 35)}
-                              className={`viz-dot block h-6 rounded-md ${on ? T[row.tone].deep : "bg-muted"}`}
+                              className={`viz-dot block h-6 rounded-sm ${on ? T[row.tone].deep : "bg-muted"}`}
                             >
                               <span className="sr-only">{on ? "Yes" : "No"}</span>
                             </span>
@@ -488,7 +488,7 @@ export function WeekStrip() {
               {[
                 { n: 2, l: "live classes", c: "text-brand-deep" },
                 { n: 7, l: "days of Bolo practice", c: "text-bolo-teal" },
-                { n: 1, l: "teacher review", c: "text-[#4E3470]" },
+                { n: 1, l: "teacher review", c: "text-plum-ink" },
               ].map((s) => (
                 <p key={s.l}>
                   <CountUp value={s.n} className={`block text-3xl font-extrabold ${s.c}`} />
@@ -713,7 +713,7 @@ export function TipsTiles() {
                   className={`flip-inner relative block h-full w-full ${flipped ? "is-flipped" : ""}`}
                 >
                   <span
-                    className={`flip-face absolute inset-0 flex flex-col justify-between rounded-3xl p-5 text-white sm:p-6 ${T[tip.tone].deep}`}
+                    className={`flip-face absolute inset-0 flex flex-col justify-between rounded-2xl p-5 text-white sm:p-6 ${T[tip.tone].deep}`}
                   >
                     <span className="flex items-center justify-between">
                       <Chip tone={tip.tone} icon={tip.icon} />
@@ -728,7 +728,7 @@ export function TipsTiles() {
                       </span>
                     </span>
                   </span>
-                  <span className="flip-face flip-back absolute inset-0 flex flex-col justify-between rounded-3xl border border-border bg-white p-5 sm:p-6">
+                  <span className="flip-face flip-back absolute inset-0 flex flex-col justify-between rounded-2xl border border-border bg-white p-5 sm:p-6">
                     <span
                       className={`text-xs font-bold uppercase tracking-[0.14em] ${T[tip.tone].text}`}
                     >
@@ -852,7 +852,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
             return (
               <article
                 key={`${course}-${v.title}`}
-                className="slide-in flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-border bg-white transition hover:-translate-y-1 hover:shadow-xl sm:w-[19rem]"
+                className="slide-in flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-white transition hover:-translate-y-1 hover:shadow-xl sm:w-[19rem]"
                 style={{ animationDelay: `${n * 50}ms` }}
               >
                 <div className={`relative h-40 overflow-hidden ${T[tone].deep}`}>
@@ -909,7 +909,7 @@ function MarkIcon({ m }: { m: Mark }) {
     );
   if (m === "part")
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6A4A10]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-ink">
         <span className="h-5 w-5 rounded-full border-2 border-sunshine bg-[linear-gradient(90deg,var(--sunshine)_50%,transparent_50%)]" />
         Partly
       </span>
@@ -934,7 +934,7 @@ export function MarketCompare() {
         />
 
         <div className="grid gap-5 lg:grid-cols-2">
-          <VizIn className="rounded-3xl border border-border bg-white p-6 md:p-7">
+          <VizIn className="rounded-2xl border border-border bg-white p-6 md:p-7">
             <div className="flex items-center gap-3">
               <Chip tone="green" icon="speak" size="sm" />
               <h3 className="text-lg font-bold md:text-xl">
@@ -965,7 +965,7 @@ export function MarketCompare() {
             </div>
           </VizIn>
 
-          <div className="rounded-3xl border border-border bg-white p-6 md:p-7">
+          <div className="rounded-2xl border border-border bg-white p-6 md:p-7">
             <div className="flex items-center gap-3">
               <Chip tone="blue" icon="trend" size="sm" />
               <h3 className="text-lg font-bold md:text-xl">
@@ -993,7 +993,7 @@ export function MarketCompare() {
           tabIndex={0}
           role="region"
           aria-label="Learning options compared (scrolls sideways)"
-          className="mt-5 overflow-x-auto rounded-3xl border border-border bg-white"
+          className="mt-5 overflow-x-auto rounded-2xl border border-border bg-white"
         >
           <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
             <caption className="sr-only">Learning options compared by category</caption>
@@ -1164,7 +1164,7 @@ export function PricingGrid() {
             <article
               key={slug}
               style={d(i * 90)}
-              className="viz-pop group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
+              className="viz-pop group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
             >
               {/* Header: the course photo at low opacity under the course
                   colour, its own icon and its step on the ladder. */}
@@ -1243,7 +1243,7 @@ export function PricingGrid() {
       <SwipeHint label="Swipe to compare courses" />
 
       {/* What every course includes — said once, not three times. */}
-      <div className="mt-6 rounded-3xl border border-border bg-white p-5 md:p-6">
+      <div className="mt-6 rounded-2xl border border-border bg-white p-5 md:p-6">
         <p className="text-center font-display text-sm font-extrabold uppercase tracking-[0.14em] text-ink/70">
           Every course includes, in the one monthly fee
         </p>
@@ -1286,7 +1286,7 @@ export function PricingGrid() {
 /** Undecided path under the price cards: the live course consultation (not a class). */
 export function ConsultStrip() {
   return (
-    <div className="mt-5 flex flex-col gap-4 rounded-3xl border border-border bg-terra-soft p-6 md:flex-row md:items-center md:justify-between md:p-7">
+    <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-border bg-terra-soft p-6 md:flex-row md:items-center md:justify-between md:p-7">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
         <Chip tone="terra" icon="compass" />
         <p className="text-ink/80">
@@ -1341,7 +1341,7 @@ function CourseGuideLink({ slug }: { slug: FeeSlug }) {
 /** Empty shelf: Mithu asleep. Used when a filter returns nothing. */
 export function BoloEmpty() {
   return (
-    <div className="flex w-full shrink-0 flex-col items-center gap-2 rounded-3xl border border-dashed border-border bg-paper px-6 py-8 text-center">
+    <div className="flex w-full shrink-0 flex-col items-center gap-2 rounded-2xl border border-dashed border-border bg-paper px-6 py-8 text-center">
       <MithuMacaw pose="sleep" size={110} decorative />
       <p className="font-bold text-ink">{BOLO_LINES.empty}</p>
     </div>

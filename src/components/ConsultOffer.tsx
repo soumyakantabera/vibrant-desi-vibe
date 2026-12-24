@@ -35,7 +35,7 @@ export function ConsultOffer({
       <div className="container-x">
         <div className="grid gap-8 md:grid-cols-[1.05fr_1fr] md:gap-12">
           <div>
-            <p className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#FFD479]">
+            <p className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-sunshine-light">
               Live course consultation
             </p>
             <h2 className="section-title mt-2 font-display font-extrabold text-white">

@@ -112,13 +112,14 @@ function Page() {
 
       <FaqSection
         faqs={PAGES["/success-stories"].faqs ?? []}
+        className="section bg-paper"
         eyebrow="Results FAQs"
         title="Do Online English Classes Actually Change Careers?"
         subtitle="What our learners achieved, and what English can and cannot do for you."
         waMessage="Hi, I read the success stories and I want a course consultation for spoken English."
       />
 
-      <section className="section bg-brand-soft/40">
+      <section className="section bg-brand-soft">
         <div className="container-x">
           <h2 className="section-title">Want to be the next story?</h2>
           <p className="mt-3 text-ink/85 max-w-xl">

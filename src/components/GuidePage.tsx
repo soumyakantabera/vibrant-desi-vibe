@@ -48,6 +48,7 @@ export function GuidePage({
   lastUpdated,
   lang,
   packageBand = true,
+  faqOnPaper = false,
   beforeBody,
   heroCta,
   snapshot,
@@ -73,6 +74,8 @@ export function GuidePage({
   lang?: string;
   /** Off on pages that already show the full pricing grid. */
   packageBand?: boolean;
+  /** Pale grey FAQ, for a page whose last section before it is white. */
+  faqOnPaper?: boolean;
   /** Interactive block shown first, above the short answer (the level test, city facts). */
   beforeBody?: ReactNode;
   /** A jump button in the hero, e.g. straight down to the level test. */
@@ -187,6 +190,7 @@ export function GuidePage({
       <div lang={lang}>
         <FaqSection
           faqs={faqs}
+          className={faqOnPaper ? "section bg-paper" : "section bg-white"}
           eyebrow="FAQs"
           title={faqTitle}
           subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST."

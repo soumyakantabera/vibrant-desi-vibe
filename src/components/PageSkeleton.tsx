@@ -31,7 +31,7 @@ export function PageSkeleton() {
               </div>
             </div>
             <div className="hidden lg:block">
-              <span className="skeleton skeleton-on-dark block h-72 w-full rounded-3xl" />
+              <span className="skeleton skeleton-on-dark block h-72 w-full rounded-2xl" />
             </div>
           </div>
         </section>

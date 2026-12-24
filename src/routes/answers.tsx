@@ -88,12 +88,16 @@ function Page() {
         </div>
       </section>
 
-      {courses.map((c) => (
-        <section key={c.slug} className="section pt-0" id={`course-${c.slug}`}>
+      {courses.map((c, i) => (
+        <section
+          key={c.slug}
+          className={`section-tight ${i % 2 ? "bg-white" : "bg-paper"}`}
+          id={`course-${c.slug}`}
+        >
           <div className="container-x max-w-5xl">
-            <div className="rounded-3xl border border-border bg-white p-5 md:p-7">
+            <div className="rounded-2xl border border-border bg-white p-5 md:p-7">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="font-display text-2xl font-extrabold text-ink">
+                <h2 className="section-title text-ink">
                   <a href={c.path} className="hover:underline">
                     {c.title}
                   </a>
@@ -135,9 +139,13 @@ function Page() {
         </section>
       ))}
 
-      <FaqSection faqs={PAGES[PATH].faqs ?? []} title="Short answers to common questions" />
+      <FaqSection
+        className={`section ${courses.length % 2 ? "bg-white" : "bg-paper"}`}
+        faqs={PAGES[PATH].faqs ?? []}
+        title="Short answers to common questions"
+      />
 
-      <section className="section pt-0">
+      <section className="section-tight bg-brand-soft">
         <div className="container-x max-w-5xl">
           <p className="text-ink/75">
             Every anchor on the site — every guide heading and every question — is listed in{" "}

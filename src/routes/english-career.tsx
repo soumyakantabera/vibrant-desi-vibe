@@ -170,7 +170,7 @@ function Page() {
                           <span className="h-9 w-9 rounded-xl flex items-center justify-center bg-brand-soft text-brand-deep">
                             <Icon name={c.icon} size={20} />
                           </span>
-                          <span className="pill bg-slate-soft text-[#1F3D63] border-indigo-pop/25">
+                          <span className="pill bg-slate-soft text-slate-ink border-indigo-pop/25">
                             {c.price}
                           </span>
                           <span className="pill bg-brand-soft text-brand-deep">{c.duration}</span>
@@ -204,7 +204,7 @@ function Page() {
                       <Link
                         key={to}
                         to={to}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-sm hover:underline"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-md hover:underline"
                       >
                         {label} <Icon name="arrow-right" size={14} />
                       </Link>
@@ -231,16 +231,16 @@ function Page() {
         waMessage="Hi, I want a course consultation to choose my spoken English course."
       />
 
-      <section className="hero-light section bg-paper">
+      <section className="section bg-brand-soft">
         <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
           <SmartImage
             src={IMG.womanOffice}
-            className="rounded-3xl shadow-2xl h-52 md:h-[360px] w-full"
+            className="rounded-2xl shadow-xl h-52 md:h-[360px] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
-          <div className="text-cream">
-            <h2 className="text-cream section-title">Not sure which course fits?</h2>
-            <p className="mt-3 text-white/95">
+          <div>
+            <h2 className="section-title">Not sure which course fits?</h2>
+            <p className="mt-3 text-ink/85">
               Tell us the goal — interview, office promotion, daily confidence — we'll recommend the
               right course during 10am–midnight IST every day on WhatsApp.
             </p>
@@ -250,7 +250,7 @@ function Page() {
               </WaButton>
               <ConsultButton size="lg" />
             </div>
-            <PaymentTrust tone="light" className="mt-5" />
+            <PaymentTrust className="mt-5" />
           </div>
         </div>
       </section>

@@ -128,7 +128,7 @@ function Page() {
       </section>
 
       {/* 2. Facts row */}
-      <section className="section pb-0" aria-label="Kolkata facts">
+      <section className="section-tight bg-white" aria-label="Kolkata facts">
         <div className="container-x max-w-5xl">
           <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
             {FACTS.map(([icon, label], i) => {
@@ -162,7 +162,7 @@ function Page() {
       )}
 
       {/* 4. Who in Kolkata this is for */}
-      <section className="section">
+      <section className="section bg-paper">
         <div className="container-x max-w-5xl">
           <p className="eyebrow">Who it is for</p>
           <h2 className="section-title mt-2">Kolkata learners we teach</h2>
@@ -189,7 +189,7 @@ function Page() {
       </section>
 
       {/* 5. The Kolkata problem, said honestly */}
-      <section className="section bg-amber-soft">
+      <section className="section bg-brand-soft">
         <div className="container-x max-w-3xl">
           <p className="eyebrow">The Kolkata problem</p>
           <blockquote className="mt-3 font-display text-2xl font-extrabold leading-snug text-ink md:text-3xl">
@@ -254,7 +254,7 @@ function Page() {
             <img
               src={pm.office.photo}
               alt={pm.office.photoAlt}
-              className="w-full rounded-3xl object-cover"
+              className="w-full rounded-2xl object-cover"
               loading="lazy"
             />
             <div>
@@ -301,13 +301,13 @@ function Page() {
       )}
 
       {/* 9. Reviews: a link to the Google profile, no copied stars */}
-      <section className="section pt-0">
+      <section className="section-tight bg-paper">
         <div className="container-x max-w-3xl">
           <a
             href={RATING.readUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[64px] items-center justify-between gap-4 rounded-2xl bg-ink p-5 text-cream"
+            className="flex min-h-[64px] items-center justify-between gap-4 rounded-2xl bg-brand-deep p-5 text-cream"
           >
             <span>
               <span className="block font-display text-lg font-extrabold">
@@ -323,7 +323,7 @@ function Page() {
       </section>
 
       {/* Long-form Kolkata detail (commute, batch size, Bengali, fees, timings) */}
-      <article className="section pt-0">
+      <article className="section bg-white">
         <div className="container-x max-w-3xl">
           <h2 className="section-title">Learning spoken English in Kolkata, in detail</h2>
           <div className="mt-4">
@@ -336,6 +336,7 @@ function Page() {
       <FaqSection
         faqs={page.faqs ?? []}
         eyebrow="FAQs"
+        className="section bg-paper"
         title="Spoken English in Kolkata: questions"
         subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST."
         waMessage={WA}

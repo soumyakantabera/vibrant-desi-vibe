@@ -100,7 +100,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="section pb-6 md:pb-10">
+      <section className="section bg-white">
         <div className="container-x">
           <p className="eyebrow">What you get</p>
           <h2 className="section-title mt-2">Hear your level. Get one course.</h2>
@@ -118,13 +118,13 @@ function Page() {
         </div>
       </section>
 
-      <section className="section pt-4 md:pt-6" aria-label="Start with the self-check">
+      <section className="section-tight bg-paper" aria-label="Start with the self-check">
         <div className="container-x max-w-2xl">
           <LevelTest className="mb-0" />
         </div>
       </section>
 
-      <section className="section pt-0">
+      <section className="section bg-white">
         <div className="container-x">
           <p className="eyebrow">How it works</p>
           <h2 className="section-title mt-2">Four steps, all on WhatsApp</h2>
@@ -151,14 +151,14 @@ function Page() {
         </div>
       </section>
 
-      <section className="section pt-0">
+      <section className="section bg-paper">
         <div className="container-x grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl bg-brand-soft p-6">
             <h2 className="font-display text-xl font-extrabold text-ink">Who it is for</h2>
             <ul className="mt-4 space-y-3">
               {FOR.map((item) => (
                 <li key={item.text} className="flex items-center gap-3 text-ink">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-brand-deep">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-brand-deep">
                     <Icon name={item.icon} size={17} />
                   </span>
                   <span className="font-semibold">{item.text}</span>
@@ -169,12 +169,12 @@ function Page() {
               Not a beginner course, not daily, not outside India.
             </p>
           </div>
-          <div className="rounded-2xl bg-[#FAF2EF] p-6">
-            <h2 className="font-display text-xl font-extrabold text-[#8A3626]">What it is not</h2>
+          <div className="rounded-2xl bg-terra-soft p-6">
+            <h2 className="font-display text-xl font-extrabold text-terra-ink">What it is not</h2>
             <ul className="mt-4 space-y-3">
               {CONSULTATION_NOT_THIS.map((item) => (
                 <li key={item.text} className="flex gap-3 text-sm leading-relaxed text-ink">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-[#8A3626]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-terra-ink">
                     <Icon name={item.icon} size={17} />
                   </span>
                   <span className="pt-1.5">{item.text}</span>

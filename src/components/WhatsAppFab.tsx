@@ -98,7 +98,7 @@ export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabCha
         rel="noopener noreferrer"
         tabIndex={hidden ? -1 : undefined}
         aria-label="WhatsApp"
-        className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#25D366] shadow-md"
+        className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-wa shadow-md"
         data-cta-goal={chat?.goal ?? "whatsapp_chat"}
       >
         <BrandIcon name="whatsapp" size={28} color="#053b1e" />

@@ -26,7 +26,7 @@ const LOGOS: Record<string, { slug: string; name: string }[]> = {
 
 /** Column label shown above each cell when a row stacks on a phone. */
 const STACK_LABEL =
-  "max-sm:before:block max-sm:before:text-[11px] max-sm:before:font-display max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink/60 max-sm:before:content-[attr(data-label)]";
+  "max-sm:before:block max-sm:before:text-[12px] max-sm:before:font-display max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink/60 max-sm:before:content-[attr(data-label)]";
 
 /**
  * Dated 2026 online fee + format comparison, as one table. Same numbers as
@@ -56,7 +56,7 @@ export function CompareDiff() {
         tabIndex={0}
         role="region"
         aria-label="Comparison table (scrolls sideways)"
-        className="mt-5 overflow-x-auto rounded-2xl border border-brand/30 bg-white shadow-sm"
+        className="mt-5 overflow-x-auto rounded-2xl border border-brand/30 bg-white shadow-md"
       >
         <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
