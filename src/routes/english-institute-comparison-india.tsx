@@ -10,13 +10,14 @@ import { SmartImage } from "@/components/SmartImage";
 import { IMG } from "@/lib/images";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/institutes";
-import { COMPARE_REVISED, formatIsoDate } from "@/lib/compare";
+import { formatIsoDate } from "@/lib/compare";
 import { CompareDiff } from "@/components/CompareDiff";
 
 import { ConsultCta } from "@/components/ConsultCta";
 
 const PATH = "/english-institute-comparison-india";
-const UPDATED = COMPARE_REVISED;
+/** The page last changed: working-adult options added. The older table keeps its own date. */
+const UPDATED = "2026-12-24";
 
 const ROWS = [
   {

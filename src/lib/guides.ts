@@ -292,8 +292,8 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   },
   {
     to: "/intermediate-spoken-english-course-india",
-    title: "Intermediate spoken English",
-    sub: "Basic sentences work, flow does not. 4 months, grammar + talk, ₹1,999/mo.",
+    title: "Intermediate or advanced spoken English?",
+    sub: "Grammar slips, or freezing? A 60-second test to find your course.",
     icon: "trend",
     color: "indigo",
     group: "choose",
@@ -380,8 +380,8 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   },
   {
     to: "/english-for-working-professionals-india",
-    title: "While you work",
-    sub: "Afternoon, evening, night IST. Live class. Recording is revision.",
+    title: "Course for working professionals",
+    sub: "Which course fits your work problem. Afternoon, evening and night batches.",
     icon: "clock",
     color: "indigo",
     group: "work",

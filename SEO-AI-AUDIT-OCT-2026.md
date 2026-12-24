@@ -1,5 +1,15 @@
 # Learn With Smile — SEO, AI Search & ChatGPT Actions Audit (October 2026)
 
+> **Update, 24 December 2026.** This is the October 2026 record. The technical work in it is done. On 24 December the built site passed the SEO audit (98 pages, 0 errors) and all 98 live pages returned 200.
+>
+> - **Fees and pages below are old.** Now: Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199. Learners are 16 or older. The consultation page is `/course-consultation`.
+> - **Custom GPT Actions are finished.** OpenAI stopped custom GPTs on 11 December 2026 and Actions do not move across. Ignore "Custom GPT Actions: Ready" in the table below.
+> - **Hindi and Bengali pages are live again**, because Basic is on sale again.
+> - **ChatGPT visits are under-counted** since about 9 October, because many arrive without a source. Ask every lead how they heard about us.
+> - **Next problem is not technical.** Our site came up once in about 15 work-related searches. See the new note for the Interactive and Intermediate plan.
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 Audit date: 8 October 2026
 Site: `https://www.learnwithsmile.app` (CNAME; the apex `learnwithsmile.app` should 301 to it)
 Market: India, online live English classes for adults 15+
@@ -250,7 +260,7 @@ Avoid head terms ("spoken english classes", "english speaking course") as primar
 |---|---|---|
 | ChatGPT search (OAI-SearchBot) | Allowed | Inclusion still depends on Bing index presence and authority |
 | ChatGPT browsing / agent (ChatGPT-User, ChatGPT Agent) | Allowed, now with scripts | Can open the form and WhatsApp links |
-| Custom GPT Actions | Ready | Import `https://www.learnwithsmile.app/openapi.json`, auth none; paste `chatgpt-actions.md` into Instructions |
+| Custom GPT Actions | **Ended 11 December 2026** | Was: import `https://www.learnwithsmile.app/openapi.json`, auth none; paste `chatgpt-actions.md` into Instructions |
 | Claude (ClaudeBot / Claude-SearchBot / Claude-User) | Allowed | Claude-User now gets scripts |
 | Perplexity | Allowed | |
 | Gemini / Google AI Overviews | Eligible via Googlebot | `Google-Extended` allowed (governs Gemini use, not Search ranking) |

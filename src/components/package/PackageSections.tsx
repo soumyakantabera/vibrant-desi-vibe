@@ -13,6 +13,7 @@ import { BoloAppIcon } from "@/components/mascots/BoloAppIcon";
 import { SpeechBubble } from "@/components/mascots/SpeechBubble";
 import { useInView } from "@/components/mascots/useInView";
 import { BoloCourseCard } from "@/components/bolo/BoloSections";
+import { usePageFee } from "@/lib/use-page-fee";
 import { FeeBox } from "@/components/FeeBox";
 import { BOLO_LINES } from "@/lib/bolo";
 import { CONSULT_SUBTITLE, waConsult } from "@/lib/whatsapp";
@@ -173,6 +174,7 @@ function usePrefersReducedMotion(): boolean {
  * homepage story above it: guides, city pages and blog articles.
  */
 export function PackageBand({ title }: { title?: string }) {
+  const fee = usePageFee();
   return (
     <section className="bg-paper pt-12 md:pt-14" data-package="band">
       <div className="container-x mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -181,7 +183,7 @@ export function PackageBand({ title }: { title?: string }) {
             One fee · the complete package
           </p>
           <h2 className="mt-2 font-extrabold text-ink section-title">
-            {title ?? <>Live classes, the Bolo app and the same teacher, from ₹1,199/month.</>}
+            {title ?? <>Live classes, the Bolo app and the same teacher, {fee.from}.</>}
           </h2>
         </div>
         <Link

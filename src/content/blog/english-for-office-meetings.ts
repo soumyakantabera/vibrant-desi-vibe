@@ -3,11 +3,36 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "You do not become confident in meetings by memorising ‘corporate vocabulary’. You become useful in meetings by doing five small things clearly: entering the conversation, stating a point, asking when something is unclear, disagreeing without creating friction, and confirming what happens next.",
+    text: "**To speak in meetings with confidence, prepare one point before the call, use a short sentence to enter, say the point first and the reason second, then stop.** You do not need corporate vocabulary. You need to do five things clearly: enter the conversation, state a point, ask when something is unclear, disagree without friction, and confirm what happens next.",
   },
   {
     t: "p",
     text: "The phrases below are deliberately ordinary. That is the point. Under pressure, a short sentence you can actually retrieve is more valuable than an impressive sentence that disappears when three people are waiting for you to speak.",
+  },
+
+  { t: "h2", text: "When your mind goes blank" },
+  {
+    t: "p",
+    text: "Many people know the point and still lose the sentence when everyone looks at them. By the time it is ready, the meeting has moved on. Do not search for the perfect sentence. Say one of these first, slowly. It holds your turn while you think.",
+  },
+  {
+    t: "table",
+    caption: "Lines that hold your turn.",
+    head: ["What went wrong", "Say this"],
+    rows: [
+      ["You lost the word", "Let me put it another way."],
+      ["You lost the thread", "Let me start with the main point. ___."],
+      ["Someone interrupted you", "I'll finish this point in ten seconds, then over to you."],
+      ["The topic moved on", "Can we go back to the date for a moment? I have one concern."],
+    ],
+  },
+  {
+    t: "example",
+    label: "The same moment, before and after",
+    lines: [
+      "Before: “Actually, sir, the thing is, basically, testing is there, so maybe it will be, like, some delay.”",
+      "After: “We will be two days late. Testing found one problem on Monday. The new date is Thursday.”",
+    ],
   },
 
   { t: "h2", text: "Before the meeting: prepare one outcome, not a speech" },
@@ -161,6 +186,16 @@ export const body: ArticleBody = [
     text: "Repeat that for four weeks and you will improve. A live course becomes useful when you need somebody to create harder situations, catch patterns you cannot hear yourself and make you practise even when work is busy.",
   },
 
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**You know the point but freeze:** [Interactive Speaking](/course-interactive-speaking). Role-plays of meetings and calls with about 6 learners, where people interrupt and disagree. ₹1,599/month.",
+      "**You speak, but the same grammar mistakes come out:** [Intermediate English Communication](/course-intermediate-english). ₹1,999/month. Start with [these common mistakes at work](/blog/english-mistakes-at-work).",
+      "**You mostly speak to directors or senior managers:** read [how to speak to senior management](/blog/how-to-speak-to-senior-management-in-english).",
+    ],
+  },
+
   { t: "h2", text: "When a meetings course is the wrong course" },
   {
     t: "ul",
@@ -168,7 +203,7 @@ export const body: ArticleBody = [
       "If you cannot yet hold a basic conversation, start with [Communication Fundamentals](/course-communication-fundamentals).",
       "If you only need an English certificate, choose an institution that issues one. We currently do not.",
       "If you already speak comfortably in meetings and only need a phrase list, keep this article and practise independently.",
-      "If the real problem is interview performance, practise interview English in Spoken or Interactive rather than workplace communication.",
+      "If the real problem is interview performance, take [GDPI & Interview Preparation](/course-gdpi-preparation) rather than a meetings course.",
     ],
   },
   {

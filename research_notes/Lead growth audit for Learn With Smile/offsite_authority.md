@@ -1,5 +1,14 @@
 # Off-site authority, reviews and citation channels for Learn With Smile (India, 2026)
 
+> **Update, 24 December 2026.** The rules here still hold. Two were confirmed on the source page: online-only businesses do not qualify for a Google Business Profile, and the business must meet customers in person in its stated hours.
+>
+> - Fees in this note are old. Pitch lists with "about 6 learners, same teacher, monthly billing, public fees, 125 Google reviews", not with a low price.
+> - **The site still links to one outside profile.** LinkedIn, YouTube, Justdial and UrbanPro links are missing.
+> - **Reviews are our strongest edge.** Little recent independent review evidence was found for Speaking Fever, Spoken Mentor or EngVarta.
+> - People already type "learn with smile reviews" and "learn with smile youtube" into Google. Both should lead to something real.
+>
+> Current plan: [competitor and search note, 24 December 2026](../seo-geo-competitor-update-24-dec-2026.md).
+
 Research method note: WebFetch was unavailable (DNS failure), so all findings come from WebSearch result summaries and snippets (15 searches, run 2026-10-08). Google help pages were reached only through search summaries, not read in full. Throughout, "OFFICIAL" marks a platform's own policy or documentation; "AGENCY/VENDOR" marks third-party opinion or vendor data. Treat vendor statistics as indicative.
 
 ## 1. Google Business Profile (GBP) for an online, service-area education business in India

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { COMPARE_BLURB, COMPARE_REVISED, MARKET_COMPARE } from "@/lib/compare";
-import { FROM_FEE } from "@/lib/fees";
+import { usePageFee } from "@/lib/use-page-fee";
 import { ProviderMark, TrademarkNotice } from "@/components/ProviderMark";
 import lwsIcon from "@/assets/brand/lws-icon.svg?url";
 
@@ -34,6 +34,7 @@ const STACK_LABEL =
  * Below 640px each row stacks into a card with its column names shown.
  */
 export function CompareDiff() {
+  const fee = usePageFee();
   return (
     <aside className="mt-10" data-compare="2026-online">
       <p className="text-xs font-display font-extrabold uppercase tracking-[0.14em] text-ink/70">
@@ -44,8 +45,7 @@ export function CompareDiff() {
       </h2>
       <p className="mt-2 text-ink/90 leading-relaxed">
         PlanetSpark is live 1:1 for <strong>kids 4–13</strong> (₹13,000–₹65,000/course, with a trial
-        class). We are live small-batch for <strong>learners 16+</strong> from {FROM_FEE.monthly}.
-        Full table:{" "}
+        class). We are live small-batch for <strong>learners 16+</strong>, {fee.from}. Full table:{" "}
         <Link to="/english-institute-comparison-india" className="article-link">
           compare institutes, 2026
         </Link>
@@ -113,7 +113,7 @@ export function CompareDiff() {
                   data-label="Fee"
                   className={`px-4 py-3 font-semibold text-ink max-sm:block max-sm:py-1 ${STACK_LABEL}`}
                 >
-                  {row.fee}
+                  {row.us && fee.work ? `${fee.price}, tax incl.` : row.fee}
                 </td>
                 <td
                   data-label="Format"

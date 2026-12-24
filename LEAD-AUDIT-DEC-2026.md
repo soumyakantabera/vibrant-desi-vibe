@@ -1,5 +1,15 @@
 # Why the site is not getting more leads (24 December 2026)
 
+> **Update, 24 December 2026.** Later the same day the live site and competitor pages could be opened. Two reasons in the table below have changed.
+>
+> - **Reason 1 is solved.** The new offer is live: all 98 sitemap pages return 200 and carry the current fees.
+> - **Reason 3 is partly solved.** A brand search now finds the site, but with old prices (₹999 and ₹1,499) beside the new one. In about 15 work-related searches the site came up once.
+> - **New reason, high:** work and professional pages show the ₹1,199 beginner fee first, so the ₹1,599 and ₹1,999 courses look like a beginner class. Fixed in code later the same day; live after merge.
+> - **New reason, medium:** there is no clip or learner story for Interactive or Intermediate, and rivals offer a cheap or refundable trial.
+> - **Not a reason:** price. We cost about ₹133 to ₹167 per live hour; the rivals read cost ₹250 to ₹490.
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 The strategy has not changed: learners 16+ in India, fee stated first, then level check, consultation or WhatsApp. We count attended consultations and enrolments, not chats.
 
 ## What this audit could and could not see
@@ -12,7 +22,7 @@ The outside pages could not be opened from the build environment. Notes about co
 
 | #   | Reason                             | Evidence                                                                                                                                                               | Confidence                                       |
 | --- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| 1   | The new offer is not live          | On 24 December the live site still showed the old fees, and `/course-spoken-english` was still a redirect. Nobody can buy Basic from it.                               | Certain                                          |
+| 1   | The new offer is not live (**solved, 24 December**) | Earlier on 24 December the live site still showed the old fees, and `/course-spoken-english` was still a redirect. Nobody can buy Basic from it.                               | Certain                                          |
 | 2   | A whole buyer group had no page    | The beginner, Hindi and Bengali pages were closed or hidden from search in December, when Basic was retired.                                                           | Certain about the pages; effect on leads unknown |
 | 3   | The site is hard to find by name   | A search for the brand and domain, and four course searches, did not return learnwithsmile.app. Results were EngVarta, EEC, Clapingo, UrbanPro, Superprof and similar. | Medium: US results                               |
 | 4   | Few outside sites talk about us    | The names above appear in lists, directories and reviews. New pages alone do not fix that.                                                                             | Medium                                           |
@@ -87,12 +97,12 @@ Every lead path was tested in a browser, then the market for Intermediate, Inter
 
 ## What only the owner can do, in this order
 
-1. **Merge the pull request.** Nothing above works until it is live.
-2. **Google Search Console and Bing Webmaster Tools.** Submit `https://www.learnwithsmile.app/sitemap.xml`. Request indexing for `/course-spoken-english`, the three guides and `/english-class-fees-india`.
+1. ~~Merge the pull request.~~ Done: the new offer is live.
+2. **Google Search Console and Bing Webmaster Tools.** Submit `https://www.learnwithsmile.app/sitemap.xml`. Request indexing for `/`, `/english-class-fees-india`, `/course-interactive-speaking`, `/course-intermediate-english`, `/english-for-working-professionals-india`, `/course-business-english`, `/course-spoken-english` and the three guides. Do it before the January 2027 Google core update.
 3. **Correct the old fees everywhere else:** Google Business Profile, Justdial, Sulekha, UrbanPro, Instagram and Facebook. Use one line: Basic ₹1,199, Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999.
 4. **Check the Google Business Profile rules.** Our October notes say online-only businesses do not qualify. The Kolkata office must really receive visitors in the hours shown.
 5. **Ask every learner for a review at the same point,** such as the end of month one. Offer nothing in return and do not choose only happy learners.
-6. **Record one real class clip in Hindi and one in Bengali,** 60 to 90 seconds, with permission. The video slots on the site are still empty.
+6. **Record four real class clips,** 60 to 90 seconds, with permission: Hindi, Bengali, one Interactive (a learner is interrupted and carries on) and one Intermediate (a mistake, the correction, the learner using it again). The video slots on the site are still empty.
 7. **Reply on WhatsApp faster, and write down the time.**
 
 ## Count these every Sunday
@@ -101,6 +111,8 @@ Chats · fit the course · consultation booked · consultation attended · enrol
 
 - Chats rise and attended consultations do not: fix replies and booking.
 - Attended consultations rise and enrolments do not: listen to the consultations.
+- Count Interactive and Intermediate separately. Total chats can fall while those enrolments rise; that is a good month.
+- Ignore Search Console movement between 10 November and 18 December. Google ran two core updates and a spam update in that time. Start from 19 December.
 - After four weeks, look in Search Console at which new pages get impressions. Improve those. Do not add more pages before that.
 
 ## Sources

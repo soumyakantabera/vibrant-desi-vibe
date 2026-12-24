@@ -7,7 +7,7 @@ import { body } from "@/content/pages/working-professionals";
 
 const PATH = "/english-for-working-professionals-india";
 const PUBLISHED = "2026-09-02";
-const UPDATED = "2026-10-08";
+const UPDATED = "2026-12-24";
 
 export const Route = createFileRoute("/english-for-working-professionals-india")({
   component: Page,
@@ -48,10 +48,11 @@ function Page() {
       breadcrumb="Working professionals"
       h1={
         <>
-          Office by day. <span className="text-sunshine">Live English at night.</span>
+          English speaking course for working professionals.{" "}
+          <span className="text-sunshine">Live, after office.</span>
         </>
       }
-      standfirst="Afternoon, evening and night IST batches. Live class; recording is revision. From ₹1,199/mo, inclusive of taxes. Message anytime. We reply 10am–midnight IST every day."
+      standfirst="Freeze in meetings? Interactive Speaking, ₹1,599/month. Same grammar mistakes? Intermediate, ₹1,999/month. Afternoon, evening and night batches, 2 classes a week."
       heroImage={IMG.studentLaptop}
       heroAlt="Working professional in an evening live English class"
       lastUpdated={UPDATED}

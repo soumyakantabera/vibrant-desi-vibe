@@ -4,7 +4,11 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "You have worked in English for years, and people understand you. The same few mistakes still come out on calls and in emails, and nobody mentions them. Colleagues are polite, or they make the same ones. These are the ones we would fix first, because they repeat many times a day.",
+    text: "**To avoid grammar mistakes while speaking English, stop trying to fix everything. Find the three mistakes you repeat, practise the correct sentence for each about your own work, and speak in shorter sentences.** Long sentences are where most slips happen.",
+  },
+  {
+    t: "p",
+    text: "You may have worked in English for years, and people understand you. The same few mistakes still come out on calls and in emails, and nobody mentions them. Colleagues are polite, or they make the same ones. These are the ones we would fix first, because they repeat many times a day.",
   },
   { t: "h2", text: "Small words that do not belong" },
   {
@@ -96,6 +100,41 @@ export const body: ArticleBody = [
   {
     t: "p",
     text: "You will miss some of your own mistakes, because they sound right to you. Ask a colleague whose English you trust to listen to the recording, or send [a 2-minute voice note](/english-speaking-level-test) after the level check and a teacher will write back.",
+  },
+  { t: "h2", text: "When you hear the mistake while speaking" },
+  {
+    t: "p",
+    text: "Correct it once, quickly, and carry on. Do not apologise and do not start the whole answer again. If the listener has the right fact, a small slip can stay.",
+  },
+  {
+    t: "example",
+    label: "On a call",
+    lines: [
+      "Fix it: “I have sent it yesterday. Sorry, I sent it yesterday. The client has not replied.”",
+      "Let it go: “We discussed about the date and agreed on Friday.” The fact is clear, so continue.",
+    ],
+  },
+  {
+    t: "p",
+    text: "Two habits help. Put one idea in one sentence. And say the time word first, because “yesterday” reminds you to use “sent”, and “since 2021” reminds you to use “have worked”.",
+  },
+  { t: "h2", text: "Is grammar really the problem?" },
+  {
+    t: "table",
+    caption: "Two problems that feel the same from inside.",
+    head: ["What happens to you", "What helps", "Course"],
+    rows: [
+      [
+        "You speak easily, and the same mistakes keep coming out",
+        "Learn the pattern, then use it in the same class",
+        "[Intermediate English Communication](/course-intermediate-english), ₹1,999/month",
+      ],
+      [
+        "Your grammar is fine in emails, but on calls the sentence does not come",
+        "Practice under pressure, not more grammar",
+        "[Interactive Speaking](/course-interactive-speaking), ₹1,599/month",
+      ],
+    ],
   },
   { t: "h2", text: "What you can leave alone" },
   {

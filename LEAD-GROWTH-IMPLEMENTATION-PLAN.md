@@ -1,5 +1,16 @@
 # Lead growth — implementation plan
 
+> **Update, 24 December 2026.** The owner decisions below still stand: organic only, no click counting, online only, 10am to midnight IST. These lines are out of date.
+>
+> - The minimum age is **16**, not 15. `/free-consultation` is now `/course-consultation`. There are **five** courses.
+> - Fees: Basic ₹1,199, Communication Fundamentals ₹1,399, Interactive ₹1,599, Intermediate ₹1,999 a month; GDPI ₹4,999 once; demo ₹199.
+> - **2.2 is still open.** The site links to one outside profile, Google. Send each real listing or social link so it can be added.
+> - **2.3 has better facts now.** Pitch "about 6 learners, same teacher, monthly billing" for working people, not "under ₹2,000".
+> - **2.5:** Search Console added clicks for AI results on 1 December (reported, not opened).
+> - **Phase 3 proof comes first for Interactive and Intermediate.** They have no clip and no learner story.
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 Date: 8 October 2026
 Based on: [`reports/Lead growth audit for Learn With Smile.md`](./reports/Lead%20growth%20audit%20for%20Learn%20With%20Smile.md) and the owner's answers below.
 
@@ -28,10 +39,10 @@ With organic only, the ceiling is set by search and AI visibility, not by the si
 | # | Action |
 |---|---|
 | 0.1 | **WhatsApp Business**: turn on Business AI if your account has it; greeting message; quick replies for the 10 common questions; labels *New · Interested · Consult booked · Demo paid · Enrolled · Not a fit · Source:<page>* |
-| 0.2 | **Qualifying questions** in the greeting/AI: goal (job/interview/daily/business), level, preferred time (afternoon/evening/night), age 15+, "How did you hear about us?" |
+| 0.2 | **Qualifying questions** in the greeting/AI: goal (job/interview/daily/business), level, preferred time (afternoon/evening/night), age 16+, "How did you hear about us?" |
 | 0.3 | **Consultation scheduler link** ready to paste — every consultation button now asks for it |
 | 0.4 | **Daily tally** in a sheet: chats, interested, consults booked, demos paid, enrolled, and the page named in the first message |
-| 0.5 | **Search Console + Bing Webmaster Tools**: confirm access, submit `sitemap.xml`, request indexing for `/`, the four courses, `/free-consultation`, `/course-demo-session` |
+| 0.5 | **Search Console + Bing Webmaster Tools**: confirm access, submit `sitemap.xml`, request indexing for `/`, the five courses, `/english-class-fees-india`, `/english-for-working-professionals-india`, `/course-consultation`, `/course-demo-session` |
 | 0.6 | **Google Business Profile**: keep name, phone, hours and categories consistent with the site; add services with ₹ prices; link the website. (The profile stays eligible because the Kolkata office genuinely serves people; the website simply does not promote offline classes) |
 
 ## Phase 1 — "fix the funnel" — **done in code (8 October 2026)**
@@ -60,7 +71,7 @@ Verified: production build, the deploy workflow's crawlability checks, browser s
 |---|---|---|
 | 2.1 | **Google reviews routine**: ask every enrolled learner (no incentives, not only happy ones, don't ask them to name a teacher — Google's 2026 rules); reply to every review | Owner |
 | 2.2 | **Free, identical listings**: Justdial, Sulekha, UrbanPro (free profile, don't buy leads), Bing Places, LinkedIn company page; then add each to `SAME_AS` in `src/lib/seo.ts`; domain email `@learnwithsmile.app` | Owner + Claude |
-| 2.3 | **Third-party "best of" outreach**: pitch "live small batches for adults under ₹2,000, Hindi/Bengali support" to Indian education blogs and media | Owner (Claude can draft the target list and pitches) |
+| 2.3 | **Third-party "best of" outreach**: pitch "live batches of about 6 for working adults, same teacher, billed monthly, 125 Google reviews"; for Basic, "taught in Hindi or Bengali" to Indian education blogs and media | Owner (Claude can draft the target list and pitches) |
 | 2.4 | **Monthly AI prompt check**: ~20 English/Hinglish prompts in ChatGPT, Gemini, Copilot, Perplexity, Google AI Mode; log who is named and which sources are cited | Owner or Claude |
 | 2.5 | **Search Console Generative AI report + Bing AI Performance**, monthly | Owner |
 

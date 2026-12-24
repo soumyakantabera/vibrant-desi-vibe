@@ -236,14 +236,14 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
   },
   "/intermediate-spoken-english-course-india": {
     path: "/intermediate-spoken-english-course-india",
-    eyebrow: "Intermediate",
+    eyebrow: "Intermediate or advanced",
     breadcrumb: "Intermediate spoken English",
-    h1: "Intermediate spoken English in India",
-    h1Accent: "From basic sentences to fluent talk",
+    h1: "Intermediate or advanced spoken English course",
+    h1Accent: "Which is right for you?",
     standfirst:
       "You can say the sentence. It just comes out with the wrong tense, three ums and no link to the next idea. That is intermediate, and it is a different problem from not having the sentences yet.",
     shortAnswer:
-      "If simple sentences work but accuracy and flow do not, you need grammar and speaking in the same class, not a basics course, not a speaking club. Our Intermediate English Communication is 2 live classes a week of 90 minutes (30 min grammar, then an hour of use), ₹1,999/month inclusive of taxes, about 6 learners. It is a 4-month course, extendable if you need more time.",
+      "If you can talk but tenses slip, fillers creep in and ideas do not connect, you need an intermediate course, even if an institute calls it advanced. If your grammar holds and you freeze in front of people, you need speaking practice under pressure. We have no course named Advanced: the first person fits Intermediate English Communication (₹1,999/month, 4 months), the second Interactive Speaking (₹1,599/month, 3 months).",
     image: IMG.speaking,
     alt: "Adult learner with headphones in a live intermediate spoken English class",
     waMessage: "Hi, I'd like a course consultation for Intermediate English Communication.",
@@ -255,6 +255,38 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "p",
         text: "Most Indian learners who search for \u201cadvanced spoken English\u201d are not starting out and not advanced. They studied English for twelve years, they can read a news article, and they can introduce themselves. What breaks is **speed and accuracy together**: the moment they talk faster, \u201che go\u201d, \u201cI am knowing\u201d and \u201cyesterday I have gone\u201d come back, the fillers start, and the idea that needed three linked sentences comes out as six short ones.",
+      },
+      { t: "h2", text: "Intermediate or advanced: find your line" },
+      {
+        t: "table",
+        caption: "Course names differ between institutes. Go by what you can do.",
+        head: ["What you can do today", "Level, roughly", "What fits"],
+        rows: [
+          [
+            "You stop after a sentence or two",
+            "Below B1",
+            "[Communication Fundamentals](/course-communication-fundamentals), ₹1,399/month",
+          ],
+          [
+            "You talk about familiar things, with repeated grammar mistakes and fillers",
+            "Around B1: intermediate",
+            "[Intermediate English Communication](/course-intermediate-english), ₹1,999/month",
+          ],
+          [
+            "Your grammar mostly holds, but you freeze or ramble in meetings",
+            "B1+ to B2: often sold as advanced",
+            "[Interactive Speaking](/course-interactive-speaking), ₹1,599/month",
+          ],
+          [
+            "You speak easily in meetings and want finer style or a certificate",
+            "C1 and above",
+            "Not us. A specialist one-to-one tutor or an exam board fits better",
+          ],
+        ],
+      },
+      {
+        t: "p",
+        text: "Before you pay any institute for an “advanced” course, ask two questions: what must I be able to do on the first day, and will a teacher hear me speak before I join? If nobody checks, the name on the course tells you nothing.",
       },
       { t: "h2", text: "A 60-second self-test" },
       {
@@ -293,7 +325,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ],
         ],
       },
-      { t: "h2", text: "What the course covers" },
+      { t: "h2", text: "What the intermediate course covers" },
       {
         t: "p",
         text: "Every 90-minute class has the same rhythm: **30 minutes of grammar, then one hour of communication**. Speaking, writing, active listening and reading. The grammar from the first half goes straight into a timed turn, a role-play or a discussion in the second.",

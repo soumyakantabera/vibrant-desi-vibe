@@ -1,5 +1,13 @@
 # Learn With Smile: sitewide visuals, GEO data and contact audit (21 December 2026)
 
+> **Update, 24 December 2026.** The figures and structured data described here are still live. Three things to add.
+>
+> - **The contact strip (`FeeStrip`) shows "From ₹1,199" on every article,** including posts for managers and professionals. On about 17 of 25 work pages that is the first fee a reader sees. Fixed later on 24 December: those pages now name their own course (`src/lib/work-pages.ts`).
+> - **The price-per-hour chart leaves out the nearest rivals.** Read on their own pages on 24 December: Enable Academy about ₹250 an hour (1 to 3 learners), IIFLS about ₹270 (group), Spoken Mentor ₹262–300 and Speaking Fever ₹286–343 (one-to-one). Ours: Interactive ₹133, Intermediate ₹167.
+> - **Cambly also sells Small Groups** (a tutor with one or two other learners). Our table leaves it out. Its price could not be confirmed, so say that rather than quote one.
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 Builds on [`SEO-AI-AUDIT-OCT-2026.md`](./SEO-AI-AUDIT-OCT-2026.md) and the December programme deck (course lengths 3 / 3 / 4 months, extendable).
 
 ## How it was done

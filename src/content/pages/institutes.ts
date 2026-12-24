@@ -79,6 +79,66 @@ export const body: ArticleBody = [
     text: "**PlanetSpark is not a rival for our adult room.** It is a kids 1:1 public-speaking product (typically 4–13). If the learner is a child, use PlanetSpark or a kids platform, not us. If the learner is an adult, PlanetSpark is the wrong buy and we are one of the adult options.",
   },
 
+  { t: "h2", text: "For working adults: the closest options to us" },
+  {
+    t: "p",
+    text: "If you already speak English and want live practice for work, these are the providers nearest to our [Interactive Speaking and Intermediate courses](/course-business-english). We read each fee on the provider's own page on 24 December 2026. The hourly figure is the price divided by the live hours. One-to-one and group hours are different things, so read the notes below the table too.",
+  },
+  {
+    t: "table",
+    caption:
+      "Live English for working adults, fees read on 24 December 2026. Confirm on their site before you pay.",
+    head: ["Provider and format", "Fee", "Per live hour", "First try"],
+    rows: [
+      [
+        "**Learn With Smile, Interactive Speaking** (us): about 6 learners",
+        "₹1,599/month; 3 months, ₹4,797",
+        "About ₹133",
+        "₹199 demo class: no refund, adjusted in the fee if you join within 48 hours",
+      ],
+      [
+        "**Learn With Smile, Intermediate English Communication** (us): about 6 learners",
+        "₹1,999/month; 4 months, ₹7,996",
+        "About ₹167",
+        "Same ₹199 demo class",
+      ],
+      [
+        "[Enable Academy](https://enableacademy.in/courses/advanced-english), Advanced English: 1 to 3 learners",
+        "₹10,000 for 40 hours over 3 months",
+        "About ₹250",
+        "Demo class, no charge",
+      ],
+      [
+        "[Spoken Mentor](https://spokenmentor.com/pricing/): one-to-one, 40 minutes",
+        "₹3,999 for 20 classes; ₹10,499 for 60",
+        "About ₹262–₹300",
+        "₹49 trial class",
+      ],
+      [
+        "[IIFLS](https://iifls.com/business-english-course-fees/), Business English: live group",
+        "₹10,800 for 40 hours (one-to-one ₹15,800)",
+        "About ₹270",
+        "Demo class, no charge",
+      ],
+      [
+        "[Speaking Fever](https://speakingfever.com/): one-to-one, 35 minutes",
+        "₹3,999 for 20 classes; ₹9,999 for 60",
+        "About ₹286–₹343",
+        "₹11 trial class, refundable",
+      ],
+    ],
+  },
+  {
+    t: "ul",
+    items: [
+      "**Choose one-to-one** (Spoken Mentor, Speaking Fever) if you want the most speaking time. The whole class is yours. In our batch you speak for about 8 to 10 minutes an hour.",
+      "**Choose a very small batch** (Enable Academy) if you want a group but more turns than we can give.",
+      "**Need a completion certificate?** Enable Academy, Spoken Mentor and Speaking Fever say they give one. IIFLS asks you to confirm its conditions first. We do not give one.",
+      "**Choose us** if you freeze in front of other people. A batch of about 6 has people who interrupt, disagree and wait for your answer, as in a real meeting. You pay one month at a time.",
+      "**Cambly also sells small groups**, with a tutor and one or two other learners. We could not confirm the fee in India, so we do not quote one.",
+    ],
+  },
+
   { t: "h2", text: "Our fees, so the row is not a slogan" },
   {
     t: "table",

@@ -1,5 +1,14 @@
 # 30 WhatsApp leads a day: plan
 
+> **Update, 24 December 2026.** The channels below still hold. The goal changes from more chats to more enrolments in every course, with Interactive (₹1,599) and Intermediate (₹1,999) getting equal attention.
+>
+> - Add two WhatsApp labels now: **Interactive** and **Intermediate**. Count attended consultations and enrolments for each, every Sunday.
+> - One Intermediate learner who finishes pays ₹7,996 and one Interactive learner ₹4,797. A Basic learner who stays 6 months pays ₹7,194, so keep Basic too.
+> - Ask everyone "How did you hear about us?" ChatGPT visits often arrive without a source since October.
+> - Of the 4 Shorts a week, make 2 for working people, titled with their own words: "How to speak up in meetings", "How to avoid grammar mistakes while speaking".
+>
+> Current plan: [competitor and search note, 24 December 2026](research_notes/seo-geo-competitor-update-24-dec-2026.md).
+
 Written 17 December 2026. Goal: 30 new WhatsApp chats a day (any first message counts), up from about 15. No ad budget, so every extra lead has to come from organic channels and from turning more of the current visitors into a first message.
 
 The numbers below are targets to check against, not forecasts. Adjust them after the first two weeks of counting.
@@ -71,6 +80,18 @@ Only add a reward (for example a fee discount for both) if you decide to fund on
 **Google Business post for the higher courses (January to March):**
 > [One line from this week's Short: an interview answer or a meeting line.] Interview or GD in the next few weeks? 13 live classes in 4 weeks, ₹4,999. Freezing in meetings and client calls? Interactive Speaking, ₹1,599/month. Take the 1-minute level check first.
 
+**Google Business post for Intermediate (January to March):**
+> [One wrong sentence people say at work, and the right one.] You already speak English but the same mistakes return? Intermediate English Communication: 30 minutes of grammar, then 1 hour using it, about 6 learners, ₹1,999/month. Take the 1-minute level check first.
+
+**LinkedIn post for working people (weekly, from Sunanda Dey):**
+> Weak: "[a real unclear line from a meeting]". Better: "[the clear version]". Why it works: [one sentence]. We practise this in a live group of about 6. Ask me which level fits you.
+
+**First reply, Interactive Speaking:**
+> Thanks. For freezing in meetings or calls, Interactive Speaking fits: about 6 learners, 2 live classes of 90 minutes a week, ₹1,599 a month, 3 months. It has no separate grammar lesson. Which situation do you want to be ready for, and by when?
+
+**First reply, Intermediate English Communication:**
+> Thanks. If you already speak but the same mistakes return, Intermediate fits: 30 minutes of grammar, then 1 hour using it, twice a week, about 6 learners, ₹1,999 a month, 4 months. Please send a 1-minute voice note about your work. A teacher will tell you if this is your level.
+
 **WhatsApp Business greeting (auto-reply to a first message):**
 > Thanks for messaging Learn With Smile. A teacher replies between 10am and midnight IST. To help us place you, send your goal, your deadline, and whether you can attend 2 or 3 fixed live classes a week. Or send a 2-minute voice note and a teacher will review it in writing within 24 hours.
 
@@ -89,6 +110,9 @@ Only add a reward (for example a fee discount for both) if you decide to fund on
 - Don't bring back the noindexed pages to chase volume. (24 December 2026: three came back, the beginner, Hindi and Bengali guides, because Basic Spoken English is on sale again. The rest stay out. See `LEAD-AUDIT-DEC-2026.md`.) If the Website label drops after the December cleanup, check which page tags fell, then improve the indexed page for that search instead.
 
 ## How we'll know it's working
+
+- **First (24 December 2026):** enrolments in Interactive and Intermediate, counted separately from the other courses. Set a target after four weeks of counting.
+- The two chat measures below are side figures.
 
 - 7-day average of new chats, from the daily tally. Target: 20 by the end of week 4, 30 by the end of week 8.
 - Share of chats that book a consultation. If it falls below roughly the current rate while volume rises, the new chats are the wrong people: tighten the channel, not the website.

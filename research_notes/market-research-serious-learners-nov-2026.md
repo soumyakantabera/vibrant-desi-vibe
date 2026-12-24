@@ -1,5 +1,13 @@
 # Market research: serious adult English learners in India (26 November 2026)
 
+> **Update, 24 December 2026.** The search volumes stay useful. Prices were checked again for the nearest rivals.
+>
+> - New prices for Speaking Fever, Spoken Mentor, Enable Academy, IIFLS, WizMantra and Public Speaking Classes India are in the note below.
+> - Our own line in section 2 (₹1,199, about ₹100 an hour) is Basic only. Interactive is about ₹133 and Intermediate about ₹167.
+> - Volumes that fit the higher courses: professional english speaking course 720, english fluency course 880, public speaking course online 1,000.
+>
+> Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
+
 Purpose: every claim the site makes about the market, about time-to-fluency and
 about who should (and should not) pay must be traceable to a source here. Facts
 are split into **verified** (primary or close-to-primary source) and

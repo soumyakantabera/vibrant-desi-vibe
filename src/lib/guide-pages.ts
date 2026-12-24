@@ -320,11 +320,13 @@ const NEW_GUIDES: Record<string, PageSeo> = {
   },
   "/intermediate-spoken-english-course-india": {
     path: "/intermediate-spoken-english-course-india",
-    title: "Intermediate Spoken English Course in India",
+    title: "Intermediate or Advanced Spoken English Course?",
     description:
-      "Basic sentences work, flow does not? A 4-month intermediate plan: grammar + fluency every class, debates, presentations. ₹1,999/mo, about 6 per batch.",
+      "Grammar slips when you talk, or you freeze in meetings? Find your level in a 60-second test and see whether an intermediate or advanced course fits you.",
     shortTitle: "Intermediate spoken English",
     keywords: [
+      "advanced spoken english course",
+      "intermediate or advanced english course",
       "intermediate spoken english course online india",
       "spoken english course after basic level",
       "how to improve english from basic to fluent",
@@ -335,14 +337,18 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     ogImage: "/og/intermediate-english.jpg",
     priority: 0.85,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-24",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Intermediate spoken English", path: "/intermediate-spoken-english-course-india" },
     ],
     summary:
-      "Intermediate spoken English guide: who is intermediate (simple sentences work, accuracy and flow do not), a self-test, what 4 months cover month by month, free drills (shadowing, 60-second turns, filler counting), and when a class helps. Course: ₹1,999/month, 4 months, about 6 learners, 30 min grammar + 1 hr communication.",
+      "Guide to choosing between an intermediate and an advanced spoken English course: who is intermediate (simple sentences work, accuracy and flow do not), a self-test, what 4 months cover month by month, free drills (shadowing, 60-second turns, filler counting), and when a class helps. Course: ₹1,999/month, 4 months, about 6 learners, 30 min grammar + 1 hr communication.",
     faqs: [
+      {
+        q: "Should I take an intermediate or an advanced spoken English course?",
+        a: "Take intermediate if you can talk but tenses slip, fillers creep in and ideas do not connect. Look for advanced speaking practice if your grammar mostly holds and the problem is freezing in meetings or interviews. At Learn With Smile the first is Intermediate English Communication (₹1,999/month) and the second is Interactive Speaking (₹1,599/month). We have no course named Advanced.",
+      },
       {
         q: "How do I know if I am an intermediate English speaker?",
         a: "You can introduce yourself, order food and answer simple questions in English, but tenses slip when you talk fast, you fill gaps with um and like, and longer ideas come out as short broken sentences. Roughly CEFR A2–B1. If you understand English but cannot yet finish a simple sentence aloud, start with Communication Fundamentals; if you cannot make the sentence at all, Basic Spoken English.",
@@ -357,7 +363,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "Is an intermediate course the same as an advanced spoken English course?",
-        a: "Many Indian institutes call the step after basic “advanced”. Here it is called Intermediate: grammar accuracy plus connected speech, debates and presentations. Workplace English (meetings, client calls, emails) is a separate room, Business English.",
+        a: "Many Indian institutes call the step after basic “advanced”. Here it is called Intermediate: grammar accuracy plus connected speech, debates and presentations. Workplace English (meetings, client calls, emails) is practised in Interactive Speaking.",
       },
     ],
   },

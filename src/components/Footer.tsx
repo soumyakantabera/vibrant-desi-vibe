@@ -1,3 +1,4 @@
+import { pageFee } from "@/lib/work-pages";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
@@ -54,6 +55,7 @@ const POLICY_PATHS = new Set(["/privacy", "/terms", "/refunds", "/child-protecti
 
 export function Footer({ image }: { image?: string }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const fee = pageFee(pathname);
   const showDeveloper = !POLICY_PATHS.has(pathname);
   const wa = waLink(withPageTag(CHAT_MSG, pageLabel(pathname)));
   return (
@@ -73,8 +75,8 @@ export function Footer({ image }: { image?: string }) {
               </div>
             </div>
             <p className="text-ink/80 text-sm leading-relaxed mb-5">
-              500+ learners. 7 years. About 6 in a batch, the same teacher. From ₹1,199/month,
-              inclusive of taxes. Office in Kolkata; classes live online across India.
+              500+ learners. 7 years. About 6 in a batch, the same teacher. {fee.sentence} Office in
+              Kolkata; classes live online across India.
             </p>
             <SmartImage
               src={image || IMG_DEFAULT}
