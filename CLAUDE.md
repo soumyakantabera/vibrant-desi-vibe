@@ -20,7 +20,10 @@ assistants carry the same labels as `Picture:` lines (`htmlToMarkdown` in `src/l
 ## Monthly exam
 
 Every course page shows `MonthlyExam`: the teacher takes an exam at the end of each
-month. Its format, length and marks are not decided, so do not state them.
+month. It is 1 hour, in four parts: written, interactive, speaking and listening. The
+words live in `src/lib/monthly-exam.ts`. Marks, a pass mark and the minutes per part are
+not decided, so do not state them. GDPI is one month long and has its week 4 full mock
+round instead.
 
 ## Shared style rules
 

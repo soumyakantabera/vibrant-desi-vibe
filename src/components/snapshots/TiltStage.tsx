@@ -102,7 +102,7 @@ export function CourseCard({
         <div className="tilt-exam">
           <p>
             <b>Monthly exam</b>
-            <span>See what stuck, every month.</span>
+            <span>1 hour: write, talk, speak, listen.</span>
           </p>
           <ol aria-label="Four weeks, then the exam">
             {[1, 2, 3, 4].map((w) => (

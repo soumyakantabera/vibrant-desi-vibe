@@ -2088,7 +2088,7 @@ for (const [slug, seo] of Object.entries(COURSE_SEO)) {
     `${seo.shortTitle.toLowerCase()} with practice app`,
     "spoken english course with practice app and teacher review",
   ];
-  seo.summary = `${seo.summary} The teacher takes an exam at the end of every month.`;
+  seo.summary = `${seo.summary} The teacher takes an exam at the end of every month: 1 hour, with written, interactive, speaking and listening parts.`;
   seo.extraFaqs = [
     ...(seo.extraFaqs ?? []),
     examFaq(seo.shortTitle),

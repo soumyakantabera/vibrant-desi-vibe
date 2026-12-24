@@ -2269,6 +2269,7 @@ export function GdpiPage() {
           <InterviewGuide />
           <Tracks />
           <MonthlyExam
+            mock
             title="Four weeks, then the exam"
             answer={`${G.name} is one month long, so there is one exam, in week 4: the full mock round with your teacher, on the same scorecard as week 2.`}
             paper="Full mock, week 4"

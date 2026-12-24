@@ -1,3 +1,4 @@
+import { EXAM_FORMAT } from "@/lib/monthly-exam";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { MonthlyExam } from "@/components/course/MonthlyExam";
@@ -82,7 +83,7 @@ function Page() {
     >
       <MonthlyExam
         green
-        answer={`Business English is taught inside ${S.name} and ${M.name}. In both, your teacher takes an exam at the end of every month, on what you did in class that month.`}
+        answer={`Business English is taught inside ${S.name} and ${M.name}. In both, your teacher takes an exam at the end of every month, on what you did in class that month. ${EXAM_FORMAT}`}
         paper="Business English"
         topics={["Team meetings", "Status updates", "Client calls", "Work emails"]}
       />
