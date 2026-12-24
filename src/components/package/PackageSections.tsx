@@ -109,10 +109,10 @@ export function Chip({
 }) {
   const box =
     size === "lg"
-      ? "h-14 w-14 rounded-2xl"
+      ? "h-14 w-14 rounded-xl"
       : size === "sm"
         ? "h-9 w-9 rounded-xl"
-        : "h-11 w-11 rounded-2xl";
+        : "h-11 w-11 rounded-xl";
   const px = size === "lg" ? 28 : size === "sm" ? 18 : 22;
   return (
     <span
@@ -1190,7 +1190,7 @@ export function PricingGrid() {
                   className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-black/45 via-black/20 to-transparent"
                 />
                 <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white shadow-[0_10px_24px_-12px_rgba(0,0,0,.55)]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white shadow-[0_10px_24px_-12px_rgba(0,0,0,.55)]">
                     <Icon name={copy.icon} size={26} className={T[copy.tone].text} />
                   </span>
                   <span className="label-shape bg-white/95 px-3 py-1 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">

@@ -185,11 +185,21 @@
     "Bricolage Grotesque", "DM Sans", "DM Sans Fallback", "DM Sans Fallback Roboto", "Hind",
     "Hind Siliguri", "Noto Sans Devanagari", "Noto Sans Bengali", ui-sans-serif, system-ui,
     sans-serif;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.5rem;
+  /* Shared shapes: every Tailwind name lands on a value from "Shared style
+     rules" below, so rounded-lg and rounded-xl can no longer differ. */
+  --radius-sm: var(--corner-mark);
+  --radius-md: var(--corner-small);
+  --radius-lg: var(--corner-small);
+  --radius-xl: var(--corner-small);
+  --radius-2xl: var(--corner-card);
+  --radius-3xl: var(--corner-card);
+  --radius-4xl: var(--corner-card);
+  --shadow-xs: var(--lift-card);
+  --shadow-sm: var(--lift-card);
+  --shadow-md: var(--lift-card);
+  --shadow-lg: var(--lift-raised);
+  --shadow-xl: var(--lift-raised);
+  --shadow-2xl: var(--lift-raised);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -271,7 +281,21 @@
      merely been requested. Do not remove — see src/lib/boot-script.ts. */
   --app-css: 1;
 
-  --radius: 1rem;
+  /* Shared style rules (24 December 2026). The whole site uses these; the
+     same list, in words, is in CLAUDE.md. Do not add a value beside them.
+     Corners: small = tiles, labels, tables, inputs; card = cards and panels;
+     buttons are pills (999px); mark = icon squares and dots under 28px. */
+  --corner-mark: 0.375rem;
+  --corner-small: 0.875rem;
+  --corner-card: 1.25rem;
+  /* Shadows: card = resting on the page; raised = floating over it. */
+  --lift-card: 0 2px 4px rgba(14, 36, 22, 0.05), 0 14px 34px -22px rgba(8, 70, 51, 0.35);
+  --lift-raised: 0 24px 50px -28px rgba(19, 33, 47, 0.55);
+  /* Space above and below a section: normal (.section) and tight. */
+  --band: 4rem;
+  --band-tight: 3rem;
+
+  --radius: var(--corner-small);
   --background: #ffffff;
   --foreground: #14213d;
   --card: #ffffff;
@@ -744,17 +768,32 @@ section > .container-x {
   color: #ffffff !important;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --band: 5rem;
+    --band-tight: 3.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --band: 6rem;
+  }
+}
+
 /* Reusable utilities */
 @layer components {
   .container-x {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10;
   }
   .section {
-    @apply py-16 md:py-20 lg:py-24;
+    padding-block: var(--band);
     /* Off-screen sections skip style/layout until scrolled near; the
        remembered size keeps the scrollbar and anchors stable. */
     content-visibility: auto;
     contain-intrinsic-size: auto 900px;
+  }
+  .section-tight {
+    padding-block: var(--band-tight);
   }
   .eyebrow {
     display: inline-flex;
@@ -1011,13 +1050,11 @@ section > .container-x {
 
   .card-soft {
     background: #fff;
-    border-radius: 1.1rem;
+    border-radius: var(--corner-card);
     padding: 1.1rem;
     /* No borders (December 2026 design rule): the shadow separates the card. */
     border: 0;
-    box-shadow:
-      0 2px 4px rgba(14, 36, 22, 0.05),
-      0 14px 34px -22px rgba(8, 70, 51, 0.35);
+    box-shadow: var(--lift-card);
   }
   @media (min-width: 768px) {
     .card-soft {
@@ -1093,7 +1130,7 @@ button.btn.btn-wa svg.lws-icon {
    under the button reads as a key; pressing pushes it down. No hover lift. */
 a.btn.btn-chunky,
 button.btn.btn-chunky {
-  border-radius: 1rem;
+  border-radius: var(--corner-small);
 }
 a.btn.btn-chunky.btn-wa,
 button.btn.btn-chunky.btn-wa {
@@ -1179,7 +1216,7 @@ button.btn.btn-chunky:active {
   .input {
     width: 100%;
     padding: 0.8rem 1rem;
-    border-radius: 0.9rem;
+    border-radius: var(--corner-small);
     border: 1.5px solid var(--border);
     background: #fff;
     font-family: var(--font-sans);
@@ -1693,7 +1730,7 @@ html.js [data-viz="in"] .viz-draw {
 .snap-back {
   position: absolute;
   inset: 2rem 0 0.25rem 1.75rem;
-  border-radius: 24px;
+  border-radius: var(--corner-card);
   background: linear-gradient(150deg, var(--brand) 0%, var(--brand-deep) 100%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   transform: rotate(-3.5deg);
@@ -1775,7 +1812,7 @@ html.js [data-viz="in"] .viz-draw {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  border-radius: 14px;
+  border-radius: var(--corner-small);
   padding: 0.55rem 0.6rem;
 }
 .snap-ico {
@@ -2537,7 +2574,7 @@ main h1 {
   /* Gradient-framed card: white face, gradient border, layered glow. */
   .gdpi .brut {
     border: var(--g-line) solid transparent;
-    border-radius: 1.5rem;
+    border-radius: var(--corner-card);
     background:
       linear-gradient(#fff, #fff) padding-box,
       var(--g-frame) border-box;
@@ -2550,11 +2587,11 @@ main h1 {
   }
   .gdpi .brut-sm {
     border: 2px solid transparent;
-    border-radius: 1rem;
+    border-radius: var(--corner-small);
     background:
       linear-gradient(#fff, #fff) padding-box,
       var(--g-frame) border-box;
-    box-shadow: 0 18px 36px -26px rgba(20, 33, 61, 0.55);
+    box-shadow: var(--lift-card);
   }
   .gdpi .brut-hover {
     transition:
@@ -2670,7 +2707,7 @@ main h1 {
     color: var(--ink);
   }
   .gdpi .g-tile {
-    border-radius: 1.5rem;
+    border-radius: var(--corner-card);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.35),
       var(--g-glow);
@@ -2777,7 +2814,7 @@ main h1 {
     position: relative;
     isolation: isolate;
     perspective: 1400px;
-    border-radius: 1.5rem;
+    border-radius: var(--corner-card);
   }
   /* Spinning gradient frame: shows on hover, focus and the top card. */
   .gdpi .deck-card::before {
@@ -2785,7 +2822,7 @@ main h1 {
     position: absolute;
     inset: -4px;
     z-index: -1;
-    border-radius: calc(1.5rem + 4px);
+    border-radius: calc(var(--corner-card) + 4px);
     background: conic-gradient(from var(--spin, 0deg), #04815b, #f2a40f, #e8735b, #2f5bea, #04815b);
     opacity: 0;
     transition: opacity 0.4s ease;
@@ -2796,13 +2833,13 @@ main h1 {
     opacity: 1;
   }
   .gdpi .deck-card .face {
-    border-radius: 1.5rem;
+    border-radius: var(--corner-card);
   }
   .gdpi .deck-hit {
     position: absolute;
     inset: 0;
     z-index: 3;
-    border-radius: 1.5rem;
+    border-radius: var(--corner-card);
     cursor: pointer;
   }
   .gdpi .deck-hit:focus-visible {
@@ -2834,7 +2871,7 @@ main h1 {
   .gdpi .back-out {
     margin-top: auto;
     padding: 0.65rem 0.8rem;
-    border-radius: 0.9rem;
+    border-radius: var(--corner-small);
     background:
       linear-gradient(var(--amber-soft), var(--amber-soft)) padding-box,
       var(--g-warm) border-box;
@@ -2992,7 +3029,7 @@ main h1 {
       opacity: 1;
     }
     .gdpi .deck [data-card] .face {
-      box-shadow: 0 22px 40px -26px rgba(20, 33, 61, 0.55);
+      box-shadow: var(--lift-raised);
     }
     .gdpi .week-num {
       font-size: 9rem;
@@ -3232,7 +3269,7 @@ main h1 {
     display: grid;
     overflow: hidden;
     border: 3px solid transparent;
-    border-radius: 1.75rem;
+    border-radius: var(--corner-card);
     background:
       radial-gradient(70% 90% at 100% 0%, #fff4d6 0%, transparent 60%) padding-box,
       linear-gradient(#fffdf6, #fffaf0) padding-box,
@@ -3289,7 +3326,7 @@ main h1 {
       0 6px 16px -8px rgba(179, 95, 0, 0.8);
   }
   .gold-fact {
-    border-radius: 1rem;
+    border-radius: var(--corner-small);
     padding: 0.7rem 0.8rem;
     background: #fff;
     border: 1.5px solid rgba(242, 164, 15, 0.45);
@@ -3345,7 +3382,7 @@ main h1 {
     justify-content: space-between;
     gap: 1rem;
     border: 2.5px solid transparent;
-    border-radius: 1.5rem;
+    border-radius: var(--corner-card);
     padding: 1.1rem 1.25rem;
     background:
       linear-gradient(#fffbef, #fffbef) padding-box,
@@ -3358,7 +3395,7 @@ main h1 {
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 0.9rem;
+    border-radius: var(--corner-small);
     color: #2b1900;
     background: linear-gradient(135deg, #ffe08a, #f2a40f);
   }
@@ -3450,7 +3487,7 @@ main h1 {
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: 0.85rem;
+    border-radius: var(--corner-small);
     background: rgba(255, 255, 255, 0.22);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
   }
@@ -3625,7 +3662,7 @@ main h1 {
     gap: 3px;
     height: 3.4rem;
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: var(--corner-small);
   }
   .gdpi .guide-bar > div {
     display: flex;
@@ -3667,7 +3704,7 @@ main h1 {
   .gdpi .guide-group {
     overflow: hidden;
     border: 1px solid rgba(20, 33, 61, 0.12);
-    border-radius: 0.9rem;
+    border-radius: var(--corner-small);
     background: #fff;
   }
   .gdpi .guide-group-head {
@@ -3742,7 +3779,7 @@ main h1 {
   .gdpi .market-row {
     display: grid;
     gap: 0.35rem;
-    border-radius: 0.8rem;
+    border-radius: var(--corner-small);
     padding: 0.4rem 0.6rem;
     transition: background-color var(--dur-hover) ease;
   }
@@ -3976,7 +4013,7 @@ main h1 {
     width: 2rem;
     height: 2rem;
     flex-shrink: 0;
-    border-radius: 0.7rem;
+    border-radius: var(--corner-small);
     box-shadow: 0 8px 16px -10px rgba(20, 33, 61, 0.7);
   }
   .gdpi .fee-val {
@@ -3999,7 +4036,7 @@ main h1 {
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
-    border-radius: 1.1rem;
+    border-radius: var(--corner-card);
     padding: 0.9rem 1.1rem;
     box-shadow: 0 14px 28px -18px rgba(179, 95, 0, 0.9);
   }
@@ -4030,10 +4067,10 @@ main h1 {
   /* ---- Price guide */
   .gdpi .price-faq {
     overflow: hidden;
-    border-radius: 1.25rem;
+    border-radius: var(--corner-card);
     background: #fff;
     border: 1px solid rgba(20, 33, 61, 0.1);
-    box-shadow: 0 14px 30px -24px rgba(20, 33, 61, 0.55);
+    box-shadow: var(--lift-card);
   }
   .gdpi .price-faq-head {
     background: var(--brand-soft);
@@ -4143,7 +4180,7 @@ main h1 {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    border-radius: 0.8rem;
+    border-radius: var(--corner-small);
     padding: 0.55rem 0.65rem;
     font-size: 0.875rem;
     font-weight: 700;
@@ -4160,7 +4197,7 @@ main h1 {
     box-shadow: 0 10px 20px -12px rgba(2, 20, 60, 0.7);
   }
   .gdpi .unit-tile {
-    border-radius: 1rem;
+    border-radius: var(--corner-small);
     padding: 0.75rem;
     background: var(--brand-soft);
     border: 1px solid rgba(4, 129, 91, 0.18);
@@ -4470,18 +4507,14 @@ main h1 {
    labels are rounded squares with squircle corners (Chrome and Edge draw a
    true squircle; other browsers show the same radius as a plain rounded
    corner). Big cards, buttons and anything tappable keep their usual shape.
-   - .shape-tile   small cards: hero fact tiles, stat tiles: plain rounded
-                   rectangles (14px), no squircle.
-   - .label-shape  labels, tags, level bands and icon squares (14px);
+   - .shape-tile   hero fact tiles, stat tiles: plain rounded rectangles
+                   (--corner-small), no squircle.
+   - .label-shape  labels, tags, level bands and icon squares (same corner);
                    .eyebrow, .pill and the GDPI tags follow it.
    A label inside a tappable card or link stays a pill (e.g. "From B1" on
    the home page course cards). */
-:root {
-  --radius-tile: 0.875rem;
-  --radius-label: 0.875rem;
-}
 .shape-tile {
-  border-radius: var(--radius-tile);
+  border-radius: var(--corner-small);
 }
 .label-shape,
 .eyebrow,
@@ -4491,7 +4524,7 @@ main h1 {
 .gdpi .flip-chip,
 .gdpi .week-kicker,
 .gdpi .market-chip {
-  border-radius: var(--radius-label);
+  border-radius: var(--corner-small);
 }
 :is(a, button) :is(.label-shape, .pill, .eyebrow) {
   border-radius: 999px;

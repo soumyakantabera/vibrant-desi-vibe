@@ -328,7 +328,7 @@ export function BoloTryIt() {
                 key={t}
                 className="flex items-start gap-4 rounded-2xl bg-white p-4 shadow-[0_12px_30px_-26px_rgba(20,33,61,.6)]"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-bolo-teal text-base font-extrabold text-white">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-bolo-teal text-base font-extrabold text-white">
                   {i + 1}
                 </span>
                 <span>
@@ -543,7 +543,7 @@ export function BoloSteps() {
               style={{ "--d": `${i * 90}ms` } as CSSProperties}
               className="viz-pop relative flex flex-col gap-2 rounded-3xl border border-border bg-white p-6"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-bolo-teal text-lg font-extrabold text-white">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-bolo-teal text-lg font-extrabold text-white">
                 {i + 1}
               </span>
               <h3 className="text-lg font-bold">{s.title}</h3>

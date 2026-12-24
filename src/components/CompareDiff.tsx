@@ -94,7 +94,7 @@ export function CompareDiff() {
                         alt="Learn With Smile logo"
                         width={24}
                         height={24}
-                        className="h-6 w-6 rounded-md"
+                        className="h-6 w-6 rounded-sm"
                       />
                     ) : (
                       LOGOS[row.name]?.map((l) => (

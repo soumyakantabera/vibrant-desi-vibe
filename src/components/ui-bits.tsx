@@ -205,7 +205,7 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
   const heading = invert ? "text-cream" : "text-ink";
   const body = invert ? "text-white/90" : "text-ink/75";
   return (
-    <section className={invert ? "bg-brand-deep py-12 md:py-14" : "bg-[#F7F4EE] py-12 md:py-14"}>
+    <section className={invert ? "bg-brand-deep section-tight" : "bg-paper section-tight"}>
       <div className="container-x">
         <p className={`font-display text-[11px] font-bold uppercase tracking-wider ${label}`}>
           From Kolkata

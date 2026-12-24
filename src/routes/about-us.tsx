@@ -166,7 +166,7 @@ function Page() {
         "Speak today. <em className="text-sunshine">Lead tomorrow.</em> Build your future with us."
       </MottoBand>
 
-      <section className="bg-white py-14 md:py-16">
+      <section className="bg-white section-tight">
         <div className="container-x grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {[
             { num: "7", label: "Years teaching", tone: "bg-tile-green" },

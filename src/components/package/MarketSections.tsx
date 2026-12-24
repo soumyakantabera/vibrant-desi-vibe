@@ -523,7 +523,7 @@ export function MarketGap() {
                   <Logo size={48} />
                 </span>
               ) : (
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/15">
                   <Icon name={t.icon} size={26} />
                 </span>
               )}
@@ -791,7 +791,7 @@ export function GoogleProof() {
               className={`viz-pop flex flex-col justify-between gap-4 rounded-[1.75rem] p-6 text-white shadow-[0_22px_44px_-30px_rgba(19,33,47,.7)] md:p-7 ${DEEP[p.tone].bg}`}
               style={d(i * 110)}
             >
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/15">
                 <Icon name={p.icon} size={26} />
               </span>
               <p>

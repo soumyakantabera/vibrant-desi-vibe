@@ -421,7 +421,7 @@ const NOT_FOR = ["Not daily classes", "Not outside India"];
 
 function WhoFor() {
   return (
-    <section className="bg-white py-12 md:py-16" aria-labelledby="who-for">
+    <section className="bg-white section-tight" aria-labelledby="who-for">
       <div className="container-x">
         <h2 id="who-for" className="section-title max-w-2xl">
           Who it is for
@@ -580,7 +580,7 @@ const STEPS: { icon: IconName; title: string; sub: string; to?: string }[] = [
 
 function HowItWorks() {
   return (
-    <section className="bg-white py-12 md:py-16" aria-labelledby="how">
+    <section className="bg-white section-tight" aria-labelledby="how">
       <div className="container-x">
         <h2 id="how" className="section-title">
           How it works
@@ -588,7 +588,7 @@ function HowItWorks() {
         <ol className="mt-7 grid gap-3 md:grid-cols-3 md:gap-5">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-4 rounded-2xl bg-paper p-4 md:flex-col md:p-6">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-deep font-display text-xl font-extrabold text-[#FFD479]">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-deep font-display text-xl font-extrabold text-[#FFD479]">
                 {i + 1}
               </span>
               <span className="min-w-0">
@@ -624,7 +624,7 @@ const CLASS_LINES = [
 function InsideClass() {
   const clip = PROOF_MEDIA.classClip;
   return (
-    <section id="inside-a-class" className="scroll-mt-24 bg-ink py-12 text-white md:py-16">
+    <section id="inside-a-class" className="scroll-mt-24 bg-ink section-tight text-white">
       <div
         className={`container-x grid gap-8 ${clip ? "lg:grid-cols-[1fr_1.1fr] lg:items-center" : ""}`}
       >

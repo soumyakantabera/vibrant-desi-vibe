@@ -30,7 +30,7 @@ export function CourseAnswer({ slug, story }: { slug: CourseSlug; story?: Course
   const first = cut > 0 ? s.answer.slice(0, cut) : s.answer;
   const rest = cut > 0 ? s.answer.slice(cut + 1) : "";
   return (
-    <section className="bg-white py-10 md:py-14" id="in-short">
+    <section className="bg-white section-tight" id="in-short">
       <div
         className={`container-x grid gap-6 ${video ? "lg:grid-cols-[1.1fr_1fr] lg:items-center" : "lg:grid-cols-[1.25fr_1fr]"}`}
       >
@@ -198,7 +198,7 @@ export function CourseInClass({
           {s.inClass.map((step, i) => (
             <li key={step.title} className="rounded-3xl bg-paper p-5">
               <span
-                className={`grid h-10 w-10 place-items-center rounded-2xl font-display text-lg font-extrabold text-white ${tones[i % tones.length]}`}
+                className={`grid h-10 w-10 place-items-center rounded-full font-display text-lg font-extrabold text-white ${tones[i % tones.length]}`}
               >
                 {i + 1}
               </span>
@@ -284,7 +284,7 @@ export function CourseLevelCta({ slug, waMessage }: { slug: CourseSlug; waMessag
   const c = LINEUP[slug];
   const page = usePageLabel();
   return (
-    <section className="bg-white py-10 md:py-14" data-cta-location="final_cta" id="check-level">
+    <section className="bg-white section-tight" data-cta-location="final_cta" id="check-level">
       <div className="container-x">
         <div className="grid gap-6 rounded-3xl bg-[#FFF8E6] p-6 md:grid-cols-[1.4fr_1fr] md:items-center md:p-8">
           <div>

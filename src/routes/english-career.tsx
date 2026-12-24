@@ -135,7 +135,7 @@ function Page() {
                 className="scroll-mt-28"
               >
                 <div className="mb-5 flex items-start gap-3">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-deep">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-deep">
                     <Icon name={group.icon} size={22} />
                   </span>
                   <div>

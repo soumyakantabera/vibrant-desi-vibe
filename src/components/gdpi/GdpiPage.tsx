@@ -1045,7 +1045,7 @@ function ScoreRows({ rows, fill }: { rows: readonly { k: string; d: string }[]; 
             {[1, 2, 3, 4, 5].map((n) => (
               <span
                 key={n}
-                className={`viz-pop h-5 w-5 rounded-md ${n <= 5 - (i % 3) ? fill : "bg-muted ring-1 ring-inset ring-border"}`}
+                className={`viz-pop h-5 w-5 rounded-sm ${n <= 5 - (i % 3) ? fill : "bg-muted ring-1 ring-inset ring-border"}`}
                 style={d(i * 90 + n * 50)}
               />
             ))}
@@ -2221,7 +2221,7 @@ function Kit() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-white/25 shadow-[inset_0_0_0_1px_rgba(255,255,255,.4)] ${s.text}`}
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl bg-white/25 shadow-[inset_0_0_0_1px_rgba(255,255,255,.4)] ${s.text}`}
                 >
                   <Icon name={k.icon} size={22} />
                 </span>
@@ -2246,7 +2246,7 @@ function WeekHead({ w }: { w: Week }) {
   return (
     <>
       <span
-        className={`brut-num flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${w.week === 1 ? "g-private text-ink" : "g-gd text-white"}`}
+        className={`brut-num flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl ${w.week === 1 ? "g-private text-ink" : "g-gd text-white"}`}
       >
         {w.week}
       </span>

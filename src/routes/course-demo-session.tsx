@@ -170,7 +170,7 @@ function DemoSessionPage() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => (
               <article key={step.n} className="card-soft">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand font-display font-extrabold text-white">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-brand font-display font-extrabold text-white">
                   {step.n}
                 </span>
                 <h3 className="mt-3 font-display font-bold text-ink">{fee(step.title)}</h3>

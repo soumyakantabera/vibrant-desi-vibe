@@ -21,3 +21,25 @@ assistants carry the same labels as `Picture:` lines (`htmlToMarkdown` in `src/l
 
 Every course page shows `MonthlyExam`: the teacher takes an exam at the end of each
 month. Its format, length and marks are not decided, so do not state them.
+
+## Shared style rules
+
+One look on every page. The values live in `src/styles.css` under "Shared style rules";
+use the names below, and do not add a new value beside them.
+
+| What | Use |
+| --- | --- |
+| Corners | `rounded-xl` for tiles, labels, tables and inputs (14px); `rounded-2xl` for cards and panels (20px); `rounded-full` for buttons and step numbers; `rounded-sm` only for icon squares and dots under 28px |
+| Shadows | `shadow-md` for a card on the page, `shadow-xl` for something floating over it |
+| Section backgrounds | `bg-white`, `bg-paper` (pale grey), `bg-brand-soft` (soft green), `bg-brand-deep` (dark green). Two sections in a row never share one |
+| Section spacing | `section`, or `section-tight` for a short one |
+| Section headings | `section-title`, one per section, left-aligned like the text under it |
+| Text | `text-xs` 14px, `text-sm` 16px, `text-base` 18px, `text-lg` 20px. Nothing a visitor reads is under 12px |
+| Colour | theme names only (`bg-tile-saffron`, `text-ink`), no hex codes in components |
+
+- Flat, solid fills. No gradients on tiles, cards or section backgrounds, and no yellow,
+  cream or beige section backgrounds.
+- Coloured tiles are solid (100%) with plain rounded corners.
+- Drawings (the tilted snapshots, the phone in the Bolo pages) keep their own shapes.
+
+Older parts of the site still break some of these; bring a part in line when you touch it.

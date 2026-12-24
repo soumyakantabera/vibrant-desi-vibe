@@ -622,7 +622,7 @@ export function CoursePage({
             {data.modules.map((m, i) => (
               <article key={m.title} id={moduleAnchor(m.title)} className="card-soft">
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="h-9 w-9 rounded-xl bg-indigo-pop/10 text-indigo-pop font-display font-extrabold flex items-center justify-center">
+                  <span className="h-9 w-9 rounded-full bg-indigo-pop/10 text-indigo-pop font-display font-extrabold flex items-center justify-center">
                     {i + 1}
                   </span>
                   <h3 className="text-ink text-lg font-display font-bold">{m.title}</h3>

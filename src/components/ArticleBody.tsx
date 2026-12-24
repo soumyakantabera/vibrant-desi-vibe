@@ -414,7 +414,7 @@ export function ArticleToc({ items }: { items: { id: string; text: string }[] })
               className="group inline-flex items-center gap-2.5 py-1.5 text-sm text-ink font-display font-semibold hover:text-brand-deep"
             >
               <span
-                className={`grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs ${tone(i).solid}`}
+                className={`grid h-6 w-6 shrink-0 place-items-center rounded-sm text-xs ${tone(i).solid}`}
               >
                 {i + 1}
               </span>
