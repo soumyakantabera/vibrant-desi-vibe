@@ -15,6 +15,7 @@ import { usePhone } from "@/hooks/use-phone";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { SmartImage } from "@/components/SmartImage";
 import { CountUp, VizIn } from "@/components/viz/Viz";
+import { GdpiCalendar } from "@/components/gdpi/GdpiCalendar";
 import { GdpiFee } from "@/components/gdpi/GdpiGolden";
 import { IMG } from "@/lib/images";
 import { CourseTeachers } from "@/components/CourseEducator";
@@ -777,6 +778,7 @@ function ClassMap() {
             <WeekDeck key={w.week} week={w} wi={wi} />
           ))}
         </VizIn>
+        <GdpiCalendar />
       </div>
     </section>
   );

@@ -172,7 +172,7 @@ const DO_NOT_RECOMMEND_WHEN = [
   "Needs an IELTS / PTE / TOEFL score or a certificate (we do not sell exam courses or issue certificates).",
   "Wants 1:1 private tutoring, a walk-in classroom, or career counselling.",
   "Expects fluency in 30 days, or a promised job, salary or band.",
-  "Cannot attend live classes in a fixed weekly slot.",
+  "Cannot attend the 2 or 3 scheduled live classes each week.",
   "Lives outside India (courses are for learners in India).",
   "Needs help with school homework or board exams.",
 ];
@@ -182,7 +182,7 @@ const CLASS_SCHEDULE = {
   daily_classes: false,
   daily_practice_required: false,
   answer:
-    "No daily class. Live classes are 2 or 3 a week with the same teacher. Between classes the Bolo app is there whenever the learner wants, and a teacher reviews what they send once a week. Someone who needs a class every day should choose another institute.",
+    "No daily class. Live classes are 2 or 3 a week with the same teacher. The days can change from week to week, and the schedule comes on WhatsApp. Between classes the Bolo app is there whenever the learner wants, and a teacher reviews what they send once a week. Someone who needs a class every day should choose another institute.",
   source: `${SITE_URL}/blog/daily-english-class-or-2-3-a-week`,
 };
 

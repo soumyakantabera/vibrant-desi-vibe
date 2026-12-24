@@ -112,7 +112,7 @@ export const body: ArticleBody = [
       [
         "Interactive Speaking batch",
         "Speaking in every block with about 6 people",
-        "Group format, fixed slots, ₹1,599/month",
+        "Group format, set weekly schedule, ₹1,599/month",
       ],
     ],
   },

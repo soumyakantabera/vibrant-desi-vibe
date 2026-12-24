@@ -189,7 +189,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         t: "ul",
         items: [
           "We teach learners aged 16 and above, in India. There are no classes for children.",
-          "There are 2 classes a week at fixed times. If you want a class every day, look elsewhere.",
+          "There are 2 classes a week, on a schedule sent on WhatsApp. If you want a class every day, look elsewhere.",
           "We give no certificate, no job promise and no date for fluency.",
         ],
       },
@@ -458,7 +458,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Small live batch (Learn With Smile)",
             "Correction, a map, and people to talk to",
-            "Fixed slots, 3 classes a week; ₹1,399/month, 3-month course, extendable",
+            "Weekly schedule, 3 classes a week; ₹1,399/month, 3-month course, extendable",
           ],
         ],
       },

@@ -66,7 +66,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
       },
       {
         q: "How often are the classes?",
-        a: "Three live classes a week at fixed times, not daily, in a batch of about 6 learners with the same teacher.",
+        a: "Three live classes a week on a schedule sent on WhatsApp, not daily, in a batch of about 6 learners with the same teacher.",
       },
       ...UNDER_AGE_FAQS,
     ],
@@ -149,7 +149,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
       },
       {
         q: "How often are the classes?",
-        a: "Three live classes a week at fixed times, not daily, with about 6 learners and the same teacher. Afternoon, evening and night batches run on IST.",
+        a: "Three live classes a week on a schedule sent on WhatsApp, not daily, with about 6 learners and the same teacher. Afternoon, evening and night batches run on IST.",
       },
       ...UNDER_AGE_FAQS,
     ],

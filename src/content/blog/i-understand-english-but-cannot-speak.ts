@@ -132,7 +132,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "When you should not join a class" },
   {
     t: "p",
-    text: "If you cannot keep 2 or 3 fixed class times a week, wait until you can. If you want a daily class, a certificate or a promise of fluency in a month, we are the wrong place.",
+    text: "If you cannot attend 2 or 3 scheduled classes a week, wait until you can. If you want a daily class, a certificate or a promise of fluency in a month, we are the wrong place.",
   },
   { t: "cta", course: "/course-communication-fundamentals" },
 ];

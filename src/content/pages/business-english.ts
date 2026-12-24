@@ -71,7 +71,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "Anyone who cannot keep a fixed live slot twice a week, for example on rotating shifts. A self-paced course or a 1:1 tutor fits better.",
+      "Anyone who cannot attend a scheduled live class twice a week, for example on rotating shifts. A self-paced course or a 1:1 tutor fits better.",
       "Anyone who wants a daily class, a certificate, an IELTS or PTE score, or a promised job or salary. We do not sell those.",
       "Company-wide training with its own syllabus and reports. Message us first; we will tell you honestly whether a batch fits.",
     ],
