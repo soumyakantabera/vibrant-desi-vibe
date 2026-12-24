@@ -47,7 +47,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
         alt={`${e.name}, ${e.role} at Learn With Smile`}
         ratio="4/5"
         position="top"
-        className="rounded-3xl shadow-xl w-full max-w-[280px] mx-auto border-4 border-cream"
+        className="rounded-3xl shadow-xl w-full max-w-[200px] md:max-w-[280px] md:mx-auto border-4 border-cream"
         sizes="(min-width: 768px) 280px, 80vw"
       />
       <div>

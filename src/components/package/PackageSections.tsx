@@ -706,14 +706,14 @@ export function TipsTiles() {
                 type="button"
                 aria-pressed={flipped}
                 onClick={() => setOpen(flipped ? null : n)}
-                className="viz-pop flip-tile h-52 text-left"
+                className="viz-pop flip-tile h-40 text-left sm:h-52"
                 style={d(n * 80)}
               >
                 <span
                   className={`flip-inner relative block h-full w-full ${flipped ? "is-flipped" : ""}`}
                 >
                   <span
-                    className={`flip-face absolute inset-0 flex flex-col justify-between rounded-3xl p-6 text-white ${T[tip.tone].deep}`}
+                    className={`flip-face absolute inset-0 flex flex-col justify-between rounded-3xl p-5 text-white sm:p-6 ${T[tip.tone].deep}`}
                   >
                     <span className="flex items-center justify-between">
                       <Chip tone={tip.tone} icon={tip.icon} />
@@ -728,13 +728,13 @@ export function TipsTiles() {
                       </span>
                     </span>
                   </span>
-                  <span className="flip-face flip-back absolute inset-0 flex flex-col justify-between rounded-3xl border border-border bg-white p-6">
+                  <span className="flip-face flip-back absolute inset-0 flex flex-col justify-between rounded-3xl border border-border bg-white p-5 sm:p-6">
                     <span
                       className={`text-xs font-bold uppercase tracking-[0.14em] ${T[tip.tone].text}`}
                     >
                       {tip.title}
                     </span>
-                    <span className="text-lg leading-snug text-ink">{tip.trick}</span>
+                    <span className="text-base leading-snug text-ink sm:text-lg">{tip.trick}</span>
                     <span
                       className={`h-1.5 w-12 rounded-full ${T[tip.tone].bar}`}
                       aria-hidden="true"

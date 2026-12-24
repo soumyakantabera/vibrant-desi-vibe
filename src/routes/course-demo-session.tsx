@@ -158,7 +158,7 @@ function DemoSessionPage() {
           </div>
           <SmartImage
             src={IMG.groupClass}
-            className="h-[320px] w-full rounded-3xl shadow-lg"
+            className="h-52 md:h-[320px] w-full rounded-3xl shadow-lg"
             sizes="(min-width: 1024px) 40vw, 100vw"
           />
         </div>

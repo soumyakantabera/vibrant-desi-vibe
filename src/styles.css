@@ -292,8 +292,8 @@
   --lift-card: 0 2px 4px rgba(14, 36, 22, 0.05), 0 14px 34px -22px rgba(8, 70, 51, 0.35);
   --lift-raised: 0 24px 50px -28px rgba(19, 33, 47, 0.55);
   /* Space above and below a section: normal (.section) and tight. */
-  --band: 4rem;
-  --band-tight: 3rem;
+  --band: 3rem;
+  --band-tight: 2.25rem;
 
   --radius: var(--corner-small);
   --background: #ffffff;
@@ -2263,9 +2263,9 @@ main h1 {
     font-size: clamp(2.75rem, 4.6vw, 3.85rem);
   }
 }
-/* Section titles: 30px on a phone up to 48px on desktop. */
+/* Section titles: 27px on a phone up to 48px on desktop. */
 .section-title {
-  font-size: clamp(1.875rem, 1.25rem + 2.4vw, 3rem);
+  font-size: clamp(1.6875rem, 1.1rem + 2.45vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.015em;
 }
@@ -2945,7 +2945,7 @@ main h1 {
     }
     .gdpi .deck [data-card] {
       grid-area: 1 / 1;
-      min-height: 21rem;
+      min-height: 15rem;
       transform-origin: 50% 100%;
       translate: var(--m-t);
       rotate: var(--m-r);
@@ -2967,7 +2967,14 @@ main h1 {
       box-shadow: var(--lift-raised);
     }
     .gdpi .week-num {
-      font-size: 9rem;
+      font-size: 5.5rem;
+    }
+    .gdpi .week-num::after {
+      translate: 8px 6px;
+    }
+    .gdpi .back-out {
+      margin-top: 0.6rem;
+      padding: 0.45rem 0.7rem;
     }
     .gdpi .deck-bar {
       display: flex;

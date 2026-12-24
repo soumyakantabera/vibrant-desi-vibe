@@ -655,7 +655,7 @@ export function CoursePage({
         <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
           <SmartImage
             src={data.midImage}
-            className="rounded-3xl shadow-lg h-[360px] w-full"
+            className="rounded-3xl shadow-lg h-52 md:h-[360px] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
           <div>
@@ -773,7 +773,7 @@ export function CoursePage({
               />
               <SmartImage
                 src={data.footerImage}
-                className="rounded-2xl shadow-md h-60 w-full"
+                className="rounded-2xl shadow-md h-48 md:h-60 w-full"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
             </div>

@@ -235,7 +235,7 @@ function Page() {
         <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
           <SmartImage
             src={IMG.womanOffice}
-            className="rounded-3xl shadow-2xl h-[360px] w-full"
+            className="rounded-3xl shadow-2xl h-52 md:h-[360px] w-full"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
           <div className="text-cream">

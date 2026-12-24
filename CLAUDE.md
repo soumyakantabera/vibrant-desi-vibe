@@ -42,6 +42,8 @@ use the names below, and do not add a new value beside them.
 - Flat, solid fills. No gradients on tiles, cards or section backgrounds, and no yellow,
   cream or beige section backgrounds.
 - Coloured tiles are solid (100%) with plain rounded corners.
+- Phones: a hero snapshot is at most 480px tall and a photo inside the page at most 224px
+  (`h-52 md:h-[360px]`). Check at 360px and 390px wide.
 - Drawings (the tilted snapshots, the phone in the Bolo pages) keep their own shapes.
 
 Older parts of the site still break some of these; bring a part in line when you touch it.

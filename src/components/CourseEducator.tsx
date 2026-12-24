@@ -31,7 +31,7 @@ export function CourseEducator({
           alt={`${e.name}, ${e.role} at Learn With Smile`}
           ratio="4/5"
           position="top"
-          className="rounded-3xl shadow-lg w-full max-w-[220px] md:max-w-[300px]"
+          className="rounded-3xl shadow-lg w-full max-w-[168px] md:max-w-[300px]"
           sizes="(min-width: 768px) 300px, 80vw"
         />
         <div>

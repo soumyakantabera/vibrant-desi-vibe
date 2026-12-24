@@ -242,7 +242,7 @@ function Page() {
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
           <SmartImage
             src={IMG.womanLaptop}
-            className="h-[280px] w-full rounded-3xl shadow-2xl md:h-[360px]"
+            className="h-52 w-full rounded-3xl shadow-2xl md:h-[360px]"
             sizes="(min-width: 1024px) 45vw, 100vw"
             position="center 22%"
           />

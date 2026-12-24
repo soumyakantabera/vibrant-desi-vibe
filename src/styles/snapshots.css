@@ -1695,3 +1695,390 @@
     gap: 4rem;
   }
 }
+
+/* Phones: every snapshot is a compact card, about half a screen tall. The
+   course facts stay on wider screens; on phones the coloured tiles above and
+   the page below already say them. */
+@media (max-width: 639px) {
+  .tilt-stage {
+    max-width: 20.5rem;
+    padding: 0.75rem 0.5rem 1rem;
+  }
+  .tilt-card {
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .tilt-back {
+    border-radius: 18px;
+  }
+  .tilt-course {
+    padding: 0.65rem;
+  }
+  .tilt-facts,
+  .tilt-exam p span {
+    display: none;
+  }
+  .tilt-line {
+    padding: 0.6rem 0.25rem 0.15rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  .tilt-exam {
+    flex-wrap: nowrap;
+    padding: 0.4rem 0.7rem;
+  }
+  .tilt-exam p,
+  .tilt-exam ol {
+    width: auto;
+  }
+  .tilt-exam ol {
+    gap: 0.4rem;
+    background: none;
+  }
+  .tilt-exam b {
+    font-size: 0.95rem;
+  }
+  .tilt-exam li {
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 12px;
+  }
+  .tilt-exam li + li {
+    margin-left: 0;
+  }
+  .tilt-exam .tilt-flag {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .copybook-head {
+    padding-block: 0.6rem 0.3rem;
+  }
+  .copybook-line {
+    padding-block: 0.3rem 0.2rem;
+    font-size: 1.05rem;
+  }
+  .copybook-en {
+    font-size: 1.2rem;
+  }
+  .copybook-turn {
+    font-size: 1rem;
+  }
+  .copybook-key {
+    padding-top: 0.4rem;
+  }
+
+  .road {
+    padding: 0.8rem;
+  }
+  .road-top {
+    padding: 0.2rem 0.4rem 0.4rem;
+    font-size: 1.3rem;
+  }
+  .road-top svg {
+    width: 3rem;
+  }
+  .road-rows li {
+    padding-block: 0.2rem;
+  }
+  .road-name {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .road-name strong {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .road-week b {
+    font-size: 1.35rem;
+  }
+  .road-exit {
+    padding: 0.4rem 0.7rem;
+  }
+  .road-exit strong {
+    font-size: 0.95rem;
+  }
+
+  .aloud {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  .aloud-ask,
+  .aloud-head {
+    padding: 0.4rem 0.75rem 0.5rem;
+  }
+  .aloud-head ul {
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+  }
+  .aloud-head li {
+    padding: 0.1rem 0.5rem;
+  }
+  .aloud-say {
+    width: 96%;
+    padding: 0.45rem 0.8rem 0.55rem;
+  }
+  .aloud-say p {
+    font-size: 1.05rem;
+  }
+  .aloud-wave {
+    height: 24px;
+    margin-top: 0.25rem;
+  }
+
+  .mail-bar {
+    padding: 0.4rem 0.8rem;
+  }
+  .mail-head {
+    padding: 0.1rem 0.8rem 0;
+  }
+  .mail-head div {
+    padding-block: 0.3rem;
+  }
+  .mail-body {
+    gap: 0.35rem;
+    padding: 0.55rem 0.8rem 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  .mail-note {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .watch {
+    padding: 0.75rem;
+  }
+  .watch-row {
+    grid-template-columns: 7rem 1fr;
+  }
+  .watch-say b {
+    font-size: 2.4rem;
+  }
+  .watch-say span {
+    font-size: 0.95rem;
+  }
+  .watch-deck {
+    margin-top: 0.8rem;
+  }
+  .watch-card {
+    padding: 0.55rem 0.75rem;
+    font-size: 1rem;
+  }
+
+  .planner {
+    padding: 1.1rem 0.75rem 0.3rem;
+  }
+  .planner-head b {
+    font-size: 1.4rem;
+  }
+  .planner li {
+    padding-block: 0.2rem;
+  }
+  .planner li p {
+    padding: 0.3rem 0.65rem 0.35rem;
+  }
+  .planner li span {
+    font-size: 0.85rem;
+  }
+
+  .letter-top {
+    padding: 0.9rem 1rem 0.3rem;
+  }
+  .letter-top b {
+    font-size: 1.3rem;
+  }
+  .letter-stamp {
+    width: 5.6rem;
+  }
+  .letter-facts {
+    gap: 0.25rem 1rem;
+    padding: 0.3rem 1rem 0.7rem;
+  }
+  .letter-facts dd {
+    font-size: 1.05rem;
+  }
+  .letter-stub {
+    padding: 0.6rem 1rem;
+  }
+  .letter-stub ol li {
+    padding-block: 0.12rem;
+  }
+  .letter-stub i {
+    padding-block: 0.15rem;
+  }
+  .letter-stub ul {
+    margin-top: 0.35rem;
+    font-size: 12px;
+  }
+  .letter-foot {
+    padding: 0.45rem 0.75rem;
+    font-size: 12px;
+  }
+
+  .metro-head {
+    padding: 0.6rem 1rem;
+  }
+  .metro-head b {
+    font-size: 1.2rem;
+  }
+  .metro ol {
+    padding: 0.35rem 0.9rem;
+  }
+  .metro li a {
+    padding-block: 0.4rem;
+  }
+  .metro li b {
+    font-size: 1rem;
+  }
+  .metro li::after {
+    top: calc(50% - 0.7rem);
+    left: 0.3rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-width: 4px;
+  }
+  .metro-foot {
+    padding: 0.5rem 1rem;
+  }
+
+  .omr {
+    padding-block: 0.8rem;
+  }
+  .omr-head b {
+    font-size: 1.25rem;
+  }
+  .omr tbody th {
+    padding-block: 0.4rem;
+  }
+  .omr-dot {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  .omr-foot {
+    padding-top: 0.5rem;
+  }
+  .omr-foot b {
+    font-size: 1.9rem;
+  }
+  .omr-stamp {
+    padding: 0.25rem 0.7rem;
+    font-size: 1.15rem;
+  }
+
+  .bill-paper {
+    padding: 1.4rem 1.1rem 1.3rem;
+  }
+  .bill-head b {
+    font-size: 1.25rem;
+  }
+  .bill dl {
+    margin-top: 0.5rem;
+    padding-block: 0.3rem;
+  }
+  .bill dl div {
+    padding-block: 0.18rem;
+  }
+  .bill-total {
+    padding-block: 0.45rem 0.2rem;
+    font-size: 1.1rem;
+  }
+  .bill-total b {
+    font-size: 1.6rem;
+  }
+  .bill-bars {
+    height: 1.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .shelf {
+    padding: 0.8rem 1rem 1.1rem;
+  }
+  .shelf-head {
+    font-size: 1.2rem;
+  }
+  .shelf-row {
+    height: 10.5rem;
+  }
+  .shelf-row b {
+    font-size: 0.875rem;
+  }
+
+  .tickets {
+    gap: 0.5rem;
+  }
+  .ticket-trip {
+    padding-block: 0.8rem;
+  }
+  .ticket-trip b {
+    font-size: 1rem;
+  }
+
+  .board {
+    border-width: 0.6rem;
+    padding: 0.75rem 0.9rem 1.7rem;
+  }
+  .board-head {
+    font-size: 1.25rem;
+  }
+  .board dl div {
+    padding-block: 0.3rem;
+  }
+  .board dd {
+    font-size: 1.05rem;
+  }
+
+  .pad {
+    border-top-width: 0.8rem;
+  }
+  .pad-head {
+    padding: 0.7rem 1rem 0.4rem;
+  }
+  .pad-head b {
+    font-size: 1.2rem;
+  }
+  .pad dl {
+    padding-inline: 1rem;
+  }
+  .pad dl div {
+    padding-block: 0.45rem;
+  }
+  .pad dd {
+    font-size: 1rem;
+  }
+  .pad mark {
+    font-size: 1.25rem;
+  }
+  .pad-foot {
+    padding: 0.5rem 1rem;
+  }
+
+  .admit-main {
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+  .admit-big {
+    font-size: 3.6rem;
+  }
+  .admit-stub {
+    padding: 0.7rem 1.7rem 0.85rem;
+  }
+
+  .exam-head {
+    padding: 0.75rem 1rem;
+  }
+  .exam-sub {
+    padding: 0.75rem 1rem 0;
+  }
+  .exam-paper ol {
+    padding: 0 1rem 0.6rem;
+  }
+  .exam-paper li {
+    padding-block: 0.45rem;
+  }
+  .exam-steps li {
+    padding-bottom: 1.1rem;
+  }
+  .exam-steps b {
+    font-size: 1.1rem;
+  }
+}

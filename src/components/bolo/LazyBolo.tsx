@@ -66,7 +66,8 @@ function Holder({
   );
 }
 
-const PHONE_BOX = "mx-auto h-[630px] w-[300px] shrink-0 rounded-[2.75rem] bg-[#14213D] p-[10px]";
+const PHONE_BOX =
+  "mx-auto h-[540px] md:h-[630px] w-[300px] shrink-0 rounded-[2.75rem] bg-[#14213D] p-[10px]";
 
 export function LazyBoloPhone(props: ComponentProps<typeof BoloPhoneType>) {
   const [ref, near] = useNear<HTMLDivElement>();

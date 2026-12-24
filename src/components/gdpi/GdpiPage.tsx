@@ -297,13 +297,13 @@ function BoldHeader({
     <div className="mb-8 md:mb-12 max-w-4xl">
       <span className={`brut-tag ${invert ? "brut-tag-glass" : ""}`}>{tag}</span>
       <h2
-        className={`mt-4 text-[2.6rem] sm:text-5xl md:text-[4.25rem] lg:text-[4.75rem] font-extrabold leading-[0.98] tracking-[-0.02em] ${invert ? "text-white" : "text-ink"}`}
+        className={`mt-3 text-3xl sm:text-5xl md:text-[4.25rem] lg:text-[4.75rem] font-extrabold leading-[0.98] tracking-[-0.02em] ${invert ? "text-white" : "text-ink"}`}
       >
         {title}
       </h2>
       {sub && (
         <p
-          className={`mt-5 max-w-3xl text-lg md:text-xl leading-relaxed ${invert ? "text-white/90" : "text-ink/85"}`}
+          className={`mt-5 max-w-3xl text-base md:text-xl leading-relaxed ${invert ? "text-white/90" : "text-ink/85"}`}
         >
           {sub}
         </p>
@@ -513,7 +513,7 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
                     </div>
                   </div>
                   <div
-                    className="face face-back brut relative flex flex-col p-5"
+                    className="face face-back brut relative flex flex-col p-4 md:p-5"
                     aria-hidden={!on || undefined}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -523,15 +523,15 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
                         <Icon name={s.icon} size={13} />
                         Class {num}
                       </span>
-                      <span className="text-[0.7rem] font-extrabold uppercase tracking-wider text-ink/60">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-ink/70">
                         In class
                       </span>
                     </div>
-                    <ul className="mt-3 space-y-2 md:space-y-1.5">
+                    <ul className="mt-2.5 space-y-1 md:mt-3 md:space-y-1.5">
                       {c.items.map((it) => (
                         <li
                           key={it}
-                          className="flex gap-2 text-sm md:text-[0.8rem] font-semibold leading-snug text-ink"
+                          className="flex gap-2 text-xs font-semibold leading-snug text-ink"
                         >
                           <span className="mt-0.5 shrink-0 text-brand">
                             <Icon name="check" size={14} />
@@ -541,10 +541,10 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
                       ))}
                     </ul>
                     <div className="back-out mt-auto">
-                      <p className="text-[0.68rem] font-extrabold uppercase tracking-wider text-ink/70">
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-ink/70">
                         You leave with
                       </p>
-                      <p className="mt-0.5 font-display text-sm font-extrabold leading-snug text-ink">
+                      <p className="mt-0.5 font-display text-xs font-extrabold leading-snug text-ink md:text-sm">
                         {c.output}
                       </p>
                     </div>
@@ -1010,7 +1010,7 @@ function Tracks() {
           <div className="brut overflow-hidden">
             <SmartImage
               src={IMG.groupClass}
-              className="h-64 md:h-80 w-full"
+              className="h-52 md:h-80 w-full"
               sizes="(min-width: 768px) 50vw, 100vw"
             />
           </div>
@@ -1977,7 +1977,7 @@ function PriceGuide() {
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-end">
         <div>
           <span className="brut-tag">Price guide · checked {GDPI_MARKET_CHECKED}</span>
-          <h3 className="mt-4 text-4xl md:text-5xl font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
+          <h3 className="mt-3 text-3xl md:text-5xl font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
             What interview prep costs <span className="g-text">in India</span>
           </h3>
           <p className="mt-2 text-ink/80">
