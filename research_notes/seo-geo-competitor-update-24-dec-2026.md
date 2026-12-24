@@ -126,7 +126,7 @@ All rows **[Read]**. Also seen, but not comparable by the hour:
 | **Speaking time.** One-to-one gives the learner the whole slot. In a group of 6, each person speaks roughly 8 to 10 minutes an hour (our estimate) | Spoken Mentor, Speaking Fever, EngVarta | Never claim more speaking time. Say what one-to-one cannot give: other people who interrupt, disagree and wait for your point, as in a real meeting |
 | **Being found.** They publish lists and "how to stop freezing in meetings" pages, and appear again and again | EngVarta, Speaking Fever, Upspeakr | Improve the pages we have (section 6). Get named on other people's lists |
 | **Low-risk trial** | Speaking Fever, EngVarta, Spoken Mentor | Owner decision, section 8 |
-| **Certificate** | Enable Academy, IIFLS, Spoken Mentor, Speaking Fever, Bodhih | We do not promise one. Say so. A dated note from the monthly exam could help the buyer who must show progress; owner decision |
+| **Certificate** | Enable Academy, Spoken Mentor, Speaking Fever, Bodhih (IIFLS says to ask for its conditions) | We do not promise one. Say so. A dated note from the monthly exam could help the buyer who must show progress; owner decision |
 | **Naming the buyer.** "For team leads", "for software professionals" | WizMantra, ScholarHat, Bodhih | Our role pages exist, but show a beginner fee first |
 | **Measured progress** | Bodhih | We have a level check and a monthly exam. We never put the two together as "before and after" |
 
@@ -181,7 +181,9 @@ Ask for re-indexing in Search Console and Bing Webmaster Tools, in this order:
 
 Then search "learn with smile spoken english fees" once a week. Stop when no result shows ₹999 or ₹1,499.
 
-### Step 2. Show the right fee to the right buyer (website change, not done yet)
+### Step 2. Show the right fee to the right buyer (mostly done, 24 December 2026)
+
+**Done:** 22 work, professional and interview pages name their own course and fee in the shared parts (`src/lib/work-pages.ts`); the articles among them link to `/course-business-english`; the comparison page has the four rivals, and says Cambly sells small groups. **Not done:** the work question at the top of the two course pages.
 
 - On work and professional pages, the first fee should be **₹1,599 or ₹1,999**, with the course named beside it.
 - Link every work post to `/course-business-english`.
@@ -272,4 +274,4 @@ Every Sunday: chats · right level · consultation attended · enrolled · still
 - Four titles run slightly over 60 characters: `/`, the after-CAT page, Communication Fundamentals and Mumbai. Low priority.
 - The brand search now returns our site. In the earlier audits it did not. Four autocomplete phrases with our name exist too, including "reviews" and "youtube".
 
-No website code was changed for this note.
+No website code was changed for the checks above. The step 2 changes came later the same day.

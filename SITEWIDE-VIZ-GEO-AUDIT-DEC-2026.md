@@ -2,7 +2,7 @@
 
 > **Update, 24 December 2026.** The figures and structured data described here are still live. Three things to add.
 >
-> - **The contact strip (`FeeStrip`) shows "From ₹1,199" on every article,** including posts for managers and professionals. On about 17 of 25 work pages that is the first fee a reader sees. It should name the ₹1,599 or ₹1,999 course there. Not changed yet.
+> - **The contact strip (`FeeStrip`) shows "From ₹1,199" on every article,** including posts for managers and professionals. On about 17 of 25 work pages that is the first fee a reader sees. Fixed later on 24 December: those pages now name their own course (`src/lib/work-pages.ts`).
 > - **The price-per-hour chart leaves out the nearest rivals.** Read on their own pages on 24 December: Enable Academy about ₹250 an hour (1 to 3 learners), IIFLS about ₹270 (group), Spoken Mentor ₹262–300 and Speaking Fever ₹286–343 (one-to-one). Ours: Interactive ₹133, Intermediate ₹167.
 > - **Cambly also sells Small Groups** (a tutor with one or two other learners). Our table leaves it out. Its price could not be confirmed, so say that rather than quote one.
 >

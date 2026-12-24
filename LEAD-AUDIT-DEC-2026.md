@@ -4,7 +4,7 @@
 >
 > - **Reason 1 is solved.** The new offer is live: all 98 sitemap pages return 200 and carry the current fees.
 > - **Reason 3 is partly solved.** A brand search now finds the site, but with old prices (₹999 and ₹1,499) beside the new one. In about 15 work-related searches the site came up once.
-> - **New reason, high:** work and professional pages show the ₹1,199 beginner fee first, so the ₹1,599 and ₹1,999 courses look like a beginner class.
+> - **New reason, high:** work and professional pages show the ₹1,199 beginner fee first, so the ₹1,599 and ₹1,999 courses look like a beginner class. Fixed in code later the same day; live after merge.
 > - **New reason, medium:** there is no clip or learner story for Interactive or Intermediate, and rivals offer a cheap or refundable trial.
 > - **Not a reason:** price. We cost about ₹133 to ₹167 per live hour; the rivals read cost ₹250 to ₹490.
 >
