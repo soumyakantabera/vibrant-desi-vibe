@@ -135,6 +135,8 @@ export function basicLanguageHead(path: string) {
       },
       hasCourseInstance: {
         "@type": "CourseInstance",
+        name: `${hindi ? "Hindi" : "Bengali"} batch, about 6 learners`,
+        inLanguage: ["en-IN", hindi ? "hi-IN" : "bn-IN"],
         courseMode: "Online",
         courseWorkload: "PT3H",
         location: { "@type": "VirtualLocation", url: abs(path) },

@@ -15,7 +15,7 @@ const S = LINEUP["interactive-speaking"];
 const G = LINEUP["gdpi-preparation"];
 
 const BY_COURSE: Record<string, string> = {
-  [B.path]: `[${B.name}](${B.path}) starts from the first sentence: the teacher explains in Hindi or Bengali and you speak in English. ${B.formatShort}, about 6 learners per batch, ${B.monthly} inclusive of taxes.`,
+  [B.path]: `[${B.name}](${B.path}) starts from the first sentence: the teacher explains in Hindi or Bengali, in separate batches, and you speak in English. ${B.formatShort}, about 6 learners per batch, ${B.monthly} inclusive of taxes.`,
   [F.path]: `[${F.name}](${F.path}) starts with a complete brush-up of the basics, then full sentences about your work or studies, with speaking in every class. ${F.formatShort}, about 6 learners per batch, ${F.monthly} inclusive of taxes.`,
   [M.path]: `[${M.name}](${M.path}) fixes the grammar, flow and fillers that let you down in longer answers: 30 minutes of grammar and an hour of speaking per class. ${M.formatShort}, about 6 learners per batch, ${M.monthly} inclusive of taxes.`,
   [S.path]: `[${S.name}](${S.path}) practises meetings, client calls, presentations and interviews until speaking under pressure feels ordinary. ${S.formatShort}, about 6 learners per batch, ${S.monthly} inclusive of taxes.`,

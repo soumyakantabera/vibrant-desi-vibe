@@ -149,7 +149,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Basic Spoken English में टीचर हिंदी में समझाते हैं और आप English में बोलते हैं। बाकी कोर्स English में हैं; Communication Fundamentals में अटकने पर हिंदी में मदद मिलती है।",
+    text: "Basic Spoken English में हिंदी वालों का अलग बैच है: टीचर हिंदी में समझाते हैं और आप English में बोलते हैं। बाकी कोर्स English में हैं; Communication Fundamentals में अटकने पर हिंदी में मदद मिलती है।",
   },
 
   { t: "h2", text: "हम क्या वादा नहीं करते" },

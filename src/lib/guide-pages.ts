@@ -149,7 +149,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "क्या टीचर हिंदी में समझाते हैं?",
-        a: "Basic Spoken English में हाँ: टीचर हिंदी में समझाते हैं और आप English में बोलते हैं। बाकी कोर्स English में हैं; Communication Fundamentals में अटकने पर हिंदी में मदद मिलती है।",
+        a: "Basic Spoken English में हाँ: हिंदी वालों का बैच अलग है, टीचर हिंदी में समझाते हैं और आप English में बोलते हैं। बाकी कोर्स English में हैं; Communication Fundamentals में अटकने पर हिंदी में मदद मिलती है।",
       },
       {
         q: "क्या घर पर बिना क्लास के English बोलना सीख सकते हैं?",
@@ -196,7 +196,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "টিচার কি বাংলায় বোঝান?",
-        a: "Basic Spoken English-এ হ্যাঁ: টিচার বাংলায় বোঝান আর আপনি ইংরেজিতে বলেন। বাকি কোর্সগুলো ইংরেজিতে; Communication Fundamentals-এ আটকে গেলে বাংলায় সাহায্য মেলে।",
+        a: "Basic Spoken English-এ হ্যাঁ: বাঙালিদের ব্যাচ আলাদা, টিচার বাংলায় বোঝান আর আপনি ইংরেজিতে বলেন। বাকি কোর্সগুলো ইংরেজিতে; Communication Fundamentals-এ আটকে গেলে বাংলায় সাহায্য মেলে।",
       },
       {
         q: "ক্লাস কি কলকাতায় সামনাসামনি হয়?",

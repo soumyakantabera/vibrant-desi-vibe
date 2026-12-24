@@ -189,7 +189,7 @@ export const BASIC_LANGUAGE_VIEWS: Record<string, GuideView> = {
     breadcrumb: "Hindi to English",
     h1: "Basic Spoken English",
     h1Accent: "from Hindi to English",
-    standfirst: `The teacher explains in Hindi. You speak in English. 2 live classes a week, about 6 learners, ${B.monthly}.`,
+    standfirst: `A batch only for Hindi speakers, about 6 learners. The teacher explains in Hindi and you speak in English. 2 live classes a week, ${B.monthly}.`,
     shortAnswer: `Basic Spoken English from Hindi to English is a live online course for learners 16+ in India who cannot make full English sentences yet. The teacher explains in Hindi and you answer in English. There are 2 classes a week of 90 minutes, in a separate Hindi batch of about 6 learners, and the fee is ${B.monthly} inclusive of taxes. It is a 6-month course, paid one month at a time.`,
     image: IMG.spokenEnglish,
     alt: "Adult learner speaking in a live online English class explained in Hindi",
@@ -207,7 +207,7 @@ export const BASIC_LANGUAGE_VIEWS: Record<string, GuideView> = {
     breadcrumb: "Bengali to English",
     h1: "Basic Spoken English",
     h1Accent: "from Bengali to English",
-    standfirst: `Ask in Bengali, answer in English. 2 live classes a week, about 6 learners, ${B.monthly}.`,
+    standfirst: `A batch only for Bengali speakers, about 6 learners. Ask in Bengali, answer in English. 2 live classes a week, ${B.monthly}.`,
     shortAnswer: `Basic Spoken English from Bengali to English is for Bengali speakers, 16 or older and living in India, who are starting with their first English sentences. Grammar and new words are explained in Bengali, and you do the speaking in English. Classes are live online, twice a week for 90 minutes, in a separate Bengali batch of about 6 learners. The fee is ${B.monthly} inclusive of taxes for a 6-month course that you pay monthly.`,
     image: IMG.womanLaptop,
     alt: "Adult learner in a live online English class explained in Bengali",
@@ -226,14 +226,14 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     path: BASIC_HINDI_PATH,
     title: "Basic Spoken English: Hindi to English Live Course",
     description:
-      "Learn to speak English from Hindi. The teacher explains in Hindi, you speak in English. 2 live classes a week, about 6 learners, ₹1,199 a month.",
+      "Learn to speak English from Hindi, in a separate Hindi batch of about 6. The teacher explains in Hindi. 2 live classes a week, ₹1,199 a month.",
     ogDescription: "Explained in Hindi. Spoken in English.",
     shortTitle: "Basic Spoken English: Hindi to English",
     keywords: [
       "hindi to english speaking course",
       "basic spoken english hindi to english",
       "spoken english course explained in hindi",
-      "live english speaking class in hindi",
+      "english speaking batch for hindi speakers",
       "hindi se english speaking course online",
       "हिंदी से इंग्लिश स्पीकिंग कोर्स",
     ],
@@ -246,7 +246,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
       { name: "Hindi to English", path: BASIC_HINDI_PATH },
     ],
     summary:
-      "Basic Spoken English for Hindi speakers in India, 16+: the teacher explains in Hindi and the learner speaks in English. 2 live online classes a week of 90 minutes, about 6 learners, ₹1,199/month inclusive of taxes, a 6-month course paid monthly. Covers what trips Hindi speakers: word order, “mujhe … hai”, kal, v and w. Same course and fee as /course-spoken-english.",
+      "Basic Spoken English for Hindi speakers in India, 16+: a separate Hindi batch of about 6 learners, where the teacher explains in Hindi and the learner speaks in English. 2 live online classes a week of 90 minutes, ₹1,199/month inclusive of taxes, a 6-month course paid monthly. Covers what trips Hindi speakers: word order, “mujhe … hai”, kal, v and w. Same course and fee as /course-spoken-english.",
     faqs: [
       {
         q: "Is the whole class in Hindi?",
@@ -278,14 +278,14 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     path: BASIC_BENGALI_PATH,
     title: "Basic Spoken English: Bengali to English Live Course",
     description:
-      "For Bengali speakers starting to speak English. Ask in Bengali, answer in English. Live online twice a week, about 6 learners, ₹1,199 a month.",
+      "A separate batch for Bengali speakers starting to speak English. Ask in Bengali, answer in English. Live online twice a week, ₹1,199 a month.",
     ogDescription: "Ask in Bengali. Answer in English.",
     shortTitle: "Basic Spoken English: Bengali to English",
     keywords: [
       "bengali to english speaking course",
       "basic spoken english bengali to english",
       "spoken english course explained in bengali",
-      "live english speaking class in bengali",
+      "english speaking batch for bengali speakers",
       "bangla to english spoken course online",
       "বাংলা থেকে ইংরেজি স্পোকেন কোর্স",
     ],
@@ -298,7 +298,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
       { name: "Bengali to English", path: BASIC_BENGALI_PATH },
     ],
     summary:
-      "Basic Spoken English for Bengali speakers in India, 16+: grammar and new words explained in Bengali, all speaking in English. Live online twice a week for 90 minutes, about 6 learners, ₹1,199/month inclusive of taxes, 6 months, paid monthly. Covers what trips Bengali speakers: the missing am/is/are, he and she, eat and drink, plurals, v and z. Same course and fee as /course-spoken-english.",
+      "Basic Spoken English for Bengali speakers in India, 16+: a separate Bengali batch of about 6 learners, with grammar and new words explained in Bengali and all speaking in English. Live online twice a week for 90 minutes, ₹1,199/month inclusive of taxes, 6 months, paid monthly. Covers what trips Bengali speakers: the missing am/is/are, he and she, eat and drink, plurals, v and z. Same course and fee as /course-spoken-english.",
     faqs: [
       {
         q: "Will the teacher speak Bengali in class?",

@@ -146,6 +146,7 @@ for lang, name in [("hindi", "Hindi"), ("bengali", "Bengali")]:
     scenario(f"Basic Spoken English has a {name} to English page", [
         (f"{name} to English" in lp, "name missing"),
         ("₹1,199" in lp, "fee missing"),
+        (f"separate {name} batch" in lp.lower().replace(name.lower(), name), "separate batch missing"),
         ('http-equiv="refresh"' not in lp, "still a redirect"),
         (f"<loc>{SITE}/course-spoken-english-{lang}</loc>" in sitemap, "not in sitemap"),
         (any(b.get("@id", "").endswith(f"-{lang}#course") for blk in ld(lp) for b in walk(blk)), "no Course JSON-LD"),

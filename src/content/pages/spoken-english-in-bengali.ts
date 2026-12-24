@@ -148,7 +148,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Basic Spoken English-এ টিচার বাংলায় বোঝান আর আপনি ইংরেজিতে বলেন। বাকি কোর্সগুলো ইংরেজিতে; Communication Fundamentals-এ আটকে গেলে বাংলায় সাহায্য মেলে। সব ক্লাস লাইভ অনলাইন; আমাদের অফিস [কলকাতায়](/spoken-english-classes-kolkata)।",
+    text: "Basic Spoken English-এ বাঙালিদের আলাদা ব্যাচ: টিচার বাংলায় বোঝান আর আপনি ইংরেজিতে বলেন। বাকি কোর্সগুলো ইংরেজিতে; Communication Fundamentals-এ আটকে গেলে বাংলায় সাহায্য মেলে। সব ক্লাস লাইভ অনলাইন; আমাদের অফিস [কলকাতায়](/spoken-english-classes-kolkata)।",
   },
 
   { t: "h2", text: "আমরা যা কথা দিই না" },
