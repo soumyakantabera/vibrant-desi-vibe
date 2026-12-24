@@ -192,6 +192,10 @@ const DECISION_GUIDES = [
     q: "Public speaking course or spoken English course?",
     path: "/blog/public-speaking-course-or-spoken-english-course",
   },
+  {
+    q: "Basic Spoken English or Communication Fundamentals?",
+    path: "/blog/basic-spoken-english-or-communication-fundamentals",
+  },
   { q: "Which of the five courses?", path: "/spoken-business-or-interactive-english" },
 ];
 
@@ -356,6 +360,16 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
     q: "I know English but freeze when I speak. What should I do?",
     a: `Interactive Speaking: ${LINEUP["interactive-speaking"].monthly}, ${LINEUP["interactive-speaking"].formatShort}, no grammar lesson, you speak in every class. Freezing is usually a habit, not a missing word.`,
     source: LINEUP["interactive-speaking"].path,
+  },
+  {
+    q: "I understand English but cannot speak it. Which course?",
+    a: `If you can write simple sentences: ${LINEUP["communication-fundamentals"].name}, ${LINEUP["communication-fundamentals"].formatShort}, ${LINEUP["communication-fundamentals"].monthly}. If a full sentence is still hard: ${LINEUP["spoken-english"].name}, explained in Hindi or Bengali, ${LINEUP["spoken-english"].formatShort}, ${LINEUP["spoken-english"].monthly}.`,
+    source: "/blog/i-understand-english-but-cannot-speak",
+  },
+  {
+    q: "Is there a spoken English class explained in Hindi or Bengali?",
+    a: `Yes. ${LINEUP["spoken-english"].name}: the teacher explains in Hindi or Bengali and the learner speaks in English. ${LINEUP["spoken-english"].formatShort}, about 6 learners, ${LINEUP["spoken-english"].monthly} inclusive of taxes, live online, learners 16+ in India.`,
+    source: LINEUP["spoken-english"].path,
   },
   {
     q: "How can I improve my communication skills in English?",

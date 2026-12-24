@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { ClosedPage } from "@/components/ClosedPage";
-import { pageHead } from "@/lib/seo";
+import { ConfiguredGuide } from "@/components/ConfiguredGuide";
+import { guideHead } from "@/lib/guide-head";
 
-// Closed in December 2026: noindexed, out of the sitemap and internal links.
+// Reopened 24 December 2026 with Basic Spoken English.
 export const Route = createFileRoute("/spoken-english-in-hindi")({
-  component: () => <ClosedPage path="/spoken-english-in-hindi" />,
-  head: () => pageHead("/spoken-english-in-hindi"),
+  component: () => <ConfiguredGuide path="/spoken-english-in-hindi" />,
+  head: () => guideHead("/spoken-english-in-hindi"),
 });

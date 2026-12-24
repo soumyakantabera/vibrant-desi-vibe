@@ -90,6 +90,8 @@ export const ANSWER_PAGES: { label: string; href: string }[] = [
     label: "What happens in one live class?",
     href: "/what-happens-in-a-live-english-class#short-answer",
   },
+  { label: "Spoken English in Hindi (हिंदी)", href: "/spoken-english-in-hindi#short-answer" },
+  { label: "Spoken English in Bengali (বাংলা)", href: "/spoken-english-in-bengali#short-answer" },
   { label: "Which class do I need?", href: "/spoken-business-or-interactive-english" },
   { label: "Fees, compared", href: "/english-class-fees-india#our-fees-in-full" },
   {

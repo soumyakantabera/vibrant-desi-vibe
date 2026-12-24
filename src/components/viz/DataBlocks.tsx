@@ -30,55 +30,57 @@ import type { Tone } from "@/lib/tones";
 
 type Paint = VizColor | "gray";
 
-const C: Record<Paint, { solid: string; soft: string; tail: string; ring: string; mark: string }> =
-  {
-    gray: {
-      solid: "bg-[#8a93a3]",
-      soft: "bg-[#eef0f3]",
-      tail: "bg-[#8a93a3]/45",
-      ring: "border-[#8a93a3]/35",
-      mark: "bg-[linear-gradient(#dfe2e8,#dfe2e8)]",
-    },
-    green: {
-      solid: "bg-tile-green",
-      soft: "bg-brand-soft",
-      tail: "bg-tile-green/45",
-      ring: "border-tile-green/35",
-      mark: "bg-[linear-gradient(#bfe8d6,#bfe8d6)]",
-    },
-    blue: {
-      solid: "bg-tile-blue",
-      soft: "bg-slate-soft",
-      tail: "bg-tile-blue/45",
-      ring: "border-tile-blue/35",
-      mark: "bg-[linear-gradient(#cfdcfd,#cfdcfd)]",
-    },
-    saffron: {
-      solid: "bg-tile-saffron",
-      soft: "bg-amber-soft",
-      tail: "bg-tile-saffron/45",
-      ring: "border-tile-saffron/35",
-      mark: "bg-[linear-gradient(#fbdcc4,#fbdcc4)]",
-    },
-    red: {
-      solid: "bg-tile-red",
-      soft: "bg-terra-soft",
-      tail: "bg-tile-red/45",
-      ring: "border-tile-red/35",
-      mark: "bg-[linear-gradient(#f8d3da,#f8d3da)]",
-    },
-    violet: {
-      solid: "bg-tile-violet",
-      soft: "bg-plum-soft",
-      tail: "bg-tile-violet/45",
-      ring: "border-tile-violet/35",
-      mark: "bg-[linear-gradient(#ddd4fc,#ddd4fc)]",
-    },
-  };
-const ORDER: VizColor[] = ["green", "blue", "saffron", "violet"];
+export const C: Record<
+  Paint,
+  { solid: string; soft: string; tail: string; ring: string; mark: string }
+> = {
+  gray: {
+    solid: "bg-[#8a93a3]",
+    soft: "bg-[#eef0f3]",
+    tail: "bg-[#8a93a3]/45",
+    ring: "border-[#8a93a3]/35",
+    mark: "bg-[linear-gradient(#dfe2e8,#dfe2e8)]",
+  },
+  green: {
+    solid: "bg-tile-green",
+    soft: "bg-brand-soft",
+    tail: "bg-tile-green/45",
+    ring: "border-tile-green/35",
+    mark: "bg-[linear-gradient(#bfe8d6,#bfe8d6)]",
+  },
+  blue: {
+    solid: "bg-tile-blue",
+    soft: "bg-slate-soft",
+    tail: "bg-tile-blue/45",
+    ring: "border-tile-blue/35",
+    mark: "bg-[linear-gradient(#cfdcfd,#cfdcfd)]",
+  },
+  saffron: {
+    solid: "bg-tile-saffron",
+    soft: "bg-amber-soft",
+    tail: "bg-tile-saffron/45",
+    ring: "border-tile-saffron/35",
+    mark: "bg-[linear-gradient(#fbdcc4,#fbdcc4)]",
+  },
+  red: {
+    solid: "bg-tile-red",
+    soft: "bg-terra-soft",
+    tail: "bg-tile-red/45",
+    ring: "border-tile-red/35",
+    mark: "bg-[linear-gradient(#f8d3da,#f8d3da)]",
+  },
+  violet: {
+    solid: "bg-tile-violet",
+    soft: "bg-plum-soft",
+    tail: "bg-tile-violet/45",
+    ring: "border-tile-violet/35",
+    mark: "bg-[linear-gradient(#ddd4fc,#ddd4fc)]",
+  },
+};
+export const ORDER: VizColor[] = ["green", "blue", "saffron", "violet"];
 
 /** Dot-grid exercise-book paper. */
-const PAPER =
+export const PAPER =
   "bg-[radial-gradient(rgba(20,33,61,0.07)_1px,transparent_1px)] [background-size:18px_18px]";
 
 function Source({ text }: { text?: string }) {
@@ -89,7 +91,7 @@ function Source({ text }: { text?: string }) {
 }
 
 /** Mithu at the foot of the figure, saying the takeaway. */
-function Narrator({ say, pose }: { say?: string; pose: MithuPose }) {
+export function Narrator({ say, pose }: { say?: string; pose: MithuPose }) {
   const [ref, on] = useInView<HTMLDivElement>();
   if (!say) return null;
   return (
@@ -102,7 +104,7 @@ function Narrator({ say, pose }: { say?: string; pose: MithuPose }) {
   );
 }
 
-function Title({ text, unit, color }: { text?: string; unit?: string; color: Paint }) {
+export function Title({ text, unit, color }: { text?: string; unit?: string; color: Paint }) {
   if (!text) return null;
   return (
     <figcaption className="relative font-display text-lg font-extrabold leading-snug text-ink md:text-xl">

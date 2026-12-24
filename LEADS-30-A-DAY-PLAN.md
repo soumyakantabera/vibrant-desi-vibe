@@ -83,7 +83,7 @@ Only add a reward (for example a fee discount for both) if you decide to fund on
 
 - No pop-ups, no "free class" headlines, no ₹999-style offers: they bring chats that never join and undo the December cleanup.
 - No fake urgency or "only 2 seats left".
-- Don't bring back the noindexed pages to chase volume. If the Website label drops after the December cleanup, check which page tags fell, then improve the indexed page for that search instead.
+- Don't bring back the noindexed pages to chase volume. (24 December 2026: three came back, the beginner, Hindi and Bengali guides, because Basic Spoken English is on sale again. The rest stay out. See `LEAD-AUDIT-DEC-2026.md`.) If the Website label drops after the December cleanup, check which page tags fell, then improve the indexed page for that search instead.
 
 ## How we'll know it's working
 

@@ -308,7 +308,422 @@ const DECISION_POSTS: BlogPost[] = [
   },
 ];
 
+/**
+ * Buyer questions with no page of their own (24 December 2026 lead audit,
+ * LEAD-AUDIT-DEC-2026.md). One question per post, one course per answer.
+ */
+const LEAD_POSTS: BlogPost[] = [
+  {
+    slug: "i-understand-english-but-cannot-speak",
+    title: "I Understand English but I Cannot Speak It: What Is Missing and How to Fix It",
+    seoTitle: "I Understand English but Cannot Speak: How to Fix It",
+    description:
+      "You read and follow English but the sentence will not come out. Why it happens, a two-minute test to find your gap, what to practise, and which class fits.",
+    excerpt:
+      "Reading builds recognition. Speaking needs recall. A two-minute test shows which of three gaps is yours, and what to do about each.",
+    tag: "Spoken English",
+    img: "womanLaptop",
+    imgAlt: "Adult learner speaking during a live online English class",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 688,
+    relatedCourses: [
+      "/course-communication-fundamentals",
+      "/course-interactive-speaking",
+      "/course-spoken-english",
+    ],
+    keywords: [
+      "i understand english but cannot speak",
+      "can understand english but not speak",
+      "why can i not speak english fluently",
+      "english samajh aati hai par bol nahi pata",
+    ],
+    shortAnswer:
+      "Understanding is recognition; speaking is recall while someone waits. They are separate skills, and school mostly trained the first. To fix it, say short sentences aloud, have someone correct them, and repeat them corrected. If you cannot finish a sentence, start with a course that rebuilds the basics. If you can, but freeze in front of people, you need pressure practice, not more grammar.",
+    faqs: [
+      {
+        q: "Why can I understand English but not speak it?",
+        a: "Because understanding only asks you to recognise a word someone else chose. Speaking asks you to find the word, put it in order and say it within a second or two. Most Indian schools test reading and writing, so the second skill was never practised.",
+      },
+      {
+        q: "Will more grammar or vocabulary help me speak?",
+        a: "Only if you cannot build the sentence at all. If you can write the sentence but cannot say it, you have the grammar already. What is missing is saying it aloud, being corrected and saying it again.",
+      },
+      {
+        q: "Main English samajh leta hoon par bol nahi pata. Kaunsa course sahi hai?",
+        a: "Agar aap simple English samajh lete hain, to Communication Fundamentals: hafte mein 3 live class, 60 minute each, ₹1,399/month, tax included. Agar ek poora sentence bhi mushkil hai aur Hindi ya Bengali mein samajhna hai, to Basic Spoken English: hafte mein 2 class, 90 minute each, ₹1,199/month.",
+      },
+      {
+        q: "How long does it take to start speaking?",
+        a: "Communication Fundamentals is a 3-month course and Basic Spoken English a 6-month course; both can be extended. How fast you change depends on how many minutes you speak and get corrected. Nobody can promise a date.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-stop-translating-in-your-head",
+    title: "How to Stop Translating from Hindi or Bengali in Your Head",
+    seoTitle: "How to Stop Translating in Your Head Before Speaking",
+    description:
+      "Why you translate from Hindi or Bengali before you speak, the word-order trap behind most broken sentences, and four drills that make English come first.",
+    excerpt:
+      "Hindi and Bengali put the action last. English puts it in the middle. That one difference causes most of the pauses.",
+    tag: "Spoken English",
+    img: "manStudying",
+    imgAlt: "Adult learner practising English sentences aloud",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 2,
+    wordCount: 454,
+    relatedCourses: [
+      "/course-spoken-english",
+      "/course-communication-fundamentals",
+      "/course-interactive-speaking",
+    ],
+    keywords: [
+      "how to stop translating in your head",
+      "how to think in english",
+      "hindi to english translation while speaking",
+      "bengali to english sentence order",
+    ],
+    shortAnswer:
+      "You translate because you plan the whole sentence in Hindi or Bengali, where the verb comes last, and then have to rebuild it for English, where the verb comes second. Stop planning whole sentences. Start with who and the action (“I need…”, “She called…”), then add the rest. Learn phrases as one piece, and keep sentences short until the order is automatic.",
+    faqs: [
+      {
+        q: "Is it bad to translate from Hindi or Bengali when speaking English?",
+        a: "It is normal at first and becomes a problem when it slows every sentence. The cure is not to ban your language. It is to practise a small set of English patterns until they come without planning.",
+      },
+      {
+        q: "How do I start thinking in English?",
+        a: "Start small. Name what you are doing as you do it: “I am making tea. The water is hot.” Use short sentences you already know. Thinking in English grows from saying simple English often, not from trying to think harder.",
+      },
+      {
+        q: "Should my teacher speak only English?",
+        a: "It depends on your level. If you cannot build a sentence yet, an explanation in Hindi or Bengali saves time, as long as you then say the sentence in English. Once simple sentences come easily, a class in English is better. Basic Spoken English is explained in Hindi or Bengali; our other courses are taught in English.",
+      },
+    ],
+  },
+  {
+    slug: "basic-spoken-english-or-communication-fundamentals",
+    title: "Basic Spoken English or Communication Fundamentals: Which Should You Start With?",
+    seoTitle: "Basic Spoken English or Fundamentals: Which First?",
+    description:
+      "Two starting courses, one decision. Compare class language, hours, fee and length, then answer three questions to see which one fits you, or neither.",
+    excerpt:
+      "Both have 12 live hours a month. The difference is the language of the explanation and what you can already do.",
+    tag: "Guides",
+    img: "groupClass",
+    imgAlt: "Small group of adult learners in a spoken English class",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 2,
+    wordCount: 415,
+    relatedCourses: ["/course-spoken-english", "/course-communication-fundamentals"],
+    keywords: [
+      "basic spoken english course",
+      "communication fundamentals course",
+      "spoken english course for starters",
+      "which spoken english course should i join first",
+    ],
+    shortAnswer:
+      "Start with Basic Spoken English (₹1,199/month, 2 × 90 minutes a week) if you cannot make simple sentences yet and want explanations in Hindi or Bengali. Start with Communication Fundamentals (₹1,399/month, 3 × 60 minutes a week) if you read and understand simple English but cannot say it. Both have 12 live hours in a planned month, about 6 learners and the same teacher.",
+    faqs: [
+      {
+        q: "Is Basic Spoken English easier than Communication Fundamentals?",
+        a: "It starts earlier. Basic begins with first sentences and is explained in Hindi or Bengali. Communication Fundamentals begins with a brush-up of the basics and is taught in English, with Hindi or Bengali help when you are stuck.",
+      },
+      {
+        q: "Can I move from Basic to Fundamentals?",
+        a: "Yes, that is the usual next step after the 6-month Basic course. Fees are paid one month at a time, so there is nothing to transfer or cancel.",
+      },
+      {
+        q: "Which one has more class time?",
+        a: "The same. Basic has 8 classes of 90 minutes in a planned month and Fundamentals has 12 classes of 60 minutes. Both come to 12 live hours.",
+      },
+      {
+        q: "What if I choose the wrong one?",
+        a: "A teacher hears you speak in the course consultation before you pay, so the choice is not a guess. There is no charge for the consultation, and it is not a class.",
+      },
+    ],
+  },
+  {
+    slug: "job-change-interview-english",
+    title: "English for a Job-Change Interview: Seven Answers to Prepare",
+    seoTitle: "Job-Change Interview English: 7 Answers to Prepare",
+    description:
+      "Changing jobs in India? Prepare seven spoken answers: why you are leaving, notice period, salary, a gap, a conflict, your project and your questions to them.",
+    excerpt:
+      "You already have experience. The interview tests whether you can say it clearly in English. Seven answers, with lines you can adapt.",
+    tag: "Interview English",
+    img: "manOffice",
+    imgAlt: "Working professional preparing for a job interview in English",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 577,
+    relatedCourses: [
+      "/course-gdpi-preparation",
+      "/course-interactive-speaking",
+      "/course-intermediate-english",
+    ],
+    keywords: [
+      "job change interview questions and answers in english",
+      "reason for job change answer",
+      "notice period answer in interview",
+      "salary expectation answer in english",
+      "interview english for experienced professionals",
+    ],
+    shortAnswer:
+      "For a job-change interview, prepare seven spoken answers: your introduction, why you are leaving, your notice period, your salary expectation, one project with a result, one conflict, and two questions to ask them. Keep each under a minute, use true facts from your own work, and say them aloud until you can change the wording without losing the point.",
+    faqs: [
+      {
+        q: "What is the best answer for “Why are you leaving your current job?”",
+        a: "Give one forward-looking reason in two sentences and do not criticise your employer. For example: “I have handled the same process for three years. I want to work directly with clients, and this role does that.” It must be true, because the next question will test it.",
+      },
+      {
+        q: "How do I talk about salary in English without sounding rude?",
+        a: "State a range, say what it is based on, and stop talking. “Based on my experience and this role, I am looking at X to Y. I am happy to discuss the full structure.” Silence after that sentence is fine.",
+      },
+      {
+        q: "I speak English at work but freeze in interviews. What should I do?",
+        a: "Practise the real questions aloud with someone who interrupts and asks follow-ups. If your interview is within about a month, GDPI & Interview Preparation is 13 live classes in 4 weeks with recorded mock interviews, ₹4,999. With more time, Interactive Speaking is ₹1,599 a month.",
+      },
+      {
+        q: "How long before the interview should I start?",
+        a: "Four weeks gives time to prepare, speak, hear yourself and correct it. If full sentences are still hard, start earlier with a monthly course, because an interview course cannot rebuild the basics.",
+      },
+    ],
+  },
+  {
+    slug: "hr-round-questions-and-answers-in-english",
+    title: "HR Round Questions in English: 10 Answers You Can Say, Not Just Read",
+    seoTitle: "HR Round Questions and Answers in English: 10 to Practise",
+    description:
+      "Ten HR round questions for freshers and early-career candidates in India, what each one is really asking, and a short spoken answer to adapt for each.",
+    excerpt:
+      "What HR is really asking in ten common questions, a short line to adapt for each, and how to stop sounding memorised.",
+    tag: "Interview English",
+    img: "campus",
+    imgAlt: "Final-year students preparing for campus placement interviews",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 580,
+    relatedCourses: [
+      "/course-gdpi-preparation",
+      "/course-interactive-speaking",
+      "/course-communication-fundamentals",
+    ],
+    keywords: [
+      "hr round questions and answers in english",
+      "hr interview questions for freshers",
+      "hr interview answers in simple english",
+      "strengths and weaknesses answer in english",
+    ],
+    shortAnswer:
+      "The HR round checks whether you are clear, honest and likely to stay. Answer in two or three short sentences: the answer first, then one true example. Prepare your introduction, a strength with proof, a weakness you are working on, why this company, relocation or shifts, and one question for them. Practise aloud with follow-up questions, not from a script.",
+    faqs: [
+      {
+        q: "What questions are asked in an HR round?",
+        a: "Usually your introduction, strengths and weaknesses, why this company, where you see yourself, relocation, shifts or notice, a difficulty you handled, salary, and whether you have any questions.",
+      },
+      {
+        q: "Can I answer the HR round in simple English?",
+        a: "Yes. Short, correct sentences are easier to follow than long ones with difficult words. HR needs to understand you the first time.",
+      },
+      {
+        q: "What if I do not understand the question?",
+        a: "Ask once, politely: “Could you repeat that, please?” or “Do you mean my final-year project?” That is normal in any interview. Guessing and answering a different question is worse.",
+      },
+      {
+        q: "Is there a class for HR round practice?",
+        a: "Yes. GDPI & Interview Preparation is 13 live classes in 4 weeks: 4 private and 9 in a group, with HR rounds and recorded mock interviews, ₹4,999 inclusive of taxes. It suits people who already speak in full sentences. We do not promise a job.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-speak-in-a-group-discussion",
+    title: "How to Speak in a Group Discussion: Entry Lines, Phrases and Practice",
+    seoTitle: "How to Speak in a Group Discussion: Phrases to Use",
+    description:
+      "Enter a group discussion without shouting: entry lines, phrases to add, disagree and summarise, what to do if you go blank, and how to practise before a GD.",
+    excerpt:
+      "You do not need to speak first or most. You need to enter, add one point, and bring the group back. Here are the lines.",
+    tag: "Interview English",
+    img: "team",
+    imgAlt: "Group of candidates in a discussion around a table",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 3,
+    wordCount: 501,
+    relatedCourses: ["/course-gdpi-preparation", "/course-interactive-speaking"],
+    keywords: [
+      "how to speak in group discussion",
+      "group discussion phrases",
+      "gd phrases for placement",
+      "how to start a group discussion",
+      "group discussion tips in english",
+    ],
+    shortAnswer:
+      "In a group discussion, enter with a short link to what someone just said, add one point with one reason, and stop. Three or four clear entries are better than one long speech. Learn a few fixed phrases for entering, adding, disagreeing and summarising, so your attention stays on the idea. Practise with other people: a GD cannot be practised alone.",
+    faqs: [
+      {
+        q: "How do I enter a group discussion when everyone is talking?",
+        a: "Wait for the end of a sentence, use the speaker’s name or idea, and start at once: “Riya’s point about cost is right, and there is one more reason.” Linking to the last speaker is accepted more easily than starting a new subject.",
+      },
+      {
+        q: "Should I start the group discussion?",
+        a: "Only if you have a clear first line, such as a definition or a way to divide the topic. Starting with nothing to say is worse than entering third with a good point.",
+      },
+      {
+        q: "What if I go blank in a GD?",
+        a: "Use a listening line. “Can I check one thing? Are we talking about cities or the whole country?” It is useful to the group and gives you time to think.",
+      },
+      {
+        q: "How can I practise group discussion in English?",
+        a: "With a group, a topic and a timer. GDPI & Interview Preparation includes group rounds in batches of 6 to 8, ₹4,999 for 13 classes in 4 weeks. Interactive Speaking practises discussions and debates each month, ₹1,599/month.",
+      },
+    ],
+  },
+  {
+    slug: "english-for-parent-teacher-meetings",
+    title: "English for a Parent-Teacher Meeting: What to Say to the Teacher",
+    seoTitle: "Parent-Teacher Meeting English: What to Say",
+    description:
+      "Sentences for a school PTM in simple English: greet the teacher, ask about marks and behaviour, ask for help, explain a problem at home, and end the meeting.",
+    excerpt:
+      "Ten minutes, one teacher, a few questions. Simple sentences to ask about marks, behaviour and homework, and what to say when you do not follow.",
+    tag: "Spoken English",
+    img: "womanLaptop",
+    imgAlt: "Adult learner preparing English sentences before a school meeting",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 2,
+    wordCount: 414,
+    relatedCourses: ["/course-spoken-english", "/course-communication-fundamentals"],
+    keywords: [
+      "english for parent teacher meeting",
+      "ptm conversation in english",
+      "what to say in parent teacher meeting",
+      "how to talk to teacher in english as a parent",
+    ],
+    shortAnswer:
+      "Prepare three questions and say them in short sentences: “How is she doing in maths?”, “Is he attentive in class?”, “What should we practise at home?” If you do not follow the answer, ask “Could you please say that again slowly?” Before you leave, repeat what you agreed: “So we will practise tables for two weeks and meet again.”",
+    faqs: [
+      {
+        q: "What should a parent ask in a PTM?",
+        a: "Ask about progress, behaviour and the next step. For example: “How is she doing in maths?”, “Does he take part in class?” and “What is one thing we can work on at home?” Three questions are usually enough for a short meeting.",
+      },
+      {
+        q: "Can I speak Hindi or Bengali in a parent-teacher meeting?",
+        a: "Yes, if the teacher speaks it too. You are there for your child, and being understood comes first. You can also begin in English and say, “May I explain this part in Hindi?”",
+      },
+      {
+        q: "Which course helps parents who want to speak English at school meetings?",
+        a: "If simple sentences are hard, Basic Spoken English: 2 live classes a week of 90 minutes, explained in Hindi or Bengali, ₹1,199/month. If you understand English and cannot say it, Communication Fundamentals: 3 classes a week of 60 minutes, ₹1,399/month. Classes are for learners aged 16 and above, so this is for parents and not for young children.",
+      },
+    ],
+  },
+  {
+    slug: "english-for-shop-owners-and-small-business",
+    title: "English for Shop Owners and Small Businesses: Talking to Customers",
+    seoTitle: "English for Shop Owners: Talking to Customers",
+    description:
+      "Simple English for shop owners, sellers and small businesses in India: greet, explain a product, talk about price, handle a complaint and close an order.",
+    excerpt:
+      "Six moments that happen in every shop, with short English lines for each, and a practice plan using your own products.",
+    tag: "Spoken English",
+    img: "business",
+    imgAlt: "Small business conversation between two people",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 2,
+    wordCount: 391,
+    relatedCourses: [
+      "/course-spoken-english",
+      "/course-communication-fundamentals",
+      "/course-interactive-speaking",
+    ],
+    keywords: [
+      "english for shopkeepers",
+      "english for small business owners india",
+      "how to talk to customers in english",
+      "english sentences for customer dealing",
+      "salesman customer conversation in english",
+    ],
+    shortAnswer:
+      "Learn six short exchanges: greeting, asking what the customer needs, explaining one product, stating the price, handling a complaint and closing the order. Use the words for your own products first. “This one is cotton. It’s ₹650. Would you like to see another colour?” is enough English to make a sale.",
+    faqs: [
+      {
+        q: "What English does a shopkeeper need?",
+        a: "Enough to greet, ask what the customer wants, describe your products, say prices clearly and solve a problem. Start with the 20 items you sell most. Numbers matter a lot, so practise fifteen and fifty until nobody mishears you.",
+      },
+      {
+        q: "How do I say no to a discount in English?",
+        a: "Be polite and give another choice: “Sorry, this is a fixed price. I can show you something similar for ₹500.” You do not need a long explanation.",
+      },
+      {
+        q: "Is there a course for people who run a shop or business?",
+        a: "We have no separate course for shops. Basic Spoken English (₹1,199/month, 2 classes a week of 90 minutes) covers shopping, prices, requests and phone calls, explained in Hindi or Bengali. If you already speak and need client calls and meetings, Interactive Speaking is ₹1,599/month.",
+      },
+    ],
+  },
+  {
+    slug: "recorded-video-interview-in-english",
+    title: "Recorded Video Interview in English: How to Speak to a Camera",
+    seoTitle: "Recorded Video Interview in English: How to Speak",
+    description:
+      "No interviewer, a timer and a camera. How to plan a recorded interview answer in 30 seconds, speak clearly, recover from a mistake and practise at home.",
+    excerpt:
+      "Nobody nods, nobody helps, and the clock is on screen. A way to plan, speak and recover when the interview is recorded.",
+    tag: "Interview English",
+    img: "manStudying",
+    imgAlt: "Candidate practising a recorded interview answer on a laptop",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 2,
+    wordCount: 468,
+    relatedCourses: ["/course-gdpi-preparation", "/course-interactive-speaking"],
+    keywords: [
+      "recorded video interview tips in english",
+      "one way video interview questions",
+      "ai interview english practice",
+      "how to speak in video interview for freshers",
+    ],
+    shortAnswer:
+      "In a recorded interview, use the preparation time to write three words, not sentences. Say the answer first, give one example, and finish before the timer ends. Look at the camera, speak a little slower than usual, and if you make a mistake, say “Let me say that again” and carry on. Practise with your phone and a timer until 60 seconds feels normal.",
+    faqs: [
+      {
+        q: "Should I read my answer from the screen?",
+        a: "No. Your eyes move and your voice goes flat, and one follow-up question will show it. Keep three words on paper beside the camera and build the sentence as you speak.",
+      },
+      {
+        q: "What if I make a grammar mistake while recording?",
+        a: "Correct it once and continue: “He don’t… he doesn’t reply on weekends.” One correction sounds normal. Starting the whole answer again uses up your time.",
+      },
+      {
+        q: "Do I need a foreign accent for an AI or recorded interview?",
+        a: "No. Speak clearly at a steady speed in your own accent, in a quiet room with a decent microphone. Companies use different tools and do not always say how answers are judged, so read the instructions you receive.",
+      },
+      {
+        q: "Can I practise this with a teacher?",
+        a: "Yes. GDPI & Interview Preparation has recorded mock interviews in its 13 live classes over 4 weeks, ₹4,999. We do not run or score any company’s test, and we do not promise a result.",
+      },
+    ],
+  },
+];
+
 const RAW_POSTS: BlogPost[] = [
+  ...LEAD_POSTS,
   ...DECISION_POSTS,
   {
     slug: "how-to-improve-communication-skills-in-english",

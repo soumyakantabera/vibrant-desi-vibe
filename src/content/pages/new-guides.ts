@@ -1,3 +1,5 @@
+import { body as bengaliBody } from "@/content/pages/spoken-english-in-bengali";
+import { body as hindiBody } from "@/content/pages/spoken-english-in-hindi";
 import { CLASS_12_VIEWS } from "@/content/pages/class-12-guides";
 import type { ArticleBody } from "@/content/blog/blocks";
 import { IMG } from "@/lib/images";
@@ -85,113 +87,152 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
   },
   "/spoken-english-for-beginners-india": {
     path: "/spoken-english-for-beginners-india",
-    eyebrow: "Brush up the basics",
+    eyebrow: "Start from the first sentence",
     breadcrumb: "Spoken English for beginners",
     h1: "Spoken English for beginners in India",
-    h1Accent: "Two places to start",
+    h1Accent: "where to start and what it takes",
     standfirst:
-      "First sentences: Basic Spoken English, explained in Hindi or Bengali, 2 live classes a week, ₹1,199/month. You understand more than you can say: Communication Fundamentals: 3 live classes a week, about 6 learners, ₹1,399/month.",
+      "If a full English sentence is still hard, start with Basic Spoken English: 2 live classes a week, explained in Hindi or Bengali, about 6 learners, ₹1,199/month.",
     shortAnswer:
-      "If you are starting with first sentences, take Basic Spoken English: 2 × 90-minute live classes a week, explained in Hindi or Bengali, ₹1,199/month. If you understand English but cannot yet finish a sentence out loud, start with Communication Fundamentals: a brush-up of the basics, then full sentences about your work or studies. 3 × 60-minute live classes a week, about 6 learners, ₹1,399/month inclusive of taxes. A 3-month course, extendable.",
+      "Start with sentences about yourself, not grammar rules. Basic Spoken English begins there: 2 live classes a week of 90 minutes, explained in Hindi or Bengali, about 6 learners, ₹1,199/month inclusive of taxes. It is a 6-month course and can be extended. If you already understand simple English and only cannot say it, Communication Fundamentals (₹1,399/month) is the better start.",
     image: IMG.spokenEnglish,
     alt: "Adult learner practising spoken English in a small live online class",
     waMessage:
-      "Hi, I understand English but struggle to speak. I'd like a course consultation for Communication Fundamentals.",
+      "Hi, I want to start spoken English from first sentences. I'd like a course consultation for Basic Spoken English.",
     ctaTitle: "Not sure where you start?",
     ctaBody:
-      "Take the short level check. A teacher hears your English and tells you if Basic or Fundamentals fits, or if Interactive Speaking would suit you better.",
+      "Take the short level check. A teacher then hears your English and tells you if Basic or Fundamentals fits.",
     faqTitle: "Starting spoken English: questions",
     body: [
       {
         t: "p",
-        text: "Most adults who search for \u201cspoken English for beginners\u201d are not starting from zero. They studied English at school, read it at work, follow a film with subtitles, and still **cannot finish a sentence out loud**. They freeze in an interview, a phone call or a two-minute turn. That is [Communication Fundamentals](/course-communication-fundamentals). If you do need to start with first sentences, [Basic Spoken English](/course-spoken-english) is explained in Hindi or Bengali. If you already have the words and freeze anyway, go to [Interactive Speaking](/interactive-english-class-hesitation). If a form asks for a band, sit IELTS with the test board: we do not sell that paper.",
+        text: "Starting English as an adult feels late. The first goal is small: say who you are, where you live and what you do, without a pause in the middle. Everything after that is the same skill with more words.",
       },
-      { t: "h2", text: "What Fundamentals covers" },
+      { t: "h2", text: "Which starting place is yours" },
       {
-        t: "ol",
-        items: [
-          "**A brush-up of the basics.** Tenses, questions, articles and the sounds that trip Indian speakers (v/w, t/d, ending sounds). Fast for what you know, slower for what you never learned.",
-          "**Sentences you can reuse.** Introduce yourself, explain your work or studies, ask for help, disagree politely.",
-          "**Full sentences under a little pressure.** Speak for two minutes about your day, your job or your plans, with the same teacher hearing the same error every week.",
+        t: "path",
+        title: "Two questions before you choose",
+        steps: [
+          {
+            q: "Can you write three correct sentences about yesterday?",
+            exitOn: "no",
+            exit: "[Basic Spoken English](/course-spoken-english), explained in Hindi or Bengali",
+          },
+          {
+            q: "Can you follow a teacher who explains in simple English?",
+            exitOn: "no",
+            exit: "[Basic Spoken English](/course-spoken-english), then Fundamentals later",
+          },
         ],
+        end: "You understand more than you can say. Start with [Communication Fundamentals](/course-communication-fundamentals).",
       },
       {
         t: "p",
-        text: "The finish line is speaking in full sentences about your work or studies, not a client deck and not Band 7. Those come later, in [Intermediate English Communication](/course-intermediate-english) or [Interactive Speaking](/course-interactive-speaking). Time ranges: [how long spoken English takes](/how-long-to-learn-spoken-english).",
+        text: "The two courses side by side, with hours and fees: [Basic Spoken English or Communication Fundamentals](/blog/basic-spoken-english-or-communication-fundamentals).",
       },
-      { t: "h2", text: "How the course runs" },
+      { t: "h2", text: "What to learn first, and in what order" },
       {
-        t: "table",
-        head: ["What", "Communication Fundamentals"],
-        rows: [
-          ["Classes", "3 live classes a week, 60 minutes each"],
-          ["Batch", "About 6 learners, the same named teacher"],
-          ["Fee", "₹1,399/month, inclusive of taxes, paid one month at a time"],
-          ["How long", "3 months, extendable; then Intermediate"],
-          ["Who", "Learners 16+ in India who understand English but struggle to speak it"],
-        ],
-      },
-      { t: "h2", text: "Why apps and 30-student rooms do not fix this" },
-      {
-        t: "table",
-        head: ["Format", "What you actually get"],
-        rows: [
-          [
-            "1:1 app (EngVarta, Cambly)",
-            "Minutes, no course map. Little to practise if you cannot yet build the sentence.",
-          ],
-          ["25–40 student classroom", "1–2 minutes a week. Silence looks like attending."],
-          [
-            "Recorded video / AI chat",
-            "You talk to a screen that does not remember last Tuesday's v/w.",
-          ],
-          [
-            "Learn With Smile, ~6 learners",
-            "8–10 minutes an hour, a named teacher, ₹1,399/mo inclusive of taxes.",
-          ],
-        ],
-      },
-      { t: "h2", text: "Hindi and Bengali support" },
-      {
-        t: "p",
-        text: "School medium decided how much English you heard between 6 and 16. It did not decide whether you can run a conversation at 28. Many of our learners went to Hindi or Bengali medium schools. The class is in English; when a concept stalls, the teacher can explain it in Hindi or Bengali, then you go straight back to English. That support is part of Communication Fundamentals, not a separate course.",
-      },
-      { t: "h2", text: "What we will not promise" },
-      {
-        t: "ul",
+        t: "timeline",
         items: [
-          "No certificate. Indian interviews hear you. Visas read an exam-board score.",
-          "No 30-day fluency.",
-          "No job or salary outcome. Clearer speech removes one barrier. It is not a placement cell.",
+          {
+            when: "Months 1–2",
+            title: "Sentences about yourself",
+            text: "am, is, are. Your name, city, family and work. English word order, which differs from Hindi and Bengali.",
+          },
+          {
+            when: "Months 3–4",
+            title: "Your day",
+            text: "Present simple, asking the price, asking for directions, always and never.",
+          },
+          {
+            when: "Months 5–6",
+            title: "Yesterday and tomorrow",
+            text: "Past and future, a phone call, and 60 seconds on something you know well.",
+          },
         ],
+        say: "This is the plan for a typical batch. If you need longer, you add a month.",
       },
-      { t: "h2", text: "Your first sentences" },
+      { t: "h2", text: "Your first ten sentences" },
       {
         t: "example",
-        label: "Weeks 1–2: sentences you will use immediately",
+        label: "Change the words to yours, then say each one aloud",
         lines: [
-          "My name is … I live in … I work as … / I study …",
-          "Could you say that again, please?",
-          "Let me explain what I do in my job.",
-          "Sorry, I didn't follow. Could you speak a little slower?",
-          "Can I call you back in ten minutes?",
+          "My name is … I live in …",
+          "I work in a … / I am studying …",
+          "There are four people in my family.",
+          "I wake up at six. I go to work by bus.",
+          "How much is this?",
+          "Where is the bus stop, please?",
+          "I don’t understand. Please say it again.",
+          "I went to the market yesterday.",
+          "I will call you in the evening.",
+          "Thank you. See you tomorrow.",
         ],
       },
-      { t: "h2", text: "If you want to start on your own" },
+      { t: "h2", text: "Hindi or Bengali in the class" },
+      {
+        t: "p",
+        text: "In Basic Spoken English the teacher explains in Hindi or Bengali and you speak in English. Each 90-minute class has about 30 minutes on one grammar point and 60 minutes of speaking. As the months go on, the class uses less of your language. To see how sentences change from one language to the other, read the guide [in Hindi](/spoken-english-in-hindi) or [in Bengali](/spoken-english-in-bengali).",
+      },
+      { t: "h2", text: "Starting alone, without a class" },
       {
         t: "ul",
         items: [
-          "**Vocabulary apps** are fine for a word habit in the first month.",
-          "**YouTube teachers in Hindi or Bengali** explain basic grammar well, at no cost.",
-          "**AI voice chat** lets you say your first sentences to something that answers back.",
-          "**Move to a live class** when you can read simple sentences but cannot say them without notes: that gap needs someone to hear you and correct you.",
+          "YouTube teachers in Hindi or Bengali explain basic grammar well, and it costs nothing.",
+          "A vocabulary app is fine for the first few weeks. Say each new word inside a sentence.",
+          "Record your ten sentences and listen the next day. You will hear some mistakes yourself.",
+          "Join a live class when you can read simple sentences but cannot say them without looking. At that point you need someone to listen and correct you.",
         ],
       },
+      { t: "h2", text: "Who should wait, and what we do not promise" },
       {
-        t: "cta",
-        course: "/course-communication-fundamentals",
+        t: "ul",
+        items: [
+          "We teach learners aged 16 and above, in India. There are no classes for children.",
+          "There are 2 classes a week at fixed times. If you want a class every day, look elsewhere.",
+          "We give no certificate, no job promise and no date for fluency.",
+        ],
       },
+      { t: "cta", course: "/course-spoken-english" },
     ],
+  },
+  "/spoken-english-in-hindi": {
+    path: "/spoken-english-in-hindi",
+    eyebrow: "हिंदी में गाइड · Spoken English in Hindi",
+    breadcrumb: "Spoken English in Hindi",
+    h1: "English बोलना कैसे सीखें",
+    h1Accent: "हिंदी में पूरा प्लान",
+    standfirst:
+      "घर पर क्या करें, कौन-सी गलतियाँ छोड़ें, और क्लास की ज़रूरत कब है। फ़ीस और समय भी साफ़ लिखे हैं।",
+    shortAnswer:
+      "पहले छोटे वाक्य ज़ोर से बोलिए: कौन, काम, फिर बाकी बात (I work in a bank)। अपनी आवाज़ रिकॉर्ड कीजिए और किसी से गलतियाँ ठीक करवाइए। अगर एक पूरा वाक्य भी मुश्किल है, तो Basic Spoken English हिंदी में समझाकर सिखाया जाता है: 6 महीने का कोर्स, हफ़्ते में 2 लाइव क्लास, ₹1,199/माह, टैक्स सहित।",
+    image: IMG.speaking,
+    alt: "Adult learner practising spoken English in a live online class",
+    waMessage:
+      "Namaste, mujhe Basic Spoken English course (Hindi se English) ke baare mein jaanna hai. Please batch aur fees bataiye.",
+    ctaTitle: "WhatsApp पर हिंदी में पूछिए",
+    ctaBody: "अपना लेवल और समय बताइए। हम सही कोर्स और फ़ीस लिखकर भेजेंगे।",
+    faqTitle: "अक्सर पूछे जाने वाले सवाल",
+    body: hindiBody,
+  },
+  "/spoken-english-in-bengali": {
+    path: "/spoken-english-in-bengali",
+    eyebrow: "বাংলায় গাইড · Spoken English in Bengali",
+    breadcrumb: "Spoken English in Bengali",
+    h1: "ইংরেজি বলতে শিখুন",
+    h1Accent: "বাংলায় পুরো পরিকল্পনা",
+    standfirst:
+      "বাড়িতে কী করবেন, কোন ভুলগুলো ছাড়বেন, আর কখন ক্লাস দরকার। ফি আর সময়ও পরিষ্কার লেখা আছে।",
+    shortAnswer:
+      "আগে ছোট বাক্য জোরে বলুন: কে, কাজ, তারপর বাকি কথা (I work in a bank)। নিজের গলা রেকর্ড করুন আর কাউকে দিয়ে ভুল ঠিক করিয়ে নিন। একটা পুরো বাক্যও কঠিন হলে Basic Spoken English বাংলায় বুঝিয়ে শেখানো হয়: 6 মাসের কোর্স, সপ্তাহে 2টো লাইভ ক্লাস, ₹1,199/মাস, ট্যাক্স সহ।",
+    image: IMG.speaking,
+    alt: "Adult learner practising spoken English in a live online class",
+    waMessage:
+      "Nomoskar, ami Basic Spoken English course (Bangla theke English) somporke jante chai. Please batch ar fees janan.",
+    ctaTitle: "WhatsApp-এ বাংলায় জিজ্ঞাসা করুন",
+    ctaBody: "আপনার লেভেল আর সময় জানান। আমরা সঠিক কোর্স আর ফি লিখে পাঠাব।",
+    faqTitle: "প্রায়ই জিজ্ঞাসা করা প্রশ্ন",
+    body: bengaliBody,
   },
   "/intermediate-spoken-english-course-india": {
     path: "/intermediate-spoken-english-course-india",

@@ -31,8 +31,8 @@ const NEXT: { icon: IconName; title: string; line: string; to: string; hash?: st
 ];
 
 /**
- * One page for every address whose offer closed in December 2026 (the Hindi,
- * Bengali, medium and daytime-batch pages). Each path is in NOINDEX_PATHS: the
+ * One page for every address whose offer closed in December 2026 (the
+ * medium and daytime-batch pages). Each path is in NOINDEX_PATHS: the
  * page still opens for anyone holding the link and stays crawlable, so search
  * engines see `noindex, follow`; it is out of the sitemap, the llms files and
  * every internal link. Keep live until at least March 2027.

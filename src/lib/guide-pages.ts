@@ -112,35 +112,101 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
     ],
   },
-  // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
   "/spoken-english-in-hindi": {
     path: "/spoken-english-in-hindi",
-    title: "Spoken English in Hindi: This Page Has Closed",
+    lang: "hi-IN",
+    title: "Spoken English in Hindi | English Bolna Kaise Sikhe",
     description:
-      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
+      "English बोलना कैसे सीखें: वाक्य का सही क्रम, हिंदी बोलने वालों की आम गलतियाँ, घर का अभ्यास और 6 महीने का कोर्स। हिंदी में समझाने वाली लाइव क्लास, ₹1,199/माह।",
     shortTitle: "Spoken English in Hindi",
+    keywords: [
+      "spoken english in hindi",
+      "english bolna kaise sikhe",
+      "english speaking course in hindi",
+      "hindi se english bolna sikhe",
+      "english speaking course fees",
+      "english बोलना कैसे सीखें",
+    ],
     ogImage: "/og/spoken-english.jpg",
-    priority: 0.1,
-    changefreq: "yearly",
-    dateModified: "2026-12-17",
-    keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
-    breadcrumb: [{ name: "Spoken English in Hindi", path: "/spoken-english-in-hindi" }],
+    priority: 0.85,
+    changefreq: "monthly",
+    dateModified: "2026-12-24",
+    breadcrumb: [
+      { name: "Guides", path: "/guides" },
+      { name: "Spoken English in Hindi", path: "/spoken-english-in-hindi" },
+    ],
+    summary:
+      "Hindi-language guide to speaking English: how a Hindi sentence changes order in English, common mistakes Hindi speakers make, a 15-minute home routine, and when a live class helps. Basic Spoken English is explained in Hindi: 2 × 90-minute live classes a week, 6-month course, ₹1,199/month inclusive of taxes.",
+    faqs: [
+      {
+        q: "English बोलना सीखने में कितना समय लगता है?",
+        a: "शुरुआत कहाँ से है, इस पर निर्भर है। Basic Spoken English 6 महीने का कोर्स है और Communication Fundamentals 3 महीने का; दोनों बढ़ाए जा सकते हैं। 30 दिन में फ़्लुएंसी का दावा विज्ञापन है।",
+      },
+      {
+        q: "English speaking course kitne ka hai?",
+        a: "Learn With Smile mein Basic Spoken English ₹1,199/month hai, Communication Fundamentals ₹1,399/month, Interactive Speaking ₹1,599/month aur Intermediate English Communication ₹1,999/month. Sab tax ke saath, karib 6 logon ka live batch. Fees har mahine, koi auto-debit nahi.",
+      },
+      {
+        q: "क्या टीचर हिंदी में समझाते हैं?",
+        a: "Basic Spoken English में हाँ: टीचर हिंदी में समझाते हैं और आप English में बोलते हैं। बाकी कोर्स English में हैं; Communication Fundamentals में अटकने पर हिंदी में मदद मिलती है।",
+      },
+      {
+        q: "क्या घर पर बिना क्लास के English बोलना सीख सकते हैं?",
+        a: "शुरुआत कर सकते हैं: ज़ोर से बोलना, रिकॉर्ड करना और सुनकर दोहराना। लेकिन अपनी गलतियाँ खुद पकड़ना मुश्किल है। कुछ हफ़्ते बाद भी अटकते हैं, तो छोटा लाइव बैच मदद करता है।",
+      },
+      {
+        q: "कौन जॉइन कर सकता है?",
+        a: "भारत में रहने वाले 16 साल या उससे ऊपर के लोग। क्लास लाइव ऑनलाइन है, हफ़्ते में 2 दिन, हर क्लास 90 मिनट। यह रोज़ की क्लास नहीं है।",
+      },
+    ],
   },
-  // Closed December 2026: a ClosedPage, noindexed (src/lib/noindex.ts).
   "/spoken-english-in-bengali": {
     path: "/spoken-english-in-bengali",
-    title: "Spoken English in Bengali: This Page Has Closed",
+    lang: "bn-IN",
+    title: "Spoken English in Bengali | English Bolte Shikhun",
     description:
-      "This page has closed. Classes are now live online, in English, for learners 16+. Check your level or book a consultation to find the right course.",
+      "ইংরেজি বলতে শিখুন: বাক্যের সঠিক ক্রম, বাঙালিদের সাধারণ ভুল, বাড়ির অভ্যাস আর 6 মাসের কোর্স। বাংলায় বুঝিয়ে দেওয়া লাইভ অনলাইন ক্লাস, ₹1,199/মাস, ট্যাক্স সহ।",
     shortTitle: "Spoken English in Bengali",
+    keywords: [
+      "spoken english in bengali",
+      "english bolte shikhun",
+      "bengali to english speaking course",
+      "spoken english course in bengali fees",
+      "bangla theke english bola",
+      "ইংরেজি বলতে শিখুন",
+    ],
     ogImage: "/og/spoken-english.jpg",
-    priority: 0.1,
-    changefreq: "yearly",
-    dateModified: "2026-12-17",
-    keywords: [],
-    summary: "Closed December 2026. Classes are live online, in English, for learners 16+.",
-    breadcrumb: [{ name: "Spoken English in Bengali", path: "/spoken-english-in-bengali" }],
+    priority: 0.85,
+    changefreq: "monthly",
+    dateModified: "2026-12-24",
+    breadcrumb: [
+      { name: "Guides", path: "/guides" },
+      { name: "Spoken English in Bengali", path: "/spoken-english-in-bengali" },
+    ],
+    summary:
+      "Bengali-language guide to speaking English: how a Bengali sentence changes order in English, common mistakes Bengali speakers make (he/she, v/bh, s/sh), a 15-minute home routine, and when a live class helps. Basic Spoken English is explained in Bengali: 2 × 90-minute live classes a week, 6-month course, ₹1,199/month inclusive of taxes.",
+    faqs: [
+      {
+        q: "ইংরেজি বলতে শিখতে কত সময় লাগে?",
+        a: "কোথা থেকে শুরু করছেন তার ওপর নির্ভর করে। Basic Spoken English 6 মাসের কোর্স আর Communication Fundamentals 3 মাসের; দুটোই বাড়ানো যায়। 30 দিনে ফ্লুয়েন্সির দাবিটা বিজ্ঞাপন।",
+      },
+      {
+        q: "Spoken English course-er fees koto?",
+        a: "Learn With Smile-e Basic Spoken English ₹1,199/month, Communication Fundamentals ₹1,399/month, Interactive Speaking ₹1,599/month ar Intermediate English Communication ₹1,999/month. Sob tax soho, pray 6 joner live batch. Fees mashe mashe, kono auto-debit nei.",
+      },
+      {
+        q: "টিচার কি বাংলায় বোঝান?",
+        a: "Basic Spoken English-এ হ্যাঁ: টিচার বাংলায় বোঝান আর আপনি ইংরেজিতে বলেন। বাকি কোর্সগুলো ইংরেজিতে; Communication Fundamentals-এ আটকে গেলে বাংলায় সাহায্য মেলে।",
+      },
+      {
+        q: "ক্লাস কি কলকাতায় সামনাসামনি হয়?",
+        a: "না। সব ক্লাস লাইভ অনলাইন। কলকাতায় আমাদের একটা অফিস আছে, সেখানে আগে থেকে সময় নিয়ে দেখা করা যায়, কিন্তু সেটা ক্লাসরুম নয়।",
+      },
+      {
+        q: "কে জয়েন করতে পারেন?",
+        a: "ভারতে থাকা 16 বছর বা তার বেশি বয়সী যে কেউ। ক্লাস সপ্তাহে 2 দিন, প্রতিটা 90 মিনিট। এটা রোজকার ক্লাস নয়।",
+      },
+    ],
   },
   "/guides": {
     path: "/guides",
@@ -219,19 +285,19 @@ const NEW_GUIDES: Record<string, PageSeo> = {
   },
   "/spoken-english-for-beginners-india": {
     path: "/spoken-english-for-beginners-india",
-    title: "Understand English but Cannot Speak It? | Fundamentals",
+    title: "Spoken English for Beginners in India: Where to Start",
     description:
-      "First sentences from Hindi or Bengali, or a brush-up of the English you know. Live small batches, about 6 learners, from ₹1,199/month. See where to start.",
+      "Start spoken English from first sentences: what to learn each month, ten sentences to say today, and live classes explained in Hindi or Bengali, ₹1,199/mo.",
     shortTitle: "Beginners",
     keywords: [
       "spoken english for beginners in india",
-      "english brush up course online",
+      "basic spoken english course online",
       "english speaking classes for zero level",
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.85,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-24",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Beginners", path: "/spoken-english-for-beginners-india" },
@@ -245,7 +311,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
       {
         q: "I studied in a Hindi or Bengali school. Can I still join?",
-        a: "Yes. Most of our learners did. The class is English; when a concept stalls the teacher explains in Hindi or Bengali, then you go back to English. That support is part of Communication Fundamentals. If you want the whole class explained in your language, choose Basic Spoken English.",
+        a: "Yes. The class is English; when a concept stalls the teacher explains in Hindi or Bengali, then you go back to English. That support is part of Communication Fundamentals. If you want the whole class explained in your language, choose Basic Spoken English.",
       },
       {
         q: "What will I be able to do after 6 months?",

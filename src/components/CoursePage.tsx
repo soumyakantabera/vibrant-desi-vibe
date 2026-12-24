@@ -100,6 +100,21 @@ export type CourseData = {
 const RELATED_GUIDES: Record<string, { href: string; title: string; description: string }[]> = {
   "spoken-english": [
     {
+      href: "/spoken-english-in-hindi",
+      title: "Spoken English in Hindi (हिंदी में)",
+      description: "Word order, common mistakes and fees, written in Hindi.",
+    },
+    {
+      href: "/spoken-english-in-bengali",
+      title: "Spoken English in Bengali (বাংলায়)",
+      description: "Word order, common mistakes and fees, written in Bengali.",
+    },
+    {
+      href: "/blog/basic-spoken-english-or-communication-fundamentals",
+      title: "Basic or Fundamentals: which first?",
+      description: "Two starting courses side by side, and three questions to decide.",
+    },
+    {
       href: "/english-speaking-level-test",
       title: "1-minute English level check",
       description: "See where you would start before you book. No sign-up.",

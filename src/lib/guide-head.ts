@@ -44,6 +44,8 @@ export function cityHead(slug: string) {
 /** First published (git history of each route). */
 const GUIDE_PUBLISHED: Record<string, string> = {
   "/intermediate-spoken-english-course-india": "2026-10-30",
+  "/spoken-english-in-hindi": "2026-10-08",
+  "/spoken-english-in-bengali": "2026-10-08",
 };
 
 export function guideHead(path: string) {
@@ -60,7 +62,7 @@ export function guideHead(path: string) {
       description: page.description,
       url: abs(path),
       mainEntityOfPage: { "@type": "WebPage", "@id": abs(path) },
-      inLanguage: "en-IN",
+      inLanguage: page.lang ?? "en-IN",
       datePublished: GUIDE_PUBLISHED[path] ?? "2026-09-28",
       dateModified: page.dateModified ?? GUIDE_PUBLISHED[path] ?? "2026-09-28",
       author: {
