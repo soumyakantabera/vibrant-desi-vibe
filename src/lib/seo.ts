@@ -2023,12 +2023,14 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ],
   },
   "intermediate-english": {
-    title: "Intermediate English Communication Course for Work",
+    title: "Intermediate English Course Online for Working Adults",
     description:
-      "For working adults who speak English but slip on tenses and long answers. Grammar, speaking and workplace email, 2 live classes a week, about 6 learners.",
+      "Same grammar mistakes in meetings and emails? Live grammar and speaking in every class, 2 classes a week, about 6 learners, ₹1,999/month, 4 months.",
     ogDescription: "English that sounds finished at work.",
     shortTitle: "Intermediate English Communication",
     keywords: [
+      "intermediate english course online",
+      "intermediate spoken english course",
       "intermediate english speaking course",
       "english grammar and speaking course together",
       "english course for working professionals grammar",
@@ -2040,22 +2042,22 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "workplace english course india fees",
     ],
     ogImage: "/og/intermediate-english.jpg",
-    dateModified: "2026-12-16",
+    dateModified: "2026-12-24",
     summary:
       "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. A 4-month course, extendable if you need more time.",
     extraFaqs: [
       {
         q: "What does Intermediate English Communication cost?",
-        a: `₹1,999 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. ${FAIR_BILLING}`,
+        a: `₹1,999 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 4-month course comes to ₹7,996. ${FAIR_BILLING}`,
       },
     ],
   },
   "interactive-speaking": {
     // "Business English" moved to its own landing page, /course-business-english
     // (29 Nov 2026); this title keeps the freeze and speaking intent.
-    title: "Interactive Speaking: English for Meetings and Interviews",
+    title: "Freeze in Meetings? Interactive English Speaking Course",
     description:
-      "For people whose grammar is fine but who freeze in meetings, client calls and interviews. Live speaking practice, 2 classes a week, about 6 learners.",
+      "Your grammar is fine but you freeze in meetings, client calls and interviews. Live speaking practice, 2 classes a week, about 6 learners, ₹1,599/month.",
     ogDescription: "Your English is fine. Make it work under pressure.",
     shortTitle: "Interactive Speaking",
     keywords: [
@@ -2069,7 +2071,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "overcome english speaking fear india",
     ],
     ogImage: "/og/interactive-speaking.jpg",
-    dateModified: "2026-12-16",
+    dateModified: "2026-12-24",
     summary:
       "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. A 3-month course, one theme a month (Confident Conversations, Expanding Expression, Spontaneous Speaking), extendable if you need more time.",
     extraFaqs: [
@@ -2082,12 +2084,12 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
         a: "Yes, that is who it is for. Many learners read and write English well but freeze in conversation because they translate before speaking. Interactive Speaking has no grammar lesson: the full 90 minutes is speaking.",
       },
       {
-        q: "How long until I notice a difference?",
-        a: "Interactive Speaking is a 3-month course, one theme a month, extendable if you need more time. Progress depends on coming to both classes a week and practising between them. We do not promise fluency in a set number of days.",
+        q: "Should I take Interactive Speaking or Intermediate English Communication?",
+        a: "Choose by what goes wrong. If the sentence is ready in your head but does not come out when people are listening, take Interactive Speaking (₹1,599/month, 3 months). If you speak easily but the same grammar mistakes keep coming out, take Intermediate English Communication (₹1,999/month, 4 months). A teacher hears you before you pay and tells you which one fits.",
       },
       {
         q: "What does Interactive Speaking cost?",
-        a: `₹1,599 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. ${FAIR_BILLING}`,
+        a: `₹1,599 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 3-month course comes to ₹4,797. ${FAIR_BILLING}`,
       },
     ],
   },

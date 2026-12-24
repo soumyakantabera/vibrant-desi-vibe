@@ -452,12 +452,12 @@ export const COURSES: Record<string, CourseData> = {
         a: "Intermediate keeps a 30-minute grammar block in every class and covers all four skills: speaking, writing, active listening and reading. Interactive Speaking (₹1,599/month) has no grammar block: it is 90 minutes of speaking reps for people whose grammar is fine and who freeze anyway.",
       },
       {
-        q: "What happens in one class?",
-        a: "90 minutes, live, about 6 learners. The first 30 minutes are grammar: one structure, used in a sentence. The next hour is communication: timed turns, role-plays, listening tasks, discussion and short writing, using what you just learned.",
+        q: "Is this an advanced spoken English course?",
+        a: "No, it is an intermediate course, for people at around B1. Level names differ between institutes, so go by what you can do. You should already be able to talk about your work, with mistakes. If your grammar mostly holds and you only freeze in front of people, Interactive Speaking fits better. If you already speak easily in meetings and want finer style or a certificate, a specialist tutor or an exam board is the better choice.",
       },
       {
-        q: "Are the classes daily?",
-        a: "No. Intermediate English Communication has 2 live classes a week, 90 minutes each. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review.",
+        q: "How do I stop making the same grammar mistakes when I speak?",
+        a: "Find the few mistakes you repeat, learn the correct pattern, and use it while talking about your own work, with someone who hears the slip. That is how each class here is built: 30 minutes on one grammar point, then an hour of using it in speech and writing. The same point comes back in later classes.",
       },
       {
         q: "How long will it take me?",
@@ -602,12 +602,12 @@ export const COURSES: Record<string, CourseData> = {
         a: "Yes. Interactive Speaking includes live interview rounds: the 90-second pitch, HR questions and STAR answers, in a batch of about 6. If the interview is the only gap and you already talk, take GDPI & Interview Preparation: 13 classes in 4 weeks, ₹4,999.",
       },
       {
-        q: "Are the classes daily?",
-        a: "No. Interactive Speaking has 2 live classes a week, 90 minutes each. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review. Before an interview, GDPI & Interview Preparation runs 13 classes in 4 weeks.",
+        q: "Is a small group better than a one-to-one tutor for speaking in meetings?",
+        a: "It depends on what you need. A one-to-one tutor gives you more speaking time. In our batch of about 6 you speak for about 8 to 10 minutes in each hour, but in front of people who interrupt, disagree and ask questions, as in a real meeting. If you want only private classes, choose a one-to-one provider.",
       },
       {
         q: "How long is the course?",
-        a: "Interactive Speaking is a 3-month course, one theme a month: Confident Conversations, Expanding Expression, then Spontaneous Speaking, ending with a final presentation. If you need more time, you extend it month by month.",
+        a: "Interactive Speaking is a 3-month course, one theme a month: Confident Conversations, Expanding Expression, then Spontaneous Speaking, ending with a final presentation. If you need more time, you extend it month by month. Progress depends on coming to both classes and speaking between them, so we do not promise a date.",
       },
     ],
     visuals: {

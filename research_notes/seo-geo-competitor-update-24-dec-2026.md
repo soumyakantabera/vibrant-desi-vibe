@@ -183,7 +183,9 @@ Then search "learn with smile spoken english fees" once a week. Stop when no res
 
 ### Step 2. Show the right fee to the right buyer (mostly done, 24 December 2026)
 
-**Done:** 22 work, professional and interview pages name their own course and fee in the shared parts (`src/lib/work-pages.ts`); the articles among them link to `/course-business-english`; the comparison page has the four rivals, and says Cambly sells small groups. **Not done:** the work question at the top of the two course pages.
+**Done:** 22 work, professional and interview pages name their own course and fee in the shared parts (`src/lib/work-pages.ts`); the articles among them link to `/course-business-english`; the comparison page has the four rivals, and says Cambly sells small groups. **Not done:** the work question in the phone level test on the two course pages. That question is scored, so changing it would change the level result.
+
+**The two course pages, same day** (`/course-interactive-speaking`, `/course-intermediate-english`), limited to changes with a search, AI-answer or enquiry reason: titles and search lines in buyers' words with the problem or the buyer in them, the fee and length in the two-sentence answer, FAQs that answer "which of the two" and other buyer questions, links to Business English and the fee comparison, and guide links named as people search. Addresses, layout, syllabus and course names unchanged. Compare impressions, clicks and enquiries around 21 January 2027.
 
 **Four pages rewritten the same day** so each answers one buyer question first: `/blog/english-for-office-meetings` (speak in meetings with confidence), `/blog/english-mistakes-at-work` (avoid grammar mistakes while speaking), `/english-for-working-professionals-india` (which course suits working professionals) and `/intermediate-spoken-english-course-india` (intermediate or advanced). Addresses did not change. Compare their Search Console queries four weeks after they go live.
 

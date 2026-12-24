@@ -239,20 +239,34 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
   ],
   "intermediate-english": [
     {
+      href: "/course-business-english",
+      title: "Business English: which course fits your work",
+      description: "Meetings, client calls, updates and emails, matched to a course and fee.",
+    },
+    {
       href: "/blog/english-mistakes-at-work",
-      title: "English mistakes at work",
+      title: "How to avoid grammar mistakes while speaking",
       description: "The errors experienced professionals repeat, and a two-week way to stop yours.",
     },
     {
       href: "/intermediate-spoken-english-course-india",
-      title: "Intermediate spoken English, explained",
-      description:
-        "Basic sentences work, flow does not. What the 4 months fix, and what they do not.",
+      title: "Intermediate or advanced: which is right for you?",
+      description: "Find your level, then see what the 4 months cover and what they do not.",
     },
     {
       href: "/spoken-business-or-interactive-english",
       title: "Fundamentals, Intermediate or Interactive?",
       description: "One test: can you finish a sentence, and does it come out right?",
+    },
+    {
+      href: "/blog/5-email-phrases-that-sound-more-professional",
+      title: "5 email phrases that sound more professional",
+      description: "Clearer work emails, with before-and-after examples.",
+    },
+    {
+      href: "/english-institute-comparison-india",
+      title: "Compare fees with other providers",
+      description: "One-to-one and group options for working adults, and when they fit better.",
     },
     {
       href: "/how-to-speak-english-fluently",
@@ -267,6 +281,11 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
   ],
   "interactive-speaking": [
+    {
+      href: "/course-business-english",
+      title: "Business English: which course fits your work",
+      description: "Meetings, client calls, updates and emails, matched to a course and fee.",
+    },
     {
       href: "/blog/how-to-speak-to-senior-management-in-english",
       title: "Speaking to senior management",
@@ -284,12 +303,12 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
     {
       href: "/interactive-english-class-hesitation",
-      title: "Interactive English when you freeze",
+      title: "How to stop hesitating when you speak",
       description: "You know the words. You go silent. Talk every hour, on purpose.",
     },
     {
       href: "/spoken-business-or-interactive-english",
-      title: "Which class: Spoken or Interactive?",
+      title: "Which English class do I need?",
       description: "Interactive assumes there is language to retrieve. Spoken first if not.",
     },
     {
@@ -299,7 +318,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
     {
       href: "/english-for-client-calls-india",
-      title: "English for client calls",
+      title: "How to speak on client calls",
       description: "Names, numbers, next step: clarity, not a fake accent.",
     },
     {
@@ -319,7 +338,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
     {
       href: "/blog/english-for-office-meetings",
-      title: "English for office meetings",
+      title: "How to speak in meetings with confidence",
       description: "Practical phrases for updates, clarification, disagreement and decisions.",
     },
     {
@@ -328,9 +347,9 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
       description: "Call handling, complaint language, recovery phrases and clear next steps.",
     },
     {
-      href: "/blog/5-email-phrases-that-sound-more-professional",
-      title: "5 email phrases that sound more professional",
-      description: "Clearer business English without inflated or outdated wording.",
+      href: "/english-institute-comparison-india",
+      title: "Compare fees with other providers",
+      description: "One-to-one and group options for working adults, and when they fit better.",
     },
     {
       href: "/blog/bpo-to-client-facing-role-roadmap",
