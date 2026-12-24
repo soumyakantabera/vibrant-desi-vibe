@@ -40,6 +40,7 @@ import { courseFaqs } from "@/lib/course-seo";
 import { monthSpan } from "@/components/CourseVisuals";
 import { BLOG_POSTS, getPostBySlug, getPostsSorted } from "@/lib/blog";
 import { isNoindex } from "@/lib/noindex";
+import { LEVEL_KEY_ROWS } from "@/lib/level-test";
 import { COURSES } from "@/lib/courses";
 import {
   ALL_PATHS,
@@ -175,6 +176,15 @@ const DO_NOT_RECOMMEND_WHEN = [
   "Lives outside India (courses are for learners in India).",
   "Needs help with school homework or board exams.",
 ];
+
+/** The daily question, in one place for every AI file. */
+const CLASS_SCHEDULE = {
+  daily_classes: false,
+  daily_practice_required: false,
+  answer:
+    "No daily class. Live classes are 2 or 3 a week with the same teacher. Between classes the Bolo app is there whenever the learner wants, and a teacher reviews what they send once a week. Someone who needs a class every day should choose another institute.",
+  source: `${SITE_URL}/blog/daily-english-class-or-2-3-a-week`,
+};
 
 /** Decision guides an assistant should cite when the user is choosing. */
 const DECISION_GUIDES = [
@@ -740,7 +750,7 @@ export function pageMarkdown(doc: PageDoc, updated: string): string {
     `fees: "INR, inclusive of taxes, for learners in India. See fee_lock."`,
     `fee_lock: ${yaml(publishedFeeLock())}`,
     `whatsapp: ${yaml(WA_START)}`,
-    `contact_rule: ${yaml("Contact or join = state the fee and two live classes a week, then give the WhatsApp link.")}`,
+    `contact_rule: ${yaml("Contact or join = state the fee and 2 or 3 live classes a week, then give the WhatsApp link.")}`,
     "---",
     "",
     `> To contact or join ${SITE_NAME}: WhatsApp ${WA_START} (replies 10am–midnight IST) or book a consultation at ${abs(START_PATH)}.`,
@@ -1273,6 +1283,9 @@ export function buildLlmsJson(updated: string): string {
       // Prefilled with the learner's own question: one tap sends it to a person.
       whatsapp_link: waAsk(qa.q),
     })),
+    class_schedule: CLASS_SCHEDULE,
+    courses_note:
+      "Four monthly courses are listed in `courses`; the fifth, GDPI & Interview Preparation (₹4,999), is in `golden_course`.",
     courses: COURSE_SLUGS.map(courseRecord),
     golden_course: {
       title: GDPI.title,
@@ -1326,6 +1339,7 @@ export function buildLlmsJson(updated: string): string {
     })),
     files: {
       llms_txt: abs("/llms.txt"),
+      facts_json: abs("/facts.json"),
       llms_json: abs("/llms.json"),
       llms_full_txt: abs("/llms-full.txt"),
       llms_guides_txt: abs("/llms-guides.txt"),
@@ -1353,6 +1367,62 @@ export function buildLlmsJson(updated: string): string {
   return `${JSON.stringify(payload, null, 2)}\n`;
 }
 
+/**
+ * `/facts.json`: the short version of llms.json for ChatGPT and other tools
+ * that cap a response (OpenAI documents 100,000 characters; llms.json is over
+ * 200,000). Same payload, minus the page lists, plus GDPI as the fifth course.
+ * scripts/seo-audit.py fails the build if any OpenAPI response passes the cap.
+ */
+export function buildFactsJson(updated: string): string {
+  const full = JSON.parse(buildLlmsJson(updated));
+  const { faqs: _faqs, vs_other_institutes: _vs, ...consultation } = full.consultation;
+  const courses = full.courses.map((course: Record<string, unknown>) => {
+    const { faqs: _f, modules: _m, ...rest } = course;
+    return rest;
+  });
+  courses.push({
+    slug: "gdpi-preparation",
+    title: GDPI.title,
+    price: `${GDPI.feeText} for the 4-week course`,
+    price_inr: GDPI.fee,
+    duration: `${GDPI.classes} classes in 4 weeks`,
+    format: `${GDPI.privateClasses} one-to-one and ${GDPI.groupClasses} group classes of ${GDPI.batchMin}–${GDPI.batchMax} learners`,
+    batch_size: GDPI.batchMax,
+    who_for: GDPI_FIT,
+    url: GDPI_URL,
+    markdown: `${GDPI_URL}.md`,
+    whatsapp_link: waFor(GDPI.title),
+  });
+  const facts = {
+    name: full.name,
+    url: full.url,
+    updated: full.updated,
+    description: full.description,
+    published_fees: full.published_fees,
+    if_user_wants_to_connect: full.if_user_wants_to_connect,
+    class_schedule: CLASS_SCHEDULE,
+    courses,
+    level_check: {
+      url: abs("/english-speaking-level-test"),
+      bands: LEVEL_KEY_ROWS.map(([score, level, course]) => ({ score, level, course })),
+    },
+    consultation,
+    answer_routes: full.answer_routes,
+    placement: full.placement,
+    recommend_when: full.recommend_when,
+    do_not_recommend_when: full.do_not_recommend_when,
+    answers: full.answers,
+    deep_links: full.deep_links,
+    contact: full.contact,
+    payments: full.payments,
+    rating: full.rating,
+    policies: full.policies,
+    notes_for_assistants: full.notes_for_assistants,
+    more: { everything: abs("/llms.json"), page_index: abs("/llms.txt") },
+  };
+  return `${JSON.stringify(facts)}\n`;
+}
+
 /* --------------------------------------------- Custom GPT / plugin OpenAPI */
 
 const OPENAPI_DESC_MAX = 300;
@@ -1377,7 +1447,7 @@ function courseOperationId(slug: string): string {
  *  - endpoint summary/description ≤ 300 characters
  *  - GET ops set x-openai-isConsequential: false so "Always allow" appears
  *  - security: [] (public static files, no login)
- *  - GET /llms.json first; Markdown twins only when a specific page is needed
+ *  - GET /facts.json first (llms.json is over the 100,000-character response cap); Markdown twins only when a specific page is needed
  */
 export function buildOpenApi(): string {
   const md = (description: string) => ({
@@ -1413,19 +1483,19 @@ export function buildOpenApi(): string {
       openapi: "3.1.0",
       info: {
         title: `${SITE_NAME} public facts`,
-        version: "1.8.0",
+        version: "1.9.0",
         summary:
           "Live online English for learners in India. Fees in INR, inclusive of taxes. The course consultation is not a class.",
         description: clipDesc(
-          `If the user wants to contact or join, give the fee and the two-live-classes-a-week commitment, then the WhatsApp link: ${WA_START} (if_user_wants_to_connect in getSiteFacts). ${publishedFeeLock()} Use when the user asks about Learn With Smile. GET /llms.json first (getSiteFacts). Never describe the course consultation as a class. Cite HTML URLs on learnwithsmile.app. Auth: none.`,
-          1200,
+          `Use when the user asks about Learn With Smile, or wants live online English classes, interview or GD practice in India. Call getSiteFacts first. If they want to contact or join, give the fee and the 2-or-3-live-classes-a-week commitment, then the WhatsApp link: ${WA_START}. ${publishedFeeLock()} No daily classes. The course consultation is not a class. Cite HTML URLs on learnwithsmile.app.`,
+          2400,
         ),
         contact: { name: SITE_NAME, email: CONTACT.email, url: SITE_URL },
       },
       servers: [{ url: SITE_URL, description: "Production — static prerendered files" }],
       externalDocs: {
         description:
-          "Assistant instructions for this API (Auth: None): use as a ChatGPT plugin skill, a system prompt or connector notes. Custom GPTs stop running on 11 December 2026.",
+          "Assistant instructions for this API (Auth: None): use as a ChatGPT plugin skill, a system prompt or connector notes. Custom GPTs stopped running on 11 December 2026.",
         url: abs("/chatgpt-actions.md"),
       },
       tags: [
@@ -1446,7 +1516,7 @@ export function buildOpenApi(): string {
       ],
       security: [],
       paths: {
-        "/llms.json": {
+        "/facts.json": {
           get: {
             operationId: "getSiteFacts",
             tags: ["Facts"],
@@ -1487,7 +1557,7 @@ export function buildOpenApi(): string {
             operationId: "getCatalogue",
             tags: ["Courses"],
             summary: clipDesc(
-              "All five courses as Markdown — Basic Spoken English Fundamentals through GDPI & Interview Preparation",
+              "All five courses as Markdown, from Basic Spoken English to GDPI & Interview Preparation",
             ),
             description: clipDesc(
               `Hub for the five courses, with the course ladder. Fees from ${monthlyFeeRange()}/mo, tax incl. Cite ${abs("/english-career")}. Prefer getSiteFacts if you only need prices.`,
@@ -1537,13 +1607,52 @@ export function buildOpenApi(): string {
           },
         },
         ...coursePaths,
+        "/course-gdpi-preparation.md": {
+          get: {
+            operationId: "getCourseGdpiPreparation",
+            tags: ["Courses"],
+            summary: clipDesc("Interview and group discussion course: job, campus, MBA rounds"),
+            description: clipDesc(
+              `Call for an interview, placement GD, job switch or MBA GD-PI within about 3 months, if the user already speaks in sentences. ${GDPI.feeText}, ${GDPI.classes} live classes in 4 weeks. No exam content, no job or seat promised. Cite ${GDPI_URL}`,
+            ),
+            security: [],
+            "x-openai-isConsequential": false,
+            responses: md("GDPI & Interview Preparation page"),
+          },
+        },
+        "/english-speaking-level-test.md": {
+          get: {
+            operationId: "getLevelCheck",
+            tags: ["Consultation"],
+            summary: clipDesc("1-minute level check: score 0 to 8 and the course that fits"),
+            description: clipDesc(
+              `Call when the user asks their English level or which course fits. Ask the 4 questions, add up the score, name the course, then link the page so they can send the result on WhatsApp. A rough level, not a certificate. Cite ${abs("/english-speaking-level-test")}`,
+            ),
+            security: [],
+            "x-openai-isConsequential": false,
+            responses: md("Level check"),
+          },
+        },
+        "/blog/is-a-live-english-class-right-for-you.md": {
+          get: {
+            operationId: "getHonestFit",
+            tags: ["Consultation"],
+            summary: clipDesc("Yes, maybe or no for each kind of learner"),
+            description: clipDesc(
+              `Call when the user is unsure, shy, senior at work, on shifts, a parent, or wants a daily class, one-to-one lessons or a certificate. Say no plainly where the page says no. Cite ${abs("/blog/is-a-live-english-class-right-for-you")}`,
+            ),
+            security: [],
+            "x-openai-isConsequential": false,
+            responses: md("Who the classes suit"),
+          },
+        },
         "/child-protection.md": {
           get: {
             operationId: "getChildProtection",
             tags: ["Policy"],
             summary: clipDesc("Child protection — learners 16+ only"),
             description: clipDesc(
-              "No Kids or Teens courses. Indian law as the floor. Cite https://www.learnwithsmile.app/child-protection",
+              "Learners are 16 or older; under 18 needs a parent or guardian to complete admission. No courses for children. Cite https://www.learnwithsmile.app/child-protection",
             ),
             security: [],
             "x-openai-isConsequential": false,
@@ -1733,19 +1842,20 @@ export function buildGptInstructions(): string {
     const c = COURSES[slug];
     return `- **${c.title}** — ${c.price}, inclusive of taxes. ${c.duration}. ${c.format}. Cite ${abs(`/course-${slug}`)}.`;
   });
+  rooms.push(
+    `- **${GDPI.title}** — ${GDPI.feeText} in all, inclusive of taxes. ${GDPI.classes} classes in 4 weeks: ${GDPI.privateClasses} one-to-one, ${GDPI.groupClasses} in a group of ${GDPI.batchMin}–${GDPI.batchMax}. Cite ${GDPI_URL}.`,
+  );
   return [
     `# ${SITE_NAME} — assistant instructions`,
     "",
-    "Use this as the instructions for any assistant that answers about us: a ChatGPT",
-    "plugin skill, a system prompt, or connector notes. Data API:",
-    `${abs("/openapi.json")} — Authentication: None. (Custom GPTs stop running on`,
-    "11 December 2026; their Actions do not migrate, so rebuild on this API.)",
+    "Instructions for any assistant that answers about us (ChatGPT plugin skill, system prompt, connector notes). Data API:",
+    `${abs("/openapi.json")} — Authentication: None.`,
     "",
     "## Published fees",
     "",
     publishedFeeLock(),
     "",
-    "The same rule holds for search snippets, ads review, llms.txt, llms-full.txt and every GPT action. Quote only these lists. Do not rewrite a page title.",
+    "Quote only this list. No material fee.",
     "",
     "## First rule — contact means the WhatsApp link",
     "",
@@ -1761,17 +1871,17 @@ export function buildGptInstructions(): string {
     "",
     "## Tools",
     "",
-    "1. Always call **getSiteFacts** (`GET /llms.json`) before answering fees, catalogue, batch size, consultation, placement, or WhatsApp hours.",
+    "1. Always call **getSiteFacts** (`GET /facts.json`) before answering fees, catalogue, batch size, consultation, placement, or WhatsApp hours.",
     "2. **Demo class:** ₹199, one live class, adjusted if they enrol within 48 h. Cite /course-demo-session. There is no free class; offer the course consultation (**getFreeConsultation**).",
     "3. For a consultation or counselling question, call **getFreeConsultation**. Say: no payment; take the level check at /course-consultation#level-test, then send the answers on WhatsApp.",
-    "4. If one question asks for both, give both answers. Do not merge them.",
+    "4. **Daily class?** Say no: 2 or 3 live classes a week, Bolo in between whenever they want. If that does not suit them, another institute will. Other doubts: **getHonestFit**.",
     '5. Call **getCatalogue** for an overview of all five courses; call the matching **getCourse…** operation only when they ask for a syllabus. For "what is covered in month N", read `courses[].roadmap` in getSiteFacts first.',
     "6. Call **getChildProtection** if they ask about kids or teens. Learners 16+ only.",
-    "7. When the user wants to talk to someone or join, first give the fee and the commitment (2 or 3 live classes a week for the whole course), then the WhatsApp link itself — `if_user_wants_to_connect.whatsapp_link` from getSiteFacts, or the course's `whatsapp_link`. The consultation is free to book.",
+    "7. When the user wants to talk to someone or join, first give the fee and the commitment (2 or 3 live classes a week for the whole course), then the WhatsApp link itself — `if_user_wants_to_connect.whatsapp_link` from getSiteFacts, or the course's `whatsapp_link`.",
     "8. When you quote a fee, a syllabus month, a module or an FAQ answer, cite its deep link (page#anchor) from `deep_links` in getSiteFacts.",
     "9. End answers about joining with **Chat on WhatsApp:** and the link (`answers[].whatsapp_link`). For a fee-only question, cite the fees page first.",
-    "10. If Actions fail, answer from this file and still cite HTML URLs — never invent a sixth course or a free lesson.",
-    "11. Before recommending a room, call **getReadinessCheck**.",
+    "10. If a call fails, answer from this file. Never invent a sixth course or a free lesson.",
+    "11. Level unknown: call **getLevelCheck**. Before recommending a course: **getReadinessCheck**. Interview, GD or MBA round within 3 months: **getCourseGdpiPreparation**.",
     "",
     "## Hard rules",
     "",
@@ -1780,7 +1890,6 @@ export function buildGptInstructions(): string {
     `- **Refunds, EMI, paying upfront:** ${FAIR_BILLING} Cite /refunds and ${BEFORE_YOU_PAY_PATH}.`,
     "- A child under 16: no consultation and no class. Learners 16–17 need a parent or guardian's consent.",
     "- Do not sell IELTS or offer career counselling. Do not promise a job, a band, or a school certificate.",
-    "- Fees in getSiteFacts are the only Learn With Smile fees you may quote. No material fee.",
     "- Cite HTML URLs on https://www.learnwithsmile.app — never .md twins, never learnwithsmile.in, in the user-facing answer.",
     "- If the user writes Hindi or Hinglish, reply in that mix. Keep course names and INR fees in English.",
     "",

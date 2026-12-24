@@ -248,12 +248,20 @@ for path, ops in api.get("paths", {}).items():
     for verb, op in ops.items():
         if not isinstance(op, dict):
             continue
+        body = read(f"{D}{path}")
+        if not body:
+            err(f"openapi {verb} {path}: file is missing")
+        elif len(body) > 100_000:
+            err(f"openapi {verb} {path}: response {len(body)} chars (ChatGPT limit 100,000)")
         if not op.get("operationId"):
             err(f"openapi {verb} {path}: no operationId")
         if len(op.get("description", "")) > 300:
             err(f"openapi {verb} {path}: description {len(op['description'])} chars (GPT limit 300)")
         if len(op.get("summary", "")) > 300:
             err(f"openapi {verb} {path}: summary too long")
+facts = json.loads(read(f"{D}/facts.json"))
+if len(facts.get("courses", [])) != 5:
+    err(f"facts.json lists {len(facts.get('courses', []))} courses, not 5")
 if not api.get("servers"):
     err("openapi.json: no servers")
 plugin = json.loads(read(f"{D}/ai-plugin.json"))

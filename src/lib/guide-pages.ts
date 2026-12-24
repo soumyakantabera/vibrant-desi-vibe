@@ -217,12 +217,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     keywords: [
       "spoken english class guides india",
       "english class fees india",
-      "which english course should i take",
-      "english course consultation vs demo class",
       "what happens in an english course consultation",
-      "help choose spoken english course india",
-      "interview preparation course online india",
-      "business english course india fees",
       "spoken english for working professionals india",
     ],
     ogImage: "/og/spoken-english.jpg",
@@ -336,7 +331,6 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       "english grammar mistakes while speaking",
       "how to stop saying um and ah in english",
       "lsrw skills english course online",
-      "advanced spoken english course online india",
     ],
     ogImage: "/og/intermediate-english.jpg",
     priority: 0.85,
@@ -524,7 +518,6 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     shortTitle: "Is it genuine?",
     keywords: [
       "is learn with smile genuine",
-      "learn with smile reviews",
       "learn with smile legit or fake",
       "learn with smile kolkata spoken english review",
       "is online spoken english class worth it india",

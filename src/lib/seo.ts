@@ -339,7 +339,7 @@ export const PACKAGE_KEYWORDS = [
 
 /** Products: Basic Spoken English (₹1,199) and Communication Fundamentals (₹1,399). */
 export const SPOKEN_KEYWORDS = [
-  "spoken english class for zero level students",
+  "basic spoken english course online india",
   "6 month spoken english course india",
   "spoken english classes online with live teacher",
   "spoken english course fees in india 2026",
@@ -641,7 +641,7 @@ export const CLUSTER_INTENT = {
     intent: "commercial",
     funnel: "consider",
     job: "Starting from first sentences: Basic Spoken English, explained in Hindi or Bengali, ₹1,199/month, 2 classes a week (/course-spoken-english). Knows some English, or learnt it and lost it: needs the basics brushed up and speaking practice. Wants a live teacher, 3 classes a week, ₹1,399/month.",
-    land: "/course-communication-fundamentals",
+    land: "/course-spoken-english",
     next: "Book a consultation",
   },
   intermediate: {
@@ -824,20 +824,17 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/english-career": {
     path: "/english-career",
-    title: "English & Career | Master In-Demand Skills",
+    title: "Live English Courses in India: 5 Courses and Fees",
     description:
       "Five live courses from ₹1,199/month, tax included, billed one month at a time. Not sure which? Take the 1-minute level check, then book a course consultation.",
     shortTitle: "English & Career Courses",
     keywords: [
-      ...INTERVIEW_KEYWORDS,
-      ...WORKPLACE_KEYWORDS,
-      ...SPOKEN_KEYWORDS,
-      ...INTERMEDIATE_KEYWORDS,
       "online english course list india",
       "english course fees comparison india",
-      "which english course should i take",
-      "ielts vs spoken english course",
-      ...CORE_KEYWORDS,
+      "live online english courses india",
+      "spoken english course levels",
+      "english courses for working professionals and students",
+      "basic to advanced spoken english course online",
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.9,
@@ -867,9 +864,9 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/bolo": {
     path: "/bolo",
-    title: "Bolo App: English Practice Whenever You Want, With Teacher Review",
+    title: "Bolo App: English Practice With a Weekly Teacher Review",
     description:
-      "Bolo, the Learn With Smile practice app: grammar, vocabulary, reading and speaking sets whenever you want, video lessons, weekly teacher review. In every course fee.",
+      "Bolo, the Learn With Smile practice app: grammar, vocabulary, reading and speaking sets whenever you want, video lessons, a weekly teacher review.",
     shortTitle: "Bolo app",
     keywords: [
       "bolo english practice app",
@@ -1053,7 +1050,6 @@ const RAW_PAGES: Record<string, PageSeo> = {
     shortTitle: "Blog",
     keywords: [
       "which spoken english course should i take",
-      "is spoken english course worth it",
       "english tutor vs group class",
       "english learning tips india",
       "ielts writing task 2 template band 7",
@@ -1070,7 +1066,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/course-consultation": {
     path: CONSULTATION_PATH,
-    title: "Course Consultation: Talk to an English Teacher Before You Join",
+    title: "Course Consultation: Talk to a Teacher Before You Join",
     description:
       "Take the 1-minute level check, then a live consultation with an English teacher: hear your level and get your course, batch and fee in writing.",
     ogDescription: "Hear your level from a teacher. Then pick one course.",
@@ -1078,7 +1074,6 @@ const RAW_PAGES: Record<string, PageSeo> = {
     keywords: [
       "spoken english course consultation",
       "english course counselling india",
-      "which spoken english course should i join",
       "talk to english teacher before joining",
       "english speaking level check with teacher",
       "spoken english course advice whatsapp",
@@ -1281,7 +1276,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/spoken-english-classes-kolkata": {
     path: "/spoken-english-classes-kolkata",
-    title: "Spoken English Classes in Kolkata for Students and Professionals",
+    title: "Spoken English Classes in Kolkata: Students and Work",
     description:
       "Live online spoken English for Kolkata students and working adults, from a team with an office on Raja Ram Mohan Roy Road. 2 or 3 classes a week.",
     ogDescription: "Kolkata's spoken English class, live online, with an office you can visit.",
@@ -1525,7 +1520,6 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "veta spoken english fees",
       "eec spoken english kolkata",
       "best english class for working professionals india",
-      "english course consultation vs demo class",
       "learn with smile vs engvarta vs british council",
       "planetspark vs spoken english adults india",
       "planetspark for kids not adults",
@@ -1584,9 +1578,6 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "fundamentals or intermediate english course",
       "intermediate vs interactive english class",
       "english course picker india",
-      "which english course consultation",
-      "help choose spoken english course india",
-      "spoken english course consultation vs demo class",
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.85,
@@ -1991,9 +1982,12 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ogDescription: "You know some English. Now say it.",
     shortTitle: "Communication Fundamentals",
     keywords: [
-      ...SPOKEN_KEYWORDS,
-      ...PACKAGE_KEYWORDS.slice(0, 6),
+      "understand english but cannot speak course",
+      "communication skills course online india",
+      "english speaking course for college students india",
       "spoken english classes online india",
+      "how to start speaking english course",
+      "english speaking course 3 days a week",
       "english communication course for learners india",
       "live english speaking class with hindi bengali help",
     ],
@@ -2009,14 +2003,17 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     ],
   },
   "intermediate-english": {
-    title: "Intermediate English Communication: All Four Skills, Towards B2",
+    title: "Intermediate English Communication Course for Work",
     description:
-      "Speaking, listening, reading, writing and grammar for learners at around B1. Live online, 2 classes a week, small batches.",
+      "For working adults who speak English but slip on tenses and long answers. Grammar, speaking and workplace email, 2 live classes a week, about 6 learners.",
     ogDescription: "English that sounds finished at work.",
     shortTitle: "Intermediate English Communication",
     keywords: [
-      ...INTERMEDIATE_KEYWORDS,
-      "spoken english classes online india",
+      "intermediate english speaking course",
+      "english grammar and speaking course together",
+      "english course for working professionals grammar",
+      "improve english fluency and grammar online india",
+      "b1 b2 english speaking course online india",
       "professional email writing course english",
       "business english email writing course india",
       "english grammar for office communication",
@@ -2036,12 +2033,21 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "interactive-speaking": {
     // "Business English" moved to its own landing page, /course-business-english
     // (29 Nov 2026); this title keeps the freeze and speaking intent.
-    title: "Interactive Speaking: Spoken English for Interviews and Meetings",
+    title: "Interactive Speaking: English for Meetings and Interviews",
     description:
-      "For learners whose grammar is fine but who freeze under pressure: group discussions, interviews, meetings. Live online, 2 classes a week.",
+      "For people whose grammar is fine but who freeze in meetings, client calls and interviews. Live speaking practice, 2 classes a week, about 6 learners.",
     ogDescription: "Your English is fine. Make it work under pressure.",
     shortTitle: "Interactive Speaking",
-    keywords: [...INTERACTIVE_KEYWORDS, ...WORKPLACE_KEYWORDS, ...PACKAGE_KEYWORDS.slice(8)],
+    keywords: [
+      "interactive english speaking course",
+      "english for meetings and presentations course",
+      "english for client calls training india",
+      "group discussion practice class online",
+      "english speaking course for working professionals india",
+      "english speaking course for managers",
+      "speak confidently in meetings course",
+      "overcome english speaking fear india",
+    ],
     ogImage: "/og/interactive-speaking.jpg",
     dateModified: "2026-12-16",
     summary:
@@ -2784,6 +2790,7 @@ export function blogPostHead(post: BlogPost): HeadResult {
       about: post.relatedCourses.map((course) => ({
         "@type": "Course",
         "@id": `${abs(course)}#course`,
+        name: Object.values(LINEUP).find((c) => c.path === course)?.name ?? course,
         url: abs(course),
       })),
       ...(post.sources?.length

@@ -175,7 +175,7 @@ scenario("llms.txt is the fact block plus course facts", [
     ("₹999" not in lt and "free consultation" not in lt.lower(), "old offer wording"),
 ])
 oa = json.loads(read("openapi.json"))
-scenario("ChatGPT Action has getReadinessCheck", [(oa["info"]["version"] == "1.8.0", "version"), ("getReadinessCheck" in json.dumps(oa), "missing op")])
+scenario("ChatGPT Action has getReadinessCheck", [(oa["info"]["version"] == "1.9.0", "version"), ("getReadinessCheck" in json.dumps(oa), "missing op")])
 ga = read("chatgpt-actions.md")
 scenario("GPT instructions fit the 8,000-char limit", [(len(ga) <= 8000, f"{len(ga)} chars")])
 scenario("GPT instructions mention readiness", [("getReadinessCheck" in ga, "missing")])

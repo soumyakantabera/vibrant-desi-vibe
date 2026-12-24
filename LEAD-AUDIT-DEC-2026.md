@@ -73,6 +73,18 @@ Every lead path was tested in a browser, then the market for Intermediate, Inter
 
 **Do this in January:** post the MBA and appraisal pages on LinkedIn and the Google Business Profile; ask past GDPI and Interactive learners for one introduction each; write to 10 college placement cells and MBA clubs with the GDPI page. Label these chats separately and count attended consultations.
 
+## Third pass: ChatGPT, JSON-LD, titles and keywords (24 December 2026)
+
+| Found | Done |
+| --- | --- |
+| `getSiteFacts` returned 226,669 characters. OpenAI documents a limit of 100,000 | New `/facts.json`, about 80,000 characters, with all five courses. The build fails if any response passes the limit |
+| No ChatGPT operation for GDPI, the level check or "is this right for me" | Added. The instructions now list GDPI and answer the daily-class question |
+| GDPI JSON-LD had another name and no age range or image | Same name as the site, 16+, share image |
+| Seven titles or descriptions were too long or vague | Shortened; the courses page now says what it is |
+| About 25 keyword phrases were shared by two or three pages | Each main phrase now has one page |
+
+**What this can and cannot do.** Custom GPTs and their Actions stopped on 11 December 2026 ([OpenAI help](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)), so the Actions file only helps tools that read OpenAPI. A ChatGPT plugin would need a separate server; this site has none. Google ignores the keywords tag, and stopped showing FAQ rich results in May 2026 ([Search Engine Land](https://searchengineland.com/google-to-no-longer-support-faq-rich-results-476957)). Clear pages, correct facts and reviews matter more than any of these tags.
+
 ## What only the owner can do, in this order
 
 1. **Merge the pull request.** Nothing above works until it is live.

@@ -1376,7 +1376,6 @@ const RAW_POSTS: BlogPost[] = [
     keywords: [
       "spoken english or ielts",
       "ielts vs spoken english course india",
-      "which english course should i take",
       "course consultation choose english course",
     ],
     shortAnswer:
@@ -1490,6 +1489,12 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-12-17",
     readingTime: 6,
     wordCount: 977,
+    keywords: [
+      "english for bpo calls",
+      "customer support english phrases",
+      "how to handle angry customer in english",
+      "english for call center job india",
+    ],
     relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
   },
   {
@@ -1507,6 +1512,11 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-12-17",
     readingTime: 8,
     wordCount: 1560,
+    keywords: [
+      "how to reduce hesitation in english",
+      "filler words in english speaking",
+      "habits to improve english speaking",
+    ],
     relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
   },
   {
@@ -1556,6 +1566,11 @@ const RAW_POSTS: BlogPost[] = [
     dateModified: "2026-12-19",
     readingTime: 7,
     wordCount: 1476,
+    keywords: [
+      "professional email phrases in english",
+      "email phrases for office",
+      "how to write professional email in english",
+    ],
     relatedCourses: ["/course-interactive-speaking"],
     shortAnswer:
       "Swap sorry-for-the-delay, do-the-needful, revert, stacked hedges and kindly-find-attached for a verb, an owner and a deadline.",

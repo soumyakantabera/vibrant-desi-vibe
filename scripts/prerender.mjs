@@ -37,6 +37,7 @@ const {
   buildLlmsFullTxt,
   LLMS_PART_FILES,
   buildLlmsJson,
+  buildFactsJson,
   buildOpenApi,
   buildAiPlugin,
   buildGptInstructions,
@@ -503,6 +504,7 @@ for (const [part, file] of Object.entries(LLMS_PART_FILES)) {
   writeFile(file, buildLlmsFullTxt(docs, today, part));
 }
 writeFile("llms.json", llmsJson);
+writeFile("facts.json", buildFactsJson(today));
 {
   const abs = (p) => `${SITE_URL}${p === "/" ? "" : p}`;
   const total = pageAnchors.reduce((n, p) => n + p.anchors.length, 0);
@@ -585,6 +587,7 @@ const rupeeLists = [
   "llms.txt",
   "llms-full.txt",
   "llms.json",
+  "facts.json",
   "openapi.json",
   "chatgpt-actions.md",
   "ai-plugin.json",

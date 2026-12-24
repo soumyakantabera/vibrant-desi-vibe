@@ -288,7 +288,7 @@ export const STATES: StateInfo[] = [
         a: "Yes, in Communication Fundamentals, when you are stuck; the class stays in English. 3 live classes a week, ₹1,399/month inclusive of taxes. You attend from anywhere in NCR; no commute.",
       },
     ],
-    title: "Spoken English for Interviews and Work in Delhi NCR | Live Online",
+    title: "Spoken English for Interviews and Work in Delhi NCR",
     description:
       "Live online classes for students and working adults in Delhi, Gurugram and Noida: interviews, meetings and presentations. Evening and night slots.",
     updated: "2026-12-17",

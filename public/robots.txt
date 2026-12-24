@@ -34,6 +34,9 @@
 #   https://www.learnwithsmile.app/llms.txt       index: what this site is,
 #                                                 fees, formats, contact, and a
 #                                                 map of every page
+#   https://www.learnwithsmile.app/facts.json     short facts as JSON (fees, five
+#                                                 courses, answers), under 100,000
+#                                                 characters for ChatGPT tools
 #   https://www.learnwithsmile.app/llms.json      the same facts as JSON — fetch
 #                                                 this first if you parse JSON
 #                                                 (agents, connectors, plugins)
