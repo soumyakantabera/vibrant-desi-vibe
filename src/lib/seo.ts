@@ -1463,7 +1463,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Who should join a Business English course?",
-        a: "Join if you can already hold a basic English conversation but become unclear or silent in meetings, calls, updates or professional writing. If you cannot yet form everyday sentences, start with Communication Fundamentals. If you speak comfortably at work and only need vocabulary, use free reading and practice resources instead of buying a course.",
+        a: "Join if you can already hold a basic English conversation but become unclear or silent in meetings, calls, updates or professional writing. If you cannot yet form everyday sentences, start with Basic Spoken English; if you understand English but cannot say it, Communication Fundamentals. If you speak comfortably at work and only need vocabulary, use free reading and practice resources instead of buying a course.",
       },
       {
         q: "How much does Business English cost at Learn With Smile?",
@@ -1545,7 +1545,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "How does Learn With Smile compare to EngVarta?",
-        a: "EngVarta wins on talking minutes per day. 15-minute 1:1 calls, about ₹108 each in the 25-call pack. Learn With Smile wins on a course map and a teacher who sees you every week in a batch of around 6, from ₹1,199/month. If you already speak and freeze, the app is the daily habit. If you cannot yet build full sentences, 1:1 has little to practise with. Start with Communication Fundamentals.",
+        a: "EngVarta wins on talking minutes per day. 15-minute 1:1 calls, about ₹108 each in the 25-call pack. Learn With Smile wins on a course map and a teacher who sees you every week in a batch of around 6, from ₹1,199/month. If you already speak and freeze, the app is the daily habit. If you cannot yet build simple sentences, 1:1 has little to practise with: start with Basic Spoken English, explained in Hindi or Bengali. If you understand English and only cannot say it, start with Communication Fundamentals.",
       },
       {
         q: "Is British Council worth it versus a monthly live class?",
@@ -2137,7 +2137,7 @@ export function organizationLd() {
     slogan: "Speak Better English. Master In-Demand Skills. Build Future Together.",
     email: CONTACT.email,
     telephone: CONTACT.phone,
-    priceRange: "₹1,399–₹4,999",
+    priceRange: "₹1,199–₹4,999",
     currenciesAccepted: "INR",
     paymentAccepted: "UPI, Visa, Mastercard, RuPay, Google Pay, PhonePe, Paytm",
     foundingDate: String(FOUNDING_YEAR),

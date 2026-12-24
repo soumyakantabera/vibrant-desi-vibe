@@ -351,7 +351,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     faqs: [
       {
         q: "How do I know if I am an intermediate English speaker?",
-        a: "You can introduce yourself, order food and answer simple questions in English, but tenses slip when you talk fast, you fill gaps with um and like, and longer ideas come out as short broken sentences. Roughly CEFR A2–B1. If you cannot yet finish a simple sentence aloud, start with Communication Fundamentals.",
+        a: "You can introduce yourself, order food and answer simple questions in English, but tenses slip when you talk fast, you fill gaps with um and like, and longer ideas come out as short broken sentences. Roughly CEFR A2–B1. If you understand English but cannot yet finish a simple sentence aloud, start with Communication Fundamentals; if you cannot make the sentence at all, Basic Spoken English.",
       },
       {
         q: "How can I improve my English from intermediate to fluent?",

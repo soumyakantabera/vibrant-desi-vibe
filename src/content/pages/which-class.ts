@@ -85,7 +85,7 @@ export const body: ArticleBody = [
       "Do not buy IELTS because a cousin went abroad. Sit it with the test board when a **form** asks: we do not sell that paper.",
       "Do not buy 1:1 chat apps if you cannot form a sentence yet. There is nothing to practise.",
       "Do not buy a one-month fluency pack. Rebuilding the basics is a 3-month course of live classes, extended if you need more time.",
-      "GDPI & Interview Preparation is for people who already speak and have an interview or admission round in the next few weeks: 13 classes in 4 weeks, ₹4,999. Sneha’s story is that lane. If you cannot form a sentence yet, start with Communication Fundamentals.",
+      "GDPI & Interview Preparation is for people who already speak and have an interview or admission round in the next few weeks: 13 classes in 4 weeks, ₹4,999. Sneha’s story is that lane. If you cannot form a sentence yet, start with Basic Spoken English.",
     ],
   },
 

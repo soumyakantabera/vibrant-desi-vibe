@@ -423,7 +423,7 @@ export const GDPI_FIT = {
     "You want feedback on your own résumé, not a generic question list",
   ],
   no: [
-    "You cannot yet form a sentence in English: start with Communication Fundamentals",
+    "You cannot yet form a sentence in English: start with Basic Spoken English",
     "You want an aptitude-test or entrance-exam course",
     "You want technical or subject coaching: we train how you say it",
     "You want a guaranteed job, call or seat: nobody can promise that",

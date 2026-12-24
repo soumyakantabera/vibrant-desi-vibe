@@ -139,7 +139,7 @@ function Page() {
               <SnapshotCard
                 badge={`Why ${RATING.count} Google reviews`}
                 eyebrow="What you actually get"
-                headline={feeHeadline("₹1,399/month")}
+                headline={feeHeadline("₹1,199/month")}
                 subnote="inclusive of taxes · Kolkata-born · heard across India"
                 rows={[
                   {

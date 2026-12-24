@@ -110,7 +110,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
     { t: "h2", text: "Who this is not" },
     {
       t: "p",
-      text: "If you cannot yet build a full sentence out loud, start with [Communication Fundamentals](/course-communication-fundamentals) or [Intermediate English Communication](/course-intermediate-english). We do not teach coding, and we do not promise placements.",
+      text: "If you cannot yet build a full sentence out loud, start with [Basic Spoken English](/course-spoken-english), [Communication Fundamentals](/course-communication-fundamentals) or [Intermediate English Communication](/course-intermediate-english). We do not teach coding, and we do not promise placements.",
     },
   ],
   analyst: [
