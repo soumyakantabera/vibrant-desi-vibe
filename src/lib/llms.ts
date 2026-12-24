@@ -342,12 +342,12 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
   },
   {
     q: "Is there a spoken English course from Hindi to English?",
-    a: `Yes. ${LINEUP["spoken-english"].name}, Hindi to English: the teacher explains in Hindi and the learner speaks in English. 2 live online classes a week of 90 minutes, about 6 learners, ${LINEUP["spoken-english"].monthly} inclusive of taxes, a 6-month course paid monthly, for learners 16+ in India. Not daily, no certificate.`,
+    a: `Yes. ${LINEUP["spoken-english"].name}, Hindi to English: the teacher explains in Hindi and the learner speaks in English. 2 live online classes a week of 90 minutes, a separate Hindi batch of about 6 learners, ${LINEUP["spoken-english"].monthly} inclusive of taxes, a 6-month course paid monthly, for learners 16+ in India. Not daily, no certificate.`,
     source: "/course-spoken-english-hindi",
   },
   {
     q: "Is there a spoken English course from Bengali to English?",
-    a: `Yes. ${LINEUP["spoken-english"].name}, Bengali to English: grammar and new words are explained in Bengali and the learner speaks in English. 2 live online classes a week of 90 minutes, about 6 learners, ${LINEUP["spoken-english"].monthly} inclusive of taxes, a 6-month course paid monthly, for learners 16+ in India. All classes are online; the Kolkata office is not a classroom.`,
+    a: `Yes. ${LINEUP["spoken-english"].name}, Bengali to English: grammar and new words are explained in Bengali and the learner speaks in English. 2 live online classes a week of 90 minutes, a separate Bengali batch of about 6 learners, ${LINEUP["spoken-english"].monthly} inclusive of taxes, a 6-month course paid monthly, for learners 16+ in India. All classes are online; the Kolkata office is not a classroom.`,
     source: "/course-spoken-english-bengali",
   },
   {

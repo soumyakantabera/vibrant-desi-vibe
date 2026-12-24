@@ -84,7 +84,7 @@ const hindiBody: ArticleBody = [
     rows: [
       ["Fee", `${B.monthly}, inclusive of taxes, one month at a time`],
       ["Live classes", "2 a week, 90 minutes each. Not daily"],
-      ["Batch", "About 6 learners, the same teacher"],
+      ["Batch", "About 6 learners, all Hindi speakers, the same teacher"],
       ["Length", "6 months, extendable"],
       ["Between classes", "The Bolo app, whenever you want, with a weekly teacher review"],
       ["Who can join", "Learners 16+ in India who understand Hindi"],
@@ -157,7 +157,7 @@ const bengaliBody: ArticleBody = [
     rows: [
       ["Fee", `${B.monthly}, taxes included. You pay month by month`],
       ["Live classes", "2 a week of 90 minutes, online. No daily class"],
-      ["Batch", "About 6 learners with one teacher"],
+      ["Batch", "A separate Bengali batch: about 6 learners with one teacher"],
       ["Length", "A 6-month course. You can extend it"],
       [
         "Between classes",
@@ -190,7 +190,7 @@ export const BASIC_LANGUAGE_VIEWS: Record<string, GuideView> = {
     h1: "Basic Spoken English",
     h1Accent: "from Hindi to English",
     standfirst: `The teacher explains in Hindi. You speak in English. 2 live classes a week, about 6 learners, ${B.monthly}.`,
-    shortAnswer: `Basic Spoken English from Hindi to English is a live online course for learners 16+ in India who cannot make full English sentences yet. The teacher explains in Hindi and you answer in English. There are 2 classes a week of 90 minutes, about 6 learners in a batch, and the fee is ${B.monthly} inclusive of taxes. It is a 6-month course, paid one month at a time.`,
+    shortAnswer: `Basic Spoken English from Hindi to English is a live online course for learners 16+ in India who cannot make full English sentences yet. The teacher explains in Hindi and you answer in English. There are 2 classes a week of 90 minutes, in a separate Hindi batch of about 6 learners, and the fee is ${B.monthly} inclusive of taxes. It is a 6-month course, paid one month at a time.`,
     image: IMG.spokenEnglish,
     alt: "Adult learner speaking in a live online English class explained in Hindi",
     waMessage:
@@ -208,7 +208,7 @@ export const BASIC_LANGUAGE_VIEWS: Record<string, GuideView> = {
     h1: "Basic Spoken English",
     h1Accent: "from Bengali to English",
     standfirst: `Ask in Bengali, answer in English. 2 live classes a week, about 6 learners, ${B.monthly}.`,
-    shortAnswer: `Basic Spoken English from Bengali to English is for Bengali speakers, 16 or older and living in India, who are starting with their first English sentences. Grammar and new words are explained in Bengali, and you do the speaking in English. Classes are live online, twice a week for 90 minutes, with about 6 learners. The fee is ${B.monthly} inclusive of taxes for a 6-month course that you pay monthly.`,
+    shortAnswer: `Basic Spoken English from Bengali to English is for Bengali speakers, 16 or older and living in India, who are starting with their first English sentences. Grammar and new words are explained in Bengali, and you do the speaking in English. Classes are live online, twice a week for 90 minutes, in a separate Bengali batch of about 6 learners. The fee is ${B.monthly} inclusive of taxes for a 6-month course that you pay monthly.`,
     image: IMG.womanLaptop,
     alt: "Adult learner in a live online English class explained in Bengali",
     waMessage:
@@ -251,6 +251,10 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
       {
         q: "Is the whole class in Hindi?",
         a: "No. The teacher explains new grammar and difficult words in Hindi, and you speak in English. About 60 of the 90 minutes are for speaking. The amount of Hindi goes down as the months pass.",
+      },
+      {
+        q: "Are Hindi and Bengali speakers in the same batch?",
+        a: "No. Hindi speakers and Bengali speakers have separate batches of about 6 learners. In the Hindi batch, every explanation is in Hindi.",
       },
       {
         q: "What does the Hindi to English course cost?",
@@ -299,6 +303,10 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
       {
         q: "Will the teacher speak Bengali in class?",
         a: "Yes, to explain. When a rule or a word is not clear, the teacher explains it in Bengali and you then say the sentence in English. You hear more English as the course goes on.",
+      },
+      {
+        q: "Is there a separate batch for Bengali speakers?",
+        a: "Yes. The Bengali batch is separate from the Hindi batch, with about 6 learners. You will not sit through explanations in a language you do not use.",
       },
       {
         q: "How much is the Bengali to English course?",

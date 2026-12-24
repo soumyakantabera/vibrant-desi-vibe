@@ -150,7 +150,7 @@ export const BASIC_COURSE: CourseData = {
   faqs: [
     {
       q: "Does the teacher explain in Hindi or Bengali?",
-      a: "Yes. New grammar and difficult words are explained in Hindi or Bengali, and you then say the sentence in English. As the months go on, the class uses less Hindi or Bengali and more English.",
+      a: "Yes. Hindi speakers and Bengali speakers have separate batches. New grammar and difficult words are explained in your language, and you then say the sentence in English. As the months go on, the class uses less Hindi or Bengali and more English.",
     },
     {
       q: "I can barely speak English. Can I join?",
@@ -192,7 +192,12 @@ export const BASIC_COURSE: CourseData = {
       { label: "Listening", icon: "headset" },
     ],
     medium: ["Hindi to English", "Bengali to English"],
-    facts: ["6 months, extendable", "2 classes a week", "About 6 learners", "Same teacher"],
+    facts: [
+      "6 months, extendable",
+      "2 classes a week",
+      "About 6 learners",
+      "Separate Hindi and Bengali batches",
+    ],
     roadmap: [
       {
         from: 1,
