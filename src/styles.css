@@ -2747,49 +2747,6 @@ main h1 {
     border: 1px solid var(--border);
     box-shadow: var(--lift-card);
   }
-  /* Drifting shapes behind the map. */
-  .gdpi .map-objects {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .gdpi .obj {
-    position: absolute;
-    opacity: 0.55;
-  }
-  .gdpi .obj-ring {
-    width: 9rem;
-    top: 3rem;
-    right: 6%;
-    animation: obj-spin 22s linear infinite;
-  }
-  .gdpi .obj-star {
-    width: 3.4rem;
-    top: 16rem;
-    left: 2%;
-    animation: obj-bob 6s ease-in-out infinite;
-  }
-  .gdpi .obj-squiggle {
-    width: 9rem;
-    bottom: 6rem;
-    left: 3%;
-    animation: obj-drift 9s ease-in-out infinite;
-  }
-  .gdpi .obj-plus {
-    width: 2.6rem;
-    bottom: 12rem;
-    right: 2%;
-    animation: obj-spin 14s linear infinite reverse;
-  }
-  .gdpi .obj-dots {
-    width: 5rem;
-    top: 13rem;
-    right: 3%;
-    opacity: 0.25;
-    animation: obj-drift 11s ease-in-out infinite;
-  }
-
   /* Phones: a plain list. One card a week: slim heading, a row per class. */
   @media (max-width: 767.98px) {
     .gdpi .deck {
@@ -2830,47 +2787,9 @@ main h1 {
       rotate: 180deg;
     }
   }
-  @keyframes obj-spin {
-    to {
-      rotate: 360deg;
-    }
-  }
-  @keyframes obj-bob {
-    0%,
-    100% {
-      translate: 0 0;
-      rotate: -8deg;
-    }
-    50% {
-      translate: 0 -18px;
-      rotate: 10deg;
-    }
-  }
-  @keyframes obj-drift {
-    0%,
-    100% {
-      translate: 0 0;
-    }
-    50% {
-      translate: 24px -10px;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .gdpi .obj {
-      animation: none;
-    }
     .gdpi .flip {
       transition: none;
-    }
-  }
-  .gdpi .brut-marquee {
-    display: flex;
-    width: max-content;
-    animation: brut-marquee 38s linear infinite;
-  }
-  @keyframes brut-marquee {
-    to {
-      transform: translateX(-50%);
     }
   }
   .gdpi a.brut:focus-visible,
@@ -2885,9 +2804,6 @@ main h1 {
     transition: transform var(--dur-hover) var(--ease-pro);
   }
   @media (prefers-reduced-motion: reduce) {
-    .gdpi .brut-marquee {
-      animation: none;
-    }
     .gdpi .brut-hover,
     .gdpi .brut-hover:hover {
       transform: none;

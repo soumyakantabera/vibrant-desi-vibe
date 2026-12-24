@@ -2,14 +2,10 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { ProofVideo } from "@/components/ProofVideo";
-import { BrandIcon } from "@/components/BrandIcon";
 import { SectionHeader } from "@/components/ui-bits";
 import { COURSE_STORY, type CourseStory } from "@/lib/course-story";
 import { LINEUP, type CourseSlug } from "@/lib/fees";
-import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { PROOF_MEDIA } from "@/lib/proof-media";
-import { usePageLabel } from "@/lib/use-page-label";
-import { CHAT_CTA, VOICE_NOTE_LINE, chatHref, voiceHref } from "@/lib/whatsapp";
 
 /**
  * The course-page template's own blocks, in order (strategy, "Template for
@@ -274,65 +270,6 @@ export function CourseStories({ slug }: { slug: CourseSlug }) {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/** Closing call to action: check your level. */
-export function CourseLevelCta({ slug, waMessage }: { slug: CourseSlug; waMessage: string }) {
-  const c = LINEUP[slug];
-  const page = usePageLabel();
-  return (
-    <section className="section-tight" data-cta-location="final_cta" id="check-level">
-      <div className="container-x">
-        <div className="grid gap-6 rounded-2xl bg-brand-soft p-6 md:grid-cols-[1.4fr_1fr] md:items-center md:p-8">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-deep">
-              Before you book
-            </p>
-            <h2 className="section-title mt-2 font-extrabold text-ink">
-              Not sure {c.name} is your course? Check your level.
-            </h2>
-            <ul className="mt-4 grid gap-2 text-[15px] text-ink/85">
-              <li className="flex items-start gap-2">
-                <Icon name="clock" size={17} className="mt-0.5 shrink-0 text-brand-deep" />A
-                1-minute self-check, no sign-up
-              </li>
-              <li className="flex items-start gap-2">
-                <Icon name="mic" size={17} className="mt-0.5 shrink-0 text-brand-deep" />
-                <a
-                  href={voiceHref()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-goal="voice_note"
-                  className="underline underline-offset-4"
-                >
-                  {VOICE_NOTE_LINE}
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row lg:justify-end">
-            <Link
-              to={LEVEL_TEST_PATH}
-              className="btn btn-sun btn-lg w-full sm:w-auto"
-              data-cta-goal="level_check"
-            >
-              <Icon name="target" size={19} /> Check your level
-            </Link>
-            <a
-              href={chatHref(waMessage, page)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-lg btn-outline-wa w-full whitespace-nowrap sm:w-auto"
-              data-cta-goal="whatsapp_chat"
-            >
-              <BrandIcon name="whatsapp" size={18} color="#128C4A" />
-              <span>{CHAT_CTA}</span>
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );

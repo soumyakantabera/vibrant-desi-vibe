@@ -15,7 +15,7 @@ import { GdpiFee } from "@/components/gdpi/GdpiGolden";
 import { CallLetter } from "@/components/snapshots/CallLetter";
 import { IMG } from "@/lib/images";
 import { CourseTeachers } from "@/components/CourseEducator";
-import { CourseAnswer, CourseLevelCta } from "@/components/course/CourseStory";
+import { CourseAnswer } from "@/components/course/CourseStory";
 import { COURSE_STORY } from "@/lib/course-story";
 import { educatorsForCourse } from "@/lib/educators";
 import { LINEUP } from "@/lib/fees";
@@ -209,44 +209,6 @@ function Hero() {
         <CallLetter />
       </div>
     </section>
-  );
-}
-
-function Marquee() {
-  const words = [
-    "HR round",
-    "Tell me about yourself",
-    "Campus placements",
-    "Off-campus drives",
-    "Job switch",
-    "Manager round",
-    "Group discussion",
-    "Salary & notice period",
-    "Written round",
-    "STAR answers",
-    "Mock interviews",
-    "Thank-you email",
-  ];
-  const run = (hidden: boolean) => (
-    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {words.map((w) => (
-        <li
-          key={w}
-          className="flex items-center gap-5 px-5 font-display text-base md:text-lg font-extrabold uppercase tracking-wider text-white"
-        >
-          {w}
-          <span className="inline-block h-2.5 w-2.5 rotate-45 bg-sunshine" />
-        </li>
-      ))}
-    </ul>
-  );
-  return (
-    <div className="overflow-hidden bg-tile-violet py-3">
-      <div className="brut-marquee">
-        {run(false)}
-        {run(true)}
-      </div>
-    </div>
   );
 }
 
@@ -477,55 +439,9 @@ function WeekDeck({ week: w, wi }: { week: Week; wi: number }) {
   );
 }
 
-/** Slow-drifting shapes behind the class map: decoration only. */
-function MapObjects() {
-  return (
-    <div className="map-objects max-md:hidden" aria-hidden="true">
-      <svg className="obj obj-ring" viewBox="0 0 100 100">
-        <circle
-          cx="50"
-          cy="50"
-          r="38"
-          fill="none"
-          stroke="var(--brand)"
-          strokeWidth="10"
-          strokeDasharray="18 10"
-        />
-      </svg>
-      <svg className="obj obj-star" viewBox="0 0 100 100">
-        <path d="M50 4 61 39 96 50 61 61 50 96 39 61 4 50 39 39Z" fill="var(--sunshine)" />
-      </svg>
-      <svg className="obj obj-squiggle" viewBox="0 0 160 40">
-        <path
-          d="M4 20c12-16 24-16 36 0s24 16 36 0 24-16 36 0 24 16 36 0"
-          fill="none"
-          stroke="var(--tile-red)"
-          strokeWidth="8"
-          strokeLinecap="round"
-        />
-      </svg>
-      <svg className="obj obj-plus" viewBox="0 0 100 100">
-        <path d="M38 6h24v32h32v24H62v32H38V62H6V38h32Z" fill="var(--tile-blue)" />
-      </svg>
-      <svg className="obj obj-dots" viewBox="0 0 100 100">
-        {Array.from({ length: 16 }, (_, i) => (
-          <circle
-            key={i}
-            cx={14 + (i % 4) * 24}
-            cy={14 + Math.floor(i / 4) * 24}
-            r="5"
-            fill="var(--brand)"
-          />
-        ))}
-      </svg>
-    </div>
-  );
-}
-
 function ClassMap() {
   return (
     <section className="section relative overflow-hidden" id="map">
-      <MapObjects />
       <div className="container-x relative">
         <BoldHeader
           tag="Course plan"
@@ -854,25 +770,6 @@ function Tracks() {
             );
           })}
         </VizIn>
-        <div className="mt-10 grid md:grid-cols-[1.1fr_1fr] gap-8 items-center">
-          <div className="brut overflow-hidden">
-            <SmartImage
-              src={IMG.groupClass}
-              className="h-52 md:h-80 w-full"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-          <div>
-            <p className="font-display text-3xl md:text-4xl font-extrabold text-ink leading-tight">
-              Mixed batch. <span className="g-text">Split hot seat.</span>
-            </p>
-            <p className="mt-3 text-ink/85">
-              Mixed tracks make GDs better: a final-year student heading for a placement drive and a
-              sales executive switching jobs argue the same topic from different sides. When the
-              interview starts, the questions come from your own résumé.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -2361,7 +2258,6 @@ export function GdpiPage() {
     >
       <div className="gdpi">
         <Hero />
-        <Marquee />
         <JumpNav />
         <div className="course-bands">
           <CourseAnswer slug="gdpi-preparation" />
@@ -2402,7 +2298,6 @@ export function GdpiPage() {
               </div>
             }
           />
-          <CourseLevelCta slug="gdpi-preparation" waMessage={GDPI.waMessage} />
         </div>
       </div>
     </Layout>
