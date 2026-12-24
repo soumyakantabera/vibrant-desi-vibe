@@ -1957,10 +1957,8 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     keywords: [
       ...SPOKEN_KEYWORDS,
       "basic spoken english course online india",
-      "learn english from hindi live class",
-      "learn english from bengali live class",
-      "spoken english course in hindi online",
-      "spoken english course in bengali online",
+      "spoken english course from first sentences",
+      "learn english from hindi or bengali",
     ],
     ogImage: "/og/spoken-english.jpg",
     dateModified: "2026-12-23",

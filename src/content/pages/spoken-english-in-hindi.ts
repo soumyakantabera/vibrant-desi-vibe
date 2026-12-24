@@ -5,7 +5,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "पहले सच: कितना समय लगता है?" },
   {
     t: "p",
-    text: "अगर आप अभी एक पूरा वाक्य भी नहीं बोल पाते, तो अपना परिचय, दुकान, फ़ोन कॉल और किसी जाने-पहचाने टॉपिक पर एक मिनट बोलने के लिए हमारा [Basic Spoken English](/course-spoken-english#hindi) कोर्स **6 महीने** का है: हफ़्ते में 2 लाइव क्लास, हर क्लास 90 मिनट। अगर आप English समझ लेते हैं और सिर्फ़ बोल नहीं पाते, तो [Communication Fundamentals](/course-communication-fundamentals) **3 महीने** का कोर्स है। “30 दिन में फ़्लुएंट” विज्ञापन है, प्लान नहीं। [पूरा हिसाब यहाँ](/how-long-to-learn-spoken-english)।",
+    text: "अगर आप अभी एक पूरा वाक्य भी नहीं बोल पाते, तो अपना परिचय, दुकान, फ़ोन कॉल और किसी जाने-पहचाने टॉपिक पर एक मिनट बोलने के लिए हमारा [Basic Spoken English](/course-spoken-english-hindi) कोर्स **6 महीने** का है: हफ़्ते में 2 लाइव क्लास, हर क्लास 90 मिनट। अगर आप English समझ लेते हैं और सिर्फ़ बोल नहीं पाते, तो [Communication Fundamentals](/course-communication-fundamentals) **3 महीने** का कोर्स है। “30 दिन में फ़्लुएंट” विज्ञापन है, प्लान नहीं। [पूरा हिसाब यहाँ](/how-long-to-learn-spoken-english)।",
   },
 
   { t: "h2", text: "हिंदी का वाक्य English में कैसे बदलता है" },
@@ -127,7 +127,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "एक पूरा वाक्य भी मुश्किल है; हिंदी में समझना है",
-        "[Basic Spoken English](/course-spoken-english#hindi)",
+        "[Basic Spoken English](/course-spoken-english-hindi)",
         "हफ़्ते में 2 × 90 मिनट · ₹1,199/माह",
       ],
       [

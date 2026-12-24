@@ -143,6 +143,23 @@ function Fade({ lang }: { lang: NativeSection["lang"] }) {
   );
 }
 
+/** The two pictures for one language, for its own course page. */
+export function LanguageVisuals({ lang }: { lang: NativeSection["lang"] }) {
+  return (
+    <section
+      className="section bg-bolo-mint/50"
+      aria-label={`From ${NAME[lang]} to English, in pictures`}
+    >
+      <div className="container-x grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
+        <Swap lang={lang} />
+        <div className="-mt-4">
+          <Fade lang={lang} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function LanguageBridge({ native }: { native: NativeSection[] }) {
   // null until the page is live: the prerendered HTML shows every language.
   const [lang, setLang] = useState<NativeSection["lang"] | null>(null);
@@ -224,7 +241,15 @@ export function LanguageBridge({ native }: { native: NativeSection[] }) {
                     </div>
                   ))}
                 </dl>
-                <div className="mt-6">
+                <a
+                  href={`/course-spoken-english-${n.anchor}`}
+                  lang="en"
+                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-bold text-bolo-teal hover:underline"
+                >
+                  {`Basic Spoken English, ${NAME[n.lang]} to English`}
+                  <Icon name="arrow-right" size={16} />
+                </a>
+                <div className="mt-4">
                   <WaButton message={n.waMessage} variant="wa" size="lg" goal={`native_${n.lang}`}>
                     {n.cta}
                   </WaButton>

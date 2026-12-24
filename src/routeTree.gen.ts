@@ -73,6 +73,8 @@ import { Route as EnglishForBankPoInterviewRouteImport } from './routes/english-
 import { Route as EnglishClassFeesIndiaRouteImport } from './routes/english-class-fees-india'
 import { Route as EnglishCareerRouteImport } from './routes/english-career'
 import { Route as EducatorRouteImport } from './routes/educator'
+import { Route as CourseSpokenEnglishHindiRouteImport } from './routes/course-spoken-english-hindi'
+import { Route as CourseSpokenEnglishBengaliRouteImport } from './routes/course-spoken-english-bengali'
 import { Route as CourseSpokenEnglishRouteImport } from './routes/course-spoken-english'
 import { Route as CourseIntermediateEnglishRouteImport } from './routes/course-intermediate-english'
 import { Route as CourseInteractiveSpeakingRouteImport } from './routes/course-interactive-speaking'
@@ -462,6 +464,18 @@ const EducatorRoute = EducatorRouteImport.update({
   path: '/educator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CourseSpokenEnglishHindiRoute =
+  CourseSpokenEnglishHindiRouteImport.update({
+    id: '/course-spoken-english-hindi',
+    path: '/course-spoken-english-hindi',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CourseSpokenEnglishBengaliRoute =
+  CourseSpokenEnglishBengaliRouteImport.update({
+    id: '/course-spoken-english-bengali',
+    path: '/course-spoken-english-bengali',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CourseSpokenEnglishRoute = CourseSpokenEnglishRouteImport.update({
   id: '/course-spoken-english',
   path: '/course-spoken-english',
@@ -595,6 +609,8 @@ export interface FileRoutesByFullPath {
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
   '/course-spoken-english': typeof CourseSpokenEnglishRoute
+  '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
+  '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -682,6 +698,8 @@ export interface FileRoutesByTo {
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
   '/course-spoken-english': typeof CourseSpokenEnglishRoute
+  '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
+  '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -770,6 +788,8 @@ export interface FileRoutesById {
   '/course-interactive-speaking': typeof CourseInteractiveSpeakingRoute
   '/course-intermediate-english': typeof CourseIntermediateEnglishRoute
   '/course-spoken-english': typeof CourseSpokenEnglishRoute
+  '/course-spoken-english-bengali': typeof CourseSpokenEnglishBengaliRoute
+  '/course-spoken-english-hindi': typeof CourseSpokenEnglishHindiRoute
   '/educator': typeof EducatorRoute
   '/english-career': typeof EnglishCareerRoute
   '/english-class-fees-india': typeof EnglishClassFeesIndiaRoute
@@ -859,6 +879,8 @@ export interface FileRouteTypes {
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
     | '/course-spoken-english'
+    | '/course-spoken-english-bengali'
+    | '/course-spoken-english-hindi'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -946,6 +968,8 @@ export interface FileRouteTypes {
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
     | '/course-spoken-english'
+    | '/course-spoken-english-bengali'
+    | '/course-spoken-english-hindi'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -1033,6 +1057,8 @@ export interface FileRouteTypes {
     | '/course-interactive-speaking'
     | '/course-intermediate-english'
     | '/course-spoken-english'
+    | '/course-spoken-english-bengali'
+    | '/course-spoken-english-hindi'
     | '/educator'
     | '/english-career'
     | '/english-class-fees-india'
@@ -1121,6 +1147,8 @@ export interface RootRouteChildren {
   CourseInteractiveSpeakingRoute: typeof CourseInteractiveSpeakingRoute
   CourseIntermediateEnglishRoute: typeof CourseIntermediateEnglishRoute
   CourseSpokenEnglishRoute: typeof CourseSpokenEnglishRoute
+  CourseSpokenEnglishBengaliRoute: typeof CourseSpokenEnglishBengaliRoute
+  CourseSpokenEnglishHindiRoute: typeof CourseSpokenEnglishHindiRoute
   EducatorRoute: typeof EducatorRoute
   EnglishCareerRoute: typeof EnglishCareerRoute
   EnglishClassFeesIndiaRoute: typeof EnglishClassFeesIndiaRoute
@@ -1639,6 +1667,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/course-spoken-english-hindi': {
+      id: '/course-spoken-english-hindi'
+      path: '/course-spoken-english-hindi'
+      fullPath: '/course-spoken-english-hindi'
+      preLoaderRoute: typeof CourseSpokenEnglishHindiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/course-spoken-english-bengali': {
+      id: '/course-spoken-english-bengali'
+      path: '/course-spoken-english-bengali'
+      fullPath: '/course-spoken-english-bengali'
+      preLoaderRoute: typeof CourseSpokenEnglishBengaliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/course-spoken-english': {
       id: '/course-spoken-english'
       path: '/course-spoken-english'
@@ -1810,6 +1852,8 @@ const rootRouteChildren: RootRouteChildren = {
   CourseInteractiveSpeakingRoute: CourseInteractiveSpeakingRoute,
   CourseIntermediateEnglishRoute: CourseIntermediateEnglishRoute,
   CourseSpokenEnglishRoute: CourseSpokenEnglishRoute,
+  CourseSpokenEnglishBengaliRoute: CourseSpokenEnglishBengaliRoute,
+  CourseSpokenEnglishHindiRoute: CourseSpokenEnglishHindiRoute,
   EducatorRoute: EducatorRoute,
   EnglishCareerRoute: EnglishCareerRoute,
   EnglishClassFeesIndiaRoute: EnglishClassFeesIndiaRoute,

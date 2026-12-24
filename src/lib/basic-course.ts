@@ -3,8 +3,8 @@
  *
  * ₹1,199/month, 2 live classes a week of 90 minutes, taught through Hindi or
  * Bengali: the teacher explains in the learner's language, the speaking is in
- * English. One page for both languages; /course-spoken-english-hindi and
- * -bengali redirect to its #hindi and #bengali blocks.
+ * English. /course-spoken-english-hindi and -bengali are the
+ * pages for one language each (src/content/pages/basic-language-pages.ts).
  *
  * The native-language blocks are short on purpose: the page stays
  * English-primary (en-IN) and the Course JSON-LD lists the teaching languages.

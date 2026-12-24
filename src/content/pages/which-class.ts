@@ -91,7 +91,7 @@ export const body: ArticleBody = [
 
   {
     t: "p",
-    text: "Working late or on shifts? IST afternoon, evening and night batches: [English for working professionals](/english-for-working-professionals-india). Think in Hindi or Bengali? [Basic Spoken English](/course-spoken-english#learn-from) is explained in your language throughout. In Communication Fundamentals the teacher can [explain in Hindi or Bengali](/course-communication-fundamentals#hindi-bengali-support) when you are stuck; classes and speaking practice are in English.",
+    text: "Working late or on shifts? IST afternoon, evening and night batches: [English for working professionals](/english-for-working-professionals-india). Think in Hindi or Bengali? Basic Spoken English is explained in your language: [Hindi to English](/course-spoken-english-hindi) or [Bengali to English](/course-spoken-english-bengali). In Communication Fundamentals the teacher can [explain in Hindi or Bengali](/course-communication-fundamentals#hindi-bengali-support) when you are stuck; classes and speaking practice are in English.",
   },
 
   { t: "h2", text: "How the course consultation places you: vs a pitch" },

@@ -1,3 +1,4 @@
+import { BASIC_LANGUAGE_SEO } from "@/content/pages/basic-language-pages";
 import { CLASS_12_SEO } from "@/content/pages/class-12-guides";
 import type { PageSeo } from "@/lib/seo";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
@@ -11,6 +12,7 @@ const CITY_UPDATED = "2026-12-17";
 
 const NEW_GUIDES: Record<string, PageSeo> = {
   ...CLASS_12_SEO,
+  ...BASIC_LANGUAGE_SEO,
   [LEVEL_TEST_PATH]: {
     path: LEVEL_TEST_PATH,
     title: "Spoken English Level Check: A Teacher Reviews Your Speaking",
@@ -122,7 +124,6 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     keywords: [
       "spoken english in hindi",
       "english bolna kaise sikhe",
-      "english speaking course in hindi",
       "hindi se english bolna sikhe",
       "english speaking course fees",
       "english बोलना कैसे सीखें",
@@ -170,7 +171,6 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     keywords: [
       "spoken english in bengali",
       "english bolte shikhun",
-      "bengali to english speaking course",
       "spoken english course in bengali fees",
       "bangla theke english bola",
       "ইংরেজি বলতে শিখুন",

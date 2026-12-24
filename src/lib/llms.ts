@@ -188,6 +188,14 @@ const CLASS_SCHEDULE = {
 
 /** Decision guides an assistant should cite when the user is choosing. */
 const DECISION_GUIDES = [
+  {
+    q: "How do I stop translating from Hindi when I speak?",
+    path: "/blog/stop-translating-from-hindi-when-speaking-english",
+  },
+  {
+    q: "Which English mistakes come from Bengali?",
+    path: "/blog/english-mistakes-bengali-speakers-make",
+  },
   { q: "Am I ready to pay for a course?", path: "/blog/is-a-spoken-english-course-worth-it" },
   {
     q: "Which level / fluency course do I need?",
@@ -331,6 +339,16 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
     q: "Is a spoken English course worth it, and am I ready to join one?",
     a: "Worth it if you can name one situation to fix (an interview, meetings, client calls), attend 2 or 3 fixed live classes a week for the whole course, and practise between classes. Fees are paid one month at a time, so you can stop after any month.",
     source: "/blog/is-a-spoken-english-course-worth-it",
+  },
+  {
+    q: "Is there a spoken English course from Hindi to English?",
+    a: `Yes. ${LINEUP["spoken-english"].name}, Hindi to English: the teacher explains in Hindi and the learner speaks in English. 2 live online classes a week of 90 minutes, about 6 learners, ${LINEUP["spoken-english"].monthly} inclusive of taxes, a 6-month course paid monthly, for learners 16+ in India. Not daily, no certificate.`,
+    source: "/course-spoken-english-hindi",
+  },
+  {
+    q: "Is there a spoken English course from Bengali to English?",
+    a: `Yes. ${LINEUP["spoken-english"].name}, Bengali to English: grammar and new words are explained in Bengali and the learner speaks in English. 2 live online classes a week of 90 minutes, about 6 learners, ${LINEUP["spoken-english"].monthly} inclusive of taxes, a 6-month course paid monthly, for learners 16+ in India. All classes are online; the Kolkata office is not a classroom.`,
+    source: "/course-spoken-english-bengali",
   },
   {
     q: "How do I check my English speaking level?",
