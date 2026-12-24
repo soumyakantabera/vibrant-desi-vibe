@@ -1431,13 +1431,14 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/workplace-english-course-online-india": {
     path: "/workplace-english-course-online-india",
-    title: "Workplace English Guide: Meetings, Calls, Emails",
+    title: "How to Improve English Speaking in the Office",
     description:
-      "What to say in meetings, client calls, status updates, emails and presentations, and how to tell whether you need a course or just practice.",
+      "Fix one office situation at a time: meetings, client calls, updates, emails and presentations. What to say in each, and when you need a course or only practice.",
     shortTitle: "Workplace English Guide",
     // Informational intent. Price-led "business english course" queries belong
     // to /course-interactive-speaking; this page must not compete with it.
     keywords: [
+      "how to improve english speaking in office",
       "workplace english",
       "how to improve english at work",
       "english for office meetings and client calls",
@@ -1453,6 +1454,10 @@ const RAW_PAGES: Record<string, PageSeo> = {
     summary:
       "A practical buyer and self-study guide to business English in India: meetings, client calls, status updates, emails and presentations; who needs live training; and how Learn With Smile teaches it. Meetings and calls in Interactive Speaking, emails in Intermediate, about 6 learners per batch.",
     faqs: [
+      {
+        q: "How can I improve my English speaking in the office?",
+        a: "Take one situation at a time. Pick the one that goes wrong most often, such as the status update, prepare two or three plain sentences, say them aloud and use them that day. If you freeze in front of people, practise with a group: Interactive Speaking, ₹1,599/month. If the same grammar mistakes repeat, Intermediate English Communication, ₹1,999/month.",
+      },
       {
         q: "What is Business English?",
         a: "Business English is the spoken and written English used to complete real work: giving updates, joining meetings, asking for clarification, speaking with clients, writing concise messages and presenting an idea. People also search this as workplace English. It is useful well beyond managers and corporate offices, including freshers, IT and BPO employees, customer support teams, sales staff and freelancers.",
@@ -1613,9 +1618,9 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/interactive-english-class-hesitation": {
     path: "/interactive-english-class-hesitation",
-    title: "Hesitation in Speaking English? Stop Freezing, Live",
+    title: "How to Stop Hesitating While Speaking English",
     description:
-      "Hesitation in speaking English is a habit, not a vocabulary gap. Live games, debates and 1-minute prompts make you talk every class. ₹1,599/mo, about 6 a batch.",
+      "You know the words, then you freeze. Why it happens, what to say instead of going silent, and live practice with about 6 learners at ₹1,599/month.",
     shortTitle: "Interactive English when you freeze",
     keywords: [
       "hesitation in speaking english",
@@ -1631,7 +1636,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "monthly",
     summary:
       "Hesitation in speaking English (freezing) is a habit, not a vocabulary hole. Interactive Speaking (a 3-month course), ₹1,599/month, about 6 learners: games, debates, 1-minute prompts so you talk every hour. Spoken English first if you still cannot form a sentence.",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-24",
     faqs: [
       {
         q: "I know English but freeze when I speak. Which class should I take?",
@@ -1650,8 +1655,8 @@ const RAW_PAGES: Record<string, PageSeo> = {
         a: "Hesitation is usually the habit of checking every sentence before you say it. It fades when you speak in short, unprepared turns often, in a group where mistakes are expected, and keep a few stall phrases ready (“let me think for a second”) instead of going silent. Interactive Speaking is built on exactly that: 2 live classes a week, 90 minutes each, about 6 learners, ₹1,599/month inclusive of taxes.",
       },
       {
-        q: "How do I stop freezing when I speak English?",
-        a: "Practise short, unprepared speaking turns often (one-minute talks, quick debates) in a group where mistakes are expected, and learn a few stall phrases (“let me think for a second”) to use instead of going silent. The freeze is usually a habit of checking every sentence before saying it; it fades with repetition, not more grammar.",
+        q: "Is my problem hesitation or grammar?",
+        a: "If the sentence is ready in your head and does not come out in front of people, it is hesitation: Interactive Speaking, ₹1,599/month. If you keep talking and the same mistakes keep coming out, it is accuracy: Intermediate English Communication, ₹1,999/month. A teacher hears you before you pay and tells you which.",
       },
     ],
   },
@@ -1757,6 +1762,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     // Speaking course page dropped "Business English" from its title on
     // 29 Nov 2026 so the two do not compete.
     keywords: [
+      "business communication course online",
       "business english course online india",
       "business english classes online",
       "business english course for working professionals",
@@ -1767,8 +1773,12 @@ const RAW_PAGES: Record<string, PageSeo> = {
     priority: 0.9,
     changefreq: "monthly",
     summary: `Business English is taught live in two courses, not a separate one: ${LINEUP["interactive-speaking"].name} (${LINEUP["interactive-speaking"].monthly}, ${LINEUP["interactive-speaking"].formatShort}) for meetings, client calls, stand-ups, appraisals and presentations; ${LINEUP["intermediate-english"].name} (${LINEUP["intermediate-english"].monthly}, ${LINEUP["intermediate-english"].formatShort}) for emails, tone and accuracy. Not daily, about 6 per batch, the same teacher. A 1-minute level check and a teacher's review decide which.`,
-    dateModified: "2026-12-16",
+    dateModified: "2026-12-24",
     faqs: [
+      {
+        q: "Is this a business communication course?",
+        a: `Yes, for spoken and written English at work: meetings, client calls, updates, presentations and emails. It does not teach management, sales or office software, and there is no certificate. Choose ${LINEUP["interactive-speaking"].name} (${LINEUP["interactive-speaking"].monthly}) if you freeze when speaking, or ${LINEUP["intermediate-english"].name} (${LINEUP["intermediate-english"].monthly}) if grammar and emails are the problem.`,
+      },
       {
         q: "Do you have a Business English course?",
         a: `Yes, taught in two live courses. ${LINEUP["interactive-speaking"].name} (${LINEUP["interactive-speaking"].monthly}, inclusive of taxes, ${LINEUP["interactive-speaking"].format}) covers meetings, client calls, stand-ups and presentations. For emails, tone and grammar, take ${LINEUP["intermediate-english"].name} (${LINEUP["intermediate-english"].monthly}).`,
@@ -1794,9 +1804,9 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/english-for-client-calls-india": {
     path: "/english-for-client-calls-india",
-    title: "Client-Call English | Names & Next Step",
+    title: "How to Speak on Client Calls in English Without Freezing",
     description:
-      "Client-call English is clarity, not accent: names, numbers and the next step. Interactive Speaking, 3 months, ₹1,599/mo incl. taxes, about 6 per batch.",
+      "Four lines to have ready before a client call, what to say when you do not know, and a full sample call. Practise live: ₹1,599/month, about 6 per batch.",
     shortTitle: "Client-call English",
     keywords: [
       "english for client calls india",
@@ -1810,7 +1820,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     changefreq: "monthly",
     summary:
       "Client-call English is names, numbers and the next step, not a fake accent. Interactive Speaking, where Business English is taught, practises that live: 3 months, ₹1,599/month, about 6 learners. Neha now takes the Mumbai client call herself.",
-    dateModified: "2026-10-08",
+    dateModified: "2026-12-24",
     faqs: [
       {
         q: "How do I speak English on client calls without freezing?",
@@ -1833,9 +1843,9 @@ const RAW_PAGES: Record<string, PageSeo> = {
 
   "/english-for-presentations-india": {
     path: "/english-for-presentations-india",
-    title: "English for Presentations | 3 Minutes",
+    title: "How to Explain Your Work in English: Presentations",
     description:
-      "Explain your work in 3 minutes: one outcome, three beats, one ask. Live practice. Workplace or Interactive. From ₹1,599/mo, about 6 learners.",
+      "Explain your work in 3 minutes: the result first, three points, one ask. A sample, phrases for questions, and live practice from ₹1,599/month, about 6 learners.",
     shortTitle: "Presentation English",
     keywords: [
       "english for presentations india",
@@ -1848,8 +1858,8 @@ const RAW_PAGES: Record<string, PageSeo> = {
     priority: 0.8,
     changefreq: "monthly",
     summary:
-      "Explaining your work in English is three beats: one outcome, three points, one ask. Business English and Interactive Speaking both drill this live. Ananya now speaks the dashboard in Monday standups.",
-    dateModified: "2026-10-08",
+      "Explaining your work in English is three beats: one outcome, three points, one ask. Interactive Speaking practises this live (₹1,599/month, about 6 learners). Ananya now speaks the dashboard in Monday standups.",
+    dateModified: "2026-12-24",
     faqs: [
       {
         q: "How do I explain my work in English in 3 minutes?",
@@ -1861,7 +1871,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
       },
       {
         q: "Which English course helps with presentations at work?",
-        a: "If you can already chat and the deck is the problem: Interactive Speaking, 3 months, ₹1,599/month. If you freeze before slide one: Intermediate English Communication, ₹1,999/month. If everyday sentences are still the gap: Communication Fundamentals, ₹1,399/month, then come back to decks.",
+        a: "If you can already chat and the deck is the problem: Interactive Speaking, 3 months, ₹1,599/month. The same if you freeze before slide one. If your grammar slips while you present: Intermediate English Communication, ₹1,999/month. If everyday sentences are still the gap: Communication Fundamentals, ₹1,399/month, then come back to decks.",
       },
       {
         q: "Is Toastmasters good for improving presentation English?",

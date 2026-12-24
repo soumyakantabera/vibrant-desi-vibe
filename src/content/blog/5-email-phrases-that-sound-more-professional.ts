@@ -3,6 +3,10 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**To sound more professional in a work email, name the action, the person and the date, say your suggestion once, and tell the reader where to look.** The five changes below do that with simpler words, not harder ones.",
+  },
+  {
+    t: "p",
     text: 'There is a particular register of business English that is standard in Indian offices, taught in Indian schools, and completely normal to everyone you work with. "Please do the needful." "Revert at the earliest." "Kindly find attached herewith."',
   },
   {
@@ -205,6 +209,15 @@ export const body: ArticleBody = [
   {
     t: "p",
     text: 'If you want to try one thing this week: open your sent folder, find the last five emails you wrote, and count the apologies and the word "just". Rewrite the worst one. That single exercise tells most people more than an hour of reading about it.',
+  },
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**Your emails have repeated grammar mistakes, or the tone comes out wrong:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month. Grammar and an hour of using it in every class, with workplace email and tone.",
+      "**You write well but go quiet on calls:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month.",
+      "**You only need better phrases:** keep the tables above and rewrite one old email. No course needed.",
+    ],
   },
   {
     t: "cta",

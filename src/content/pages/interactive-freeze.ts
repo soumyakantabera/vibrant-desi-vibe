@@ -4,7 +4,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** Hesitation in speaking English, the freeze, is usually a habit, not a vocabulary hole. If you know the words and still go silent, you need a room where you talk every hour (games, debates, 1-minute prompts), not another grammar PDF. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 2 live classes a week; a 3-month course, extendable.",
+    text: "**Short answer.** To stop hesitating when you speak English, start the sentence before it is perfect, keep one stall phrase ready, and practise short unprepared turns with real people. Hesitation is usually the habit of checking every sentence first. If you know the words and still go silent, more grammar notes will not fix it. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 2 live classes a week; a 3-month course, extendable.",
   },
   {
     t: "p",
@@ -21,6 +21,43 @@ export const body: ArticleBody = [
     text: "If you **cannot** form the sentence yet, start with [Basic Spoken English](/course-spoken-english) first. Interactive assumes there is language to retrieve. The picker is [which class you need](/spoken-business-or-interactive-english).",
   },
 
+  { t: "h2", text: "In a meeting: before and after" },
+  {
+    t: "example",
+    label: "Your manager asks: what do you think?",
+    lines: [
+      "Before: (silence) “…Yes, fine.”",
+      "After: “Let me think for a second. I would test it with one team first, because the date is close.”",
+    ],
+  },
+  {
+    t: "p",
+    text: "The first sentence buys time. The second gives one opinion and one reason. That is enough for a meeting.",
+  },
+  { t: "h2", text: "Is it hesitation or grammar?" },
+  {
+    t: "table",
+    caption: "Two problems that need different practice.",
+    head: ["What happens", "What it is", "What fits"],
+    rows: [
+      [
+        "You know the sentence and it does not come out in front of people",
+        "Hesitation",
+        "[Interactive Speaking](/course-interactive-speaking), ₹1,599/month",
+      ],
+      [
+        "You keep talking, and the same mistakes keep coming out",
+        "Accuracy",
+        "[Intermediate English Communication](/course-intermediate-english), ₹1,999/month",
+      ],
+      [
+        "You stop because you do not have the sentence",
+        "Sentences",
+        "[Communication Fundamentals](/course-communication-fundamentals), ₹1,399/month",
+      ],
+    ],
+  },
+
   { t: "h2", text: "The 3-month path" },
   {
     t: "timeline",
@@ -29,7 +66,7 @@ export const body: ArticleBody = [
       {
         when: "Month 1",
         title: "Confident Conversations",
-        text: "Icebreakers and small talk, active listening, pronunciation and rhythm, overcoming hesitation, a daily speaking routine, formal introductions at work.",
+        text: "Icebreakers and small talk, active listening, pronunciation and rhythm, overcoming hesitation, a simple speaking routine, formal introductions at work.",
       },
       {
         when: "Month 2",

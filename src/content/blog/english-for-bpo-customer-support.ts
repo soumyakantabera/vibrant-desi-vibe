@@ -3,7 +3,7 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "English for BPO and customer support is not an accent contest. The customer wants three things: to feel understood, to understand what will happen next, and to trust that you will not disappear after the call. Clear structure beats a fake accent every time.",
+    text: "**On a support call, repeat the problem in one sentence, ask one question at a time, say the next step with a time, and repeat it before you close.** English for customer support is not an accent contest. The customer wants three things: to feel understood, to understand what will happen next, and to trust that you will not disappear after the call. Clear structure beats a fake accent every time.",
   },
   {
     t: "p",
@@ -150,10 +150,20 @@ export const body: ArticleBody = [
     ],
   },
 
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**You already take calls but freeze with an angry customer:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month.",
+      "**Your tickets and emails have repeated grammar mistakes:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month.",
+      "**You stop after a sentence or two:** [Communication Fundamentals](/course-communication-fundamentals), ₹1,399/month.",
+      "**You want to move out of support:** read the [BPO to client-facing plan](/blog/bpo-to-client-facing-role-roadmap).",
+    ],
+  },
   { t: "h2", text: "Do you need a dedicated BPO course?" },
   {
     t: "p",
-    text: "Not automatically. If you are still building sentences, start with Communication Fundamentals. If you already work in support and need call handling, client communication, updates and professional writing, a broader Business English course can cover the relevant skills without inventing another course name. If your immediate goal is clearing the recruitment round, practise interview English in Spoken or Interactive rather than Business English.",
+    text: "Not automatically. If you are still building sentences, start with Communication Fundamentals. If you already work in support and need call handling, client communication, updates and professional writing, a broader Business English course can cover the relevant skills without inventing another course name. If your immediate goal is clearing the recruitment round, read [English for BPO jobs](/english-for-bpo-jobs-india) first, and take [GDPI & Interview Preparation](/course-gdpi-preparation) if the interview itself is the problem.",
   },
   {
     t: "p",

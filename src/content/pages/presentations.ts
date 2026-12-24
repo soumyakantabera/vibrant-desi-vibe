@@ -4,7 +4,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** Explaining your work in English is three beats: **one outcome, three points, one ask.** You do not need a TED talk. You need 3 minutes that a manager can repeat. [Interactive Speaking](/course-interactive-speaking) drills this live. Rohan now walks working papers with partners in Mumbai: [his story](/success-stories).",
+    text: "**Short answer.** To explain your work in English, say the result first, then three points, then what you need: **one outcome, three points, one ask.** Aim for 3 minutes that your manager can repeat to someone else. [Interactive Speaking](/course-interactive-speaking) practises this live, with questions from the batch: ₹1,599/month. Rohan now walks working papers with partners in Mumbai: [his story](/success-stories).",
   },
 
   { t: "h2", text: "The 3-minute spine" },
@@ -24,7 +24,16 @@ export const body: ArticleBody = [
     text: "Write those five lines before you open the deck. The slides are pictures of the lines, not the other way around. If you start with 18 slides, you will read them. Reading is not presenting.",
   },
 
-  { t: "h2", text: "Where Indians usually lose the room" },
+  {
+    t: "example",
+    label: "The first sentence, before and after",
+    lines: [
+      "Before: “Good morning everyone, today I will try to explain about the project which we started in June.”",
+      "After: “Refunds now take 12 hours instead of 48. I will show you how, and ask for one approval.”",
+    ],
+  },
+
+  { t: "h2", text: "Where speakers usually lose the room" },
   {
     t: "table",
     caption: "Fixes we practise in class, not accent tips.",
@@ -50,7 +59,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Which class" },
   {
     t: "p",
-    text: "If you can already chat and the deck is the problem → Interactive Speaking, 3 months, ₹1,599/mo. If you freeze before slide one → Interactive, 3 months, ₹1,599/mo. If daily English is still the gap → Communication Fundamentals, 3 months, ₹1,399/mo, then come back to decks. [Which class do I need?](/spoken-business-or-interactive-english).",
+    text: "If you can already chat and the deck is the problem → Interactive Speaking, 3 months, ₹1,599/mo. If you freeze before slide one → Interactive, 3 months, ₹1,599/mo. If you present with the same grammar mistakes → [Intermediate English Communication](/course-intermediate-english), 4 months, ₹1,999/mo. If everyday sentences are still the gap → Communication Fundamentals, 3 months, ₹1,399/mo, then come back to decks. [Which class do I need?](/spoken-business-or-interactive-english).",
   },
   {
     t: "p",

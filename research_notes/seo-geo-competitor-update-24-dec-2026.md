@@ -187,6 +187,8 @@ Then search "learn with smile spoken english fees" once a week. Stop when no res
 
 **Four pages rewritten the same day** so each answers one buyer question first: `/blog/english-for-office-meetings` (speak in meetings with confidence), `/blog/english-mistakes-at-work` (avoid grammar mistakes while speaking), `/english-for-working-professionals-india` (which course suits working professionals) and `/intermediate-spoken-english-course-india` (intermediate or advanced). Addresses did not change. Compare their Search Console queries four weeks after they go live.
 
+**The other 18 work pages followed the same day:** 8 guides and 10 posts. Each now has a direct answer near the top and says which course fits which problem. Claims we could not support were removed (hesitation gone "in about a month", fillers "cut in half within two weeks", "real Indian office correspondence", "8 to 20 applications"). Addresses did not change.
+
 - On work and professional pages, the first fee should be **₹1,599 or ₹1,999**, with the course named beside it.
 - Link every work post to `/course-business-english`.
 - On the two course pages, open with a work question. Example: "Can you explain a delay to a client without preparing first?"

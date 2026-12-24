@@ -51,12 +51,32 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
         "Read a short paragraph aloud and record it: in Bolo, your teacher reviews it every week.",
         "Listen to one sentence, pause, repeat it with the same rhythm (shadowing).",
         "Answer three simple questions out loud in full sentences, no notes.",
-        "Role-play one customer call a day with a friend or in your live batch.",
+        "Role-play one customer call with a friend whenever you can, and in your live batch.",
       ],
     },
     {
       t: "cta",
       course: "/course-communication-fundamentals",
+    },
+    { t: "h2", text: "Which course fits" },
+    {
+      t: "table",
+      caption: "Fees are inclusive of taxes, paid one month at a time.",
+      head: ["Where you are now", "Course"],
+      rows: [
+        [
+          "You understand English but stop after a sentence or two",
+          "[Communication Fundamentals](/course-communication-fundamentals), ₹1,399/month",
+        ],
+        [
+          "You speak in full sentences but freeze on the call",
+          "[Interactive Speaking](/course-interactive-speaking), ₹1,599/month",
+        ],
+        [
+          "You already take calls and want a client-facing role",
+          "[The BPO to client-facing plan](/blog/bpo-to-client-facing-role-roadmap)",
+        ],
+      ],
     },
     { t: "h2", text: "Who this is not" },
     {
@@ -67,7 +87,20 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
   it: [
     {
       t: "p",
-      text: "**Short answer.** In IT services and GCC hiring, English is checked twice: a **communication assessment** (first, or alongside aptitude. Some employers use Versant) and the **HR/technical round**, where you must explain your project clearly. After you join, the test never stops: standups, demos, client calls.",
+      text: "Engineers usually know what happened. The hard part is saying it to a manager, a client or a tester in a few sentences. **If you are already working,** start with the standup and the delay below. **If you are a fresher,** English is often checked twice: a communication assessment (some employers use Versant) and the HR or technical round, where you explain your project.",
+    },
+    { t: "h2", text: "Explain a delay to someone who is not technical" },
+    {
+      t: "example",
+      label: "Client call: before and after",
+      lines: [
+        "Before: “The API response schema changed, so our parser is failing and we are refactoring the module.”",
+        "After: “We are three days late. A partner system changed, and we are adjusting ours. You can test it on Monday.”",
+      ],
+    },
+    {
+      t: "p",
+      text: "Status, reason in plain words, new date. Keep the technical version ready for the person who asks.",
     },
     { t: "h2", text: "Explain your project in 60 seconds" },
     {
@@ -103,6 +136,26 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
         ],
       ],
     },
+    { t: "h2", text: "Which course fits" },
+    {
+      t: "table",
+      caption: "Fees are inclusive of taxes, paid one month at a time.",
+      head: ["What happens at work", "Course"],
+      rows: [
+        [
+          "You know the answer but freeze in standups, demos or client calls",
+          "[Interactive Speaking](/course-interactive-speaking), ₹1,599/month",
+        ],
+        [
+          "You speak easily but the same grammar mistakes repeat",
+          "[Intermediate English Communication](/course-intermediate-english), ₹1,999/month",
+        ],
+        [
+          "You have an interview in the next few weeks",
+          "[GDPI & Interview Preparation](/course-gdpi-preparation), ₹4,999 for 13 classes",
+        ],
+      ],
+    },
     {
       t: "cta",
       course: "/course-interactive-speaking",
@@ -116,7 +169,7 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
   analyst: [
     {
       t: "p",
-      text: "**Short answer.** Analysts are hired and promoted on one skill people underrate: saying what a number **means**, in plain English, to someone who will not open your dashboard.",
+      text: "Most people in the meeting will not open your dashboard. They need one sentence that says what the number **means** and what to do about it. The four steps below work for a weekly review, a client call and an interview.",
     },
     { t: "h2", text: "One insight, four beats" },
     {
@@ -133,14 +186,51 @@ export const NEED_BODIES: Record<NeedKey, ArticleBody> = {
       t: "p",
       text: "Numbers in the example are illustrative. The structure is the point: change, cause, consequence, ask.",
     },
+    {
+      t: "example",
+      label: "The same chart, before and after",
+      lines: [
+        "Before: “If you see this graph, repeat orders are there, and in Pune it is showing some decrease.”",
+        "After: “Repeat orders fell 12% this month, mostly in Pune, because delivery got slower.”",
+      ],
+    },
     { t: "h2", text: "Words that help non-technical people" },
     {
       t: "table",
       head: ["Instead of", "Say"],
       rows: [
-        ["“Statistically significant”", "“This isn't random: it's real.”"],
+        ["“Statistically significant”", "“This is unlikely to be chance.”"],
         ["“Correlation of 0.8”", "“When one goes up, the other almost always does too.”"],
         ["“The query shows…”", "“The data shows…”"],
+      ],
+    },
+    { t: "h2", text: "When someone questions your number" },
+    {
+      t: "ul",
+      items: [
+        "**You know the answer:** “Yes, that includes returns. Without returns it is 9%.”",
+        "**You need to check:** “I don’t have that split here. I’ll send it by 4 today.”",
+        "**They disagree:** “That may be true for Mumbai. In Pune the drop started in the same week as the delays.”",
+      ],
+    },
+    { t: "h2", text: "Which course fits" },
+    {
+      t: "table",
+      caption: "Fees are inclusive of taxes, paid one month at a time.",
+      head: ["What happens at work", "Course"],
+      rows: [
+        [
+          "You know the insight but freeze when people ask questions",
+          "[Interactive Speaking](/course-interactive-speaking), ₹1,599/month",
+        ],
+        [
+          "Your grammar slips while you explain",
+          "[Intermediate English Communication](/course-intermediate-english), ₹1,999/month",
+        ],
+        [
+          "You have an analyst interview in the next few weeks",
+          "[GDPI & Interview Preparation](/course-gdpi-preparation), ₹4,999 for 13 classes",
+        ],
       ],
     },
     {

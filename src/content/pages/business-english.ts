@@ -51,6 +51,15 @@ export const body: ArticleBody = [
     ],
   },
 
+  {
+    t: "example",
+    label: "The same stand-up, before and after",
+    lines: [
+      "Before: “Yesterday I was working on the report only, some data was pending from client side, so today also I will continue.”",
+      "After: “The report is waiting for the client’s data. I asked again this morning. If it comes today, I finish on Thursday.”",
+    ],
+  },
+
   { t: "h2", text: "A four-line update you will use every week" },
   {
     t: "example",
@@ -73,6 +82,7 @@ export const body: ArticleBody = [
     items: [
       "Anyone who cannot attend a scheduled live class twice a week, for example on rotating shifts. A self-paced course or a 1:1 tutor fits better.",
       "Anyone who wants a daily class, a certificate, an IELTS or PTE score, or a promised job or salary. We do not sell those.",
+      "Anyone who wants only private classes. See [how one-to-one options compare](/english-institute-comparison-india).",
       "Company-wide training with its own syllabus and reports. Message us first; we will tell you honestly whether a batch fits.",
     ],
   },

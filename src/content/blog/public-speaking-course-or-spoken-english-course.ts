@@ -65,6 +65,20 @@ export const body: ArticleBody = [
     text: "Then a public speaking club or course is the better choice. Toastmasters clubs meet in most Indian cities and online. We do not run a public speaking course.",
   },
 
+  { t: "h2", text: "The same moment, before and after" },
+  {
+    t: "example",
+    label: "Someone asks a question you did not expect",
+    lines: [
+      "Before: “Yes, actually, that is… I will… it is there in the next slide, maybe.”",
+      "After: “Good question. The short answer is no, because the budget is fixed. I can send you the details today.”",
+    ],
+  },
+  {
+    t: "p",
+    text: "If you could give the second answer easily in your first language, practise English questions and answers, not speeches.",
+  },
+
   { t: "h2", text: "Where presentations fit in our courses" },
   {
     t: "p",
@@ -94,7 +108,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What it takes" },
   {
     t: "p",
-    text: "Up to two 90-minute live classes a week, presenting in front of the batch, and 15–20 minutes of practice on the other days. How fast you improve depends on that practice, so we do not promise a date.",
+    text: "Up to two 90-minute live classes a week, presenting in front of the batch, and practice between classes whenever you have time. How fast you improve depends on how much you speak, so we do not promise a date.",
   },
   {
     t: "cta",

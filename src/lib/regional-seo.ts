@@ -104,7 +104,7 @@ function needSeo(n: Need): PageSeo {
     ogImage: "/og/default.jpg",
     priority: 0.7,
     changefreq: "monthly",
-    dateModified: UPDATED,
+    dateModified: n.updated ?? UPDATED,
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: n.h1, path: n.path },

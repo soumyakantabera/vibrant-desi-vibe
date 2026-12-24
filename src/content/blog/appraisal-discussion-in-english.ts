@@ -4,6 +4,10 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**In an appraisal discussion, bring three results you can prove, say each in two sentences, and make one clear request. Then prepare your reply for when the answer is no.**",
+  },
+  {
+    t: "p",
     text: "Many people do good work all year and then say very little about it in the one meeting where it counts. In an appraisal you have to talk about yourself, in English, to someone who decides your rating. Prepare a few sentences early and it becomes an ordinary conversation.",
   },
   { t: "h2", text: "Start a few weeks before the meeting" },
@@ -93,6 +97,15 @@ export const body: ArticleBody = [
   {
     t: "p",
     text: "If you are thinking of changing jobs instead, see [English for a job-change interview](/blog/job-change-interview-english).",
+  },
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**You know your results but go silent after the first reply:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month, a 3-month course, so start well before the review.",
+      "**Your self-appraisal form and emails have repeated grammar mistakes:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month.",
+      "**Your review is this week:** no course will change it in time. Prepare the three results and practise once with a friend.",
+    ],
   },
   { t: "cta", course: "/course-interactive-speaking" },
 ];

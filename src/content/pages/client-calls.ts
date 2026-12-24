@@ -4,7 +4,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** Client-call English is **clarity**, not a fake accent: names, numbers, what happens next. [Interactive Speaking](/course-interactive-speaking), our Business English room, practises that live: 3 months, ₹1,599/mo, inclusive of taxes, about 6 learners. Neha now takes the Mumbai client call herself. [Her story](/success-stories).",
+    text: "**Short answer.** To speak on a client call without freezing, have four lines ready before you join: where we are, what changed, what I will do next, and what I need from you. Say names and numbers twice. If you do not know, give a time for the answer. You need **clarity**, not a new accent. [Interactive Speaking](/course-interactive-speaking) practises these calls live: 3 months, ₹1,599/month, inclusive of taxes, about 6 learners. Neha now takes the Mumbai client call herself. [Her story](/success-stories).",
   },
   {
     t: "p",
@@ -27,10 +27,19 @@ export const body: ArticleBody = [
     text: "Four beats. No history of the whole ticket. If you do not have the answer: “I’ll confirm by 4pm IST and message you.” That sentence is professional. Silence is not.",
   },
 
+  {
+    t: "example",
+    label: "The client asks why it is late: before and after",
+    lines: [
+      "Before: “Actually there was some issue from our side, team is working on it, we will try to close it soon.”",
+      "After: “It is two days late because our test failed on Monday. You will have it on Thursday by 4pm IST.”",
+    ],
+  },
+
   { t: "h2", text: "Names, numbers, next step" },
   {
     t: "table",
-    caption: "The three things that actually break Indian client calls.",
+    caption: "Three things that often go wrong on client calls.",
     head: ["Thing", "Why it fails", "Fix in class"],
     rows: [
       ["Names", "You rush or invent a pronunciation", "Ask once, repeat once, write it"],
@@ -42,7 +51,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Difficult client: still structure" },
   {
     t: "p",
-    text: "Acknowledge. State the fact. Give the next step. Offer a time. You do not need a bigger vocabulary. You need a spine. Role-plays in Business English and [Interactive](/course-interactive-speaking) are where that spine gets used under mild pressure.",
+    text: "Acknowledge. State the fact. Give the next step. Offer a time. You do not need a bigger vocabulary. You need a spine. Role-plays in [Interactive Speaking](/course-interactive-speaking) are where you use it with someone pushing back.",
   },
   {
     t: "ul",

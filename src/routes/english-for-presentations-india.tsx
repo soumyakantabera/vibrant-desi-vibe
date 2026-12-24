@@ -7,7 +7,7 @@ import { body } from "@/content/pages/presentations";
 
 const PATH = "/english-for-presentations-india";
 const PUBLISHED = "2026-09-02";
-const UPDATED = "2026-10-08";
+const UPDATED = "2026-12-24";
 
 export const Route = createFileRoute("/english-for-presentations-india")({
   component: Page,
@@ -48,10 +48,10 @@ function Page() {
       breadcrumb="Presentation English"
       h1={
         <>
-          Explain your work <span className="text-sunshine">in 3 minutes.</span>
+          How to explain your work in English <span className="text-sunshine">in 3 minutes.</span>
         </>
       }
-      standfirst="One outcome, three beats, one ask. Standups, reviews, client decks. Live practice. From ₹1,599/mo, inclusive of taxes."
+      standfirst="One result, three points, one ask. For standups, reviews and client presentations. To practise live: Interactive Speaking, ₹1,599/month."
       heroImage={IMG.presentation}
       heroAlt="Indian professional presenting work in a live English class"
       lastUpdated={UPDATED}

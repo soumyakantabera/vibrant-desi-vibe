@@ -63,7 +63,7 @@ export function needHead(key: NeedKey) {
       mainEntityOfPage: { "@type": "WebPage", "@id": abs(n.path) },
       inLanguage: "en-IN",
       datePublished: "2026-11-03",
-      dateModified: "2026-11-03",
+      dateModified: n.updated ?? "2026-11-03",
       author: {
         "@type": "Person",
         "@id": `${abs("/educator")}#person`,
