@@ -347,7 +347,7 @@ function SupportBlock({ support }: { support: SupportSection }) {
     <section
       id={support.anchor}
       aria-labelledby={`${support.anchor}-heading`}
-      className="section scroll-mt-32 border-b border-border bg-bolo-mint/40"
+      className="section scroll-mt-32"
     >
       <div className="container-x grid max-w-5xl gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
         <div>
@@ -388,10 +388,10 @@ function SupportBlock({ support }: { support: SupportSection }) {
                 >
                   {st.tag}
                 </span>
-                <strong className="mt-1 font-display text-[13px] font-extrabold leading-tight text-ink">
+                <strong className="mt-1 font-display text-xs font-extrabold leading-tight text-ink">
                   {st.label}
                 </strong>
-                <span className="text-[11.5px] text-ink/70">{st.sub}</span>
+                <span className="text-xs text-ink/70">{st.sub}</span>
                 {i < 2 && (
                   <span
                     className="absolute -right-2 top-1/2 z-10 grid h-5 w-5 -translate-y-1/2 place-items-center rounded-full bg-ink text-white"
@@ -583,212 +583,211 @@ export function CoursePage({
       {/* The template (strategy, "Template for every course page"): answer,
           for you / not for you, inside a class, honest timeline, teacher,
           stories, fee box, FAQ, check your level. */}
-      {story && <CourseAnswer slug={feeKey as CourseSlug} story={story} />}
+      <div className="course-bands">
+        {story && <CourseAnswer slug={feeKey as CourseSlug} story={story} />}
 
-      {data.native && <LanguageBridge native={data.native} />}
+        {data.native && <LanguageBridge native={data.native} />}
 
-      {language && <LanguageSlips course={language} />}
+        {language && <LanguageSlips course={language} />}
 
-      {story && <CourseFit slug={feeKey as CourseSlug} story={story} />}
+        {story && <CourseFit slug={feeKey as CourseSlug} story={story} />}
 
-      {data.support && <SupportBlock support={data.support} />}
+        {data.support && <SupportBlock support={data.support} />}
 
-      {story && <CourseInClass slug={feeKey as CourseSlug} story={story} />}
+        {story && <CourseInClass slug={feeKey as CourseSlug} story={story} />}
 
-      {isPackageSlug(feeKey) && <MonthPlan slug={feeKey} plan={language?.plan} />}
+        {isPackageSlug(feeKey) && <MonthPlan slug={feeKey} plan={language?.plan} />}
 
-      {facts?.months && (
-        <MonthlyExam
-          answer={examAnswer(data.title)}
-          paper={`${name}, month 1`}
-          topics={
-            (language?.plan ?? (isPackageSlug(feeKey) ? MONTH_PLAN[feeKey] : undefined))?.weeks.map(
-              (w) => w.title,
-            ) ?? data.modules.slice(0, 4).map((m) => m.title)
-          }
-          months={facts.months}
-        />
-      )}
-
-      {/* CURRICULUM */}
-      <section className="section bg-brand-soft/40" id="syllabus">
-        <div className="container-x">
-          <SectionHeader
-            eyebrow="Curriculum"
-            eyebrowTone="indigo"
-            title={`Full ${name} Syllabus`}
-            subtitle="Every module is taught live, and each one comes back later, harder, so you keep it."
+        {facts?.months && (
+          <MonthlyExam
+            answer={examAnswer(data.title)}
+            paper={`${name}, month 1`}
+            topics={
+              (
+                language?.plan ?? (isPackageSlug(feeKey) ? MONTH_PLAN[feeKey] : undefined)
+              )?.weeks.map((w) => w.title) ?? data.modules.slice(0, 4).map((m) => m.title)
+            }
+            months={facts.months}
           />
-          <Reveal stagger className="grid md:grid-cols-2 gap-5">
-            {data.modules.map((m, i) => (
-              <article key={m.title} id={moduleAnchor(m.title)} className="card-soft">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="h-9 w-9 rounded-full bg-indigo-pop/10 text-indigo-pop font-display font-extrabold flex items-center justify-center">
-                    {i + 1}
-                  </span>
-                  <h3 className="text-ink text-lg font-display font-bold">{m.title}</h3>
-                </div>
-                <ul className="space-y-2 text-sm text-ink/90">
-                  {m.items.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <Icon name="check" size={14} className="text-brand shrink-0 mt-0.5" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </Reveal>
-        </div>
-      </section>
+        )}
 
-      {data.visuals && (
-        <Roadmap
-          title={data.title}
-          visuals={data.visuals}
-          lead={story ? <CourseTimeline slug={feeKey as CourseSlug} /> : undefined}
-        />
-      )}
-
-      {/* OUTCOMES */}
-      <section className="section" id="outcomes">
-        <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
-          <SmartImage
-            src={data.midImage}
-            className="rounded-3xl shadow-lg h-52 md:h-[360px] w-full"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-          <div>
-            <SectionHeader
-              eyebrow="What You'll Achieve"
-              eyebrowTone="sun"
-              title={<>By the end, you'll be able to…</>}
-              subtitle={
-                facts
-                  ? `What you can do by the end of the ${facts.stayShort}. Extend month by month if you need more time.`
-                  : undefined
-              }
-            />
-            <ul className="grid sm:grid-cols-2 gap-3">
-              {data.outcomes.map((o) => (
-                <li
-                  key={o}
-                  className="flex items-start gap-3 p-4 bg-white rounded-xl border border-border"
-                >
-                  <span className="mt-0.5 h-6 w-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
-                    <Icon name="check" size={14} />
-                  </span>
-                  <span className="text-ink/85 text-sm leading-relaxed">{o}</span>
-                </li>
-              ))}
-            </ul>
-            <ConsultCta
-              message={waPrimary}
-              chatMessage={waPrimary}
-              facts={false}
-              className="mt-6"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* The teacher, named, with a photo. */}
-      {teacher && <CourseEducator educator={teacher} slug={feeKey} courseTitle={data.title} />}
-
-      {story && <CourseStories slug={feeKey as CourseSlug} />}
-
-      {/* Fee box: what the fee includes, the fee, then Book a consultation. */}
-      {isPackageSlug(feeKey) && <CourseIncluded slug={feeKey} />}
-
-      {related && <div className="container-x py-8 md:py-10">{related}</div>}
-
-      <CourseLadder highlight={feeKey} />
-
-      {data.projects && data.projects.length > 0 && (
-        <section className="section" id="projects">
+        {/* CURRICULUM */}
+        <section className="section" id="syllabus">
           <div className="container-x">
             <SectionHeader
-              eyebrow="Capstone Projects"
-              eyebrowTone="sun"
-              title="Two India-Context Projects in This Course"
-              subtitle="You don't just learn: you ship. Every learner builds these two portfolio-grade projects with direct teacher feedback during class or outside class when genuinely needed."
+              eyebrow="Curriculum"
+              eyebrowTone="indigo"
+              title={`Full ${name} Syllabus`}
+              subtitle="Every module is taught live, and each one comes back later, harder, so you keep it."
             />
             <Reveal stagger className="grid md:grid-cols-2 gap-5">
-              {data.projects.map((p, i) => (
-                <article
-                  key={p.title}
-                  className="card-soft bg-gradient-to-br from-white to-brand-soft border-brand/20"
-                >
+              {data.modules.map((m, i) => (
+                <article key={m.title} id={moduleAnchor(m.title)} className="card-soft">
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="h-10 w-10 rounded-xl bg-sunshine text-ink font-display font-extrabold flex items-center justify-center">
-                      P{i + 1}
+                    <span className="h-9 w-9 rounded-full bg-indigo-pop/10 text-indigo-pop font-display font-extrabold flex items-center justify-center">
+                      {i + 1}
                     </span>
-                    <h3 className="text-ink text-lg font-display font-bold">{p.title}</h3>
+                    <h3 className="text-ink text-lg font-display font-bold">{m.title}</h3>
                   </div>
-                  <p className="text-ink/85 text-sm leading-relaxed">{p.brief}</p>
-                  <p className="mt-3 text-sm text-ink/90">
-                    <strong className="text-brand">Deliverable:</strong> {p.deliverable}
-                  </p>
+                  <ul className="space-y-2 text-sm text-ink/90">
+                    {m.items.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <Icon name="check" size={14} className="text-brand shrink-0 mt-0.5" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               ))}
             </Reveal>
           </div>
         </section>
-      )}
 
-      {(RELATED_GUIDES[data.slug]?.length ?? 0) > 0 && (
-        <section className="section bg-brand-soft/30" id="guides">
-          <div className="container-x">
-            <SectionHeader
-              eyebrow="Guides"
-              eyebrowTone="indigo"
-              title={`Practise ${name} Between Classes`}
-              subtitle="Short lessons to read before your consultation or between classes."
+        {data.visuals && (
+          <Roadmap
+            title={data.title}
+            visuals={data.visuals}
+            lead={story ? <CourseTimeline slug={feeKey as CourseSlug} /> : undefined}
+          />
+        )}
+
+        {/* OUTCOMES */}
+        <section className="section" id="outcomes">
+          <div className="container-x grid lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
+            <SmartImage
+              src={data.midImage}
+              className="rounded-3xl shadow-lg h-52 md:h-[360px] w-full"
+              sizes="(min-width: 1024px) 45vw, 100vw"
             />
-            <div className="grid md:grid-cols-2 gap-4">
-              {RELATED_GUIDES[data.slug].map((guide) => (
-                <a key={guide.href} href={guide.href} className="card-soft group">
-                  <h3 className="font-display font-bold text-ink group-hover:text-brand">
-                    {guide.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-ink/85">{guide.description}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand">
-                    Read the guide <Icon name="arrow-right" size={15} />
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {faqs.length > 0 && (
-        <section className="section bg-cream" id="faq">
-          <div className="container-x grid lg:grid-cols-[1fr_1.4fr] gap-10">
             <div>
               <SectionHeader
-                eyebrow="FAQs"
-                title={`${name} — Questions & Answers`}
-                subtitle="Anything else? Message anytime: WhatsApp replies 10am–midnight IST."
+                eyebrow="What You'll Achieve"
+                eyebrowTone="sun"
+                title={<>By the end, you'll be able to…</>}
+                subtitle={
+                  facts
+                    ? `What you can do by the end of the ${facts.stayShort}. Extend month by month if you need more time.`
+                    : undefined
+                }
               />
-              <SmartImage
-                src={data.footerImage}
-                className="rounded-2xl shadow-md h-48 md:h-60 w-full"
-                sizes="(min-width: 1024px) 40vw, 100vw"
+              <ul className="grid sm:grid-cols-2 gap-3">
+                {data.outcomes.map((o) => (
+                  <li
+                    key={o}
+                    className="flex items-start gap-3 p-4 bg-white rounded-xl border border-border"
+                  >
+                    <span className="mt-0.5 h-6 w-6 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
+                      <Icon name="check" size={14} />
+                    </span>
+                    <span className="text-ink/85 text-sm leading-relaxed">{o}</span>
+                  </li>
+                ))}
+              </ul>
+              <ConsultCta
+                message={waPrimary}
+                chatMessage={waPrimary}
+                facts={false}
+                className="mt-6"
               />
-            </div>
-            <div className="space-y-3">
-              {/* Open by default: the answers stay in the DOM either way, but an
-                  expanded first answer is what search and AI snippets quote. */}
-              {faqs.map((f, i) => (
-                <FaqItem key={f.q} f={f} open={i === 0} />
-              ))}
             </div>
           </div>
         </section>
-      )}
 
-      {story && <CourseLevelCta slug={feeKey as CourseSlug} waMessage={waPrimary} />}
+        {/* The teacher, named, with a photo. */}
+        {teacher && <CourseEducator educator={teacher} slug={feeKey} courseTitle={data.title} />}
+
+        {story && <CourseStories slug={feeKey as CourseSlug} />}
+
+        {/* Fee box: what the fee includes, the fee, then Book a consultation. */}
+        {isPackageSlug(feeKey) && <CourseIncluded slug={feeKey} />}
+
+        {related && <div className="container-x py-8 md:py-10">{related}</div>}
+
+        <CourseLadder highlight={feeKey} />
+
+        {data.projects && data.projects.length > 0 && (
+          <section className="section" id="projects">
+            <div className="container-x">
+              <SectionHeader
+                eyebrow="Capstone Projects"
+                eyebrowTone="sun"
+                title="Two India-Context Projects in This Course"
+                subtitle="You don't just learn: you ship. Every learner builds these two portfolio-grade projects with direct teacher feedback during class or outside class when genuinely needed."
+              />
+              <Reveal stagger className="grid md:grid-cols-2 gap-5">
+                {data.projects.map((p, i) => (
+                  <article key={p.title} className="card-soft border-brand/20">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="h-10 w-10 rounded-xl bg-sunshine text-ink font-display font-extrabold flex items-center justify-center">
+                        P{i + 1}
+                      </span>
+                      <h3 className="text-ink text-lg font-display font-bold">{p.title}</h3>
+                    </div>
+                    <p className="text-ink/85 text-sm leading-relaxed">{p.brief}</p>
+                    <p className="mt-3 text-sm text-ink/90">
+                      <strong className="text-brand">Deliverable:</strong> {p.deliverable}
+                    </p>
+                  </article>
+                ))}
+              </Reveal>
+            </div>
+          </section>
+        )}
+
+        {(RELATED_GUIDES[data.slug]?.length ?? 0) > 0 && (
+          <section className="section" id="guides">
+            <div className="container-x">
+              <SectionHeader
+                eyebrow="Guides"
+                eyebrowTone="indigo"
+                title={`Practise ${name} Between Classes`}
+                subtitle="Short lessons to read before your consultation or between classes."
+              />
+              <div className="grid md:grid-cols-2 gap-4">
+                {RELATED_GUIDES[data.slug].map((guide) => (
+                  <a key={guide.href} href={guide.href} className="card-soft group">
+                    <h3 className="font-display font-bold text-ink group-hover:text-brand">
+                      {guide.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-ink/85">{guide.description}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand">
+                      Read the guide <Icon name="arrow-right" size={15} />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {faqs.length > 0 && (
+          <section className="section" id="faq">
+            <div className="container-x grid lg:grid-cols-[1fr_1.4fr] gap-10">
+              <div>
+                <SectionHeader
+                  eyebrow="FAQs"
+                  title={`${name} — Questions & Answers`}
+                  subtitle="Anything else? Message anytime: WhatsApp replies 10am–midnight IST."
+                />
+                <SmartImage
+                  src={data.footerImage}
+                  className="rounded-2xl shadow-md h-48 md:h-60 w-full"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                />
+              </div>
+              <div className="space-y-3">
+                {/* Open by default: the answers stay in the DOM either way, but an
+                  expanded first answer is what search and AI snippets quote. */}
+                {faqs.map((f, i) => (
+                  <FaqItem key={f.q} f={f} open={i === 0} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {story && <CourseLevelCta slug={feeKey as CourseSlug} waMessage={waPrimary} />}
+      </div>
     </Layout>
   );
 }

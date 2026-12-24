@@ -15,6 +15,7 @@ export function MonthlyExam({
   paper,
   topics,
   months,
+  green = false,
 }: {
   title?: string;
   /** One or two plain sentences, quotable on their own. */
@@ -25,10 +26,12 @@ export function MonthlyExam({
   topics: string[];
   /** Course length; draws one exam per month. Leave out when it is one month. */
   months?: number | null;
+  /** Soft green section, for a page whose neighbours are white and grey. */
+  green?: boolean;
 }) {
   return (
     <section
-      className="section exam-section"
+      className={`section exam-section ${green ? "exam-green" : ""}`}
       id="monthly-exam"
       aria-labelledby="monthly-exam-title"
     >

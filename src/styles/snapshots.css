@@ -1491,6 +1491,9 @@
 .exam-section {
   background: var(--paper);
 }
+.exam-green {
+  background: var(--brand-soft);
+}
 .exam-grid {
   display: grid;
   gap: 2.5rem;

@@ -81,6 +81,7 @@ function Page() {
       ctaBody="We will practise it in a live batch of about 6."
     >
       <MonthlyExam
+        green
         answer={`Business English is taught inside ${S.name} and ${M.name}. In both, your teacher takes an exam at the end of every month, on what you did in class that month.`}
         paper="Business English"
         topics={["Team meetings", "Status updates", "Client calls", "Work emails"]}

@@ -780,6 +780,19 @@ section > .container-x {
   }
 }
 
+/* Course pages: sections alternate white and pale grey by position, so a page
+   that leaves one out still never has two neighbours alike. Grey tiles turn
+   white on a grey section. */
+.course-bands > section:nth-of-type(odd) {
+  background: #fff;
+}
+.course-bands > section:nth-of-type(even) {
+  background: var(--paper);
+}
+.course-bands > section:nth-of-type(even) .bg-paper {
+  background: #fff;
+}
+
 /* Reusable utilities */
 @layer components {
   .container-x {
