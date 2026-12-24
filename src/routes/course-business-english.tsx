@@ -21,7 +21,7 @@ const M = LINEUP["intermediate-english"];
  */
 const PATH = "/course-business-english";
 const PUBLISHED = "2026-11-29";
-const UPDATED = "2026-12-16";
+const UPDATED = "2026-12-24";
 
 export const Route = createFileRoute("/course-business-english")({
   component: Page,

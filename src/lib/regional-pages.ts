@@ -133,7 +133,7 @@ export function needBody(n: Need): ArticleBody {
 /** One related guide per need, so the IT and fresher guides are reachable from the job pages. */
 const NEED_NEXT: Record<Need["key"], string> = {
   bpo: "Applying straight after college? Read [spoken English for freshers](/spoken-english-for-freshers-india) too.",
-  it: "Already in the job? [English for IT professionals](/english-for-software-engineers-india) covers standups, client calls and appraisals.",
+  it: "Speaking to clients or directors? Read [client-call English](/english-for-client-calls-india) and [how to speak to senior management](/blog/how-to-speak-to-senior-management-in-english).",
   analyst:
     "Working in a tech team? [English for IT professionals](/english-for-software-engineers-india) covers standups and client calls.",
   bank: "Interviewing straight after graduation? Read [spoken English for freshers](/spoken-english-for-freshers-india) too.",

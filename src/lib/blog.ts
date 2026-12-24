@@ -282,9 +282,9 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Professional presenting to colleagues in a meeting",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-24",
     readingTime: 2,
-    wordCount: 408,
+    wordCount: 477,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
     keywords: [
       "public speaking course",
@@ -296,6 +296,10 @@ const DECISION_POSTS: BlogPost[] = [
     shortAnswer:
       "If you could give the talk confidently in your first language, English under pressure is the gap: take a spoken English course (Interactive Speaking covers presentations and Q&A). If you would freeze in any language, try a public speaking course or club.",
     faqs: [
+      {
+        q: "I freeze only when people ask questions. Which course is that?",
+        a: "Usually spoken English, because questions cannot be memorised. Interactive Speaking practises presentations with questions from the batch: 2 live classes a week, ₹1,599/month, 3 months.",
+      },
       {
         q: "Do I need a public speaking course or a spoken English course?",
         a: "Ask whether you could give the same talk confidently in Hindi, Bengali or your first language. If yes, take a spoken English course. If you would freeze in any language, a public speaking course or club fits better.",
@@ -464,7 +468,7 @@ const LEAD_POSTS: BlogPost[] = [
     datePublished: "2026-12-24",
     dateModified: "2026-12-24",
     readingTime: 3,
-    wordCount: 577,
+    wordCount: 601,
     relatedCourses: [
       "/course-gdpi-preparation",
       "/course-interactive-speaking",
@@ -779,7 +783,7 @@ const LEAD_POSTS: BlogPost[] = [
     datePublished: "2026-12-24",
     dateModified: "2026-12-24",
     readingTime: 3,
-    wordCount: 548,
+    wordCount: 628,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
     keywords: [
       "how to talk to senior management in english",
@@ -823,9 +827,10 @@ const LEAD_POSTS: BlogPost[] = [
     datePublished: "2026-12-24",
     dateModified: "2026-12-24",
     readingTime: 3,
-    wordCount: 503,
+    wordCount: 596,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
     keywords: [
+      "english for managers and leaders",
       "english for managers",
       "how to give feedback in english",
       "how to delegate work in english",
@@ -921,7 +926,7 @@ const LEAD_POSTS: BlogPost[] = [
     datePublished: "2026-12-24",
     dateModified: "2026-12-24",
     readingTime: 3,
-    wordCount: 503,
+    wordCount: 598,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
     keywords: [
       "appraisal discussion in english",
@@ -1132,10 +1137,10 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Professional speaking confidently in a small team meeting",
     author: "Sunanda Dey",
     datePublished: "2026-11-16",
-    dateModified: "2026-11-16",
+    dateModified: "2026-12-24",
     readingTime: 4,
-    wordCount: 784,
-    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
+    wordCount: 846,
+    relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
     keywords: [
       "how to improve communication skills",
       "how to improve communication skills in english",
@@ -1157,21 +1162,21 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "How do I stop saying “umm” and “basically” when I speak?",
-        a: "Record yourself speaking for one minute, count the fillers, and record again while deliberately pausing instead. Most people cut fillers in half within two weeks once they hear them. A one-second pause sounds more confident than any filler.",
+        a: "Record yourself speaking for one minute, count the fillers, and record again while deliberately pausing instead. Once you hear them, they are easier to catch. A one-second pause sounds more confident than any filler.",
       },
       {
         q: "Is there a course to improve communication skills in English?",
-        a: "Learn With Smile’s Interactive Speaking (2 live classes a week, ₹1,599/month inclusive of taxes, about 6 learners) practises meetings, calls, presentations and polite disagreement. If full sentences are still hard, Communication Fundamentals (₹1,399/month) comes first.",
+        a: "Learn With Smile’s Interactive Speaking (2 live classes a week, ₹1,599/month inclusive of taxes, about 6 learners) practises meetings, calls, presentations and polite disagreement. If grammar and emails are the problem, Intermediate English Communication is ₹1,999/month. If full sentences are still hard, Communication Fundamentals (₹1,399/month) comes first.",
       },
     ],
     howTo: {
       name: "2-week plan to improve communication skills in English",
-      description: "Ten minutes a day on one communication habit at a time.",
+      description: "One communication habit at a time.",
       totalTime: "P14D",
       steps: [
         "Days 1–3: answer three questions aloud with the answer in the first sentence.",
         "Days 4–6: record a 1-minute talk, count fillers, and record again.",
-        "Days 7–9: ask one follow-up question in every conversation.",
+        "Days 7–9: ask one follow-up question in your conversations.",
         "Days 10–12: rewrite three blunt messages using polite phrases.",
         "Days 13–14: role-play one difficult call or meeting and ask for feedback.",
       ],
@@ -1567,49 +1572,89 @@ const RAW_POSTS: BlogPost[] = [
   },
   {
     slug: "english-for-bpo-customer-support",
-    title: "English for BPO and Customer Support Calls: A Practical Guide",
-    seoTitle: "English for BPO & Customer Support Calls",
+    title: "English for Customer Support Calls: What to Say, Step by Step",
+    seoTitle: "English for Customer Support Calls: What to Say",
     description:
-      "A practical guide to English for BPO and customer support calls: clarify problems, handle complaints, explain next steps and close without confusion.",
+      "What to say on a BPO or support call: repeat the problem, ask one question at a time, calm an angry customer, and close with a clear next step and time.",
     excerpt:
-      "Clear call handling, complaint language and recovery phrases — no fake accent promises.",
+      "What to say when the customer is angry, the line breaks or you do not know the answer.",
     tag: "Workplace English",
     img: "businessEnglish",
     imgAlt: "Customer support professional speaking with a client online",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-12-17",
-    readingTime: 6,
-    wordCount: 977,
+    dateModified: "2026-12-24",
+    readingTime: 5,
+    wordCount: 1033,
     keywords: [
       "english for bpo calls",
       "customer support english phrases",
       "how to handle angry customer in english",
       "english for call center job india",
     ],
+    shortAnswer:
+      "Repeat the problem in one sentence, ask one clear question at a time, say the next step and a time, and repeat it before you close. With an angry customer, acknowledge the trouble first and do not say “calm down”. If you do not know, say you will check and give a time. Clear structure helps more than a changed accent.",
+    faqs: [
+      {
+        q: "What should I say to an angry customer in English?",
+        a: "“I understand why this is frustrating, especially after you contacted us twice. I am checking the payment record now.” Then give the next step and a time. Do not tell the customer to calm down.",
+      },
+      {
+        q: "What do I say when I did not hear the customer?",
+        a: "Say what you did hear and ask for the missing part: “I caught the first part, but I missed the last number. Could you repeat the last four digits?”",
+      },
+      {
+        q: "Do I need an accent for a BPO job?",
+        a: "Most customers need clear names, numbers and next steps. Work on sounds that cause confusion, such as fifteen and fifty. Each employer sets its own requirements.",
+      },
+      {
+        q: "Which course helps with customer support calls?",
+        a: "Interactive Speaking (₹1,599/month) if you speak in full sentences but freeze on calls. Communication Fundamentals (₹1,399/month) if you stop after a sentence or two. No course can promise a BPO job.",
+      },
+    ],
     relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
   },
   {
     slug: "5-speaking-habits-that-killed-my-hesitation",
-    title: "5 Speaking Habits That Killed My Hesitation",
-    seoTitle: "5 Speaking Habits That Beat English Hesitation",
+    title: "5 Speaking Habits That Help You Stop Freezing in English",
+    seoTitle: "5 Speaking Habits for Hesitation in English",
     description:
-      "Five small speaking habits that remove hesitation in about a month. No apps, no expensive course — just the drills we give every new batch.",
-    excerpt: "The smallest daily ritual that built my fluency — no apps, no expensive courses.",
+      "Five small habits for people who know English but freeze: keep talking, use ready openings, speak to a real person, and review your recordings once a week.",
+    excerpt: "For people who know the words and still go silent. No app and no fee needed.",
     tag: "Spoken English",
     img: "girlReading",
     imgAlt: "Indian student practising English speaking aloud at a desk",
     author: "Sunanda Dey",
     datePublished: "2026-08-18",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-24",
     readingTime: 8,
-    wordCount: 1560,
+    wordCount: 1642,
     keywords: [
       "how to reduce hesitation in english",
       "filler words in english speaking",
       "habits to improve english speaking",
     ],
-    relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
+    relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
+    shortAnswer:
+      "Practise continuing instead of correcting. Describe simple things aloud, answer one question for sixty seconds without stopping, keep five ready openings such as “The thing is…”, speak to a real person as often as you can, and listen to your recordings once a week for pauses only.",
+    faqs: [
+      {
+        q: "Why do I hesitate when I know English?",
+        a: "Usually because you check each sentence before you say it. The check takes a moment, the silence feels long, and the sentence disappears. Practise finishing sentences even when they are imperfect.",
+      },
+      {
+        q: "What can I say instead of going silent?",
+        a: "Use a ready opening: “The thing is…”, “What I mean is…”, or “Let me put it another way.” It keeps your turn while you think.",
+      },
+      {
+        q: "How long does it take to reduce hesitation?",
+        a: "It depends on how often you speak to real people, so we do not promise a date. Expect the first week to feel worse, because you start noticing your mistakes.",
+      },
+      {
+        q: "Which course helps with hesitation?",
+        a: "Interactive Speaking, if you know the words but freeze: 2 live classes a week of 90 minutes, about 6 learners, ₹1,599/month for a 3-month course. If you stop because you do not have the sentence, Communication Fundamentals, ₹1,399/month.",
+      },
+    ],
   },
   {
     slug: "band-7-writing-4-paragraph-template",
@@ -1648,24 +1693,24 @@ const RAW_POSTS: BlogPost[] = [
     title: "5 Email Phrases That Make You Sound More Professional",
     seoTitle: "5 Email Phrases That Sound More Professional at Work",
     description:
-      "Five wording swaps that make workplace emails sound confident rather than apologetic, with before-and-after examples from real Indian office correspondence.",
+      "Five changes that make work emails clear and confident, with before-and-after examples: do the needful, revert, sorry for the delay, PFA and gentle reminder.",
     excerpt: "Small wording swaps that instantly upgrade your workplace emails.",
     tag: "Workplace English",
     img: "businessEnglish",
     imgAlt: "Professional writing a work email on a laptop in an office",
     author: "Sunanda Dey",
     datePublished: "2026-08-22",
-    dateModified: "2026-12-19",
-    readingTime: 7,
-    wordCount: 1476,
+    dateModified: "2026-12-24",
+    readingTime: 8,
+    wordCount: 1516,
     keywords: [
       "professional email phrases in english",
       "email phrases for office",
       "how to write professional email in english",
     ],
-    relatedCourses: ["/course-interactive-speaking"],
+    relatedCourses: ["/course-intermediate-english", "/course-interactive-speaking"],
     shortAnswer:
-      "Swap sorry-for-the-delay, do-the-needful, revert, stacked hedges and kindly-find-attached for a verb, an owner and a deadline.",
+      "Name the action, the person and the date. Write “Please approve the invoice by Thursday” instead of “do the needful”, “reply” instead of “revert”, “I’d suggest” once instead of three soft words, and “I’ve attached the report; the summary is on page 2” instead of “PFA”. Simple words sound more professional than old formal ones.",
     howTo: {
       name: "Rewrite a workplace email in clearer English",
       description: "Five wording swaps used in Indian office mail.",
@@ -1679,6 +1724,10 @@ const RAW_POSTS: BlogPost[] = [
       ],
     },
     faqs: [
+      {
+        q: "Which course helps with professional emails?",
+        a: "Intermediate English Communication: grammar and an hour of using it in every class, with workplace email and tone. 2 live classes a week of 90 minutes, about 6 learners, ₹1,999/month for a 4-month course.",
+      },
       {
         q: "What can I write instead of “Please do the needful”?",
         a: "Name the action and the date: “Please approve the invoice by Friday.” “Do the needful” is polite inside India, but a reader in London, Singapore or the US often cannot tell what you want or by when.",
@@ -1750,16 +1799,22 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Professional presenting to clients in a meeting room",
     author: "Sunanda Dey",
     datePublished: "2026-08-27",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-24",
     readingTime: 9,
-    wordCount: 1837,
-    relatedCourses: ["/course-gdpi-preparation", "/course-communication-fundamentals"],
+    wordCount: 1897,
+    relatedCourses: ["/course-gdpi-preparation", "/course-interactive-speaking"],
     keywords: [
       "bpo to client facing role",
       "bpo to client facing english",
       "back office to client facing english",
     ],
+    shortAnswer:
+      "Collect proof first. In your present job, sit in on client calls, take difficult escalations, train new joiners and write your numbers down. Then practise explaining a problem in four steps and saying no with an alternative. Apply inside your own company before outside. The first move is often at a similar salary, and no course can promise the role.",
     faqs: [
+      {
+        q: "Which course helps me move to a client-facing role?",
+        a: "With months to prepare, Interactive Speaking (₹1,599/month) for client calls, updates and difficult conversations. With an interview in the next few weeks, GDPI & Interview Preparation (₹4,999, 13 live classes in 4 weeks). Neither can promise a job.",
+      },
       {
         q: "How can I move from a BPO job to a client-facing role?",
         a: "Build evidence inside your current job before you apply: sit in on client calls and then present one section, own the escalations nobody wants, write the SOP, train new joiners, and write your numbers down every week. English lets you present that evidence, but the evidence is what interviews check.",

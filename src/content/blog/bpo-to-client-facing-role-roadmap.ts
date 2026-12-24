@@ -3,6 +3,10 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**To move from BPO to a client-facing role, first collect proof that you have handled clients in your present job, then practise explaining it in English, then apply inside your own company before outside.** English matters, but it comes second.",
+  },
+  {
+    t: "p",
     text: "The standard advice for getting out of back-office BPO work is: improve your English. So people spend six months on English (an app, a course, YouTube, all of it) genuinely get better, start applying, and the interviews still do not convert.",
   },
   {
@@ -213,7 +217,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Expect to send between 8 and 20 applications for a handful of interviews. That is the normal ratio for a role change, not a sign that something is wrong with you. The internal application, if you have one, is worth more than all the external ones together.",
+    text: "Expect to send several applications for each interview. That is common in a role change, not a sign that something is wrong with you. The internal application, if you have one, is worth more than all the external ones together.",
   },
 
   { t: "h2", text: "What this realistically gets you" },
@@ -236,6 +240,16 @@ export const body: ArticleBody = [
   {
     t: "p",
     text: "One last thing: none of the first four months requires spending money. Volunteering for calls, taking escalations, writing the SOP, training joiners, keeping a note of your numbers: that is free, and it is most of the work. Pay for help with the parts you genuinely cannot do alone, which for most people is rehearsing the difficult conversations and getting the interview answers heard by somebody honest.",
+  },
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**You have the proof but freeze when a client or interviewer asks:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month.",
+      "**Your interviews are in the next few weeks:** [GDPI & Interview Preparation](/course-gdpi-preparation), ₹4,999 for 13 classes in 4 weeks, with recorded mock interviews.",
+      "**You explain things well but grammar slips:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month.",
+      "**You have no client work to talk about yet:** do months 1 and 2 first. A course cannot replace them.",
+    ],
   },
   {
     t: "cta",

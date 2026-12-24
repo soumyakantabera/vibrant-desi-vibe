@@ -4,6 +4,10 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**To speak to senior management in English, give the status in your first sentence, then the risk, then what you need. Stop at about 45 seconds and let them ask.**",
+  },
+  {
+    t: "p",
     text: "You speak every day with your team and it goes well. Then a director joins the call, asks “So where are we on this?”, and you start from the beginning of the project. Four minutes later they stop you. The English was fine. The order was wrong for that listener.",
   },
   { t: "h2", text: "Start with the answer" },
@@ -98,6 +102,15 @@ export const body: ArticleBody = [
   {
     t: "p",
     text: "For a longer talk with slides, see [explaining your work in 3 minutes](/english-for-presentations-india). For everyday meetings, see [phrases for office meetings](/blog/english-for-office-meetings).",
+  },
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**You prepare well and freeze when a director interrupts:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month.",
+      "**You stay calm but long answers come out with grammar mistakes:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month.",
+      "**You only need the structure:** use the 45-second update above for your next two reviews first.",
+    ],
   },
   { t: "cta", course: "/course-interactive-speaking" },
 ];

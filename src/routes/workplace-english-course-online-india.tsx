@@ -6,7 +6,7 @@ import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/workplace";
 
 const PATH = "/workplace-english-course-online-india";
-const UPDATED = "2026-10-08";
+const UPDATED = "2026-12-24";
 
 export const Route = createFileRoute("/workplace-english-course-online-india")({
   component: Page,
@@ -46,11 +46,11 @@ function Page() {
       breadcrumb="Workplace English guide"
       h1={
         <>
-          English at work:{" "}
-          <span className="text-sunshine">meetings, calls, updates and emails</span>
+          How to improve your English speaking in the office.{" "}
+          <span className="text-sunshine">Meetings, calls, updates, emails.</span>
         </>
       }
-      standfirst="What to say in the moments that decide how you come across at work — and how to tell whether you need a course or just practice. If you need a course, Interactive Speaking is ₹1,599/mo, inclusive of taxes."
+      standfirst="What to say in the moments that matter at work, and whether you need a course or just practice. If you need one: Interactive Speaking ₹1,599/month, Intermediate ₹1,999/month."
       heroImage={IMG.businessEnglish}
       heroAlt="Indian professional practising English for an online workplace meeting"
       lastUpdated={UPDATED}

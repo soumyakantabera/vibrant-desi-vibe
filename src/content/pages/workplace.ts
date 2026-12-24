@@ -3,6 +3,10 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**Short answer.** To improve your English speaking in the office, choose the one situation that goes wrong most often, prepare two or three plain sentences for it, say them aloud before the day starts, and use them that day. Then move to the next situation. If you freeze when people are listening, practise with other people. If the same grammar mistakes keep coming out, fix those first.",
+  },
+  {
+    t: "p",
     text: "Most people who want better English at work do not need to discuss balance sheets in formal vocabulary. They need to explain why a task is late, ask a client to clarify one sentence, give a two-minute update, write a follow-up that gets a reply, and speak before the meeting moves on without them. This guide covers those moments, and, if you need live practice, what our [Business English course](/course-business-english) does. Not an MBA module.",
   },
   {
@@ -83,6 +87,20 @@ export const body: ArticleBody = [
     text: "A presentation is an explanation with a visible structure. Start with the problem, show the important evidence, recommend an action and stop. Business English practice should include handling questions and honestly saying when you need to check something; pretending to know is not fluency.",
   },
 
+  { t: "h2", text: "One office moment, before and after" },
+  {
+    t: "example",
+    label: "Your manager asks: is it done?",
+    lines: [
+      "Before: “Actually sir, it is almost done only, small issue is there, I am checking.”",
+      "After: “Not yet. One report is failing. I will fix it by 3 and message you.”",
+    ],
+  },
+  {
+    t: "p",
+    text: "The second answer uses easier words. It gives the status, the reason and a time, which is all the manager asked for.",
+  },
+
   { t: "h2", text: "What a serious course should include" },
   {
     t: "ul",
@@ -97,7 +115,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Trial classes are common across the market. Do not judge a provider because the first class is free. Count your own speaking minutes, notice whether the teacher corrects useful patterns, and ask what the **actual** batch size is. Those answers are harder to fake than a polished sales page.",
+    text: "Trial classes are common across the market. Do not choose a provider only because the first class costs nothing. Count your own speaking minutes, notice whether the teacher corrects useful patterns, and ask what the **actual** batch size is. Those answers are harder to fake than a polished sales page.",
   },
 
   { t: "h2", text: "How Learn With Smile teaches Business English" },
@@ -109,8 +127,8 @@ export const body: ArticleBody = [
         "Course",
         "Interactive Speaking (meetings, calls, presentations); emails and tone in Intermediate English Communication",
       ],
-      ["Duration", "3 months"],
-      ["Frequency", "Up to 2 class days per week"],
+      ["Duration", "3 months (Intermediate: 4 months), extendable"],
+      ["Frequency", "2 classes a week, 90 minutes each"],
       ["Format", "100% live online batch"],
       ["Batch size", "about 6 learners"],
       ["Fee", "₹1,599/month, inclusive of taxes (Intermediate: ₹1,999/month, 4 months)"],

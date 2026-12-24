@@ -3,6 +3,10 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**To speak English with less hesitation, practise continuing instead of correcting: describe simple things aloud, answer one question for sixty seconds, keep five ready sentence openings, speak to a real person often, and listen to your recordings once a week.**",
+  },
+  {
+    t: "p",
     text: "If you freeze halfway through an English sentence, you have probably been told the fix is more vocabulary. More words, more grammar rules, one more course. You have done some of that already, and you still freeze. So the advice is wrong somewhere.",
   },
   {
@@ -19,13 +23,13 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Below are five habits that remove the checking step. They are small, they take about fifteen minutes a day between them, and they are the same drills we give our own beginner students. None of them needs an app or a paid subscription.",
+    text: "Below are five habits that weaken the checking step. They are small, and you can do them whenever you have a few minutes. None of them needs an app or a paid subscription.",
   },
 
   { t: "h2", text: "Habit 1: Narrate something boring for two minutes" },
   {
     t: "p",
-    text: "Every day, pick the dullest thing you are doing (making tea, folding clothes, walking to the bus stop) and describe it out loud in English while you do it. Two minutes. Nobody is listening.",
+    text: "When you have two minutes, pick the dullest thing you are doing (making tea, folding clothes, walking to the bus stop) and describe it out loud in English while you do it. Two minutes. Nobody is listening.",
   },
   {
     t: "example",
@@ -117,13 +121,13 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Five frames is enough. Use each one at least twice a day until it comes out without a decision.",
+    text: "Five frames is enough. Use them whenever you speak, until one comes out without a decision.",
   },
 
-  { t: "h2", text: "Habit 4: Speak to one human being every day" },
+  { t: "h2", text: "Habit 4: Speak to a real person as often as you can" },
   {
     t: "p",
-    text: "Talking to yourself builds the machinery. It does not build the nerve, because nothing is at stake. At some point every day, an actual person has to be on the other end.",
+    text: "Talking to yourself builds the machinery. It does not build the nerve, because nothing is at stake. Sooner or later, an actual person has to be on the other end.",
   },
   {
     t: "p",
@@ -156,15 +160,15 @@ export const body: ArticleBody = [
     items: [
       "Pauses before a specific word almost always mean vocabulary: note the word, look it up once, move on.",
       "Pauses at the start of every sentence mean you are planning the whole sentence before starting it. Frames fix this.",
-      "Pauses in the middle of a sentence usually mean tense-checking. This is the one that fades on its own with the daily narration.",
+      "Pauses in the middle of a sentence usually mean tense-checking. Habit 1 is the drill for this one.",
       "Pauses after a mistake mean you are still stopping to inspect. Habit 1 is the drill for that, and it is worth going back to.",
     ],
   },
 
-  { t: "h2", text: "What thirty days actually looks like" },
+  { t: "h2", text: "What the first weeks can look like" },
   {
     t: "p",
-    text: "Being honest about the timeline matters more than being encouraging about it, so here is the real shape of it.",
+    text: "Being honest about the timeline matters more than being encouraging about it, so here is a rough shape. Yours may be slower or faster, depending on how often you speak.",
   },
   {
     t: "table",
@@ -190,11 +194,21 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "So, plainly, what you will **not** have after thirty days: a bigger vocabulary, correct articles, a different accent, or grammar you can rely on under pressure. Those take months, and articles in particular take most Indian learners a year of correction to get consistently right. Anyone promising fluency in thirty days is selling you something.",
+    text: "So, plainly, what you will **not** have after a month: a bigger vocabulary, correct articles, a different accent, or grammar you can rely on under pressure. Those take months, and articles in particular take most Indian learners a year of correction to get consistently right. Anyone promising fluency in thirty days is selling you something.",
   },
   {
     t: "p",
-    text: "What you will have is the thing that was actually blocking you. You will be able to start a sentence without knowing how it ends, and finish it anyway. Everything else can be fixed afterwards. Hesitation cannot be fixed by studying, which is why it is the only one worth attacking first.",
+    text: "What you are working towards is smaller and more useful: starting a sentence without knowing how it ends, and finishing it anyway. Everything else can be fixed afterwards. Studying more grammar will not teach you that. Speaking will.",
+  },
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**You know the sentence but freeze in front of people:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month.",
+      "**You keep talking but the same mistakes repeat:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month.",
+      "**You stop because you do not have the sentence:** [Communication Fundamentals](/course-communication-fundamentals), ₹1,399/month.",
+      "**You have a friend who will practise with you:** start with that. It costs nothing.",
+    ],
   },
   {
     t: "cta",

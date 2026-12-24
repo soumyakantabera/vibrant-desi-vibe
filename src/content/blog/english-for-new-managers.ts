@@ -4,6 +4,10 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**As a new manager, use short, direct sentences: name the task, the date and what finished work looks like. For feedback, talk about the work, not the person.** You can be clear without being harsh.",
+  },
+  {
+    t: "p",
     text: "As a team member you mostly answered questions in English. As a manager you start the conversations, and some of them are uncomfortable: work that is late, a mistake that reached the client, a person who is upset. You may do this easily in Hindi or Bengali and find that in English you sound either too soft or too harsh.",
   },
   { t: "h2", text: "Giving work clearly" },
@@ -88,6 +92,15 @@ export const body: ArticleBody = [
   {
     t: "p",
     text: "You will also be speaking upwards more often. See [how to speak to senior management](/blog/how-to-speak-to-senior-management-in-english).",
+  },
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**You know what to say but freeze when someone argues:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month. Role-plays where the other person pushes back.",
+      "**You lead calls easily but the same grammar mistakes repeat:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month.",
+      "**You want to learn management itself:** choose a management course. We teach the English, not the job.",
+    ],
   },
   { t: "cta", course: "/course-interactive-speaking" },
 ];

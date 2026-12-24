@@ -19,6 +19,8 @@ export type Need = {
   label: string;
   title: string;
   description: string;
+  /** Set when the guide's own words change; else the launch date. */
+  updated?: string;
   h1: string;
   eyebrow: string;
   standfirst: string;
@@ -38,6 +40,7 @@ export const NEEDS: Record<NeedKey, Need> = {
     title: "English for BPO Jobs | Voice Round & Versant Prep",
     description:
       "What the BPO voice round and Versant/SVAR spoken tests check, how to practise for them, and which live class fits. From ₹1,399/month, about 6 per batch.",
+    updated: "2026-12-24",
     h1: "English for BPO and voice-process jobs",
     eyebrow: "Jobs · BPO / voice process",
     standfirst:
@@ -82,13 +85,14 @@ export const NEEDS: Record<NeedKey, Need> = {
     label: "IT professionals, software engineers and GCC jobs",
     title: "English for IT Professionals and Software Engineers",
     description:
-      "IT and GCC hiring tests your English in the communication round and when you explain your project. Practise standups, demos and HR answers live, 6 per batch.",
+      "Standups, demos, client calls and project explanations in clear English, for working engineers and freshers. Practise live from ₹1,599/month, about 6 per batch.",
+    updated: "2026-12-24",
     h1: "English for IT professionals and software engineers",
     eyebrow: "Jobs · software / IT / GCC",
     standfirst:
-      "IT services and global capability centres check English early: in a communication round and in how you explain your own project. Then you use it every day in standups.",
+      "Your code works. Now explain the delay, the design or the bug to someone who did not write it. For working engineers, and for freshers facing the communication round.",
     shortAnswer:
-      "Freshers in IT and GCC drives usually face a communication assessment (often first or alongside aptitude) and an HR round where you explain your work in English. On the job it is standups, demos and client calls. Interactive Speaking (₹1,599/month, 3 months) practises exactly that; GDPI & Interview Preparation (₹4,999, 1 month) is for the interview itself.",
+      "To speak clearly as an engineer, say the result first, then the reason, then the next step, and leave the technical detail for questions. If you freeze in standups, demos and client calls, take Interactive Speaking (₹1,599/month, 3 months). If the same grammar mistakes repeat, Intermediate English Communication (₹1,999/month, 4 months). For an interview within weeks, GDPI & Interview Preparation (₹4,999, 1 month).",
     course: { path: "/course-interactive-speaking", name: "Interactive Speaking" },
     keywords: [
       "english for software engineers india",
@@ -104,12 +108,16 @@ export const NEEDS: Record<NeedKey, Need> = {
       "Hi, I am a software engineer / IT fresher. I want to speak better English in interviews and standups.",
     faqs: [
       {
+        q: "How can a software engineer improve English communication at work?",
+        a: "Practise three things aloud: a standup update in under a minute, one technical decision explained without technical words, and the reason for a delay with a new date. Say the result first. Then practise with people who interrupt, because that is what happens in a real call.",
+      },
+      {
         q: "How do IT companies test English for freshers?",
         a: "Usually with a communication assessment early in the drive (sometimes an AI-scored spoken test such as Versant) and then in the HR and technical rounds, where you explain your project in English. Practise a 60-second project explanation and clear answers to HR questions out loud.",
       },
       {
         q: "Which Learn With Smile course is best for software engineers?",
-        a: "Interactive Speaking (3 months, ₹1,599/month, about 6 learners) for standups, demos and client calls; GDPI & Interview Preparation (1 month, ₹4,999) if the interview is the only gap. Every course includes the Bolo practice app and a weekly teacher review.",
+        a: "Interactive Speaking (3 months, ₹1,599/month, about 6 learners) for standups, demos and client calls; Intermediate English Communication (4 months, ₹1,999/month) if you speak easily but the same grammar mistakes repeat; GDPI & Interview Preparation (1 month, ₹4,999) if the interview is the only gap. Every course includes the Bolo practice app and a weekly teacher review.",
       },
       {
         q: "Will this guarantee a placement?",
@@ -122,15 +130,16 @@ export const NEEDS: Record<NeedKey, Need> = {
     key: "analyst",
     path: "/english-for-data-analysts-india",
     label: "Data / business analyst",
-    title: "English for Data Analysts | Explain Insights Clearly",
+    title: "How to Explain Data Insights in English | For Analysts",
     description:
-      "Analysts are judged on explaining a number to people who don't read dashboards. A structure for insights, client calls and interviews: live, about 6 per batch.",
-    h1: "English for data and business analysts",
+      "Explain a chart in one clear sentence: what changed, why, so what, next step. Examples for reviews and client calls, and live practice from ₹1,599/month.",
+    updated: "2026-12-24",
+    h1: "How to explain data insights in English",
     eyebrow: "Jobs · analyst",
     standfirst:
-      "Your SQL can be perfect. If you cannot explain what the number means in plain English, the meeting moves on without you.",
+      "For data and business analysts. Your SQL can be perfect, but if the meeting does not understand the number, it moves on without you.",
     shortAnswer:
-      "Analyst roles are judged on turning a chart into one clear sentence for non-technical people: in interviews, reviews and client calls. Use 'what changed, why, so what, next step'. Interactive Speaking (₹1,599/month, 3 months, about 6 learners) practises exactly this out loud.",
+      "Say four things in order: what changed, why, so what, and the next step. Start with the meaning, not the chart. If you know the insight but freeze when people ask questions, take Interactive Speaking (₹1,599/month, 3 months, about 6 learners). If your grammar slips while you explain, Intermediate English Communication (₹1,999/month, 4 months).",
     course: { path: "/course-interactive-speaking", name: "Interactive Speaking" },
     keywords: [
       "english for data analysts",

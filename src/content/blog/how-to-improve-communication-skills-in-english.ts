@@ -3,6 +3,10 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**To improve your communication skills in English, say your main point first, keep sentences short, pause instead of filling, check what you heard, and practise the real situations you face.** Change one habit at a time.",
+  },
+  {
+    t: "p",
     text: "Communication skills are not the same as English skills. Plenty of people with perfect grammar ramble, interrupt or go quiet at the wrong moment, and plenty of people with simple English are clear, warm and easy to work with. If you want to communicate well **in English**, you need both: enough language to say what you mean, and the habits that make people understand and trust you.",
   },
   {
@@ -29,7 +33,7 @@ export const body: ArticleBody = [
     t: "p",
     text: "Long sentences are where grammar breaks and listeners get lost. One idea per sentence. If you hear yourself say “and… and… and…”, stop and start a new sentence.",
   },
-  { t: "h3", text: "3. Slow down by 20%" },
+  { t: "h3", text: "3. Slow down a little" },
   {
     t: "p",
     text: "Nervous speakers speed up. Speaking a little slower makes your accent easier to follow, gives your brain time to find the next word, and sounds more confident, not less.",
@@ -37,7 +41,7 @@ export const body: ArticleBody = [
   { t: "h3", text: "4. Pause instead of filling" },
   {
     t: "p",
-    text: "“Umm”, “actually”, “basically” and “like” fill silence but make you sound unsure. A one-second pause sounds thoughtful. Record yourself for one minute and count your fillers; most people cut them in half within two weeks of noticing.",
+    text: "“Umm”, “actually”, “basically” and “like” fill silence but make you sound unsure. A one-second pause sounds thoughtful. Record yourself for one minute and count your fillers. Once you hear them, they are easier to catch.",
   },
 
   { t: "h2", text: "Listening well" },
@@ -87,7 +91,7 @@ export const body: ArticleBody = [
   { t: "h3", text: "10. Watch your body language on video" },
   {
     t: "p",
-    text: "On calls, look at the camera when you speak, keep your face visible, nod while listening, and do not read from a second screen. People judge confidence from the face long before they judge grammar.",
+    text: "On calls, look at the camera when you speak, keep your face visible, nod while listening, and do not read from a second screen.",
   },
 
   { t: "h2", text: "Practising the right way" },
@@ -99,13 +103,13 @@ export const body: ArticleBody = [
   { t: "h3", text: "12. Get feedback from a person" },
   {
     t: "p",
-    text: "You cannot hear your own habits. A colleague, a friend or a teacher who tells you “you said ‘basically’ eleven times” or “your answer started with the background again” is worth months of self-study. Ask one person to give you one piece of feedback a week.",
+    text: "You cannot hear your own habits. A colleague, a friend or a teacher who tells you “you said ‘basically’ eleven times” or “your answer started with the background again” tells you something self-study cannot. Ask one person to give you one piece of feedback a week.",
   },
 
   { t: "h2", text: "A 2-week plan" },
   {
     t: "table",
-    head: ["Days", "Focus", "Daily task (10 minutes)"],
+    head: ["Days", "Focus", "Try this"],
     rows: [
       [
         "1–3",
@@ -113,7 +117,7 @@ export const body: ArticleBody = [
         "Answer three questions aloud with the answer in the first sentence.",
       ],
       ["4–6", "Fewer fillers", "Record a 1-minute talk, count fillers, record again."],
-      ["7–9", "Listening", "In every conversation, ask one follow-up question."],
+      ["7–9", "Listening", "Ask one follow-up question in your conversations."],
       [
         "10–12",
         "Polite language",
@@ -128,7 +132,16 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Not sure whether your gap is English or communication? Take the free [English speaking level test](/english-speaking-level-test): 4 questions, about a minute, and it suggests where to start.",
+    text: "Not sure whether your gap is English or communication? Take the [English speaking level test](/english-speaking-level-test). It takes about a minute, costs nothing and suggests where to start.",
+  },
+  { t: "h2", text: "Which kind of help do you need?" },
+  {
+    t: "ul",
+    items: [
+      "**You ramble or go quiet in meetings and calls:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month.",
+      "**You are clear, but grammar and emails let you down:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month.",
+      "**Full sentences are still hard:** [Communication Fundamentals](/course-communication-fundamentals), ₹1,399/month.",
+    ],
   },
 
   {

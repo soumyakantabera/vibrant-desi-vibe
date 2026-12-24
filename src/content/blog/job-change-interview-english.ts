@@ -4,6 +4,10 @@ import type { ArticleBody } from "./blocks";
 export const body: ArticleBody = [
   {
     t: "p",
+    text: "**For a job-change interview, prepare seven short spoken answers, use true facts from your own work, and practise the follow-up question to each one.**",
+  },
+  {
+    t: "p",
     text: "A fresher is asked what they studied. You will be asked what you did, why you are leaving and what you want. You know all of that. Saying it clearly while someone takes notes is harder. Prepare these seven answers, and change every example to your own.",
   },
   { t: "h2", text: "1. Your introduction" },

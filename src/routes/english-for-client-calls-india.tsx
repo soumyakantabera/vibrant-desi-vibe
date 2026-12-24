@@ -7,7 +7,7 @@ import { body } from "@/content/pages/client-calls";
 
 const PATH = "/english-for-client-calls-india";
 const PUBLISHED = "2026-09-02";
-const UPDATED = "2026-10-08";
+const UPDATED = "2026-12-24";
 
 export const Route = createFileRoute("/english-for-client-calls-india")({
   component: Page,
@@ -48,10 +48,11 @@ function Page() {
       breadcrumb="Client-call English"
       h1={
         <>
-          Client-call English. <span className="text-sunshine">Clarity, not accent.</span>
+          How to speak on client calls in English.{" "}
+          <span className="text-sunshine">Clarity, not accent.</span>
         </>
       }
-      standfirst="Names, numbers, next step. Four-line updates. 3 months of Interactive Speaking (our Business English room), ₹1,599/mo, inclusive of taxes, about 6 learners."
+      standfirst="Four lines to have ready, what to say when you do not know, and a full call you can copy. To practise live: Interactive Speaking, ₹1,599/month, about 6 learners."
       heroImage={IMG.businessEnglish}
       heroAlt="Indian professional on a live client call in English"
       lastUpdated={UPDATED}
