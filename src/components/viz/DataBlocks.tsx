@@ -148,7 +148,7 @@ export function BarsFigure({ block }: { block: BarsBlock; t?: Tone }) {
               <span className={`relative mt-1.5 flex h-9 items-center rounded-full ${c.soft}`}>
                 <span
                   className={`viz-bar relative flex h-full items-center rounded-full ${
-                    r.ours ? "shadow-[0_6px_14px_-8px_rgba(4,129,91,.8)]" : ""
+                    r.ours ? "shadow-md" : ""
                   }`}
                   style={{ width: `${Math.max(highPct, 7)}%` }}
                 >
@@ -215,7 +215,7 @@ export function StatTiles({ block }: { block: StatsBlock; t?: Tone }) {
           return (
             <li
               key={s.label}
-              className={`viz-pop relative rounded-3xl border-2 p-5 shadow-[0_10px_22px_-18px_rgba(20,33,61,.7)] ${c.soft} ${c.ring} ${
+              className={`viz-pop relative rounded-3xl border-2 p-5 shadow-md ${c.soft} ${c.ring} ${
                 i % 2 ? "sm:rotate-[1.2deg]" : "sm:-rotate-[1.2deg]"
               }`}
               style={{ "--d": `${i * 100}ms` } as CSSProperties}

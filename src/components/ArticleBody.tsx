@@ -111,7 +111,7 @@ export function FeeStrip({ waMessage }: { waMessage?: string }) {
         <WaButton
           message={waMessage ?? DEMO_MSG}
           variant="sun"
-          className="btn-chunky w-full"
+          className="w-full"
           goal="free_consultation"
         >
           {DEMO_CTA}
@@ -119,7 +119,7 @@ export function FeeStrip({ waMessage }: { waMessage?: string }) {
         <WaButton
           message={waMessage ?? CHAT_MSG}
           variant="outline"
-          className="btn-chunky w-full"
+          className="w-full"
           goal="mid_article_chat"
         >
           {CHAT_CTA}

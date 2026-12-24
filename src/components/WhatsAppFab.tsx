@@ -76,13 +76,13 @@ export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabCha
         to={CONSULTATION_PATH}
         hash="level-test"
         tabIndex={hidden ? -1 : undefined}
-        className="btn btn-sun min-h-[52px] flex-1 flex-col gap-0 px-3 py-1.5 leading-tight"
+        className="btn btn-sun min-h-14 flex-1 flex-col gap-0 px-3 py-1.5 leading-tight"
         data-cta-goal="consultation"
       >
         <span className="inline-flex items-center gap-1.5 text-[15px] font-bold">
           <Icon name="compass" size={16} /> {DEMO_CTA}
         </span>
-        <span className="text-[11.5px] font-semibold opacity-90">{CONSULT_SUBTITLE_SHORT}</span>
+        <span className="text-[12px] font-semibold opacity-90">{CONSULT_SUBTITLE_SHORT}</span>
       </Link>
       <a
         href={chatHref(chat?.message ?? message, page)}
@@ -90,7 +90,7 @@ export function WhatsAppFab({ message, chat }: { message?: string; chat?: FabCha
         rel="noopener noreferrer"
         tabIndex={hidden ? -1 : undefined}
         aria-label="WhatsApp"
-        className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-2xl bg-[#25D366] shadow-[0_8px_22px_-12px_rgba(5,59,30,0.65)]"
+        className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#25D366] shadow-md"
         data-cta-goal={chat?.goal ?? "whatsapp_chat"}
       >
         <BrandIcon name="whatsapp" size={28} color="#053b1e" />

@@ -92,7 +92,7 @@ export function ClassSplit({ title, visuals }: { title: string; visuals: CourseV
           title={<span id="class-split-title">What one {total}-minute class looks like</span>}
           subtitle={`The same rhythm every session of ${title}, so you always know what the hour is for.`}
         />
-        <div className="max-w-4xl mx-auto">
+        <div>
           <div
             className="flex w-full overflow-hidden rounded-2xl shadow-md"
             role="img"
@@ -128,10 +128,8 @@ export function ClassSplit({ title, visuals }: { title: string; visuals: CourseV
             ))}
           </ul>
 
-          <h3 className="mt-8 text-center font-display font-bold text-ink">
-            The communication block covers
-          </h3>
-          <ul className="mt-3 flex flex-wrap justify-center gap-3">
+          <h3 className="mt-8 font-display font-bold text-ink">The communication block covers</h3>
+          <ul className="mt-3 flex flex-wrap gap-3">
             {visuals.skills.map((s) => (
               <li
                 key={s.label}
@@ -193,7 +191,7 @@ export function Roadmap({
           subtitle={`${title}: ${visuals.roadmap.length} phases across ${months} months. Each phase builds on the last.`}
         />
         {lead}
-        <div className="max-w-5xl mx-auto">
+        <div>
           {/* Decorative ruler: aria-hidden spans, so screen readers and the
               Markdown twin get the phase cards below, not "M1 M2 M3". */}
           <div className="grid gap-1.5" style={cols}>
@@ -266,9 +264,7 @@ export function Roadmap({
               </article>
             ))}
           </Reveal>
-          {visuals.roadmapNote && (
-            <p className="mt-5 text-center text-sm text-ink/80">{visuals.roadmapNote}</p>
-          )}
+          {visuals.roadmapNote && <p className="mt-5 text-sm text-ink/80">{visuals.roadmapNote}</p>}
         </div>
       </div>
     </section>
@@ -300,7 +296,7 @@ export function CoverageMap({ title, visuals }: { title: string; visuals: Course
           tabIndex={0}
           role="region"
           aria-label="Topics by skill and phase (scrolls sideways)"
-          className="max-w-4xl mx-auto overflow-x-auto rounded-2xl border border-border bg-white"
+          className="overflow-x-auto rounded-2xl border border-border bg-white"
         >
           <table className="w-full min-w-[480px] text-sm">
             <caption className="sr-only">
@@ -365,7 +361,7 @@ export function CoverageMap({ title, visuals }: { title: string; visuals: Course
         </div>
 
         {(visuals.vocabulary || visuals.practice) && (
-          <div className="max-w-4xl mx-auto mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {visuals.vocabulary && (
               <ChipBand icon="book" title="Vocabulary themes" items={visuals.vocabulary} />
             )}
@@ -456,7 +452,7 @@ export function CourseLadder({ highlight }: { highlight?: string }) {
           title={<span id="ladder-title">Find your step, then the format and fee</span>}
           subtitle="Live rooms for learners 16+ who want to speak English, not just read it, about 6 learners each. 2 or 3 classes a week."
         />
-        <ol className="max-w-4xl mx-auto space-y-3">
+        <ol className="space-y-3">
           {rows.map((r, i) => {
             const facts = LINEUP[r.slug as keyof typeof LINEUP];
             const on = highlight === r.slug;

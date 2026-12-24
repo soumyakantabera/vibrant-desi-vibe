@@ -190,19 +190,19 @@ function DemoSessionPage() {
       />
 
       <section
-        className="hero-light relative overflow-hidden py-14 md:py-16"
+        className="hero-light section-tight relative overflow-hidden"
         data-cta-location="final_cta"
       >
         <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x relative max-w-2xl text-center text-cream">
+        <div className="container-x relative text-cream">
           <h2 className="text-cream section-title">See the class. Then decide.</h2>
-          <p className="mx-auto mt-3 max-w-xl text-white">
+          <p className="mt-3 max-w-xl text-white">
             {fee(
               "₹199 for one live class with the teacher, adjusted in your fee if you join within 48 hours.",
             )}
           </p>
           <div className="mt-6">{book}</div>
-          <PaymentTrust tone="light" align="center" className="mt-5" />
+          <PaymentTrust tone="light" className="mt-5" />
         </div>
       </section>
     </Layout>

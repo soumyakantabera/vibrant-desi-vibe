@@ -119,12 +119,12 @@ function Page() {
       />
 
       <section className="section bg-brand-soft/40">
-        <div className="container-x text-center">
+        <div className="container-x">
           <h2 className="section-title">Want to be the next story?</h2>
-          <p className="mt-3 text-ink/85 max-w-xl mx-auto">
+          <p className="mt-3 text-ink/85 max-w-xl">
             Tell us your goal — we'll match you to the right course.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3 justify-center">
+          <div className="mt-6 flex flex-wrap gap-3">
             <ConsultButton size="lg" />
             <WaButton
               message="Hi, I want a course consultation to choose my spoken English course."

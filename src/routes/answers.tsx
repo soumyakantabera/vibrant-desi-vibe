@@ -138,7 +138,7 @@ function Page() {
       <FaqSection faqs={PAGES[PATH].faqs ?? []} title="Short answers to common questions" />
 
       <section className="section pt-0">
-        <div className="container-x max-w-5xl text-center">
+        <div className="container-x max-w-5xl">
           <p className="text-ink/75">
             Every anchor on the site — every guide heading and every question — is listed in{" "}
             <a href="/llms-anchors.txt" className="font-semibold text-brand-deep underline">
@@ -150,7 +150,7 @@ function Page() {
             </a>
             .
           </p>
-          <div className="mt-6 flex justify-center">
+          <div className="mt-6 flex">
             <WaButton message="Hi, I read your answers page and I have a question." size="lg">
               {CHAT_CTA}
             </WaButton>

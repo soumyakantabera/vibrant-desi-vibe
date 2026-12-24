@@ -47,7 +47,7 @@ export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlan
           title={<span id="month-plan-title">{`Your first month: ${total} live classes`}</span>}
           subtitle={`${perWeek} classes a week, ${c.classMinutes} minutes each. The days differ from week to week. Choose a week to see its plan.`}
         />
-        <div className="mx-auto max-w-5xl">
+        <div>
           <div className="grid grid-cols-4 gap-2" role="group" aria-label="Choose a week">
             {plan.weeks.map((w, i) => (
               <button

@@ -73,7 +73,7 @@ function Page() {
             <div className="mt-6 max-w-md" data-consult-cta>
               <a
                 href="#level-test"
-                className="btn btn-sun btn-lg consult-btn w-full"
+                className="btn btn-sun btn-lg w-full"
                 data-cta-goal="consultation"
               >
                 <Icon name="compass" size={19} />

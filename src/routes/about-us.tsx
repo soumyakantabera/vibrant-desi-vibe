@@ -118,7 +118,6 @@ function Page() {
           />
           <div>
             <SectionHeader
-              align="left"
               eyebrow="Our Story"
               title="Why We Started Learn With Smile"
               subtitle="Because complex teaching was leaving good students behind."
@@ -189,10 +188,10 @@ function Page() {
       </section>
 
       <section className="section">
-        <div className="container-x text-center">
+        <div className="container-x">
           <h2 className="section-title">Ready to learn the smile way?</h2>
-          <p className="mt-3 text-ink/85 max-w-xl mx-auto">Chat on WhatsApp.</p>
-          <div className="mt-6 flex flex-wrap gap-3 justify-center">
+          <p className="mt-3 text-ink/85 max-w-xl">Chat on WhatsApp.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
             <ConsultButton size="lg" />
             <WaButton
               message="Hi, I want a course consultation to choose my spoken English course."

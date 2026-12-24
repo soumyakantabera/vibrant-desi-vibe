@@ -34,6 +34,8 @@ use the names below, and do not add a new value beside them.
 | Section backgrounds | `bg-white`, `bg-paper` (pale grey), `bg-brand-soft` (soft green), `bg-brand-deep` (dark green). Two sections in a row never share one |
 | Section spacing | `section`, or `section-tight` for a short one |
 | Section headings | `section-title`, one per section, left-aligned like the text under it |
+| Buttons | `btn` with a colour (`btn-sun` consultation, `btn-wa` WhatsApp, `btn-outline`). 48px high, or 56px with `btn-lg` for the main action. No other shape or shadow |
+| FAQs | `FaqSection`, or `FaqItem` for one question |
 | Text | `text-xs` 14px, `text-sm` 16px, `text-base` 18px, `text-lg` 20px. Nothing a visitor reads is under 12px |
 | Colour | theme names only (`bg-tile-saffron`, `text-ink`), no hex codes in components |
 

@@ -24,7 +24,6 @@ export function ConsultCta({
   message,
   chatMessage,
   tone = "light",
-  align = "left",
   facts = true,
   factsText,
   levelTest = false,
@@ -39,7 +38,6 @@ export function ConsultCta({
   chatMessage?: string;
   /** "dark" on green or ink backgrounds. */
   tone?: "light" | "dark";
-  align?: "left" | "center";
   /** Show the facts line under the buttons. */
   facts?: boolean;
   factsText?: string;
@@ -55,22 +53,19 @@ export function ConsultCta({
 }) {
   const page = usePageLabel();
   const dark = tone === "dark";
-  const center = align === "center";
   const sub = dark ? "text-white/85" : "text-ink/70";
   const dates = nextDatesLine(courseSlug);
   return (
     <div
-      className={`consult-cta w-full ${levelTest ? "max-w-2xl" : ""} ${center ? "text-center" : ""} ${className}`}
+      className={`consult-cta w-full ${levelTest ? "max-w-2xl" : ""} ${className}`}
       data-consult-cta
     >
-      <div
-        className={`flex flex-col gap-3 ${levelTest ? "" : "sm:flex-row sm:items-start"} ${center && !levelTest ? "sm:justify-center" : ""}`}
-      >
+      <div className={`flex flex-col gap-3 ${levelTest ? "" : "sm:flex-row sm:items-start"}`}>
         <div className={levelTest ? "w-full" : "w-full sm:w-auto"}>
           <Link
             to={CONSULTATION_PATH}
             hash="level-test"
-            className={`btn btn-sun btn-lg consult-btn w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
+            className={`btn btn-sun btn-lg w-full ${levelTest ? "" : "sm:w-auto sm:min-w-[17rem]"}`}
             data-cta-goal="consultation"
           >
             <Icon name="compass" size={19} />
@@ -122,7 +117,7 @@ export function ConsultCta({
           </li>
         </ul>
       ) : (
-        <p className={`mt-2 sm:hidden ${center ? "" : "text-center"}`}>
+        <p className="mt-2 text-center sm:hidden">
           <a
             href={chatHref(chatMessage ?? message, page)}
             target="_blank"
@@ -137,7 +132,7 @@ export function ConsultCta({
       {facts &&
         (factsText ? (
           <p
-            className={`mt-3 text-sm leading-relaxed ${dark ? "text-white/90" : "text-ink/75"} ${center ? "mx-auto max-w-xl" : "max-w-xl"}`}
+            className={`mt-3 text-sm leading-relaxed ${dark ? "text-white/90" : "text-ink/75"} max-w-xl`}
           >
             {factsText}
           </p>
@@ -145,7 +140,7 @@ export function ConsultCta({
           <FactBlocks
             tone={tone}
             items={factItems}
-            className={`mt-3 text-left ${center ? "mx-auto max-w-2xl" : "max-w-2xl"} ${factsClassName}`}
+            className={`mt-3 max-w-2xl text-left ${factsClassName}`}
           />
         ))}
     </div>
@@ -167,7 +162,7 @@ export function ConsultButton({
     <Link
       to={CONSULTATION_PATH}
       hash="level-test"
-      className={`btn btn-sun ${size === "lg" ? "btn-lg" : ""} consult-btn ${className}`}
+      className={`btn btn-sun ${size === "lg" ? "btn-lg" : ""} ${className}`}
       data-cta-goal="consultation"
     >
       <Icon name="compass" size={size === "lg" ? 19 : 16} />

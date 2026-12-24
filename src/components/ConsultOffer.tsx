@@ -27,9 +27,9 @@ export function ConsultOffer({
   // The consultation page already ends with the self-check and its FAQ.
   if (path.replace(/\/$/, "") === CONSULTATION_PATH) return null;
   return (
-    <section className="bg-brand-deep py-12 text-white md:py-20" data-cta-location="consult_offer">
+    <section className="section-tight bg-brand-deep text-white" data-cta-location="consult_offer">
       <div className="container-x">
-        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[1.05fr_1fr] md:gap-12">
+        <div className="grid gap-8 md:grid-cols-[1.05fr_1fr] md:gap-12">
           <div>
             <p className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#FFD479]">
               Live course consultation

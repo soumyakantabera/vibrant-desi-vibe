@@ -183,7 +183,7 @@ function Page() {
             eyebrowTone="indigo"
             title="Who teaches which course"
           />
-          <ul className="mx-auto max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3">
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {EDUCATOR_ORDER.map((id) => {
               const e = EDUCATORS[id];
               return (
@@ -240,12 +240,12 @@ function Page() {
 
       <section className="hero-light section relative overflow-hidden">
         <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x relative text-center">
+        <div className="container-x relative">
           <h2 className="text-cream section-title">Talk to the educators directly.</h2>
-          <p className="mt-3 text-white max-w-xl mx-auto">
+          <p className="mt-3 text-white max-w-xl">
             Tell us your goal and we'll match you to the right teacher. We reply on WhatsApp.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3 justify-center">
+          <div className="mt-6 flex flex-wrap gap-3">
             <WaButton
               message="Hi, I want a course consultation with Sunanda for spoken English."
               variant="wa"

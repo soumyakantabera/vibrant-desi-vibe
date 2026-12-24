@@ -138,26 +138,20 @@ export function Head({
   tone,
   title,
   sub,
-  align = "left",
   aside,
 }: {
   eyebrow: ReactNode;
   tone?: Tone;
   title: ReactNode;
   sub?: ReactNode;
-  align?: "left" | "center";
   aside?: ReactNode;
 }) {
   return (
-    <div
-      className={`mb-8 flex flex-col gap-5 md:mb-10 ${align === "center" ? "items-center text-center" : "lg:flex-row lg:items-end lg:justify-between"}`}
-    >
-      <div
-        className={`flex max-w-3xl flex-col gap-3 ${align === "center" ? "items-center" : "items-start"}`}
-      >
+    <div className="mb-6 flex flex-col gap-5 md:mb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex max-w-3xl flex-col items-start gap-3">
         <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
         <h2 className="section-title font-bold text-ink">{title}</h2>
-        {sub && <p className="text-base text-ink/75 md:text-lg">{sub}</p>}
+        {sub && <p className="text-sm text-ink/85 md:text-base">{sub}</p>}
       </div>
       {aside}
     </div>
@@ -246,7 +240,7 @@ export function PackageStrip({ bare = false }: { bare?: boolean }) {
             return (
               <div
                 key={key}
-                className={`lift-card viz-pop relative isolate min-h-40 overflow-hidden rounded-2xl p-4 text-white shadow-[0_16px_34px_-24px_rgba(19,33,47,.6)] lg:min-h-48 ${T[tone].deep}`}
+                className={`lift-card viz-pop relative isolate min-h-40 overflow-hidden rounded-2xl p-4 text-white shadow-md lg:min-h-48 ${T[tone].deep}`}
                 style={d(i * 80)}
               >
                 {/* One large watermark in the bottom-left corner, bleeding a
@@ -382,7 +376,7 @@ export function WeekStrip() {
                 onClick={() => choose(i)}
                 aria-pressed={on}
                 style={d(i * 70)}
-                className={`viz-pop relative flex items-center gap-3 overflow-hidden rounded-2xl border-2 p-3.5 text-left transition lg:min-h-[12.5rem] lg:flex-col lg:items-start lg:p-5 ${on ? `${T[tone].soft} border-current ${T[tone].text} -translate-y-1 shadow-[0_18px_40px_-28px_rgba(19,33,47,.45)]` : "border-border bg-white hover:border-ink/25"}`}
+                className={`viz-pop relative flex items-center gap-3 overflow-hidden rounded-2xl border-2 p-3.5 text-left transition lg:min-h-[12.5rem] lg:flex-col lg:items-start lg:p-5 ${on ? `${T[tone].soft} border-current ${T[tone].text} -translate-y-1 shadow-md` : "border-border bg-white hover:border-ink/25"}`}
               >
                 <span className="w-10 shrink-0 text-xs font-bold uppercase tracking-[0.12em] text-ink/60 lg:w-auto">
                   {day.day}
@@ -440,7 +434,7 @@ export function WeekStrip() {
               tabIndex={0}
               role="region"
               aria-label="Your practice, day by day (scrolls sideways)"
-              className="overflow-x-auto"
+              className="relative overflow-x-auto"
             >
               <table className="w-full min-w-[26rem] table-fixed border-separate border-spacing-1.5 text-xs">
                 <caption className="sr-only">Which practice happens on which day</caption>
@@ -858,7 +852,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
             return (
               <article
                 key={`${course}-${v.title}`}
-                className="slide-in flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-border bg-white transition hover:-translate-y-1 hover:shadow-[0_22px_44px_-32px_rgba(19,33,47,.5)] sm:w-[19rem]"
+                className="slide-in flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-border bg-white transition hover:-translate-y-1 hover:shadow-xl sm:w-[19rem]"
                 style={{ animationDelay: `${n * 50}ms` }}
               >
                 <div className={`relative h-40 overflow-hidden ${T[tone].deep}`}>
@@ -869,7 +863,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
                     {v.cat}
                   </span>
                   <span
-                    className={`absolute bottom-3 left-4 grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_12px_28px_-14px_rgba(0,0,0,.6)] ${T[tone].text}`}
+                    className={`absolute bottom-3 left-4 grid h-11 w-11 place-items-center rounded-full bg-white shadow-md ${T[tone].text}`}
                   >
                     <Icon name="play" size={22} />
                   </span>
@@ -1170,7 +1164,7 @@ export function PricingGrid() {
             <article
               key={slug}
               style={d(i * 90)}
-              className="viz-pop group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-[0_16px_40px_-32px_rgba(19,33,47,.45)] transition hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(19,33,47,.5)]"
+              className="viz-pop group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
             >
               {/* Header: the course photo at low opacity under the course
                   colour, its own icon and its step on the ladder. */}
@@ -1190,7 +1184,7 @@ export function PricingGrid() {
                   className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-black/45 via-black/20 to-transparent"
                 />
                 <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white shadow-[0_10px_24px_-12px_rgba(0,0,0,.55)]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white shadow-md">
                     <Icon name={copy.icon} size={26} className={T[copy.tone].text} />
                   </span>
                   <span className="label-shape bg-white/95 px-3 py-1 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">

@@ -515,7 +515,7 @@ export function MarketGap() {
           {GAP_TILES.map((t, i) => (
             <article
               key={t.who}
-              className={`viz-pop flex flex-col gap-3 rounded-3xl p-6 text-white shadow-[0_22px_44px_-30px_rgba(19,33,47,.7)] ${DEEP[t.tone].bg} ${t.tone === "green" ? "ring-4 ring-tile-green/25" : ""}`}
+              className={`viz-pop flex flex-col gap-3 rounded-3xl p-6 text-white shadow-xl ${DEEP[t.tone].bg} ${t.tone === "green" ? "ring-4 ring-tile-green/25" : ""}`}
               style={d(i * 110)}
             >
               {t.tone === "green" ? (
@@ -734,7 +734,7 @@ export function GoogleProof() {
   return (
     <section className="section bg-paper" id="reviews">
       <div className="container-x grid grid-cols-[minmax(0,1fr)] items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-        <VizIn className="flex flex-col justify-between gap-6 rounded-[2rem] bg-white p-7 shadow-[0_30px_60px_-45px_rgba(19,33,47,.55)] md:p-9">
+        <VizIn className="flex flex-col justify-between gap-6 rounded-[2rem] bg-white p-7 shadow-xl md:p-9">
           <div className="flex flex-col gap-3">
             <Eyebrow tone="saffron">Google reviews</Eyebrow>
             <h2 className="text-ink section-title">What learners say on Google</h2>
@@ -788,7 +788,7 @@ export function GoogleProof() {
           {PROOF.map((p, i) => (
             <div
               key={p.label}
-              className={`viz-pop flex flex-col justify-between gap-4 rounded-[1.75rem] p-6 text-white shadow-[0_22px_44px_-30px_rgba(19,33,47,.7)] md:p-7 ${DEEP[p.tone].bg}`}
+              className={`viz-pop flex flex-col justify-between gap-4 rounded-[1.75rem] p-6 text-white shadow-xl md:p-7 ${DEEP[p.tone].bg}`}
               style={d(i * 110)}
             >
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/15">

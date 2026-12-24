@@ -21,7 +21,7 @@ export function LanguageSlips({ course: c }: { course: LanguageCourse }) {
           title={<span id="slips-title">{`Where ${c.name} speakers get stuck`}</span>}
           subtitle={c.slipsIntro}
         />
-        <ul className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.slips.map((s, i) => (
             <li key={s.right} className="flex flex-col overflow-hidden rounded-3xl bg-paper">
               <p

@@ -41,14 +41,12 @@ export function SectionHeader({
   eyebrowTone = "default",
   title,
   subtitle,
-  align = "center",
   invert,
 }: {
   eyebrow?: ReactNode;
   eyebrowTone?: "default" | "sun" | "coral" | "indigo" | "white";
   title: ReactNode;
   subtitle?: ReactNode;
-  align?: "center" | "left";
   invert?: boolean;
 }) {
   const ebClass =
@@ -62,7 +60,7 @@ export function SectionHeader({
             ? "eyebrow eyebrow-white"
             : "eyebrow";
   return (
-    <div className={`${align === "center" ? "text-center mx-auto" : ""} max-w-3xl mb-6 md:mb-8`}>
+    <div className="mb-6 max-w-3xl md:mb-8">
       {eyebrow && <span className={ebClass}>{eyebrow}</span>}
       <h2 className={`section-title mt-3 ${invert ? "text-cream" : ""}`}>{title}</h2>
       {subtitle && (
@@ -86,17 +84,17 @@ export function FeatureCard({
   children: ReactNode;
 }) {
   const ringMap = {
-    brand: "bg-brand-soft text-brand-deep",
-    sunshine: "bg-[#F6EBD3] text-[#6A4A10]",
-    coral: "bg-[#F3E2DC] text-[#8A3626]",
-    indigo: "bg-[#E3E9F1] text-[#263F63]",
-    sage: "bg-[#E6F0EA] text-brand-deep",
+    brand: "bg-white text-brand-deep",
+    sunshine: "bg-white text-[#6A4A10]",
+    coral: "bg-white text-[#8A3626]",
+    indigo: "bg-white text-[#263F63]",
+    sage: "bg-white text-brand-deep",
   } as const;
   const cardMap = {
-    brand: "border-brand/20 bg-[#F3F8F4]",
-    sunshine: "border-sunshine/40 bg-[#FBF6EA]",
-    coral: "border-coral/25 bg-[#FAF2EF]",
-    indigo: "border-indigo-pop/25 bg-[#F2F5F9]",
+    brand: "border-brand/20 bg-brand-soft",
+    sunshine: "border-sunshine/40 bg-amber-soft",
+    coral: "border-coral/25 bg-terra-soft",
+    indigo: "border-indigo-pop/25 bg-slate-soft",
     sage: "border-brand/15 bg-[#EEF6F1]",
   } as const;
   const titleMap = {
@@ -134,23 +132,23 @@ export function GuidesStrip({
 }) {
   const tones = {
     brand: {
-      card: "border-brand/20 bg-[#F3F8F4]",
-      icon: "bg-brand-soft text-brand-deep",
+      card: "border-brand/20 bg-brand-soft",
+      icon: "bg-white text-brand-deep",
       title: "text-brand-deep",
     },
     sunshine: {
-      card: "border-sunshine/40 bg-[#FBF6EA]",
-      icon: "bg-[#F6EBD3] text-[#6A4A10]",
+      card: "border-sunshine/40 bg-amber-soft",
+      icon: "bg-white text-[#6A4A10]",
       title: "text-[#6A4A10]",
     },
     coral: {
-      card: "border-coral/25 bg-[#FAF2EF]",
-      icon: "bg-[#F3E2DC] text-[#8A3626]",
+      card: "border-coral/25 bg-terra-soft",
+      icon: "bg-white text-[#8A3626]",
       title: "text-[#8A3626]",
     },
     indigo: {
-      card: "border-indigo-pop/25 bg-[#F2F5F9]",
-      icon: "bg-[#E3E9F1] text-[#263F63]",
+      card: "border-indigo-pop/25 bg-slate-soft",
+      icon: "bg-white text-[#263F63]",
       title: "text-[#263F63]",
     },
   } as const;
@@ -183,7 +181,7 @@ export function GuidesStrip({
           })}
         </div>
         <SwipeHint label="Swipe for more guides" />
-        <div className="mt-8 text-center">
+        <div className="mt-8">
           <Link to="/guides" className="btn btn-outline btn-sm">
             All English class guides <Icon name="arrow-right" size={14} />
           </Link>
@@ -194,10 +192,10 @@ export function GuidesStrip({
 }
 
 const CITY_TONES = [
-  "border-brand/25 bg-[#F3F8F4] text-brand-deep",
-  "border-sunshine/40 bg-[#FBF6EA] text-[#6A4A10]",
-  "border-coral/25 bg-[#FAF2EF] text-[#8A3626]",
-  "border-indigo-pop/25 bg-[#F2F5F9] text-[#263F63]",
+  "border-brand/25 bg-brand-soft text-brand-deep",
+  "border-sunshine/40 bg-amber-soft text-[#6A4A10]",
+  "border-coral/25 bg-terra-soft text-[#8A3626]",
+  "border-indigo-pop/25 bg-slate-soft text-[#263F63]",
 ] as const;
 
 export function CoverageStrip({ invert = false }: { invert?: boolean }) {
@@ -321,7 +319,7 @@ export function MottoBand({ children }: { children: ReactNode }) {
   return (
     <div className="hero-light border-y border-border bg-paper py-8 md:py-10">
       <div className="container-x">
-        <blockquote className="font-display text-xl md:text-3xl font-extrabold text-ink text-center leading-tight">
+        <blockquote className="font-display text-xl md:text-3xl font-extrabold text-ink leading-tight">
           {children}
         </blockquote>
       </div>

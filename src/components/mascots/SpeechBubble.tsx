@@ -30,7 +30,7 @@ export function SpeechBubble({
         : "-bottom-[7px] left-8 border-b-2 border-r-2";
   return (
     <p
-      className={`bubble-in relative w-fit max-w-[19rem] rounded-2xl border-2 px-4 py-2.5 text-[0.95rem] font-bold leading-snug shadow-[0_10px_24px_-18px_rgba(20,33,61,.6)] ${skin} ${className}`}
+      className={`bubble-in relative w-fit max-w-[19rem] rounded-2xl border-2 px-4 py-2.5 text-[0.95rem] font-bold leading-snug shadow-md ${skin} ${className}`}
     >
       <span
         aria-hidden="true"

@@ -149,7 +149,7 @@ export function TryBoloButton({
       target="_blank"
       rel="noopener noreferrer"
       data-cta-goal="bolo_demo"
-      className={`btn ${size === "lg" ? "btn-lg" : ""} bg-bolo-teal text-white shadow-[0_10px_24px_-12px_rgba(10,124,115,.7)] hover:bg-bolo-teal-deep ${className}`}
+      className={`btn ${size === "lg" ? "btn-lg" : ""} bg-bolo-teal text-white shadow-md hover:bg-bolo-teal-deep ${className}`}
     >
       <Icon name="play" size={size === "lg" ? 18 : 16} /> {BOLO.demoCta}
     </a>
@@ -168,7 +168,7 @@ export function BoloHero() {
       />
       <div className="container-x relative grid items-center gap-10 pt-8 pb-12 md:py-20 lg:grid-cols-[1.1fr_auto] lg:gap-14">
         <div ref={ref} data-motion={motion ? "on" : "off"} className="hero-bob">
-          <p className="inline-flex items-center gap-2 label-shape bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-bolo-teal shadow-[0_6px_18px_-12px_rgba(10,124,115,.6)]">
+          <p className="inline-flex items-center gap-2 label-shape bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-bolo-teal shadow-md">
             <BoloAppIcon size={20} /> The Learn With Smile practice app
           </p>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] text-ink md:text-6xl">
@@ -237,7 +237,6 @@ export function BoloThreeTabs() {
       <div className="container-x" ref={ref} data-motion={motion ? "on" : "off"}>
         <Head
           tone="teal"
-          align="center"
           eyebrow="Three tabs, one app"
           title="Practice. Watch. Review."
           sub="Everything you do between live classes lives in one place — and your teacher sees it."
@@ -250,7 +249,7 @@ export function BoloThreeTabs() {
                 key={t.key}
                 id={t.key}
                 style={{ "--d": `${i * 90}ms` } as CSSProperties}
-                className="viz-pop flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-[0_24px_50px_-40px_rgba(20,33,61,.55)]"
+                className="viz-pop flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-xl"
               >
                 <div
                   className={`relative flex items-end justify-between gap-3 px-6 pt-6 ${T[tone].soft}`}
@@ -324,10 +323,7 @@ export function BoloTryIt() {
                 "A right answer counts towards this week's sets. A wrong one shows the rule.",
               ],
             ].map(([t, b], i) => (
-              <li
-                key={t}
-                className="flex items-start gap-4 rounded-2xl bg-white p-4 shadow-[0_12px_30px_-26px_rgba(20,33,61,.6)]"
-              >
+              <li key={t} className="flex items-start gap-4 rounded-2xl bg-white p-4 shadow-md">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-bolo-teal text-base font-extrabold text-white">
                   {i + 1}
                 </span>
@@ -472,7 +468,6 @@ export function MeetMascots() {
       <div className="container-x" ref={ref} data-motion={motion ? "on" : "off"}>
         <Head
           tone="teal"
-          align="center"
           eyebrow="Meet the birds"
           title="Bolo and Mithu"
           sub="Two parrots who keep you company in the app. Bolo cheers your practice; Mithu brings your teacher's review."
@@ -607,7 +602,7 @@ export function BoloMention({ className = "" }: { className?: string }) {
   return (
     <Link
       to="/bolo"
-      className={`group mt-3 flex items-center gap-3 rounded-2xl border border-[#BFE6E0] bg-white px-4 py-3 text-left shadow-[0_12px_30px_-26px_rgba(10,124,115,.7)] transition-colors duration-200 hover:border-bolo-teal ${className}`}
+      className={`group mt-3 flex items-center gap-3 rounded-2xl border border-[#BFE6E0] bg-white px-4 py-3 text-left shadow-md transition-colors duration-200 hover:border-bolo-teal ${className}`}
     >
       <BoloAppIcon size={36} />
       <span className="min-w-0 flex-1">

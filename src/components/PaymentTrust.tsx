@@ -21,11 +21,9 @@ const PAY_METHODS: { src: string; alt: string; height: string; w: number; h: num
 
 export function PaymentTrust({
   tone = "light",
-  align = "left",
   className = "",
 }: {
   tone?: "light" | "dark";
-  align?: "left" | "center";
   className?: string;
 }) {
   const chip =
@@ -33,7 +31,7 @@ export function PaymentTrust({
       ? "inline-flex h-7 items-center rounded bg-white px-1.5"
       : "inline-flex h-7 items-center rounded bg-white px-1.5 border border-black/10";
   return (
-    <div className={`${align === "center" ? "text-center" : ""} ${className}`.trim()}>
+    <div className={className}>
       <p
         className={`text-xs sm:text-[10px] uppercase tracking-[0.12em] font-display font-bold mb-2 ${
           tone === "dark" ? "text-white/75" : "text-ink/70"
@@ -41,11 +39,7 @@ export function PaymentTrust({
       >
         Secured and trusted payments by
       </p>
-      <div
-        className={`flex flex-wrap items-center gap-1.5 ${
-          align === "center" ? "justify-center" : ""
-        }`}
-      >
+      <div className={`flex flex-wrap items-center gap-1.5`}>
         <a
           href="https://razorpay.com/"
           target="_blank"

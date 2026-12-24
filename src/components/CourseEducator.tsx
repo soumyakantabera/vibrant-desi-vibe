@@ -31,12 +31,11 @@ export function CourseEducator({
           alt={`${e.name}, ${e.role} at Learn With Smile`}
           ratio="4/5"
           position="top"
-          className="rounded-3xl shadow-lg w-full max-w-[220px] md:max-w-[300px] mx-auto"
+          className="rounded-3xl shadow-lg w-full max-w-[220px] md:max-w-[300px]"
           sizes="(min-width: 768px) 300px, 80vw"
         />
         <div>
           <SectionHeader
-            align="left"
             eyebrow={
               <>
                 <Icon name="user" size={12} /> Your teacher
@@ -115,7 +114,7 @@ export function CourseTeachers({
           title={<span id="educator-heading">Who teaches {courseTitle}</span>}
           subtitle="The same teachers for your whole batch."
         />
-        <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-3">
           {educators.map((e) => (
             <li key={e.id} className="flex flex-col rounded-3xl border border-border bg-white p-5">
               <SmartImage

@@ -167,7 +167,7 @@ function Page() {
               </article>
             ))}
           </div>
-          <p className="mx-auto mt-5 max-w-3xl text-center text-sm text-ink/70">
+          <p className="mt-5 max-w-3xl text-sm text-ink/70">
             Figures are typical public ranges in 2026, not a ranking. Brand scores are their own
             published ratings. Ours is the Google Business Profile figure we actually have:{" "}
             {RATING_DISPLAY} from {RATING.count} reviews —{" "}

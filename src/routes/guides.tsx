@@ -118,23 +118,22 @@ function Page() {
       })}
 
       <section
-        className="hero-light relative py-14 md:py-16 overflow-hidden"
+        className="hero-light section-tight relative overflow-hidden"
         data-cta-location="final_cta"
       >
         <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x text-center text-cream max-w-2xl">
+        <div className="container-x text-cream">
           <h2 className="text-cream section-title">Still not sure which room?</h2>
-          <p className="mt-3 text-white">
+          <p className="mb-6 mt-3 max-w-2xl text-white">
             Book a course consultation. A teacher hears your English, names the gap and suggests one
             course, or tells you that you do not need one yet.
           </p>
           <ConsultCta
             tone="dark"
-            align="center"
             chatMessage="Hi, I read your guides and I'd like a course consultation."
             facts={false}
           />
-          <PaymentTrust tone="light" align="center" className="mt-8" />
+          <PaymentTrust tone="light" className="mt-8" />
         </div>
       </section>
       <FaqSection faqs={PAGES["/guides"].faqs ?? []} title="Before you pick a guide" />

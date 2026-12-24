@@ -113,7 +113,7 @@ export function CourseFit({
           eyebrow="Is it your course?"
           title={<span id="for-you-title">For you, and not for you</span>}
         />
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <FitList
             title="For you if"
             items={s.forYou}
@@ -194,7 +194,7 @@ export function CourseInClass({
           title={<span id="in-class-title">What happens in a class</span>}
           subtitle={`${c.format}, live, with the same teacher.`}
         />
-        <ol className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+        <ol className="grid gap-4 md:grid-cols-3">
           {s.inClass.map((step, i) => (
             <li key={step.title} className="rounded-3xl bg-paper p-5">
               <span
@@ -207,7 +207,7 @@ export function CourseInClass({
             </li>
           ))}
         </ol>
-        {clip && <ProofVideo video={clip} className="mx-auto mt-6 max-w-3xl" />}
+        {clip && <ProofVideo video={clip} className="mt-6 max-w-3xl" />}
         {children}
       </div>
     </section>
@@ -219,7 +219,7 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
   const c = LINEUP[slug];
   const next = COURSE_STORY[slug].next;
   return (
-    <div className="mx-auto mb-8 grid max-w-5xl gap-4 md:grid-cols-[auto_1fr]">
+    <div className="mb-8 grid gap-4 md:grid-cols-[auto_1fr]">
       <div className="dark-tile rounded-3xl bg-brand-deep px-6 py-5 text-white">
         <p className="text-xs font-bold uppercase tracking-wider text-[#FFD479]">Course length</p>
         <p className="mt-1 whitespace-nowrap font-display text-4xl font-extrabold leading-none text-white">
@@ -258,7 +258,7 @@ export function CourseStories({ slug }: { slug: CourseSlug }) {
           eyebrowTone="coral"
           title={<span id="stories-title">Where they were stuck, and what changed</span>}
         />
-        <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-3">
           {stories.map((s) => (
             <li key={s.name} className="rounded-3xl bg-paper p-5">
               <p className="font-display font-bold text-ink">{s.name}</p>

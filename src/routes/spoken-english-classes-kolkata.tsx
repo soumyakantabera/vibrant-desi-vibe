@@ -345,10 +345,10 @@ function Page() {
       {/* 11. Final call to action, with the address again */}
       <section className="hero-light relative overflow-hidden section-tight">
         <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x max-w-2xl text-center text-cream">
+        <div className="container-x text-cream">
           <h2 className="section-title text-cream">Talk to a teacher before you join</h2>
           <div className="mt-6">
-            <ConsultCta tone="dark" align="center" chatMessage={WA} facts={false} />
+            <ConsultCta tone="dark" chatMessage={WA} facts={false} />
           </div>
           <p className="mt-6 text-sm text-white/90">Office: {ADDRESS}. Classes are live online.</p>
         </div>

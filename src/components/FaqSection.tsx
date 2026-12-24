@@ -60,31 +60,13 @@ export function FaqSection({
             peek && phone ? (
               <PeekFaq key={f.q} f={f} i={i} />
             ) : (
-              // The answer stays in the DOM whether open or shut, so crawlers read
-              // all of it either way; opening the first two just makes the page
-              // read as an answer page to a human landing from a search result.
-              <details
-                key={f.q}
-                id={faqAnchor(f.q)}
-                className="card-soft group transition hover:border-brand/30 hover:shadow-lg"
-                open={i < 2}
-              >
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
-                  <h3 className="font-display font-bold text-ink text-base leading-snug">{f.q}</h3>
-                  <Icon
-                    name="arrow-right"
-                    size={16}
-                    className="text-brand rotate-90 group-open:rotate-[-90deg] transition shrink-0 mt-1"
-                  />
-                </summary>
-                <p className="mt-3 text-ink/90 text-sm leading-relaxed">{f.a}</p>
-              </details>
+              <FaqItem key={f.q} f={f} open={i < 2} />
             ),
           )}
         </div>
         {callout ? (
           <div
-            className="mx-auto mt-10 max-w-2xl rounded-2xl bg-amber-soft p-5 md:p-6"
+            className="mt-8 max-w-2xl rounded-2xl bg-brand-soft p-5 md:p-6"
             data-cta-location="faq"
           >
             <p className="font-display font-extrabold leading-snug text-ink">
@@ -93,24 +75,45 @@ export function FaqSection({
             <p className="mt-1 text-sm leading-relaxed text-ink/80">
               {promise === TEACHER_PROMISE ? <TeacherPromise /> : promise}
             </p>
-            <WaButton message={waMessage} variant="wa" size="lg" className="btn-chunky mt-4 w-full">
+            <WaButton message={waMessage} variant="wa" size="lg" className="mt-4 w-full">
               {CHAT_CTA}
             </WaButton>
           </div>
         ) : (
-          <div className="mt-8 text-center" data-cta-location="faq">
+          <div className="mt-8" data-cta-location="faq">
             {cta ?? (
               <WaButton message={waMessage} variant="wa" size="lg">
                 {CHAT_CTA}
               </WaButton>
             )}
-            <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">
+            <p className="mt-3 max-w-xl text-sm text-ink/75">
               {promise === TEACHER_PROMISE ? <TeacherPromise /> : promise}
             </p>
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * One question, on every page that has an FAQ. The answer stays in the DOM
+ * whether open or shut, so crawlers read all of it either way; opening the
+ * first ones makes the page read as an answer page to someone landing from search.
+ */
+export function FaqItem({ f, open }: { f: Faq; open: boolean }) {
+  return (
+    <details id={faqAnchor(f.q)} className="card-soft group transition hover:shadow-lg" open={open}>
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
+        <h3 className="font-display text-base font-bold leading-snug text-ink">{f.q}</h3>
+        <Icon
+          name="arrow-right"
+          size={16}
+          className="mt-1 shrink-0 rotate-90 text-brand transition group-open:rotate-[-90deg]"
+        />
+      </summary>
+      <p className="mt-3 text-sm leading-relaxed text-ink/90">{f.a}</p>
+    </details>
   );
 }
 

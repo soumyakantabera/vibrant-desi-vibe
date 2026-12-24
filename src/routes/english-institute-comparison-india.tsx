@@ -217,17 +217,17 @@ function Page() {
       />
 
       <section
-        className="hero-light relative overflow-hidden py-14 md:py-16"
+        className="hero-light section-tight relative overflow-hidden"
         data-cta-location="final_cta"
       >
         <div className="absolute inset-0 z-0 cta-wash" />
-        <div className="container-x max-w-2xl text-center text-cream">
+        <div className="container-x text-cream">
           <h2 className="text-cream section-title">Compare in a class.</h2>
-          <p className="mt-3 text-white">
+          <p className="mb-6 mt-3 max-w-2xl text-white">
             About 6 learners. Basic, Communication Fundamentals, Intermediate, Interactive Speaking
             and GDPI & Interview Preparation, from ₹1,199/month inclusive of taxes.
           </p>
-          <ConsultCta tone="dark" align="center" chatMessage={waMessage} facts={false} />
+          <ConsultCta tone="dark" chatMessage={waMessage} facts={false} />
         </div>
       </section>
     </Layout>

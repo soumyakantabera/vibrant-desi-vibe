@@ -811,17 +811,17 @@ section > .container-x {
     border: 1px solid color-mix(in oklab, var(--brand) 20%, transparent);
   }
   .eyebrow-sun {
-    background: #f6ebd3;
+    background: var(--amber-soft);
     color: #6a4a10;
     border-color: #e6cb91;
   }
   .eyebrow-coral {
-    background: #f3e2dc;
+    background: var(--terra-soft);
     color: #8a3626;
     border-color: #e5bbae;
   }
   .eyebrow-indigo {
-    background: #e3e9f1;
+    background: var(--slate-soft);
     color: #263f63;
     border-color: #bfccdd;
   }
@@ -837,6 +837,8 @@ section > .container-x {
     font-size: 0.8125rem;
   }
 
+  /* Buttons (step 2, December 2026): one pill shape, one shadow, two heights:
+     56px for the main action (.btn-lg), 48px for everything else. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -844,9 +846,9 @@ section > .container-x {
     gap: 0.55rem;
     font-family: var(--font-display);
     font-weight: 700;
-    padding: 0.85rem 1.25rem;
+    padding: 0.75rem 1.25rem;
     border-radius: 999px;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.2;
     min-height: 48px;
     transition:
@@ -856,7 +858,7 @@ section > .container-x {
     white-space: normal;
     text-align: center;
     text-decoration: none;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+    box-shadow: var(--lift-card);
   }
   .btn:hover {
     transform: translateY(-2px);
@@ -872,21 +874,20 @@ section > .container-x {
       0 8px 24px -10px rgba(8, 70, 51, 0.55);
   }
   .btn-lg {
-    padding: 1rem 1.5rem;
-    font-size: 1.02rem;
-    min-height: 54px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.125rem;
+    min-height: 56px;
   }
   .btn-sm {
     padding: 0.6rem 0.95rem;
-    font-size: 0.85rem;
-    min-height: 40px;
+    font-size: 0.875rem;
+    min-height: 48px;
   }
   /* Primary CTA: deepened green lifts white-text contrast to ~6.3:1 (was 5.2:1)
      while staying in the brand-green family. */
   .btn-primary {
     background: var(--brand);
     color: #fff;
-    box-shadow: 0 10px 24px -12px rgba(4, 129, 91, 0.55);
   }
   .btn-primary:hover {
     background: #036a4b;
@@ -910,7 +911,6 @@ section > .container-x {
     background: #25d366;
     color: #053b1e !important;
     -webkit-text-fill-color: #053b1e !important;
-    box-shadow: 0 8px 22px -12px rgba(5, 59, 30, 0.65);
     border: 0;
   }
   .btn-wa:hover,
@@ -924,7 +924,6 @@ section > .container-x {
   .btn-sun {
     background: var(--indigo-pop);
     color: #fff;
-    box-shadow: 0 10px 24px -12px rgba(47, 91, 234, 0.55);
   }
   .btn-sun:hover {
     background: #2449c4;
@@ -951,11 +950,9 @@ section > .container-x {
   .btn-demo {
     background: var(--sunshine);
     color: var(--ink);
-    box-shadow: 0 10px 24px -12px rgba(178, 112, 0, 0.6);
   }
   .btn-demo:hover {
     background: #ffb51f;
-    box-shadow: 0 14px 28px -12px rgba(178, 112, 0, 0.7);
   }
   .btn-outline {
     background: transparent;
@@ -974,7 +971,6 @@ section > .container-x {
      WhatsApp green without being a second green (phone bar fee button). */
   .btn-ink {
     background: var(--ink);
-    box-shadow: 0 8px 22px -12px rgba(20, 33, 61, 0.65);
   }
   .btn-ink:hover,
   .btn-ink:active {
@@ -994,23 +990,10 @@ section > .container-x {
     background: transparent;
     color: #fff;
     border: 1.5px solid rgba(255, 255, 255, 0.5);
-    padding: 0.8rem 1.2rem;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-display);
-    font-weight: 700;
+    box-shadow: none;
   }
   .btn-ghost-white:hover {
     background: rgba(255, 255, 255, 0.12);
-  }
-  /* Book a consultation: the one selling button. At least 52 px tall on a
-     phone (cleanup doc, December 2026). */
-  .btn.consult-btn {
-    min-height: 56px;
-    font-size: 1.06rem;
-    letter-spacing: 0.005em;
   }
   /* Ask on WhatsApp beside it on computers: the same WhatsApp green as every chat button, no border. */
   .btn-outline-wa {
@@ -1058,7 +1041,7 @@ section > .container-x {
   }
   @media (min-width: 768px) {
     .card-soft {
-      padding: 1rem 1.1rem;
+      padding: 1.25rem;
     }
   }
   .pill {
@@ -1091,7 +1074,6 @@ button.btn.btn-wa {
   background: #25d366 !important;
   color: #053b1e !important;
   -webkit-text-fill-color: #053b1e !important;
-  box-shadow: 0 8px 22px -12px rgba(5, 59, 30, 0.65);
   border: 0 !important;
 }
 a.btn.btn-wa:hover,
@@ -1124,30 +1106,6 @@ a.btn.btn-wa svg.lws-icon,
 button.btn.btn-wa svg.lws-icon {
   fill: currentColor !important;
   color: #053b1e !important;
-}
-
-/* Chunky 3D press — the Bolo theme's buttons (Nov 2026). A solid shadow
-   under the button reads as a key; pressing pushes it down. No hover lift. */
-a.btn.btn-chunky,
-button.btn.btn-chunky {
-  border-radius: var(--corner-small);
-}
-a.btn.btn-chunky.btn-wa,
-button.btn.btn-chunky.btn-wa {
-  box-shadow: 0 5px 0 0 #128c7e;
-}
-a.btn.btn-chunky.btn-sun,
-button.btn.btn-chunky.btn-sun {
-  box-shadow: 0 5px 0 0 #1d3fae;
-}
-a.btn.btn-chunky:hover,
-button.btn.btn-chunky:hover {
-  transform: none;
-}
-a.btn.btn-chunky:active,
-button.btn.btn-chunky:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 0 rgba(20, 33, 61, 0.3);
 }
 
 /* Floating WhatsApp mark: official simple-icons glyph on a white disc. */
@@ -1929,34 +1887,15 @@ html.js [data-viz="in"] .viz-draw {
     animation: none;
   }
 }
-/* Second-row hero buttons: Check your level (the theme's sunshine, ink text)
-   and WhatsApp (WhatsApp green). */
-.btn.level-btn {
-  background: var(--sunshine);
-  color: var(--ink);
-  border: 0;
-  border-radius: 100vmax;
-}
-.btn.level-btn:hover {
-  background: #ffb51f;
-}
+/* WhatsApp button on dark bands: WhatsApp green. */
 .btn.wa-btn {
   background: #25d366;
   color: #053b1e;
   border: 0;
-  border-radius: 100vmax;
+  border-radius: 999px;
 }
 .btn.wa-btn:hover {
   background: #1ebe5b;
-}
-.btn.duo-btn {
-  min-height: 48px;
-  padding: 0.7rem 0.9rem;
-  font-size: 0.95rem;
-}
-.hero-teal .btn.level-btn,
-.hero-teal .btn.level-btn * {
-  color: var(--ink);
 }
 .hero-teal .btn.wa-btn,
 .hero-teal .btn.wa-btn * {
@@ -2099,13 +2038,9 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-/* Light, multi-tint wash for closing call-to-action bands. */
+/* Closing call-to-action band: the theme's flat soft green. */
 .cta-wash {
-  background:
-    radial-gradient(60% 90% at 0% 0%, var(--brand-soft) 0%, transparent 60%),
-    radial-gradient(50% 80% at 100% 0%, var(--slate-soft) 0%, transparent 60%),
-    radial-gradient(60% 90% at 100% 100%, var(--amber-soft) 0%, transparent 60%),
-    radial-gradient(50% 80% at 0% 100%, var(--plum-soft) 0%, transparent 60%), #ffffff;
+  background: var(--brand-soft);
 }
 
 /* ------------------------------------------- slides, flips and the loop ---

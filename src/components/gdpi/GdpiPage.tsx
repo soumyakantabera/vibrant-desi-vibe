@@ -125,7 +125,7 @@ function CurriculumCtas({ block = false }: { block?: boolean }) {
       <Link
         to={CONSULTATION_PATH}
         hash="level-test"
-        className={`btn btn-sun btn-lg consult-btn ${w}`}
+        className={`btn btn-sun btn-lg ${w}`}
         data-cta-goal="consultation"
       >
         <Icon name="compass" size={19} />

@@ -35,7 +35,8 @@ import { waConsult } from "@/lib/whatsapp";
 import { RATING } from "@/lib/rating";
 import { courseFaqs } from "@/lib/course-seo";
 import { examAnswer } from "@/lib/monthly-exam";
-import { faqAnchor, moduleAnchor } from "@/lib/anchors";
+import { FaqItem } from "@/components/FaqSection";
+import { moduleAnchor } from "@/lib/anchors";
 
 export type Module = { title: string; items: string[] };
 export type Project = { title: string; brief: string; deliverable: string };
@@ -659,7 +660,6 @@ export function CoursePage({
           />
           <div>
             <SectionHeader
-              align="left"
               eyebrow="What You'll Achieve"
               eyebrowTone="sun"
               title={<>By the end, you'll be able to…</>}
@@ -745,7 +745,7 @@ export function CoursePage({
               title={`Practise ${name} Between Classes`}
               subtitle="Short lessons to read before your consultation or between classes."
             />
-            <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-4">
               {RELATED_GUIDES[data.slug].map((guide) => (
                 <a key={guide.href} href={guide.href} className="card-soft group">
                   <h3 className="font-display font-bold text-ink group-hover:text-brand">
@@ -767,7 +767,6 @@ export function CoursePage({
           <div className="container-x grid lg:grid-cols-[1fr_1.4fr] gap-10">
             <div>
               <SectionHeader
-                align="left"
                 eyebrow="FAQs"
                 title={`${name} — Questions & Answers`}
                 subtitle="Anything else? Message anytime: WhatsApp replies 10am–midnight IST."
@@ -782,17 +781,7 @@ export function CoursePage({
               {/* Open by default: the answers stay in the DOM either way, but an
                   expanded first answer is what search and AI snippets quote. */}
               {faqs.map((f, i) => (
-                <details key={f.q} id={faqAnchor(f.q)} className="card-soft group" open={i === 0}>
-                  <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
-                    <h3 className="font-display font-bold text-ink text-base">{f.q}</h3>
-                    <Icon
-                      name="arrow-right"
-                      size={16}
-                      className="text-brand rotate-90 group-open:rotate-[-90deg] transition"
-                    />
-                  </summary>
-                  <p className="mt-3 text-ink/90 text-sm leading-relaxed">{f.a}</p>
-                </details>
+                <FaqItem key={f.q} f={f} open={i === 0} />
               ))}
             </div>
           </div>
