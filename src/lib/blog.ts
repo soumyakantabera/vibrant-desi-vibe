@@ -941,6 +941,75 @@ const LEAD_POSTS: BlogPost[] = [
     ],
   },
   {
+    slug: "stop-translating-from-hindi-when-speaking-english",
+    title: "How to Stop Translating from Hindi When You Speak English",
+    seoTitle: "Stop Translating from Hindi When You Speak English",
+    description:
+      "Why you pause to change Hindi into English, and a simple way to start the sentence sooner: say who and the action first, then add the rest.",
+    excerpt: "Say who and the action first. Add the rest after. That shortens the pause.",
+    tag: "Spoken English",
+    img: "speaking",
+    imgAlt: "Adult learner speaking English in a live online class",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 2,
+    wordCount: 375,
+    relatedCourses: ["/course-spoken-english", "/course-communication-fundamentals"],
+    keywords: [
+      "how to stop translating from hindi when speaking english",
+      "how to think in english instead of hindi",
+      "hindi sentence to english speaking order",
+    ],
+    shortAnswer:
+      "You pause because Hindi puts the action at the end and English puts it near the start. Say who and the action first (I need, She called), then add the rest. Keep sentences short, and learn common lines whole instead of translating them.",
+    faqs: [
+      {
+        q: "Is it wrong to think in Hindi first?",
+        a: "No, most learners do. It only becomes a problem when you wait for the full Hindi sentence before you start speaking. Begin with who and the action.",
+      },
+      {
+        q: "Should I stop using Hindi completely?",
+        a: "No. Use Hindi to understand a rule, then say the sentence in English. In Basic Spoken English (₹1,199/month) the teacher explains in Hindi and you speak in English.",
+      },
+    ],
+  },
+  {
+    slug: "english-mistakes-bengali-speakers-make",
+    title: "12 English Mistakes Bengali Speakers Make, and the Fix",
+    seoTitle: "12 English Mistakes Bengali Speakers Make",
+    description:
+      "He or she, eat or drink, the missing “is”, very and berry: 12 slips that come from Bengali, why each one happens and what to say instead.",
+    excerpt: "Most of these are good Bengali in English words. Mark your two and start there.",
+    tag: "Spoken English",
+    img: "studentLaptop2",
+    imgAlt: "Adult learner practising English at a laptop",
+    author: "Sunanda Dey",
+    datePublished: "2026-12-24",
+    dateModified: "2026-12-24",
+    readingTime: 2,
+    wordCount: 373,
+    relatedCourses: ["/course-spoken-english", "/course-communication-fundamentals"],
+    keywords: [
+      "english mistakes bengali speakers make",
+      "bengali pronunciation of english words",
+      "he and she mistake in bengali english",
+      "bengali accent in english",
+    ],
+    shortAnswer:
+      "The common ones are leaving out am, is or are (My brother engineer), mixing he and she because সে means both, saying eat for drink, dropping the plural s, and sounds such as v, z and sh. Pick your two most frequent slips and work on those first.",
+    faqs: [
+      {
+        q: "Why do Bengali speakers mix up he and she?",
+        a: "Bengali uses one word, সে, for both. In English you have to choose each time. Talking about your family for one minute is good practice for this.",
+      },
+      {
+        q: "Do I need to lose my Bengali accent?",
+        a: "No. Fix the sounds that change one word into another, such as very and berry. The rest of your accent can stay.",
+      },
+    ],
+  },
+  {
     slug: "daily-english-class-or-2-3-a-week",
     title: "Daily English Class or 2–3 Classes a Week: Which Suits You?",
     seoTitle: "Daily English Class or 2–3 Classes a Week?",

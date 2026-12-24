@@ -2,6 +2,7 @@ import { createElement } from "react";
 
 import { GuidePage } from "@/components/GuidePage";
 import { NEW_GUIDE_VIEWS } from "@/content/pages/new-guides";
+import { LanguageVisuals } from "@/components/course/LanguageBridge";
 import { ProofVideo } from "@/components/ProofVideo";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 import { PAGES } from "@/lib/seo";
@@ -32,6 +33,8 @@ export function ConfiguredGuide({ path }: { path: string }) {
       ctaTitle={view.ctaTitle}
       ctaBody={view.ctaBody}
     >
+      {path === "/course-spoken-english-hindi" && <LanguageVisuals lang="hi" />}
+      {path === "/course-spoken-english-bengali" && <LanguageVisuals lang="bn" />}
       {GUIDE_VIDEO_PATHS.has(path) && <GuideVideo path={path} title={page.shortTitle} />}
     </GuidePage>
   );

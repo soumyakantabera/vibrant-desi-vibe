@@ -23,10 +23,7 @@ export const REDIRECTS: Record<string, string> = {
   // December 2026 audit: the IT professionals and software engineers pages
   // shared over half their wording; they are one page now.
   "/english-for-it-professionals-india": "/english-for-software-engineers-india",
-  // Basic Spoken English reopened on 23 December 2026 as one page with a Hindi
-  // and a Bengali block; the old per-language addresses land on those blocks.
-  "/course-spoken-english-hindi": "/course-spoken-english#hindi",
-  "/course-spoken-english-bengali": "/course-spoken-english#bengali",
+  // /course-spoken-english-hindi and -bengali are pages again (24 December 2026).
   // No Marathi teaching: still Communication Fundamentals. `?via=` lets
   // <WaSourceTag> name the old address in the first WhatsApp message.
   "/course-spoken-english-marathi": "/course-communication-fundamentals?via=marathi",

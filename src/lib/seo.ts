@@ -1951,21 +1951,19 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "spoken-english": {
     title: "Basic Spoken English: Learn from Hindi or Bengali",
     description:
-      "Start speaking English from Hindi or Bengali. 2 live classes a week of 90 minutes, about 6 learners, the same teacher. ₹1,199 a month, taxes included.",
+      "Start speaking English from Hindi or Bengali, in separate batches of about 6. 2 live classes a week of 90 minutes. ₹1,199 a month, taxes included.",
     ogDescription: "Explained in Hindi or Bengali. Spoken in English.",
     shortTitle: "Basic Spoken English",
     keywords: [
       ...SPOKEN_KEYWORDS,
       "basic spoken english course online india",
-      "learn english from hindi live class",
-      "learn english from bengali live class",
-      "spoken english course in hindi online",
-      "spoken english course in bengali online",
+      "spoken english course from first sentences",
+      "learn english from hindi or bengali",
     ],
     ogImage: "/og/spoken-english.jpg",
     dateModified: "2026-12-23",
     summary:
-      "Basic Spoken English: ₹1,199/month inclusive of taxes, 2 live classes a week of 90 minutes (8 a month, 12 hours), about 6 learners, the same teacher. For learners 16+ who are starting to speak: the teacher explains in Hindi or Bengali and the learner speaks in English. Each class is 30 minutes of grammar and 60 minutes of speaking. A 6-month course, paid one month at a time; Communication Fundamentals is the next step.",
+      "Basic Spoken English: ₹1,199/month inclusive of taxes, 2 live classes a week of 90 minutes (8 a month, 12 hours), about 6 learners, the same teacher. For learners 16+ who are starting to speak: the teacher explains in Hindi or Bengali, in separate batches, and the learner speaks in English. Each class is 30 minutes of grammar and 60 minutes of speaking. A 6-month course, paid one month at a time; Communication Fundamentals is the next step.",
     extraFaqs: [
       {
         q: "What does Basic Spoken English cost?",

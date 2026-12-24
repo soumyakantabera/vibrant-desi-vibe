@@ -3,6 +3,7 @@
  * the page-component files: route head() runs in the main bundle, so anything
  * imported next to it ships to every page on first load.
  */
+import { LINEUP } from "@/lib/fees";
 import { getCity } from "@/lib/cities";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 import { PAGES, SITE_URL, abs, pageHead } from "@/lib/seo";
@@ -45,6 +46,8 @@ export function cityHead(slug: string) {
 const GUIDE_PUBLISHED: Record<string, string> = {
   "/intermediate-spoken-english-course-india": "2026-10-30",
   "/spoken-english-in-hindi": "2026-10-08",
+  "/course-spoken-english-hindi": "2026-12-24",
+  "/course-spoken-english-bengali": "2026-12-24",
   "/spoken-english-in-bengali": "2026-10-08",
 };
 
@@ -95,5 +98,50 @@ export function guideHead(path: string) {
   if (page.dateModified) {
     head.meta.push({ property: "article:modified_time", content: page.dateModified });
   }
+  return head;
+}
+
+/** Basic Spoken English for one language: guide head plus its Course node. */
+export function basicLanguageHead(path: string) {
+  const page = PAGES[path];
+  const head = guideHead(path);
+  const B = LINEUP["spoken-english"];
+  const hindi = path.endsWith("-hindi");
+  head.scripts.push({
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "@id": `${abs(path)}#course`,
+      name: `${B.name}: ${hindi ? "Hindi" : "Bengali"} to English`,
+      description: page.description,
+      url: abs(path),
+      image: [abs(page.ogImage ?? "/og/spoken-english.jpg")],
+      inLanguage: "en-IN",
+      availableLanguage: ["en-IN", hindi ? "hi-IN" : "bn-IN"],
+      educationalLevel: "Starter (A1)",
+      typicalAgeRange: "16+",
+      isAccessibleForFree: false,
+      isPartOf: { "@id": `${abs(B.path)}#course` },
+      provider: { "@type": "EducationalOrganization", "@id": `${SITE_URL}/#organization` },
+      offers: {
+        "@type": "Offer",
+        category: "Paid",
+        price: B.inr,
+        priceCurrency: "INR",
+        url: abs(path),
+        availability: "https://schema.org/InStock",
+        eligibleRegion: { "@type": "Country", name: "India" },
+      },
+      hasCourseInstance: {
+        "@type": "CourseInstance",
+        name: `${hindi ? "Hindi" : "Bengali"} batch, about 6 learners`,
+        inLanguage: ["en-IN", hindi ? "hi-IN" : "bn-IN"],
+        courseMode: "Online",
+        courseWorkload: "PT3H",
+        location: { "@type": "VirtualLocation", url: abs(path) },
+      },
+    }),
+  });
   return head;
 }

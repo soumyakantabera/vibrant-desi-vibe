@@ -5,7 +5,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "আগে সত্যিটা: কত সময় লাগে?" },
   {
     t: "p",
-    text: "এখন যদি একটা পুরো বাক্যও বলতে না পারেন, তাহলে নিজের পরিচয়, দোকান, ফোন কল আর চেনা টপিকে এক মিনিট বলা পর্যন্ত পৌঁছনোর জন্য আমাদের [Basic Spoken English](/course-spoken-english#bengali) কোর্স **6 মাসের**: সপ্তাহে 2টো লাইভ ক্লাস, প্রতিটা 90 মিনিট। ইংরেজি বোঝেন কিন্তু বলতে পারেন না? [Communication Fundamentals](/course-communication-fundamentals) **3 মাসের** কোর্স। “30 দিনে ফ্লুয়েন্ট” বিজ্ঞাপন, প্ল্যান নয়। [পুরো হিসেব এখানে](/how-long-to-learn-spoken-english)।",
+    text: "এখন যদি একটা পুরো বাক্যও বলতে না পারেন, তাহলে নিজের পরিচয়, দোকান, ফোন কল আর চেনা টপিকে এক মিনিট বলা পর্যন্ত পৌঁছনোর জন্য আমাদের [Basic Spoken English](/course-spoken-english-bengali) কোর্স **6 মাসের**: সপ্তাহে 2টো লাইভ ক্লাস, প্রতিটা 90 মিনিট। ইংরেজি বোঝেন কিন্তু বলতে পারেন না? [Communication Fundamentals](/course-communication-fundamentals) **3 মাসের** কোর্স। “30 দিনে ফ্লুয়েন্ট” বিজ্ঞাপন, প্ল্যান নয়। [পুরো হিসেব এখানে](/how-long-to-learn-spoken-english)।",
   },
 
   { t: "h2", text: "বাংলা বাক্য কীভাবে ইংরেজি হয়" },
@@ -126,7 +126,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "একটা পুরো বাক্যও কঠিন; বাংলায় বুঝতে চান",
-        "[Basic Spoken English](/course-spoken-english#bengali)",
+        "[Basic Spoken English](/course-spoken-english-bengali)",
         "সপ্তাহে 2 × 90 মিনিট · ₹1,199/মাস",
       ],
       [
@@ -148,7 +148,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Basic Spoken English-এ টিচার বাংলায় বোঝান আর আপনি ইংরেজিতে বলেন। বাকি কোর্সগুলো ইংরেজিতে; Communication Fundamentals-এ আটকে গেলে বাংলায় সাহায্য মেলে। সব ক্লাস লাইভ অনলাইন; আমাদের অফিস [কলকাতায়](/spoken-english-classes-kolkata)।",
+    text: "Basic Spoken English-এ বাঙালিদের আলাদা ব্যাচ: টিচার বাংলায় বোঝান আর আপনি ইংরেজিতে বলেন। বাকি কোর্সগুলো ইংরেজিতে; Communication Fundamentals-এ আটকে গেলে বাংলায় সাহায্য মেলে। সব ক্লাস লাইভ অনলাইন; আমাদের অফিস [কলকাতায়](/spoken-english-classes-kolkata)।",
   },
 
   { t: "h2", text: "আমরা যা কথা দিই না" },

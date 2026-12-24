@@ -124,17 +124,26 @@ jobs:
           grep -q 'id="bengali"' dist/course-spoken-english.html
           grep -q 'id="month-plan"' dist/course-communication-fundamentals.html
           grep -q '12 classes a month' dist/course-communication-fundamentals.html
-          if grep -Eq 'href="/course-spoken-english-(hindi|bengali|marathi)"' dist/index.html; then
-            echo "::error::The homepage still links to a retired Basic course address"
-            exit 1
-          fi
-          for old in course-spoken-english-hindi course-spoken-english-bengali course-spoken-english-marathi; do
-            grep -Eq 'url=/course-(spoken-english#(hindi|bengali)|communication-fundamentals\?via=marathi)' "dist/$old.html"
-            if grep -q "/$old<" dist/sitemap.xml dist/llms.txt dist/llms-full.txt dist/chatgpt-actions.md; then
-              echo "::error::/$old is still listed in the sitemap or the AI files"
+          # Hindi and Bengali are course pages again (24 December 2026).
+          for lang in Hindi Bengali; do
+            page="course-spoken-english-$(echo "$lang" | tr '[:upper:]' '[:lower:]')"
+            grep -q '₹1,199' "dist/$page.html"
+            grep -q "separate $lang batch" "dist/$page.html"
+            grep -q "/$page<" dist/sitemap.xml
+            if grep -q 'http-equiv="refresh"' "dist/$page.html"; then
+              echo "::error::/$page is a redirect again"
               exit 1
             fi
           done
+          if grep -q 'href="/course-spoken-english-marathi"' dist/index.html; then
+            echo "::error::The homepage links to the retired Marathi course address"
+            exit 1
+          fi
+          grep -q 'url=/course-communication-fundamentals?via=marathi' dist/course-spoken-english-marathi.html
+          if grep -q '/course-spoken-english-marathi<' dist/sitemap.xml dist/llms.txt dist/llms-full.txt dist/chatgpt-actions.md; then
+            echo "::error::/course-spoken-english-marathi is still listed in the sitemap or the AI files"
+            exit 1
+          fi
           grep -q 'id="hindi-bengali-support"' dist/course-communication-fundamentals.html
           grep -q 'What one monthly fee includes' dist/index.html
           grep -q 'Not daily classes' dist/index.html

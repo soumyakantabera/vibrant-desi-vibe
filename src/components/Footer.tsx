@@ -21,6 +21,8 @@ const TRACKS = [{ to: "/english-career", label: "English & Career Hub" }];
 
 const ENGLISH = [
   { to: "/course-spoken-english", label: "Basic Spoken English" },
+  { to: "/course-spoken-english-hindi", label: "Basic: Hindi to English" },
+  { to: "/course-spoken-english-bengali", label: "Basic: Bengali to English" },
   { to: "/course-communication-fundamentals", label: "Communication Fundamentals" },
   { to: "/course-intermediate-english", label: "Intermediate English Communication" },
   { to: "/course-interactive-speaking", label: "Interactive Speaking" },

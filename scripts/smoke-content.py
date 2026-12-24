@@ -140,11 +140,18 @@ fc = page("/course-consultation")
 scenario("Consultation page embeds the self-check", [("data-level-test" in fc and 'href="#level-test"' in fc, "no self-check"), ("serious" not in fc and "not a call centre" not in fc, "old wording")])
 fr = read("free-consultation.html") or ""
 scenario("Old /free-consultation lands on the consultation page", [('http-equiv="refresh"' in fr and "/course-consultation" in fr, "no redirect"), ("/free-consultation<" not in sitemap, "old URL in sitemap")])
-# Basic Spoken English is back (23 Dec 2026) as one page with a Hindi and a
-# Bengali section: the old per-language addresses land on those sections.
+# Basic Spoken English has a page for each teaching language (24 Dec 2026).
+for lang, name in [("hindi", "Hindi"), ("bengali", "Bengali")]:
+    lp = page(f"/course-spoken-english-{lang}")
+    scenario(f"Basic Spoken English has a {name} to English page", [
+        (f"{name} to English" in lp, "name missing"),
+        ("₹1,199" in lp, "fee missing"),
+        (f"separate {name} batch" in lp.lower().replace(name.lower(), name), "separate batch missing"),
+        ('http-equiv="refresh"' not in lp, "still a redirect"),
+        (f"<loc>{SITE}/course-spoken-english-{lang}</loc>" in sitemap, "not in sitemap"),
+        (any(b.get("@id", "").endswith(f"-{lang}#course") for blk in ld(lp) for b in walk(blk)), "no Course JSON-LD"),
+    ])
 for old_path, target in [
-    ("course-spoken-english-hindi", "/course-spoken-english#hindi"),
-    ("course-spoken-english-bengali", "/course-spoken-english#bengali"),
     ("course-spoken-english-marathi", "/course-communication-fundamentals?via=marathi"),
 ]:
     stub = read(f"{old_path}.html") or ""

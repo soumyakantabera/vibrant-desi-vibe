@@ -3,8 +3,8 @@
  *
  * ₹1,199/month, 2 live classes a week of 90 minutes, taught through Hindi or
  * Bengali: the teacher explains in the learner's language, the speaking is in
- * English. One page for both languages; /course-spoken-english-hindi and
- * -bengali redirect to its #hindi and #bengali blocks.
+ * English. /course-spoken-english-hindi and -bengali are the
+ * pages for one language each (src/content/pages/basic-language-pages.ts).
  *
  * The native-language blocks are short on purpose: the page stays
  * English-primary (en-IN) and the Course JSON-LD lists the teaching languages.
@@ -21,7 +21,7 @@ const HINDI: NativeSection = {
   linkLabel: "In Hindi (हिंदी में)",
   label: "हिंदी में पढ़ें",
   heading: "हिंदी से इंग्लिश: बेसिक स्पोकन इंग्लिश",
-  intro: `जो बात समझ न आए, टीचर उसे हिंदी में समझाते हैं। फिर आप वही बात इंग्लिश में बोलते हैं। करीब 6 लोगों का लाइव बैच, हफ़्ते में 2 दिन, हर क्लास 90 मिनट। फीस ${B.display} प्रति माह, टैक्स सहित।`,
+  intro: `जो बात समझ न आए, टीचर उसे हिंदी में समझाते हैं। फिर आप वही बात इंग्लिश में बोलते हैं। सिर्फ़ हिंदी बोलने वालों का, करीब 6 लोगों का लाइव बैच, हफ़्ते में 2 दिन, हर क्लास 90 मिनट। फीस ${B.display} प्रति माह, टैक्स सहित।`,
   points: [
     "हफ़्ते में 2 लाइव क्लास, हर क्लास 90 मिनट",
     "करीब 6 लोगों का छोटा बैच: हर क्लास में आप बोलते हैं",
@@ -49,7 +49,7 @@ const BENGALI: NativeSection = {
   linkLabel: "In Bengali (বাংলায়)",
   label: "বাংলায় পড়ুন",
   heading: "বাংলা থেকে ইংরেজি: বেসিক স্পোকেন ইংলিশ",
-  intro: `যেটা বুঝতে অসুবিধা হয়, টিচার সেটা বাংলায় বুঝিয়ে দেন। তারপর আপনি সেই কথাটাই ইংরেজিতে বলেন। প্রায় 6 জনের লাইভ ব্যাচ, সপ্তাহে 2 দিন, প্রতিটা ক্লাস 90 মিনিট। ফি ${B.display} প্রতি মাসে, ট্যাক্স সহ।`,
+  intro: `যেটা বুঝতে অসুবিধা হয়, টিচার সেটা বাংলায় বুঝিয়ে দেন। তারপর আপনি সেই কথাটাই ইংরেজিতে বলেন। শুধু বাংলাভাষীদের, প্রায় 6 জনের লাইভ ব্যাচ, সপ্তাহে 2 দিন, প্রতিটা ক্লাস 90 মিনিট। ফি ${B.display} প্রতি মাসে, ট্যাক্স সহ।`,
   points: [
     "সপ্তাহে 2টো লাইভ ক্লাস, প্রতিটা 90 মিনিট",
     "প্রায় 6 জনের ছোট ব্যাচ: প্রতিটা ক্লাসে আপনি কথা বলেন",
@@ -150,7 +150,7 @@ export const BASIC_COURSE: CourseData = {
   faqs: [
     {
       q: "Does the teacher explain in Hindi or Bengali?",
-      a: "Yes. New grammar and difficult words are explained in Hindi or Bengali, and you then say the sentence in English. As the months go on, the class uses less Hindi or Bengali and more English.",
+      a: "Yes. Hindi speakers and Bengali speakers have separate batches. New grammar and difficult words are explained in your language, and you then say the sentence in English. As the months go on, the class uses less Hindi or Bengali and more English.",
     },
     {
       q: "I can barely speak English. Can I join?",
@@ -192,7 +192,12 @@ export const BASIC_COURSE: CourseData = {
       { label: "Listening", icon: "headset" },
     ],
     medium: ["Hindi to English", "Bengali to English"],
-    facts: ["6 months, extendable", "2 classes a week", "About 6 learners", "Same teacher"],
+    facts: [
+      "6 months, extendable",
+      "2 classes a week",
+      "About 6 learners",
+      "Separate Hindi and Bengali batches",
+    ],
     roadmap: [
       {
         from: 1,

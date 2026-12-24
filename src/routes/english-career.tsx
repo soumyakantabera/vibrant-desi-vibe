@@ -250,12 +250,20 @@ function Page() {
                       <Icon name="translate" size={20} className="text-bolo-teal" />
                       Think in Hindi or Bengali?
                     </span>
-                    <a
-                      href="/course-spoken-english#learn-from"
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-sm hover:underline"
-                    >
-                      Learn from Hindi or Bengali <Icon name="arrow-right" size={14} />
-                    </a>
+                    {(
+                      [
+                        ["/course-spoken-english-hindi", "Hindi to English"],
+                        ["/course-spoken-english-bengali", "Bengali to English"],
+                      ] as const
+                    ).map(([to, label]) => (
+                      <Link
+                        key={to}
+                        to={to}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-sm hover:underline"
+                      >
+                        {label} <Icon name="arrow-right" size={14} />
+                      </Link>
+                    ))}
                     <span className="w-full text-sm text-ink/75 sm:w-auto">
                       In Basic Spoken English, the teacher explains in Hindi or Bengali and you
                       speak in English.

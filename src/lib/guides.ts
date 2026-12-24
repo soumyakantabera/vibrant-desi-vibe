@@ -459,6 +459,22 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
     group: "audience",
   },
   {
+    to: "/course-spoken-english-hindi",
+    title: "Basic Spoken English: Hindi to English",
+    sub: "Explained in Hindi, spoken in English. Where Hindi speakers get stuck, ₹1,199/mo.",
+    icon: "translate",
+    color: "coral",
+    group: "audience",
+  },
+  {
+    to: "/course-spoken-english-bengali",
+    title: "Basic Spoken English: Bengali to English",
+    sub: "Ask in Bengali, answer in English. Where Bengali speakers get stuck, ₹1,199/mo.",
+    icon: "translate",
+    color: "brand",
+    group: "audience",
+  },
+  {
     to: "/spoken-english-in-hindi",
     title: "Spoken English in Hindi",
     sub: "English बोलना कैसे सीखें: वाक्य का क्रम, आम गलतियाँ, फ़ीस।",

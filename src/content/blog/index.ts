@@ -47,6 +47,8 @@ import { body as leadPost13 } from "./english-mistakes-at-work";
 import { body as leadPost14 } from "./appraisal-discussion-in-english";
 import { body as leadPost15 } from "./daily-english-class-or-2-3-a-week";
 import { body as leadPost16 } from "./is-a-live-english-class-right-for-you";
+import { body as leadPost17 } from "./stop-translating-from-hindi-when-speaking-english";
+import { body as leadPost18 } from "./english-mistakes-bengali-speakers-make";
 
 export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   "5-speaking-habits-that-killed-my-hesitation": speakingHabits,
@@ -85,4 +87,6 @@ export const ARTICLE_BODIES: Record<string, ArticleBody> = {
   "appraisal-discussion-in-english": leadPost14,
   "daily-english-class-or-2-3-a-week": leadPost15,
   "is-a-live-english-class-right-for-you": leadPost16,
+  "stop-translating-from-hindi-when-speaking-english": leadPost17,
+  "english-mistakes-bengali-speakers-make": leadPost18,
 };

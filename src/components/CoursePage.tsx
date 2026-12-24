@@ -100,6 +100,16 @@ export type CourseData = {
 const RELATED_GUIDES: Record<string, { href: string; title: string; description: string }[]> = {
   "spoken-english": [
     {
+      href: "/course-spoken-english-hindi",
+      title: "Basic Spoken English: Hindi to English",
+      description: "Where Hindi speakers get stuck, and the first month explained in Hindi.",
+    },
+    {
+      href: "/course-spoken-english-bengali",
+      title: "Basic Spoken English: Bengali to English",
+      description: "Where Bengali speakers get stuck, and the first month explained in Bengali.",
+    },
+    {
       href: "/spoken-english-in-hindi",
       title: "Spoken English in Hindi (हिंदी में)",
       description: "Word order, common mistakes and fees, written in Hindi.",

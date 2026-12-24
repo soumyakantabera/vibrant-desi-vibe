@@ -283,6 +283,8 @@ for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ChatGPT-User", "
 # SEM readiness: head terms → landing page
 SEM = {
     "basic spoken english": "/course-spoken-english",
+    "basic spoken english hindi": "/course-spoken-english-hindi",
+    "basic spoken english bengali": "/course-spoken-english-bengali",
     "communication fundamentals": "/course-communication-fundamentals",
     "intermediate english communication": "/course-intermediate-english",
     "interactive speaking": "/course-interactive-speaking",
