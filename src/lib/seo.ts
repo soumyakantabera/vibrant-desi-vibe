@@ -1971,7 +1971,7 @@ const INR_MONTHLY_FEE: Record<string, number> = {
 
 export const COURSE_SEO: Record<string, CourseSeoExtra> = {
   "spoken-english": {
-    title: "Basic Spoken English: Learn from Hindi or Bengali",
+    title: "Basic Spoken English Course: Learn from Hindi or Bengali",
     description:
       "Start speaking English from Hindi or Bengali, in separate batches of about 6. 2 live classes a week of 90 minutes. ₹1,199 a month, taxes included.",
     ogDescription: "Explained in Hindi or Bengali. Spoken in English.",
@@ -1983,13 +1983,13 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "learn english from hindi or bengali",
     ],
     ogImage: "/og/spoken-english.jpg",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-24",
     summary:
       "Basic Spoken English: ₹1,199/month inclusive of taxes, 2 live classes a week of 90 minutes (8 a month, 12 hours), about 6 learners, the same teacher. For learners 16+ who are starting to speak: the teacher explains in Hindi or Bengali, in separate batches, and the learner speaks in English. Each class is 30 minutes of grammar and 60 minutes of speaking. A 6-month course, paid one month at a time; Communication Fundamentals is the next step.",
     extraFaqs: [
       {
         q: "What does Basic Spoken English cost?",
-        a: `₹1,199 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. ${FAIR_BILLING}`,
+        a: `₹1,199 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 6-month course comes to ₹7,194. ${FAIR_BILLING}`,
       },
     ],
   },
@@ -1998,7 +1998,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
     // who understand English but cannot speak it yet.
     title: "Communication Fundamentals: Speak the English You Already Know",
     description:
-      "For learners who understand English but cannot speak it yet. 12 live sessions a month, 3 a week, with speaking in every class. About 6 learners.",
+      "For learners who understand English but cannot speak it yet. 12 live sessions a month, 3 a week, speaking in every class, about 6 learners. ₹1,399/month.",
     ogDescription: "You know some English. Now say it.",
     shortTitle: "Communication Fundamentals",
     keywords: [
@@ -2012,13 +2012,13 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "live english speaking class with hindi bengali help",
     ],
     ogImage: "/og/spoken-english.jpg",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-24",
     summary:
       "Communication Fundamentals: ₹1,399/month inclusive of taxes, 3 live classes a week of 60 minutes (12 classes a month), about 6 learners, the same teacher. For learners 16+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English; if you cannot yet, start with Basic Spoken English. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. A 3-month course in three modules (Build the Base, Daily Life English, Real Conversations), extendable if you need more time.",
     extraFaqs: [
       {
         q: "What does Communication Fundamentals cost?",
-        a: `₹1,399 a month, inclusive of taxes, for learners in India. That covers 12 live classes a month, 3 a week of 60 minutes, in a batch of about 6, the same teacher, practice materials and a weekly teacher review. ${FAIR_BILLING}`,
+        a: `₹1,399 a month, inclusive of taxes, for learners in India. That covers 12 live classes a month, 3 a week of 60 minutes, in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 3-month course comes to ₹4,197. ${FAIR_BILLING}`,
       },
     ],
   },

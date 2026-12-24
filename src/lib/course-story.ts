@@ -41,7 +41,7 @@ const G = LINEUP["gdpi-preparation"];
 export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
   "spoken-english": {
     searchLine: "Learn spoken English from Hindi or Bengali, from the first sentence",
-    answer: `${B.name} is for learners in India who cannot make simple English sentences yet: the teacher explains in Hindi or Bengali, and you say it in English. It runs live online, 2 live classes a week of 90 minutes, in a batch of about 6 with the same teacher.`,
+    answer: `${B.name} is for learners in India who cannot make simple English sentences yet: the teacher explains in Hindi or Bengali, and you say it in English. It runs live online, 2 live classes a week of 90 minutes, in a batch of about 6 with the same teacher, at ${B.monthly} for a ${B.months}-month course.`,
     person:
       "Someone who thinks in Hindi or Bengali and knows English words, but not how to join them.",
     moment: "They know what they want to say. The English sentence does not come.",
@@ -77,8 +77,9 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     },
   },
   "communication-fundamentals": {
-    searchLine: "Spoken English for learners who want to speak, not just read",
-    answer: `${F.name} is for learners in India who know some English and want to speak it: it starts with a complete brush-up of the basics, then you speak in every class. It runs live online, ${F.format}, in a batch of about 6 with the same teacher.`,
+    searchLine:
+      "Live spoken English course for learners who understand English but cannot speak it yet",
+    answer: `${F.name} is for learners in India who know some English and want to speak it: it starts with a complete brush-up of the basics, then you speak in every class. It runs live online, ${F.format}, in a batch of about 6 with the same teacher, at ${F.monthly} for a ${F.months}-month course.`,
     person:
       "A final-year student or a young professional who reads English and follows a meeting, or someone who learnt English at school and stopped using it.",
     moment: "Asked to speak, they translate in their head, lose the sentence halfway and go quiet.",
@@ -191,7 +192,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
   },
   "gdpi-preparation": {
     searchLine: "Interview and group discussion practice in English, in 4 weeks",
-    answer: `${G.name} is for MBA and higher-studies aspirants and job candidates with an interview or admission date. It runs live online, ${G.format}, ending with full mock panels.`,
+    answer: `${G.name} is for MBA and higher-studies aspirants and job candidates with an interview or admission date. It runs live online, ${G.format}, ending with full mock panels. The fee is ${G.display} once, inclusive of taxes.`,
     person: "An MBA or higher-studies aspirant, or a candidate with a job interview date.",
     moment: "The date is fixed, and the first real panel should not be the first time they answer.",
     forYou: [
