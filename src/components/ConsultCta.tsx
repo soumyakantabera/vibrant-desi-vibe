@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { BrandIcon } from "./BrandIcon";
 import { FactBlocks, type FactBlock } from "./FactBlocks";
 import { Icon } from "./Icon";
+import { LevelStarter } from "./LevelStarter";
 import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, chatHref } from "@/lib/whatsapp";
 import { CONSULTATION_PATH } from "@/lib/consultation";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
@@ -41,7 +42,7 @@ export function ConsultCta({
   /** Show the facts line under the buttons. */
   facts?: boolean;
   factsText?: string;
-  /** Page heads: one full-width button, then the level test and WhatsApp as two text links. */
+  /** Page heads: one full-width button, then the level test (question 1 on phones, a link on wider screens) and WhatsApp. */
   levelTest?: boolean;
   /** Course slug, so the hero can show that course's next batch date. */
   courseSlug?: string;
@@ -69,9 +70,18 @@ export function ConsultCta({
             data-cta-goal="consultation"
           >
             <Icon name="compass" size={19} />
-            <span>{DEMO_CTA}</span>
+            <span className="leading-tight">
+              {DEMO_CTA}
+              {levelTest && (
+                <span className="block text-[13px] font-semibold sm:hidden">
+                  {CONSULT_SUBTITLE}
+                </span>
+              )}
+            </span>
           </Link>
-          <p className={`mt-1.5 text-center text-[13px] font-semibold ${sub}`}>
+          <p
+            className={`${levelTest ? "hidden sm:block" : ""} mt-1.5 text-center text-[13px] font-semibold ${sub}`}
+          >
             {CONSULT_SUBTITLE}
           </p>
         </div>
@@ -89,9 +99,12 @@ export function ConsultCta({
       {levelTest && dates && (
         <p className={`mt-2 text-center text-[13px] font-semibold ${sub}`}>{dates}</p>
       )}
+      {levelTest && (
+        <LevelStarter courseSlug={courseSlug} chat={chatHref(chatMessage ?? message, page)} />
+      )}
       {levelTest ? (
         <ul
-          className={`mt-2 flex flex-wrap justify-center gap-x-6 text-[15px] font-semibold ${dark ? "text-white" : "text-brand-deep"}`}
+          className={`mt-2 hidden flex-wrap justify-center gap-x-6 text-[15px] sm:flex font-semibold ${dark ? "text-white" : "text-brand-deep"}`}
         >
           <li>
             <Link

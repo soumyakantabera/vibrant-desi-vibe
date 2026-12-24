@@ -104,7 +104,7 @@ function Page() {
           <SmartImage src={IMG.liveClass} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x grid items-start gap-10 pt-6 pb-14 md:pt-8 md:pb-20 lg:grid-cols-[1.3fr_1fr]">
+        <div className="container-x grid items-start gap-6 md:gap-10 pt-6 pb-8 md:pt-8 md:pb-20 lg:grid-cols-[1.3fr_1fr]">
           <div className="hero-bob min-w-0 w-full text-cream">
             <span className="eyebrow eyebrow-white">
               <Icon name="shield" size={14} /> Why Us · Quality + Proof

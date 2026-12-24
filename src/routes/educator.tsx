@@ -152,7 +152,7 @@ function Page() {
           <SmartImage src={IMG.teacherWoman} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x grid items-center gap-10 pt-10 pb-12 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+        <div className="container-x grid items-center gap-6 md:gap-10 pt-5 pb-8 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
           <div className="hero-bob min-w-0 text-cream">
             <span className="eyebrow eyebrow-white">
               <Icon name="heart" size={14} /> Meet the Educators

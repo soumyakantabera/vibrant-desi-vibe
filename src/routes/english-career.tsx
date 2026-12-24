@@ -70,7 +70,7 @@ function Page() {
           <SmartImage src={IMG.speaking} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-start">
+        <div className="container-x pt-6 pb-8 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-6 md:gap-10 items-start">
           <div className="hero-bob text-cream min-w-0 w-full">
             <span className="eyebrow eyebrow-white">
               <Icon name="mic" size={14} /> English & Career

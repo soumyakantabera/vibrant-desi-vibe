@@ -459,7 +459,7 @@ export function CoursePage({
           <SmartImage src={data.heroImage} fill priority sizes="100vw" />
           <div className="absolute inset-0 hero-veil" />
         </div>
-        <div className="container-x pt-6 pb-14 md:pt-8 md:pb-20 grid gap-10 items-center lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+        <div className="container-x pt-4 pb-8 md:pt-8 md:pb-20 grid gap-5 md:gap-10 items-center lg:grid-cols-[1.25fr_1fr] lg:gap-14">
           <div className="hero-bob min-w-0 text-cream">
             <Link
               to="/english-career"
@@ -518,7 +518,7 @@ export function CoursePage({
                 courseSlug={feeKey}
               />
             </div>
-            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90">
+            <p className="mt-3 hidden flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90 sm:flex">
               <a
                 href={RATING.readUrl}
                 target="_blank"

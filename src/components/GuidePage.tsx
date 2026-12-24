@@ -100,7 +100,7 @@ export function GuidePage({
         <div
           className={
             snapshot
-              ? "container-x grid items-center gap-10 pt-8 pb-12 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14"
+              ? "container-x grid items-center gap-6 pt-5 pb-8 md:gap-10 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14"
               : "container-x max-w-3xl pt-8 pb-10 md:py-20"
           }
         >
@@ -134,16 +134,17 @@ export function GuidePage({
                 <div data-cta-location="hero">
                   <ConsultCta tone="dark" chatMessage={waMessage} facts={false} levelTest />
                 </div>
-                <p className="mt-5 text-sm text-white/95">
+                <p className="mt-4 text-sm text-white/95">
                   <a
                     href={RATING.readUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-sunshine hover:underline"
+                    className="hidden font-semibold text-sunshine hover:underline sm:inline"
                   >
                     ★ {RATING.value} · {RATING.count} {RATING.source} reviews
                   </a>{" "}
-                  · <TeacherPromise />
+                  <span className="hidden sm:inline">· </span>
+                  <TeacherPromise />
                 </p>
               </div>
             )}

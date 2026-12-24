@@ -151,7 +151,7 @@ function Hero() {
         <SmartImage src={IMG.interview} fill priority sizes="100vw" />
         <div className="absolute inset-0 hero-veil" />
       </div>
-      <div className="container-x relative z-10 pt-8 pb-16 md:pt-12 md:pb-24 grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-14 items-center">
+      <div className="container-x relative z-10 pt-5 pb-8 md:pt-12 md:pb-24 grid lg:grid-cols-[1.25fr_1fr] gap-6 md:gap-10 lg:gap-14 items-center">
         <div>
           <Link
             to="/english-career"
