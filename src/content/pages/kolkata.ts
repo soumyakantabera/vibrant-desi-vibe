@@ -128,7 +128,7 @@ export const body: ArticleBody = [
       ],
       [
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "3 × 60 min a week · 3 months, extendable · Bengali help when stuck",
+        "3 × 60 min a week, 12 sessions a month · 3 months, extendable · Bengali help when stuck",
         "₹1,399/month",
       ],
       [

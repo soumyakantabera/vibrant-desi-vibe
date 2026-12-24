@@ -30,7 +30,7 @@ export const body: ArticleBody = [
         value: "3 months",
         label: "Communication Fundamentals",
         color: COURSE_COLOR["communication-fundamentals"],
-        note: `Full sentences · 3 × 60 min a week · ${fullCourseText(LINEUP["communication-fundamentals"])} in all`,
+        note: `Full sentences · 3 × 60 min a week, 12 sessions a month · ${fullCourseText(LINEUP["communication-fundamentals"])} in all`,
       },
       {
         value: "3 months",
@@ -97,7 +97,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Learn With Smile prices those clocks as: Basic Spoken English **₹1,199/month** (2 × 90 min a week), Communication Fundamentals **₹1,399/month** (3 × 60 min a week), Intermediate English Communication **₹1,999/month** (2 × 90 min a week), Interactive Speaking **₹1,599/month** (2 × 90 min a week), GDPI & Interview Preparation **₹4,999** for 13 classes in 4 weeks. Inclusive of taxes, paid one month at a time. Batch of around 6. 2 or 3 live classes a week.",
+    text: "Learn With Smile prices those clocks as: Basic Spoken English **₹1,199/month** (2 × 90 min a week), Communication Fundamentals **₹1,399/month** (3 × 60 min a week, 12 sessions a month), Intermediate English Communication **₹1,999/month** (2 × 90 min a week), Interactive Speaking **₹1,599/month** (2 × 90 min a week), GDPI & Interview Preparation **₹4,999** for 13 classes in 4 weeks. Inclusive of taxes, paid one month at a time. Batch of around 6. 2 or 3 live classes a week.",
   },
 
   { t: "h2", text: "Why “30 days fluent” is a marketing unit, not a learning unit" },

@@ -276,7 +276,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "You could not finish 60 seconds, or stopped to translate every sentence",
             "Beginner",
-            "[Communication Fundamentals](/course-communication-fundamentals): 3 × 60 min a week, ₹1,399/month",
+            "[Communication Fundamentals](/course-communication-fundamentals): 3 × 60 min a week, 12 sessions a month, ₹1,399/month",
           ],
           [
             "You finished, but with 8+ fillers, tense slips and almost no connectors",
@@ -514,7 +514,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         rows: [
           [
             "You cannot finish a sentence on a phone call",
-            "Communication Fundamentals, 3 × 60 min a week, ~6 learners",
+            "Communication Fundamentals, 3 × 60 min a week, 12 sessions a month, ~6 learners",
             "₹1,399/month",
           ],
           [

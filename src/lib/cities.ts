@@ -638,7 +638,7 @@ export function cityBody(city: CityRecord): ArticleBody {
         [
           "You understand English but cannot speak in full sentences",
           "[Communication Fundamentals](/course-communication-fundamentals)",
-          "3 × 60 min a week; 3 months, extendable",
+          "3 × 60 min a week, 12 sessions a month; 3 months, extendable",
           "₹1,399/month",
         ],
         [

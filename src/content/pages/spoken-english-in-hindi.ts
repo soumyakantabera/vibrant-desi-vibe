@@ -133,7 +133,7 @@ export const body: ArticleBody = [
       [
         "English समझते हैं, पर बोल नहीं पाते",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "हफ़्ते में 3 × 60 मिनट · ₹1,399/माह",
+        "हफ़्ते में 3 × 60 मिनट, महीने में 12 क्लास · ₹1,399/माह",
       ],
       [
         "छोटे वाक्य बनते हैं, पर tense और flow टूटता है",

@@ -7,7 +7,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** If you are starting with first sentences and want them explained in Hindi or Bengali, start with [Basic Spoken English](/course-spoken-english) (2 × 90 min a week, ₹1,199/month). If you understand English but cannot hold a conversation yet, start with [Communication Fundamentals](/course-communication-fundamentals) (3 × 60 min a week, ₹1,399/month, inclusive of taxes): it begins with a complete brush-up of the basics. If basic sentences work but tenses, flow and fillers do not, take [Intermediate English Communication](/course-intermediate-english) (2 × 90 min a week, ₹1,999/month). If you know the words but freeze, take [Interactive Speaking](/course-interactive-speaking) (2 × 90 min a week, ₹1,599/month). Meetings and calls are practised in Interactive Speaking; work emails are in Intermediate. If you can talk and still fail the interview, and it is weeks away, take [GDPI & Interview Preparation](/course-gdpi-preparation) (13 classes in 4 weeks, ₹4,999). Sit an exam course only if a form asks for the exam.",
+    text: "**Short answer.** If you are starting with first sentences and want them explained in Hindi or Bengali, start with [Basic Spoken English](/course-spoken-english) (2 × 90 min a week, ₹1,199/month). If you understand English but cannot hold a conversation yet, start with [Communication Fundamentals](/course-communication-fundamentals) (3 × 60 min a week, 12 sessions a month, ₹1,399/month, inclusive of taxes): it begins with a complete brush-up of the basics. If basic sentences work but tenses, flow and fillers do not, take [Intermediate English Communication](/course-intermediate-english) (2 × 90 min a week, ₹1,999/month). If you know the words but freeze, take [Interactive Speaking](/course-interactive-speaking) (2 × 90 min a week, ₹1,599/month). Meetings and calls are practised in Interactive Speaking; work emails are in Intermediate. If you can talk and still fail the interview, and it is weeks away, take [GDPI & Interview Preparation](/course-gdpi-preparation) (13 classes in 4 weeks, ₹4,999). Sit an exam course only if a form asks for the exam.",
   },
   {
     t: "p",
@@ -30,7 +30,7 @@ export const body: ArticleBody = [
       [
         "Understand English, but cannot form a full spoken sentence",
         "Communication Fundamentals",
-        "3 × 60 min a week · ₹1,399/month, inclusive of taxes",
+        "3 × 60 min a week, 12 sessions a month · ₹1,399/month, inclusive of taxes",
         "A brush-up of the basics, then 2 minutes about your work or studies without stopping",
       ],
       [

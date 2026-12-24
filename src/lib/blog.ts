@@ -177,7 +177,7 @@ const DECISION_POSTS: BlogPost[] = [
       "which english course should i take",
     ],
     shortAnswer:
-      "First sentences, from Hindi or Bengali: Basic Spoken English (₹1,199/month, 2 × 90 min a week). Understand but can't build sentences yet: Communication Fundamentals (₹1,399/month, 3 × 60 min a week, starting with a brush-up). Errors and fillers: Intermediate English Communication (₹1,999/month, 2 × 90 min a week). Know it but freeze: Interactive Speaking (₹1,599/month, 2 × 90 min a week). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks).",
+      "First sentences, from Hindi or Bengali: Basic Spoken English (₹1,199/month, 2 × 90 min a week). Understand but can't build sentences yet: Communication Fundamentals (₹1,399/month, 3 × 60 min a week, 12 sessions a month, starting with a brush-up). Errors and fillers: Intermediate English Communication (₹1,999/month, 2 × 90 min a week). Know it but freeze: Interactive Speaking (₹1,599/month, 2 × 90 min a week). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks).",
     sources: [SRC.cambridgeHours],
     faqs: [
       {

@@ -424,8 +424,10 @@ export function CoursePage({
                   {
                     icon: "calendar",
                     tone: "brand",
-                    top: facts.formatShort,
-                    sub: facts.perMonth ? `${facts.perMonth} live classes a month` : "live classes",
+                    top: facts.perMonth ? `${facts.perMonth} sessions a month` : facts.formatShort,
+                    sub: facts.perMonth
+                      ? `${facts.perWeek} live classes a week, ${facts.classMinutes} min`
+                      : "live classes",
                   },
                   {
                     icon: "users",

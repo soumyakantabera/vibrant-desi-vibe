@@ -139,7 +139,7 @@ export const LEVEL_ROOMS: Record<LevelRoomId, LevelRoom> = {
   fundamentals: room(
     "fundamentals",
     "communication-fundamentals",
-    `3 × 60 min a week · ${LINEUP["communication-fundamentals"].monthly}`,
+    `3 × 60 min a week, 12 sessions a month · ${LINEUP["communication-fundamentals"].monthly}`,
   ),
   intermediate: room(
     "intermediate",
