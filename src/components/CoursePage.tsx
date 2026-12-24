@@ -106,6 +106,11 @@ export type CourseData = {
 const RELATED_GUIDES: Record<string, { href: string; title: string; description: string }[]> = {
   "spoken-english": [
     {
+      href: "/english-class-fees-india",
+      title: "English class fees in India",
+      description: "What each course costs, and what other providers charge.",
+    },
+    {
       href: "/course-spoken-english-hindi",
       title: "Basic Spoken English: Hindi to English",
       description: "Where Hindi speakers get stuck, and the first month explained in Hindi.",
@@ -211,6 +216,16 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
   ],
   "communication-fundamentals": [
+    {
+      href: "/blog/i-understand-english-but-cannot-speak",
+      title: "I understand English but cannot speak: how to fix it",
+      description: "Why the words do not come out, and what to practise first.",
+    },
+    {
+      href: "/english-class-fees-india",
+      title: "English class fees in India",
+      description: "What each course costs, and what other providers charge.",
+    },
     {
       href: "/english-speaking-level-test",
       title: "1-minute English level check",

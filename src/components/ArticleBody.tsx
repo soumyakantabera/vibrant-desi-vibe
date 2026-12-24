@@ -123,7 +123,7 @@ export function FeeStrip({ waMessage }: { waMessage?: string }) {
           {DEMO_CTA}
         </WaButton>
         <WaButton
-          message={waMessage ?? CHAT_MSG}
+          message={waMessage && !/consultation/i.test(waMessage) ? waMessage : CHAT_MSG}
           variant="outline"
           className="w-full"
           goal="mid_article_chat"

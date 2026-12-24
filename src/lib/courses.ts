@@ -100,8 +100,8 @@ export const COURSES: Record<string, CourseData> = {
         a: "If you read simple English and understand it when you hear it, yes. If you cannot make simple sentences yet, start with Basic Spoken English: ₹1,199/month, 2 classes a week of 90 minutes, explained in Hindi or Bengali.",
       },
       {
-        q: "Are the classes daily?",
-        a: "No. Communication Fundamentals has 3 live classes a week, 60 minutes each. Between classes, the Bolo practice library is there whenever you want it, with a weekly teacher review.",
+        q: "I understand English but cannot speak it. Which course should I take?",
+        a: "If you stop after a sentence or two, or translate in your head first, take Communication Fundamentals (₹1,399/month, 3 months). If you can talk for a minute but repeat grammar mistakes, take Intermediate English Communication (₹1,999/month). If your grammar is fine and you only freeze in interviews or meetings, take Interactive Speaking (₹1,599/month). A teacher hears you before you pay and tells you which one fits.",
       },
       {
         q: "Can the teacher explain in Hindi or Bengali?",
