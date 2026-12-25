@@ -14,9 +14,12 @@ export function CourseEducator({
   educator: e,
   slug,
   courseTitle,
+  name,
 }: {
   educator: Educator;
   slug: string;
+  /** The course name for the heading. */
+  name?: string;
   /** The page's course, named even when the educator's own list does not carry it. */
   courseTitle?: string;
 }) {
@@ -42,7 +45,11 @@ export function CourseEducator({
               </>
             }
             eyebrowTone="indigo"
-            title={<span id="educator-heading">Meet {e.name}</span>}
+            title={
+              <span id="educator-heading">
+                {name && course ? `${e.name} teaches ${name}` : `Meet ${e.name}`}
+              </span>
+            }
             subtitle={
               course ? (
                 <>

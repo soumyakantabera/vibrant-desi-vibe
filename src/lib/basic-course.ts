@@ -168,6 +168,10 @@ export const BASIC_COURSE: CourseData = {
       q: "How long is the course?",
       a: "Basic Spoken English is a 6-month course, paid one month at a time. If you need more time, you extend it month by month. Most learners then move to Communication Fundamentals.",
     },
+    {
+      q: "A big online batch costs less. Why join a batch of about 6?",
+      a: "If you want to listen and learn, a big batch can be enough. In a batch of about 6 you speak in every class, and the teacher knows your mistakes. If speaking is what you need, a small batch gives you more turns.",
+    },
   ],
   native: [HINDI, BENGALI],
   visuals: {
