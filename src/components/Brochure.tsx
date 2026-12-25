@@ -67,7 +67,7 @@ function Words({ compact = false }: { compact?: boolean }) {
           href={withBasePath(BROCHURE_PDF)}
           target="_blank"
           rel="noopener"
-          className="btn btn-outline"
+          className="btn btn-brochure"
           data-cta-goal="brochure"
         >
           <Icon name="book" size={18} /> Open the brochure
