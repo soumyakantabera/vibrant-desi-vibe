@@ -6,7 +6,7 @@
  */
 import type { CourseData } from "@/components/CoursePage";
 import { EDUCATORS, educatorForCourse, educatorHref, educatorLdId } from "@/lib/educators";
-import { withJoinFaq } from "@/lib/join-faq";
+import { courseFaqs } from "@/lib/course-faqs";
 import { LINEUP, fullCourseInr, type CourseSlug } from "@/lib/fees";
 import {
   CONTACT,
@@ -40,22 +40,6 @@ function workloadISO(d: string): string | undefined {
   if (weeks) return `P${weeks[1]}W`;
   if (/session/i.test(d)) return "PT3H";
   return undefined;
-}
-
-/**
- * FAQs shown on the page and fed to FAQPage schema: the course author's own
- * questions plus the AI-assistant-phrased ones from src/lib/seo.ts. Both the
- * visible accordion and the JSON-LD must render the same list, or Google flags
- * the structured data as not matching the page.
- */
-export function courseFaqs(d: CourseData) {
-  // A course page listed in PAGES (Basic, by language) keeps its own questions there.
-  const own = PAGES[`/course-${d.slug}`]?.faqs;
-  if (own) return own;
-  // 5–8 questions per course (wording plan): the course's own, then the cost
-  // and practice answers. The site-wide fee list lives on /fees.
-  const faqs = [...(d.faqs ?? []), ...(COURSE_SEO[d.slug]?.extraFaqs ?? [])];
-  return withJoinFaq(faqs, { kind: "course", title: d.title }) ?? faqs;
 }
 
 export function courseSeo(d: CourseData) {

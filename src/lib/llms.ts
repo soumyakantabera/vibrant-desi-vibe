@@ -36,7 +36,7 @@
  * Everything here is build-time only — nothing in the client bundle imports it.
  */
 import type { CourseData } from "@/components/CoursePage";
-import { courseFaqs } from "@/lib/course-seo";
+import { courseFaqs } from "@/lib/course-faqs";
 import { monthSpan } from "@/components/CourseVisuals";
 import { BLOG_POSTS, getPostBySlug, getPostsSorted } from "@/lib/blog";
 import { isNoindex } from "@/lib/noindex";
@@ -64,7 +64,7 @@ import { COURSE_SLUGS } from "@/lib/course-categories";
 import { GDPI, GDPI_GUIDE_FAQS, GDPI_WEEKS } from "@/lib/gdpi";
 import { faqAnchor } from "@/lib/anchors";
 import { DEMO_CLASS_SAY, FREE_CONSULTING_SAY } from "@/lib/answer-route";
-import { CITY_PATHS } from "@/lib/cities";
+import { CITY_PATHS } from "@/lib/city-paths";
 import {
   CONSULTATION,
   CONSULTATION_BOTTLENECKS,

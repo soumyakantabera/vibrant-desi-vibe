@@ -12,7 +12,7 @@ import { TeacherPromise } from "@/components/TeacherPromise";
 import { CourseFitCheck } from "@/components/CourseFitCheck";
 import { Icon } from "@/components/Icon";
 import { articleToc, type ArticleBody as ArticleBlocks } from "@/content/blog/blocks";
-import type { Faq } from "@/lib/seo";
+import type { Faq } from "@/lib/site-facts";
 import { CHAT_MSG } from "@/lib/whatsapp";
 import { formatIsoDate } from "@/lib/compare";
 import { PackageBand } from "@/components/package/PackageSections";

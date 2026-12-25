@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
+import { RATING } from "@/lib/rating";
+import { pageHead } from "@/lib/seo";
+import { RATING_DISPLAY } from "@/lib/site-facts";
 import { Layout } from "@/components/Layout";
 import { SectionHeader, FeatureCard, MottoBand } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";

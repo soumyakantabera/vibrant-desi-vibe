@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { WORKING_PROFESSIONALS_FAQS } from "@/content/faqs/working-professionals";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/working-professionals";
 
@@ -41,7 +42,6 @@ export const Route = createFileRoute("/english-for-working-professionals-india")
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Working professionals · IST"
@@ -57,7 +57,7 @@ function Page() {
       heroAlt="Working professional in an evening live English class"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={WORKING_PROFESSIONALS_FAQS}
       faqTitle="English while you work"
       waMessage="Hi, I work and I want a course consultation for evening or night English."
       ctaTitle="Tell us your shift"

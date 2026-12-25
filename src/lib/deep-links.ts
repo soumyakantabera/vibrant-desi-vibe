@@ -1,5 +1,5 @@
 import { COURSES } from "@/lib/courses";
-import { courseFaqs } from "@/lib/course-seo";
+import { courseFaqs } from "@/lib/course-faqs";
 import { COURSE_FEE } from "@/lib/fees";
 import { MONTH_PLAN } from "@/lib/month-plan";
 import { PROOF_MEDIA } from "@/lib/proof-media";

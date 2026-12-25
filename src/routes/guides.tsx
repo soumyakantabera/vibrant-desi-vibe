@@ -10,6 +10,7 @@ import { Bookshelf } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
 import { GUIDE_CARDS, GUIDE_GROUPS } from "@/lib/guides";
 import { tone } from "@/lib/tones";
+import { GUIDES_FAQS } from "@/content/faqs/guides";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 
 const PATH = "/guides";
@@ -119,7 +120,7 @@ function Page() {
           </section>
         );
       })}
-      <FaqSection faqs={PAGES["/guides"].faqs ?? []} title="Before you pick a guide" />
+      <FaqSection faqs={GUIDES_FAQS} title="Before you pick a guide" />
     </Layout>
   );
 }

@@ -12,6 +12,7 @@ import { SmartImage } from "@/components/SmartImage";
 import { Reveal } from "@/components/Reveal";
 import { PaymentTrust } from "@/components/PaymentTrust";
 import { CourseLadder } from "@/components/CourseVisuals";
+import { ENGLISH_CAREER_FAQS } from "@/content/faqs/english-career";
 import { PAGES, abs, pageHead, COURSE_SEO } from "@/lib/seo";
 import { COURSE_CATEGORIES, type CourseSlug } from "@/lib/course-categories";
 import { GdpiGoldenCard } from "@/components/gdpi/GdpiGolden";
@@ -223,7 +224,7 @@ function Page() {
       <CourseLadder />
 
       <FaqSection
-        faqs={PAGES["/english-career"].faqs ?? []}
+        faqs={ENGLISH_CAREER_FAQS}
         eyebrow="Course FAQs"
         title="Choosing Between Our Courses"
         subtitle="Basic, Fundamentals, Intermediate, Interactive or GDPI & Interview Preparation? Start here."

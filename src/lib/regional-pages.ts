@@ -8,7 +8,7 @@ import { NEED_BODIES } from "@/lib/needs-bodies";
 import { STATES, type StateInfo } from "@/lib/states";
 import { ALL_IN_ONE } from "@/lib/positioning";
 import { MEDIUM_COURSE } from "@/lib/regional-seo";
-import { CITY_PATHS } from "@/lib/cities";
+import { CITY_PATHS } from "@/lib/city-paths";
 
 /** States whose biggest city already has its own city page. */
 const CITY_PAGE: Record<string, { name: string; path: string }> = {

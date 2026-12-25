@@ -8,6 +8,7 @@ import { FeatureCard } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
 import { IMG } from "@/lib/images";
+import { COMPARISON_FAQS } from "@/content/faqs/comparison";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/institutes";
 import { formatIsoDate } from "@/lib/compare";
@@ -128,7 +129,6 @@ export const Route = createFileRoute("/english-institute-comparison-india")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   const waMessage = "Hi, I'm comparing institutes and I'd like a course consultation.";
   return (
     <Layout waMessage={waMessage} footerImage={IMG.speaking}>
@@ -210,7 +210,7 @@ function Page() {
       </article>
 
       <FaqSection
-        faqs={page.faqs ?? []}
+        faqs={COMPARISON_FAQS}
         eyebrow="FAQs"
         title="Institutes — questions people actually ask"
         subtitle="Straight answers. Message anytime; WhatsApp replies 10am–midnight IST every day."

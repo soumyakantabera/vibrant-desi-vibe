@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { BEFORE_YOU_PAY_FAQS } from "@/content/faqs/before-you-pay";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { BEFORE_YOU_PAY_PATH as PATH } from "@/lib/fair-fees";
 import { body } from "@/content/pages/before-you-pay";
@@ -40,7 +41,6 @@ export const Route = createFileRoute("/before-you-pay-spoken-english-course")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Buyer's checklist · any provider, us included"
@@ -57,7 +57,7 @@ function Page() {
       heroAlt="Working adult checking a course fee on a phone before paying"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={BEFORE_YOU_PAY_FAQS}
       faqTitle="Paying for an English course — questions"
       waMessage="Hi, before I pay I'd like the course, the fee and the refund rule in writing. I'd like to book a course consultation."
       ctaTitle="Ask us all ten before you pay"

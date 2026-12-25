@@ -10,7 +10,8 @@ import { ProofVideo } from "@/components/ProofVideo";
 import { ClassAvatar, TeacherIllustration, type AvatarLook } from "@/components/ClassAvatar";
 import { GoogleProof } from "@/components/package/MarketSections";
 import { IMG, imageSources } from "@/lib/images";
-import { pageHead, PAGES } from "@/lib/seo";
+import { HOME_FAQS } from "@/content/faqs/home";
+import { pageHead } from "@/lib/seo";
 import { RATING } from "@/lib/rating";
 import { DEMO_MSG } from "@/lib/whatsapp";
 import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE, FACT_BLOCKS } from "@/lib/positioning";
@@ -84,7 +85,7 @@ function Home() {
       <Deferred id="home-end">
         <Included />
         <FaqSection
-          faqs={PAGES["/"].faqs ?? []}
+          faqs={HOME_FAQS}
           eyebrow="Before you book"
           title="Six questions people ask first"
           subtitle={null}

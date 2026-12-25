@@ -5,6 +5,7 @@ import { MonthlyExam } from "@/components/course/MonthlyExam";
 import { GuidePage } from "@/components/GuidePage";
 import { DeskPlanner } from "@/components/snapshots/CourseSnapshots";
 import { IMG } from "@/lib/images";
+import { BUSINESS_ENGLISH_FAQS } from "@/content/faqs/business-english";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/business-english";
 import { LINEUP } from "@/lib/fees";
@@ -59,7 +60,6 @@ export const Route = createFileRoute("/course-business-english")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Business English · live online · for working adults"
@@ -75,7 +75,7 @@ function Page() {
       heroAlt="Indian professional speaking in a live online Business English class"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={BUSINESS_ENGLISH_FAQS}
       faqTitle="Business English: clear answers"
       waMessage={waConsult("Business English")}
       ctaTitle="Bring a meeting or call from this week"

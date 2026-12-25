@@ -13,9 +13,14 @@ import {
 } from "@/lib/whatsapp";
 import { usePageLabel } from "@/lib/use-page-label";
 import { isNoindex } from "@/lib/noindex";
-import { COVERAGE_CITIES, COVERAGE_STATES } from "@/lib/seo";
+import { COVERAGE_CITIES, COVERAGE_STATES } from "@/lib/site-facts";
 import { FEATURED_GUIDES } from "@/lib/guides";
-import { CITY_PATHS, CITY_STATE_PATHS, EXTRA_STATE_CHIPS, STATE_PAGE_PATHS } from "@/lib/cities";
+import {
+  CITY_PATHS,
+  CITY_STATE_PATHS,
+  EXTRA_STATE_CHIPS,
+  STATE_PAGE_PATHS,
+} from "@/lib/city-paths";
 
 /** Phones only: "Swipe for more" under a `.phone-swipe` row (place it right after the row). */
 export function SwipeHint({ label = "Swipe for more" }: { label?: string }) {

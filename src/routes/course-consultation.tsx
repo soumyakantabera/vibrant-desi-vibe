@@ -9,6 +9,7 @@ import { PrescriptionPad } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
 import {
   CONSULTATION,
+  CONSULTATION_FAQS,
   CONSULTATION_NOT_THIS,
   CONSULTATION_PATH,
   CONSULTATION_PROOF,
@@ -16,7 +17,7 @@ import {
   PROOF_CARD_CLASS,
 } from "@/lib/consultation";
 import { IMG } from "@/lib/images";
-import { PAGES, pageHead } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { tone } from "@/lib/tones";
 import { usePageLabel } from "@/lib/use-page-label";
 import { CHAT_CTA, CONSULT_SUBTITLE, DEMO_CTA, DEMO_MSG, chatHref } from "@/lib/whatsapp";
@@ -193,7 +194,7 @@ function Page() {
       </section>
 
       <FaqSection
-        faqs={PAGES[CONSULTATION_PATH].faqs ?? []}
+        faqs={CONSULTATION_FAQS}
         eyebrow="Before you book"
         title="Questions about the consultation"
         subtitle="WhatsApp replies 10am–midnight IST."

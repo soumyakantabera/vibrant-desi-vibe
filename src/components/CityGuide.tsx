@@ -3,11 +3,12 @@ import { Icon, type IconName } from "@/components/Icon";
 import { tone } from "@/lib/tones";
 import { IMG } from "@/lib/images";
 import { cityBody, getCity } from "@/lib/cities";
-import { PAGES } from "@/lib/seo";
+import { cityPage } from "@/lib/city-seo";
+import { revised } from "@/lib/page-dates";
 
 export function CityGuide({ slug }: { slug: string }) {
   const city = getCity(slug);
-  const page = PAGES[city.path];
+  const page = revised(city.path, cityPage(city));
   return (
     <GuidePage
       eyebrow={city.name}
@@ -22,10 +23,10 @@ export function CityGuide({ slug }: { slug: string }) {
       shortAnswer={`Our office is in Kolkata; all classes are live online. Learners join from anywhere in ${city.name}: about 6 in a batch, 2 or 3 classes a week, from ₹1,199/month inclusive of taxes. You skip ${city.commute}.`}
       heroImage={IMG.groupClass}
       heroAlt={`${city.name} learners in a live online English class`}
-      lastUpdated={page?.dateModified}
+      lastUpdated={page.dateModified}
       body={cityBody(city)}
       beforeBody={<CityFacts name={city.name} />}
-      faqs={page?.faqs ?? []}
+      faqs={page.faqs ?? []}
       faqTitle={`Questions about spoken English in ${city.name}`}
       waMessage={`Hi, I'm from ${city.name} and I'd like to book a consultation.`}
       ctaTitle={`Book a consultation from ${city.name}`}

@@ -32,7 +32,7 @@ import { FactBlocks } from "@/components/FactBlocks";
 import { LevelBar } from "@/components/LevelBar";
 import { waConsult } from "@/lib/whatsapp";
 import { RATING } from "@/lib/rating";
-import { courseFaqs } from "@/lib/course-seo";
+import { courseFaqs } from "@/lib/course-faqs";
 import { examAnswer } from "@/lib/monthly-exam";
 import { FaqItem } from "@/components/FaqSection";
 

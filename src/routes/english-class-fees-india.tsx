@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { FEES_FAQS } from "@/content/faqs/fees";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/fees";
 import { ConsultStrip, PricingGrid } from "@/components/package/PackageSections";
@@ -53,7 +54,6 @@ export const Route = createFileRoute("/english-class-fees-india")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       packageBand={false}
@@ -71,7 +71,7 @@ function Page() {
       heroAlt="Indian learner comparing online English class fees on a laptop"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={FEES_FAQS}
       faqTitle="English Class Fees in India — Questions & Answers"
       waMessage="Hi, I'd like a course consultation and the fees in writing."
       ctaTitle="Want a quote for your specific goal?"

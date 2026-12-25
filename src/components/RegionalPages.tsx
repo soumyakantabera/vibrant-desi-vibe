@@ -3,12 +3,13 @@ import { GdpiGoldenStrip } from "@/components/gdpi/GdpiGolden";
 import { IMG } from "@/lib/images";
 import { NEEDS, type NeedKey } from "@/lib/needs";
 import { STATE_BY_SLUG } from "@/lib/states";
-import { PAGES } from "@/lib/seo";
+import { revised } from "@/lib/page-dates";
+import { REGIONAL_PAGES } from "@/lib/regional-seo";
 import { needBody, stateBody } from "@/lib/regional-pages";
 
 export function StatePage({ slug }: { slug: string }) {
   const st = STATE_BY_SLUG[slug];
-  const page = PAGES[st.path];
+  const page = revised(st.path, REGIONAL_PAGES[st.path]);
   return (
     <GuidePage
       eyebrow={`${st.name} · live online`}
@@ -22,9 +23,9 @@ export function StatePage({ slug }: { slug: string }) {
       shortAnswer={`${st.intro} Our office is in Kolkata; all classes are live online, from ₹1,199/month inclusive of taxes.`}
       heroImage={IMG.groupClass}
       heroAlt={`Learners from ${st.name} in a live online English class`}
-      lastUpdated={page?.dateModified}
+      lastUpdated={page.dateModified}
       body={stateBody(st)}
-      faqs={page?.faqs ?? []}
+      faqs={page.faqs ?? []}
       faqTitle={`Questions about spoken English in ${st.name}`}
       waMessage={`Hi, I'm from ${st.name} and I'd like to book a consultation.`}
       ctaTitle={`Book a consultation from ${st.name}`}
@@ -35,7 +36,7 @@ export function StatePage({ slug }: { slug: string }) {
 
 export function NeedGuide({ need }: { need: NeedKey }) {
   const n = NEEDS[need];
-  const page = PAGES[n.path];
+  const page = revised(n.path, REGIONAL_PAGES[n.path]);
   return (
     <GuidePage
       eyebrow={n.eyebrow}
@@ -45,9 +46,9 @@ export function NeedGuide({ need }: { need: NeedKey }) {
       shortAnswer={n.shortAnswer}
       heroImage={IMG.manOffice}
       heroAlt={`${n.label}: practising spoken English for the next step`}
-      lastUpdated={page?.dateModified}
+      lastUpdated={page.dateModified}
       body={needBody(n)}
-      faqs={page?.faqs ?? []}
+      faqs={page.faqs ?? []}
       faqTitle={`Questions about ${n.h1.charAt(0).toLowerCase()}${n.h1.slice(1)}`}
       waMessage={n.waMessage}
       ctaTitle="Book a course consultation"

@@ -3,13 +3,15 @@ import { createElement } from "react";
 import { GuidePage } from "@/components/GuidePage";
 import { NEW_GUIDE_VIEWS } from "@/content/pages/new-guides";
 import { ProofVideo } from "@/components/ProofVideo";
+import { revised } from "@/lib/page-dates";
 import { PROOF_MEDIA } from "@/lib/proof-media";
-import { PAGES } from "@/lib/seo";
+import { GUIDE_SEO } from "@/lib/guide-pages";
 
 export function ConfiguredGuide({ path }: { path: string }) {
-  const page = PAGES[path];
+  const seo = GUIDE_SEO[path];
   const view = NEW_GUIDE_VIEWS[path];
-  if (!page || !view) return createElement("p", null, "Guide missing.");
+  if (!seo || !view) return createElement("p", null, "Guide missing.");
+  const page = revised(path, seo);
   const video = PROOF_MEDIA.guideVideos[path];
   return (
     <GuidePage

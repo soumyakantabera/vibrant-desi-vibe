@@ -11,7 +11,9 @@ import { IMG } from "@/lib/images";
 import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 import { RATING } from "@/lib/rating";
-import { CONTACT, PAGES, SITE_URL, abs, pageHead } from "@/lib/seo";
+import { KOLKATA_FAQS } from "@/content/faqs/kolkata";
+import { pageHead } from "@/lib/seo";
+import { CONTACT, SITE_URL, abs } from "@/lib/site-facts";
 import { tone } from "@/lib/tones";
 import { body } from "@/content/pages/kolkata";
 
@@ -88,7 +90,6 @@ const KOLKATA_LINE: Record<CourseSlug, string> = {
 };
 
 function Page() {
-  const page = PAGES[PATH];
   const pm = PROOF_MEDIA;
   return (
     <Layout waMessage={WA} footerImage={IMG.groupClass}>
@@ -334,7 +335,7 @@ function Page() {
 
       {/* 10. FAQ */}
       <FaqSection
-        faqs={page.faqs ?? []}
+        faqs={KOLKATA_FAQS}
         eyebrow="FAQs"
         className="section bg-paper"
         title="Spoken English in Kolkata: questions"

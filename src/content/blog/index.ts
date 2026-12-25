@@ -1,10 +1,10 @@
 /**
  * Article bodies, keyed by slug.
  *
- * Statically imported rather than lazily loaded: every article is prerendered
- * to static HTML at build time, and a dynamic import would mean the body is not
- * in the markup a non-JS crawler reads — which is the one thing this site's
- * entire SEO model depends on.
+ * All of them at once, for the build only (word counts, the AI files). The
+ * article page loads just its own body, through src/lib/blog-post.ts, whose
+ * loader finishes before the page is rendered, so the text is still in the
+ * prerendered markup a non-JS crawler reads.
  *
  * The metadata for each of these lives in `src/lib/blog.ts`; a body with no
  * matching entry there has no URL and is never rendered.

@@ -15,7 +15,7 @@ import {
 } from "@/lib/whatsapp";
 import { pageLabel } from "@/lib/use-page-label";
 import { IMG } from "@/lib/images";
-import { CONTACT } from "@/lib/seo";
+import { CONTACT } from "@/lib/site-facts";
 import { FOOTER_GUIDES } from "@/lib/guides";
 
 const COURSES = [

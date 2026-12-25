@@ -1,16 +1,17 @@
+import { LEVEL_TEST_FAQS, LEVEL_TEST_UPDATED } from "@/content/faqs/level-test";
+import { BEFORE_YOU_PAY_FAQS } from "@/content/faqs/before-you-pay";
+import { GUIDES_FAQS } from "@/content/faqs/guides";
+import { ANSWERS_FAQS } from "@/content/faqs/answers";
 import { BASIC_LANGUAGE_SEO } from "@/content/pages/basic-language-pages";
 import { CLASS_12_SEO } from "@/content/pages/class-12-guides";
 import type { PageSeo } from "@/lib/seo";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { RATING } from "@/lib/rating";
-import { CITIES, cityFaqs } from "@/lib/cities";
 import { BEFORE_YOU_PAY_PATH, FAIR_BILLING } from "@/lib/fair-fees";
 
 const UPDATED = "2026-09-22";
-/** City pages (and the Hindi/Bengali guides) last changed — the shared fee table gained Intermediate. */
-const CITY_UPDATED = "2026-12-17";
 
-const NEW_GUIDES: Record<string, PageSeo> = {
+export const GUIDE_SEO: Record<string, PageSeo> = {
   ...CLASS_12_SEO,
   ...BASIC_LANGUAGE_SEO,
   [LEVEL_TEST_PATH]: {
@@ -32,39 +33,14 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     ogImage: "/og/default.jpg",
     priority: 0.85,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: LEVEL_TEST_UPDATED,
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Level check", path: LEVEL_TEST_PATH },
     ],
     summary:
       "The 1-minute spoken English self-check: 4 can-do questions scored 2/1/0 (out of 8), then goal, deadline and whether you can attend 2 or 3 fixed live classes a week. Seven taps. 0–2 around A1 → Basic Spoken English ₹1,199/month; 3–4 around A2 → Communication Fundamentals ₹1,399/month; 5–6 around B1 → Intermediate English Communication ₹1,999/month; 7–8 around B1+ to B2 → Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) for an interview within 3 months. The result opens WhatsApp with every answer written in: book a live course consultation or send a 2-minute voice note for a teacher's review within 24 hours. A rough level, not a certificate. English only.",
-    faqs: [
-      {
-        q: "How can I check my English speaking level online?",
-        a: "Answer four can-do questions honestly (introducing yourself, the past tense, a one-minute talk, and a meeting or interview), scoring 2, 1 or 0 for each, out of 8. 0–2 is around A1, 3–4 around A2, 5–6 around B1 and 7–8 around B1+ to B2. Learn With Smile's 1-minute level check at /english-speaking-level-test does the scoring, asks your goal, deadline and whether you can attend fixed classes, and suggests one course. A teacher then hears you in a live course consultation or reviews a 2-minute voice note.",
-      },
-      {
-        q: "Is the level check free?",
-        a: "Yes. The self-check, the live course consultation and the voice-note review have no charge. You pay only if you join a course, one month at a time.",
-      },
-      {
-        q: "Is this English speaking test a certificate?",
-        a: "No. Your band is a rough level that points you to the right course. If a university, visa or employer asks for a certified score, sit an exam such as IELTS with the official test board. Most Indian job interviews judge how you speak in the room, not a certificate.",
-      },
-      {
-        q: "What English speaking level do I need for a job in India?",
-        a: "For most office and customer-facing roles, around B1 to B2: you can explain your work, answer follow-up questions and speak in a meeting without freezing. On this check that is roughly 5–8 out of 8. Below that, start with Basic Spoken English or Communication Fundamentals; at 7–8 with an interview within 3 months, GDPI & Interview Preparation.",
-      },
-      {
-        q: "What do A1, A2, B1 and B2 mean?",
-        a: "They are levels on the CEFR, the European scale used worldwide. A1: basic phrases. A2: simple everyday sentences. B1: can talk about familiar topics and give reasons. B2: can speak fluently enough with strangers, at work and in interviews. C1 and C2 are advanced and near-native.",
-      },
-      {
-        q: "What should I do after the level check?",
-        a: "Tap Book a consultation: WhatsApp opens with your score, goal, deadline and fixed-class answer written in, and we reply with the next session's time. Or tap Send a voice note and record 2 minutes about your studies or work; a teacher replies within 24 hours. Fees start at ₹1,199/month inclusive of taxes, billed one month at a time.",
-      },
-    ],
+    faqs: LEVEL_TEST_FAQS,
   },
   [BEFORE_YOU_PAY_PATH]: {
     path: BEFORE_YOU_PAY_PATH,
@@ -91,28 +67,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       { name: "Before you pay", path: BEFORE_YOU_PAY_PATH },
     ],
     summary: `A 10-point checklist for paying for any spoken English course in India: months paid upfront, loans and EMIs, auto-renewal, written refund terms, tax-inclusive price, real deadlines, batch size and teacher, complaint handling, review patterns, and whether the trial is a class. Common complaint patterns (upfront yearly fees, refunds not paid, auto-renewing app plans, rotating tutors). Indian rules: CCPA Dark Patterns Guidelines 2023, Ministry of Education coaching guidelines 2024, National Consumer Helpline 1915. ${FAIR_BILLING}`,
-    faqs: [
-      {
-        q: "Is it safe to pay for an online spoken English course in advance?",
-        a: "Pay for one month at a time, never a year, and get the refund rule in writing before you pay. Avoid any plan that needs a loan, an EMI or a saved card. Learn With Smile bills one month at a time with no auto-debit, and refunds a month in full if you cancel before its first class.",
-      },
-      {
-        q: "Can I get a refund on a spoken English course in India?",
-        a: "It depends on the provider's written policy, so ask for it before paying. Some refund only a trial; some refund nothing once you start. At Learn With Smile, cancel a month before its first live class for a full refund, which we start within 2 working days. After that class, that month is not refunded for a change of mind.",
-      },
-      {
-        q: "Should I take a loan or EMI to pay for an English course?",
-        a: "Usually not. A spoken English course is a monthly habit, not a one-off purchase; a loan locks you into a year whether or not the class works for you. Learn With Smile never offers or arranges a loan or EMI: fees start at ₹1,199 a month, inclusive of taxes.",
-      },
-      {
-        q: "How do I stop an English app subscription from renewing?",
-        a: "Cancel it in the store, not by deleting the app: Google Play → Payments & subscriptions → Subscriptions, or iPhone Settings → your name → Subscriptions. Learn With Smile has nothing to cancel: there is no auto-debit, and each month is a fresh payment link.",
-      },
-      {
-        q: "What is a dark pattern in online course selling?",
-        a: "A design or sales trick that pushes you to pay. India's 2023 dark-pattern guidelines name 13, including false urgency (fake countdowns or 'last 2 seats'), the subscription trap (hard-to-cancel plans, trials that auto-debit) and drip pricing (charges revealed in stages).",
-      },
-    ],
+    faqs: BEFORE_YOU_PAY_FAQS,
   },
   "/spoken-english-in-hindi": {
     path: "/spoken-english-in-hindi",
@@ -226,16 +181,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     dateModified: "2026-12-17",
     summary:
       "Hub for every long-form English class guide: fees, fit, time, audience, cities, and what the course consultation delivers. From ₹1,199/month inclusive of taxes, batches of around 6.",
-    faqs: [
-      {
-        q: "Where should I start if I want a live English class in India?",
-        a: "If you are starting with first sentences, start with Basic Spoken English (2 classes a week, explained in Hindi or Bengali, ₹1,199/month). If you understand English but cannot finish a sentence aloud, start with Communication Fundamentals (3 classes a week, ₹1,399/month, about 6 learners). If basic sentences work but grammar and flow do not, take Intermediate English Communication (₹1,999/month). If you freeze with words you already have, or meetings and calls are the gap, take Interactive Speaking (₹1,599/month). Unsure? Book a course consultation: a teacher names the bottleneck and suggests one course. Fees, comparisons and city pages are linked from this hub. Chat on WhatsApp; we reply 10am–midnight IST every day.",
-      },
-      {
-        q: "What do I get in the course consultation?",
-        a: "A named diagnosis of your problem, one course recommendation with fee and IST slot in writing, and answers to every question you bring. It is advice, not a class: unlike a counsellor pitch or 15 minutes of app talk. Details: https://www.learnwithsmile.app/course-consultation",
-      },
-    ],
+    faqs: GUIDES_FAQS,
   },
   "/after-cat-result-gd-pi-preparation": {
     path: "/after-cat-result-gd-pi-preparation",
@@ -494,32 +440,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     breadcrumb: [{ name: "Answers", path: "/answers" }],
     summary:
       "Index of deep links into every course page (fee, outcomes, class split, each roadmap month, each syllabus module, each FAQ question) and the short-answer pages. Cite page#anchor so readers land on the answer.",
-    faqs: [
-      {
-        q: "Who is Learn With Smile not for?",
-        a: "Anyone under 16, anyone who wants a daily class, anyone who needs an IELTS, PTE or TOEFL score or a certificate, anyone who wants 1:1 private tutoring or a walk-in classroom, and learners outside India. A teacher tells you in the consultation if a course is not right for you.",
-      },
-      {
-        q: "Do you offer IELTS or PTE coaching?",
-        a: "No. Learn With Smile does not sell IELTS, PTE or TOEFL courses. The courses build spoken English for interviews, meetings and presentations; if you need a test score, a dedicated test-preparation course is the better choice.",
-      },
-      {
-        q: "Do I get a certificate at the end?",
-        a: "No. We do not issue certificates. What you get is a teacher who knows your English, regular feedback, and a spoken level check before you join.",
-      },
-      {
-        q: "Do you guarantee a job or placement?",
-        a: "No. Nobody can honestly promise a job, a call or a seat. GDPI & Interview Preparation (₹4,999 once, 13 classes in 4 weeks) prepares you to perform in group discussions and interviews; the result is yours.",
-      },
-      {
-        q: "Can I join from outside India?",
-        a: "Not at the moment. The courses are for learners in India, with fees in rupees inclusive of taxes and batches on Indian time.",
-      },
-      {
-        q: "How much do the courses cost?",
-        a: "Inclusive of taxes and paid one month at a time: Basic Spoken English ₹1,199/month, Communication Fundamentals ₹1,399/month, Interactive Speaking ₹1,599/month, Intermediate English Communication ₹1,999/month, and GDPI & Interview Preparation ₹4,999 once. No loans, no auto-debit.",
-      },
-    ],
+    faqs: ANSWERS_FAQS,
   },
   "/is-learn-with-smile-genuine": {
     path: "/is-learn-with-smile-genuine",
@@ -748,47 +669,4 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       },
     ],
   },
-};
-
-function cityAliases(city: (typeof CITIES)[number]): string[] {
-  const slug = city.slug;
-  if (slug === "bengaluru") return ["bangalore"];
-  if (slug === "mumbai") return ["thane", "navi mumbai"];
-  return [];
-}
-
-function cityPage(city: (typeof CITIES)[number]): PageSeo {
-  const name = city.name.toLowerCase();
-  const aliases = cityAliases(city);
-  return {
-    path: city.path,
-    title: city.title,
-    description: city.description,
-    // Link preview (under 80 characters): the person, the city, live online.
-    ogDescription: `Live online classes for students and working adults in ${city.name}.`,
-    shortTitle: city.name,
-    keywords: [
-      `spoken english classes ${name}`,
-      `spoken english classes in ${name} online`,
-      `english speaking course ${name} fees`,
-      `spoken english for interviews ${name}`,
-      `english for working professionals ${name}`,
-      ...aliases.map((a) => `spoken english classes ${a} online`),
-    ],
-    ogImage: "/og/spoken-english.jpg",
-    priority: 0.75,
-    changefreq: "monthly",
-    dateModified: CITY_UPDATED,
-    breadcrumb: [
-      { name: "Guides", path: "/guides" },
-      { name: city.name, path: city.path },
-    ],
-    summary: `Live online spoken English for students and working adults in ${city.name}, ${city.state}: interviews, meetings and presentations. About 6 learners, the same teacher, 2 or 3 classes a week, from ₹1,199/month inclusive of taxes. Our office is in Kolkata; all classes are live online.`,
-    faqs: cityFaqs(city),
-  };
-}
-
-export const EXTRA_PAGES: Record<string, PageSeo> = {
-  ...NEW_GUIDES,
-  ...Object.fromEntries(CITIES.map((c) => [c.path, cityPage(c)])),
 };
