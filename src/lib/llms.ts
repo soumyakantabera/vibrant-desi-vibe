@@ -35,6 +35,8 @@
  *
  * Everything here is build-time only — nothing in the client bundle imports it.
  */
+import { COURSE_EXAMPLES, courseFacts } from "@/lib/course-examples";
+import type { FeeSlug } from "@/lib/fees";
 import type { CourseData } from "@/components/CoursePage";
 import { courseFaqs } from "@/lib/course-faqs";
 import { monthSpan } from "@/components/CourseVisuals";
@@ -1003,6 +1005,18 @@ function courseRecord(slug: string) {
     course_length: LINEUP[slug as LineupSlug]?.stay ?? null,
     extendable: Boolean(LINEUP[slug as LineupSlug]?.months),
     full_course_fee_inr: slug in LINEUP ? fullCourseInr(LINEUP[slug as LineupSlug]) : null,
+    course_facts:
+      slug in COURSE_EXAMPLES
+        ? Object.fromEntries(courseFacts(slug as FeeSlug).map((f) => [f.label, f.value]))
+        : null,
+    class_examples:
+      slug in COURSE_EXAMPLES
+        ? COURSE_EXAMPLES[slug as FeeSlug].items.map((x) => ({
+            situation_or_mistake: x.from,
+            better: x.to,
+            why: x.why,
+          }))
+        : null,
     live: true,
     recorded_for_revision: !oneToOne,
     url: abs(`/course-${slug}`),

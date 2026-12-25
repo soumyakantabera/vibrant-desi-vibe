@@ -757,7 +757,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/default.jpg",
     priority: 1.0,
     changefreq: "weekly",
-    dateModified: "2026-12-16",
+    dateModified: "2026-12-25",
     summary:
       "Homepage. Live online spoken English for placement students, job seekers, working professionals and self-employed people in India who want to speak English, not just read it: five courses in ladder order (Basic Spoken English, Communication Fundamentals, Intermediate English Communication, Interactive Speaking, GDPI & Interview Preparation), 2 or 3 live classes a week with the same teacher, about 6 per batch, from ₹1,199 a month all-inclusive. Not daily, not outside India; Basic Spoken English is explained in Hindi or Bengali; Communication Fundamentals starts with a complete brush-up of the basics. Start with the 1-minute self-check, then a live course consultation or a voice note.",
     faqs: HOME_FAQS,
@@ -780,7 +780,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.9,
     changefreq: "weekly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-25",
     summary:
       "Course hub. Five courses from ₹1,199/month, inclusive of taxes, billed one month at a time: Basic Spoken English, Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation. Book a course consultation to choose.",
     faqs: ENGLISH_CAREER_FAQS,
@@ -1466,7 +1466,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "learn english from hindi or bengali",
     ],
     ogImage: "/og/spoken-english.jpg",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-25",
     summary:
       "Basic Spoken English: ₹1,199/month inclusive of taxes, 2 live classes a week of 90 minutes (8 a month, 12 hours), about 6 learners, the same teacher. For learners 16+ who are starting to speak: the teacher explains in Hindi or Bengali, in separate batches, and the learner speaks in English. Each class is 30 minutes of grammar and 60 minutes of speaking. A 6-month course, paid one month at a time; Communication Fundamentals is the next step.",
     extraFaqs: COURSE_EXTRA_FAQS["spoken-english"],
@@ -1490,7 +1490,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "live english speaking class with hindi bengali help",
     ],
     ogImage: "/og/spoken-english.jpg",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-25",
     summary:
       "Communication Fundamentals: ₹1,399/month inclusive of taxes, 3 live classes a week of 60 minutes (12 classes a month), about 6 learners, the same teacher. For learners 16+ who know some English and want to speak it: the course starts with a complete brush-up of the basics. You need to read simple English; if you cannot yet, start with Basic Spoken English. Hindi and Bengali explanations when an idea does not land; the speaking stays in English. A spoken level check comes before you pay. A 3-month course in three modules (Build the Base, Daily Life English, Real Conversations), extendable if you need more time.",
     extraFaqs: COURSE_EXTRA_FAQS["communication-fundamentals"],
@@ -1515,7 +1515,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "workplace english course india fees",
     ],
     ogImage: "/og/intermediate-english.jpg",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-25",
     summary:
       "Intermediate English Communication: ₹1,999/month inclusive of taxes, about 6 learners, 2 live classes a week. Every 90-minute class is 30 min grammar + 1 hr communication (speaking, writing, active listening, reading). Months 1–2 Foundation (parts of speech, tenses, articles, subject-verb agreement, questions, sounds, 60–90 s timed turns, filler drills). Month 3 Expanding & Connecting (connectors, modals, negotiation, authentic listening). Month 4 Fluency & Confidence (conditionals, debates, polite interrupting, 2–3 min presentations + Q&A, role-play, storytelling). English to English. A 4-month course, extendable if you need more time.",
     extraFaqs: COURSE_EXTRA_FAQS["intermediate-english"],
@@ -1539,7 +1539,7 @@ export const COURSE_SEO: Record<string, CourseSeoExtra> = {
       "overcome english speaking fear india",
     ],
     ogImage: "/og/interactive-speaking.jpg",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-25",
     summary:
       "Interactive Speaking: ₹1,599/month, 2 live classes a week of 90 minutes, in a batch of about 6 learners. No grammar lesson: timed turns, group discussions, mock meetings, interview rounds, presentations and debates, plus the speaking side of Business English (team meetings, status updates, client calls, clarifying requirements). Includes practice materials, the video library and a weekly teacher review. A 3-month course, one theme a month (Confident Conversations, Expanding Expression, Spontaneous Speaking), extendable if you need more time.",
     extraFaqs: COURSE_EXTRA_FAQS["interactive-speaking"],

@@ -111,21 +111,6 @@ function Page() {
             title="Live courses in small rooms · From ₹1,199/month, inclusive of taxes"
             subtitle="Basic Spoken English, Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and format."
           />
-          {/* Work & Career is now one course: GDPI & Interview Preparation
-              (the 2-month Interview Preparation course was retired Dec 2026).
-              The old category anchor stays so #work-and-career links land here. */}
-          <div id="work-and-career" className="scroll-mt-28">
-            <section
-              id="golden-course"
-              aria-labelledby="golden-course-title"
-              className="mb-12 scroll-mt-28"
-            >
-              <h2 id="golden-course-title" className="sr-only">
-                Work &amp; Career: GDPI &amp; Interview Preparation
-              </h2>
-              <GdpiGoldenCard goal="gdpi_golden_hub" />
-            </section>
-          </div>
           <div className="space-y-10">
             {COURSE_CATEGORIES.map((group) => (
               <section
@@ -217,6 +202,21 @@ function Page() {
                 )}
               </section>
             ))}
+          </div>
+          {/* Work & Career is now one course: GDPI & Interview Preparation
+              (after the four monthly courses since 25 December 2026; the 2-month Interview Preparation course was retired Dec 2026).
+              The old category anchor stays so #work-and-career links land here. */}
+          <div id="work-and-career" className="scroll-mt-28">
+            <section
+              id="golden-course"
+              aria-labelledby="golden-course-title"
+              className="mt-12 scroll-mt-28"
+            >
+              <h2 id="golden-course-title" className="sr-only">
+                Work &amp; Career: GDPI &amp; Interview Preparation
+              </h2>
+              <GdpiGoldenCard goal="gdpi_golden_hub" />
+            </section>
           </div>
         </div>
       </section>

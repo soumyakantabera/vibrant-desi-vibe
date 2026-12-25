@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CourseExamples, CourseFacts } from "@/components/course/CourseFacts";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SectionHeader } from "@/components/ui-bits";
@@ -217,6 +218,11 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
   ],
   "communication-fundamentals": [
     {
+      href: "/free-english-speaking-practice-vs-paid-class",
+      title: "Used an English app and still freeze?",
+      description: "What an app cannot copy, and which class comes next.",
+    },
+    {
       href: "/blog/i-understand-english-but-cannot-speak",
       title: "I understand English but cannot speak: how to fix it",
       description: "Why the words do not come out, and what to practise first.",
@@ -296,6 +302,11 @@ const RELATED_GUIDES: Record<string, { href: string; title: string; description:
     },
   ],
   "interactive-speaking": [
+    {
+      href: "/free-english-speaking-practice-vs-paid-class",
+      title: "Used an English app and still freeze?",
+      description: "What an app cannot copy, and which class comes next.",
+    },
     {
       href: "/course-business-english",
       title: "Business English: which course fits your work",
@@ -480,6 +491,9 @@ export function CoursePage({
   const story =
     language?.story ?? (feeKey in COURSE_STORY ? COURSE_STORY[feeKey as CourseSlug] : null);
   const name = data.shortName ?? data.title;
+  // Section headings: people search "intermediate english course", and the full
+  // name takes four lines on a phone.
+  const headName = data.slug === "intermediate-english" ? "Intermediate English" : name;
   // The course's own teacher; a course with none assigned shows the lead educator.
   const teacher = educatorForCourse(feeKey) ?? (story ? EDUCATORS.sunanda : undefined);
   const waPrimary = data.waDemo ?? waConsult(data.title);
@@ -589,7 +603,9 @@ export function CoursePage({
             },
             language && { href: "#slips", label: "Common slips" },
             story && { href: "#for-you", label: "For you?" },
+            !language && isPackageSlug(feeKey) && { href: "#course-facts", label: "Facts" },
             story && { href: "#in-class", label: "In a class" },
+            !language && isPackageSlug(feeKey) && { href: "#examples", label: "Examples" },
             isPackageSlug(feeKey) &&
               MONTH_PLAN[feeKey] && { href: "#month-plan", label: "Weekly plan" },
             facts?.months && { href: "#monthly-exam", label: "Monthly exam" },
@@ -621,16 +637,21 @@ export function CoursePage({
 
         {language && <LanguageSlips course={language} />}
 
-        {story && <CourseFit slug={feeKey as CourseSlug} story={story} />}
+        {story && <CourseFit slug={feeKey as CourseSlug} story={story} name={headName} />}
+
+        {!language && isPackageSlug(feeKey) && <CourseFacts slug={feeKey} name={headName} />}
 
         {data.support && <SupportBlock support={data.support} />}
 
-        {story && <CourseInClass slug={feeKey as CourseSlug} story={story} />}
+        {story && <CourseInClass slug={feeKey as CourseSlug} story={story} name={headName} />}
 
-        {isPackageSlug(feeKey) && <MonthPlan slug={feeKey} plan={language?.plan} />}
+        {!language && isPackageSlug(feeKey) && <CourseExamples slug={feeKey} />}
+
+        {isPackageSlug(feeKey) && <MonthPlan slug={feeKey} plan={language?.plan} name={headName} />}
 
         {facts?.months && (
           <MonthlyExam
+            title={`${headName}: an exam at the end of every month`}
             answer={examAnswer(data.title)}
             paper={`${name}, month 1`}
             topics={
@@ -666,7 +687,7 @@ export function CoursePage({
               <SectionHeader
                 eyebrow="What You'll Achieve"
                 eyebrowTone="sun"
-                title={<>By the end, you'll be able to…</>}
+                title={`What you can do after ${headName}`}
                 subtitle={
                   facts
                     ? `What you can do by the end of the ${facts.stayShort}. Extend month by month if you need more time.`
@@ -697,7 +718,14 @@ export function CoursePage({
         </section>
 
         {/* The teacher, named, with a photo. */}
-        {teacher && <CourseEducator educator={teacher} slug={feeKey} courseTitle={data.title} />}
+        {teacher && (
+          <CourseEducator
+            educator={teacher}
+            slug={feeKey}
+            courseTitle={data.title}
+            name={headName}
+          />
+        )}
 
         {story && <CourseStories slug={feeKey as CourseSlug} />}
 
@@ -743,7 +771,7 @@ export function CoursePage({
               <SectionHeader
                 eyebrow="Guides"
                 eyebrowTone="indigo"
-                title={`Practise ${name} Between Classes`}
+                title={`Read before you join ${headName}`}
                 subtitle="Short lessons to read before your consultation or between classes."
               />
               <ul className="grid gap-2 md:grid-cols-2 md:gap-4">
@@ -776,7 +804,7 @@ export function CoursePage({
               <div>
                 <SectionHeader
                   eyebrow="FAQs"
-                  title={`${name} — Questions & Answers`}
+                  title={`${headName}: questions and answers`}
                   subtitle="Anything else? Message anytime: WhatsApp replies 10am–midnight IST."
                 />
                 <div className="hidden md:block">

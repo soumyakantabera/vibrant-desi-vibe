@@ -19,7 +19,16 @@ import {
  */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlanData }) {
+export function MonthPlan({
+  slug,
+  plan: own,
+  name,
+}: {
+  slug: FeeSlug;
+  plan?: MonthPlanData;
+  /** The course name for the heading. */
+  name?: string;
+}) {
   const plan = own ?? MONTH_PLAN[slug];
   const c = LINEUP[slug];
   const [week, setWeek] = useState(0);
@@ -45,7 +54,13 @@ export function MonthPlan({ slug, plan: own }: { slug: FeeSlug; plan?: MonthPlan
       <div className="container-x">
         <SectionHeader
           eyebrow="Example weekly plan"
-          title={<span id="month-plan-title">{`Your first month: ${total} live classes`}</span>}
+          title={
+            <span id="month-plan-title">
+              {name
+                ? `Your first month of ${name}: ${total} live classes`
+                : `Your first month: ${total} live classes`}
+            </span>
+          }
           subtitle={`${perWeek} classes a week, ${c.classMinutes} minutes each. The days differ from week to week. Choose a week to see its plan.`}
         />
         <div>

@@ -16,6 +16,11 @@ const ACCURACY: CourseSlug[] = ["intermediate-english", "interactive-speaking"];
 const INTERVIEW: CourseSlug[] = ["gdpi-preparation", "interactive-speaking"];
 
 const WORK_PAGES: Record<string, CourseSlug[]> = {
+  // A course page names its own fee in the shared parts, not another course's.
+  "/course-communication-fundamentals": ["communication-fundamentals"],
+  "/course-interactive-speaking": ["interactive-speaking"],
+  "/course-intermediate-english": ["intermediate-english"],
+  "/course-gdpi-preparation": ["gdpi-preparation"],
   "/course-business-english": FREEZE,
   "/workplace-english-course-online-india": FREEZE,
   "/english-for-working-professionals-india": FREEZE,
@@ -86,7 +91,7 @@ export function pageFee(pathname: string): PageFee {
   return {
     work: true,
     course: { name: courses[0].name, path: courses[0].path, fee: courses[0].monthly },
-    price: once ? named.join(" · ") : `${fees[0].display}–${fees[1].monthly}`,
+    price: once || fees.length === 1 ? named.join(" · ") : `${fees[0].display}–${fees[1].monthly}`,
     batch: once ? "small batches" : "about 6 per batch",
     from: `for ${named.join(" or ")}`,
     sentence: `${named.join(", ")}, inclusive of taxes.`,
