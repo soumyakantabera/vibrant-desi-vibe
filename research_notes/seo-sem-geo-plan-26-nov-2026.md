@@ -9,6 +9,8 @@
 > - `/course-interview-preparation` is now `/course-gdpi-preparation`.
 > - If ads are ever tested, start with the working-professional group added in section 2, not the ₹1,199 course.
 >
+> **25 December 2026:** cost figures and a stop rule for a small test are in [the channel note, section 7](market-competitors-lead-channels-25-dec-2026.md#7-paid-ads-if-the-owner-ever-changes-the-decision). They change the line above: if ads are ever tested, test GDPI first, because one ₹4,999 payment can cover the cost of finding a learner. Ads remain off.
+>
 > Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
 
 Supersedes the ad groups and fees in `sem-plan-nov-2026.md` (that file still

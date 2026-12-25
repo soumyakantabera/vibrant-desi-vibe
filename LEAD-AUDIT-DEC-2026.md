@@ -1,5 +1,13 @@
 # Why the site is not getting more leads (24 December 2026)
 
+> **Update, 25 December 2026.** Wider market research adds three reasons.
+>
+> - **We wait to be found.** Every lead source so far depends on someone searching. Nobody asks coaching centres, colleges, companies or past learners directly. Medium confidence.
+> - **The low end is crowded.** PW Talk and SpeakX sell practice at about ₹299 a month, and Adda247 shows a Bengali live batch at ₹0. This hits Basic, not the higher courses. Medium confidence.
+> - **We are missing from Kolkata lists**, although we are a Kolkata business with 125 Google reviews. Certain for the one list opened.
+>
+> The dated plan is in [LEADS-30-A-DAY-PLAN.md](LEADS-30-A-DAY-PLAN.md). Research: [market, competitors and channels](research_notes/market-competitors-lead-channels-25-dec-2026.md).
+
 > **Update, 24 December 2026.** Later the same day the live site and competitor pages could be opened. Two reasons in the table below have changed.
 >
 > - **Reason 1 is solved.** The new offer is live: all 98 sitemap pages return 200 and carry the current fees.
@@ -74,7 +82,7 @@ Every lead path was tested in a browser, then the market for Intermediate, Inter
 
 **What the search showed**
 
-- **MBA interviews are the nearest season.** CAT 2026 results are expected by early January, with interviews mostly February to April. Prep sites give different dates; only the institutes' own notices count. Listed GD-PI prices run from about ₹2,500 to ₹30,000, so ₹4,999 needs no discount.
+- **MBA interviews are the nearest season.** CAT 2026 results came out on 23 December (corrected 25 December), with interviews mostly February to April. Prep sites give different dates; only the institutes' own notices count. Listed GD-PI prices run from about ₹2,500 to ₹30,000, so ₹4,999 needs no discount.
 - **Appraisals.** Career sites advise raising it 60 to 90 days before the review: January and February for an April cycle.
 - **Working professionals** see mostly general institutes. Few pages found speak to managers or experienced staff.
 - **Reply speed** is the most repeated advice for education enquiries. The numbers come from companies selling WhatsApp tools, so treat them as opinion.
