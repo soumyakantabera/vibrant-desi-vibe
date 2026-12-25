@@ -468,6 +468,10 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
     a: "Yes, for the group discussion and personal interview rounds of an MBA or higher-studies admission: you practise a 60-second introduction, clear answers under pressure, group discussions and full mock panels. We do not teach exam content such as GK, banking awareness or the entrance test itself; take a specialist course for that.",
   },
   {
+    q: "Do I have to wait for a batch to start?",
+    a: "No. The first 4 classes are one-to-one with a teacher, so you can begin before your group does. The 9 group classes follow, with 6–8 learners. A teacher gives you both dates on WhatsApp before you pay.",
+  },
+  {
     q: "When should I join?",
     a: "About 4 weeks before your interview, or as soon as you start applying or a placement drive is announced. Job switchers often get an interview within 1–2 weeks of applying, so start the course when you start applying. If your interview is sooner than 4 weeks, message us on WhatsApp before you pay and we will tell you honestly what fits.",
   },

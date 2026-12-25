@@ -239,9 +239,9 @@ const NEW_GUIDES: Record<string, PageSeo> = {
   },
   "/after-cat-result-gd-pi-preparation": {
     path: "/after-cat-result-gd-pi-preparation",
-    title: "After Your CAT Result: GD and Interview Preparation in English",
+    title: "CAT 2026 Result Out: Prepare for GD and Interviews",
     description:
-      "CAT result out? A calendar for the weeks before GD and interview calls, and the English problems to fix first. Live online, 6–8 learners in a batch.",
+      "CAT 2026 result is out. What to do each week before WAT, GD and interview calls, key dates, and 4 one-to-one classes to start with. GDPI course, ₹4,999.",
     shortTitle: "After your CAT result",
     keywords: [
       "cat result next steps",
@@ -252,7 +252,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-25",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "After your CAT result", path: "/after-cat-result-gd-pi-preparation" },
@@ -263,6 +263,10 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       {
         q: "When should I start GD and interview preparation?",
         a: "Before the calls arrive. Shortlists and interview dates usually follow a result within weeks, and four weeks of practice does not fit into the gap between a call and a date. Start when the result is out, or earlier.",
+      },
+      {
+        q: "Can I start GDPI preparation before I get a call?",
+        a: "Yes. The first 4 GDPI classes are one-to-one with a teacher, so you can begin without waiting for a group. They cover your introduction, your answers and a review of your spoken English, which every panel will hear.",
       },
       {
         q: "Do you coach for CAT?",
@@ -686,7 +690,7 @@ const NEW_GUIDES: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-25",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Free vs paid", path: "/free-english-speaking-practice-vs-paid-class" },
@@ -701,6 +705,10 @@ const NEW_GUIDES: Record<string, PageSeo> = {
       {
         q: "Can I learn spoken English with AI like ChatGPT for free?",
         a: "AI voice chat is genuinely useful for practice: it costs little or nothing, is always available and never judges you. What it does not do well is notice your repeated mistakes unless you ask, keep you accountable, or give you a syllabus. Use it between classes or as a no-cost start; if you are still freezing after a month, add a human who corrects you.",
+      },
+      {
+        q: "I used an English speaking app but I still freeze. What should I do next?",
+        a: "Keep the app for practice and add people. An app waits for you; a person interrupts, asks a second question and expects an answer now. If you can hold a simple conversation, that points to Interactive Speaking. If you cannot yet finish a sentence aloud, start with Communication Fundamentals. The 1-minute level check tells you which.",
       },
     ],
   },

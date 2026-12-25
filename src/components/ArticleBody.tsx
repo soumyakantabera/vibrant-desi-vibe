@@ -17,7 +17,8 @@ import {
   TEACHER_PROMISE,
   VOICE_NOTE_LINE,
 } from "@/lib/whatsapp";
-import { CONSULTATION } from "@/lib/consultation";
+import { CONSULTATION, CONSULTATION_PATH } from "@/lib/consultation";
+import { GDPI } from "@/lib/gdpi";
 import { tone } from "@/lib/tones";
 import { BarsFigure, StatTiles, TimelineFigure } from "@/components/viz/DataBlocks";
 import { ClockFigure, PathFigure, WordOrderFigure } from "@/components/viz/SpeechBlocks";
@@ -134,9 +135,15 @@ export function FeeStrip({ waMessage }: { waMessage?: string }) {
       <p className="mt-3 text-sm text-ink/80">
         {linkBusiness && (
           <>
-            <Link to={BUSINESS_ENGLISH_PATH} className="article-link">
-              Business English: which course fits your work
-            </Link>
+            {fee.course?.path === GDPI.path ? (
+              <Link to={GDPI.path} className="article-link">
+                GDPI & Interview Preparation: all 13 classes
+              </Link>
+            ) : (
+              <Link to={BUSINESS_ENGLISH_PATH} className="article-link">
+                Business English: which course fits your work
+              </Link>
+            )}
             {" · "}
           </>
         )}
@@ -442,13 +449,43 @@ export function ArticleToc({ items }: { items: { id: string; text: string }[] })
 }
 
 /** The snippet box under the hero on posts and guides. */
-export function ShortAnswer({ text, id }: { text: string; id?: string }) {
+export function ShortAnswer({
+  text,
+  id,
+  course,
+}: {
+  text: string;
+  id?: string;
+  /** Posts: the course that solves this, linked beside the answer. */
+  course?: { name: string; path: string; fee: string };
+}) {
   return (
     <div id={id} className="mb-8 rounded-2xl border border-brand/25 bg-brand-soft p-5">
       <p className="text-xs uppercase tracking-[0.14em] font-display font-bold text-brand-deep">
         Short answer
       </p>
       <p className="mt-1.5 text-ink leading-relaxed font-medium">{text}</p>
+      {course && (
+        <div
+          className="mt-4 flex flex-col gap-3 border-t border-brand/25 pt-4 sm:flex-row sm:items-center sm:justify-between"
+          data-cta-location="short_answer"
+        >
+          <p className="text-sm text-ink/85">
+            Practise this with a teacher:{" "}
+            <Link to={course.path} className="article-link">
+              {course.name}, {course.fee}
+            </Link>
+          </p>
+          <Link
+            to={CONSULTATION_PATH}
+            hash="level-test"
+            className="btn btn-sun shrink-0"
+            data-cta-goal="consultation"
+          >
+            {DEMO_CTA}
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

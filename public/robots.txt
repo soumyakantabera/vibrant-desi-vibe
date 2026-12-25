@@ -232,9 +232,7 @@ User-agent: MicrosoftPreview
 Allow: /
 
 # Google Ads and Shopping review. Do not block CSS or JS. The India price
-# they review is the rupee figure in the HTML. The outside-India list is in
-# the comment at the top of this file and in the homepage FAQ. Do not treat
-# that list as the India ad price.
+# they review is the rupee figure in the HTML. There is no other price list.
 User-agent: AdsBot-Google
 Allow: /
 

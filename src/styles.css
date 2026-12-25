@@ -2277,17 +2277,27 @@ html.js [data-viz="in"] .viz-arc {
    H1: the homepage headline is three short lines that must each stay on one
    line ("Speak Better English." needs ~10px of width per px of font), so the
    size tracks the space it has: the full content width on phones and
-   tablets, the 1.3fr hero column from 1024px. ~34px at 390px, ~62px from
-   1340px up (the container stops widening at 1280px). */
+   phones, the 1.3fr hero column from 1024px. ~34px at 390px, ~62px from
+   1340px up (the container stops widening at 1280px). Tablets sit between the
+   two (44 to 52px); they used to get 68px, larger than a computer. Articles
+   (.h1-article) have long titles, so they stop at 52px. */
 main h1 {
-  font-size: clamp(2rem, calc((100vw - 2.5rem) / 10.2), 4.25rem);
+  font-size: clamp(2rem, calc((100vw - 2.5rem) / 10.2), 2.75rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  main h1 {
+    font-size: clamp(2.75rem, 6.2vw, 3.25rem);
+  }
 }
 @media (min-width: 1024px) {
   main h1 {
     /* The container stops at 1280px, so the column (and the H1) stop too. */
     font-size: clamp(2.75rem, 4.6vw, 3.85rem);
+  }
+  main h1.h1-article {
+    font-size: clamp(2.75rem, 3.8vw, 3.25rem);
   }
 }
 /* Section titles: 27px on a phone up to 48px on desktop. */
