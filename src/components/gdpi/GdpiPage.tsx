@@ -5,6 +5,8 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { Layout } from "@/components/Layout";
 import { Icon, type IconName } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
+import { COURSE_LINES } from "@/lib/course-lines";
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { FaqSection } from "@/components/FaqSection";
 import { usePhone } from "@/hooks/use-phone";
@@ -148,18 +150,14 @@ function Hero() {
         <div className="absolute inset-0 hero-veil" />
       </div>
       <div className="container-x relative z-10 pt-5 pb-8 md:pt-12 md:pb-24 grid lg:grid-cols-[1.25fr_1fr] gap-6 md:gap-10 lg:gap-14 items-center">
-        <div>
+        <div className="hero-copy min-w-0">
           <Link
             to="/english-career"
             className="inline-flex items-center gap-1 font-display text-sm font-bold text-sunshine hover:underline"
           >
             <Icon name="arrow-right" size={14} className="rotate-180" /> English & Career Courses
           </Link>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <span className="brut-tag brut-tag-sun">4-week course</span>
-            <span className="brut-tag brut-tag-glass">For an interview or admission date</span>
-          </div>
-          <h1 className="mt-5 text-[2.35rem] font-extrabold leading-[1.04] text-white md:text-6xl">
+          <h1 className="mt-3 text-[2.35rem] font-extrabold leading-[1.04] text-white md:text-6xl">
             {G.name}
             <span className="mt-2 block font-display text-lg font-bold leading-snug text-white md:text-2xl">
               {COURSE_STORY["gdpi-preparation"].searchLine}
@@ -168,20 +166,16 @@ function Hero() {
           <p className="mt-3 max-w-xl font-display text-lg font-bold text-sunshine md:text-xl">
             {G.heroLine}
           </p>
-          <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
-            {[
-              { n: "4", l: "private 1:1 classes first", c: "bg-tile-saffron" },
-              { n: "9", l: "group classes, 6–8 learners", c: "bg-tile-red" },
-              { n: GDPI.feeText, l: "once, taxes included", c: "bg-tile-blue" },
-            ].map((s) => (
-              <li key={s.l} className={`shape-tile text-white px-3 py-3 ${s.c}`}>
-                <span className="brut-num block whitespace-nowrap text-2xl md:text-4xl">{s.n}</span>
-                <span className="mt-1 block text-xs md:text-sm font-semibold leading-snug text-white">
-                  {s.l}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <HeroPoints items={COURSE_LINES["gdpi-preparation"]} />
+          <HeroStats
+            label="GDPI and interview course: classes, length and fee"
+            items={[
+              { value: "4 private", label: "one-to-one classes first" },
+              { value: "9 group", label: "classes with 6–8 learners" },
+              { value: "4 weeks", label: "before your interview date" },
+              { value: GDPI.feeText, label: "once, taxes included" },
+            ]}
+          />
           {/* Same button set as every course hero: Book (with its subtitle),
               then Check level and WhatsApp. The curriculum ask is a text link. */}
           <div className="mt-7" data-cta-location="hero">
@@ -229,7 +223,7 @@ function JumpNav() {
             key={l.href}
             href={l.href}
             onClick={(e) => jumpTo(e, l.href)}
-            className="inline-flex min-h-[48px] shrink-0 items-center rounded-full border border-border px-3.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand sm:min-h-[40px]"
+            className="inline-flex min-h-[48px] shrink-0 items-center rounded-xl border border-border px-3.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand sm:min-h-[40px]"
           >
             {l.label}
           </a>
@@ -1311,7 +1305,7 @@ function InterviewGuide() {
             <Link
               key={g.to}
               to={g.to}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-1.5 font-display text-sm font-bold text-ink/85 transition hover:border-brand hover:text-brand"
             >
               <Icon name={g.icon} size={14} /> {g.label}
             </Link>

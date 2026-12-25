@@ -250,7 +250,7 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
         {next && (
           <Link
             to={LINEUP[next.slug].path}
-            className="inline-flex min-h-[48px] items-center gap-2 self-start rounded-full bg-brand-soft px-4 text-sm font-bold text-brand-deep hover:bg-brand-soft/70"
+            className="inline-flex min-h-[48px] items-center gap-2 self-start rounded-xl bg-brand-soft px-4 text-sm font-bold text-brand-deep hover:bg-brand-soft/70"
           >
             Next: {LINEUP[next.slug].name} <Icon name="arrow-right" size={15} />
           </Link>

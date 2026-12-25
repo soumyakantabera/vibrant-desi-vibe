@@ -64,6 +64,7 @@ export function GuidePage({
   faqOnPaper = false,
   beforeBody,
   heroCta,
+  heroFacts,
   snapshot,
   children,
 }: {
@@ -93,6 +94,8 @@ export function GuidePage({
   beforeBody?: ReactNode;
   /** A jump button in the hero, e.g. straight down to the level test. */
   heroCta?: { href: string; label: string };
+  /** Lines and number tiles between the standfirst and the button. */
+  heroFacts?: ReactNode;
   /** Tilted picture beside the hero text (src/components/snapshots). */
   snapshot?: ReactNode;
   /** The "take the free level test" card after the article. Off on the test pages. */
@@ -122,7 +125,7 @@ export function GuidePage({
               : "container-x max-w-3xl pt-8 pb-10 md:py-20"
           }
         >
-          <div className="hero-bob min-w-0 text-cream" lang={lang}>
+          <div className="hero-bob hero-copy min-w-0 text-cream" lang={lang}>
             <nav aria-label="Breadcrumb" className="text-sm text-white/90">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
@@ -143,6 +146,7 @@ export function GuidePage({
             <span className="eyebrow eyebrow-white mt-5">{eyebrow}</span>
             <h1 className="h1-article mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{h1}</h1>
             <p className="mt-5 text-lg text-white/95">{standfirst}</p>
+            {heroFacts}
             {heroCta ? (
               <a href={heroCta.href} className="btn btn-sun btn-lg mt-6 inline-flex">
                 {heroCta.label} <Icon name="arrow-right" size={18} className="rotate-90" />

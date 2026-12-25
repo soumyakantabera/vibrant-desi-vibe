@@ -42,7 +42,7 @@ export function ConsultCta({
   /** Show the facts line under the buttons. */
   facts?: boolean;
   factsText?: string;
-  /** Page heads: one full-width button, then the level test (question 1 on phones, a link on wider screens) and WhatsApp. */
+  /** Page heads: one full-width button, then the level test (question 1 on phones, a button on wider screens) and WhatsApp. */
   levelTest?: boolean;
   /** Course slug, so the hero can show that course's next batch date. */
   courseSlug?: string;
@@ -103,32 +103,27 @@ export function ConsultCta({
         <LevelStarter courseSlug={courseSlug} chat={chatHref(chatMessage ?? message, page)} />
       )}
       {levelTest ? (
-        <ul
-          className={`mt-2 hidden flex-wrap justify-center gap-x-6 text-[15px] sm:flex font-semibold ${dark ? "text-white" : "text-brand-deep"}`}
-        >
-          <li>
-            <Link
-              to={LEVEL_TEST_PATH}
-              hash="level-test"
-              className="inline-flex min-h-[44px] items-center gap-1.5 underline underline-offset-4"
-              data-cta-goal="level_test"
-            >
-              <Icon name="target" size={16} /> Check your level in 1 minute
-            </Link>
-          </li>
-          <li>
-            <a
-              href={chatHref(chatMessage ?? message, page)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 underline underline-offset-4"
-              data-cta-goal="whatsapp_chat"
-            >
-              <BrandIcon name="whatsapp" size={16} color={dark ? "#ffffff" : "#0b6e3a"} />
-              {CHAT_CTA}
-            </a>
-          </li>
-        </ul>
+        <div className="mt-3 hidden gap-3 sm:grid sm:grid-cols-2">
+          <Link
+            to={LEVEL_TEST_PATH}
+            hash="level-test"
+            className={`btn ${dark ? "btn-white" : "btn-outline"}`}
+            data-cta-goal="level_test"
+          >
+            <Icon name="target" size={18} />
+            <span>1-minute level test</span>
+          </Link>
+          <a
+            href={chatHref(chatMessage ?? message, page)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-wa"
+            data-cta-goal="whatsapp_chat"
+          >
+            <BrandIcon name="whatsapp" size={18} color="currentColor" />
+            <span>{CHAT_CTA}</span>
+          </a>
+        </div>
       ) : (
         <p className="mt-2 text-center sm:hidden">
           <a

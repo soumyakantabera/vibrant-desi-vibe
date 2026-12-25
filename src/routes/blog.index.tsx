@@ -1,8 +1,10 @@
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_URL, abs, blogPath, pageHead } from "@/lib/seo";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
+import { SELL_ORDER } from "@/lib/fees";
 import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { tagStyle } from "@/lib/tones";
@@ -84,20 +86,44 @@ function Page() {
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-6 md:gap-10 pt-5 pb-8 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
-          <div className="hero-bob min-w-0 text-cream">
+          <div className="hero-bob hero-copy min-w-0 text-cream">
             <span className="eyebrow eyebrow-white">Blog</span>
             <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
               Choose the right course, <span className="text-sunshine">then practise</span>
             </h1>
-            <p className="mt-5 text-lg text-white">
-              Guides for learners choosing an English course: which one fits, what it costs and what
-              it asks of you. Written by the teachers who run the live classes.
+            <p className="mt-4 text-base text-white">
+              For learners choosing an English course in India. Written by the teachers who run the
+              live classes.
             </p>
-            <p className="mt-3 text-base text-white/90">
-              Topics include group discussions, HR rounds, office meetings, and how to stop
-              translating from Hindi or Bengali in your head.
-            </p>
-            <div className="mt-6 max-w-xl" data-cta-location="hero">
+            <HeroPoints
+              items={[
+                {
+                  icon: "compass",
+                  lead: "Which course fits",
+                  rest: "what it costs and what it asks of you",
+                },
+                {
+                  icon: "messages",
+                  lead: "Real practice",
+                  rest: "for group discussions and HR rounds",
+                },
+                {
+                  icon: "translate",
+                  lead: "Stop translating",
+                  rest: "from Hindi or Bengali in your head",
+                },
+              ]}
+            />
+            <HeroStats
+              label="The blog in numbers"
+              items={[
+                { value: `${posts.length} articles`, label: "free to read, no sign-up" },
+                { value: `${decide.length} guides`, label: "to choosing a course" },
+                { value: `${SELL_ORDER.length} courses`, label: "explained by their teachers" },
+                { value: "500+", label: "learners taught in 7 years" },
+              ]}
+            />
+            <div className="mt-6 max-w-2xl" data-cta-location="hero">
               <ConsultCta tone="dark" facts={false} levelTest />
             </div>
           </div>

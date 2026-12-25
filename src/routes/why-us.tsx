@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { WHY_US_FAQS } from "@/content/faqs/why-us";
 import { RATING } from "@/lib/rating";
@@ -102,7 +103,7 @@ function Page() {
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-start gap-6 md:gap-10 pt-6 pb-8 md:pt-8 md:pb-20 lg:grid-cols-[1.3fr_1fr]">
-          <div className="hero-bob min-w-0 w-full text-cream">
+          <div className="hero-bob hero-copy min-w-0 w-full text-cream">
             <span className="eyebrow eyebrow-white">
               <Icon name="shield" size={14} /> Why Us · Quality + Proof
             </span>
@@ -110,21 +111,43 @@ function Page() {
               Built for <span className="text-sunshine">Indian Learners</span>. Run by Real
               Teachers.
             </h1>
-            <p className="mt-5 text-base text-white md:text-lg">
-              A teacher who knows your name. 500+ learners, 7 years, about 6 in a batch. You speak
-              every class. Kolkata and live online across India. From ₹1,199/mo, inclusive of taxes.
+            <p className="mt-4 text-base text-white">
+              Learn With Smile teaches spoken English live online across India, from Kolkata. Your
+              teacher knows your name, and you speak in every class.
             </p>
-            <p className="mt-3 text-base text-white/90">
-              Every monthly course includes live classes with the same teacher, the Bolo practice
-              app and a weekly review of your speaking.{" "}
-              <Link
-                to="/english-institute-comparison-india"
-                className="font-semibold text-sunshine underline underline-offset-4"
-              >
-                Compare us with other institutes
-              </Link>
-            </p>
-            <div className="mt-6 max-w-xl" data-cta-location="hero">
+            <HeroPoints
+              items={[
+                {
+                  icon: "teacher",
+                  lead: "Same teacher",
+                  rest: "from your first class to your last",
+                },
+                {
+                  icon: "review",
+                  lead: "Weekly review",
+                  rest: "of your speaking, with the Bolo app",
+                },
+                {
+                  icon: "compass",
+                  lead: "Compare us",
+                  rest: "with other institutes in India",
+                  to: "/english-institute-comparison-india",
+                },
+              ]}
+            />
+            <HeroStats
+              label="Learn With Smile in numbers"
+              items={[
+                { value: "500+", label: "learners taught in 7 years" },
+                {
+                  value: `${RATING.value} ★`,
+                  label: `from ${RATING.count} ${RATING.source} reviews`,
+                },
+                { value: "About 6", label: "learners in a batch" },
+                { value: "₹1,199", label: "a month and up, taxes included" },
+              ]}
+            />
+            <div className="mt-6 max-w-2xl" data-cta-location="hero">
               <ConsultCta tone="dark" message={wa} facts={false} levelTest />
             </div>
           </div>

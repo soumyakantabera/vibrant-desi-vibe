@@ -67,7 +67,7 @@ export function FactBlocks({
   reply = true,
   items: given,
 }: {
-  /** Defaults to the site facts: fee, format, who it is for. */
+  /** Defaults to the site facts: fee, format, who it is for. Empty: only the voice-note line. */
   items?: readonly FactBlock[];
   tone?: "light" | "dark";
   className?: string;
@@ -79,38 +79,40 @@ export function FactBlocks({
   const dark = tone === "dark";
   return (
     <div className={className}>
-      <ul
-        className={`grid gap-2 ${items.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}
-        aria-label="Batch, teacher and fee"
-      >
-        {items.map((f) => (
-          <li
-            key={f.top}
-            className={`flex min-w-0 flex-col gap-1 shape-tile border p-2 sm:flex-row sm:items-center sm:gap-2 sm:px-2.5 sm:py-2 ${
-              dark ? `border-transparent ${DARK[f.tone]}` : LIGHT[f.tone]
-            }`}
-          >
-            <span
-              className={`grid h-7 w-7 shrink-0 place-items-center label-shape ${
-                dark ? DARK_ICON[f.tone] : LIGHT_ICON[f.tone]
+      {items.length > 0 && (
+        <ul
+          className={`grid gap-2 ${items.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}
+          aria-label="Batch, teacher and fee"
+        >
+          {items.map((f) => (
+            <li
+              key={f.top}
+              className={`flex min-w-0 flex-col gap-1 shape-tile border p-2 sm:flex-row sm:items-center sm:gap-2 sm:px-2.5 sm:py-2 ${
+                dark ? `border-transparent ${DARK[f.tone]}` : LIGHT[f.tone]
               }`}
-              aria-hidden="true"
             >
-              <Icon name={f.icon} size={15} />
-            </span>
-            <span className="min-w-0">
-              <strong className="block font-display text-[12.5px] font-extrabold leading-tight sm:text-[13px]">
-                {f.top}
-              </strong>
               <span
-                className={`block text-[12px] leading-snug sm:text-[12px] ${dark ? DARK_SUB[f.tone] : "opacity-85"}`}
+                className={`grid h-7 w-7 shrink-0 place-items-center label-shape ${
+                  dark ? DARK_ICON[f.tone] : LIGHT_ICON[f.tone]
+                }`}
+                aria-hidden="true"
               >
-                {f.sub}
+                <Icon name={f.icon} size={15} />
               </span>
-            </span>
-          </li>
-        ))}
-      </ul>
+              <span className="min-w-0">
+                <strong className="block font-display text-[12.5px] font-extrabold leading-tight sm:text-[13px]">
+                  {f.top}
+                </strong>
+                <span
+                  className={`block text-[12px] leading-snug sm:text-[12px] ${dark ? DARK_SUB[f.tone] : "opacity-85"}`}
+                >
+                  {f.sub}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       {reply && (
         <a
           href={voiceHref()}

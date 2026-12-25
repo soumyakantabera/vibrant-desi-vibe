@@ -1,3 +1,4 @@
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { useState, type CSSProperties, type ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/Icon";
@@ -167,7 +168,7 @@ export function BoloHero() {
         className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-bolo-teal/10"
       />
       <div className="container-x relative grid items-center gap-10 pt-8 pb-12 md:py-20 lg:grid-cols-[1.1fr_auto] lg:gap-14">
-        <div ref={ref} data-motion={motion ? "on" : "off"} className="hero-bob">
+        <div ref={ref} data-motion={motion ? "on" : "off"} className="hero-bob hero-copy min-w-0">
           <p className="inline-flex items-center gap-2 label-shape bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-bolo-teal shadow-md">
             <BoloAppIcon size={20} /> The Learn With Smile practice app
           </p>
@@ -175,32 +176,42 @@ export function BoloHero() {
             Bolo — <span className="text-bolo-teal">practise whenever you want,</span> between your
             live classes.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-ink/80">
-            {BOLO.meaning} Practice sets, video lessons picked for your course, and a weekly review
-            from your teacher, in one app included in every course fee. It is self-paced material,
-            not a class.
+          <p className="mt-4 max-w-2xl text-base text-ink/80">
+            {BOLO.meaning} It is the practice app in every Learn With Smile course: self-paced
+            material, not a class.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {[
-              "Self-paced, no timetable",
-              "Practice · Watch · Review",
-              "Only our teachers hear you",
-              "No extra fee",
-            ].map((p) => (
-              <li
-                key={p}
-                className="inline-flex items-center gap-1.5 label-shape border border-border bg-white px-3 py-1.5 text-sm font-bold text-ink"
-              >
-                <Icon name="check" size={16} className="text-bolo-teal" />
-                {p}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <HeroPoints
+            items={[
+              {
+                icon: "play",
+                lead: "Picked for you",
+                rest: "Practice sets and videos for your course",
+              },
+              { icon: "clock", lead: "No timetable", rest: "Practise whenever you want" },
+              {
+                icon: "shield",
+                lead: "Only for teachers",
+                rest: "Nobody else hears what you record",
+              },
+            ]}
+          />
+          <HeroStats
+            label="Bolo in numbers"
+            items={[
+              { value: "3 tabs", label: "Practice, Watch and Review" },
+              { value: "Weekly", label: "review from your teacher" },
+              { value: "₹0 extra", label: "included in every course fee" },
+              { value: `${Object.keys(LEVELS).length} levels`, label: "matched to your course" },
+            ]}
+          />
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <TryBoloButton size="lg" />
             <Link to="/course-consultation" className="btn btn-outline btn-lg">
               Book a consultation
             </Link>
+            <WaButton message={BOLO_WA} variant="wa" size="lg">
+              Ask on WhatsApp
+            </WaButton>
           </div>
           <p className="mt-3 text-sm font-semibold text-ink/70">
             The Bolo demo needs no payment. The full app comes with every paid course.
@@ -374,7 +385,7 @@ export function BoloLevels() {
                 type="button"
                 aria-pressed={level === t.level}
                 onClick={() => setLevel(t.level)}
-                className={`min-h-11 rounded-full border-2 px-4 text-sm font-bold transition ${level === t.level ? "border-bolo-teal bg-bolo-teal text-white" : "border-border bg-white text-ink hover:border-bolo-teal/50"}`}
+                className={`min-h-11 rounded-xl border-2 px-4 text-sm font-bold transition ${level === t.level ? "border-bolo-teal bg-bolo-teal text-white" : "border-border bg-white text-ink hover:border-bolo-teal/50"}`}
               >
                 {t.label}
               </button>
@@ -546,7 +557,7 @@ export function BoloSteps() {
             </li>
           ))}
         </VizIn>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <WaButton message={BOLO_WA} variant="wa" goal="bolo_steps">
             Ask about Bolo on WhatsApp
           </WaButton>

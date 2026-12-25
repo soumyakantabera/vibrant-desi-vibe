@@ -230,7 +230,7 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
             const page = STATE_PAGE_PATHS[state];
             // Noindexed state pages stay reachable by address but are not linked here.
             const href = page && !isNoindex(page) ? page : undefined;
-            const cls = `inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[i % CITY_TONES.length]}`;
+            const cls = `inline-flex min-h-11 items-center rounded-xl border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[i % CITY_TONES.length]}`;
             return href ? (
               <Link key={state} to={href} className={`${cls} hover:underline`}>
                 {state}
@@ -249,7 +249,7 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
           {COVERAGE_CITIES.map((city, i) => {
             const page = CITY_PATHS[city] ?? CITY_STATE_PATHS[city];
             const href = page && !isNoindex(page) ? page : undefined;
-            const cls = `inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[(i + 1) % CITY_TONES.length]}`;
+            const cls = `inline-flex min-h-11 items-center rounded-xl border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[(i + 1) % CITY_TONES.length]}`;
             return href ? (
               <Link key={city} to={href} className={`${cls} hover:underline`}>
                 {city}

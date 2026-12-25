@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
+import { FROM_FEE, SELL_ORDER } from "@/lib/fees";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
@@ -72,26 +74,38 @@ function Page() {
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x pt-6 pb-8 md:pt-8 md:pb-20 grid lg:grid-cols-[1.3fr_1fr] gap-6 md:gap-10 items-start">
-          <div className="hero-bob text-cream min-w-0 w-full">
+          <div className="hero-bob hero-copy text-cream min-w-0 w-full">
             <span className="eyebrow eyebrow-white">
               <Icon name="mic" size={14} /> English & Career
             </span>
             <h1 className="mt-4 text-3xl md:text-6xl text-cream leading-[1.05]">
               Speak Better English. <span className="text-sunshine">Master In-Demand Skills.</span>
             </h1>
-            <p className="mt-5 text-base md:text-lg text-white">
-              Four monthly live courses for learners who want to speak English, not just read it:
-              Basic Spoken English, Communication Fundamentals, Interactive Speaking and
-              Intermediate English Communication, plus the 4-week GDPI & Interview Preparation
-              course. Business English (meetings, calls and emails) is taught inside Interactive
-              Speaking and Intermediate. From ₹1,199/month, inclusive of taxes.
+            <p className="mt-4 text-base text-white">
+              Live online English courses for learners aged 16 and above who want to speak English,
+              not just read it.
             </p>
-            <p className="mt-3 text-sm text-white/90 max-w-2xl">
-              For learners 16+: about 6 learners, the same teacher, 2 or 3 live classes a week. Not
-              daily. Basic Spoken English is explained in Hindi or Bengali; Communication
-              Fundamentals starts with a complete brush-up of the basics.
-            </p>
-            <div className="mt-6 max-w-xl" data-cta-location="hero">
+            <HeroPoints
+              items={[
+                {
+                  icon: "translate",
+                  lead: "New to English?",
+                  rest: "Basic Spoken English, in Hindi or Bengali",
+                },
+                { icon: "messages", lead: "English at work", rest: "Meetings, calls and emails" },
+                { icon: "calendar", lead: "Interview close?", rest: "Take the 4-week GDPI course" },
+              ]}
+            />
+            <HeroStats
+              label="English courses in numbers"
+              items={[
+                { value: `${SELL_ORDER.length} courses`, label: "live online, 4 of them monthly" },
+                { value: "About 6", label: "learners, the same teacher" },
+                { value: "2 or 3", label: "live classes a week, not daily" },
+                { value: FROM_FEE.display, label: "a month and up, taxes included" },
+              ]}
+            />
+            <div className="mt-6 max-w-2xl" data-cta-location="hero">
               <ConsultCta tone="dark" message={wa} facts={false} levelTest />
             </div>
             <PaymentTrust tone="dark" className="mt-3" />
@@ -165,7 +179,7 @@ function Page() {
                         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink/85">
                           {c.tagline}
                         </p>
-                        <span className="syllabus-cta mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-4 py-2 text-sm font-display font-bold transition bg-brand-soft text-brand-deep group-hover:bg-brand group-hover:text-white group-active:bg-brand group-active:text-white group-focus-within:bg-brand group-focus-within:text-white">
+                        <span className="syllabus-cta mt-4 inline-flex w-fit items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-display font-bold transition bg-brand-soft text-brand-deep group-hover:bg-brand group-hover:text-white group-active:bg-brand group-active:text-white group-focus-within:bg-brand group-focus-within:text-white">
                           View Full Syllabus <Icon name="arrow-right" size={14} />
                         </span>
                       </Link>
@@ -190,7 +204,7 @@ function Page() {
                       <Link
                         key={to}
                         to={to}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-md hover:underline"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-bolo-teal shadow-md hover:underline"
                       >
                         {label} <Icon name="arrow-right" size={14} />
                       </Link>

@@ -386,7 +386,7 @@ function Ask({ s }: { s: TestState }) {
           type="button"
           onClick={s.back}
           disabled={s.moving}
-          className="mt-3 inline-flex min-h-[48px] items-center gap-1.5 rounded-full px-3 text-sm font-display font-bold text-ink/70 hover:bg-paper hover:text-ink"
+          className="mt-3 inline-flex min-h-[48px] items-center gap-1.5 rounded-xl px-3 text-sm font-display font-bold text-ink/70 hover:bg-paper hover:text-ink"
         >
           <Icon name="arrow-right" size={16} className="rotate-180" /> Back
         </button>
@@ -652,7 +652,7 @@ function Result({ s }: { s: TestState }) {
       <button
         type="button"
         onClick={s.restart}
-        className="mt-2 inline-flex min-h-[48px] items-center gap-1.5 rounded-full px-3 text-sm font-display font-bold text-ink/70 hover:bg-paper hover:text-ink"
+        className="mt-2 inline-flex min-h-[48px] items-center gap-1.5 rounded-xl px-3 text-sm font-display font-bold text-ink/70 hover:bg-paper hover:text-ink"
       >
         <Icon name="refresh" size={16} /> Take it again
       </button>

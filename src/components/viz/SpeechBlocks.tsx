@@ -138,7 +138,7 @@ export function PathFigure({ block }: { block: PathBlock }) {
                 >
                   {s.q}
                 </p>
-                <span className="ml-5 inline-flex w-fit items-center gap-1 rounded-full bg-ink px-3 py-1 text-xs font-extrabold text-white md:ml-0">
+                <span className="ml-5 inline-flex w-fit items-center gap-1 rounded-xl bg-ink px-3 py-1 text-xs font-extrabold text-white md:ml-0">
                   {leave}
                   <span className="sr-only">: </span>
                   <span aria-hidden="true">→</span>

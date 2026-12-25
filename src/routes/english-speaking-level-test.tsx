@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { LevelTest } from "@/components/LevelTest";
 import { OmrSheet } from "@/components/snapshots/PageSnapshots";
 import { body } from "@/content/pages/level-test";
@@ -25,7 +26,34 @@ function Page() {
           <span className="text-sunshine">Then hear it from a teacher.</span>
         </>
       }
-      standfirst="Seven taps: four questions about what you can actually say, then your goal, your deadline and whether you can attend fixed classes. Get a rough level and the one course that fits."
+      standfirst="Answer four questions about what you can say in English. Get a rough level and the one course that fits."
+      heroFacts={
+        <>
+          <HeroPoints
+            items={[
+              {
+                icon: "target",
+                lead: "Then your goal",
+                rest: "your deadline and your class timings",
+              },
+              {
+                icon: "teacher",
+                lead: "A teacher confirms it",
+                rest: "live, or from a 2-minute voice note",
+              },
+            ]}
+          />
+          <HeroStats
+            label="The level test in numbers"
+            items={[
+              { value: "1 minute", label: "free, no sign-up" },
+              { value: "7 taps", label: "nothing to type" },
+              { value: "A1 to B2", label: "a rough level, in plain words" },
+              { value: "1 course", label: "that fits your answers" },
+            ]}
+          />
+        </>
+      }
       shortAnswer="Score each of 4 can-do questions 2, 1 or 0 (out of 8). 0–2 (around A1): Basic Spoken English, ₹1,199/month, 2 × 90 min a week. 3–4 (around A2): Communication Fundamentals, ₹1,399/month, 3 × 60 min a week, 12 sessions a month. 5–6 (around B1): Intermediate English Communication, ₹1,999/month. 7–8 (around B1+ to B2): Interactive Speaking, ₹1,599/month, or GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) for an interview within 3 months. Then a teacher hears you in a live course consultation, or reviews a 2-minute voice note within 24 hours."
       snapshot={<OmrSheet />}
       heroImage={IMG.studentLaptop2}

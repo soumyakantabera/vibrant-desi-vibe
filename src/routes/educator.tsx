@@ -1,4 +1,5 @@
 import { FROM_FEE, LINEUP, SELL_ORDER } from "@/lib/fees";
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { BrochureBand } from "@/components/Brochure";
 import { Link, createFileRoute } from "@tanstack/react-router";
@@ -142,6 +143,16 @@ const TIMETABLE = SELL_ORDER.map((slug) => ({
     .join(", "),
 }));
 
+/** The four teachers, with the course each one leads. */
+const HERO_TEACHERS = (
+  [
+    ["sunanda", "teaches Intermediate English"],
+    ["sneha", "teaches Basic Spoken English"],
+    ["aryakanya", "teaches Communication Fundamentals"],
+    ["janvi", "teaches Interactive Speaking"],
+  ] as const
+).map(([id, rest]) => ({ photo: EDUCATORS[id].image, lead: EDUCATORS[id].name, rest }));
+
 function Page() {
   return (
     <Layout
@@ -154,17 +165,31 @@ function Page() {
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-6 md:gap-10 pt-5 pb-8 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
-          <div className="hero-bob min-w-0 text-cream">
+          <div className="hero-bob hero-copy min-w-0 text-cream">
             <span className="eyebrow eyebrow-white">
               <Icon name="heart" size={14} /> Meet the Educators
             </span>
             <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
               One lead educator. <span className="text-sunshine">A team of trained teachers.</span>
             </h1>
-            <p className="mt-4 text-lg text-white">
-              {`Sunanda Dey is the lead educator and teaches Intermediate English Communication. Sneha C. teaches Basic Spoken English, Aryakanya H. teaches Communication Fundamentals, Janvi B. teaches Interactive Speaking, and Sunanda, Aryakanya and Sneha C. teach GDPI & Interview Preparation together. Every batch keeps the same teacher. About 6 in a batch, from ${FROM_FEE.monthly}, inclusive of taxes.`}
+            <p className="mt-4 text-base text-white">
+              Sunanda Dey leads the Learn With Smile teachers. Every batch keeps the same teacher
+              from the first class to the last.
             </p>
-            <div className="mt-6 max-w-xl" data-cta-location="hero">
+            <HeroPoints items={HERO_TEACHERS} />
+            <HeroStats
+              label="The teaching team in numbers"
+              items={[
+                {
+                  value: `${EDUCATOR_ORDER.length} teachers`,
+                  label: "one lead, three co-educators",
+                },
+                { value: `${SELL_ORDER.length} courses`, label: "live online" },
+                { value: "About 6", label: "learners in a monthly batch" },
+                { value: FROM_FEE.display, label: "a month and up, taxes included" },
+              ]}
+            />
+            <div className="mt-6 max-w-2xl" data-cta-location="hero">
               <ConsultCta tone="dark" facts={false} levelTest />
             </div>
           </div>
