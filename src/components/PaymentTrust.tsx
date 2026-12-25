@@ -22,9 +22,12 @@ const PAY_METHODS: { src: string; alt: string; height: string; w: number; h: num
 export function PaymentTrust({
   tone = "light",
   className = "",
+  once = false,
 }: {
   tone?: "light" | "dark";
   className?: string;
+  /** GDPI is one payment, not a monthly fee. */
+  once?: boolean;
 }) {
   const chip =
     tone === "dark"
@@ -78,7 +81,7 @@ export function PaymentTrust({
           to={BEFORE_YOU_PAY_PATH}
           className="underline decoration-dotted underline-offset-2 hover:decoration-solid"
         >
-          {FAIR_BILLING_SHORT}
+          {once ? "One payment · no auto-debit · no loans" : FAIR_BILLING_SHORT}
         </Link>
       </p>
     </div>

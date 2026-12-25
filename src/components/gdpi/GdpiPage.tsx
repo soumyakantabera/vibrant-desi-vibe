@@ -169,12 +169,12 @@ function Hero() {
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 max-w-xl">
             {[
-              { n: "4", l: "private 1:1 classes", c: "bg-tile-saffron" },
-              { n: "9", l: "group HR, GD & panel classes", c: "bg-tile-red" },
-              { n: "6–8", l: "learners per batch", c: "bg-tile-blue" },
+              { n: "4", l: "private 1:1 classes first", c: "bg-tile-saffron" },
+              { n: "9", l: "group classes, 6–8 learners", c: "bg-tile-red" },
+              { n: GDPI.feeText, l: "once, taxes included", c: "bg-tile-blue" },
             ].map((s) => (
               <li key={s.l} className={`shape-tile text-white px-3 py-3 ${s.c}`}>
-                <span className="brut-num block text-3xl md:text-4xl">{s.n}</span>
+                <span className="brut-num block whitespace-nowrap text-2xl md:text-4xl">{s.n}</span>
                 <span className="mt-1 block text-xs md:text-sm font-semibold leading-snug text-white">
                   {s.l}
                 </span>
@@ -190,6 +190,7 @@ function Hero() {
               tone="dark"
               facts={false}
               levelTest
+              courseSlug="gdpi-preparation"
             />
           </div>
           <p className="mt-4 text-sm text-white/90">
@@ -204,7 +205,7 @@ function Hero() {
             </a>{" "}
             on WhatsApp · replies 10am–midnight IST · no sales calls
           </p>
-          <PaymentTrust tone="dark" className="mt-4" />
+          <PaymentTrust tone="dark" className="mt-4" once />
         </div>
         <CallLetter />
       </div>

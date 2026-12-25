@@ -39,6 +39,12 @@ const WORK_PAGES: Record<string, CourseSlug[]> = {
   "/blog/5-email-phrases-that-sound-more-professional": ACCURACY,
   "/blog/bpo-to-client-facing-role-roadmap": INTERVIEW,
   "/blog/job-change-interview-english": INTERVIEW,
+  // Interview and GD pages: GDPI at ₹4,999 is their course, not a monthly one.
+  "/after-cat-result-gd-pi-preparation": INTERVIEW,
+  "/blog/mba-personal-interview-questions-in-english": INTERVIEW,
+  "/blog/hr-round-questions-and-answers-in-english": INTERVIEW,
+  "/blog/how-to-speak-in-a-group-discussion": INTERVIEW,
+  "/blog/recorded-video-interview-in-english": INTERVIEW,
 };
 
 export const BUSINESS_ENGLISH_PATH = "/course-business-english";
@@ -46,6 +52,8 @@ export const BUSINESS_ENGLISH_PATH = "/course-business-english";
 export type PageFee = {
   /** The page is for working people and names its own courses. */
   work: boolean;
+  /** The page's own course, best match first. Empty on every other page. */
+  course?: { name: string; path: string; fee: string };
   /** For a price cell: "₹1,599–₹1,999/month". */
   price: string;
   /** How the batch is described: GDPI groups are 6 to 8, so not "about 6". */
@@ -77,6 +85,7 @@ export function pageFee(pathname: string): PageFee {
   const once = courses.some((c) => c.slug === "gdpi-preparation");
   return {
     work: true,
+    course: { name: courses[0].name, path: courses[0].path, fee: courses[0].monthly },
     price: once ? named.join(" · ") : `${fees[0].display}–${fees[1].monthly}`,
     batch: once ? "small batches" : "about 6 per batch",
     from: `for ${named.join(" or ")}`,

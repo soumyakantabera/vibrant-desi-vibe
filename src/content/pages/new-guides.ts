@@ -28,12 +28,12 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     path: "/after-cat-result-gd-pi-preparation",
     eyebrow: "GD and interview preparation",
     breadcrumb: "After your CAT result",
-    h1: "After your CAT result: GD and interview preparation in English",
-    h1Accent: "Use the weeks before the calls",
+    h1: "CAT 2026 result out",
+    h1Accent: "prepare for GD and interviews in English",
     standfirst:
-      "The score decides who is called. What you say in the group discussion and the interview decides what happens next. Four weeks of live practice, 6–8 learners in a batch: GDPI & Interview Preparation, ₹4,999.",
+      "The CAT 2026 result is out. The score decides who is called; what you say in the group discussion and the interview decides what happens next. Start with 4 one-to-one classes, then practise in a group of 6–8.",
     shortAnswer:
-      "Once your result is out, spend the gap before the calls on speaking, not only on reading about interviews. If you already speak English and a GD or interview is within a month or two, GDPI & Interview Preparation is 13 live classes in 4 weeks, 4 of them one-to-one and 9 in a batch of 6–8, ₹4,999 inclusive of taxes. It trains the round, not CAT content. Check the official result date with the exam body.",
+      "Once your result is out, spend the gap before the calls on speaking, not only on reading about interviews. If you already speak English and a GD or interview is within a month or two, GDPI & Interview Preparation is 13 live classes in 4 weeks, 4 of them one-to-one and 9 in a batch of 6–8, ₹4,999 inclusive of taxes. It trains the round, not CAT content. The first 4 classes are one-to-one, so you can start before a group is ready.",
     image: IMG.interview,
     alt: "A mock interview panel in a live online class",
     waMessage:
@@ -47,7 +47,29 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         t: "p",
         text: "A result gives you a number. The next stage asks for something else: a clear 60-second introduction, an answer to \u201cwhy this programme?\u201d, and a few sentences in a group discussion that someone remembers. All three are spoken English under pressure, and all three improve with practice that someone corrects. This page covers what to do in the weeks between your result and your calls. We do not teach CAT content; [GDPI & Interview Preparation](/course-gdpi-preparation) trains the rounds.",
       },
-      { t: "h2", text: "A rough calendar" },
+      { t: "h2", text: "Dates to plan around" },
+      {
+        t: "table",
+        head: ["Exam", "Result", "What to do now"],
+        rows: [
+          [
+            "CAT 2026",
+            "Declared 23 December 2026",
+            "Prepare now. Shortlists come from each institute",
+          ],
+          ["SNAP 2026", "12 January 2027", "Start your introduction and one-to-one practice"],
+          [
+            "XAT 2027 (exam 3 January)",
+            "Expected in the last week of January",
+            "Begin speaking practice after the exam",
+          ],
+        ],
+      },
+      {
+        t: "p",
+        text: "Checked on 25 December 2026. Dates can change, so confirm them on the exam\u2019s own site: [CAT](https://iimcat.ac.in), [SNAP](https://www.snaptest.org) and [XAT](https://xatonline.in). Each institute publishes its own shortlist and interview dates.",
+      },
+      { t: "h2", text: "What to do each week before the call" },
       {
         t: "ol",
         items: [
@@ -974,6 +996,19 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "p",
         text: "1:1 apps buy minutes without a map. Large classrooms buy presence without minutes. Comparison: [institutes, 2026](/english-institute-comparison-india).",
+      },
+      { t: "h2", text: "\u201cI used an app and I still freeze\u201d" },
+      {
+        t: "p",
+        text: "The app was not a waste. You have more words and less fear than before. What it cannot copy is another person: someone who interrupts, disagrees, asks a second question and waits for your answer. That is a different skill, and it needs people.",
+      },
+      {
+        t: "ul",
+        items: [
+          "**You can hold a simple conversation, then go blank under pressure.** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month: meetings, calls and interviews, about 6 learners.",
+          "**You know the words but cannot finish a sentence aloud.** [Communication Fundamentals](/course-communication-fundamentals), ₹1,399/month.",
+          "**You are not sure.** Take the [1-minute level check](/english-speaking-level-test). If the app is still enough for you, we will say so.",
+        ],
       },
       { t: "h2", text: "A fair test" },
       {

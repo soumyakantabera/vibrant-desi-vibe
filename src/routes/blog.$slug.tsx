@@ -46,9 +46,8 @@ function BlogPostPage() {
   const heroImage = IMG[post.img as keyof typeof IMG] ?? IMG.blogDesk;
   // Names the post's first course and asks for goal, deadline and class days,
   // so a blog lead arrives as easy to place as one from a course page.
-  const waMessage = waConsult(
-    Object.values(LINEUP).find((c) => c.path === post.relatedCourses[0])?.name,
-  );
+  const course = Object.values(LINEUP).find((c) => c.path === post.relatedCourses[0]);
+  const waMessage = waConsult(course?.name);
   const toc = articleToc(body);
 
   return (
@@ -82,7 +81,9 @@ function BlogPostPage() {
           >
             {post.tag}
           </span>
-          <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{post.title}</h1>
+          <h1 className="h1-article mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
+            {post.title}
+          </h1>
           <p className="mt-4 text-lg text-white/95">{post.description}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/90">
@@ -102,7 +103,12 @@ function BlogPostPage() {
 
       <article className="section">
         <div className="container-x max-w-3xl">
-          {post.shortAnswer && <ShortAnswer text={post.shortAnswer} />}
+          {post.shortAnswer && (
+            <ShortAnswer
+              text={post.shortAnswer}
+              course={course && { name: course.name, path: course.path, fee: course.monthly }}
+            />
+          )}
           <ArticleToc items={toc} />
           <ArticleBody body={body} waMessage={waMessage} />
           <CourseFitCheck

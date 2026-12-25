@@ -16,7 +16,20 @@ import type { Faq } from "@/lib/seo";
 import { CHAT_MSG } from "@/lib/whatsapp";
 import { formatIsoDate } from "@/lib/compare";
 import { PackageBand } from "@/components/package/PackageSections";
-import { CompareDiff } from "@/components/CompareDiff";
+import { useRouterState } from "@tanstack/react-router";
+
+/**
+ * Guides where the reader is choosing between kinds of class. Only these carry
+ * the comparison by category. Every other guide links to the comparison page,
+ * so its own answer is most of the page and one page owns the comparison
+ * (Google: reduce duplicate content; Bing: one topic per URL).
+ */
+const CHOOSING = new Set([
+  "/best-online-spoken-english-classes-india",
+  "/online-vs-offline-spoken-english-classes",
+  "/before-you-pay-spoken-english-course",
+  "/english-class-fees-india",
+]);
 
 /**
  * Shared shell for the long-form landing pages (`/spoken-english-classes-kolkata`,
@@ -87,6 +100,8 @@ export function GuidePage({
   levelTestPromo?: boolean;
   children?: ReactNode;
 }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const choosing = CHOOSING.has(pathname.replace(/\/+$/, ""));
   const toc = articleToc(body);
   // ctaTitle and ctaBody are kept for old call sites; the end box text comes
   // from the course facts (src/lib/article-end.ts).
@@ -126,7 +141,7 @@ export function GuidePage({
               </ol>
             </nav>
             <span className="eyebrow eyebrow-white mt-5">{eyebrow}</span>
-            <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{h1}</h1>
+            <h1 className="h1-article mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">{h1}</h1>
             <p className="mt-5 text-lg text-white/95">{standfirst}</p>
             {heroCta ? (
               <a href={heroCta.href} className="btn btn-sun btn-lg mt-6 inline-flex">
@@ -153,8 +168,8 @@ export function GuidePage({
             )}
             {lastUpdated && (
               <p className="mt-4 text-sm text-white/80">
-                Last updated <time dateTime={lastUpdated}>{formatIsoDate(lastUpdated)}</time>. Fees
-                and institute bands checked against public 2026 prices.
+                Last updated <time dateTime={lastUpdated}>{formatIsoDate(lastUpdated)}</time>.
+                {choosing && " Fees and institute bands checked against public 2026 prices."}
               </p>
             )}
           </div>
@@ -168,20 +183,23 @@ export function GuidePage({
           {shortAnswer && <ShortAnswer id="short-answer" text={shortAnswer} />}
           <ArticleToc items={toc} />
           <ArticleBody body={body} waMessage={waMessage} />
-          {/* The dated market strip is the same on every guide, so it follows the
-              page's own answer instead of opening it. */}
-          <div lang="en-IN">
-            <CompareDiff />
-          </div>
           <div lang="en-IN">
             <CourseFitCheck end={endBox} />
+            <p className="mt-6 text-sm text-ink/80">
+              Comparing providers?{" "}
+              <Link to="/english-institute-comparison-india" className="article-link">
+                Fees and formats of online English institutes in India, 2026
+              </Link>
+            </p>
           </div>
         </div>
       </article>
 
-      <div lang="en-IN">
-        <WhyDifferent compact visuals={false} />
-      </div>
+      {choosing && (
+        <div lang="en-IN">
+          <WhyDifferent compact visuals={false} />
+        </div>
+      )}
 
       {packageBand && <PackageBand />}
 
