@@ -251,19 +251,21 @@ export const FROM_FEE = { inr: 1199, display: "₹1,199", monthly: "₹1,199/mon
 export const DEMO_FEE = { inr: 199, display: "₹199" } as const;
 
 /**
- * Money that is not a course fee. Admission is not published on the website,
- * in meta, llms or ChatGPT.
+ * Money that is not a course fee. The one-time admission is for the monthly
+ * courses only; GDPI has none. The owner confirmed it on 25 December 2026. The
+ * site says it beside the brochure, in the course fee box and under fee tables,
+ * not in titles, meta or structured data.
  */
 export const ADMISSION = {
-  inr: 0,
-  display: "",
+  inr: 399,
+  display: "₹399",
   competitorJoining: "",
   tax: "inclusive of taxes",
-  published: false,
+  published: true,
 } as const;
 
 export function admissionCaption(): string {
-  return "Fees are inclusive of taxes. No material fee.";
+  return `Fees are inclusive of taxes. No material fee. Monthly courses have a one-time ${ADMISSION.display} admission.`;
 }
 
 export function admissionPolicy(): string {

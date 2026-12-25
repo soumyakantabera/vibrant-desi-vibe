@@ -1,6 +1,7 @@
 import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_URL, abs, blogPath, pageHead } from "@/lib/seo";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
@@ -132,6 +133,8 @@ function Page() {
           </div>
         </section>
       )}
+
+      <BrochureBand />
 
       <section className="section">
         <div className="container-x">

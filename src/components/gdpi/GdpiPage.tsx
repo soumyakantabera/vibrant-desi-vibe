@@ -1,3 +1,4 @@
+import { BrochureBand } from "@/components/Brochure";
 import { Link } from "@tanstack/react-router";
 import { MonthlyExam } from "@/components/course/MonthlyExam";
 import { useState, type CSSProperties, type ReactNode } from "react";
@@ -2276,6 +2277,7 @@ export function GdpiPage() {
             paper="Full mock, week 4"
             topics={GDPI_WEEKS.map((w) => w.name)}
           />
+          <BrochureBand on="auto" />
           <Scorecard />
           <CountBack />
           <Counts />

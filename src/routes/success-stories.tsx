@@ -2,6 +2,7 @@ import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { SUCCESS_STORIES_FAQS } from "@/content/faqs/success-stories";
 import { pageHead } from "@/lib/seo";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
@@ -110,6 +111,8 @@ function Page() {
           <TestimonialSlider items={STORIES} />
         </div>
       </section>
+
+      <BrochureBand />
 
       <FaqSection
         faqs={SUCCESS_STORIES_FAQS}

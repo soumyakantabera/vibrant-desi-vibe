@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { RATING } from "@/lib/rating";
 import { pageHead } from "@/lib/seo";
 import { RATING_DISPLAY } from "@/lib/site-facts";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { SectionHeader, FeatureCard, MottoBand } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
@@ -144,6 +145,8 @@ function Page() {
           </div>
         </div>
       </section>
+
+      <BrochureBand />
 
       <section className="section bg-paper">
         <div className="container-x">

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { buildHead } from "@/lib/seo";
 
@@ -36,6 +37,8 @@ function Retired() {
           </Link>
         </div>
       </section>
+
+      <BrochureBand />
     </Layout>
   );
 }

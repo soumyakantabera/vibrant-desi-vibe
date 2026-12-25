@@ -968,6 +968,20 @@ section > .container-x {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
+  /* Course brochure: solid saffron, apart from the blue consultation button and
+     the WhatsApp green. White text, 4.7:1. */
+  .btn-brochure {
+    background: var(--tile-saffron);
+  }
+  .btn-brochure:hover,
+  .btn-brochure:active {
+    background: color-mix(in srgb, var(--tile-saffron) 86%, black);
+  }
+  .btn.btn-brochure,
+  .btn.btn-brochure * {
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+  }
   .btn-coral {
     background: var(--coral);
     color: var(--ink);

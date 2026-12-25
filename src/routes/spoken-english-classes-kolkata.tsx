@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ConsultCta } from "@/components/ConsultCta";
@@ -62,7 +63,7 @@ const FACTS: [IconName, string][] = [
   ["location_on", "Office: 75/2/4 Raja Ram Mohan Roy Road"],
   ["computer", "Classes live online"],
   ["calendar", "2 or 3 a week"],
-  ["rupee", "From ₹1,199 a month, all-inclusive"],
+  ["rupee", "From ₹1,199 a month, taxes included"],
   ["user", "Learners 16+"],
   ["star", `${RATING.value} from ${RATING.count} ${RATING.source} reviews`],
 ];
@@ -247,6 +248,8 @@ function Page() {
           </ul>
         </div>
       </section>
+
+      <BrochureBand />
 
       {/* 7. Visit the office: hidden until real photo and hours are filled */}
       {pm.office && (

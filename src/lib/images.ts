@@ -14,6 +14,8 @@ import ielts from "@/assets/ielts.jpg";
 import spokenEnglish from "@/assets/spoken-english.jpg";
 import businessEnglish from "@/assets/business-english.jpg";
 import interactiveSpeaking from "@/assets/interactive-speaking.jpg";
+import brochureCover from "@/assets/brochure-cover.jpg";
+import brochureCourses from "@/assets/brochure-courses.jpg";
 import careerCounselling from "@/assets/career-counselling.jpg";
 import educatorJanvi from "@/assets/educator-janvi.jpg";
 import educatorAryakanya from "@/assets/educator-aryakanya.jpg";
@@ -57,6 +59,10 @@ export const IMG = {
   careerCounselling,
   team: group,
 
+  // Pages of the course brochure (src/components/Brochure.tsx)
+  brochureCover,
+  brochureCourses,
+
   // Editorial
   blogDesk: studentLaptop,
   diwali: graduation,
@@ -86,6 +92,8 @@ const META_BY_URL: Record<string, ImageMeta> = {
   [businessEnglish]: IMAGE_META["business-english.jpg"],
   [interactiveSpeaking]: IMAGE_META["interactive-speaking.jpg"],
   [careerCounselling]: IMAGE_META["career-counselling.jpg"],
+  [brochureCover]: IMAGE_META["brochure-cover.jpg"],
+  [brochureCourses]: IMAGE_META["brochure-courses.jpg"],
   [educatorJanvi]: IMAGE_META["educator-janvi.jpg"],
   [educatorAryakanya]: IMAGE_META["educator-aryakanya.jpg"],
   [educatorSneha]: IMAGE_META["educator-sneha.jpg"],
@@ -112,6 +120,10 @@ const PHOTO_ALT: Record<string, string> = {
   [businessEnglish]: "Man in glasses explaining something with his hands on a laptop video call",
   [interactiveSpeaking]: "Laptop showing a video call with six people talking and smiling",
   [careerCounselling]: "Two women in an office, one holding a folder, ready to talk",
+  [brochureCover]:
+    "Brochure cover: Spoken English Programs, from ₹1,199 a month, with a drawing of a live class",
+  [brochureCourses]:
+    "Brochure page comparing five courses: ₹1,199, ₹1,399, ₹1,599 and ₹1,999 a month, and GDPI ₹4,999 once",
   [educatorJanvi]: "Janvi B., teacher at Learn With Smile",
   [educatorAryakanya]: "Aryakanya H., teacher at Learn With Smile",
   [educatorSneha]: "Sneha C., teacher at Learn With Smile",

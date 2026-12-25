@@ -26,7 +26,7 @@ export const FACTS_LINE =
 export const FACT_BLOCKS = [
   { icon: "users", tone: "indigo", top: "Batches of about 6", sub: "you speak in every class" },
   { icon: "teacher", tone: "brand", top: "The same teacher", sub: "2 or 3 live classes a week" },
-  { icon: "rupee", tone: "sun", top: "From ₹1,199/month", sub: "all-inclusive, paid monthly" },
+  { icon: "rupee", tone: "sun", top: "From ₹1,199/month", sub: "taxes included, paid monthly" },
 ] as const;
 
 /** Short form for tight spaces (phone bar, cards). */
