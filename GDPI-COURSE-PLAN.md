@@ -1,8 +1,14 @@
 # GDPI Interview Preparation — 1-Month Programme Plan
 
+> **Update, 25 December 2026.**
+>
+> - **CAT 2026 results came out on 23 December.** Lines below that say "early January" are corrected.
+> - **GDPI is live.** The first 4 sessions are one-to-one, so a learner can start without waiting for a batch. Suggested starts to post: 4 January, 18 January, 1 February, 1 March, all Mondays. Dates by exam: [channel note, section 3](research_notes/market-competitors-lead-channels-25-dec-2026.md#3-demand-what-is-happening-now).
+> - The website sells **13 classes: 4 one-to-one and 9 in a group.** The summary table now says so too. The week-by-week plan and cost sums below still use 3 one-to-one classes. With 4, teacher time for a batch of 6 is about 6 hours higher, so the margin is lower than shown. The website is right for buyers; redo the sums before you decide on discounts or partner fees.
+
 **For:** MBA admission rounds (WAT / GD / PI) and government-job / general interview rounds (bank PO, SSC, state PSC, PSU, UPSC personality test, HR/general rounds)
 **Fee:** ₹4,999 for the full month, inclusive of taxes. **No admission or registration fee.**
-**Format:** 100% online live. 12 classes in 4 weeks (3 classes/week).
+**Format:** 100% online live. 13 classes in 4 weeks: 4 one-to-one, then 9 in a group.
 - **Week 1:** one-to-one (you and the teacher)
 - **Weeks 2–4:** group GDPI batch of 6–8 learners (a GD needs at least 6 voices)
 
@@ -13,12 +19,12 @@
 | Item | Detail |
 |---|---|
 | Duration | 4 weeks |
-| Classes | 12 live classes (3 × 1:1 + 9 × group) |
+| Classes | 13 live classes (4 × 1:1 + 9 × group) |
 | 1:1 class length | 60 min |
 | Group class length | 90 min |
-| Total live time | 3 hrs one-to-one + 13.5 hrs group = **16.5 hrs** |
+| Total live time | 4 hrs one-to-one + 13.5 hrs group = **17.5 hrs** |
 | Batch size (weeks 2–4) | 6–8 learners |
-| Fee | ₹4,999 all-inclusive (≈ ₹417/class) |
+| Fee | ₹4,999 all-inclusive (≈ ₹385/class) |
 | Admission fee | None |
 | Recordings | Every mock GD and mock PI recorded and shared |
 | Slots | Afternoon / evening / night IST (same as other courses) |
@@ -129,7 +135,7 @@ The 1:1 week is the costly part. Two ways to protect margin if needed:
 - Fill batches to **8**. Group cost stays the same, and revenue rises to ≈ ₹33,890 after GST.
 
 **When to run batches (season):**
-- **MBA:** IIM and other B-school GDPI/WAT rounds run from about **January to April**, after CAT results. Start batches in late December, January, February and March.
+- **MBA:** IIM and other B-school GDPI/WAT rounds run from about **January to April**, after CAT results. Start batches on 4 January, 18 January, 1 February and 1 March 2027.
 - **Government / bank:** interview rounds follow mains results through the year. Open a batch about 2 weeks after each major mains result.
 
 **Rolling start:** learners can join on any Monday. Week 1 is 1:1, so they can start on their own schedule and then join the next group cycle that starts. Group weeks 2–4 run as a fixed 3-week cycle.
@@ -208,7 +214,7 @@ Public sources only: provider pages, comparison listings and exam coverage. Pric
 
 ### What the rounds actually are now (2026–27, as reported)
 
-- **Most IIMs: WAT + PI.** The GD has largely been dropped; a few run PI only. CAT result expected early January 2027; WAT-PI rounds February–April.
+- **Most IIMs: WAT + PI.** The GD has largely been dropped; a few run PI only. CAT result came out on 23 December 2026; IIM Ahmedabad expects its shortlist by the second week of January; WAT-PI rounds usually run February–April.
 - **XLRI (XAT):** essay, GD in some panels, PI, into March.
 - **Symbiosis (SNAP):** group exercise (GE) + personal interaction, some add a WAT. SNAP result expected 12 January 2027.
 - **FMS, MDI and others:** mixes of extempore, WAT, GD and PI.

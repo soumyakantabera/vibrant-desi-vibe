@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { CONTACT_FAQS } from "@/content/faqs/contact";
 import { CONTACT, PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/contact";
 
@@ -59,7 +60,6 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Contact · WhatsApp first · no sales calls"
@@ -74,7 +74,7 @@ function Page() {
       heroAlt="Learn With Smile teacher at her desk"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={CONTACT_FAQS}
       faqTitle="Contact: clear answers"
       waMessage="Hi, I'd like a course consultation for spoken English."
       ctaTitle="Tell us your goal and your best time"

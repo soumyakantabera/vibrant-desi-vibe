@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ConsultCta } from "@/components/ConsultCta";
-import { PAGES, RATING, RATING_DISPLAY, pageHead } from "@/lib/seo";
+import { WHY_US_FAQS } from "@/content/faqs/why-us";
+import { RATING } from "@/lib/rating";
+import { pageHead } from "@/lib/seo";
+import { RATING_DISPLAY } from "@/lib/site-facts";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader, FeatureCard, GuidesStrip, CoverageStrip } from "@/components/ui-bits";
@@ -224,7 +227,7 @@ function Page() {
       />
 
       <FaqSection
-        faqs={PAGES["/why-us"].faqs ?? []}
+        faqs={WHY_US_FAQS}
         eyebrow="Why Us FAQs"
         className="section bg-paper"
         title="How We Teach — Questions Answered"

@@ -6,7 +6,8 @@ import { OmrSheet } from "@/components/snapshots/PageSnapshots";
 import { body } from "@/content/pages/level-test";
 import { IMG } from "@/lib/images";
 import { LEVEL_TEST_PATH as PATH } from "@/lib/level-test";
-import { PAGES, pageHead } from "@/lib/seo";
+import { LEVEL_TEST_FAQS, LEVEL_TEST_UPDATED } from "@/content/faqs/level-test";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/english-speaking-level-test")({
   component: Page,
@@ -14,7 +15,6 @@ export const Route = createFileRoute("/english-speaking-level-test")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Level check · 1 minute · no sign-up"
@@ -30,12 +30,12 @@ function Page() {
       snapshot={<OmrSheet />}
       heroImage={IMG.studentLaptop2}
       heroAlt="Adult learner checking their English speaking level on a laptop"
-      lastUpdated={page.dateModified}
+      lastUpdated={LEVEL_TEST_UPDATED}
       body={body}
       levelTestPromo={false}
       heroCta={{ href: "#level-test", label: "Start the level check" }}
       beforeBody={<LevelTest />}
-      faqs={page.faqs ?? []}
+      faqs={LEVEL_TEST_FAQS}
       faqTitle="English speaking level test — questions"
       waMessage="Hi, I'd like to join a course consultation to confirm my spoken English level. My goal: ___. My deadline: ___. I can attend 2 or 3 fixed live classes a week: yes / no."
       ctaTitle="Not sure about your answers?"

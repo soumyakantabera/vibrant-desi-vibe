@@ -70,6 +70,7 @@ exact section (from /answers or /llms-anchors.txt):
 
 ## Weeks 4–12 — "best of" lists and press
 
+- **Start with these seven pages (25 December 2026):** Collegedunia Kolkata, TalkDrill Kolkata, Speaking Fever Kolkata, EngVarta online classes, GeeksforGeeks, FindMyCollege and a Careers360 question. Links and notes are in [the channel note, section 5](market-competitors-lead-channels-25-dec-2026.md#lists-to-be-added-to); the email is template 6 in [LEADS-30-A-DAY-PLAN.md](../LEADS-30-A-DAY-PLAN.md#templates-for-the-new-channels-25-december-2026).
 - Ask Indian education bloggers and city "top spoken English classes"
   listicles to include us; offer the facts sheet (/llms.txt top section).
 - Local press: Kolkata papers and portals — a story on experienced

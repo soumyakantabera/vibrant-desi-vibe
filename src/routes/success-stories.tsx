@@ -1,6 +1,7 @@
 import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
-import { PAGES, pageHead } from "@/lib/seo";
+import { SUCCESS_STORIES_FAQS } from "@/content/faqs/success-stories";
+import { pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
@@ -111,7 +112,7 @@ function Page() {
       </section>
 
       <FaqSection
-        faqs={PAGES["/success-stories"].faqs ?? []}
+        faqs={SUCCESS_STORIES_FAQS}
         className="section bg-paper"
         eyebrow="Results FAQs"
         title="Do Online English Classes Actually Change Careers?"

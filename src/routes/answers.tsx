@@ -5,6 +5,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { Icon } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
 import { ANSWER_PAGES, allCourseDeepLinks, type DeepLink } from "@/lib/deep-links";
+import { ANSWERS_FAQS } from "@/content/faqs/answers";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { CHAT_CTA } from "@/lib/whatsapp";
 
@@ -141,7 +142,7 @@ function Page() {
 
       <FaqSection
         className={`section ${courses.length % 2 ? "bg-white" : "bg-paper"}`}
-        faqs={PAGES[PATH].faqs ?? []}
+        faqs={ANSWERS_FAQS}
         title="Short answers to common questions"
       />
 

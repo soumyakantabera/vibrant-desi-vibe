@@ -376,7 +376,7 @@ for (const [from, to] of [["founder", "educator"]]) {
 // path gets a static page: instant meta refresh, canonical to the new URL, and
 // a plain link for anything that ignores both. Not in ALL_PATHS or the sitemap.
 const SITE = "https://www.learnwithsmile.app";
-// The deploy's IndexNow step also submits these, so Bing recrawls the old URLs
+// The deploy's IndexNow step submits the new ones, so Bing recrawls the old URL
 // and sees the move. Written outside dist/ so it is not published.
 fs.writeFileSync(
   path.resolve("dist-prerender/redirected-urls.txt"),

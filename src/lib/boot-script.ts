@@ -36,8 +36,8 @@ import { OLD_COUNTRY_CODES } from "./old-country-codes";
  *   3. a pure-CSS failsafe in BOOT_CSS that fades the veil out at 8s even if
  *      this script never runs past its first statement.
  *
- * And every rule is scoped to `html.js`, which only exists once this script
- * has run — so with JavaScript off, or the bundle blocked, the prerendered
+ * And every rule is scoped to `html.js`, which only exists while this script
+ * holds the page — so with JavaScript off, or the bundle blocked, the prerendered
  * HTML is shown immediately and in full.
  *
  * Why it is a string
@@ -139,7 +139,10 @@ const BOOT_SCRIPT_SOURCE = `(function () {
     done = true;
     raise("fonts-ready");          // never leave icons hidden if we timed out
     raise("app-ready");            // fades the veil out, fades the page in
-    setTimeout(function () { drop("booting"); }, ${FADE_MS});
+    // "js" goes with it. React used to wipe it when it rebuilt the page, so the
+    // scroll-in effects in src/styles.css have been off for visitors; keeping
+    // it now would switch them all on. Drop only "booting" to have them back.
+    setTimeout(function () { drop("booting"); drop("js"); }, ${FADE_MS});
   };
 
   // The escape hatch goes in first, before anything below can throw.

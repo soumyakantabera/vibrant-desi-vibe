@@ -8,7 +8,7 @@
  * course here and all three follow.
  */
 import { IMG } from "@/lib/images";
-import { SITE_URL, abs } from "@/lib/seo";
+import { SITE_URL, abs } from "@/lib/site-facts";
 import type { IconName } from "@/components/Icon";
 
 export type EducatorId = "sunanda" | "janvi" | "aryakanya" | "sneha";

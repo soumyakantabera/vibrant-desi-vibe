@@ -3,8 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 /**
  * Below-the-fold block that is not rebuilt by React on page load.
  *
- * src/main.tsx mounts with createRoot, which re-creates the whole prerendered
- * page in JavaScript. On a long page that is the single biggest task on a
+ * Building the whole page's React tree at once is the single biggest task on a
  * phone's main thread. On the first load this wrapper instead keeps the
  * prerendered HTML of its block as a static copy (the browser's own HTML
  * parser, far cheaper than React building thousands of elements) and swaps in
@@ -18,7 +17,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * renders live straight away.
  */
 
-/** Prerendered HTML of each block, read by main.tsx before React clears #root. */
+/** Prerendered HTML of each block, read by main.tsx before React takes over. */
 const captured = new Map<string, string>();
 let capturedPath = "";
 

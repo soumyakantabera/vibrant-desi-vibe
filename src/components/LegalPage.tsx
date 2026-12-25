@@ -1,8 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
-import { PAGES, CONTACT } from "@/lib/seo";
+import { CONTACT, type Faq } from "@/lib/site-facts";
+import { CHILD_PROTECTION_FAQS } from "@/content/faqs/child-protection";
+import { PRIVACY_FAQS } from "@/content/faqs/privacy";
+import { REFUNDS_FAQS } from "@/content/faqs/refunds";
+import { TERMS_FAQS } from "@/content/faqs/terms";
 import { LEGAL, type LegalDoc } from "@/content/legal";
+
+const FAQS: Record<LegalDoc["path"], Faq[]> = {
+  "/privacy": PRIVACY_FAQS,
+  "/terms": TERMS_FAQS,
+  "/refunds": REFUNDS_FAQS,
+  "/child-protection": CHILD_PROTECTION_FAQS,
+};
 
 const SIBLINGS: { to: LegalDoc["path"]; label: string }[] = [
   { to: "/privacy", label: "Privacy Policy" },
@@ -13,7 +24,6 @@ const SIBLINGS: { to: LegalDoc["path"]; label: string }[] = [
 
 export function LegalPage({ path }: { path: LegalDoc["path"] }) {
   const doc = LEGAL[path];
-  const seo = PAGES[path];
   return (
     <Layout>
       <section className="hero-light relative overflow-hidden bg-paper">
@@ -102,15 +112,13 @@ export function LegalPage({ path }: { path: LegalDoc["path"] }) {
         </div>
       </article>
 
-      {seo?.faqs?.length ? (
-        <FaqSection
-          faqs={seo.faqs}
-          eyebrow="Questions"
-          title="Short answers"
-          subtitle="The same points, in the way people usually ask."
-          waMessage="Hi, I want a course consultation about your spoken English policy."
-        />
-      ) : null}
+      <FaqSection
+        faqs={FAQS[path]}
+        eyebrow="Questions"
+        title="Short answers"
+        subtitle="The same points, in the way people usually ask."
+        waMessage="Hi, I want a course consultation about your spoken English policy."
+      />
     </Layout>
   );
 }

@@ -3,7 +3,8 @@
 Goal: better results in Google, Bing and AI answers, and more consultations, **with the existing theme**. No new colours, fonts, page addresses or pages.
 
 - **Phase 1 is built** on the branch `claude/polish-package-jan-2027`. It is not live.
-- Phases 2 to 4 are planned below.
+- **Phase 2 (speed) is built** on the branch `claude/happy-volta-hhehea`. It is not live.
+- Phases 3 and 4 are planned below.
 
 Checked on a local build of all 98 sitemap pages at 360, 390, 820 and 1440 px wide.
 
@@ -40,10 +41,8 @@ Checked on a local build of all 98 sitemap pages at 360, 390, 820 and 1440 px wi
 
 | Rule | The fault | Phase |
 | --- | --- | --- |
-| **Fast pages** (Google) | On a simulated slow phone the main picture appears in 2.3 to 4.2 seconds. Google's target is 2.5. Every page downloads a 232 KB script, and the browser then rebuilds the page | 2 |
 | **First-hand content** (Google) | No class video, no named learner story for Interactive, Intermediate or GDPI | 3, owner |
 | **Permanent redirects** (both prefer 301) | GitHub Pages cannot send them, so old addresses use an instant page refresh. Accepted, but second best | 4 |
-| **IndexNow: send what changed** (Bing) | Every deploy sends every address | 2 |
 | **Links to real profiles** | Only the Google profile is linked | 3, owner |
 
 ### Cannot be checked from here
@@ -82,13 +81,32 @@ The 6 left are About, the four policy pages and the level test. That is fine.
 
 These are page measurements. They do not forecast rankings or leads.
 
-## 3. Phase 2: speed (January, about a week, before any redesign)
+## 3. Phase 2: speed (built)
 
-1. **Take page data out of the shared script.** Titles, FAQs, cities, states and post text for the whole site are in the file every page downloads. Splitting the file was tried and saved nothing, because the shared parts still load all of it. The fix is to move the few shared facts (phone, rating, address) into a small file of their own.
-2. **Stop rebuilding the page after it loads.** React replaces the finished page with a fresh copy. Reusing it should help blog posts most (4.2 seconds).
-3. **IndexNow:** send only pages whose date changed.
+Target: main picture or text under 2.5 seconds on a simulated slow phone, on five pages. **Met on all five.**
 
-Target: main picture under 2.5 seconds on the same slow-phone test, on all four pages tested.
+Test: 390px wide, 4x CPU slowdown, 1.6 Mbps, 150 ms latency, gzip on. Three runs each, middle value shown. "Before" is `main` at 2a50901 (course pages merged), measured in the same session.
+
+| Page | Main picture or text (LCP) | Photo shown and steady | Page answers a tap | Downloaded |
+| --- | ---: | ---: | ---: | ---: |
+| `/` | 2.45 s → **1.98 s** | 4.12 s → **2.16 s** | 3.78 s → **3.04 s** | 622 → 509 KB |
+| `/course-gdpi-preparation` | 2.29 s → **1.86 s** | 3.43 s → **2.04 s** | 4.43 s → **3.12 s** | 622 → 518 KB |
+| `/blog/english-for-office-meetings` | 1.92 s → 1.92 s | 3.26 s → **2.11 s** | 4.10 s → **3.48 s** | 642 → 488 KB |
+| `/english-class-fees-india` | 1.99 s → 1.89 s | 3.50 s → **2.12 s** | 4.51 s → **3.36 s** | 631 → 515 KB |
+| `/course-interactive-speaking` | 2.32 s → **1.97 s** | 3.33 s → **2.12 s** | 4.16 s → **3.41 s** | 584 → 500 KB |
+
+The first baseline, taken before any change on four pages, was 2.58, 2.42, 1.95 and 2.06 seconds. The fees page swings between runs on the old code: 2.0 to 2.9 seconds.
+
+1. **Page data is out of the shared script.** It went from 232 KB to 128 KB. Small facts live in `src/lib/site-facts.ts`, page FAQs in `src/content/faqs/`. Import facts from there, not from `src/lib/seo.ts`, or the whole file comes back into every page. The LCP score did not move.
+2. **The page is no longer rebuilt after it loads** (`src/main.tsx` uses `hydrateRoot`). No hydration errors on 118 pages. The photo used to appear, then blink when the page was rebuilt. Now it stays. Pages also answer taps sooner. The LCP score did not move.
+3. **IndexNow sends only what changed**: pages with a new date, new pages, and new redirects. The deploy compares with the live site before it publishes.
+4. **Extra: the hero photo no longer fades in twice.** This is what moved the LCP score. On its own a visitor would hardly notice it (under 0.1 second).
+5. **Course examples load only on the six course pages.** Every page used to fetch Communication Fundamentals in advance, which brought `src/lib/course-examples.ts` with it. That saves 30 KB a page. The first tap on that course now takes about 0.70 s, not 0.52 s, on the slow phone.
+6. **More for AI assistants** (owner's request). `llms.txt` now holds the full facts, "not for" line and class examples of the four monthly courses. Order in the AI files: Basic, Fundamentals and Interactive, then Intermediate, then GDPI.
+
+Tried and dropped: a lower priority for the main script. No clear gain.
+
+Found on the way: the scroll-in effects in `src/styles.css` have been switched off for visitors, because the old rebuild wiped the class they need. They are still off, so the site looks the same. `src/lib/boot-script.ts` says how to turn them on.
 
 ## 4. Phase 3: proof (January, owner supplies, then built)
 

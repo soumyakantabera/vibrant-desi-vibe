@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { BEST_ONLINE_FAQS } from "@/content/faqs/best-online";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/comparison";
 
@@ -46,7 +47,6 @@ export const Route = createFileRoute("/best-online-spoken-english-classes-india"
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Comparison"
@@ -62,7 +62,7 @@ function Page() {
       heroAlt="Indian learners comparing online English class options"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={BEST_ONLINE_FAQS}
       faqTitle="Choosing an Online English Class — Questions & Answers"
       waMessage="Hi, I'm comparing spoken English classes and I'd like a course consultation."
       ctaTitle="Take three trials in one week"

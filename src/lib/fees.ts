@@ -190,12 +190,26 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
   },
 };
 
-/** Ladder order, used for course cards and lists. */
+/** By level, for the metro map. Lists that sell the courses use SELL_ORDER. */
 export const LINEUP_ORDER: CourseSlug[] = [
   "spoken-english",
   "communication-fundamentals",
   "intermediate-english",
   "interactive-speaking",
+  "gdpi-preparation",
+];
+
+/**
+ * The order in which the site and the AI files offer the courses, set by the
+ * owner on 25 December 2026: Basic, Fundamentals and Interactive first, then
+ * Intermediate, then GDPI. It is not a level order, so never number it or draw
+ * it as steps.
+ */
+export const SELL_ORDER: CourseSlug[] = [
+  "spoken-english",
+  "communication-fundamentals",
+  "interactive-speaking",
+  "intermediate-english",
   "gdpi-preparation",
 ];
 

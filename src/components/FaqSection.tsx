@@ -3,7 +3,7 @@ import { SectionHeader, WaButton } from "@/components/ui-bits";
 import { CHAT_CTA, TEACHER_PROMISE } from "@/lib/whatsapp";
 import { Icon } from "@/components/Icon";
 import { TeacherPromise } from "@/components/TeacherPromise";
-import type { Faq } from "@/lib/seo";
+import type { Faq } from "@/lib/site-facts";
 import { faqAnchor } from "@/lib/anchors";
 import { usePhone } from "@/hooks/use-phone";
 

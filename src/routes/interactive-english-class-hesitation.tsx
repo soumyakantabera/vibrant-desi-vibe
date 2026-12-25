@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { INTERACTIVE_FREEZE_FAQS } from "@/content/faqs/interactive-freeze";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/interactive-freeze";
 
@@ -41,7 +42,6 @@ export const Route = createFileRoute("/interactive-english-class-hesitation")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Interactive Speaking · 3 months"
@@ -57,7 +57,7 @@ function Page() {
       heroAlt="Small live interactive English class where every learner speaks"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={INTERACTIVE_FREEZE_FAQS}
       faqTitle="Freeze and interactive class"
       waMessage="Hi, I freeze when I speak and I want a course consultation for Interactive Speaking Class."
       ctaTitle="Count how often you speak"

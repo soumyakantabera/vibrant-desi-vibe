@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { WORKPLACE_FAQS } from "@/content/faqs/workplace";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/workplace";
 
@@ -39,7 +40,6 @@ export const Route = createFileRoute("/workplace-english-course-online-india")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Workplace English Guide"
@@ -55,7 +55,7 @@ function Page() {
       heroAlt="Indian professional practising English for an online workplace meeting"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={WORKPLACE_FAQS}
       faqTitle="Workplace English — Straight Answers"
       waMessage="Hi, I want a course consultation for Business English."
       ctaTitle="Bring one real workplace problem"

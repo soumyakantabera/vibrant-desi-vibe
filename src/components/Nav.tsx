@@ -7,7 +7,8 @@ import { CHAT_CTA, CHAT_MSG, DEMO_CTA, waLink, withPageTag } from "@/lib/whatsap
 import { CONSULTATION_PATH } from "@/lib/consultation";
 import { LEVEL_TEST_PATH } from "@/lib/level-test";
 import { pageLabel } from "@/lib/use-page-label";
-import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
+import { COURSE_ICON } from "@/lib/course-icon";
+import { LINEUP, SELL_ORDER } from "@/lib/fees";
 
 type NavItem = {
   to: string;
@@ -32,17 +33,9 @@ const MAIN: NavItem[] = [
   { to: "/blog", label: "Blog", menuOnly: true },
 ];
 
-const COURSE_ICON: Record<CourseSlug, IconName> = {
-  "spoken-english": "translate",
-  "communication-fundamentals": "mic",
-  "intermediate-english": "trend",
-  "interactive-speaking": "headset",
-  "gdpi-preparation": "messages",
-};
-
-/** The five courses in ladder order, with format and fee from src/lib/fees.ts. */
+/** The five courses in selling order, with format and fee from src/lib/fees.ts. */
 const ENGLISH_COURSES: { to: string; label: string; icon: IconName; inr: string }[] =
-  LINEUP_ORDER.map((slug) => {
+  SELL_ORDER.map((slug) => {
     const c = LINEUP[slug];
     const when = c.perWeek ? `${c.perWeek} classes a week` : "13 classes in 4 weeks";
     return { to: c.path, label: c.name, icon: COURSE_ICON[slug], inr: `${when} · ${c.monthly}` };

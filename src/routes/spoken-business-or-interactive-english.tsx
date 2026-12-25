@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { WHICH_CLASS_FAQS } from "@/content/faqs/which-class";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/which-class";
 
@@ -40,7 +41,6 @@ export const Route = createFileRoute("/spoken-business-or-interactive-english")(
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Fundamentals · Intermediate · Interactive · GDPI"
@@ -56,7 +56,7 @@ function Page() {
       heroAlt="Indian adult choosing a live English class on a laptop"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={WHICH_CLASS_FAQS}
       faqTitle="Which class — straight answers"
       waMessage="Hi, I'd like a course consultation to choose the right course."
       ctaTitle="We'll place you in one course"

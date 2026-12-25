@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { PRESENTATIONS_FAQS } from "@/content/faqs/presentations";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/presentations";
 
@@ -41,7 +42,6 @@ export const Route = createFileRoute("/english-for-presentations-india")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Explain your work · 3 minutes"
@@ -56,7 +56,7 @@ function Page() {
       heroAlt="Indian professional presenting work in a live English class"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={PRESENTATIONS_FAQS}
       faqTitle="Presentations and standups"
       waMessage="Hi, I want a course consultation to explain my work in English."
       ctaTitle="Bring one real update"

@@ -14,7 +14,7 @@ src/lib/courses.ts:Basic Spoken English closed to new learners
 src/lib/courses.ts:Already in a Basic Spoken English batch
 src/lib/courses.ts:switch language when you have to speak
 src/lib/level-test.ts:The free English speaking level self-check
-src/lib/seo.ts:q: "Do you teach beginners?",
+src/content/faqs/home.ts:q: "Do you teach beginners?",
 src/lib/bolo.ts:daily practice, a daily class or a streak (December 2026 cleanup)
 src/lib/bolo.ts:app's own streak counter is not a selling point
 src/content/pages/how-long.ts:Not an app streak
@@ -85,7 +85,7 @@ src/lib/demo-session.ts:r one class. It is not a free class and not a trial week
 src/lib/gdpi.ts: interview", lo: 399, hi: 999, v: "₹399–₹999", note: "O
 src/lib/gdpi.ts:: 399, hi: 999, v: "₹399–₹999", note: "One session" },
 src/lib/gdpi.ts:ngle mock interview ₹399–₹999, multi-mock GD-PI package
-src/lib/guide-pages.ts: the European scale used worldwide. A1: basic phrases. A2: 
+src/content/faqs/level-test.ts: the European scale used worldwide. A1: basic phrases. A2: 
 src/lib/guide-pages.ts:  "/spoken-english-for-beginners-india": {
 src/lib/guide-pages.ts:th: "/spoken-english-for-beginners-india",
 src/lib/guide-pages.ts:tle: "Spoken English for Beginners | Not From Zero",
@@ -125,26 +125,26 @@ src/lib/noindex.ts:  "/english-hindi-bengali-medium",
 src/lib/redirects.ts:  // Basic Spoken English and its Hindi-, Bengali-
 src/lib/redirects.ts: they still bring mostly beginners, noindex them instead).
 src/lib/seo.ts: * with the beginner page — this cluster must
-src/lib/seo.ts:utor training varies and beginners often freeze at native s
-src/lib/seo.ts:ay and aim to answer within 30 days. Invoices from a paid co
-src/lib/seo.ts:nd aim to resolve it within 30 days.",
-src/lib/seo.ts:        q: "Do you take beginners?",
-src/lib/seo.ts:        q: "What is the cheapest way to learn English in 
-src/lib/seo.ts:lish classes better than cheap ones?",
-src/lib/seo.ts: certificate. Take three free trials in one week and count h
-src/lib/seo.ts:e course suits a genuine beginner who does not know what t
-src/lib/seo.ts:        a: "For daily practice, an app is often better,
-src/lib/seo.ts:ually not, for an Indian beginner. Native tutors cost seve
-src/lib/seo.ts:ch are the last things a beginner needs and the first thin
-src/lib/seo.ts:s is best for a complete beginner?",
-src/lib/seo.ts:ion platform. A complete beginner cannot practise conversa
+src/content/faqs/why-us.ts:utor training varies and beginners often freeze at native s
+src/content/faqs/privacy.ts:ay and aim to answer within 30 days. Invoices from a paid co
+src/content/faqs/privacy.ts:nd aim to resolve it within 30 days.",
+src/content/faqs/kolkata.ts:    q: "Do you take beginners?",
+src/content/faqs/fees.ts:    q: "What is the cheapest way to learn English in 
+src/content/faqs/fees.ts:lish classes better than cheap ones?",
+src/content/faqs/best-online.ts: certificate. Take three free trials in one week and count h
+src/content/faqs/best-online.ts:e course suits a genuine beginner who does not know what t
+src/content/faqs/best-online.ts:    a: "For daily practice, an app is often better,
+src/content/faqs/best-online.ts:ually not, for an Indian beginner. Native tutors cost seve
+src/content/faqs/best-online.ts:ch are the last things a beginner needs and the first thin
+src/content/faqs/best-online.ts:s is best for a complete beginner?",
+src/content/faqs/best-online.ts:ion platform. A complete beginner cannot practise conversa
 src/lib/seo.ts:see. Our courses are not beginner courses: they suit adult
-src/lib/seo.ts:become fluent in English in 30 days?",
-src/lib/seo.ts:        a: "No. In 30 days someone who already has 
-src/lib/seo.ts:yone advertising fluency in 30 days is selling a course, not
+src/content/faqs/how-long.ts:become fluent in English in 30 days?",
+src/content/faqs/how-long.ts:    a: "No. In 30 days someone who already has 
+src/content/faqs/how-long.ts:yone advertising fluency in 30 days is selling a course, not
 src/lib/seo.ts:,000–₹65,000 range and a free demo class for the child. Lea
-src/lib/seo.ts:leneck, will not correct Hindi-medium transfer errors in a liv
-src/lib/seo.ts:   q: "Should a complete beginner take Interactive Speakin
+src/content/faqs/comparison.ts:leneck, will not correct Hindi-medium transfer errors in a liv
+src/content/faqs/interactive-freeze.ts:   q: "Should a complete beginner take Interactive Speakin
 src/lib/seo.ts:  "/english-hindi-bengali-medium": {
 src/lib/seo.ts:   path: "/english-hindi-bengali-medium",
 src/lib/seo.ts:    title: "Hindi & Bengali Medium Classes: This Page Has C

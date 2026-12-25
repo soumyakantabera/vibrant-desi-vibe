@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site-facts";
 import { Layout } from "@/components/Layout";
 
 export const Route = createFileRoute("/founder")({

@@ -13,9 +13,14 @@ import {
 } from "@/lib/whatsapp";
 import { usePageLabel } from "@/lib/use-page-label";
 import { isNoindex } from "@/lib/noindex";
-import { COVERAGE_CITIES, COVERAGE_STATES } from "@/lib/seo";
+import { COVERAGE_CITIES, COVERAGE_STATES } from "@/lib/site-facts";
 import { FEATURED_GUIDES } from "@/lib/guides";
-import { CITY_PATHS, CITY_STATE_PATHS, EXTRA_STATE_CHIPS, STATE_PAGE_PATHS } from "@/lib/cities";
+import {
+  CITY_PATHS,
+  CITY_STATE_PATHS,
+  EXTRA_STATE_CHIPS,
+  STATE_PAGE_PATHS,
+} from "@/lib/city-paths";
 
 /** Phones only: "Swipe for more" under a `.phone-swipe` row (place it right after the row). */
 export function SwipeHint({ label = "Swipe for more" }: { label?: string }) {
@@ -114,7 +119,9 @@ export function FeatureCard({
         <Icon name={icon} size={20} />
       </div>
       <h3 className={`mb-2 font-display text-lg font-bold ${titleMap[color]}`}>{title}</h3>
-      <p className="flex-1 text-sm leading-relaxed text-ink/85">{children}</p>
+      {/* A div: some cards pass paragraphs, and a <p> inside a <p> is rewritten by
+          the browser, so React then finds different markup. */}
+      <div className="flex-1 text-sm leading-relaxed text-ink/85">{children}</div>
     </div>
   );
 }

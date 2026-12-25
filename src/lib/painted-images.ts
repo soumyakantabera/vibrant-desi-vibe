@@ -1,5 +1,7 @@
 /**
- * Which photos were already on screen before React took over the page.
+ * Which photos were already on screen before React took over the page. Only
+ * for a page React builds from scratch; src/main.tsx hydrates the rest, which
+ * keeps their <img> elements.
  *
  * Prerendered pages paint their images long before the bundle arrives. When
  * React then mounts it builds fresh DOM, so every <img> is a new element that

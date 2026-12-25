@@ -30,6 +30,7 @@ Rule from the owner: **no daily class and no daily practice.** Live classes are 
 | Final-year student, placement near | "Friends speak better in GD." | Practice in a group, soon | GDPI if they speak already; Fundamentals or Interactive if not | `/english-for-campus-placements-india` |
 | Understands, cannot speak | "I know it, why does it not come out?" | It is not a brain problem | Speaking turns with correction | Fundamentals ₹1,399 · `/blog/i-understand-english-but-cannot-speak` |
 | First sentences, Hindi or Bengali speaker | "They will laugh. I won't understand the teacher." | The teacher explains in my language | Yes, in Hindi or Bengali; you speak in English | Basic ₹1,199 · `/course-spoken-english` |
+| Used an app (SpeakX, PW Talk), still freezes *(added 25 December)* | "I practised for two months. A real person asks, and I go blank." | The app was not a waste, and this is a different thing | About 6 people hear you and answer back, and a teacher corrects you | Fundamentals or Interactive, by level check · `/free-english-speaking-practice-vs-paid-class` |
 | Tried a course before and quit | "I will waste money again." | No long lock-in, and a reason it may work now | Pay one month at a time, same teacher, ask about missed classes first | `/before-you-pay-spoken-english-course` |
 
 ### Partly: answer honestly, then let them decide
@@ -42,6 +43,8 @@ Rule from the owner: **no daily class and no daily practice.** Live classes are 
 | Parent paying for a son or daughter (16+) | "Will he actually attend? Is it genuine?" | Fee, teacher, timing and refund rule in writing. The learner must talk to the teacher | We cannot make an unwilling learner speak |
 | Shift worker | "My timing changes every week." | Afternoon, evening and night batches; recordings for revision | A fixed seat for a shift that keeps changing |
 | Price comparer | "Another place is ₹500 less." | What the fee includes, and that taxes are in it | We do not match prices or give a special discount on chat |
+| Bengali speaker who found a ₹0 or 500-seat batch *(added 25 December)* | "Why pay when it's free there?" | You speak in every class, and the teacher knows your mistakes. Basic, one month at a time | That we are cheaper, or that the big batch is bad |
+| Small company with 5 to 8 staff *(added 25 December)* | "They know the work but go quiet on client calls." | Their own time slot, same course and fee | A certificate, a special syllabus or a promised result |
 | Researcher, "just checking" | "Don't start calling me." | A page and the level check; no pressure | No follow-up beyond one message |
 | Interview in under 10 days | "Save me." | One voice-note review and three things to fix | A full course before that date |
 

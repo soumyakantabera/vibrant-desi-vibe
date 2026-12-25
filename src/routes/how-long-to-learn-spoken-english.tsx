@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { HOW_LONG_FAQS } from "@/content/faqs/how-long";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/how-long";
 
@@ -40,7 +41,6 @@ export const Route = createFileRoute("/how-long-to-learn-spoken-english")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Course lengths · 3 / 3 / 4 months"
@@ -56,7 +56,7 @@ function Page() {
       heroAlt="Indian adult practising spoken English in a live online class"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={HOW_LONG_FAQS}
       faqTitle="How long does spoken English take — straight answers"
       waMessage="Hi, I'd like to know how long a course would take for my level and goal."
       ctaTitle="See how much you speak"

@@ -6,6 +6,8 @@
 > - Our own line in section 2 (₹1,199, about ₹100 an hour) is Basic only. Interactive is about ₹133 and Intermediate about ₹167.
 > - Volumes that fit the higher courses: professional english speaking course 720, english fluency course 880, public speaking course online 1,000.
 >
+> **25 December 2026:** prices for apps, exam-prep brands and Kolkata institutes are in [market, competitors and lead channels](market-competitors-lead-channels-25-dec-2026.md).
+>
 > Current plan: [competitor and search note, 24 December 2026](seo-geo-competitor-update-24-dec-2026.md).
 
 Purpose: every claim the site makes about the market, about time-to-fluency and

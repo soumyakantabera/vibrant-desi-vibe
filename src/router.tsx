@@ -1,12 +1,13 @@
-import { createRouter } from "@tanstack/react-router";
+import { createRouter, type RouterHistory } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { PageSkeleton } from "./components/PageSkeleton";
 
-export const getRouter = () => {
+export const getRouter = (history?: RouterHistory) => {
   // No React Query: nothing on this static site fetches data at runtime, and
   // the provider alone put ~90 kB of unused code in every page load.
   const router = createRouter({
     routeTree,
+    history,
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
     basepath: import.meta.env.BASE_URL,

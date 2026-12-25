@@ -11,7 +11,7 @@ import { BoloAppIcon } from "@/components/mascots/BoloAppIcon";
 import { SpeechBubble } from "@/components/mascots/SpeechBubble";
 import { useInView } from "@/components/mascots/useInView";
 import { LEVELS, type BoloLevel } from "@/lib/bolo-levels";
-import { COURSE_FEE, type FeeSlug } from "@/lib/fees";
+import { COURSE_FEE, SELL_ORDER, type FeeSlug } from "@/lib/fees";
 import {
   BOLO,
   BOLO_FOR_COURSE,
@@ -50,7 +50,7 @@ const PLAN_PATH: Record<FeeSlug, string> = {
   "interactive-speaking": "/course-interactive-speaking",
 };
 
-const SLUGS = Object.keys(COURSE_FEE) as FeeSlug[];
+const SLUGS = SELL_ORDER.filter((slug): slug is FeeSlug => slug in COURSE_FEE);
 
 function Illustration({ children }: { children: string }) {
   return <p className="mt-3 text-center text-xs text-ink/60">{children}</p>;

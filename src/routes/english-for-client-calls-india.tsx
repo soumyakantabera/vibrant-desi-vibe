@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/GuidePage";
 import { IMG } from "@/lib/images";
+import { CLIENT_CALLS_FAQS } from "@/content/faqs/client-calls";
 import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/client-calls";
 
@@ -41,7 +42,6 @@ export const Route = createFileRoute("/english-for-client-calls-india")({
 });
 
 function Page() {
-  const page = PAGES[PATH];
   return (
     <GuidePage
       eyebrow="Business communication · client calls"
@@ -57,7 +57,7 @@ function Page() {
       heroAlt="Indian professional on a live client call in English"
       lastUpdated={UPDATED}
       body={body}
-      faqs={page.faqs ?? []}
+      faqs={CLIENT_CALLS_FAQS}
       faqTitle="Client calls — clear answers"
       waMessage="Hi, I want a course consultation for client-call English."
       ctaTitle="Bring a real call from this week"

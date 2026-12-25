@@ -68,6 +68,11 @@ jobs:
       - name: Wait for Pages artifact consistency
         run: sleep 20
 
+      # Before the deploy, while the live site is still the old one.
+      - name: List pages that changed (for IndexNow)
+        continue-on-error: true
+        run: bash scripts/ci/indexnow.sh changed
+
       - id: deploy
         uses: actions/deploy-pages@v5
 

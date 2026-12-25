@@ -1,5 +1,10 @@
 # Competitors, search and better leads for the higher courses (24 December 2026)
 
+> **Added 25 December 2026.** This note stays current for Google, AI assistants, one-to-one rivals and the two higher courses. For apps (PW Talk, SpeakX), Adda247, Kolkata institutes, colleges, companies, partners and ad costs, use [market, competitors and lead channels](market-competitors-lead-channels-25-dec-2026.md).
+>
+> - CAT results came out on 23 December, so GDPI cannot wait for February as the timetable below suggests.
+> - Upspeakr's price is still not confirmed. A second search did not find its page.
+
 **This is the current note.** Where an older SEO, GEO or paid-search file disagrees with it, use this one. It covers:
 
 1. what changed in Google, Bing and the AI assistants

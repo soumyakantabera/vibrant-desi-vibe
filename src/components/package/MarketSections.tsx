@@ -5,7 +5,7 @@ import { ProviderMark, TrademarkNotice } from "@/components/ProviderMark";
 import { CountUp, LineDuo, VizIn } from "@/components/viz/Viz";
 import { SwipeHint } from "@/components/ui-bits";
 import { COMPARE_REVISED_LABEL } from "@/lib/compare";
-import { RATING } from "@/lib/seo";
+import { RATING } from "@/lib/rating";
 import { TALK_TIME } from "@/lib/package";
 import { BlockMeter, SmileGauge, WeekArc } from "@/components/viz/Signature";
 

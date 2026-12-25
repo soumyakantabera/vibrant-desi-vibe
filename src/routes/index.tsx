@@ -10,7 +10,8 @@ import { ProofVideo } from "@/components/ProofVideo";
 import { ClassAvatar, TeacherIllustration, type AvatarLook } from "@/components/ClassAvatar";
 import { GoogleProof } from "@/components/package/MarketSections";
 import { IMG, imageSources } from "@/lib/images";
-import { pageHead, PAGES } from "@/lib/seo";
+import { HOME_FAQS } from "@/content/faqs/home";
+import { pageHead } from "@/lib/seo";
 import { RATING } from "@/lib/rating";
 import { DEMO_MSG } from "@/lib/whatsapp";
 import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE, FACT_BLOCKS } from "@/lib/positioning";
@@ -19,13 +20,14 @@ import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE, FACT_BLOCKS } from "@/lib/posit
 const HERO_FACTS = FACT_BLOCKS.filter((f) => f.icon !== "rupee");
 import {
   LINEUP,
-  LINEUP_ORDER,
+  SELL_ORDER,
   FROM_FEE,
   DEMO_FEE,
   type CourseFacts,
   type CourseSlug,
 } from "@/lib/fees";
 import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
+import { COURSE_ICON } from "@/lib/course-icon";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 
 const heroSources = imageSources(IMG.heroClass);
@@ -91,7 +93,7 @@ function Home() {
       <Deferred id="home-end">
         <Included />
         <FaqSection
-          faqs={PAGES["/"].faqs ?? []}
+          faqs={HOME_FAQS}
           eyebrow="Before you book"
           title="Six questions people ask first"
           subtitle={null}
@@ -397,20 +399,20 @@ const AUDIENCE: {
     ico: "text-brand",
   },
   {
-    icon: "messages",
-    who: "Working professionals",
-    when: "The same mistakes return in emails and meetings",
-    slug: "intermediate-english",
-    cls: "bg-slate-soft",
-    ico: "text-indigo-pop",
-  },
-  {
     icon: "target",
     who: "Job seekers and self-employed people",
     when: "You freeze in interviews, calls and pitches",
     slug: "interactive-speaking",
     cls: "bg-amber-soft",
     ico: "text-amber-ink",
+  },
+  {
+    icon: "messages",
+    who: "Working professionals",
+    when: "The same mistakes return in emails and meetings",
+    slug: "intermediate-english",
+    cls: "bg-slate-soft",
+    ico: "text-indigo-pop",
   },
 ];
 
@@ -473,9 +475,6 @@ function WhoFor() {
 
 /* 3 ─ Choose your course ──────────────────────────────────────────────── */
 
-/** Desktop: each card a step higher than the last, so the row reads as a ladder. */
-const RISE = ["lg:mt-24", "lg:mt-[4.5rem]", "lg:mt-12", "lg:mt-6", "lg:mt-0"];
-
 function feeParts(c: CourseFacts): { big: string; small: string } {
   return c.perWeek === null
     ? { big: c.display, small: "once, all-inclusive" }
@@ -486,18 +485,18 @@ function Courses() {
   return (
     <section id="pricing" className="section scroll-mt-20 bg-paper" data-cta-location="pricing">
       <div className="container-x">
-        <span className="eyebrow">Five courses, one ladder</span>
+        <span className="eyebrow">Five live courses</span>
         <h2 className="section-title mt-3 max-w-2xl">Choose your course</h2>
         <p className="mt-2 text-sm font-semibold text-ink/70 md:text-base">
-          A teacher tells you which step is yours before you join.
+          A teacher tells you which course is yours before you join.
         </p>
-        <ol id="all-courses" className="mt-8 grid gap-4 lg:grid-cols-5 lg:gap-4">
-          {LINEUP_ORDER.map((slug, i) => {
+        <ul id="all-courses" className="mt-8 grid gap-4 lg:grid-cols-5 lg:gap-4">
+          {SELL_ORDER.map((slug) => {
             const c = LINEUP[slug];
             const golden = slug === "gdpi-preparation";
             const fee = feeParts(c);
             return (
-              <li key={slug} className={`relative ${RISE[i]}`}>
+              <li key={slug}>
                 <Link
                   to={c.path}
                   className={`group flex h-full flex-col rounded-2xl border-2 p-5 transition hover:-translate-y-0.5 hover:shadow-xl ${
@@ -509,12 +508,11 @@ function Courses() {
                 >
                   <span className="flex items-center justify-between gap-2">
                     <span
-                      className={`grid h-9 w-9 place-items-center rounded-full font-display text-base font-extrabold ${
+                      className={`grid h-9 w-9 place-items-center rounded-full ${
                         golden ? "bg-sunshine text-ink" : "bg-brand text-white"
                       }`}
                     >
-                      <span className="sr-only">Step </span>
-                      {i + 1}
+                      <Icon name={COURSE_ICON[slug]} size={18} />
                     </span>
                     {golden ? (
                       <span className="rounded-full bg-ink px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-wide text-sunshine">
@@ -552,7 +550,7 @@ function Courses() {
               </li>
             );
           })}
-        </ol>
+        </ul>
         <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink/70">
           <span className="inline-flex items-center gap-1.5">
             <Icon name="rupee" size={15} /> Fees in rupees, taxes included

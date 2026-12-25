@@ -13,19 +13,19 @@ import { Icon } from "@/components/Icon";
 import { IMG } from "@/lib/images";
 import { COURSES } from "@/lib/courses";
 import { LINEUP } from "@/lib/fees";
-import { getPostBySlug, getRelatedPosts } from "@/lib/blog";
-import { ARTICLE_BODIES } from "@/content/blog";
+import { getRelatedPosts } from "@/lib/blog";
 import { articleToc } from "@/content/blog/blocks";
 import { blogPostHead } from "@/lib/seo";
 import { CHAT_MSG, waConsult } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const post = getPostBySlug(params.slug);
-    if (!post) throw notFound();
-    return post;
+  loader: async ({ params }) => {
+    const { loadPost } = await import("@/lib/blog-post");
+    const data = await loadPost(params.slug);
+    if (!data) throw notFound();
+    return data;
   },
-  head: ({ loaderData }) => (loaderData ? blogPostHead(loaderData) : { meta: [], links: [] }),
+  head: ({ loaderData }) => (loaderData ? blogPostHead(loaderData.post) : { meta: [], links: [] }),
   component: BlogPostPage,
 });
 
@@ -40,8 +40,7 @@ function formatDate(iso: string): string {
 }
 
 function BlogPostPage() {
-  const post = Route.useLoaderData();
-  const body = ARTICLE_BODIES[post.slug] ?? [];
+  const { post, body } = Route.useLoaderData();
   const related = getRelatedPosts(post.slug, 2);
   const heroImage = IMG[post.img as keyof typeof IMG] ?? IMG.blogDesk;
   // Names the post's first course and asks for goal, deadline and class days,

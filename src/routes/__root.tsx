@@ -30,12 +30,12 @@ import { RouteProgress } from "@/components/RouteProgress";
 import { BOOT_SCRIPT, BOOT_CSS, FONT_CSS } from "@/lib/boot-script";
 import { markAppReady, prefetchWhenIdle } from "@/lib/boot";
 
-/** Pages a reader is most likely to open next, fetched during idle time. */
-const LIKELY_NEXT = [
-  "/english-career",
-  "/course-communication-fundamentals",
-  "/course-consultation",
-];
+/**
+ * Pages a reader is most likely to open next, fetched during idle time. No
+ * monthly course page here: it would bring CoursePage, with every course fact
+ * and class example, to every page. Touching a course link still loads it.
+ */
+const LIKELY_NEXT = ["/english-career", "/course-consultation"];
 
 function NotFoundComponent() {
   return (
