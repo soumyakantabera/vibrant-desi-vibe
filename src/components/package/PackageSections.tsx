@@ -1355,7 +1355,7 @@ export function CourseIncluded({ slug }: { slug: FeeSlug }) {
   return (
     <section className="section bg-paper" id="included">
       <div className="container-x">
-        <Head eyebrow="Fees & what's included" title={`${fee.name}: one monthly fee`} />
+        <Head eyebrow="Fees & what's included" title={`${fee.name} fee: ${fee.display} a month`} />
         <FeeBox slug={slug} />
         <div className="mt-4">
           <BoloCourseCard slug={slug} />

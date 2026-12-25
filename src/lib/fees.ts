@@ -133,6 +133,7 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     stayShort: "4 months",
     months: 4,
     classMinutes: 90,
+    perMonth: 8,
     formatShort: "2 × 90 min a week",
     heroLine: "English that sounds finished at work.",
     forWhom:
@@ -156,6 +157,7 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     stayShort: "3 months",
     months: 3,
     classMinutes: 90,
+    perMonth: 8,
     formatShort: "2 × 90 min a week",
     heroLine: "Your English is fine. Make it work under pressure.",
     forWhom:
@@ -287,6 +289,12 @@ export function publishedFeeLock(): string {
  */
 export function fullCourseInr(c: CourseFacts): number {
   return c.months ? c.inr * c.months : c.inr;
+}
+
+/** Rupees for one live class hour, rounded: "About ₹133". Null without a set class count. */
+export function perHourText(c: CourseFacts): string | null {
+  if (!c.perMonth || !c.classMinutes) return null;
+  return `About ₹${Math.round(c.inr / ((c.perMonth * c.classMinutes) / 60))}`;
 }
 
 export function fullCourseText(c: CourseFacts): string {

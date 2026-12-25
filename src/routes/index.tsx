@@ -17,7 +17,14 @@ import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE, FACT_BLOCKS } from "@/lib/posit
 
 /** Hero facts on the phone: batch and teacher, no fee. */
 const HERO_FACTS = FACT_BLOCKS.filter((f) => f.icon !== "rupee");
-import { LINEUP, LINEUP_ORDER, FROM_FEE, DEMO_FEE, type CourseFacts } from "@/lib/fees";
+import {
+  LINEUP,
+  LINEUP_ORDER,
+  FROM_FEE,
+  DEMO_FEE,
+  type CourseFacts,
+  type CourseSlug,
+} from "@/lib/fees";
 import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 
@@ -363,36 +370,58 @@ function HeroSnapshot() {
 
 /* 2 ─ Who it is for ───────────────────────────────────────────────────── */
 
-const AUDIENCE: { icon: IconName; who: string; when: string; cls: string; ico: string }[] = [
+/* Each reader sees their own problem and the course for it, and the card links
+   to that course page (25 December 2026). */
+const AUDIENCE: {
+  icon: IconName;
+  who: string;
+  when: string;
+  slug: CourseSlug;
+  cls: string;
+  ico: string;
+}[] = [
+  {
+    icon: "translate",
+    who: "Hindi or Bengali speakers",
+    when: "You need help with your first sentences",
+    slug: "spoken-english",
+    cls: "bg-terra-soft",
+    ico: "text-coral",
+  },
   {
     icon: "school",
-    who: "Placement students",
-    when: "Group discussions and HR rounds",
+    who: "Students and freshers",
+    when: "You understand English, then go quiet",
+    slug: "communication-fundamentals",
     cls: "bg-brand-soft",
     ico: "text-brand",
   },
   {
-    icon: "target",
-    who: "Job seekers",
-    when: "Interviews in English",
-    cls: "bg-amber-soft",
-    ico: "text-amber-ink",
-  },
-  {
     icon: "messages",
     who: "Working professionals",
-    when: "Meetings, calls and presentations",
+    when: "The same mistakes return in emails and meetings",
+    slug: "intermediate-english",
     cls: "bg-slate-soft",
     ico: "text-indigo-pop",
   },
   {
-    icon: "rocket",
-    who: "Self-employed people",
-    when: "Clients, pitches and negotiations",
-    cls: "bg-terra-soft",
-    ico: "text-coral",
+    icon: "target",
+    who: "Job seekers and self-employed people",
+    when: "You freeze in interviews, calls and pitches",
+    slug: "interactive-speaking",
+    cls: "bg-amber-soft",
+    ico: "text-amber-ink",
   },
 ];
+
+/** The buyer's problem on each course card, in place of the slogan. */
+const PROBLEM: Record<CourseSlug, string> = {
+  "spoken-english": "For you if you cannot make simple English sentences yet.",
+  "communication-fundamentals": "For you if you understand English but cannot speak it.",
+  "intermediate-english": "For you if you speak at work but repeat the same mistakes.",
+  "interactive-speaking": "For you if you freeze in meetings, calls and interviews.",
+  "gdpi-preparation": "For you if you have an interview or GD date.",
+};
 
 const NOT_FOR = ["Not daily classes", "Not outside India"];
 
@@ -405,19 +434,25 @@ function WhoFor() {
         </h2>
         <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {AUDIENCE.map((a) => (
-            <li key={a.who} className={`relative overflow-hidden rounded-2xl p-4 md:p-5 ${a.cls}`}>
-              <Icon
-                name={a.icon}
-                size={56}
-                className={`pointer-events-none absolute -right-4 -bottom-4 opacity-[0.12] ${a.ico}`}
-              />
-              <Icon name={a.icon} size={22} className={a.ico} />
-              <strong className="mt-3 block font-display text-[15px] font-extrabold leading-tight text-ink md:text-lg">
-                {a.who}
-              </strong>
-              <span className="mt-1 block text-[13px] leading-snug text-ink/75 md:text-sm">
-                {a.when}
-              </span>
+            <li key={a.who}>
+              <Link
+                to={LINEUP[a.slug].path}
+                className={`group relative flex h-full flex-col overflow-hidden rounded-2xl p-4 md:p-5 ${a.cls}`}
+              >
+                <Icon
+                  name={a.icon}
+                  size={56}
+                  className={`pointer-events-none absolute -right-4 -bottom-4 opacity-[0.12] ${a.ico}`}
+                />
+                <Icon name={a.icon} size={22} className={a.ico} />
+                <strong className="mt-3 block font-display text-base font-extrabold leading-tight text-ink md:text-lg">
+                  {a.who}
+                </strong>
+                <span className="mt-1 mb-3 block text-sm leading-snug text-ink/80">{a.when}</span>
+                <span className="mt-auto text-sm font-bold leading-snug text-brand-deep underline underline-offset-4">
+                  {LINEUP[a.slug].name}
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -495,7 +530,7 @@ function Courses() {
                     {c.name}
                   </h3>
                   <p className="mt-1 text-[15px] font-semibold leading-snug text-brand-deep">
-                    {c.heroLine}
+                    {PROBLEM[slug]}
                   </p>
                   <p className="mt-3 mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/75">
                     <Icon name="calendar" size={15} /> {c.formatShort}

@@ -1,5 +1,6 @@
 import { Icon, type IconName } from "./Icon";
 import { FACT_BLOCKS } from "@/lib/positioning";
+import { usePageFee } from "@/lib/use-page-fee";
 import { VOICE_NOTE_LINE, voiceHref } from "@/lib/whatsapp";
 
 export type FactBlock = {
@@ -40,6 +41,22 @@ const DARK_ICON = {
   indigo: "bg-white/90 text-tile-blue",
 } as const;
 
+/** The site facts with the page's own course fee and batch size. */
+function pageFacts(course: { name: string; fee: string; path: string }): readonly FactBlock[] {
+  const gdpi = course.fee.endsWith(" once");
+  return [
+    gdpi ? { ...FACT_BLOCKS[0], top: "Groups of 6–8" } : FACT_BLOCKS[0],
+    gdpi
+      ? { ...FACT_BLOCKS[1], top: "4 private classes", sub: "then 9 in a group" }
+      : FACT_BLOCKS[1],
+    {
+      ...FACT_BLOCKS[2],
+      top: course.fee,
+      sub: gdpi ? "taxes included" : "all-inclusive, paid monthly",
+    },
+  ];
+}
+
 /**
  * The facts (fee, format, who it is for) as three blocks instead of a
  * sentence. Light tone on white or paper; dark tone on the green hero.
@@ -48,7 +65,7 @@ export function FactBlocks({
   tone = "light",
   className = "",
   reply = true,
-  items = FACT_BLOCKS,
+  items: given,
 }: {
   /** Defaults to the site facts: fee, format, who it is for. */
   items?: readonly FactBlock[];
@@ -57,6 +74,8 @@ export function FactBlocks({
   /** Add the voice-note line (a written review within 24 hours) under the blocks. */
   reply?: boolean;
 }) {
+  const { course } = usePageFee();
+  const items = given ?? (course ? pageFacts(course) : FACT_BLOCKS);
   const dark = tone === "dark";
   return (
     <div className={className}>

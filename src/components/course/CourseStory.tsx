@@ -96,8 +96,11 @@ export function CourseFit({
   slug,
   story,
   after,
+  name,
 }: {
   slug: CourseSlug;
+  /** The course name for the heading, so the section makes sense on its own. */
+  name?: string;
   story?: CourseStory;
   after?: ReactNode;
 }) {
@@ -107,7 +110,11 @@ export function CourseFit({
       <div className="container-x">
         <SectionHeader
           eyebrow="Is it your course?"
-          title={<span id="for-you-title">For you, and not for you</span>}
+          title={
+            <span id="for-you-title">
+              {name ? `Who ${name} is for, and who it is not` : "For you, and not for you"}
+            </span>
+          }
         />
         <div className="grid gap-4 md:grid-cols-2">
           <FitList
@@ -172,8 +179,11 @@ export function CourseInClass({
   slug,
   story,
   children,
+  name,
 }: {
   slug: CourseSlug;
+  /** The course name for the heading. */
+  name?: string;
   story?: CourseStory;
   children?: ReactNode;
 }) {
@@ -187,7 +197,13 @@ export function CourseInClass({
         <SectionHeader
           eyebrow="Inside a class"
           eyebrowTone="coral"
-          title={<span id="in-class-title">What happens in a class</span>}
+          title={
+            <span id="in-class-title">
+              {name
+                ? `What happens in ${/^[AEIOU]/.test(name) ? "an" : "a"} ${name} class`
+                : "What happens in a class"}
+            </span>
+          }
           subtitle={`${c.format}, live, with the same teacher.`}
         />
         <ol className="grid gap-4 md:grid-cols-3">

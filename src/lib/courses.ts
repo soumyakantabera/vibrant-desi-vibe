@@ -111,6 +111,10 @@ export const COURSES: Record<string, CourseData> = {
         q: "How long will it take me?",
         a: "Communication Fundamentals is a 3-month course: Build the Base, Daily Life English, then Real Conversations. If you need more time, you extend it month by month. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
       },
+      {
+        q: "I used an English speaking app. Can I still join?",
+        a: "Yes. The words and listening you gained will help. An app waits for you, but in class about 6 people hear you and reply, and a teacher corrects the sentence. If you still lose the sentence halfway, Communication Fundamentals fits. If you can already hold a conversation, the teacher may suggest Interactive Speaking.",
+      },
     ],
     prerequisites:
       "You can read simple English and understand it when you hear it. For learners 16+.",
@@ -463,6 +467,10 @@ export const COURSES: Record<string, CourseData> = {
         q: "How long will it take me?",
         a: "Intermediate English Communication is a 4-month course: Foundation, Expanding & Connecting, then Fluency & Confidence. It is billed one month at a time, and if you need more time, you extend it month by month.",
       },
+      {
+        q: "I work full time. How much time does this course need?",
+        a: "3 live hours a week: 2 classes of 90 minutes. Practice in the Bolo app between classes is up to you. Tell us your shift and free evenings on WhatsApp before you pay, and a teacher checks which batch fits.",
+      },
     ],
     metaDescription:
       "Speaking, listening, reading, writing and grammar for learners at around B1. Live online, 2 classes a week, small batches.",
@@ -608,6 +616,10 @@ export const COURSES: Record<string, CourseData> = {
       {
         q: "How long is the course?",
         a: "Interactive Speaking is a 3-month course, one theme a month: Confident Conversations, Expanding Expression, then Spontaneous Speaking, ending with a final presentation. If you need more time, you extend it month by month. Progress depends on coming to both classes and speaking between them, so we do not promise a date.",
+      },
+      {
+        q: "How is this different from practising with an AI speaking app?",
+        a: "An app gives you unlimited practice alone, and that is useful. In Interactive Speaking about 6 people interrupt, disagree and ask follow-up questions, as in a real meeting, and a teacher notices when you freeze and why. Many learners can use both.",
       },
     ],
     visuals: {
