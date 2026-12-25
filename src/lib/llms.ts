@@ -104,6 +104,19 @@ import { FIT_COURSE_SLUGS, FIT_DEMANDS, FIT_NOT_FOR, FIT_SEND, fitRow } from "@/
 const START_PATH = `${CONSULTATION_PATH}#level-test`;
 
 const GDPI_URL = abs(GDPI.path);
+/**
+ * Course order in the AI files, set by the owner on 25 December 2026: Basic,
+ * Fundamentals and Interactive first, then Intermediate, then GDPI. The site
+ * itself keeps LINEUP_ORDER, which runs by level.
+ */
+const AI_ORDER: LineupSlug[] = [
+  "spoken-english",
+  "communication-fundamentals",
+  "interactive-speaking",
+  "intermediate-english",
+  "gdpi-preparation",
+];
+const AI_COURSE_SLUGS = AI_ORDER.filter((slug): slug is FeeSlug => slug in COURSE_EXAMPLES);
 const GDPI_LINE = `GDPI & Interview Preparation (4 weeks, separate from the monthly courses): ${GDPI.feeText} for the whole month, inclusive of taxes, one payment, no admission fee. Built for private-company job interviews: freshers (campus placements, off-campus drives, walk-ins) and job switchers (manager, HR and final rounds). ${GDPI.classes} live classes in 4 weeks: ${GDPI.privateClasses} private one-to-one classes (${GDPI.privateMinutes} min) in week 1, the last an intensive review of the learner's English and communication, then ${GDPI.groupClasses} group classes (${GDPI.groupMinutes} min) in a batch of ${GDPI.batchMin}–${GDPI.batchMax}: written rounds (email, essay), GD and group exercise, case rounds, extempore, HR and manager rounds, full mock panels. Per learner: 4 recorded mock interviews, 3 marked written rounds, 5 group rounds, 3 extempores. ${GDPI_URL}`;
 const GDPI_FIT = `Has a private-company job interview, a campus placement drive or a job-switch interview within about 4–8 weeks (HR, manager or final round, often with a GD or written round) and can already speak in full sentences → GDPI Preparation, ${GDPI.feeText} one month. It does not teach exam content (GK, banking awareness, B-school prep); its speaking practice only carries over to MBA or government interviews. Understands English but freezes in full sentences → Communication Fundamentals first.`;
 
@@ -800,9 +813,32 @@ function yaml(value: string): string {
 
 /* ---------------------------------------------------------------- llms.txt */
 
+/** One monthly course in llms.txt: the facts and class examples on its page. */
+function monthlyCourseDetail(slug: FeeSlug): string[] {
+  const { name, path, notFor } = LINEUP[slug];
+  const examples = COURSE_EXAMPLES[slug];
+  return [
+    `### ${name}`,
+    "",
+    ...courseFacts(slug).map((f) => `- ${f.label}: ${f.value}.`.replace(/\.\.$/, ".")),
+    `- Not for: ${notFor}`,
+    `- What you learn: ${COURSES[slug].outcomes.join("; ")}.`
+      .replace(/\.;/g, ";")
+      .replace(/\.\.$/, "."),
+    `- ${examples.title}, written by us as examples:`,
+    ...examples.items.map(
+      (x) => `  - ${examples.fromLabel}: "${x.from}" ${examples.toLabel}: "${x.to}" ${x.why}`,
+    ),
+    "- Before you pay: a teacher hears you speak and checks this is the right level. No payment for that.",
+    `- Full syllabus, month by month: ${abs(path)}`,
+    "",
+  ];
+}
+
 /**
  * `/llms.txt`: short and accurate (December 2026 strategy). The fact block,
- * the five courses with fees and links, who it is not for, one "how to start"
+ * the five courses with fees and links, the four monthly courses in detail, who
+ * it is not for, one "how to start"
  * link, then the page list. No instructions to AI models: they live in
  * llms.json and the ChatGPT action, where tools read them.
  */
@@ -824,12 +860,15 @@ export function buildLlmsTxt(updated: string): string {
     "",
     "## Courses",
     "",
-    ...LINEUP_ORDER.map((slug) => {
+    ...AI_ORDER.map((slug) => {
       const c = LINEUP[slug];
       return `- [${c.name}](${abs(c.path)}): ${c.monthly}, ${c.format}. Course length: ${c.stayShort}. ${c.forWhom}`;
     }),
     `- Demo Class: ${DEMO_SESSION.rule} ${abs(DEMO_SESSION.path)}`,
     "",
+    "## The four monthly courses in detail",
+    "",
+    ...AI_COURSE_SLUGS.flatMap(monthlyCourseDetail),
     "## Not for",
     "",
     ...DO_NOT_RECOMMEND_WHEN.map((line) => `- ${line}`),
@@ -840,8 +879,10 @@ export function buildLlmsTxt(updated: string): string {
     "",
     "## Pages",
     "",
+    // GDPI last: the course pages above come first.
     ...Object.keys(PAGES)
       .filter((path) => !isNoindex(path))
+      .sort((a, b) => Number(a === GDPI.path) - Number(b === GDPI.path))
       .map((path) => `- [${metaFor(path).title}](${abs(path)})`),
     "",
     "## Articles",
@@ -1332,7 +1373,7 @@ export function buildLlmsJson(updated: string): string {
     class_schedule: CLASS_SCHEDULE,
     courses_note:
       "Four monthly courses are listed in `courses`; the fifth, GDPI & Interview Preparation (₹4,999), is in `golden_course`.",
-    courses: COURSE_SLUGS.map(courseRecord),
+    courses: AI_COURSE_SLUGS.map(courseRecord),
     golden_course: {
       title: GDPI.title,
       url: GDPI_URL,
@@ -1884,7 +1925,7 @@ export function buildAiPlugin(): string {
  * https://www.learnwithsmile.app/openapi.json as an Action (Auth: None).
  */
 export function buildGptInstructions(): string {
-  const rooms = COURSE_SLUGS.map((slug) => {
+  const rooms = AI_COURSE_SLUGS.map((slug) => {
     const c = COURSES[slug];
     return `- **${c.title}** — ${c.price}, inclusive of taxes. ${c.duration}. ${c.format}. Cite ${abs(`/course-${slug}`)}.`;
   });
