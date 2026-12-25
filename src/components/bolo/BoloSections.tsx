@@ -181,11 +181,18 @@ export function BoloHero() {
             material, not a class.
           </p>
           <HeroPoints
-            tone="light"
             items={[
-              "**Practice sets and videos** picked for your course.",
-              "**No timetable:** practise whenever you want.",
-              "**Only our teachers** hear what you record.",
+              {
+                icon: "play",
+                lead: "Picked for you",
+                rest: "Practice sets and videos for your course",
+              },
+              { icon: "clock", lead: "No timetable", rest: "Practise whenever you want" },
+              {
+                icon: "shield",
+                lead: "Only for teachers",
+                rest: "Nobody else hears what you record",
+              },
             ]}
           />
           <HeroStats

@@ -81,9 +81,21 @@ function Page() {
             </p>
             <HeroPoints
               items={[
-                "**Which course fits** your level, job and deadline.",
-                "**What it costs** with taxes, and how many months it takes.",
-                "**English for work,** interviews and group discussions.",
+                {
+                  icon: "compass",
+                  lead: "Which course fits",
+                  rest: "your level, job and deadline",
+                },
+                {
+                  icon: "rupee",
+                  lead: "What it costs",
+                  rest: "with taxes, and for how many months",
+                },
+                {
+                  icon: "messages",
+                  lead: "English for work",
+                  rest: "interviews and group discussions",
+                },
               ]}
             />
             <HeroStats

@@ -116,15 +116,22 @@ function Page() {
             </p>
             <HeroPoints
               items={[
-                "**Same teacher** from your first class to your last.",
-                "**Weekly review** of your speaking, with the Bolo practice app.",
-                <Link
-                  key="compare"
-                  to="/english-institute-comparison-india"
-                  className="font-bold text-sunshine underline underline-offset-4"
-                >
-                  Compare us with other institutes
-                </Link>,
+                {
+                  icon: "teacher",
+                  lead: "Same teacher",
+                  rest: "from your first class to your last",
+                },
+                {
+                  icon: "review",
+                  lead: "Weekly review",
+                  rest: "of your speaking, with the Bolo app",
+                },
+                {
+                  icon: "compass",
+                  lead: "Compare us",
+                  rest: "with other institutes in India",
+                  to: "/english-institute-comparison-india",
+                },
               ]}
             />
             <HeroStats

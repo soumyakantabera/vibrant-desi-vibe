@@ -1,33 +1,39 @@
+import type { HeroPoint } from "@/components/HeroFacts";
 import type { CourseSlug } from "@/lib/fees";
 
-/**
- * The three short lines in each course page head. One row each on a computer
- * (60 characters at most), with the key words between ** ** in bold.
- */
-export const COURSE_LINES: Record<CourseSlug, readonly string[]> = {
+/** The three benefits in each course page head: who it is for, how it works, what is included. */
+export const COURSE_LINES: Record<CourseSlug, readonly HeroPoint[]> = {
   "spoken-english": [
-    "**For you if** you cannot make simple English sentences yet.",
-    "**Explained in Hindi or Bengali** by your teacher.",
-    "**Weekly teacher review** and the Bolo app are included.",
+    { icon: "user", lead: "No sentences yet?", rest: "This course starts from the first one" },
+    {
+      icon: "translate",
+      lead: "In Hindi or Bengali",
+      rest: "The teacher explains in your language",
+    },
+    { icon: "review", lead: "Weekly review", rest: "by your teacher, with the Bolo app" },
   ],
   "communication-fundamentals": [
-    "**For you if** you understand English but cannot speak it.",
-    "**Starts with the basics:** a complete brush-up first.",
-    "**Weekly teacher review** and the Bolo app are included.",
+    { icon: "mic", lead: "Cannot speak yet?", rest: "You understand English, but go silent" },
+    { icon: "book", lead: "Basics first", rest: "A complete brush-up, then speaking" },
+    { icon: "review", lead: "Weekly review", rest: "by your teacher, with the Bolo app" },
   ],
   "intermediate-english": [
-    "**For you if** you speak at work but repeat the same mistakes.",
-    "**30 minutes of grammar,** then an hour of using it.",
-    "**Weekly teacher review** and the Bolo app are included.",
+    {
+      icon: "target",
+      lead: "Same mistakes again?",
+      rest: "You speak at work, but the slips return",
+    },
+    { icon: "pen", lead: "Grammar, then use", rest: "30 minutes to learn it, an hour to use it" },
+    { icon: "review", lead: "Weekly review", rest: "by your teacher, with the Bolo app" },
   ],
   "interactive-speaking": [
-    "**For you if** you freeze in meetings, calls and interviews.",
-    "**No grammar lesson:** you speak in every 90-minute class.",
-    "**Weekly teacher review** and the Bolo app are included.",
+    { icon: "messages", lead: "Freeze in meetings?", rest: "Or in client calls and interviews" },
+    { icon: "mic", lead: "No grammar lesson", rest: "You speak in every 90-minute class" },
+    { icon: "review", lead: "Weekly review", rest: "by your teacher, with the Bolo app" },
   ],
   "gdpi-preparation": [
-    "**For you if** you have an interview or admission date.",
-    "**Private classes first,** then group discussions.",
-    "**Full mock round** in week 4, before the real one.",
+    { icon: "calendar", lead: "Interview date set?", rest: "Or an MBA admission round" },
+    { icon: "teacher", lead: "Private first", rest: "One-to-one classes, then group discussions" },
+    { icon: "trophy", lead: "Full mock round", rest: "In week 4, before the real one" },
   ],
 };

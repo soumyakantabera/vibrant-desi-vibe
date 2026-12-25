@@ -533,7 +533,9 @@ export function CoursePage({
               <>
                 <HeroPoints
                   items={COURSE_LINES[facts.slug].map((l) =>
-                    language ? l.replace("Hindi or Bengali", language.name) : l,
+                    language
+                      ? { ...l, lead: l.lead.replace("Hindi or Bengali", language.name) }
+                      : l,
                   )}
                 />
                 <HeroStats

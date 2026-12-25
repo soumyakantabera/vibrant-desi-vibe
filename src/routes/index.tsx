@@ -114,10 +114,10 @@ const HERO_STATS = [
 ];
 
 const HERO_POINTS = [
-  "**Start from zero** in Hindi or Bengali, or speak under pressure.",
-  "**You speak in every class,** with a teacher review every week.",
-  "**Interview date close?** Take the 4-week interview course.",
-];
+  { icon: "translate", lead: "Start from zero", rest: "The teacher explains in Hindi or Bengali" },
+  { icon: "mic", lead: "Speak in every class", rest: "with a teacher review every week" },
+  { icon: "calendar", lead: "Interview close?", rest: "Take the 4-week interview course" },
+] as const;
 
 function Hero() {
   const video = PROOF_MEDIA.teacherVideo;

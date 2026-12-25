@@ -44,9 +44,9 @@ use the names below, and do not add a new value beside them.
 
 - Flat, solid fills. No gradients on tiles, cards or section backgrounds, and no yellow,
   cream or beige section backgrounds.
-- Page heads: one short paragraph, `HeroPoints` (two to
-  four lines of at most 60 characters, only the key words bold), `HeroStats` (four
-  numbers in small equal tiles), then the buttons. The column is `hero-copy`. No big text tiles.
+- Page heads: one short paragraph, then one card: `HeroPoints` (two to four benefits, each an icon,
+  two to four bold words and one line of at most 45 characters) joined to `HeroStats` (four numbers).
+  Then the buttons. The column is `hero-copy`. No loose lines or big text tiles.
 - Coloured tiles are solid (100%) with plain rounded corners.
 - Phones: a hero snapshot is at most 480px tall and a photo inside the page at most 224px
   (`h-52 md:h-[360px]`). Check at 360px and 390px wide.

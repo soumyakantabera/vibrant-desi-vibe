@@ -31,8 +31,16 @@ function Page() {
         <>
           <HeroPoints
             items={[
-              "**Then your goal,** your deadline and your class timings.",
-              "**A teacher confirms it** live, or from a 2-minute voice note.",
+              {
+                icon: "target",
+                lead: "Then your goal",
+                rest: "your deadline and your class timings",
+              },
+              {
+                icon: "teacher",
+                lead: "A teacher confirms it",
+                rest: "live, or from a 2-minute voice note",
+              },
             ]}
           />
           <HeroStats

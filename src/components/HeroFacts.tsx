@@ -1,15 +1,28 @@
-import type { ReactNode } from "react";
-import { Icon } from "./Icon";
+import { Link, type LinkProps } from "@tanstack/react-router";
+import { Icon, type IconName } from "./Icon";
 
 /**
- * The facts in a page head, the same on every page: short lines for what a
- * learner gets (HeroPoints), then one row of small equal tiles for the numbers
- * (HeroStats), then the buttons. Both are plain list text, so search engines
- * and AI assistants read the same facts as the visitor.
+ * The facts in a page head, the same on every page: one card. Its white top
+ * says what a learner gets (HeroPoints), its coloured foot gives four numbers
+ * (HeroStats), and the buttons follow. Both are plain list text, so search
+ * engines and AI assistants read the same facts as the visitor.
  *
- * Put them in a `hero-copy` column: on phones the lines move under the
- * buttons, so Book a consultation stays on the first screen.
+ * Put them in a `hero-copy` column, HeroPoints straight before HeroStats: on
+ * phones the numbers stay above the buttons and the white part moves under
+ * them, so Book a consultation stays on the first screen.
  */
+export type HeroPoint = {
+  icon?: IconName;
+  /** A person's photo in place of the icon; `lead` is then their name. */
+  photo?: string;
+  /** Two to four words in bold. */
+  lead: string;
+  /** One short line, 45 characters at most. It reads on from the lead. */
+  rest: string;
+  /** Makes the lead a link. */
+  to?: LinkProps["to"];
+};
+
 export type HeroStat = {
   /** The figure, e.g. "About 6". Short: it stays on one line. */
   value: string;
@@ -17,70 +30,73 @@ export type HeroStat = {
   label: string;
 };
 
-/** "**Same teacher** in every class" with the part between ** ** in bold. */
-function bold(text: string): ReactNode {
-  return text.split("**").map((part, i) =>
-    i % 2 ? (
-      <b key={i} className="font-extrabold">
-        {part}
-      </b>
-    ) : (
-      part
-    ),
-  );
-}
-
+/** Solid tile colours in one order, so each benefit matches the number under it. */
 const TILE_BG = ["bg-tile-blue", "bg-tile-violet", "bg-tile-red", "bg-tile-saffron"];
 
-export function HeroPoints({
-  items,
-  tone = "dark",
-  className = "mt-4",
-}: {
-  /** Two to four lines of 60 characters at most, key words between ** **. */
-  items: readonly ReactNode[];
-  tone?: "light" | "dark";
-  className?: string;
-}) {
-  const dark = tone === "dark";
+const COLS: Record<number, string> = {
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3",
+  4: "sm:grid-cols-4",
+};
+
+/** The top of the card: what a learner gets, as icon, bold lead and one short line. */
+export function HeroPoints({ items }: { items: readonly HeroPoint[] }) {
   return (
-    <ul className={`hero-points grid max-w-2xl gap-2 ${className}`}>
-      {items.map((item, i) => (
+    <ul
+      className={`hero-points mt-5 grid max-w-2xl divide-y divide-ink/10 rounded-2xl bg-white px-4 shadow-xl sm:divide-x sm:divide-y-0 sm:rounded-b-none sm:px-0 sm:shadow-none ${COLS[items.length] ?? COLS[3]}`}
+    >
+      {items.map((p, i) => (
         <li
-          key={i}
-          className={`flex items-start gap-2 text-sm font-medium leading-snug ${dark ? "text-white" : "text-ink"}`}
+          key={p.lead}
+          className="flex min-w-0 items-center gap-3 py-3 sm:flex-col sm:items-start sm:gap-2 sm:px-3 sm:py-3.5"
         >
-          <Icon
-            name="check"
-            size={18}
-            className={`mt-0.5 shrink-0 ${dark ? "text-sunshine" : "text-bolo-teal"}`}
-          />
-          <span className="min-w-0">{typeof item === "string" ? bold(item) : item}</span>
+          {p.photo ? (
+            <img
+              src={p.photo}
+              alt={p.lead}
+              width={40}
+              height={40}
+              className="h-10 w-10 shrink-0 rounded-full object-cover object-top"
+            />
+          ) : (
+            <span
+              className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white! ${TILE_BG[i % TILE_BG.length]}`}
+              aria-hidden="true"
+            >
+              <Icon name={p.icon ?? "check"} size={22} />
+            </span>
+          )}
+          <span className="min-w-0">
+            <strong className="block font-display text-base font-extrabold leading-tight text-ink!">
+              {p.to ? (
+                <Link to={p.to} className="text-brand-deep! underline underline-offset-4">
+                  {p.lead}
+                </Link>
+              ) : (
+                p.lead
+              )}
+            </strong>{" "}
+            <span className="mt-0.5 block text-xs font-medium leading-snug text-ink/75!">
+              {p.rest}
+            </span>
+          </span>
         </li>
       ))}
     </ul>
   );
 }
 
-export function HeroStats({
-  items,
-  label,
-  className = "mt-5",
-}: {
-  items: readonly HeroStat[];
-  /** Names the list for screen readers, e.g. "Course facts". */
-  label: string;
-  className?: string;
-}) {
+/** The foot of the card: four numbers. On phones it stands alone above the buttons. */
+export function HeroStats({ items, label }: { items: readonly HeroStat[]; label: string }) {
   return (
     <ul
-      className={`hero-stats grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4 ${className}`}
+      className="hero-stats mt-5 grid max-w-2xl grid-cols-2 overflow-hidden rounded-2xl shadow-xl sm:mt-0 sm:grid-cols-4 sm:rounded-t-none"
       aria-label={label}
     >
       {items.map((s, i) => (
         <li
           key={s.label}
-          className={`min-w-0 rounded-xl px-3 py-2.5 text-white ${TILE_BG[i % TILE_BG.length]}`}
+          className={`min-w-0 px-3 py-2.5 text-white ${TILE_BG[i % TILE_BG.length]}`}
         >
           <strong className="block whitespace-nowrap font-display text-lg font-extrabold leading-tight text-white!">
             {s.value}

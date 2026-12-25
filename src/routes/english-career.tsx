@@ -86,9 +86,13 @@ function Page() {
             </p>
             <HeroPoints
               items={[
-                "**New to English?** Basic Spoken English, in Hindi or Bengali.",
-                "**At work:** meetings, calls and emails in Business English.",
-                "**Interview date close?** Take the 4-week GDPI course.",
+                {
+                  icon: "translate",
+                  lead: "New to English?",
+                  rest: "Basic Spoken English, in Hindi or Bengali",
+                },
+                { icon: "messages", lead: "English at work", rest: "Meetings, calls and emails" },
+                { icon: "calendar", lead: "Interview close?", rest: "Take the 4-week GDPI course" },
               ]}
             />
             <HeroStats

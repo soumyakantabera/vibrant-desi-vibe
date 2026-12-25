@@ -96,9 +96,21 @@ function Page() {
             </p>
             <HeroPoints
               items={[
-                "**Which course fits,** what it costs and what it asks of you.",
-                "**Practice** for group discussions, HR rounds and meetings.",
-                "**Stop translating** from Hindi or Bengali in your head.",
+                {
+                  icon: "compass",
+                  lead: "Which course fits",
+                  rest: "what it costs and what it asks of you",
+                },
+                {
+                  icon: "messages",
+                  lead: "Real practice",
+                  rest: "for group discussions and HR rounds",
+                },
+                {
+                  icon: "translate",
+                  lead: "Stop translating",
+                  rest: "from Hindi or Bengali in your head",
+                },
               ]}
             />
             <HeroStats

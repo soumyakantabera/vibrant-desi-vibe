@@ -91,9 +91,17 @@ function Page() {
             </p>
             <HeroPoints
               items={[
-                "**Career switches,** bank promotions and client meetings.",
-                "**Tax desks and court briefs,** in English.",
-                "**Same teacher** in every live online class.",
+                {
+                  icon: "trend",
+                  lead: "Career switches",
+                  rest: "bank promotions and client meetings",
+                },
+                {
+                  icon: "pen",
+                  lead: "English on the job",
+                  rest: "at tax desks and in court briefs",
+                },
+                { icon: "teacher", lead: "Same teacher", rest: "in every live online class" },
               ]}
             />
             <HeroStats

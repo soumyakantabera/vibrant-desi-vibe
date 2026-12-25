@@ -142,6 +142,16 @@ const TIMETABLE = SELL_ORDER.map((slug) => ({
     .join(", "),
 }));
 
+/** The four teachers, with the course each one leads. */
+const HERO_TEACHERS = (
+  [
+    ["sunanda", "teaches Intermediate English"],
+    ["sneha", "teaches Basic Spoken English"],
+    ["aryakanya", "teaches Communication Fundamentals"],
+    ["janvi", "teaches Interactive Speaking"],
+  ] as const
+).map(([id, rest]) => ({ photo: EDUCATORS[id].image, lead: EDUCATORS[id].name, rest }));
+
 function Page() {
   return (
     <Layout
@@ -165,14 +175,7 @@ function Page() {
               Sunanda Dey leads the Learn With Smile teachers. Every batch keeps the same teacher
               from the first class to the last.
             </p>
-            <HeroPoints
-              items={[
-                "**Sunanda Dey** teaches Intermediate English Communication.",
-                "**Sneha C.** teaches Basic Spoken English.",
-                "**Aryakanya H.** teaches Communication Fundamentals.",
-                "**Janvi B.** teaches Interactive Speaking.",
-              ]}
-            />
+            <HeroPoints items={HERO_TEACHERS} />
             <HeroStats
               label="The teaching team in numbers"
               items={[
