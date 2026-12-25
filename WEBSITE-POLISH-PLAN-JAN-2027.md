@@ -83,23 +83,26 @@ These are page measurements. They do not forecast rankings or leads.
 
 ## 3. Phase 2: speed (built)
 
-Target: main picture or text under 2.5 seconds on a simulated slow phone, on four pages. **Met on all four.**
+Target: main picture or text under 2.5 seconds on a simulated slow phone, on five pages. **Met on all five.**
 
-Test: 390px wide, 4x CPU slowdown, 1.6 Mbps, 150 ms latency, gzip on. Three runs each, middle value shown. "Before" is `main` at 2a50901, measured in the same session.
+Test: 390px wide, 4x CPU slowdown, 1.6 Mbps, 150 ms latency, gzip on. Three runs each, middle value shown. "Before" is `main` at 2a50901 (course pages merged), measured in the same session.
 
 | Page | Main picture or text (LCP) | Photo shown and steady | Page answers a tap | Downloaded |
 | --- | ---: | ---: | ---: | ---: |
-| `/` | 2.48 s → **2.04 s** | 4.07 s → **2.20 s** | 3.73 s → **3.04 s** | 622 → 539 KB |
-| `/course-gdpi-preparation` | 2.35 s → **2.00 s** | 4.46 s → **2.06 s** | 4.59 s → **3.21 s** | 622 → 511 KB |
-| `/blog/english-for-office-meetings` | 1.94 s → 1.92 s | 4.26 s → **2.10 s** | 4.06 s → **3.52 s** | 642 → 522 KB |
-| `/english-class-fees-india` | 2.00 s → 1.99 s | 3.44 s → **2.13 s** | 4.44 s → **3.40 s** | 631 → 548 KB |
+| `/` | 2.45 s → **1.98 s** | 4.12 s → **2.16 s** | 3.78 s → **3.04 s** | 622 → 509 KB |
+| `/course-gdpi-preparation` | 2.29 s → **1.86 s** | 3.43 s → **2.04 s** | 4.43 s → **3.12 s** | 622 → 518 KB |
+| `/blog/english-for-office-meetings` | 1.92 s → 1.92 s | 3.26 s → **2.11 s** | 4.10 s → **3.48 s** | 642 → 488 KB |
+| `/english-class-fees-india` | 1.99 s → 1.89 s | 3.50 s → **2.12 s** | 4.51 s → **3.36 s** | 631 → 515 KB |
+| `/course-interactive-speaking` | 2.32 s → **1.97 s** | 3.33 s → **2.12 s** | 4.16 s → **3.41 s** | 584 → 500 KB |
 
-The first baseline, taken before any change, was 2.58, 2.42, 1.95 and 2.06 seconds. The fees page swings between runs on the old code: 2.0 to 2.9 seconds.
+The first baseline, taken before any change on four pages, was 2.58, 2.42, 1.95 and 2.06 seconds. The fees page swings between runs on the old code: 2.0 to 2.9 seconds.
 
 1. **Page data is out of the shared script.** It went from 232 KB to 128 KB. Small facts live in `src/lib/site-facts.ts`, page FAQs in `src/content/faqs/`. Import facts from there, not from `src/lib/seo.ts`, or the whole file comes back into every page. The LCP score did not move.
 2. **The page is no longer rebuilt after it loads** (`src/main.tsx` uses `hydrateRoot`). No hydration errors on 118 pages. The photo used to appear, then blink when the page was rebuilt. Now it stays. Pages also answer taps sooner. The LCP score did not move.
 3. **IndexNow sends only what changed**: pages with a new date, new pages, and new redirects. The deploy compares with the live site before it publishes.
 4. **Extra: the hero photo no longer fades in twice.** This is what moved the LCP score. On its own a visitor would hardly notice it (under 0.1 second).
+5. **Course examples load only on the six course pages.** Every page used to fetch Communication Fundamentals in advance, which brought `src/lib/course-examples.ts` with it. That saves 30 KB a page. The first tap on that course now takes about 0.70 s, not 0.52 s, on the slow phone.
+6. **More for AI assistants** (owner's request). `llms.txt` now holds the full facts, "not for" line and class examples of the four monthly courses. Order in the AI files: Basic, Fundamentals and Interactive, then Intermediate, then GDPI.
 
 Tried and dropped: a lower priority for the main script. No clear gain.
 
