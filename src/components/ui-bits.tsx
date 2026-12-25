@@ -119,7 +119,9 @@ export function FeatureCard({
         <Icon name={icon} size={20} />
       </div>
       <h3 className={`mb-2 font-display text-lg font-bold ${titleMap[color]}`}>{title}</h3>
-      <p className="flex-1 text-sm leading-relaxed text-ink/85">{children}</p>
+      {/* A div: some cards pass paragraphs, and a <p> inside a <p> is rewritten by
+          the browser, so React then finds different markup. */}
+      <div className="flex-1 text-sm leading-relaxed text-ink/85">{children}</div>
     </div>
   );
 }
