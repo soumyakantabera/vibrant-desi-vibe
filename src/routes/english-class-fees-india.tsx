@@ -16,7 +16,7 @@ const PATH = "/english-class-fees-india";
  * This is a content revision date, not the build date: rebuilding unchanged
  * code must not claim that the research was reviewed again.
  */
-const UPDATED = "2026-10-24";
+const UPDATED = "2026-12-25";
 
 // The literal, not PATH: @tanstack/router-plugin statically analyses this
 // call to generate the route tree and cannot follow a constant. With a
@@ -63,10 +63,10 @@ function Page() {
       h1={
         <>
           Online English Class Fees in India 2026 — From{" "}
-          <span className="text-sunshine">₹1,399/mo, inclusive of taxes · About 6 learners</span>
+          <span className="text-sunshine">₹1,199/mo, inclusive of taxes · About 6 learners</span>
         </>
       }
-      standfirst="Group classes ₹800–₹3,000/mo, 1:1 ₹100–₹2,000/session, apps ₹300–₹800/mo — priced honestly. Learn With Smile Communication Fundamentals: ₹1,399/mo, 3 classes a week, about 6 learners, inclusive of taxes."
+      standfirst="Group classes ₹800–₹3,000/mo, 1:1 ₹100–₹2,000/session, apps ₹300–₹800/mo — priced honestly. Learn With Smile: Basic Spoken English ₹1,199/mo, Communication Fundamentals ₹1,399/mo, about 6 learners, inclusive of taxes."
       heroImage={IMG.studentLaptop}
       heroAlt="Indian learner comparing online English class fees on a laptop"
       lastUpdated={UPDATED}

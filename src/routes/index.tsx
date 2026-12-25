@@ -27,6 +27,7 @@ import {
   type CourseSlug,
 } from "@/lib/fees";
 import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
+import { OFFICE_FACT, SMALL_BATCH_FACT } from "@/lib/hero-facts";
 import { COURSE_ICON } from "@/lib/course-icon";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 
@@ -108,18 +109,18 @@ function Home() {
 
 /* 1 ─ Hero ─────────────────────────────────────────────────────────────── */
 
-/** The numbers in the hero. No fee here: the hero sells the consultation. */
+/** What people come for, in the words they search. No fee here: the hero sells the consultation. */
 const HERO_STATS = [
-  { value: `${SELL_ORDER.length} courses`, label: "live online, 4 of them monthly" },
-  { value: "About 6", label: "learners in a monthly batch" },
-  { value: "2 or 3", label: "live classes a week" },
-  { value: "500+", label: "learners taught in 7 years" },
+  { value: "Job interviews", label: "HR rounds and group discussions" },
+  OFFICE_FACT,
+  { value: "Hindi, Bengali", label: "help to speak English from zero" },
+  SMALL_BATCH_FACT,
 ];
 
 const HERO_POINTS = [
-  { icon: "translate", lead: "Start from zero", rest: "The teacher explains in Hindi or Bengali" },
   { icon: "mic", lead: "Speak in every class", rest: "with a teacher review every week" },
-  { icon: "calendar", lead: "Interview close?", rest: "Take the 4-week interview course" },
+  { icon: "play", lead: "Practise any time", rest: "in the Bolo app, included in the fee" },
+  { icon: "rupee", lead: "Pay month by month", rest: "for monthly courses, with no auto-debit" },
 ] as const;
 
 function Hero() {
@@ -148,7 +149,7 @@ function Hero() {
             to learners aged 16 and above across India.
           </p>
           <HeroPoints items={HERO_POINTS} />
-          <HeroStats items={HERO_STATS} label="Learn With Smile in numbers" />
+          <HeroStats items={HERO_STATS} label="What Learn With Smile teaches, and how" />
           <div className="mt-6" data-cta-location="hero">
             {/* The tiles carry the facts, so only the voice-note line is
                 left here. The desktop snapshot stands in for it; with a teacher

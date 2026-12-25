@@ -45,7 +45,10 @@ use the names below, and do not add a new value beside them.
 - Flat, solid fills. No gradients on tiles, cards or section backgrounds, and no yellow,
   cream or beige section backgrounds.
 - Page heads: one short paragraph, then one card: `HeroPoints` (two to four benefits, each an icon,
-  two to four bold words and one line of at most 45 characters) joined to `HeroStats` (four numbers).
+  two to four bold words and one line of at most 45 characters) joined to `HeroStats` (four facts).
+  Each `HeroStats` tile is a fact people search for, in their words: fee, course length, batch size,
+  Hindi or Bengali help, interviews, office English. At most 14 characters in bold and a line of at
+  most 40. Never a count of our own courses, guides or articles. Shared tiles: `src/lib/hero-facts.ts`.
   Then the buttons. The column is `hero-copy`. No loose lines or big text tiles.
 - Coloured tiles are solid (100%) with plain rounded corners.
 - Phones: a hero snapshot is at most 480px tall and a photo inside the page at most 224px

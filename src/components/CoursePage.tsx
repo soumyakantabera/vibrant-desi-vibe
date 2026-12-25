@@ -31,6 +31,7 @@ import { CourseSnapshot, RoadSign } from "@/components/snapshots/CourseSnapshots
 import { CourseLadder, Roadmap, type CourseVisuals } from "@/components/CourseVisuals";
 import { COURSE_LINES } from "@/lib/course-lines";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
+import { SMALL_BATCH_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { LevelBar } from "@/components/LevelBar";
 import { waConsult } from "@/lib/whatsapp";
@@ -544,10 +545,10 @@ export function CoursePage({
                     { value: facts.display, label: "a month, taxes included" },
                     {
                       value: `${facts.perWeek} a week`,
-                      label: `live classes, ${facts.classMinutes} minutes each`,
+                      label: `live online classes, ${facts.classMinutes} minutes each`,
                     },
-                    { value: "About 6", label: "learners in a batch" },
-                    { value: facts.stayShort, label: "extend if you need more time" },
+                    SMALL_BATCH_FACT,
+                    { value: facts.stayShort, label: "course length, extend if you need" },
                   ]}
                 />
               </>

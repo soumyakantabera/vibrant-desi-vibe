@@ -170,9 +170,9 @@ function Hero() {
           <HeroStats
             label="GDPI and interview course: classes, length and fee"
             items={[
-              { value: "4 private", label: "one-to-one classes first" },
-              { value: "9 group", label: "classes with 6–8 learners" },
-              { value: "4 weeks", label: "before your interview date" },
+              { value: "4 private", label: "one-to-one interview classes" },
+              { value: "9 group", label: "discussion classes with 6–8 learners" },
+              { value: "4 weeks", label: "timed to end before your interview" },
               { value: GDPI.feeText, label: "once, taxes included" },
             ]}
           />
