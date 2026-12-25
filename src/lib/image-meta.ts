@@ -14,6 +14,16 @@
 export type ImageMeta = { blur: string; w: number; h: number };
 
 export const IMAGE_META: Record<string, ImageMeta> = {
+  "brochure-cover.jpg": {
+    blur: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JaAC06CGg9jSYsqvP2cAA/ss30RF/pMb0tMXbyeZtnyFgS2BfsarpXZCU8Q/X+rofcd1csjEUJcukDijHTvEKII0vhfiit9+ZXSmdDNj9fDmz9BzgyIhdvBLhktKP2k/B6NHRDHpqbauuzqAAAA==",
+    w: 1120,
+    h: 630,
+  },
+  "brochure-courses.jpg": {
+    blur: "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoYAA4APu1iqk4ppaQiMAgBMB2JZwAAW42E0WWJVKDoVAAA/u1vOAO13DpXVhfFTCHU8Su5C0Ptkv6CSAb+dRgDp3mqpxCYw8gAAA==",
+    w: 1120,
+    h: 630,
+  },
   "business-english.jpg": {
     blur: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoWAA8APzmGulOvKSWisAgB4CcJYwC2yBuTffuafUh5mxVo8AD+jy5gDacKNI8oBU3RUBzizgP7gcsdq+OfXfHjj/OMD+4ETfm/jBkUCt0/mOcq3PwAAA==",
     w: 1280,

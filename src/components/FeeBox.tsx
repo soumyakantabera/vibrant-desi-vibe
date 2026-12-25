@@ -1,6 +1,6 @@
 import { ConsultCta } from "./ConsultCta";
 import { Icon } from "./Icon";
-import { LINEUP, fullCourseText, perHourText, type FeeSlug } from "@/lib/fees";
+import { ADMISSION, LINEUP, fullCourseText, perHourText, type FeeSlug } from "@/lib/fees";
 import { waConsult } from "@/lib/whatsapp";
 
 /**
@@ -50,11 +50,11 @@ export function FeeBox({ slug }: { slug: FeeSlug }) {
           <strong className="font-display text-4xl font-extrabold leading-none text-ink">
             {c.display}
           </strong>
-          <span className="font-semibold text-ink/75">a month, all-inclusive</span>
+          <span className="font-semibold text-ink/75">a month, taxes included</span>
         </p>
         {/* The whole cost, so nobody has to ask: total and price per live hour. */}
         <p className="mt-2 text-sm leading-relaxed text-ink/85">
-          {`${c.stayShort}: ${fullCourseText(c)} in total, paid one month at a time.`}
+          {`${c.stayShort}: ${fullCourseText(c)} in class fees, paid one month at a time, plus a one-time ${ADMISSION.display} admission.`}
           {perHour && ` ${perHour} for each live class hour.`}
         </p>
         <ConsultCta

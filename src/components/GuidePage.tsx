@@ -182,7 +182,7 @@ export function GuidePage({
           {beforeBody}
           {shortAnswer && <ShortAnswer id="short-answer" text={shortAnswer} />}
           <ArticleToc items={toc} />
-          <ArticleBody body={body} waMessage={waMessage} />
+          <ArticleBody body={body} waMessage={waMessage} brochure />
           <div lang="en-IN">
             <CourseFitCheck end={endBox} />
             <p className="mt-6 text-sm text-ink/80">

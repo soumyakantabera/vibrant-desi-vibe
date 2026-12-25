@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CourseExamples, CourseFacts } from "@/components/course/CourseFacts";
+import { BrochureBand } from "@/components/Brochure";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SectionHeader } from "@/components/ui-bits";
@@ -537,7 +538,8 @@ export function CoursePage({
                     icon: "rupee",
                     tone: "sun",
                     top: facts.display,
-                    sub: facts.perWeek === null ? "once, all-inclusive" : "a month, all-inclusive",
+                    sub:
+                      facts.perWeek === null ? "once, taxes included" : "a month, taxes included",
                   },
                   {
                     icon: "calendar",
@@ -672,6 +674,8 @@ export function CoursePage({
             lead={story ? <CourseTimeline slug={feeKey as CourseSlug} /> : undefined}
           />
         )}
+
+        <BrochureBand on="auto" />
 
         {/* OUTCOMES */}
         <section className="section" id="outcomes">

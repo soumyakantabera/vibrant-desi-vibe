@@ -1,5 +1,7 @@
+import { Fragment } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
@@ -92,32 +94,31 @@ function Page() {
       {GUIDE_GROUPS.map((group, gi) => {
         const cards = GUIDE_CARDS.filter((g) => g.group === group.id);
         return (
-          <section
-            key={group.id}
-            className={`section ${gi % 2 ? "bg-paper" : "bg-white"}`}
-            id={group.id}
-          >
-            <div className="container-x">
-              <SectionHeader eyebrow="Guides" title={group.title} subtitle={group.blurb} />
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {cards.map((g, i) => (
-                  <Link
-                    key={g.to}
-                    to={g.to}
-                    className={`group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition hover:shadow-xl ${tone(i).soft} ${tone(i).border}`}
-                  >
-                    <h3 className="font-display text-lg font-extrabold leading-tight text-ink">
-                      {g.title}
-                    </h3>
-                    <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">{g.sub}</p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-display font-bold text-brand-deep">
-                      Read guide <Icon name="arrow-right" size={14} />
-                    </span>
-                  </Link>
-                ))}
+          <Fragment key={group.id}>
+            {gi === Math.floor(GUIDE_GROUPS.length / 2) && <BrochureBand />}
+            <section className={`section ${gi % 2 ? "bg-paper" : "bg-white"}`} id={group.id}>
+              <div className="container-x">
+                <SectionHeader eyebrow="Guides" title={group.title} subtitle={group.blurb} />
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {cards.map((g, i) => (
+                    <Link
+                      key={g.to}
+                      to={g.to}
+                      className={`group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition hover:shadow-xl ${tone(i).soft} ${tone(i).border}`}
+                    >
+                      <h3 className="font-display text-lg font-extrabold leading-tight text-ink">
+                        {g.title}
+                      </h3>
+                      <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">{g.sub}</p>
+                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-display font-bold text-brand-deep">
+                        Read guide <Icon name="arrow-right" size={14} />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          </Fragment>
         );
       })}
       <FaqSection faqs={GUIDES_FAQS} title="Before you pick a guide" />

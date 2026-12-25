@@ -234,7 +234,7 @@ export const body: ArticleBody = [
   },
   {
     t: "bars",
-    title: "What each course costs in full",
+    title: "Class fees for the whole course",
     unit: "₹, inclusive of taxes",
     rows: SELL_ORDER.map((slug) => {
       const c = LINEUP[slug];
@@ -249,7 +249,7 @@ export const body: ArticleBody = [
       };
     }),
     caption:
-      "Monthly courses are paid one month at a time and can be extended if you need more time.",
+      "Monthly courses are paid one month at a time and can be extended if you need more time. They also have a one-time ₹399 admission.",
     say: "Compare the whole course, not just the monthly number.",
     source: "Learn With Smile fee list and programme lengths, December 2026.",
   },

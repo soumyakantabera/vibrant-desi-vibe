@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { pageHead } from "@/lib/seo";
@@ -33,6 +34,7 @@ function BoloPage() {
       <BoloTryIt />
       <WeekStrip />
       <VideoLibrary />
+      <BrochureBand />
       <TipsTiles />
       <ReviewLoop />
       <BoloLevels />

@@ -4,6 +4,7 @@ import { WHY_US_FAQS } from "@/content/faqs/why-us";
 import { RATING } from "@/lib/rating";
 import { pageHead } from "@/lib/seo";
 import { RATING_DISPLAY } from "@/lib/site-facts";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader, FeatureCard, GuidesStrip, CoverageStrip } from "@/components/ui-bits";
@@ -179,6 +180,8 @@ function Page() {
           </p>
         </div>
       </section>
+
+      <BrochureBand />
 
       <section className="section bg-paper" id="what-you-get">
         <div className="container-x">

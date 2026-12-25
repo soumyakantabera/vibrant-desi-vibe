@@ -1,5 +1,6 @@
 import { FROM_FEE, LINEUP, SELL_ORDER } from "@/lib/fees";
 import { ConsultCta } from "@/components/ConsultCta";
+import { BrochureBand } from "@/components/Brochure";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import {
@@ -217,6 +218,8 @@ function Page() {
           <EducatorCard educator={EDUCATORS.sunanda} />
         </div>
       </section>
+
+      <BrochureBand />
 
       <section className="section bg-paper" aria-labelledby="co-educators-heading">
         <div className="container-x">

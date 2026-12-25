@@ -52,7 +52,7 @@ function pageFacts(course: { name: string; fee: string; path: string }): readonl
     {
       ...FACT_BLOCKS[2],
       top: course.fee,
-      sub: gdpi ? "taxes included" : "all-inclusive, paid monthly",
+      sub: gdpi ? "taxes included" : "taxes included, paid monthly",
     },
   ];
 }

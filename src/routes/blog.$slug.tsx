@@ -109,7 +109,7 @@ function BlogPostPage() {
             />
           )}
           <ArticleToc items={toc} />
-          <ArticleBody body={body} waMessage={waMessage} />
+          <ArticleBody body={body} waMessage={waMessage} brochure />
           <CourseFitCheck
             slugs={fitSlugsFromCoursePaths(post.relatedCourses)}
             end={articleEnd(body)}

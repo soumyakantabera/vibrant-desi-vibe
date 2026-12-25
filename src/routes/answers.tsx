@@ -1,5 +1,7 @@
+import { Fragment } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { Icon } from "@/components/Icon";
@@ -90,54 +92,56 @@ function Page() {
       </section>
 
       {courses.map((c, i) => (
-        <section
-          key={c.slug}
-          className={`section-tight ${i % 2 ? "bg-white" : "bg-paper"}`}
-          id={`course-${c.slug}`}
-        >
-          <div className="container-x max-w-5xl">
-            <div className="rounded-2xl border border-border bg-white p-5 md:p-7">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="section-title text-ink">
-                  <a href={c.path} className="hover:underline">
-                    {c.title}
-                  </a>
-                </h2>
-                <span className="font-display font-bold text-brand-deep">{c.price}</span>
-              </div>
-              <div className="mt-5 grid gap-6 md:grid-cols-2">
-                {GROUPS.map((g) => {
-                  const items = c.links.filter((l) => l.kind === g.kind);
-                  if (!items.length) return null;
-                  return (
-                    <div key={g.kind} className={g.kind === "faq" ? "md:col-span-2" : ""}>
-                      <h3 className="text-xs font-display font-bold uppercase tracking-[0.14em] text-ink/60">
-                        {g.title}
-                      </h3>
-                      <ul className="mt-2 space-y-1.5 text-sm">
-                        {items.map((l) => (
-                          <li key={l.href}>
-                            <a
-                              href={l.href}
-                              className="inline-flex items-start gap-1.5 text-ink/85 hover:text-brand-deep hover:underline"
-                            >
-                              <Icon
-                                name="arrow-right"
-                                size={14}
-                                className="mt-0.5 shrink-0 text-brand"
-                              />
-                              <span>{l.label}</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
+        <Fragment key={c.slug}>
+          {i === Math.ceil(courses.length / 2) && <BrochureBand />}
+          <section
+            className={`section-tight ${i % 2 ? "bg-white" : "bg-paper"}`}
+            id={`course-${c.slug}`}
+          >
+            <div className="container-x max-w-5xl">
+              <div className="rounded-2xl border border-border bg-white p-5 md:p-7">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <h2 className="section-title text-ink">
+                    <a href={c.path} className="hover:underline">
+                      {c.title}
+                    </a>
+                  </h2>
+                  <span className="font-display font-bold text-brand-deep">{c.price}</span>
+                </div>
+                <div className="mt-5 grid gap-6 md:grid-cols-2">
+                  {GROUPS.map((g) => {
+                    const items = c.links.filter((l) => l.kind === g.kind);
+                    if (!items.length) return null;
+                    return (
+                      <div key={g.kind} className={g.kind === "faq" ? "md:col-span-2" : ""}>
+                        <h3 className="text-xs font-display font-bold uppercase tracking-[0.14em] text-ink/60">
+                          {g.title}
+                        </h3>
+                        <ul className="mt-2 space-y-1.5 text-sm">
+                          {items.map((l) => (
+                            <li key={l.href}>
+                              <a
+                                href={l.href}
+                                className="inline-flex items-start gap-1.5 text-ink/85 hover:text-brand-deep hover:underline"
+                              >
+                                <Icon
+                                  name="arrow-right"
+                                  size={14}
+                                  className="mt-0.5 shrink-0 text-brand"
+                                />
+                                <span>{l.label}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </Fragment>
       ))}
 
       <FaqSection

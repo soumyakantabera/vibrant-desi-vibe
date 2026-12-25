@@ -1,3 +1,4 @@
+import { BrochureBand } from "@/components/Brochure";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
@@ -111,6 +112,8 @@ export function LegalPage({ path }: { path: LegalDoc["path"] }) {
           </nav>
         </div>
       </article>
+
+      <BrochureBand />
 
       <FaqSection
         faqs={FAQS[path]}
