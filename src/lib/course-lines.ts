@@ -20,7 +20,7 @@ export const COURSE_LINES: Record<CourseSlug, readonly HeroPoint[]> = {
   "intermediate-english": [
     {
       icon: "target",
-      lead: "Same mistakes again?",
+      lead: "Same mistakes?",
       rest: "You speak at work, but the slips return",
     },
     { icon: "pen", lead: "Grammar, then use", rest: "30 minutes to learn it, an hour to use it" },

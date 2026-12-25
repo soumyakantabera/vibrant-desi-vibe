@@ -73,14 +73,14 @@ export function ConsultCta({
             <span className="leading-tight">
               {DEMO_CTA}
               {levelTest && (
-                <span className="block text-[13px] font-semibold sm:hidden">
+                <span className="consult-sub-in block text-[13px] font-semibold sm:hidden">
                   {CONSULT_SUBTITLE}
                 </span>
               )}
             </span>
           </Link>
           <p
-            className={`${levelTest ? "hidden sm:block" : ""} mt-1.5 text-center text-[13px] font-semibold ${sub}`}
+            className={`${levelTest ? "consult-sub-out hidden sm:block" : ""} mt-1.5 text-center text-[13px] font-semibold ${sub}`}
           >
             {CONSULT_SUBTITLE}
           </p>
