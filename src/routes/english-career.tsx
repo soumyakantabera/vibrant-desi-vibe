@@ -80,10 +80,10 @@ function Page() {
             </h1>
             <p className="mt-5 text-base md:text-lg text-white">
               Four monthly live courses for learners who want to speak English, not just read it:
-              Basic Spoken English, Communication Fundamentals, Intermediate English Communication
-              and Interactive Speaking, plus the 4-week GDPI & Interview Preparation course.
-              Business English (meetings, calls and emails) is taught inside Interactive Speaking
-              and Intermediate. From ₹1,199/month, inclusive of taxes.
+              Basic Spoken English, Communication Fundamentals, Interactive Speaking and
+              Intermediate English Communication, plus the 4-week GDPI & Interview Preparation
+              course. Business English (meetings, calls and emails) is taught inside Interactive
+              Speaking and Intermediate. From ₹1,199/month, inclusive of taxes.
             </p>
             <p className="mt-3 text-sm text-white/90 max-w-2xl">
               For learners 16+: about 6 learners, the same teacher, 2 or 3 live classes a week. Not
@@ -109,7 +109,7 @@ function Page() {
           <SectionHeader
             eyebrow="Clear Categories"
             title="Live courses in small rooms · From ₹1,199/month, inclusive of taxes"
-            subtitle="Basic Spoken English, Communication Fundamentals, Intermediate English Communication, Interactive Speaking and GDPI & Interview Preparation. Pick the outcome, then the fee and format."
+            subtitle="Basic Spoken English, Communication Fundamentals, Interactive Speaking, Intermediate English Communication and GDPI & Interview Preparation. Pick the outcome, then the fee and format."
           />
           <div className="space-y-10">
             {COURSE_CATEGORIES.map((group) => (
@@ -227,7 +227,7 @@ function Page() {
         faqs={ENGLISH_CAREER_FAQS}
         eyebrow="Course FAQs"
         title="Choosing Between Our Courses"
-        subtitle="Basic, Fundamentals, Intermediate, Interactive or GDPI & Interview Preparation? Start here."
+        subtitle="Basic, Fundamentals, Interactive, Intermediate or GDPI & Interview Preparation? Start here."
         waMessage="Hi, I want a course consultation to choose my spoken English course."
       />
     </Layout>

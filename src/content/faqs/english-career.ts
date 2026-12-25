@@ -4,7 +4,7 @@ import type { Faq } from "@/lib/site-facts";
 export const ENGLISH_CAREER_FAQS: Faq[] = [
   {
     q: "Which English course should I choose?",
-    a: "Basic Spoken English (₹1,199/month, 2 × 90 min a week) if you are starting out and want it explained in Hindi or Bengali. Communication Fundamentals (₹1,399/month, 3 × 60 min a week, 12 sessions a month) if you learnt English at school and lost it: it starts with a full brush-up. Intermediate English Communication (₹1,999/month, 2 × 90 min a week) if simple sentences work but grammar and flow do not. Interactive Speaking (₹1,599/month, 2 × 90 min a week) if you know the words and freeze, or for meetings and client calls. GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) for a group discussion or interview coming up.",
+    a: "Basic Spoken English (₹1,199/month, 2 × 90 min a week) if you are starting out and want it explained in Hindi or Bengali. Communication Fundamentals (₹1,399/month, 3 × 60 min a week, 12 sessions a month) if you learnt English at school and lost it: it starts with a full brush-up. Interactive Speaking (₹1,599/month, 2 × 90 min a week) if you know the words and freeze, or for meetings and client calls. Intermediate English Communication (₹1,999/month, 2 × 90 min a week) if simple sentences work but grammar and flow do not. GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) for a group discussion or interview coming up.",
   },
   {
     q: "What does each course cost?",

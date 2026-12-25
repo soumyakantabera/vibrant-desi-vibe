@@ -1060,8 +1060,8 @@ export function MarketCompare() {
 const PLAN_ORDER: FeeSlug[] = [
   "spoken-english",
   "communication-fundamentals",
-  "intermediate-english",
   "interactive-speaking",
+  "intermediate-english",
 ];
 
 type PlanCopy = {

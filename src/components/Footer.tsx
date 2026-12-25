@@ -24,8 +24,8 @@ const COURSES = [
   { to: "/course-spoken-english-hindi", label: "Basic: Hindi to English" },
   { to: "/course-spoken-english-bengali", label: "Basic: Bengali to English" },
   { to: "/course-communication-fundamentals", label: "Communication Fundamentals" },
-  { to: "/course-intermediate-english", label: "Intermediate English Communication" },
   { to: "/course-interactive-speaking", label: "Interactive Speaking" },
+  { to: "/course-intermediate-english", label: "Intermediate English Communication" },
   { to: "/course-gdpi-preparation", label: "GDPI & Interview Preparation" },
   { to: "/bolo", label: "Bolo practice library" },
 ];

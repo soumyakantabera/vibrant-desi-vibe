@@ -1,4 +1,4 @@
-import { FROM_FEE, LINEUP, LINEUP_ORDER } from "@/lib/fees";
+import { FROM_FEE, LINEUP, SELL_ORDER } from "@/lib/fees";
 import { ConsultCta } from "@/components/ConsultCta";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -134,7 +134,7 @@ function EducatorCard({ educator: e, reverse }: { educator: Educator; reverse?: 
 }
 
 /** First names per course, for the blackboard. */
-const TIMETABLE = LINEUP_ORDER.map((slug) => ({
+const TIMETABLE = SELL_ORDER.map((slug) => ({
   course: LINEUP[slug].name,
   teachers: educatorsForCourse(slug)
     .map((e) => e.name.split(" ")[0])

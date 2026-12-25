@@ -8,7 +8,7 @@ import { Icon, type IconName } from "@/components/Icon";
 import { ProofVideo } from "@/components/ProofVideo";
 import { SmartImage } from "@/components/SmartImage";
 import { IMG } from "@/lib/images";
-import { LINEUP, LINEUP_ORDER, type CourseSlug } from "@/lib/fees";
+import { LINEUP, SELL_ORDER, type CourseSlug } from "@/lib/fees";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 import { RATING } from "@/lib/rating";
 import { KOLKATA_FAQS } from "@/content/faqs/kolkata";
@@ -221,7 +221,7 @@ function Page() {
           <p className="eyebrow">Courses</p>
           <h2 className="section-title mt-2">Five courses, the same fee as anywhere in India</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {LINEUP_ORDER.map((slug, i) => {
+            {SELL_ORDER.map((slug, i) => {
               const c = LINEUP[slug];
               const t = tone(i);
               return (

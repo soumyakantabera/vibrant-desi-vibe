@@ -22,8 +22,8 @@ import { LINEUP } from "@/lib/fees";
 export const FIT_COURSE_SLUGS = [
   "spoken-english",
   "communication-fundamentals",
-  "intermediate-english",
   "interactive-speaking",
+  "intermediate-english",
 ] as const;
 export type FitCourseSlug = (typeof FIT_COURSE_SLUGS)[number];
 
@@ -113,7 +113,7 @@ export function fitSlugsForPath(path: string): FitCourseSlug[] {
     return ["interactive-speaking", "intermediate-english"];
   }
   if (/workplace|working-professional/.test(p)) {
-    return ["intermediate-english", "interactive-speaking"];
+    return ["interactive-speaking", "intermediate-english"];
   }
   if (/beginner|hindi|bengali/.test(p)) {
     return ["spoken-english", "communication-fundamentals"];

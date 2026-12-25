@@ -2,7 +2,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 import {
   COURSE_COLOR,
   LINEUP,
-  LINEUP_ORDER,
+  SELL_ORDER,
   admissionCaption,
   admissionVersus,
   fullCourseInr,
@@ -213,16 +213,16 @@ export const body: ArticleBody = [
         "₹1,399/month",
       ],
       [
-        "Intermediate English Communication",
-        "2 × 90 min a week; 4 months, extendable",
-        "Live batch, about 6 learners",
-        "₹1,999/month",
-      ],
-      [
         "Interactive Speaking",
         "2 × 90 min a week; 3 months, extendable",
         "Live batch, about 6 learners",
         "₹1,599/month",
+      ],
+      [
+        "Intermediate English Communication",
+        "2 × 90 min a week; 4 months, extendable",
+        "Live batch, about 6 learners",
+        "₹1,999/month",
       ],
       [
         "GDPI & Interview Preparation",
@@ -236,7 +236,7 @@ export const body: ArticleBody = [
     t: "bars",
     title: "What each course costs in full",
     unit: "₹, inclusive of taxes",
-    rows: LINEUP_ORDER.map((slug) => {
+    rows: SELL_ORDER.map((slug) => {
       const c = LINEUP[slug];
       return {
         label: c.name,
