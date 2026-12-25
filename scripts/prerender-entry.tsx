@@ -8,9 +8,9 @@
  * ClaudeBot, PerplexityBot) and, in practice, most non-Google search bots.
  */
 import { renderToString } from "react-dom/server";
-import { RouterProvider, createRouter, createMemoryHistory } from "@tanstack/react-router";
+import { RouterProvider, createMemoryHistory } from "@tanstack/react-router";
 
-import { routeTree } from "../src/routeTree.gen";
+import { getRouter } from "../src/router";
 import { COURSES } from "../src/lib/courses";
 import { courseSeo } from "../src/lib/course-seo";
 import { getPostBySlug } from "../src/lib/blog";
@@ -73,14 +73,26 @@ export function headFor(path: string): HeadResult {
   return courseSeo(course);
 }
 
-/** Renders the app at `path` to an HTML string (the contents of #root). */
+/** Renders the app at `path` to a full HTML string; the <body> becomes #root. */
 export async function renderPath(path: string): Promise<string> {
-  const router = createRouter({
-    routeTree,
-    history: createMemoryHistory({ initialEntries: [path] }),
-    scrollRestoration: true,
-  });
+  // Same options as the browser's router: src/main.tsx hydrates this markup, so
+  // both sides must build the same tree, loading boundaries included.
+  const router = getRouter(createMemoryHistory({ initialEntries: [path] }));
 
   await router.load();
-  return renderToString(<RouterProvider router={router} />);
+  const page = renderToString(<RouterProvider router={router} />);
+
+  // The browser hydrates #root without the <html>/<head>/<body> shell
+  // (src/main.tsx), so the body is rendered without it too: with the shell in
+  // place React numbers its generated ids differently. The photo preloads
+  // React puts first are dropped, they are already in the <head> above.
+  const root = router.routesById.__root__.options as { shellComponent?: unknown };
+  const shell = root.shellComponent;
+  root.shellComponent = undefined;
+  const body = renderToString(<RouterProvider router={router} />).replace(
+    /^(<link rel="preload"[^>]*>)+/,
+    "",
+  );
+  root.shellComponent = shell;
+  return page.slice(0, page.indexOf("<body>") + 6) + body + page.slice(page.lastIndexOf("</body>"));
 }

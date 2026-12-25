@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 
 import { getRouter } from "./router";
@@ -57,15 +57,23 @@ stripTrailingSlash();
 
 const router = getRouter();
 
+/**
+ * True when #root holds this address's own prerendered page. The empty shell
+ * (404.html) and /founder, a copy of /educator, are built from scratch instead.
+ */
+function hasOwnMarkup(root: HTMLElement): boolean {
+  const page = document.querySelector<HTMLMetaElement>('meta[name="lws-page"]');
+  return root.firstElementChild !== null && page?.dataset.path === window.location.pathname;
+}
+
 async function start() {
-  // Resolve the current route — including its lazily split chunk — before
-  // handing the DOM to React.
+  // Resolve the current route, including its lazily split chunk, before React
+  // touches the page: it goes from finished page to finished page.
   //
-  // `createRoot().render()` empties #root, so mounting straight away would
-  // wipe the prerendered page and put a blank screen in its place for as long
-  // as the route chunk took to arrive: fine on fibre, several seconds of white
-  // on a slow phone. Loading first means the swap happens in a single frame,
-  // from finished page to finished page.
+  // No cross-fade for this first load: the router would put the page in place
+  // inside the browser's view transition, after load() has already resolved,
+  // and React would then start from an empty tree instead of this page.
+  router.shouldViewTransition = false;
   try {
     await router.load();
   } catch {
@@ -73,25 +81,32 @@ async function start() {
     // state. Mount regardless so the reader is never left on a dead page.
   }
 
-  // Static pages ship a fully populated <head>, and the client build carries
-  // no per-page head code (vite/strip-route-head-plugin.ts), so the
-  // prerendered head stays. <HeadSync> removes the twins of the few site-wide
-  // tags the root route renders itself, and swaps the page-specific head on
-  // navigation.
-
-  // Note which photos the reader can already see, so re-creating the DOM does
-  // not blink them back to their placeholders.
-  recordPaintedImages();
-
   // Keep the prerendered HTML of below-the-fold blocks so React can show it
   // as-is and build those blocks only when they scroll near (Deferred.tsx).
   captureDeferred();
 
-  createRoot(document.getElementById("root")!).render(
+  const root = document.getElementById("root")!;
+  const app = (
     <StrictMode>
       <RouterProvider router={router} />
-    </StrictMode>,
+    </StrictMode>
   );
+
+  if (hasOwnMarkup(root)) {
+    // Reuse the prerendered elements. #root holds the page only, so the
+    // <html>/<head>/<body> shell is left out: the prerendered <head> stays and
+    // <HeadSync> swaps its page tags on navigation. `ssr` tells the router the
+    // markup is already there, so it adds no loading boundary of its own.
+    (router.routesById.__root__.options as { shellComponent?: unknown }).shellComponent = undefined;
+    router.ssr = { manifest: undefined };
+    hydrateRoot(root, app);
+    return;
+  }
+
+  // Note which photos the reader can already see, so re-creating the DOM does
+  // not blink them back to their placeholders.
+  recordPaintedImages();
+  createRoot(root).render(app);
 }
 
 void start();

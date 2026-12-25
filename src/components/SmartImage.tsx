@@ -111,6 +111,8 @@ export function SmartImage({
           // the gate's own deadline — see src/lib/boot-script.ts.
           data-boot-hold={priority ? "" : undefined}
           data-loaded={loaded ? "" : undefined}
+          // The boot script marks a photo data-loaded before React takes over.
+          suppressHydrationWarning
           onLoad={() => setLoaded(true)}
           // A broken image should not leave a shimmer running forever.
           onError={() => setLoaded(true)}
