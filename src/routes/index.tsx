@@ -14,10 +14,8 @@ import { HOME_FAQS } from "@/content/faqs/home";
 import { pageHead } from "@/lib/seo";
 import { RATING } from "@/lib/rating";
 import { DEMO_MSG } from "@/lib/whatsapp";
-import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE, FACT_BLOCKS } from "@/lib/positioning";
+import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE } from "@/lib/positioning";
 
-/** Hero facts on the phone: batch and teacher, no fee. */
-const HERO_FACTS = FACT_BLOCKS.filter((f) => f.icon !== "rupee");
 import {
   LINEUP,
   SELL_ORDER,
@@ -106,6 +104,38 @@ function Home() {
 
 /* 1 ─ Hero ─────────────────────────────────────────────────────────────── */
 
+/** What we teach, as four tiles. No fee here: the hero sells the consultation. */
+const HERO_TILES: { icon: IconName; bg: string; ico: string; top: string; sub: string }[] = [
+  {
+    icon: "translate",
+    bg: "bg-tile-violet",
+    ico: "text-tile-violet",
+    top: "Four monthly courses",
+    sub: "From first sentences in Hindi or Bengali to speaking under pressure",
+  },
+  {
+    icon: "messages",
+    bg: "bg-tile-saffron",
+    ico: "text-tile-saffron",
+    top: "4-week interview course",
+    sub: "Interviews and group discussion",
+  },
+  {
+    icon: "users",
+    bg: "bg-tile-blue",
+    ico: "text-tile-blue",
+    top: "About 6 learners",
+    sub: "In each monthly batch",
+  },
+  {
+    icon: "calendar",
+    bg: "bg-tile-red",
+    ico: "text-tile-red",
+    top: "2 or 3 times a week",
+    sub: "Monthly batches meet live online",
+  },
+];
+
 function Hero() {
   const video = PROOF_MEDIA.teacherVideo;
   return (
@@ -115,8 +145,8 @@ function Hero() {
         <div className="absolute inset-0 hero-veil" />
       </div>
       <div className="container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-10 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <div className="min-w-0 max-w-3xl text-cream">
-          <span className="eyebrow eyebrow-white hero-eyebrow">
+        <div className="min-w-0 max-w-3xl text-cream max-sm:flex max-sm:flex-col">
+          <span className="eyebrow eyebrow-white hero-eyebrow max-sm:self-start">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-sage opacity-75 animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
@@ -127,20 +157,41 @@ function Hero() {
             {HEADLINE_LEAD} <span className="text-sunshine">{HEADLINE_FOCUS}</span>
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/90 md:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/90">
             Learn With Smile teaches spoken English online to learners aged 16 and above across
-            India. There are four monthly courses, from first sentences in Hindi or Bengali to
-            speaking under pressure, and a 4-week interview and group discussion course. Monthly
-            batches have about 6 learners and meet 2 or 3 times a week.
+            India.
           </p>
+          {/* Phones: under the buttons, so Book a consultation stays on the first screen. */}
+          <ul className="mt-4 grid max-w-2xl grid-cols-2 gap-2 max-sm:order-last sm:gap-3">
+            {HERO_TILES.map((t) => (
+              <li
+                key={t.top}
+                className={`flex min-w-0 flex-col gap-2 rounded-xl p-3 text-white sm:flex-row sm:gap-3 ${t.bg}`}
+              >
+                <span
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white ${t.ico}`}
+                  aria-hidden="true"
+                >
+                  <Icon name={t.icon} size={20} />
+                </span>
+                <span className="min-w-0">
+                  <strong className="block font-display text-sm font-extrabold leading-tight">
+                    {t.top}
+                  </strong>
+                  <span className="mt-1 block text-xs font-semibold leading-snug">{t.sub}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
           <div className="mt-6" data-cta-location="hero">
-            {/* The desktop snapshot repeats the facts and rating; with a teacher
-                video in its place, keep them here on every screen. */}
+            {/* The tiles carry the facts, so only the voice-note line is
+                left here. The desktop snapshot stands in for it; with a teacher
+                video in its place, keep it on every screen. */}
             <ConsultCta
               tone="dark"
               levelTest
               factsClassName={video ? "" : "lg:hidden"}
-              factItems={HERO_FACTS}
+              factItems={[]}
             />
           </div>
           <a
