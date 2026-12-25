@@ -4,7 +4,7 @@
  * `google-site-verification` / `msvalidate.01` tags are emitted — those
  * would only duplicate DNS, and this site loads no analytics pixel either.
  *
- * IndexNow still notifies Bing of URL changes on every deploy
+ * IndexNow still notifies Bing of changed pages on every deploy
  * (`public/learnwithsmile-indexnow-2026.txt`).
  */
 
