@@ -356,7 +356,7 @@ export function WeekStrip() {
               type="button"
               onClick={() => setAuto((a) => !a)}
               aria-pressed={!auto}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-sm font-display font-bold text-ink/80 transition hover:border-ink/25 hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-1.5 text-sm font-display font-bold text-ink/80 transition hover:border-ink/25 hover:text-ink"
             >
               <Icon name={auto ? "pause" : "play"} size={14} />
               {auto ? "Pause the week" : "Play the week"}
@@ -833,7 +833,7 @@ export function VideoLibrary({ initial = "All" }: { initial?: "All" | VideoCours
               type="button"
               aria-pressed={course === t}
               onClick={() => setCourse(t)}
-              className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${course === t ? "border-ink bg-ink text-white" : "border-border bg-white text-ink hover:border-ink/30"}`}
+              className={`min-h-11 rounded-xl border px-4 text-sm font-semibold transition ${course === t ? "border-ink bg-ink text-white" : "border-border bg-white text-ink hover:border-ink/30"}`}
             >
               {t}
             </button>
@@ -1254,7 +1254,7 @@ export function PricingGrid() {
           {PLAN_INCLUDES.map((p) => (
             <li
               key={p.text}
-              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full py-1 pl-1 pr-3 text-[13px] font-semibold text-ink ${T[p.tone].soft}`}
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl py-1 pl-1 pr-3 text-[13px] font-semibold text-ink ${T[p.tone].soft}`}
             >
               <span
                 className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-white ${T[p.tone].solid}`}

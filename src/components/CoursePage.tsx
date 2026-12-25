@@ -28,6 +28,8 @@ import { COURSE_FEE, LINEUP, type CourseSlug, type FeeSlug } from "@/lib/fees";
 const isPackageSlug = (slug: string): slug is FeeSlug => slug in COURSE_FEE;
 import { CourseSnapshot, RoadSign } from "@/components/snapshots/CourseSnapshots";
 import { CourseLadder, Roadmap, type CourseVisuals } from "@/components/CourseVisuals";
+import { COURSE_LINES } from "@/lib/course-lines";
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { FactBlocks } from "@/components/FactBlocks";
 import { LevelBar } from "@/components/LevelBar";
@@ -508,7 +510,7 @@ export function CoursePage({
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x pt-4 pb-8 md:pt-8 md:pb-20 grid gap-5 md:gap-10 items-center lg:grid-cols-[1.25fr_1fr] lg:gap-14">
-          <div className="hero-bob min-w-0 text-cream">
+          <div className="hero-bob hero-copy min-w-0 text-cream">
             <Link
               to="/english-career"
               className="inline-flex min-h-[48px] items-center gap-1 font-display text-sm font-semibold text-sunshine hover:underline"
@@ -528,35 +530,27 @@ export function CoursePage({
             </p>
             {facts?.minLevel && <LevelBar min={facts.minLevel} className="mt-3 md:mt-5" />}
             {facts && (
-              <FactBlocks
-                tone="dark"
-                reply={false}
-                className="mt-3 max-w-xl md:mt-4"
-                items={[
-                  {
-                    icon: "rupee",
-                    tone: "sun",
-                    top: facts.display,
-                    sub: facts.perWeek === null ? "once, all-inclusive" : "a month, all-inclusive",
-                  },
-                  {
-                    icon: "calendar",
-                    tone: "brand",
-                    top: facts.perMonth ? `${facts.perMonth} sessions a month` : facts.formatShort,
-                    sub: facts.perMonth
-                      ? `${facts.perWeek} live classes a week, ${facts.classMinutes} min`
-                      : "live classes",
-                  },
-                  {
-                    icon: "users",
-                    tone: "indigo",
-                    top: "About 6",
-                    sub: "in a batch, same teacher",
-                  },
-                ]}
-              />
+              <>
+                <HeroPoints
+                  items={COURSE_LINES[facts.slug].map((l) =>
+                    language ? l.replace("Hindi or Bengali", language.name) : l,
+                  )}
+                />
+                <HeroStats
+                  label={`${facts.name}: fee, classes, batch and length`}
+                  items={[
+                    { value: facts.display, label: "a month, all-inclusive" },
+                    {
+                      value: `${facts.perWeek} a week`,
+                      label: `live classes, ${facts.classMinutes} minutes each`,
+                    },
+                    { value: "About 6", label: "learners in a batch" },
+                    { value: facts.stayShort, label: "extend if you need more time" },
+                  ]}
+                />
+              </>
             )}
-            <div id="fees" className="mt-5 max-w-xl md:mt-6" data-cta-location="hero">
+            <div id="fees" className="mt-5 max-w-2xl md:mt-6" data-cta-location="hero">
               <ConsultCta
                 message={waPrimary}
                 chatMessage={waPrimary}
@@ -619,7 +613,7 @@ export function CoursePage({
                 key={l.href}
                 href={l.href}
                 onClick={(e) => jumpTo(e, l.href)}
-                className="inline-flex min-h-[48px] shrink-0 items-center rounded-full border border-border px-3.5 text-ink/85 hover:border-brand hover:text-brand sm:min-h-[40px]"
+                className="inline-flex min-h-[48px] shrink-0 items-center rounded-xl border border-border px-3.5 text-ink/85 hover:border-brand hover:text-brand sm:min-h-[40px]"
               >
                 {l.label}
               </a>

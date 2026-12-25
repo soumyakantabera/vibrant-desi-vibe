@@ -290,10 +290,10 @@
   /* Shared style rules (24 December 2026). The whole site uses these; the
      same list, in words, is in CLAUDE.md. Do not add a value beside them.
      Corners: small = tiles, labels, tables, inputs; card = cards and panels;
-     buttons are pills (999px); mark = icon squares and dots under 28px. */
-  --corner-mark: 0.375rem;
-  --corner-small: 0.875rem;
-  --corner-card: 1.25rem;
+     buttons, labels and tabs = small too; mark = icon squares and dots under 28px. */
+  --corner-mark: 0.25rem;
+  --corner-small: 0.5rem;
+  --corner-card: 0.75rem;
   /* Shadows: card = resting on the page; raised = floating over it. */
   --lift-card: 0 2px 4px rgba(14, 36, 22, 0.05), 0 14px 34px -22px rgba(8, 70, 51, 0.35);
   --lift-raised: 0 24px 50px -28px rgba(19, 33, 47, 0.55);
@@ -837,7 +837,7 @@ section > .container-x {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     padding: 0.45rem 0.8rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     border: 1px solid color-mix(in oklab, var(--brand) 20%, transparent);
   }
   .eyebrow-sun {
@@ -877,7 +877,7 @@ section > .container-x {
     font-family: var(--font-display);
     font-weight: 700;
     padding: 0.75rem 1.25rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     font-size: 1rem;
     line-height: 1.2;
     min-height: 48px;
@@ -1079,7 +1079,7 @@ section > .container-x {
     align-items: center;
     gap: 0.4rem;
     padding: 0.4rem 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     font-size: 0.78rem;
     font-weight: 600;
     background: #fff;
@@ -1747,7 +1747,7 @@ html.js [data-viz="in"] .viz-draw {
   color: rgba(255, 255, 255, 0.9);
 }
 .hero-snapshot .snap-timer {
-  border-radius: 9999px;
+  border-radius: var(--corner-small);
   background: rgba(242, 164, 15, 0.18);
   padding: 0.15rem 0.55rem;
   font-size: 12px;
@@ -1842,7 +1842,7 @@ html.js [data-viz="in"] .viz-draw {
   min-height: 48px;
   align-items: center;
   gap: 0.55rem;
-  border-radius: 9999px;
+  border-radius: var(--corner-small);
   padding: 0.4rem 0.45rem 0.4rem 0.45rem;
   transition:
     transform 0.2s var(--ease-pro),
@@ -1927,7 +1927,6 @@ html.js [data-viz="in"] .viz-draw {
   background: #25d366;
   color: #053b1e;
   border: 0;
-  border-radius: 999px;
 }
 .btn.wa-btn:hover {
   background: #1ebe5b;
@@ -2441,7 +2440,7 @@ main h1 {
     align-items: center;
     gap: 0.5rem;
     padding: 0.4rem 0.85rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     background: var(--brand-soft);
     color: var(--brand-deep);
     border: 1px solid color-mix(in oklab, var(--brand) 22%, transparent);
@@ -2567,7 +2566,7 @@ main h1 {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.3rem 0.75rem;
     font-family: var(--font-display);
     font-weight: 800;
@@ -2721,7 +2720,7 @@ main h1 {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.25rem 0.6rem;
     font-size: 0.75rem;
     font-weight: 800;
@@ -2737,7 +2736,7 @@ main h1 {
   /* Week card: small kicker, huge number with an outlined echo. */
   .gdpi .week-kicker {
     display: inline-block;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.2rem 0.6rem;
     font-family: var(--font-display);
     font-size: 0.75rem;
@@ -2764,7 +2763,7 @@ main h1 {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.4rem 0.85rem;
     font-size: 0.75rem;
     font-weight: 800;
@@ -2878,7 +2877,7 @@ main h1 {
     align-self: flex-start;
     align-items: center;
     gap: 0.35rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.3rem 0.75rem;
     font-family: var(--font-display);
     font-size: 0.75rem;
@@ -3017,7 +3016,7 @@ main h1 {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.35rem 0.8rem;
     font-family: var(--font-display);
     font-size: 0.8rem;
@@ -3039,7 +3038,7 @@ main h1 {
     gap: 0.3rem;
     min-width: 4.4rem;
     height: 2.3rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0 0.85rem;
     font-family: var(--font-display);
     font-size: 0.85rem;
@@ -3089,7 +3088,7 @@ main h1 {
   }
   .gdpi .round-group-m {
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.45rem 0.9rem;
     justify-self: start;
   }
@@ -3131,7 +3130,7 @@ main h1 {
   }
   .gdpi .guide-chain > li {
     position: relative;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.32rem 0.7rem;
     font-family: var(--font-display);
     font-size: 0.8rem;
@@ -3267,7 +3266,7 @@ main h1 {
     align-items: center;
     gap: 0.3rem;
     margin-top: 0.4rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.15rem 0.6rem;
     font-size: 0.75rem;
     font-weight: 700;
@@ -3311,7 +3310,7 @@ main h1 {
     line-height: 1.25;
   }
   .gdpi .market-chip {
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.05rem 0.5rem;
     font-size: 0.75rem;
     font-weight: 800;
@@ -3328,7 +3327,7 @@ main h1 {
   .gdpi .market-track {
     position: relative;
     height: 1.6rem;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     background: var(--paper);
   }
   /* Our fee, drawn through every row. */
@@ -3359,7 +3358,7 @@ main h1 {
     bottom: 0.25rem;
     display: flex;
     align-items: center;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     transform-origin: left center;
   }
   .gdpi .is-under .market-bar {
@@ -3373,7 +3372,7 @@ main h1 {
     top: 50%;
     translate: 0 -50%;
     z-index: 1;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.1rem 0.45rem;
     font-size: 0.75rem;
     font-weight: 800;
@@ -3403,7 +3402,7 @@ main h1 {
     top: 50%;
     z-index: 1;
     translate: -50% -50%;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.25rem 0.7rem;
     font-family: var(--font-display);
     font-size: 0.85rem;
@@ -3492,7 +3491,7 @@ main h1 {
     box-shadow: 0 8px 16px -10px rgba(20, 33, 61, 0.7);
   }
   .gdpi .fee-val {
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.15rem 0.7rem;
     font-family: var(--font-display);
     font-weight: 800;
@@ -3773,7 +3772,7 @@ main h1 {
     position: absolute;
     top: 50%;
     translate: -50% -50%;
-    border-radius: 999px;
+    border-radius: var(--corner-small);
     padding: 0.1rem 0.5rem;
     font-size: 0.75rem;
     font-weight: 800;
@@ -3947,44 +3946,26 @@ main h1 {
 }
 
 /* ------------------------------------------------ shapes (December 2026) ---
-   "Roundy but square", for the small pieces only: information tiles and
-   labels are rounded squares with squircle corners (Chrome and Edge draw a
-   true squircle; other browsers show the same radius as a plain rounded
-   corner). Big cards, buttons and anything tappable keep their usual shape.
-   - .shape-tile   hero fact tiles, stat tiles: plain rounded rectangles
-                   (--corner-small), no squircle.
-   - .label-shape  labels, tags, level bands and icon squares (same corner);
-                   .eyebrow, .pill and the GDPI tags follow it.
-   A label inside a tappable card or link stays a pill (e.g. "From B1" on
-   the home page course cards). */
-.shape-tile {
+   Plain rectangles with a slightly rounded corner, everywhere: tiles, labels,
+   tabs and buttons use --corner-small, cards use --corner-card. Only round
+   things stay round: photos of people, dots, progress bars, step numbers and
+   icon-only buttons. */
+.shape-tile,
+.label-shape {
   border-radius: var(--corner-small);
 }
-.label-shape,
-.eyebrow,
-.pill,
-.gold-badge,
-.gdpi .brut-tag,
-.gdpi .flip-chip,
-.gdpi .week-kicker,
-.gdpi .market-chip {
-  border-radius: var(--corner-small);
-}
-:is(a, button) :is(.label-shape, .pill, .eyebrow) {
-  border-radius: 999px;
-}
-@supports (corner-shape: squircle) {
-  .label-shape,
-  .eyebrow,
-  .pill,
-  .gold-badge,
-  .gdpi .brut-tag,
-  .gdpi .flip-chip,
-  .gdpi .week-kicker,
-  .gdpi .market-chip {
-    corner-shape: squircle;
+
+/* Page heads (src/components/HeroFacts.tsx): on phones the lines go under the
+   buttons, so Book a consultation stays on the first screen. */
+@media (max-width: 639px) {
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
   }
-  :is(a, button) :is(.label-shape, .pill, .eyebrow) {
-    corner-shape: round;
+  .hero-copy > :is(.eyebrow, a) {
+    align-self: flex-start;
+  }
+  .hero-copy > .hero-points {
+    order: 1;
   }
 }

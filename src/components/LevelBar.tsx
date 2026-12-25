@@ -26,7 +26,7 @@ export function LevelBar({ min, className = "" }: { min: Band; className?: strin
 
 function LevelBands({ min, at, className }: { min: Band; at: number; className: string }) {
   return (
-    <div className={`max-w-xl ${className}`}>
+    <div className={`max-w-2xl ${className}`}>
       <p className="flex items-baseline justify-between gap-3 text-sm">
         <span className="font-display font-extrabold text-white">
           {`Minimum level: around ${min}`}

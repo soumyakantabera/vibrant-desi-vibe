@@ -3,8 +3,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { Icon } from "@/components/Icon";
+import { FROM_FEE, SELL_ORDER } from "@/lib/fees";
 import { IMG } from "@/lib/images";
 import { Bookshelf } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
@@ -57,7 +59,7 @@ function Page() {
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-6 md:gap-10 pt-5 pb-8 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
-          <div className="hero-bob min-w-0 text-cream">
+          <div className="hero-bob hero-copy min-w-0 text-cream">
             <nav aria-label="Breadcrumb" className="text-sm text-white/90">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
@@ -73,15 +75,27 @@ function Page() {
             <h1 className="mt-4 text-3xl md:text-5xl text-cream leading-[1.1]">
               English class guides — <span className="text-sunshine">fees, fit, cities</span>
             </h1>
-            <p className="mt-5 text-lg text-white/95">
-              Which course fits, what it costs, how long it takes. Straight answers before you pay.
+            <p className="mt-4 text-base text-white">
+              Straight answers before you pay, from Learn With Smile, which runs live online spoken
+              English classes across India.
             </p>
-            <p className="mt-3 text-base text-white/90">
-              Learn With Smile runs live online spoken English classes across India, in batches of
-              about 6 with the same teacher. These guides cover courses, fees, workplace English,
-              interviews and cities.
-            </p>
-            <div className="mt-6 max-w-xl" data-cta-location="hero">
+            <HeroPoints
+              items={[
+                "**Which course fits** your level, job and deadline.",
+                "**What it costs** with taxes, and how many months it takes.",
+                "**English for work,** interviews and group discussions.",
+              ]}
+            />
+            <HeroStats
+              label="Guides in numbers"
+              items={[
+                { value: `${GUIDE_CARDS.length} guides`, label: "free to read, no sign-up" },
+                { value: `${GUIDE_GROUPS.length} topics`, label: "from fees to interviews" },
+                { value: `${SELL_ORDER.length} courses`, label: "explained and compared" },
+                { value: FROM_FEE.display, label: "a month, our lowest fee" },
+              ]}
+            />
+            <div className="mt-6 max-w-2xl" data-cta-location="hero">
               <ConsultCta tone="dark" facts={false} levelTest />
             </div>
           </div>

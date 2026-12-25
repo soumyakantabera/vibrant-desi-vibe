@@ -32,7 +32,7 @@ use the names below, and do not add a new value beside them.
 
 | What | Use |
 | --- | --- |
-| Corners | `rounded-xl` for tiles, labels, tables and inputs (14px); `rounded-2xl` for cards and panels (20px); `rounded-full` for buttons and step numbers; `rounded-sm` only for icon squares and dots under 28px |
+| Corners | Plain, slightly rounded. `rounded-xl` for tiles, labels, tables, inputs, tabs and buttons (8px); `rounded-2xl` for cards and panels (12px); `rounded-sm` only for icon squares and dots under 28px; `rounded-full` only for round things: photos of people, dots, progress bars, step numbers and icon-only buttons. No pills |
 | Shadows | `shadow-md` for a card on the page, `shadow-xl` for something floating over it |
 | Section backgrounds | `bg-white`, `bg-paper` (pale grey), `bg-brand-soft` (soft green), `bg-brand-deep` (dark green). Two sections in a row never share one |
 | Section spacing | `section`, or `section-tight` for a short one |
@@ -44,6 +44,9 @@ use the names below, and do not add a new value beside them.
 
 - Flat, solid fills. No gradients on tiles, cards or section backgrounds, and no yellow,
   cream or beige section backgrounds.
+- Page heads: one short paragraph, `HeroPoints` (two to
+  four lines of at most 60 characters, only the key words bold), `HeroStats` (four
+  numbers in small equal tiles), then the buttons. The column is `hero-copy`. No big text tiles.
 - Coloured tiles are solid (100%) with plain rounded corners.
 - Phones: a hero snapshot is at most 480px tall and a photo inside the page at most 224px
   (`h-52 md:h-[360px]`). Check at 360px and 390px wide.

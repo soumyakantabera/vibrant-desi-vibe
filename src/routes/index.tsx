@@ -5,6 +5,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { GoogleG } from "@/components/BrandIcon";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { ProofVideo } from "@/components/ProofVideo";
 import { ClassAvatar, TeacherIllustration, type AvatarLook } from "@/components/ClassAvatar";
@@ -104,36 +105,18 @@ function Home() {
 
 /* 1 ─ Hero ─────────────────────────────────────────────────────────────── */
 
-/** What we teach, as four tiles. No fee here: the hero sells the consultation. */
-const HERO_TILES: { icon: IconName; bg: string; ico: string; top: string; sub: string }[] = [
-  {
-    icon: "translate",
-    bg: "bg-tile-violet",
-    ico: "text-tile-violet",
-    top: "Four monthly courses",
-    sub: "From first sentences in Hindi or Bengali to speaking under pressure",
-  },
-  {
-    icon: "messages",
-    bg: "bg-tile-saffron",
-    ico: "text-tile-saffron",
-    top: "4-week interview course",
-    sub: "Interviews and group discussion",
-  },
-  {
-    icon: "users",
-    bg: "bg-tile-blue",
-    ico: "text-tile-blue",
-    top: "About 6 learners",
-    sub: "In each monthly batch",
-  },
-  {
-    icon: "calendar",
-    bg: "bg-tile-red",
-    ico: "text-tile-red",
-    top: "2 or 3 times a week",
-    sub: "Monthly batches meet live online",
-  },
+/** The numbers in the hero. No fee here: the hero sells the consultation. */
+const HERO_STATS = [
+  { value: `${SELL_ORDER.length} courses`, label: "live online, 4 of them monthly" },
+  { value: "About 6", label: "learners in a monthly batch" },
+  { value: "2 or 3", label: "live classes a week" },
+  { value: "500+", label: "learners taught in 7 years" },
+];
+
+const HERO_POINTS = [
+  "**Start from zero** in Hindi or Bengali, or speak under pressure.",
+  "**You speak in every class,** with a teacher review every week.",
+  "**Interview date close?** Take the 4-week interview course.",
 ];
 
 function Hero() {
@@ -145,8 +128,8 @@ function Hero() {
         <div className="absolute inset-0 hero-veil" />
       </div>
       <div className="container-x relative grid grid-cols-1 items-center gap-8 pt-8 pb-10 md:pt-10 md:pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <div className="min-w-0 max-w-3xl text-cream max-sm:flex max-sm:flex-col">
-          <span className="eyebrow eyebrow-white hero-eyebrow max-sm:self-start">
+        <div className="min-w-0 max-w-3xl text-cream hero-copy">
+          <span className="eyebrow eyebrow-white hero-eyebrow">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-sage opacity-75 animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
@@ -158,31 +141,11 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/90">
-            Learn With Smile teaches spoken English online to learners aged 16 and above across
-            India.
+            Learn With Smile teaches <b className="font-bold text-white">spoken English online</b>{" "}
+            to learners aged 16 and above across India.
           </p>
-          {/* Phones: under the buttons, so Book a consultation stays on the first screen. */}
-          <ul className="mt-4 grid max-w-2xl grid-cols-2 gap-2 max-sm:order-last sm:gap-3">
-            {HERO_TILES.map((t) => (
-              <li
-                key={t.top}
-                className={`flex min-w-0 flex-col gap-2 rounded-xl p-3 text-white sm:flex-row sm:gap-3 ${t.bg}`}
-              >
-                <span
-                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white ${t.ico}`}
-                  aria-hidden="true"
-                >
-                  <Icon name={t.icon} size={20} />
-                </span>
-                <span className="min-w-0">
-                  <strong className="block font-display text-sm font-extrabold leading-tight">
-                    {t.top}
-                  </strong>
-                  <span className="mt-1 block text-xs font-semibold leading-snug">{t.sub}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <HeroPoints items={HERO_POINTS} />
+          <HeroStats items={HERO_STATS} label="Learn With Smile in numbers" />
           <div className="mt-6" data-cta-location="hero">
             {/* The tiles carry the facts, so only the voice-note line is
                 left here. The desktop snapshot stands in for it; with a teacher
@@ -198,7 +161,7 @@ function Hero() {
             href={RATING.readUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`mt-4 hidden sm:inline-flex ${video ? "" : "lg:hidden"} min-h-[48px] items-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15`}
+            className={`mt-4 hidden sm:inline-flex ${video ? "" : "lg:hidden"} min-h-[48px] items-center gap-2 rounded-xl bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15`}
           >
             <span className="flex text-sunshine" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -566,11 +529,11 @@ function Courses() {
                       <Icon name={COURSE_ICON[slug]} size={18} />
                     </span>
                     {golden ? (
-                      <span className="rounded-full bg-ink px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-wide text-sunshine">
+                      <span className="rounded-xl bg-ink px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-wide text-sunshine">
                         Golden course
                       </span>
                     ) : (
-                      <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-deep">
+                      <span className="rounded-xl bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-deep">
                         {c.minLevel ? `From ${c.minLevel}` : c.startLabel}
                       </span>
                     )}

@@ -1,8 +1,10 @@
+import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { SUCCESS_STORIES_FAQS } from "@/content/faqs/success-stories";
 import { pageHead } from "@/lib/seo";
 import { Layout } from "@/components/Layout";
+import { RATING } from "@/lib/rating";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
@@ -78,20 +80,35 @@ function Page() {
           <div className="absolute inset-0 hero-veil" />
         </div>
         <div className="container-x grid items-center gap-6 md:gap-10 pt-5 pb-8 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
-          <div className="hero-bob min-w-0 text-cream">
+          <div className="hero-bob hero-copy min-w-0 text-cream">
             <span className="eyebrow eyebrow-white">★ Real Outcomes</span>
             <h1 className="mt-4 text-4xl md:text-6xl text-cream leading-[1.05]">
               Real Indian Learners. <span className="text-sunshine">Real Results.</span>
             </h1>
-            <p className="mt-5 text-lg text-white">
-              Career switches. Client meetings. Tax desks. Court briefs. Bank promotions. Named
-              people. Named cities. Every story below is a verified Learn With Smile learner.
+            <p className="mt-4 text-base text-white">
+              Named people in named cities. Every story below is a verified Learn With Smile
+              learner.
             </p>
-            <p className="mt-3 text-base text-white/90">
-              They learnt in live online spoken English classes with Learn With Smile, in batches of
-              about 6 with the same teacher.
-            </p>
-            <div className="mt-6 max-w-xl" data-cta-location="hero">
+            <HeroPoints
+              items={[
+                "**Career switches,** bank promotions and client meetings.",
+                "**Tax desks and court briefs,** in English.",
+                "**Same teacher** in every live online class.",
+              ]}
+            />
+            <HeroStats
+              label="Learners in numbers"
+              items={[
+                { value: `${STORIES.length} stories`, label: "with names and cities" },
+                {
+                  value: `${RATING.value} ★`,
+                  label: `from ${RATING.count} ${RATING.source} reviews`,
+                },
+                { value: "500+", label: "learners taught in 7 years" },
+                { value: "About 6", label: "learners in a batch" },
+              ]}
+            />
+            <div className="mt-6 max-w-2xl" data-cta-location="hero">
               <ConsultCta tone="dark" facts={false} levelTest />
             </div>
           </div>

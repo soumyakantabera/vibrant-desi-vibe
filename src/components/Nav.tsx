@@ -146,7 +146,7 @@ export function Nav() {
                 }}
                 aria-expanded={coursesOpen}
                 aria-haspopup="true"
-                className={`px-2.5 xl:px-3.5 py-2 rounded-full text-sm font-display font-semibold transition inline-flex items-center gap-1.5 ${
+                className={`px-2.5 xl:px-3.5 py-2 rounded-xl text-sm font-display font-semibold transition inline-flex items-center gap-1.5 ${
                   coursesActive || coursesOpen
                     ? "bg-brand-soft text-brand-deep"
                     : "text-ink/90 hover:text-brand-deep hover:bg-brand-soft/60"
@@ -358,7 +358,7 @@ function NavLinkPill({
     <Link
       to={to}
       onClick={onClick}
-      className={`relative px-2.5 xl:px-3.5 py-2 rounded-full text-sm font-display font-semibold transition whitespace-nowrap ${className} ${
+      className={`relative px-2.5 xl:px-3.5 py-2 rounded-xl text-sm font-display font-semibold transition whitespace-nowrap ${className} ${
         active
           ? "bg-brand-soft text-brand-deep"
           : "text-ink/90 hover:text-brand-deep hover:bg-brand-soft/60"

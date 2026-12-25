@@ -183,7 +183,7 @@ export function LanguageBridge({ native }: { native: NativeSection[] }) {
                 type="button"
                 aria-pressed={lang === n.lang}
                 onClick={() => setLang(n.lang)}
-                className={`min-h-[48px] rounded-full px-5 font-display font-extrabold transition-colors ${
+                className={`min-h-[48px] rounded-xl px-5 font-display font-extrabold transition-colors ${
                   lang === n.lang
                     ? "bg-brand-deep text-white"
                     : "bg-white text-ink hover:bg-brand-soft"
