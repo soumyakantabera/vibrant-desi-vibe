@@ -95,8 +95,10 @@ for f in dist/llms.txt dist/llms-full.txt dist/llms.json dist/openapi.json dist/
     echo "::error::$f has a foreign price; courses are India only"; exit 1
   fi
 done
+# "USD" counts only at the start of a word: a hashed file name such as
+# before-you-pay-WUSDYmAJ.js is not a price.
 if find dist/assets -name '*.js' -print0 \
-  | xargs -0 grep -nE '\$49|\$79|\$99|USD'; then
+  | xargs -0 grep -nE '\$49|\$79|\$99|(^|[^A-Za-z0-9_-])USD'; then
   echo "::error::A price list leaked into the script bundle"; exit 1
 fi
 if ! grep -q 'Disallow: /assets/' dist/robots.txt; then

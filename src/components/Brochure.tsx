@@ -70,7 +70,7 @@ function Words({ compact = false }: { compact?: boolean }) {
           className="btn btn-brochure"
           data-cta-goal="brochure"
         >
-          <Icon name="book" size={18} /> Open the brochure
+          <Icon name="brochure" size={24} variant="fill" /> Open the brochure
         </a>
         <span className="text-sm text-ink/75">{BROCHURE_SIZE}</span>
       </div>

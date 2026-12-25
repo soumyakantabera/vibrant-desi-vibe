@@ -70,6 +70,7 @@ export const ICON_COMPONENTS = {
   teacher: "ChalkboardTeacherIcon",
   speak: "ChatTeardropTextIcon",
   wave: "WaveformIcon",
+  brochure: "MapTrifoldIcon",
 } as const;
 
 export type IconName = keyof typeof ICON_COMPONENTS;
