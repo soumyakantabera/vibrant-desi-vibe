@@ -16,7 +16,7 @@ import { HOME_FAQS } from "@/content/faqs/home";
 import { pageHead } from "@/lib/seo";
 import { RATING } from "@/lib/rating";
 import { DEMO_MSG } from "@/lib/whatsapp";
-import { HEADLINE_LEAD, HEADLINE_FOCUS, SUBLINE } from "@/lib/positioning";
+import { HEADLINE_LEAD, HEADLINE_FOCUS } from "@/lib/positioning";
 
 import {
   LINEUP,
@@ -143,10 +143,9 @@ function Hero() {
           <h1 className="mt-3 font-extrabold text-cream">
             {HEADLINE_LEAD} <span className="text-sunshine">{HEADLINE_FOCUS}</span>
           </h1>
-          <p className="mt-3 text-base font-semibold text-white md:text-lg">{SUBLINE}</p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/90">
-            Learn With Smile teaches <b className="font-bold text-white">spoken English online</b>{" "}
-            to learners aged 16 and above across India.
+          <p className="mt-3 max-w-2xl text-base text-white">
+            Learn With Smile teaches <b className="font-bold">spoken English online</b>, live and in
+            small batches, to learners aged 16 and above across India.
           </p>
           <HeroPoints items={HERO_POINTS} />
           <HeroStats items={HERO_STATS} label="What Learn With Smile teaches, and how" />

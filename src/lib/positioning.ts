@@ -36,11 +36,10 @@ export const ALL_IN_ONE_SHORT = "From ₹1,199/month · 2 or 3 live classes a we
 export const BOLO_LINE =
   "Practice materials and the Bolo app: practise whenever you want, with a weekly teacher review.";
 
-/** Homepage headline and subline. */
+/** Homepage headline. */
 export const HEADLINE_LEAD = "Speak confidently in";
 export const HEADLINE_FOCUS = "interviews, meetings and presentations.";
 export const HEADLINE = `${HEADLINE_LEAD} ${HEADLINE_FOCUS}`;
-export const SUBLINE = "Live online classes in small batches, with the same teacher.";
 
 /** "unknown": the provider does not publish it — we say so rather than guess. */
 export type Mark = "yes" | "no" | "part" | "unknown";

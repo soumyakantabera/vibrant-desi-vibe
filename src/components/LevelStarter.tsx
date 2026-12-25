@@ -44,8 +44,11 @@ const question = `Can you ${LEVEL_QUESTIONS[0].charAt(0).toLowerCase()}${LEVEL_Q
 export function LevelStarter({ courseSlug, chat }: { courseSlug?: string; chat: string }) {
   const here = STEPS.find((s) => s.slug === courseSlug);
   return (
-    <div className="mx-auto mt-3 max-w-[20.5rem] min-[350px]:px-2 sm:hidden">
-      <div className="rounded-2xl bg-white p-3 text-ink shadow-md" data-level-starter="">
+    <div className="mt-3 sm:hidden">
+      <div
+        className="rounded-2xl bg-white p-3 text-ink min-[350px]:p-4 shadow-md"
+        data-level-starter=""
+      >
         <p className="flex items-center justify-between gap-2 text-xs font-bold text-ink/75">
           <span className="inline-flex items-center gap-1.5 text-brand-deep">
             <Icon name="target" size={15} /> 1-minute level test
@@ -60,18 +63,18 @@ export function LevelStarter({ courseSlug, chat }: { courseSlug?: string; chat: 
           </span>
           <span className="sr-only">{`Question 1 of ${LEVEL_TAPS}`}</span>
         </p>
-        <p className="mt-1.5 text-balance font-display text-base font-extrabold leading-snug text-ink">
+        <p className="mt-2 text-balance font-display text-base font-extrabold leading-snug text-ink">
           {question.split(" in ")[0]} in{" "}
           <span className="whitespace-nowrap">{question.split(" in ")[1]}</span>
         </p>
-        <ul className="mt-2.5 grid grid-cols-3 gap-2" aria-label="Your answer">
+        <ul className="mt-3 grid grid-cols-3 gap-2" aria-label="Your answer">
           {LEVEL_OPTIONS.map((o, i) => (
             <li key={o.points}>
               <a
                 href={`${LEVEL_TEST_PATH}?q1=${o.points}#level-test`}
                 rel="nofollow"
                 data-cta-goal="level_test"
-                className={`grid min-h-12 place-items-center rounded-xl px-1 text-center font-display text-[13px] font-bold leading-tight text-white active:brightness-90 ${ANSWER_BG[i]}`}
+                className={`grid min-h-12 place-items-center rounded-xl px-1 text-center font-display text-xs font-bold leading-tight text-white active:brightness-90 ${ANSWER_BG[i]}`}
               >
                 {o.label}
               </a>
@@ -79,7 +82,7 @@ export function LevelStarter({ courseSlug, chat }: { courseSlug?: string; chat: 
           ))}
         </ul>
         <ol
-          className="mt-3 grid grid-cols-[1fr_minmax(max-content,1.45fr)_minmax(max-content,1.35fr)_minmax(max-content,1.2fr)] items-end gap-1"
+          className="mt-4 grid grid-cols-[1fr_minmax(max-content,1.45fr)_minmax(max-content,1.35fr)_minmax(max-content,1.2fr)] items-end gap-1"
           aria-label={`Four steps, from around A1 to B1 plus: ${STEPS.map((s) => s.course).join(", ")}.${here ? ` This page is ${here.course}.` : ""}`}
         >
           {STEPS.map((s) => (
@@ -99,26 +102,26 @@ export function LevelStarter({ courseSlug, chat }: { courseSlug?: string; chat: 
         </ol>
       </div>
 
-      <div className="mt-2 grid grid-cols-[1fr_auto] gap-2 text-white">
+      <div className="mt-3 grid gap-2 text-white min-[350px]:grid-cols-2">
         <a
           href={chat}
           target="_blank"
           rel="noopener noreferrer"
           data-cta-goal="whatsapp_chat"
-          className="flex min-h-12 items-center gap-1.5 rounded-xl bg-wa px-2 py-1 leading-tight text-ink shadow-md"
+          className="flex min-h-14 items-center gap-1.5 rounded-xl bg-wa px-2 min-[380px]:gap-2 min-[380px]:px-3 py-1 leading-tight text-ink shadow-md"
         >
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white">
             <BrandIcon name="whatsapp" size={18} />
           </span>
           <span className="text-[12px]">
-            <b className="block">{CHAT_CTA}</b>Reply in 24 hours
+            <b className="block whitespace-nowrap">{CHAT_CTA}</b>Reply in 24 hours
           </span>
         </a>
         <a
           href={RATING.readUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-12 items-center gap-1.5 rounded-xl bg-tile-blue px-2 py-1 leading-tight text-white shadow-md"
+          className="flex min-h-14 items-center gap-1.5 rounded-xl bg-tile-blue px-2 min-[380px]:gap-2 min-[380px]:px-3 py-1 leading-tight text-white shadow-md"
         >
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white">
             <GoogleG className="h-4 w-4" />

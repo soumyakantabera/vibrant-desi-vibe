@@ -49,6 +49,9 @@ use the names below, and do not add a new value beside them.
   Each `HeroStats` tile is a fact people search for, in their words: fee, course length, batch size,
   Hindi or Bengali help, interviews, office English. At most 14 characters in bold and a line of at
   most 40. Never a count of our own courses, guides or articles. Shared tiles: `src/lib/hero-facts.ts`.
+  On phones the four facts are separate tiles, 8px apart, above the buttons. Every block in the
+  column (tiles, buttons, level test, WhatsApp and rating) is full width, so the edges line up.
+  The gaps are set once in `src/styles.css` under "Page heads"; do not add margins on a page.
   Then the buttons. The column is `hero-copy`. No loose lines or big text tiles.
 - Coloured tiles are solid (100%) with plain rounded corners.
 - Phones: a hero snapshot is at most 480px tall and a photo inside the page at most 224px

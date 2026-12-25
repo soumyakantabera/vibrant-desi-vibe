@@ -8,7 +8,7 @@ import { Icon, type IconName } from "./Icon";
  * engines and AI assistants read the same facts as the visitor.
  *
  * Put them in a `hero-copy` column, HeroPoints straight before HeroStats: on
- * phones the facts stay above the buttons and the white part moves under
+ * phones the facts are four separate tiles above the buttons and the white part moves under
  * them, so Book a consultation stays on the first screen.
  */
 export type HeroPoint = {
@@ -92,20 +92,18 @@ export function HeroPoints({ items }: { items: readonly HeroPoint[] }) {
 export function HeroStats({ items, label }: { items: readonly HeroStat[]; label: string }) {
   return (
     <ul
-      className="hero-stats mt-5 grid max-w-2xl grid-cols-2 overflow-hidden rounded-2xl shadow-xl sm:mt-0 sm:grid-cols-4 sm:rounded-t-none"
+      className="hero-stats mt-5 grid max-w-2xl grid-cols-2 gap-2 sm:mt-0 sm:grid-cols-4 sm:gap-0 sm:overflow-hidden sm:rounded-b-2xl sm:shadow-xl"
       aria-label={label}
     >
       {items.map((s, i) => (
         <li
           key={s.label}
-          className={`min-w-0 px-3 py-2.5 text-white ${TILE_BG[i % TILE_BG.length]}`}
+          className={`min-w-0 rounded-xl px-3 py-3 text-white sm:rounded-none ${TILE_BG[i % TILE_BG.length]}`}
         >
           <strong className="block font-display text-base font-extrabold leading-tight text-white! xl:text-lg">
             {s.value}
           </strong>{" "}
-          <span className="mt-0.5 block text-xs font-medium leading-snug text-white!">
-            {s.label}
-          </span>
+          <span className="mt-1 block text-xs font-medium leading-snug text-white!">{s.label}</span>
         </li>
       ))}
     </ul>
