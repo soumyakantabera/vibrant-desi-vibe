@@ -3969,6 +3969,79 @@ main h1 {
   border-radius: var(--corner-small);
 }
 
+/* Page heads on a computer: the benefits and numbers card is small, so the
+   heading keeps its size and the buttons still show before any scrolling. */
+@media (min-width: 1024px) {
+  .hero-copy > .hero-points {
+    margin-top: 0.875rem;
+  }
+  .hero-points > li {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+  }
+  .hero-points > li > :first-child {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .hero-points > li > :first-child svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .hero-points strong {
+    font-size: 0.875rem;
+  }
+  .hero-stats > li {
+    padding: 0.3rem 0.625rem 0.4rem;
+  }
+  .hero-stats strong {
+    font-size: 1rem;
+  }
+  .hero-points strong + span,
+  .hero-stats strong + span {
+    margin-top: 0;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+  .hero-copy > [data-cta-location="hero"] {
+    margin-top: 0.875rem;
+  }
+  .hero-copy .consult-sub-in {
+    display: block;
+  }
+  .hero-copy .consult-sub-out {
+    display: none;
+  }
+}
+/* Short computer screens, such as laptops: less empty space, same heading. */
+@media (min-width: 1024px) and (max-height: 920px) {
+  .container-x:has(> .hero-copy) {
+    padding-top: 1rem !important;
+    padding-bottom: 2rem !important;
+  }
+  .hero-copy {
+    align-self: start;
+  }
+  .hero-copy > h1 {
+    margin-top: 0.5rem;
+  }
+  .hero-copy > p {
+    margin-top: 0.5rem;
+  }
+  .hero-copy > .level-row {
+    display: flex;
+    margin-top: 0.5rem;
+  }
+  .hero-copy > .level-bands {
+    display: none;
+  }
+  .hero-copy > a:first-child {
+    min-height: 2rem;
+  }
+}
+
 /* Page heads (src/components/HeroFacts.tsx): on phones the lines go under the
    buttons, so Book a consultation stays on the first screen. */
 @media (max-width: 639px) {
