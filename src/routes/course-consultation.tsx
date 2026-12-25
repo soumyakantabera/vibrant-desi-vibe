@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { BrandIcon } from "@/components/BrandIcon";
+import { BrochureBand } from "@/components/Brochure";
 import { FaqSection } from "@/components/FaqSection";
 import { Icon, type IconName } from "@/components/Icon";
 import { Layout } from "@/components/Layout";
@@ -151,6 +152,8 @@ function Page() {
           </ol>
         </div>
       </section>
+
+      <BrochureBand />
 
       <section className="section bg-paper">
         <div className="container-x grid gap-4 md:grid-cols-2">

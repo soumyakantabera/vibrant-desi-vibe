@@ -1,3 +1,4 @@
+import { BrochureBand } from "@/components/Brochure";
 import { Link } from "@tanstack/react-router";
 
 import { Layout } from "@/components/Layout";
@@ -89,6 +90,8 @@ export function ClosedPage(_props: { path: string }) {
           </ul>
         </div>
       </section>
+
+      <BrochureBand />
     </Layout>
   );
 }

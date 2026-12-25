@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CourseExamples, CourseFacts } from "@/components/course/CourseFacts";
+import { BrochureBand } from "@/components/Brochure";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SectionHeader } from "@/components/ui-bits";
@@ -31,7 +32,6 @@ import { CourseLadder, Roadmap, type CourseVisuals } from "@/components/CourseVi
 import { COURSE_LINES } from "@/lib/course-lines";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
-import { FactBlocks } from "@/components/FactBlocks";
 import { LevelBar } from "@/components/LevelBar";
 import { waConsult } from "@/lib/whatsapp";
 import { RATING } from "@/lib/rating";
@@ -541,7 +541,7 @@ export function CoursePage({
                 <HeroStats
                   label={`${facts.name}: fee, classes, batch and length`}
                   items={[
-                    { value: facts.display, label: "a month, all-inclusive" },
+                    { value: facts.display, label: "a month, taxes included" },
                     {
                       value: `${facts.perWeek} a week`,
                       label: `live classes, ${facts.classMinutes} minutes each`,
@@ -668,6 +668,8 @@ export function CoursePage({
             lead={story ? <CourseTimeline slug={feeKey as CourseSlug} /> : undefined}
           />
         )}
+
+        <BrochureBand on="auto" />
 
         {/* OUTCOMES */}
         <section className="section" id="outcomes">

@@ -41,7 +41,7 @@ export function CityGuide({ slug }: { slug: string }) {
  */
 function CityFacts({ name }: { name: string }) {
   const facts: [IconName, string][] = [
-    ["rupee", "From ₹1,199/month, all-inclusive"],
+    ["rupee", "From ₹1,199/month, taxes included"],
     ["users", "About 6 learners, same teacher"],
     ["globe", "Live online; office in Kolkata"],
     ["clock", "2 or 3 classes a week"],

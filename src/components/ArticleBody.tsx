@@ -3,6 +3,7 @@ import { BUSINESS_ENGLISH_PATH } from "@/lib/work-pages";
 import { isNoindex } from "@/lib/noindex";
 import { endTextFor } from "@/lib/article-end";
 import { Fragment, type ReactNode } from "react";
+import { BrochureCard } from "@/components/Brochure";
 import { Link, useRouterState } from "@tanstack/react-router";
 
 import type { ArticleBody as ArticleBodyBlocks, Block } from "@/content/blog/blocks";
@@ -397,11 +398,25 @@ export function articleEnd(body: ArticleBodyBlocks): { text: string } {
   return { text: endTextFor(cta && cta.t === "cta" ? cta.course : undefined) };
 }
 
-export function ArticleBody({ body, waMessage }: { body: ArticleBodyBlocks; waMessage?: string }) {
+export function ArticleBody({
+  body,
+  waMessage,
+  brochure = false,
+}: {
+  body: ArticleBodyBlocks;
+  waMessage?: string;
+  /** Put the brochure card in the middle of the article. */
+  brochure?: boolean;
+}) {
   const secondH2 = body.findIndex(
     (b, i) => i > 0 && b.t === "h2" && body.slice(0, i).some((x) => x.t === "h2"),
   );
   const insertAt = secondH2 > 0 ? secondH2 : -1;
+
+  // The brochure goes before the middle heading, and never right after the
+  // fee strip. An article with too few headings gets it at the end.
+  const heads = body.flatMap((b, i) => (b.t === "h2" ? [i] : []));
+  const brochureAt = heads[Math.max(2, Math.ceil(heads.length / 2))] ?? -1;
 
   // Each block takes the tone of the section (h2) it sits in, so a heading's
   // badge, its tables and its lists share one colour.
@@ -413,9 +428,11 @@ export function ArticleBody({ body, waMessage }: { body: ArticleBodyBlocks; waMe
       {body.map((block, i) => (
         <Fragment key={i}>
           {waMessage && insertAt === i ? <FeeStrip waMessage={waMessage} /> : null}
+          {brochure && brochureAt === i ? <BrochureCard /> : null}
           <BlockView block={block} section={sections[i]} />
         </Fragment>
       ))}
+      {brochure && brochureAt < 0 ? <BrochureCard /> : null}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { FROM_FEE, SELL_ORDER } from "@/lib/fees";
 import { FaqSection } from "@/components/FaqSection";
@@ -234,6 +235,8 @@ function Page() {
           </div>
         </div>
       </section>
+
+      <BrochureBand />
 
       <CourseLadder />
 

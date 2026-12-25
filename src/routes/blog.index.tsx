@@ -2,6 +2,7 @@ import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_URL, abs, blogPath, pageHead } from "@/lib/seo";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { SELL_ORDER } from "@/lib/fees";
 import { SectionHeader } from "@/components/ui-bits";
@@ -158,6 +159,8 @@ function Page() {
           </div>
         </section>
       )}
+
+      <BrochureBand />
 
       <section className="section">
         <div className="container-x">

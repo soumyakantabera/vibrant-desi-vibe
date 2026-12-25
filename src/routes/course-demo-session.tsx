@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { AdmitOne } from "@/components/snapshots/PageSnapshots";
@@ -163,6 +164,8 @@ function DemoSessionPage() {
           />
         </div>
       </section>
+
+      <BrochureBand />
 
       <section className="section bg-paper">
         <div className="container-x">

@@ -6,7 +6,7 @@
  * The examples are written by us to show what a class works on. They are not
  * quotes from learners, and the page says so.
  */
-import { LINEUP, fullCourseText, perHourText, type FeeSlug } from "@/lib/fees";
+import { ADMISSION, LINEUP, fullCourseText, perHourText, type FeeSlug } from "@/lib/fees";
 import { educatorForCourse } from "@/lib/educators";
 
 export type CourseFact = { label: string; value: string };
@@ -53,7 +53,7 @@ export function courseFacts(slug: FeeSlug): CourseFact[] {
     { label: "Monthly fee", value: `${c.display}, taxes included` },
     {
       label: "Whole course",
-      value: `${fullCourseText(c)}, paid one month at a time. ${perHourText(c)} for each live class hour`,
+      value: `${fullCourseText(c)} in class fees, paid one month at a time, plus a one-time ${ADMISSION.display} admission. ${perHourText(c)} for each live class hour`,
     },
     { label: "Batch", value: "About 6 learners, the same teacher" },
     ...(teacher ? [{ label: "Teacher", value: teacher.name }] : []),

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { Deferred } from "@/components/Deferred";
 import { FaqSection } from "@/components/FaqSection";
@@ -83,6 +84,8 @@ function Home() {
       <Deferred id="home-class">
         <InsideClass />
         <Values />
+        {/* Soft green: Stories (also soft green) is hidden until it has stories. */}
+        <BrochureBand />
       </Deferred>
       <Deferred id="home-proof">
         <Stories />
@@ -491,8 +494,8 @@ function WhoFor() {
 
 function feeParts(c: CourseFacts): { big: string; small: string } {
   return c.perWeek === null
-    ? { big: c.display, small: "once, all-inclusive" }
-    : { big: c.display, small: "a month, all-inclusive" };
+    ? { big: c.display, small: "once, taxes included" }
+    : { big: c.display, small: "a month, taxes included" };
 }
 
 function Courses() {
@@ -704,8 +707,9 @@ const VALUES: { title: string; means: string; proof: string; to: string }[] = [
     to: "#all-courses",
   },
   {
-    title: "Fair, all-inclusive fees",
-    means: "One monthly fee, taxes included. No loans, no auto-debit, no hidden costs.",
+    title: "Fair, plain fees",
+    means:
+      "One monthly fee, taxes included, and a one-time ₹399 admission. No loans, no auto-debit, no hidden costs.",
     proof: "The fees page",
     to: "/english-class-fees-india",
   },

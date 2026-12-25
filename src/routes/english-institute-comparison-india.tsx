@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
 import { ArticleBody, articleEnd } from "@/components/ArticleBody";
 import { ArticleEndBox } from "@/components/ArticleEndBox";
@@ -201,6 +202,8 @@ function Page() {
           </div>
         </div>
       </section>
+
+      <BrochureBand />
 
       <article className="section bg-white">
         <div className="container-x max-w-5xl">
