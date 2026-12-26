@@ -17,6 +17,7 @@ import { pageHead } from "@/lib/seo";
 import { CONTACT, SITE_URL, abs } from "@/lib/site-facts";
 import { tone } from "@/lib/tones";
 import { body } from "@/content/pages/kolkata";
+import { KOLKATA_BENGALI, KOLKATA_BENGALI_TITLE } from "@/content/pages/kolkata-bengali";
 
 const PATH = "/spoken-english-classes-kolkata";
 const WA = "Hi, I'm from Kolkata and I'd like to book a consultation.";
@@ -213,6 +214,17 @@ function Page() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* In Bengali, for people who search and read in Bengali */}
+      <section id="bangla" lang="bn-IN" className="section bg-paper">
+        <div className="container-x max-w-3xl">
+          <p className="eyebrow">বাংলায়</p>
+          <h2 className="section-title mt-2">{KOLKATA_BENGALI_TITLE}</h2>
+          <div className="mt-4">
+            <ArticleBody body={KOLKATA_BENGALI} waMessage={WA} />
+          </div>
         </div>
       </section>
 
