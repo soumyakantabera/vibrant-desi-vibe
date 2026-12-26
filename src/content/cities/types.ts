@@ -1,3 +1,5 @@
+import type { ArticleBody } from "@/content/blog/blocks";
+
 export type CityFaq = { q: string; a: string };
 
 /** One moment at work: where it happens, what usually comes out, a better line to say. */
@@ -37,6 +39,8 @@ export type CityRecord = {
   practice: string[];
   languageTitle: string;
   language: string;
+  /** A section in the local language, where a teacher explains in it. Give every block its `lang`. */
+  local?: ArticleBody;
   /** Mostly true of this city's timetable: shifts, seasons, exams. */
   timing: string;
   faqs: CityFaq[];

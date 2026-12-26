@@ -288,9 +288,57 @@ export const EAST: CityRecord[] = [
       "**He and she, was and were, in and at:** small words that listeners notice.",
       "**The first call or interview** with an office outside Tripura.",
     ],
-    languageTitle: "A separate Bengali batch (আলাদা বাংলা ব্যাচ)",
+    languageTitle: "A separate Bengali batch",
     language:
       "The [Bengali to English course](/course-spoken-english-bengali) has its own batch: every explanation is in Bengali, and you answer in English. Hindi speakers join the Hindi batch. We do not explain in Kokborok.",
+    local: [
+      { t: "h2", lang: "bn-IN", text: "আগরতলা থেকে ইংরেজি শেখা, বাংলায় বুঝে" },
+      {
+        t: "p",
+        lang: "bn-IN",
+        text: "বাংলায় কথাটা ঠিকই জানেন, কিন্তু ইংরেজিতে বলতে গেলে শব্দের ক্রম উল্টে যায়। আমাদের বাংলা ব্যাচে টিচার বাংলায় বোঝান, আর আপনি ইংরেজিতে বলেন। ক্লাস লাইভ অনলাইন, সপ্তাহে 2টো, প্রতিটা 90 মিনিট; ব্যাচে প্রায় 6 জন। ফি মাসে ₹1,199, ট্যাক্স সহ।",
+      },
+      {
+        t: "table",
+        lang: "bn-IN",
+        caption: "ত্রিপুরার রোজকার কথা দিয়ে অনুশীলনের উদাহরণ।",
+        head: ["যা বলতে চান", "যা মুখে আসে", "ঠিক ইংরেজি"],
+        rows: [
+          [
+            "কাল আমি আগরতলা থেকে কলকাতা যাব।",
+            "“Tomorrow I from Agartala Kolkata will go.”",
+            "**“I'm going from Agartala to Kolkata tomorrow.”**",
+          ],
+          [
+            "ট্রেন বদরপুরে দু'ঘণ্টা দাঁড়িয়ে ছিল।",
+            "“Train in Badarpur two hours was standing.”",
+            "**“The train stopped at Badarpur for two hours.”**",
+          ],
+          [
+            "আমার ভাই রাবার বোর্ডে কাজ করে।",
+            "“My brother Rubber Board in work.”",
+            "**“My brother works at the Rubber Board.”**",
+          ],
+          [
+            "আমাদের ত্রিপুরায় অনেক বৃষ্টি হয়।",
+            "“In our Tripura much rain is happening.”",
+            "**“It rains a lot in Tripura.”**",
+          ],
+        ],
+      },
+      { t: "h3", lang: "bn-IN", text: "আগরতলায় কি আপনাদের সেন্টার আছে?" },
+      {
+        t: "p",
+        lang: "bn-IN",
+        text: "না। আমাদের অফিস কলকাতায়, আর সব ক্লাস অনলাইনে হয়। আপনি বাড়ি থেকেই যোগ দেবেন। কোনো দিন নেট না থাকলে পরে ক্লাসের রেকর্ডিং দেখে নিতে পারবেন।",
+      },
+      { t: "h3", lang: "bn-IN", text: "ইংরেজি বুঝি, শুধু বলতে পারি না। কোন কোর্স নেব?" },
+      {
+        t: "p",
+        lang: "bn-IN",
+        text: "তাহলে [Communication Fundamentals](/course-communication-fundamentals) দেখুন: মাসে ₹1,399, ক্লাস ইংরেজিতে, আটকে গেলে বাংলায় সাহায্য। পুরো বাক্য বানাতেই অসুবিধা হলে [বাংলা ব্যাচ](/course-spoken-english-bengali) দিয়ে শুরু করুন। ঠিক বুঝতে না পারলে 1 মিনিটের [লেভেল টেস্ট](/english-speaking-level-test) দিন।",
+      },
+    ],
     timing:
       "Evening comes early in Tripura, but batches follow IST. Afternoon classes suit college students, and evening ones suit office staff.",
     faqs: [

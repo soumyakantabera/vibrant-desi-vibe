@@ -172,6 +172,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
       return (
         <h2
           id={headingId(block.text)}
+          lang={block.lang}
           className="mt-12 mb-4 scroll-mt-24 font-display text-2xl font-extrabold leading-snug text-ink md:text-[1.75rem]"
         >
           {block.text}
@@ -182,6 +183,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
       return (
         <h3
           id={headingId(block.text)}
+          lang={block.lang}
           className={`mt-8 mb-3 text-lg md:text-xl font-display font-bold scroll-mt-24 ${t.text}`}
         >
           {block.text}
@@ -250,6 +252,7 @@ function BlockView({ block, section }: { block: Block; section: number }) {
       // table semantics that `display: block` would otherwise drop.
       return (
         <figure
+          lang={block.lang}
           className="mt-6"
           aria-label={block.caption ? undefined : `Table: ${block.head.filter(Boolean).join(", ")}`}
         >
