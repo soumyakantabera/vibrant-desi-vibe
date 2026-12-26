@@ -20,13 +20,13 @@
  */
 
 export type Block =
-  | { t: "h2"; text: string }
-  | { t: "h3"; text: string }
-  /** `lang` marks a paragraph in another language than the page (bn-IN). */
+  /** `lang` marks a block in another language than the page (bn-IN). */
+  | { t: "h2"; text: string; lang?: string }
+  | { t: "h3"; text: string; lang?: string }
   | { t: "p"; text: string; lang?: string }
   | { t: "ul"; items: string[] }
   | { t: "ol"; items: string[] }
-  | { t: "table"; caption?: string; head: string[]; rows: string[][] }
+  | { t: "table"; lang?: string; caption?: string; head: string[]; rows: string[][] }
   | { t: "quote"; text: string }
   /** A worked example — monospaced, quoted verbatim, not prose. */
   | { t: "example"; label?: string; lines: string[] }

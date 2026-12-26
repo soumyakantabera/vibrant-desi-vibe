@@ -69,6 +69,7 @@ export function cityBody(city: CityRecord): ArticleBody {
     { t: "ul", items: city.practice },
     { t: "h2", text: city.languageTitle },
     { t: "p", text: city.language },
+    ...(city.local ?? []),
     { t: "h2", text: `Batches and areas in ${city.name}` },
     { t: "p", text: city.timing },
     { t: "p", text: `Join from ${city.areas}, or anywhere else with a steady connection.` },
