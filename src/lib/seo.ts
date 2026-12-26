@@ -1072,7 +1072,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/spoken-english-classes-kolkata",
     title: "Spoken English Classes in Kolkata: Students and Work",
     description:
-      "Live online spoken English for Kolkata students and working adults, from a team with an office on Raja Ram Mohan Roy Road. 2 or 3 classes a week.",
+      "Live online spoken English for Kolkata students and working adults, with help in Bengali and an office on Raja Ram Mohan Roy Road. About 6 learners.",
     ogDescription: "Kolkata's spoken English class, live online, with an office you can visit.",
     shortTitle: "Spoken English Classes in Kolkata",
     keywords: [
@@ -1086,11 +1086,13 @@ const RAW_PAGES: Record<string, PageSeo> = {
       "online english classes kolkata working professionals",
       "spoken english for campus placements kolkata",
       "interview english classes kolkata",
+      "spoken english classes in bengali kolkata",
+      "কলকাতায় স্পোকেন ইংলিশ ক্লাস",
     ],
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-26",
     summary:
       "Kolkata page. Live online spoken English for Kolkata students and working adults (campus placements, IT and office jobs, client calls), from a Kolkata team with an office at 75/2/4 Raja Ram Mohan Roy Road, Kolkata 700008. Classes are online; the office is for meeting the team. 2 or 3 live classes a week; about 6 learners; learners 16+; from ₹1,199/month inclusive of taxes, the same fee as everywhere in India. In Communication Fundamentals the teacher can explain in Bengali when you are stuck.",
     faqs: KOLKATA_FAQS,
