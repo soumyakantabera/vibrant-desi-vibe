@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
+import { FEE_FACT, ROOM_FACT, TEACHER_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
-import { FROM_FEE, SELL_ORDER } from "@/lib/fees";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
@@ -97,12 +97,12 @@ function Page() {
               ]}
             />
             <HeroStats
-              label="English courses in numbers"
+              label="English courses: batch, teacher, classes and fee"
               items={[
-                { value: `${SELL_ORDER.length} courses`, label: "live online, 4 of them monthly" },
-                { value: "About 6", label: "learners, the same teacher" },
-                { value: "2 or 3", label: "live classes a week, not daily" },
-                { value: FROM_FEE.display, label: "a month and up, taxes included" },
+                ROOM_FACT,
+                TEACHER_FACT,
+                { value: "2 or 3 a week", label: "live online classes of 60 or 90 minutes" },
+                FEE_FACT,
               ]}
             />
             <div className="mt-6 max-w-2xl" data-cta-location="hero">

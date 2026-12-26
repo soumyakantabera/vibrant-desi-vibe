@@ -1,11 +1,11 @@
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
+import { LEARNERS_FACT, RATING_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute } from "@tanstack/react-router";
 import { SUCCESS_STORIES_FAQS } from "@/content/faqs/success-stories";
 import { pageHead } from "@/lib/seo";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
-import { RATING } from "@/lib/rating";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
@@ -95,7 +95,7 @@ function Page() {
                 {
                   icon: "trend",
                   lead: "Career switches",
-                  rest: "bank promotions and client meetings",
+                  rest: "from back office to BI analyst",
                 },
                 {
                   icon: "pen",
@@ -106,15 +106,12 @@ function Page() {
               ]}
             />
             <HeroStats
-              label="Learners in numbers"
+              label="What learners did with their English"
               items={[
-                { value: `${STORIES.length} stories`, label: "with names and cities" },
-                {
-                  value: `${RATING.value} ★`,
-                  label: `from ${RATING.count} ${RATING.source} reviews`,
-                },
-                { value: "500+", label: "learners taught in 7 years" },
-                { value: "About 6", label: "learners in a batch" },
+                { value: "Client calls", label: "taken in English by a tax analyst" },
+                { value: "Promotion", label: "to bank assistant manager in Delhi" },
+                RATING_FACT,
+                LEARNERS_FACT,
               ]}
             />
             <div className="mt-6 max-w-2xl" data-cta-location="hero">

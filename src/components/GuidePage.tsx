@@ -148,7 +148,10 @@ export function GuidePage({
             <p className="mt-5 text-lg text-white/95">{standfirst}</p>
             {heroFacts}
             {heroCta ? (
-              <a href={heroCta.href} className="btn btn-sun btn-lg mt-6 inline-flex">
+              <a
+                href={heroCta.href}
+                className="btn btn-sun btn-lg mt-6 flex w-full sm:inline-flex sm:w-auto"
+              >
                 {heroCta.label} <Icon name="arrow-right" size={18} className="rotate-90" />
               </a>
             ) : (

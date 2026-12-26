@@ -196,12 +196,12 @@ export function BoloHero() {
             ]}
           />
           <HeroStats
-            label="Bolo in numbers"
+            label="What the Bolo app does"
             items={[
-              { value: "3 tabs", label: "Practice, Watch and Review" },
-              { value: "Weekly", label: "review from your teacher" },
-              { value: "₹0 extra", label: "included in every course fee" },
-              { value: `${Object.keys(LEVELS).length} levels`, label: "matched to your course" },
+              { value: "Speaking", label: "record English conversations" },
+              { value: "Grammar sets", label: "with instant feedback" },
+              { value: "Weekly review", label: "of your recordings by your teacher" },
+              { value: "No extra fee", label: "included in every course" },
             ]}
           />
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

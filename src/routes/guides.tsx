@@ -6,9 +6,9 @@ import { Layout } from "@/components/Layout";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
+import { FEE_FACT, LENGTH_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { Icon } from "@/components/Icon";
-import { FROM_FEE, SELL_ORDER } from "@/lib/fees";
 import { IMG } from "@/lib/images";
 import { Bookshelf } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
@@ -90,23 +90,23 @@ function Page() {
                 },
                 {
                   icon: "rupee",
-                  lead: "What it costs",
-                  rest: "with taxes, and for how many months",
+                  lead: "Before you pay",
+                  rest: "10 checks for any English class",
                 },
                 {
                   icon: "messages",
                   lead: "English for work",
-                  rest: "interviews and group discussions",
+                  rest: "meetings, client calls and emails",
                 },
               ]}
             />
             <HeroStats
-              label="Guides in numbers"
+              label="What the guides answer"
               items={[
-                { value: `${GUIDE_CARDS.length} guides`, label: "free to read, no sign-up" },
-                { value: `${GUIDE_GROUPS.length} topics`, label: "from fees to interviews" },
-                { value: `${SELL_ORDER.length} courses`, label: "explained and compared" },
-                { value: FROM_FEE.display, label: "a month, our lowest fee" },
+                { value: FEE_FACT.value, label: "a month: English fees compared" },
+                LENGTH_FACT,
+                { value: "Job interviews", label: "BPO, IT, bank PO and campus rounds" },
+                { value: "Your city", label: "Kolkata, Delhi NCR, Mumbai and Pune" },
               ]}
             />
             <div className="mt-6 max-w-2xl" data-cta-location="hero">

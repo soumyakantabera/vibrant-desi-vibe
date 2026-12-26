@@ -329,7 +329,10 @@ for (const pathname of ALL_PATHS) {
   docs.push(doc);
   writeFile(markdownPathFor(pathname).replace(/^\//, ""), pageMarkdown(doc, today));
 
-  pageAnchors.push({ pathname, title: metaFor(pathname).title, anchors: anchorsIn(ssrHtml) });
+  // Pages kept out of search stay out of the AI files too (src/lib/noindex.ts).
+  if (!/name="robots"[^>]*noindex/.test(page)) {
+    pageAnchors.push({ pathname, title: metaFor(pathname).title, anchors: anchorsIn(ssrHtml) });
+  }
   rendered.push({ pathname, bytes: Buffer.byteLength(page) });
   console.log(
     `  prerendered ${pathname.padEnd(32)} ${(Buffer.byteLength(page) / 1024).toFixed(0)} kB` +

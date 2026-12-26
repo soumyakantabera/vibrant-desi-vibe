@@ -44,12 +44,12 @@ function Page() {
             ]}
           />
           <HeroStats
-            label="The level test in numbers"
+            label="The English level test at a glance"
             items={[
-              { value: "1 minute", label: "free, no sign-up" },
-              { value: "7 taps", label: "nothing to type" },
-              { value: "A1 to B2", label: "a rough level, in plain words" },
-              { value: "1 course", label: "that fits your answers" },
+              { value: "1 minute", label: "English level test, no sign-up" },
+              { value: "Speaking only", label: "no grammar quiz, nothing to type" },
+              { value: "A1 to B2", label: "your spoken English level" },
+              { value: "Your course", label: "the one that fits your level and goal" },
             ]}
           />
         </>

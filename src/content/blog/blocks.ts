@@ -22,7 +22,8 @@
 export type Block =
   | { t: "h2"; text: string }
   | { t: "h3"; text: string }
-  | { t: "p"; text: string }
+  /** `lang` marks a paragraph in another language than the page (bn-IN). */
+  | { t: "p"; text: string; lang?: string }
   | { t: "ul"; items: string[] }
   | { t: "ol"; items: string[] }
   | { t: "table"; caption?: string; head: string[]; rows: string[][] }

@@ -1,5 +1,6 @@
-import { FROM_FEE, LINEUP, SELL_ORDER } from "@/lib/fees";
+import { LINEUP, SELL_ORDER } from "@/lib/fees";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
+import { RATING_FACT, ROOM_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { BrochureBand } from "@/components/Brochure";
 import { Link, createFileRoute } from "@tanstack/react-router";
@@ -178,15 +179,12 @@ function Page() {
             </p>
             <HeroPoints items={HERO_TEACHERS} />
             <HeroStats
-              label="The teaching team in numbers"
+              label="The teaching team at a glance"
               items={[
-                {
-                  value: `${EDUCATOR_ORDER.length} teachers`,
-                  label: "one lead, three co-educators",
-                },
-                { value: `${SELL_ORDER.length} courses`, label: "live online" },
-                { value: "About 6", label: "learners in a monthly batch" },
-                { value: FROM_FEE.display, label: "a month and up, taxes included" },
+                { value: "7+ years", label: "of teaching English live online" },
+                { value: "Hindi, Bengali", label: "used to explain Basic English" },
+                ROOM_FACT,
+                RATING_FACT,
               ]}
             />
             <div className="mt-6 max-w-2xl" data-cta-location="hero">

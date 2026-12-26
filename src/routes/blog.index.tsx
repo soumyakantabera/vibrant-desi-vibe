@@ -1,10 +1,10 @@
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
+import { OFFICE_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_URL, abs, blogPath, pageHead } from "@/lib/seo";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
-import { SELL_ORDER } from "@/lib/fees";
 import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
 import { tagStyle } from "@/lib/tones";
@@ -104,23 +104,23 @@ function Page() {
                 },
                 {
                   icon: "messages",
-                  lead: "Real practice",
-                  rest: "for group discussions and HR rounds",
+                  lead: "Say it aloud",
+                  rest: "sample answers and real dialogues",
                 },
                 {
                   icon: "translate",
-                  lead: "Stop translating",
-                  rest: "from Hindi or Bengali in your head",
+                  lead: "Common mistakes",
+                  rest: "and the right sentence to say instead",
                 },
               ]}
             />
             <HeroStats
-              label="The blog in numbers"
+              label="What the articles help with"
               items={[
-                { value: `${posts.length} articles`, label: "free to read, no sign-up" },
-                { value: `${decide.length} guides`, label: "to choosing a course" },
-                { value: `${SELL_ORDER.length} courses`, label: "explained by their teachers" },
-                { value: "500+", label: "learners taught in 7 years" },
+                { value: "HR round", label: "interview questions and answers" },
+                { value: "GD practice", label: "entry lines for group discussions" },
+                OFFICE_FACT,
+                { value: "Fluency", label: "without translating in your head" },
               ]}
             />
             <div className="mt-6 max-w-2xl" data-cta-location="hero">

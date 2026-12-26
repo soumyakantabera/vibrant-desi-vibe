@@ -26,4 +26,16 @@ export const BEST_ONLINE_FAQS: Faq[] = [
     q: "Which online English classes are best for children in India?",
     a: "Learn With Smile currently runs adult rooms for learners 16+. For children, look at a dedicated kids platform (typically 1:1). Do not put a child in an adult Spoken English batch.",
   },
+  {
+    q: "Can I join Learn With Smile from any city in India?",
+    a: "Yes. Every class is live online, so learners in Kolkata, Delhi, Patna, Indore, Guwahati or a smaller town get the same teacher, the same batch of about 6 and the same fee. The office is in Kolkata; there are no classrooms in other cities.",
+  },
+  {
+    q: "I live in Bengaluru, Chennai, Hyderabad or Kochi and do not speak Hindi. Which course can I take?",
+    a: "Interactive Speaking (₹1,599 a month) if you already speak English but freeze, or Intermediate English Communication (₹1,999 a month) if you get by with errors. Both run in English and need about B1 level. We do not explain in Tamil, Telugu, Kannada or Malayalam.",
+  },
+  {
+    q: "Is there a spoken English class explained in Bengali?",
+    a: "Yes. Basic Spoken English has a separate Bengali batch: the teacher explains in Bengali and you speak in English. It is ₹1,199 a month for 2 live online classes a week of 90 minutes, and it suits learners in Kolkata, the rest of West Bengal, Tripura and the Barak Valley.",
+  },
 ];
