@@ -31,7 +31,7 @@ export const BEST_ONLINE_FAQS: Faq[] = [
     a: "Yes. Every class is live online, so learners in Kolkata, Delhi, Patna, Indore, Guwahati or a smaller town get the same teacher, the same batch of about 6 and the same fee. The office is in Kolkata; there are no classrooms in other cities.",
   },
   {
-    q: "I am from South India and do not speak Hindi. Which course can I take?",
+    q: "I live in Bengaluru, Chennai, Hyderabad or Kochi and do not speak Hindi. Which course can I take?",
     a: "Interactive Speaking (₹1,599 a month) if you already speak English but freeze, or Intermediate English Communication (₹1,999 a month) if you get by with errors. Both run in English and need about B1 level. We do not explain in Tamil, Telugu, Kannada or Malayalam.",
   },
   {

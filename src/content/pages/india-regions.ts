@@ -9,7 +9,7 @@ import { FROM_FEE, LINEUP } from "@/lib/fees";
  * work or languages: a row that would fit any city does not belong here.
  *
  * Which courses we offer where was set by the owner on 26 December 2026:
- * Kolkata, North, Central and the North-East get all courses; the South gets
+ * Kolkata, North, Central, West and the North-East get all courses; the South gets
  * Interactive Speaking and Intermediate only, because no teacher explains in a
  * South Indian language. Rows describe situations, never learner numbers.
  */
@@ -21,25 +21,25 @@ const interactive = LINEUP["interactive-speaking"];
 const HEAD = ["City", "Where English gets stuck"];
 
 export const INDIA_REGIONS: ArticleBody = [
-  { t: "h2", text: "Your city: the local problem and the course that fits" },
+  { t: "h2", text: "Spoken English classes by city: the local problem and the course that fits" },
   {
     t: "p",
-    text: `Our office is in Kolkata and every class is live online, so the teacher, the batch of about 6 and the fee (from ${FROM_FEE.monthly}) are the same in every city. What changes is the language you think in and the English your work asks for. Pick your region:`,
+    text: `Our office is in Kolkata and every class is live online, so the teacher, the batch of about 6 and the fee (from ${FROM_FEE.monthly}) are the same in every city. What changes is the language you think in and the English your work asks for. Pick your city, or the one nearest to you:`,
   },
   {
     t: "ul",
     items: [
-      "[Kolkata and West Bengal](/best-online-spoken-english-classes-india#kolkata-and-west-bengal-all-courses-with-help-in-bengali)",
-      "[North India](/best-online-spoken-english-classes-india#north-india-all-courses-with-help-in-hindi)",
-      "[Bihar, Jharkhand and Odisha](/best-online-spoken-english-classes-india#bihar-jharkhand-and-odisha-all-courses)",
-      "[Central India](/best-online-spoken-english-classes-india#central-india-all-courses-with-help-in-hindi)",
-      "[North-East India](/best-online-spoken-english-classes-india#north-east-india-all-courses)",
-      "[South India](/best-online-spoken-english-classes-india#south-india-interactive-speaking-and-intermediate)",
-      "[Mumbai, Pune and West India](/best-online-spoken-english-classes-india#mumbai-pune-and-west-india-all-courses)",
+      "[Kolkata, Howrah, Durgapur and Siliguri](/best-online-spoken-english-classes-india#kolkata-howrah-durgapur-and-siliguri-all-courses-with-help-in-bengali)",
+      "[Delhi, Noida, Lucknow, Jaipur and Chandigarh](/best-online-spoken-english-classes-india#delhi-noida-lucknow-jaipur-and-chandigarh-all-courses-with-help-in-hin)",
+      "[Patna, Ranchi, Jamshedpur and Bhubaneswar](/best-online-spoken-english-classes-india#patna-ranchi-jamshedpur-and-bhubaneswar-all-courses)",
+      "[Indore, Bhopal, Jabalpur and Raipur](/best-online-spoken-english-classes-india#indore-bhopal-jabalpur-and-raipur-all-courses-with-help-in-hindi)",
+      "[Guwahati, Silchar, Agartala and Shillong](/best-online-spoken-english-classes-india#guwahati-silchar-agartala-and-shillong-all-courses)",
+      "[Bengaluru, Hyderabad, Chennai and Kochi](/best-online-spoken-english-classes-india#bengaluru-hyderabad-chennai-and-kochi-interactive-speaking-and-interme)",
+      "[Mumbai, Pune, Ahmedabad and Surat](/best-online-spoken-english-classes-india#mumbai-pune-ahmedabad-and-surat-all-courses)",
     ],
   },
 
-  { t: "h3", text: "Kolkata and West Bengal: all courses, with help in Bengali" },
+  { t: "h3", text: "Kolkata, Howrah, Durgapur and Siliguri: all courses, with help in Bengali" },
   {
     t: "p",
     lang: "bn-IN",
@@ -68,7 +68,10 @@ export const INDIA_REGIONS: ArticleBody = [
     ],
   },
 
-  { t: "h3", text: "North India: all courses, with help in Hindi" },
+  {
+    t: "h3",
+    text: "Delhi, Noida, Lucknow, Jaipur and Chandigarh: all courses, with help in Hindi",
+  },
   {
     t: "p",
     text: `School English was mostly reading and writing, so the rule is known and the sentence still will not come out. If a full sentence is hard, start with the [Hindi to English course](/course-spoken-english-hindi) (${basic.monthly}). If you know some English, take [Communication Fundamentals](/course-communication-fundamentals) (${fundamentals.monthly}). If you freeze at work, take [Interactive Speaking](/course-interactive-speaking) (${interactive.monthly}). This covers Delhi NCR, Uttar Pradesh, Rajasthan, Punjab, Haryana, Uttarakhand, Himachal Pradesh and Jammu.`,
@@ -120,10 +123,10 @@ export const INDIA_REGIONS: ArticleBody = [
     ],
   },
 
-  { t: "h3", text: "Bihar, Jharkhand and Odisha: all courses" },
+  { t: "h3", text: "Patna, Ranchi, Jamshedpur and Bhubaneswar: all courses" },
   {
     t: "p",
-    text: "Many people from here study or work in Delhi, Pune or Bengaluru, where English is the shared language at the office. Hindi speakers can start in the Hindi batch. We do not explain in Odia: learners from Odisha need to be comfortable in Hindi, Bengali or simple English.",
+    text: "Many people from Bihar and Jharkhand study or work in Delhi, Pune or Bengaluru, where English is the shared language at the office. Hindi speakers can start in the Hindi batch. We do not explain in Odia: learners from Odisha need to be comfortable in Hindi, Bengali or simple English.",
   },
   {
     t: "table",
@@ -152,7 +155,7 @@ export const INDIA_REGIONS: ArticleBody = [
     ],
   },
 
-  { t: "h3", text: "Central India: all courses, with help in Hindi" },
+  { t: "h3", text: "Indore, Bhopal, Jabalpur and Raipur: all courses, with help in Hindi" },
   {
     t: "p",
     text: "In Madhya Pradesh and Chhattisgarh, English is often taught in Hindi for written exams, with little speaking. You can write the rule and still not say the sentence. Speaking in every class is the part that is missing.",
@@ -177,7 +180,7 @@ export const INDIA_REGIONS: ArticleBody = [
     ],
   },
 
-  { t: "h3", text: "North-East India: all courses" },
+  { t: "h3", text: "Guwahati, Silchar, Agartala and Shillong: all courses" },
   {
     t: "p",
     text: "Needs differ from state to state here. In Meghalaya, Mizoram and Nagaland English is already used in school and offices, so [Interactive Speaking](/course-interactive-speaking) usually fits better than a basics course. In Tripura and the Barak Valley the Bengali batch works well. In Assam, Manipur, Arunachal Pradesh and Sikkim, choose by level. We do not explain in Assamese, Meitei or other local languages.",
@@ -209,7 +212,10 @@ export const INDIA_REGIONS: ArticleBody = [
     ],
   },
 
-  { t: "h3", text: "South India: Interactive Speaking and Intermediate" },
+  {
+    t: "h3",
+    text: "Bengaluru, Hyderabad, Chennai and Kochi: Interactive Speaking and Intermediate",
+  },
   {
     t: "p",
     text: `We do not teach in Tamil, Telugu, Kannada or Malayalam. So in Karnataka, Telangana, Andhra Pradesh, Tamil Nadu and Kerala we offer the two courses that run in English. Take [Interactive Speaking](/course-interactive-speaking) (${interactive.monthly}) if your grammar is mostly fine and you freeze when you speak. Take [Intermediate English Communication](/course-intermediate-english) (${intermediate.monthly}) if you get by, but the same mistakes show in emails and meetings. Both need about B1 level. If you need the basics explained in your own language, a local teacher is the better choice.`,
@@ -253,7 +259,7 @@ export const INDIA_REGIONS: ArticleBody = [
     ],
   },
 
-  { t: "h3", text: "Mumbai, Pune and West India: all courses" },
+  { t: "h3", text: "Mumbai, Pune, Ahmedabad and Surat: all courses" },
   {
     t: "p",
     text: "In Maharashtra, Gujarat and Goa, teachers explain in Hindi when you are stuck, not in Marathi, Gujarati or Konkani. If Hindi is comfortable for you, every course is open.",
