@@ -1,4 +1,5 @@
 import type { ArticleBody } from "@/content/blog/blocks";
+import { INDIA_REGIONS } from "@/content/pages/india-regions";
 
 /**
  * Body copy for /best-online-spoken-english-classes-india.
@@ -159,6 +160,8 @@ export const body: ArticleBody = [
     t: "p",
     text: "If you only want the second one, a 1:1 app is cheaper and more flexible. If you need a certificate, we are the wrong choice outright. If the learner is a child, so are we. And if you cannot attend the scheduled classes each week, do not buy a course: buy practice.",
   },
+
+  ...INDIA_REGIONS,
 
   { t: "h2", text: "How to actually decide, in one week" },
   {

@@ -1123,7 +1123,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/best-online-spoken-english-classes-india",
     title: "Best Online Spoken English Classes in India, Compared",
     description:
-      "An honest comparison of the main online spoken English options in India, who each one actually suits, what they cost, and where we fit in among them.",
+      "Online spoken English options in India compared: who each one suits, what it costs, and which course fits learners in your city, from Kolkata to Kochi.",
     shortTitle: "Best Online Spoken English Classes, Compared",
     keywords: [
       "best online spoken english classes in india",
@@ -1137,7 +1137,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.7,
     changefreq: "monthly",
-    dateModified: "2026-09-22",
+    dateModified: "2026-12-26",
     summary:
       "Comparison guide. The main formats for learning spoken English online in India (1:1 practice apps, native-speaker platforms, children's platforms, institutional courses, small and large live batches, AI apps) organised by which learner each suits rather than as a ranking. Written by one of the providers, and says so.",
     faqs: BEST_ONLINE_FAQS,

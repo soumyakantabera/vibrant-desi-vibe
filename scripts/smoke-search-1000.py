@@ -9,7 +9,7 @@ on learnwithsmile.app should answer each one, and checks the *built* site
 
   1. page    the landing page was prerendered (dist/<path>.html)
   2. entity  the page text names what was searched (city, need, language), or
-             "india" when the search lands on the all-India page
+             the city or state when the search lands on the all-India page
   3. meta    the page has a <title>, meta description, canonical and JSON-LD
   4. faq     the page carries FAQPage JSON-LD (direct answers AIs quote)
   5. search  the page is in sitemap.xml and is not noindex
@@ -101,8 +101,10 @@ def hidden_ok(path: str) -> bool:
 queries: list[dict] = []
 
 
-def q(text: str, target: str, entity: str, kind: str, fee: str | None = None):
-    queries.append({"query": text, "target": target, "entity": entity, "kind": kind, "fee": fee})
+def q(text: str, target: str, entity: str, kind: str, fee: str | None = None, city: str | None = None):
+    # `city` is what the all-India page must name when the target page is hidden.
+    place = (city or entity).split(" & ")[0]
+    queries.append({"query": text, "target": target, "entity": entity, "kind": kind, "fee": fee, "city": place})
 
 
 MED_PATH = {
@@ -149,8 +151,8 @@ for st in STATES:
     # locality-level ("near me" offline searchers)
     for loc in st["localities"]:
         for area in loc["areas"]:
-            q(f"spoken english classes near {area} {loc['city']}", sp, area, "locality")
-            q(f"english speaking institute {area}", sp, area, "locality")
+            q(f"spoken english classes near {area} {loc['city']}", sp, area, "locality", city=loc["city"])
+            q(f"english speaking institute {area}", sp, area, "locality", city=loc["city"])
     # needs, localised
     for h in st["hubs"]:
         n = NEED_BY_KEY[h["need"]]
@@ -160,7 +162,7 @@ for st in STATES:
     # medium
     if st["medium"] == "hindi":
         lang = st["medium"].capitalize()
-        q(f"{lang} medium spoken english class {name}", sp, lang, "medium-local")
+        q(f"{lang} medium spoken english class {name}", sp, lang, "medium-local", city=name)
         q(f"{lang} to english speaking course online", MED_PATH[st["medium"]], lang, "medium", BASIC)
 
 # national / course / app / comparison intents
@@ -227,7 +229,7 @@ NATIONAL = [
     ("5-5-5 vocabulary method", "/blog/how-to-improve-english-vocabulary-for-speaking", "5-5-5", None),
 ]
 for t, path, ent, fee in NATIONAL:
-    q(t, path, ent, "national", fee)
+    q(t, path, ent, "national", fee, city=path.rsplit("-", 1)[-1] if path in HIDDEN else None)
 
 # variants until we reach exactly 1,000 (rotating phrasings over all states)
 variants = cycle(
@@ -256,7 +258,7 @@ for item in queries:
     land = asked if not is_hidden or dropped else ALL_INDIA
     item["landing"] = land
     h = page(land)
-    named = bool(h) and place in text_of(h)
+    named = bool(h) and (item["city"].lower() if is_hidden else place) in text_of(h)
     item["named"] = "yes" if named else "no"
     item["shown"] = "dropped" if dropped else ("all-india page" if is_hidden else "own page")
     res = {"page": h is not None, "hidden": hidden_ok(asked) if is_hidden else True}
@@ -265,7 +267,8 @@ for item in queries:
             res[k] = True
     elif h:
         t = text_of(h)
-        res["entity"] = "india" in t if is_hidden else named
+        # A hidden place must be named on the all-India page: the city for a locality.
+        res["entity"] = item["city"].lower() in t if is_hidden else named
         res["meta"] = all(
             x in h for x in ("<title", 'name="description"', 'rel="canonical"', "application/ld+json")
         )

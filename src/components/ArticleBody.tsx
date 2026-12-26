@@ -189,7 +189,11 @@ function BlockView({ block, section }: { block: Block; section: number }) {
       );
 
     case "p":
-      return <p className="mt-4 text-ink/90 leading-relaxed">{inline(block.text)}</p>;
+      return (
+        <p lang={block.lang} className="mt-4 text-ink/90 leading-relaxed">
+          {inline(block.text)}
+        </p>
+      );
 
     case "ul":
       if (block.items.length > 1 && block.items.every((item) => LABELLED.test(item))) {
