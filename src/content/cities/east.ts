@@ -276,7 +276,7 @@ export const EAST: CityRecord[] = [
     problemTitle: "The Agartala problem: the Bengali sentence comes out in English words",
     problem: [
       'In Bengali the action word sits at the end: আমি অফিসে কাজ করি. Turned over word by word, it becomes "I office in work do". Most people fix that on paper and still hear it in their speech when they are nervous.',
-      "Speaking practice close to home is limited, and good students leave for Kolkata, Bengaluru or Delhi. A live class explained in Bengali means you can begin before you go.",
+      "Speaking practice close to home is limited, and many students leave for Kolkata, Bengaluru or Delhi. A live class explained in Bengali means you can begin before you go.",
     ],
     linesTitle: "Four sentences Bengali speakers say, and the fix",
     lines: [
@@ -303,7 +303,7 @@ export const EAST: CityRecord[] = [
       "**He and she, was and were, in and at:** small words that listeners notice.",
       "**The first call or interview** with an office outside Tripura.",
     ],
-    languageTitle: "আলাদা বাংলা ব্যাচ",
+    languageTitle: "A separate Bengali batch (আলাদা বাংলা ব্যাচ)",
     language:
       "The [Bengali to English course](/course-spoken-english-bengali) has its own batch: every explanation is in Bengali, and you answer in English. Hindi speakers join the Hindi batch. We do not explain in Kokborok.",
     timing:

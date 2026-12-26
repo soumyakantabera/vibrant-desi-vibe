@@ -4,7 +4,7 @@ import { NORTH_AND_CENTRAL } from "@/content/cities/north";
 import { SOUTH } from "@/content/cities/south";
 import type { CityFaq, CityRecord } from "@/content/cities/types";
 import { WEST } from "@/content/cities/west";
-import { FROM_FEE, LINEUP, SELL_ORDER, type CourseSlug } from "@/lib/fees";
+import { ADMISSION, FROM_FEE, LINEUP, SELL_ORDER, type CourseSlug } from "@/lib/fees";
 
 export type { CityRecord };
 
@@ -45,7 +45,7 @@ export function cityFaqs(city: CityRecord): CityFaq[] {
     ...city.faqs,
     {
       q: `What are the spoken English class fees in ${city.name}?`,
-      a: `${fees}. Taxes are included.`,
+      a: `${fees}. Taxes are included. Monthly courses have a one-time ${ADMISSION.display} admission.`,
     },
   ];
 }

@@ -19,7 +19,7 @@ export function CityGuide({ slug }: { slug: string }) {
         </>
       }
       standfirst={city.hero}
-      shortAnswer={city.short}
+      shortAnswer={`${city.short} Learn With Smile teaches ${city.name} live online from Kolkata: about 6 learners, the same teacher, from ${cityFromFee(city)}.`}
       heroImage={IMG.groupClass}
       heroAlt={`${city.name} learners in a live online English class`}
       lastUpdated={page.dateModified}
