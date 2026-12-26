@@ -19,28 +19,40 @@ import { Route as SpokenEnglishInBengaliRouteImport } from './routes/spoken-engl
 import { Route as SpokenEnglishForHomemakersIndiaRouteImport } from './routes/spoken-english-for-homemakers-india'
 import { Route as SpokenEnglishForFreshersIndiaRouteImport } from './routes/spoken-english-for-freshers-india'
 import { Route as SpokenEnglishForBeginnersIndiaRouteImport } from './routes/spoken-english-for-beginners-india'
+import { Route as SpokenEnglishClassesVisakhapatnamRouteImport } from './routes/spoken-english-classes-visakhapatnam'
 import { Route as SpokenEnglishClassesUttarPradeshRouteImport } from './routes/spoken-english-classes-uttar-pradesh'
 import { Route as SpokenEnglishClassesTelanganaRouteImport } from './routes/spoken-english-classes-telangana'
 import { Route as SpokenEnglishClassesTamilNaduRouteImport } from './routes/spoken-english-classes-tamil-nadu'
+import { Route as SpokenEnglishClassesSuratRouteImport } from './routes/spoken-english-classes-surat'
+import { Route as SpokenEnglishClassesRanchiRouteImport } from './routes/spoken-english-classes-ranchi'
 import { Route as SpokenEnglishClassesRajasthanRouteImport } from './routes/spoken-english-classes-rajasthan'
 import { Route as SpokenEnglishClassesPuneRouteImport } from './routes/spoken-english-classes-pune'
 import { Route as SpokenEnglishClassesPatnaRouteImport } from './routes/spoken-english-classes-patna'
+import { Route as SpokenEnglishClassesNagpurRouteImport } from './routes/spoken-english-classes-nagpur'
 import { Route as SpokenEnglishClassesMumbaiRouteImport } from './routes/spoken-english-classes-mumbai'
 import { Route as SpokenEnglishClassesMaharashtraRouteImport } from './routes/spoken-english-classes-maharashtra'
 import { Route as SpokenEnglishClassesMadhyaPradeshRouteImport } from './routes/spoken-english-classes-madhya-pradesh'
 import { Route as SpokenEnglishClassesLucknowRouteImport } from './routes/spoken-english-classes-lucknow'
 import { Route as SpokenEnglishClassesKolkataRouteImport } from './routes/spoken-english-classes-kolkata'
+import { Route as SpokenEnglishClassesKochiRouteImport } from './routes/spoken-english-classes-kochi'
 import { Route as SpokenEnglishClassesKarnatakaRouteImport } from './routes/spoken-english-classes-karnataka'
 import { Route as SpokenEnglishClassesJharkhandRouteImport } from './routes/spoken-english-classes-jharkhand'
 import { Route as SpokenEnglishClassesJaipurRouteImport } from './routes/spoken-english-classes-jaipur'
+import { Route as SpokenEnglishClassesIndoreRouteImport } from './routes/spoken-english-classes-indore'
 import { Route as SpokenEnglishClassesHyderabadRouteImport } from './routes/spoken-english-classes-hyderabad'
+import { Route as SpokenEnglishClassesGuwahatiRouteImport } from './routes/spoken-english-classes-guwahati'
 import { Route as SpokenEnglishClassesGujaratRouteImport } from './routes/spoken-english-classes-gujarat'
 import { Route as SpokenEnglishClassesDelhiNcrRouteImport } from './routes/spoken-english-classes-delhi-ncr'
+import { Route as SpokenEnglishClassesCoimbatoreRouteImport } from './routes/spoken-english-classes-coimbatore'
 import { Route as SpokenEnglishClassesChennaiRouteImport } from './routes/spoken-english-classes-chennai'
+import { Route as SpokenEnglishClassesChandigarhRouteImport } from './routes/spoken-english-classes-chandigarh'
 import { Route as SpokenEnglishClassesBiharRouteImport } from './routes/spoken-english-classes-bihar'
+import { Route as SpokenEnglishClassesBhubaneswarRouteImport } from './routes/spoken-english-classes-bhubaneswar'
+import { Route as SpokenEnglishClassesBhopalRouteImport } from './routes/spoken-english-classes-bhopal'
 import { Route as SpokenEnglishClassesBengaluruRouteImport } from './routes/spoken-english-classes-bengaluru'
 import { Route as SpokenEnglishClassesAssamRouteImport } from './routes/spoken-english-classes-assam'
 import { Route as SpokenEnglishClassesAhmedabadRouteImport } from './routes/spoken-english-classes-ahmedabad'
+import { Route as SpokenEnglishClassesAgartalaRouteImport } from './routes/spoken-english-classes-agartala'
 import { Route as SpokenEnglishAfterClass12RouteImport } from './routes/spoken-english-after-class-12'
 import { Route as SpokenBusinessOrInteractiveEnglishRouteImport } from './routes/spoken-business-or-interactive-english'
 import { Route as RefundsRouteImport } from './routes/refunds'
@@ -152,6 +164,12 @@ const SpokenEnglishForBeginnersIndiaRoute =
     path: '/spoken-english-for-beginners-india',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SpokenEnglishClassesVisakhapatnamRoute =
+  SpokenEnglishClassesVisakhapatnamRouteImport.update({
+    id: '/spoken-english-classes-visakhapatnam',
+    path: '/spoken-english-classes-visakhapatnam',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SpokenEnglishClassesUttarPradeshRoute =
   SpokenEnglishClassesUttarPradeshRouteImport.update({
     id: '/spoken-english-classes-uttar-pradesh',
@@ -170,6 +188,18 @@ const SpokenEnglishClassesTamilNaduRoute =
     path: '/spoken-english-classes-tamil-nadu',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SpokenEnglishClassesSuratRoute =
+  SpokenEnglishClassesSuratRouteImport.update({
+    id: '/spoken-english-classes-surat',
+    path: '/spoken-english-classes-surat',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SpokenEnglishClassesRanchiRoute =
+  SpokenEnglishClassesRanchiRouteImport.update({
+    id: '/spoken-english-classes-ranchi',
+    path: '/spoken-english-classes-ranchi',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SpokenEnglishClassesRajasthanRoute =
   SpokenEnglishClassesRajasthanRouteImport.update({
     id: '/spoken-english-classes-rajasthan',
@@ -186,6 +216,12 @@ const SpokenEnglishClassesPatnaRoute =
   SpokenEnglishClassesPatnaRouteImport.update({
     id: '/spoken-english-classes-patna',
     path: '/spoken-english-classes-patna',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SpokenEnglishClassesNagpurRoute =
+  SpokenEnglishClassesNagpurRouteImport.update({
+    id: '/spoken-english-classes-nagpur',
+    path: '/spoken-english-classes-nagpur',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SpokenEnglishClassesMumbaiRoute =
@@ -218,6 +254,12 @@ const SpokenEnglishClassesKolkataRoute =
     path: '/spoken-english-classes-kolkata',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SpokenEnglishClassesKochiRoute =
+  SpokenEnglishClassesKochiRouteImport.update({
+    id: '/spoken-english-classes-kochi',
+    path: '/spoken-english-classes-kochi',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SpokenEnglishClassesKarnatakaRoute =
   SpokenEnglishClassesKarnatakaRouteImport.update({
     id: '/spoken-english-classes-karnataka',
@@ -236,10 +278,22 @@ const SpokenEnglishClassesJaipurRoute =
     path: '/spoken-english-classes-jaipur',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SpokenEnglishClassesIndoreRoute =
+  SpokenEnglishClassesIndoreRouteImport.update({
+    id: '/spoken-english-classes-indore',
+    path: '/spoken-english-classes-indore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SpokenEnglishClassesHyderabadRoute =
   SpokenEnglishClassesHyderabadRouteImport.update({
     id: '/spoken-english-classes-hyderabad',
     path: '/spoken-english-classes-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SpokenEnglishClassesGuwahatiRoute =
+  SpokenEnglishClassesGuwahatiRouteImport.update({
+    id: '/spoken-english-classes-guwahati',
+    path: '/spoken-english-classes-guwahati',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SpokenEnglishClassesGujaratRoute =
@@ -254,16 +308,40 @@ const SpokenEnglishClassesDelhiNcrRoute =
     path: '/spoken-english-classes-delhi-ncr',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SpokenEnglishClassesCoimbatoreRoute =
+  SpokenEnglishClassesCoimbatoreRouteImport.update({
+    id: '/spoken-english-classes-coimbatore',
+    path: '/spoken-english-classes-coimbatore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SpokenEnglishClassesChennaiRoute =
   SpokenEnglishClassesChennaiRouteImport.update({
     id: '/spoken-english-classes-chennai',
     path: '/spoken-english-classes-chennai',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SpokenEnglishClassesChandigarhRoute =
+  SpokenEnglishClassesChandigarhRouteImport.update({
+    id: '/spoken-english-classes-chandigarh',
+    path: '/spoken-english-classes-chandigarh',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SpokenEnglishClassesBiharRoute =
   SpokenEnglishClassesBiharRouteImport.update({
     id: '/spoken-english-classes-bihar',
     path: '/spoken-english-classes-bihar',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SpokenEnglishClassesBhubaneswarRoute =
+  SpokenEnglishClassesBhubaneswarRouteImport.update({
+    id: '/spoken-english-classes-bhubaneswar',
+    path: '/spoken-english-classes-bhubaneswar',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SpokenEnglishClassesBhopalRoute =
+  SpokenEnglishClassesBhopalRouteImport.update({
+    id: '/spoken-english-classes-bhopal',
+    path: '/spoken-english-classes-bhopal',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SpokenEnglishClassesBengaluruRoute =
@@ -282,6 +360,12 @@ const SpokenEnglishClassesAhmedabadRoute =
   SpokenEnglishClassesAhmedabadRouteImport.update({
     id: '/spoken-english-classes-ahmedabad',
     path: '/spoken-english-classes-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SpokenEnglishClassesAgartalaRoute =
+  SpokenEnglishClassesAgartalaRouteImport.update({
+    id: '/spoken-english-classes-agartala',
+    path: '/spoken-english-classes-agartala',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SpokenEnglishAfterClass12Route =
@@ -643,28 +727,40 @@ export interface FileRoutesByFullPath {
   '/refunds': typeof RefundsRoute
   '/spoken-business-or-interactive-english': typeof SpokenBusinessOrInteractiveEnglishRoute
   '/spoken-english-after-class-12': typeof SpokenEnglishAfterClass12Route
+  '/spoken-english-classes-agartala': typeof SpokenEnglishClassesAgartalaRoute
   '/spoken-english-classes-ahmedabad': typeof SpokenEnglishClassesAhmedabadRoute
   '/spoken-english-classes-assam': typeof SpokenEnglishClassesAssamRoute
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
+  '/spoken-english-classes-bhopal': typeof SpokenEnglishClassesBhopalRoute
+  '/spoken-english-classes-bhubaneswar': typeof SpokenEnglishClassesBhubaneswarRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
+  '/spoken-english-classes-chandigarh': typeof SpokenEnglishClassesChandigarhRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
+  '/spoken-english-classes-coimbatore': typeof SpokenEnglishClassesCoimbatoreRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
+  '/spoken-english-classes-guwahati': typeof SpokenEnglishClassesGuwahatiRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
+  '/spoken-english-classes-indore': typeof SpokenEnglishClassesIndoreRoute
   '/spoken-english-classes-jaipur': typeof SpokenEnglishClassesJaipurRoute
   '/spoken-english-classes-jharkhand': typeof SpokenEnglishClassesJharkhandRoute
   '/spoken-english-classes-karnataka': typeof SpokenEnglishClassesKarnatakaRoute
+  '/spoken-english-classes-kochi': typeof SpokenEnglishClassesKochiRoute
   '/spoken-english-classes-kolkata': typeof SpokenEnglishClassesKolkataRoute
   '/spoken-english-classes-lucknow': typeof SpokenEnglishClassesLucknowRoute
   '/spoken-english-classes-madhya-pradesh': typeof SpokenEnglishClassesMadhyaPradeshRoute
   '/spoken-english-classes-maharashtra': typeof SpokenEnglishClassesMaharashtraRoute
   '/spoken-english-classes-mumbai': typeof SpokenEnglishClassesMumbaiRoute
+  '/spoken-english-classes-nagpur': typeof SpokenEnglishClassesNagpurRoute
   '/spoken-english-classes-patna': typeof SpokenEnglishClassesPatnaRoute
   '/spoken-english-classes-pune': typeof SpokenEnglishClassesPuneRoute
   '/spoken-english-classes-rajasthan': typeof SpokenEnglishClassesRajasthanRoute
+  '/spoken-english-classes-ranchi': typeof SpokenEnglishClassesRanchiRoute
+  '/spoken-english-classes-surat': typeof SpokenEnglishClassesSuratRoute
   '/spoken-english-classes-tamil-nadu': typeof SpokenEnglishClassesTamilNaduRoute
   '/spoken-english-classes-telangana': typeof SpokenEnglishClassesTelanganaRoute
   '/spoken-english-classes-uttar-pradesh': typeof SpokenEnglishClassesUttarPradeshRoute
+  '/spoken-english-classes-visakhapatnam': typeof SpokenEnglishClassesVisakhapatnamRoute
   '/spoken-english-for-beginners-india': typeof SpokenEnglishForBeginnersIndiaRoute
   '/spoken-english-for-freshers-india': typeof SpokenEnglishForFreshersIndiaRoute
   '/spoken-english-for-homemakers-india': typeof SpokenEnglishForHomemakersIndiaRoute
@@ -732,28 +828,40 @@ export interface FileRoutesByTo {
   '/refunds': typeof RefundsRoute
   '/spoken-business-or-interactive-english': typeof SpokenBusinessOrInteractiveEnglishRoute
   '/spoken-english-after-class-12': typeof SpokenEnglishAfterClass12Route
+  '/spoken-english-classes-agartala': typeof SpokenEnglishClassesAgartalaRoute
   '/spoken-english-classes-ahmedabad': typeof SpokenEnglishClassesAhmedabadRoute
   '/spoken-english-classes-assam': typeof SpokenEnglishClassesAssamRoute
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
+  '/spoken-english-classes-bhopal': typeof SpokenEnglishClassesBhopalRoute
+  '/spoken-english-classes-bhubaneswar': typeof SpokenEnglishClassesBhubaneswarRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
+  '/spoken-english-classes-chandigarh': typeof SpokenEnglishClassesChandigarhRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
+  '/spoken-english-classes-coimbatore': typeof SpokenEnglishClassesCoimbatoreRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
+  '/spoken-english-classes-guwahati': typeof SpokenEnglishClassesGuwahatiRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
+  '/spoken-english-classes-indore': typeof SpokenEnglishClassesIndoreRoute
   '/spoken-english-classes-jaipur': typeof SpokenEnglishClassesJaipurRoute
   '/spoken-english-classes-jharkhand': typeof SpokenEnglishClassesJharkhandRoute
   '/spoken-english-classes-karnataka': typeof SpokenEnglishClassesKarnatakaRoute
+  '/spoken-english-classes-kochi': typeof SpokenEnglishClassesKochiRoute
   '/spoken-english-classes-kolkata': typeof SpokenEnglishClassesKolkataRoute
   '/spoken-english-classes-lucknow': typeof SpokenEnglishClassesLucknowRoute
   '/spoken-english-classes-madhya-pradesh': typeof SpokenEnglishClassesMadhyaPradeshRoute
   '/spoken-english-classes-maharashtra': typeof SpokenEnglishClassesMaharashtraRoute
   '/spoken-english-classes-mumbai': typeof SpokenEnglishClassesMumbaiRoute
+  '/spoken-english-classes-nagpur': typeof SpokenEnglishClassesNagpurRoute
   '/spoken-english-classes-patna': typeof SpokenEnglishClassesPatnaRoute
   '/spoken-english-classes-pune': typeof SpokenEnglishClassesPuneRoute
   '/spoken-english-classes-rajasthan': typeof SpokenEnglishClassesRajasthanRoute
+  '/spoken-english-classes-ranchi': typeof SpokenEnglishClassesRanchiRoute
+  '/spoken-english-classes-surat': typeof SpokenEnglishClassesSuratRoute
   '/spoken-english-classes-tamil-nadu': typeof SpokenEnglishClassesTamilNaduRoute
   '/spoken-english-classes-telangana': typeof SpokenEnglishClassesTelanganaRoute
   '/spoken-english-classes-uttar-pradesh': typeof SpokenEnglishClassesUttarPradeshRoute
+  '/spoken-english-classes-visakhapatnam': typeof SpokenEnglishClassesVisakhapatnamRoute
   '/spoken-english-for-beginners-india': typeof SpokenEnglishForBeginnersIndiaRoute
   '/spoken-english-for-freshers-india': typeof SpokenEnglishForFreshersIndiaRoute
   '/spoken-english-for-homemakers-india': typeof SpokenEnglishForHomemakersIndiaRoute
@@ -822,28 +930,40 @@ export interface FileRoutesById {
   '/refunds': typeof RefundsRoute
   '/spoken-business-or-interactive-english': typeof SpokenBusinessOrInteractiveEnglishRoute
   '/spoken-english-after-class-12': typeof SpokenEnglishAfterClass12Route
+  '/spoken-english-classes-agartala': typeof SpokenEnglishClassesAgartalaRoute
   '/spoken-english-classes-ahmedabad': typeof SpokenEnglishClassesAhmedabadRoute
   '/spoken-english-classes-assam': typeof SpokenEnglishClassesAssamRoute
   '/spoken-english-classes-bengaluru': typeof SpokenEnglishClassesBengaluruRoute
+  '/spoken-english-classes-bhopal': typeof SpokenEnglishClassesBhopalRoute
+  '/spoken-english-classes-bhubaneswar': typeof SpokenEnglishClassesBhubaneswarRoute
   '/spoken-english-classes-bihar': typeof SpokenEnglishClassesBiharRoute
+  '/spoken-english-classes-chandigarh': typeof SpokenEnglishClassesChandigarhRoute
   '/spoken-english-classes-chennai': typeof SpokenEnglishClassesChennaiRoute
+  '/spoken-english-classes-coimbatore': typeof SpokenEnglishClassesCoimbatoreRoute
   '/spoken-english-classes-delhi-ncr': typeof SpokenEnglishClassesDelhiNcrRoute
   '/spoken-english-classes-gujarat': typeof SpokenEnglishClassesGujaratRoute
+  '/spoken-english-classes-guwahati': typeof SpokenEnglishClassesGuwahatiRoute
   '/spoken-english-classes-hyderabad': typeof SpokenEnglishClassesHyderabadRoute
+  '/spoken-english-classes-indore': typeof SpokenEnglishClassesIndoreRoute
   '/spoken-english-classes-jaipur': typeof SpokenEnglishClassesJaipurRoute
   '/spoken-english-classes-jharkhand': typeof SpokenEnglishClassesJharkhandRoute
   '/spoken-english-classes-karnataka': typeof SpokenEnglishClassesKarnatakaRoute
+  '/spoken-english-classes-kochi': typeof SpokenEnglishClassesKochiRoute
   '/spoken-english-classes-kolkata': typeof SpokenEnglishClassesKolkataRoute
   '/spoken-english-classes-lucknow': typeof SpokenEnglishClassesLucknowRoute
   '/spoken-english-classes-madhya-pradesh': typeof SpokenEnglishClassesMadhyaPradeshRoute
   '/spoken-english-classes-maharashtra': typeof SpokenEnglishClassesMaharashtraRoute
   '/spoken-english-classes-mumbai': typeof SpokenEnglishClassesMumbaiRoute
+  '/spoken-english-classes-nagpur': typeof SpokenEnglishClassesNagpurRoute
   '/spoken-english-classes-patna': typeof SpokenEnglishClassesPatnaRoute
   '/spoken-english-classes-pune': typeof SpokenEnglishClassesPuneRoute
   '/spoken-english-classes-rajasthan': typeof SpokenEnglishClassesRajasthanRoute
+  '/spoken-english-classes-ranchi': typeof SpokenEnglishClassesRanchiRoute
+  '/spoken-english-classes-surat': typeof SpokenEnglishClassesSuratRoute
   '/spoken-english-classes-tamil-nadu': typeof SpokenEnglishClassesTamilNaduRoute
   '/spoken-english-classes-telangana': typeof SpokenEnglishClassesTelanganaRoute
   '/spoken-english-classes-uttar-pradesh': typeof SpokenEnglishClassesUttarPradeshRoute
+  '/spoken-english-classes-visakhapatnam': typeof SpokenEnglishClassesVisakhapatnamRoute
   '/spoken-english-for-beginners-india': typeof SpokenEnglishForBeginnersIndiaRoute
   '/spoken-english-for-freshers-india': typeof SpokenEnglishForFreshersIndiaRoute
   '/spoken-english-for-homemakers-india': typeof SpokenEnglishForHomemakersIndiaRoute
@@ -913,28 +1033,40 @@ export interface FileRouteTypes {
     | '/refunds'
     | '/spoken-business-or-interactive-english'
     | '/spoken-english-after-class-12'
+    | '/spoken-english-classes-agartala'
     | '/spoken-english-classes-ahmedabad'
     | '/spoken-english-classes-assam'
     | '/spoken-english-classes-bengaluru'
+    | '/spoken-english-classes-bhopal'
+    | '/spoken-english-classes-bhubaneswar'
     | '/spoken-english-classes-bihar'
+    | '/spoken-english-classes-chandigarh'
     | '/spoken-english-classes-chennai'
+    | '/spoken-english-classes-coimbatore'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
+    | '/spoken-english-classes-guwahati'
     | '/spoken-english-classes-hyderabad'
+    | '/spoken-english-classes-indore'
     | '/spoken-english-classes-jaipur'
     | '/spoken-english-classes-jharkhand'
     | '/spoken-english-classes-karnataka'
+    | '/spoken-english-classes-kochi'
     | '/spoken-english-classes-kolkata'
     | '/spoken-english-classes-lucknow'
     | '/spoken-english-classes-madhya-pradesh'
     | '/spoken-english-classes-maharashtra'
     | '/spoken-english-classes-mumbai'
+    | '/spoken-english-classes-nagpur'
     | '/spoken-english-classes-patna'
     | '/spoken-english-classes-pune'
     | '/spoken-english-classes-rajasthan'
+    | '/spoken-english-classes-ranchi'
+    | '/spoken-english-classes-surat'
     | '/spoken-english-classes-tamil-nadu'
     | '/spoken-english-classes-telangana'
     | '/spoken-english-classes-uttar-pradesh'
+    | '/spoken-english-classes-visakhapatnam'
     | '/spoken-english-for-beginners-india'
     | '/spoken-english-for-freshers-india'
     | '/spoken-english-for-homemakers-india'
@@ -1002,28 +1134,40 @@ export interface FileRouteTypes {
     | '/refunds'
     | '/spoken-business-or-interactive-english'
     | '/spoken-english-after-class-12'
+    | '/spoken-english-classes-agartala'
     | '/spoken-english-classes-ahmedabad'
     | '/spoken-english-classes-assam'
     | '/spoken-english-classes-bengaluru'
+    | '/spoken-english-classes-bhopal'
+    | '/spoken-english-classes-bhubaneswar'
     | '/spoken-english-classes-bihar'
+    | '/spoken-english-classes-chandigarh'
     | '/spoken-english-classes-chennai'
+    | '/spoken-english-classes-coimbatore'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
+    | '/spoken-english-classes-guwahati'
     | '/spoken-english-classes-hyderabad'
+    | '/spoken-english-classes-indore'
     | '/spoken-english-classes-jaipur'
     | '/spoken-english-classes-jharkhand'
     | '/spoken-english-classes-karnataka'
+    | '/spoken-english-classes-kochi'
     | '/spoken-english-classes-kolkata'
     | '/spoken-english-classes-lucknow'
     | '/spoken-english-classes-madhya-pradesh'
     | '/spoken-english-classes-maharashtra'
     | '/spoken-english-classes-mumbai'
+    | '/spoken-english-classes-nagpur'
     | '/spoken-english-classes-patna'
     | '/spoken-english-classes-pune'
     | '/spoken-english-classes-rajasthan'
+    | '/spoken-english-classes-ranchi'
+    | '/spoken-english-classes-surat'
     | '/spoken-english-classes-tamil-nadu'
     | '/spoken-english-classes-telangana'
     | '/spoken-english-classes-uttar-pradesh'
+    | '/spoken-english-classes-visakhapatnam'
     | '/spoken-english-for-beginners-india'
     | '/spoken-english-for-freshers-india'
     | '/spoken-english-for-homemakers-india'
@@ -1091,28 +1235,40 @@ export interface FileRouteTypes {
     | '/refunds'
     | '/spoken-business-or-interactive-english'
     | '/spoken-english-after-class-12'
+    | '/spoken-english-classes-agartala'
     | '/spoken-english-classes-ahmedabad'
     | '/spoken-english-classes-assam'
     | '/spoken-english-classes-bengaluru'
+    | '/spoken-english-classes-bhopal'
+    | '/spoken-english-classes-bhubaneswar'
     | '/spoken-english-classes-bihar'
+    | '/spoken-english-classes-chandigarh'
     | '/spoken-english-classes-chennai'
+    | '/spoken-english-classes-coimbatore'
     | '/spoken-english-classes-delhi-ncr'
     | '/spoken-english-classes-gujarat'
+    | '/spoken-english-classes-guwahati'
     | '/spoken-english-classes-hyderabad'
+    | '/spoken-english-classes-indore'
     | '/spoken-english-classes-jaipur'
     | '/spoken-english-classes-jharkhand'
     | '/spoken-english-classes-karnataka'
+    | '/spoken-english-classes-kochi'
     | '/spoken-english-classes-kolkata'
     | '/spoken-english-classes-lucknow'
     | '/spoken-english-classes-madhya-pradesh'
     | '/spoken-english-classes-maharashtra'
     | '/spoken-english-classes-mumbai'
+    | '/spoken-english-classes-nagpur'
     | '/spoken-english-classes-patna'
     | '/spoken-english-classes-pune'
     | '/spoken-english-classes-rajasthan'
+    | '/spoken-english-classes-ranchi'
+    | '/spoken-english-classes-surat'
     | '/spoken-english-classes-tamil-nadu'
     | '/spoken-english-classes-telangana'
     | '/spoken-english-classes-uttar-pradesh'
+    | '/spoken-english-classes-visakhapatnam'
     | '/spoken-english-for-beginners-india'
     | '/spoken-english-for-freshers-india'
     | '/spoken-english-for-homemakers-india'
@@ -1181,28 +1337,40 @@ export interface RootRouteChildren {
   RefundsRoute: typeof RefundsRoute
   SpokenBusinessOrInteractiveEnglishRoute: typeof SpokenBusinessOrInteractiveEnglishRoute
   SpokenEnglishAfterClass12Route: typeof SpokenEnglishAfterClass12Route
+  SpokenEnglishClassesAgartalaRoute: typeof SpokenEnglishClassesAgartalaRoute
   SpokenEnglishClassesAhmedabadRoute: typeof SpokenEnglishClassesAhmedabadRoute
   SpokenEnglishClassesAssamRoute: typeof SpokenEnglishClassesAssamRoute
   SpokenEnglishClassesBengaluruRoute: typeof SpokenEnglishClassesBengaluruRoute
+  SpokenEnglishClassesBhopalRoute: typeof SpokenEnglishClassesBhopalRoute
+  SpokenEnglishClassesBhubaneswarRoute: typeof SpokenEnglishClassesBhubaneswarRoute
   SpokenEnglishClassesBiharRoute: typeof SpokenEnglishClassesBiharRoute
+  SpokenEnglishClassesChandigarhRoute: typeof SpokenEnglishClassesChandigarhRoute
   SpokenEnglishClassesChennaiRoute: typeof SpokenEnglishClassesChennaiRoute
+  SpokenEnglishClassesCoimbatoreRoute: typeof SpokenEnglishClassesCoimbatoreRoute
   SpokenEnglishClassesDelhiNcrRoute: typeof SpokenEnglishClassesDelhiNcrRoute
   SpokenEnglishClassesGujaratRoute: typeof SpokenEnglishClassesGujaratRoute
+  SpokenEnglishClassesGuwahatiRoute: typeof SpokenEnglishClassesGuwahatiRoute
   SpokenEnglishClassesHyderabadRoute: typeof SpokenEnglishClassesHyderabadRoute
+  SpokenEnglishClassesIndoreRoute: typeof SpokenEnglishClassesIndoreRoute
   SpokenEnglishClassesJaipurRoute: typeof SpokenEnglishClassesJaipurRoute
   SpokenEnglishClassesJharkhandRoute: typeof SpokenEnglishClassesJharkhandRoute
   SpokenEnglishClassesKarnatakaRoute: typeof SpokenEnglishClassesKarnatakaRoute
+  SpokenEnglishClassesKochiRoute: typeof SpokenEnglishClassesKochiRoute
   SpokenEnglishClassesKolkataRoute: typeof SpokenEnglishClassesKolkataRoute
   SpokenEnglishClassesLucknowRoute: typeof SpokenEnglishClassesLucknowRoute
   SpokenEnglishClassesMadhyaPradeshRoute: typeof SpokenEnglishClassesMadhyaPradeshRoute
   SpokenEnglishClassesMaharashtraRoute: typeof SpokenEnglishClassesMaharashtraRoute
   SpokenEnglishClassesMumbaiRoute: typeof SpokenEnglishClassesMumbaiRoute
+  SpokenEnglishClassesNagpurRoute: typeof SpokenEnglishClassesNagpurRoute
   SpokenEnglishClassesPatnaRoute: typeof SpokenEnglishClassesPatnaRoute
   SpokenEnglishClassesPuneRoute: typeof SpokenEnglishClassesPuneRoute
   SpokenEnglishClassesRajasthanRoute: typeof SpokenEnglishClassesRajasthanRoute
+  SpokenEnglishClassesRanchiRoute: typeof SpokenEnglishClassesRanchiRoute
+  SpokenEnglishClassesSuratRoute: typeof SpokenEnglishClassesSuratRoute
   SpokenEnglishClassesTamilNaduRoute: typeof SpokenEnglishClassesTamilNaduRoute
   SpokenEnglishClassesTelanganaRoute: typeof SpokenEnglishClassesTelanganaRoute
   SpokenEnglishClassesUttarPradeshRoute: typeof SpokenEnglishClassesUttarPradeshRoute
+  SpokenEnglishClassesVisakhapatnamRoute: typeof SpokenEnglishClassesVisakhapatnamRoute
   SpokenEnglishForBeginnersIndiaRoute: typeof SpokenEnglishForBeginnersIndiaRoute
   SpokenEnglishForFreshersIndiaRoute: typeof SpokenEnglishForFreshersIndiaRoute
   SpokenEnglishForHomemakersIndiaRoute: typeof SpokenEnglishForHomemakersIndiaRoute
@@ -1289,6 +1457,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpokenEnglishForBeginnersIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spoken-english-classes-visakhapatnam': {
+      id: '/spoken-english-classes-visakhapatnam'
+      path: '/spoken-english-classes-visakhapatnam'
+      fullPath: '/spoken-english-classes-visakhapatnam'
+      preLoaderRoute: typeof SpokenEnglishClassesVisakhapatnamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spoken-english-classes-uttar-pradesh': {
       id: '/spoken-english-classes-uttar-pradesh'
       path: '/spoken-english-classes-uttar-pradesh'
@@ -1310,6 +1485,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpokenEnglishClassesTamilNaduRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spoken-english-classes-surat': {
+      id: '/spoken-english-classes-surat'
+      path: '/spoken-english-classes-surat'
+      fullPath: '/spoken-english-classes-surat'
+      preLoaderRoute: typeof SpokenEnglishClassesSuratRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spoken-english-classes-ranchi': {
+      id: '/spoken-english-classes-ranchi'
+      path: '/spoken-english-classes-ranchi'
+      fullPath: '/spoken-english-classes-ranchi'
+      preLoaderRoute: typeof SpokenEnglishClassesRanchiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spoken-english-classes-rajasthan': {
       id: '/spoken-english-classes-rajasthan'
       path: '/spoken-english-classes-rajasthan'
@@ -1329,6 +1518,13 @@ declare module '@tanstack/react-router' {
       path: '/spoken-english-classes-patna'
       fullPath: '/spoken-english-classes-patna'
       preLoaderRoute: typeof SpokenEnglishClassesPatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spoken-english-classes-nagpur': {
+      id: '/spoken-english-classes-nagpur'
+      path: '/spoken-english-classes-nagpur'
+      fullPath: '/spoken-english-classes-nagpur'
+      preLoaderRoute: typeof SpokenEnglishClassesNagpurRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spoken-english-classes-mumbai': {
@@ -1366,6 +1562,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpokenEnglishClassesKolkataRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spoken-english-classes-kochi': {
+      id: '/spoken-english-classes-kochi'
+      path: '/spoken-english-classes-kochi'
+      fullPath: '/spoken-english-classes-kochi'
+      preLoaderRoute: typeof SpokenEnglishClassesKochiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spoken-english-classes-karnataka': {
       id: '/spoken-english-classes-karnataka'
       path: '/spoken-english-classes-karnataka'
@@ -1387,11 +1590,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpokenEnglishClassesJaipurRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spoken-english-classes-indore': {
+      id: '/spoken-english-classes-indore'
+      path: '/spoken-english-classes-indore'
+      fullPath: '/spoken-english-classes-indore'
+      preLoaderRoute: typeof SpokenEnglishClassesIndoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spoken-english-classes-hyderabad': {
       id: '/spoken-english-classes-hyderabad'
       path: '/spoken-english-classes-hyderabad'
       fullPath: '/spoken-english-classes-hyderabad'
       preLoaderRoute: typeof SpokenEnglishClassesHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spoken-english-classes-guwahati': {
+      id: '/spoken-english-classes-guwahati'
+      path: '/spoken-english-classes-guwahati'
+      fullPath: '/spoken-english-classes-guwahati'
+      preLoaderRoute: typeof SpokenEnglishClassesGuwahatiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spoken-english-classes-gujarat': {
@@ -1408,6 +1625,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpokenEnglishClassesDelhiNcrRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spoken-english-classes-coimbatore': {
+      id: '/spoken-english-classes-coimbatore'
+      path: '/spoken-english-classes-coimbatore'
+      fullPath: '/spoken-english-classes-coimbatore'
+      preLoaderRoute: typeof SpokenEnglishClassesCoimbatoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spoken-english-classes-chennai': {
       id: '/spoken-english-classes-chennai'
       path: '/spoken-english-classes-chennai'
@@ -1415,11 +1639,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpokenEnglishClassesChennaiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spoken-english-classes-chandigarh': {
+      id: '/spoken-english-classes-chandigarh'
+      path: '/spoken-english-classes-chandigarh'
+      fullPath: '/spoken-english-classes-chandigarh'
+      preLoaderRoute: typeof SpokenEnglishClassesChandigarhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spoken-english-classes-bihar': {
       id: '/spoken-english-classes-bihar'
       path: '/spoken-english-classes-bihar'
       fullPath: '/spoken-english-classes-bihar'
       preLoaderRoute: typeof SpokenEnglishClassesBiharRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spoken-english-classes-bhubaneswar': {
+      id: '/spoken-english-classes-bhubaneswar'
+      path: '/spoken-english-classes-bhubaneswar'
+      fullPath: '/spoken-english-classes-bhubaneswar'
+      preLoaderRoute: typeof SpokenEnglishClassesBhubaneswarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spoken-english-classes-bhopal': {
+      id: '/spoken-english-classes-bhopal'
+      path: '/spoken-english-classes-bhopal'
+      fullPath: '/spoken-english-classes-bhopal'
+      preLoaderRoute: typeof SpokenEnglishClassesBhopalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spoken-english-classes-bengaluru': {
@@ -1441,6 +1686,13 @@ declare module '@tanstack/react-router' {
       path: '/spoken-english-classes-ahmedabad'
       fullPath: '/spoken-english-classes-ahmedabad'
       preLoaderRoute: typeof SpokenEnglishClassesAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spoken-english-classes-agartala': {
+      id: '/spoken-english-classes-agartala'
+      path: '/spoken-english-classes-agartala'
+      fullPath: '/spoken-english-classes-agartala'
+      preLoaderRoute: typeof SpokenEnglishClassesAgartalaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spoken-english-after-class-12': {
@@ -1892,29 +2144,42 @@ const rootRouteChildren: RootRouteChildren = {
   SpokenBusinessOrInteractiveEnglishRoute:
     SpokenBusinessOrInteractiveEnglishRoute,
   SpokenEnglishAfterClass12Route: SpokenEnglishAfterClass12Route,
+  SpokenEnglishClassesAgartalaRoute: SpokenEnglishClassesAgartalaRoute,
   SpokenEnglishClassesAhmedabadRoute: SpokenEnglishClassesAhmedabadRoute,
   SpokenEnglishClassesAssamRoute: SpokenEnglishClassesAssamRoute,
   SpokenEnglishClassesBengaluruRoute: SpokenEnglishClassesBengaluruRoute,
+  SpokenEnglishClassesBhopalRoute: SpokenEnglishClassesBhopalRoute,
+  SpokenEnglishClassesBhubaneswarRoute: SpokenEnglishClassesBhubaneswarRoute,
   SpokenEnglishClassesBiharRoute: SpokenEnglishClassesBiharRoute,
+  SpokenEnglishClassesChandigarhRoute: SpokenEnglishClassesChandigarhRoute,
   SpokenEnglishClassesChennaiRoute: SpokenEnglishClassesChennaiRoute,
+  SpokenEnglishClassesCoimbatoreRoute: SpokenEnglishClassesCoimbatoreRoute,
   SpokenEnglishClassesDelhiNcrRoute: SpokenEnglishClassesDelhiNcrRoute,
   SpokenEnglishClassesGujaratRoute: SpokenEnglishClassesGujaratRoute,
+  SpokenEnglishClassesGuwahatiRoute: SpokenEnglishClassesGuwahatiRoute,
   SpokenEnglishClassesHyderabadRoute: SpokenEnglishClassesHyderabadRoute,
+  SpokenEnglishClassesIndoreRoute: SpokenEnglishClassesIndoreRoute,
   SpokenEnglishClassesJaipurRoute: SpokenEnglishClassesJaipurRoute,
   SpokenEnglishClassesJharkhandRoute: SpokenEnglishClassesJharkhandRoute,
   SpokenEnglishClassesKarnatakaRoute: SpokenEnglishClassesKarnatakaRoute,
+  SpokenEnglishClassesKochiRoute: SpokenEnglishClassesKochiRoute,
   SpokenEnglishClassesKolkataRoute: SpokenEnglishClassesKolkataRoute,
   SpokenEnglishClassesLucknowRoute: SpokenEnglishClassesLucknowRoute,
   SpokenEnglishClassesMadhyaPradeshRoute:
     SpokenEnglishClassesMadhyaPradeshRoute,
   SpokenEnglishClassesMaharashtraRoute: SpokenEnglishClassesMaharashtraRoute,
   SpokenEnglishClassesMumbaiRoute: SpokenEnglishClassesMumbaiRoute,
+  SpokenEnglishClassesNagpurRoute: SpokenEnglishClassesNagpurRoute,
   SpokenEnglishClassesPatnaRoute: SpokenEnglishClassesPatnaRoute,
   SpokenEnglishClassesPuneRoute: SpokenEnglishClassesPuneRoute,
   SpokenEnglishClassesRajasthanRoute: SpokenEnglishClassesRajasthanRoute,
+  SpokenEnglishClassesRanchiRoute: SpokenEnglishClassesRanchiRoute,
+  SpokenEnglishClassesSuratRoute: SpokenEnglishClassesSuratRoute,
   SpokenEnglishClassesTamilNaduRoute: SpokenEnglishClassesTamilNaduRoute,
   SpokenEnglishClassesTelanganaRoute: SpokenEnglishClassesTelanganaRoute,
   SpokenEnglishClassesUttarPradeshRoute: SpokenEnglishClassesUttarPradeshRoute,
+  SpokenEnglishClassesVisakhapatnamRoute:
+    SpokenEnglishClassesVisakhapatnamRoute,
   SpokenEnglishForBeginnersIndiaRoute: SpokenEnglishForBeginnersIndiaRoute,
   SpokenEnglishForFreshersIndiaRoute: SpokenEnglishForFreshersIndiaRoute,
   SpokenEnglishForHomemakersIndiaRoute: SpokenEnglishForHomemakersIndiaRoute,

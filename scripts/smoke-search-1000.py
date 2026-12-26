@@ -102,6 +102,9 @@ queries: list[dict] = []
 
 
 def q(text: str, target: str, entity: str, kind: str, fee: str | None = None, city: str | None = None):
+    # In the South we offer two courses, so the fee to look for is theirs, not the lowest.
+    if fee == BASIC:
+        fee = CITY_FEES.get(target, BASIC)
     # `city` is what the all-India page must name when the target page is hidden.
     place = (city or entity).split(" & ")[0]
     queries.append({"query": text, "target": target, "entity": entity, "kind": kind, "fee": fee, "city": place})
@@ -114,18 +117,8 @@ MED_PATH = {
 
 # Cities that already have their own page: city queries belong there, and the
 # state page links to it (state ↔ city cross-links, no competing pages).
-CITY_PAGE = {
-    "Mumbai": "/spoken-english-classes-mumbai",
-    "Delhi": "/spoken-english-classes-delhi-ncr",
-    "Bengaluru": "/spoken-english-classes-bengaluru",
-    "Hyderabad": "/spoken-english-classes-hyderabad",
-    "Pune": "/spoken-english-classes-pune",
-    "Chennai": "/spoken-english-classes-chennai",
-    "Ahmedabad": "/spoken-english-classes-ahmedabad",
-    "Patna": "/spoken-english-classes-patna",
-    "Jaipur": "/spoken-english-classes-jaipur",
-    "Lucknow": "/spoken-english-classes-lucknow",
-}
+CITY_PAGE = data["cityPages"]
+CITY_FEES = data["cityFees"]
 
 for st in STATES:
     sp, name = st["path"], st["name"]
@@ -151,13 +144,13 @@ for st in STATES:
     # locality-level ("near me" offline searchers)
     for loc in st["localities"]:
         for area in loc["areas"]:
-            q(f"spoken english classes near {area} {loc['city']}", sp, area, "locality", city=loc["city"])
-            q(f"english speaking institute {area}", sp, area, "locality", city=loc["city"])
+            q(f"spoken english classes near {area} {loc['city']}", CITY_PAGE.get(loc["city"], sp), area, "locality", city=loc["city"])
+            q(f"english speaking institute {area}", CITY_PAGE.get(loc["city"], sp), area, "locality", city=loc["city"])
     # needs, localised
     for h in st["hubs"]:
         n = NEED_BY_KEY[h["need"]]
         city = st["cities"][0]
-        q(f"{n['label'].lower()} english {city}", sp, city, "need-local")
+        q(f"{n['label'].lower()} english {city}", CITY_PAGE.get(city, sp), city, "need-local")
         q(f"{n['label'].lower()} english preparation", n["path"], n["label"].split(" ")[0], "need")
     # medium
     if st["medium"] == "hindi":

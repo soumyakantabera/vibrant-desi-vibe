@@ -1,5 +1,3 @@
-import { RETIRED_CITY_PATHS, RETIRED_CITY_REDIRECT, RETIRED_CITY_TARGET } from "@/lib/cities";
-
 /**
  * Old URL → new URL. A target may carry `?via=` and a `#section`; the
  * canonical is always the bare path. GitHub Pages cannot send a 301, so `scripts/prerender.mjs`
@@ -34,9 +32,8 @@ export const REDIRECTS: Record<string, string> = {
   // Two Delhi pages competed for the same searches. December 2026: the Delhi
   // NCR page (Delhi, Gurugram, Noida) is the one kept.
   "/spoken-english-classes-delhi": "/spoken-english-classes-delhi-ncr",
-  ...Object.fromEntries(
-    RETIRED_CITY_PATHS.map((from) => [from, RETIRED_CITY_TARGET[from] ?? RETIRED_CITY_REDIRECT]),
-  ),
+  // The six city addresses retired in October 2026 (Nagpur, Surat, Coimbatore,
+  // Kochi, Visakhapatnam, Guwahati) are pages again since 26 December 2026.
 };
 
 /**

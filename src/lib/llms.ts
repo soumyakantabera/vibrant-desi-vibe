@@ -482,7 +482,7 @@ function siteSkeleton(): { cta: string; whatsapp: string; tree: string[] } {
       }),
       `    Golden course: GDPI Preparation ${GDPI.path} · ${GDPI.feeText} one month · ${GDPI.privateClasses} private + ${GDPI.groupClasses} group classes · batch ${GDPI.batchMin}–${GDPI.batchMax}`,
       `  Guides hub /guides`,
-      `  Cities (same IST live batch, same INR): ${Object.keys(CITY_PATHS).join(", ")}`,
+      `  Cities (same IST live batch, same INR): ${Object.keys(CITY_PATHS).slice(0, 6).join(", ")} and ${Object.keys(CITY_PATHS).length - 6} more, all in sitemap.xml`,
       `  Blog /blog (${getPostsSorted().length} articles)`,
       `  Company /about-us · /why-us · /educator · /success-stories`,
       `  Legal /privacy · /terms · /refunds · /child-protection`,

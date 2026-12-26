@@ -2,7 +2,7 @@ import { GuidePage } from "@/components/GuidePage";
 import { Icon, type IconName } from "@/components/Icon";
 import { tone } from "@/lib/tones";
 import { IMG } from "@/lib/images";
-import { cityBody, getCity } from "@/lib/cities";
+import { cityBody, cityFromFee, getCity } from "@/lib/cities";
 import { cityPage } from "@/lib/city-seo";
 import { revised } from "@/lib/page-dates";
 
@@ -15,17 +15,19 @@ export function CityGuide({ slug }: { slug: string }) {
       breadcrumb={`Spoken English classes in ${city.name}`}
       h1={
         <>
-          Spoken English for interviews and work in{" "}
-          <span className="text-sunshine">{city.name}</span>
+          Spoken English classes in <span className="text-sunshine">{city.name}</span>, live online
         </>
       }
-      standfirst={`Live online classes for students and working adults in ${city.name}: interviews, meetings and presentations. Small batches, the same teacher.`}
-      shortAnswer={`Our office is in Kolkata; all classes are live online. Learners join from anywhere in ${city.name}: about 6 in a batch, 2 or 3 classes a week, from ₹1,199/month inclusive of taxes. You skip ${city.commute}.`}
+      standfirst={city.hero}
+      shortAnswer={`${city.short} Learn With Smile teaches ${city.name} live online from Kolkata: about 6 learners, the same teacher, from ${cityFromFee(city)}.`}
       heroImage={IMG.groupClass}
       heroAlt={`${city.name} learners in a live online English class`}
       lastUpdated={page.dateModified}
       body={cityBody(city)}
-      beforeBody={<CityFacts name={city.name} />}
+      packageBand={city.courses === "all"}
+      beforeBody={
+        <CityFacts name={city.name} from={cityFromFee(city)} english={city.courses === "english"} />
+      }
       faqs={page.faqs ?? []}
       faqTitle={`Questions about spoken English in ${city.name}`}
       waMessage={`Hi, I'm from ${city.name} and I'd like to book a consultation.`}
@@ -39,12 +41,12 @@ export function CityGuide({ slug }: { slug: string }) {
  * Fact row at the top of a city page: four flat tinted chips. No booking
  * button here: the hero already carries Book a consultation.
  */
-function CityFacts({ name }: { name: string }) {
+function CityFacts({ name, from, english }: { name: string; from: string; english: boolean }) {
   const facts: [IconName, string][] = [
-    ["rupee", "From ₹1,199/month, taxes included"],
+    ["rupee", `From ${from}, taxes included`],
     ["users", "About 6 learners, same teacher"],
     ["globe", "Live online; office in Kolkata"],
-    ["clock", "2 or 3 classes a week"],
+    ["clock", english ? "2 classes a week, 90 minutes" : "2 or 3 classes a week"],
   ];
   return (
     <div className="mb-8">
@@ -52,7 +54,7 @@ function CityFacts({ name }: { name: string }) {
         Learning English in {name}?
       </p>
       <p className="mt-1 text-sm leading-relaxed text-ink/80">
-        Join a live batch from anywhere in {name}. No commute for class.
+        There is no centre to travel to. You join a live batch from home.
       </p>
       <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {facts.map(([icon, label], i) => {

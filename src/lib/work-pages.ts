@@ -1,3 +1,4 @@
+import { ENGLISH_ONLY_CITY_PATHS } from "@/lib/city-paths";
 import { FROM_FEE, LINEUP, type CourseSlug } from "@/lib/fees";
 import { FACTS_LINE } from "@/lib/positioning";
 
@@ -50,6 +51,8 @@ const WORK_PAGES: Record<string, CourseSlug[]> = {
   "/blog/hr-round-questions-and-answers-in-english": INTERVIEW,
   "/blog/how-to-speak-in-a-group-discussion": INTERVIEW,
   "/blog/recorded-video-interview-in-english": INTERVIEW,
+  // Cities in the South: these two courses are the only ones offered there.
+  ...Object.fromEntries([...ENGLISH_ONLY_CITY_PATHS].map((path) => [path, FREEZE])),
 };
 
 export const BUSINESS_ENGLISH_PATH = "/course-business-english";

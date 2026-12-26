@@ -10,12 +10,7 @@ import { PAGES, SITE_URL, abs, pageHead } from "@/lib/seo";
 export function cityHead(slug: string) {
   const city = getCity(slug);
   const head = pageHead(city.path);
-  head.meta.push(
-    { name: "geo.region", content: city.geoRegion },
-    { name: "geo.placename", content: city.name },
-    { name: "geo.position", content: `${city.lat};${city.lng}` },
-    { name: "ICBM", content: `${city.lat}, ${city.lng}` },
-  );
+  // No geo.position or ICBM tag: the school is in Kolkata, not in this city.
   head.scripts.push({
     type: "application/ld+json",
     children: JSON.stringify({

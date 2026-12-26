@@ -1,25 +1,18 @@
-import { CITIES, cityFaqs } from "@/lib/cities";
+import { CITIES, cityFaqs, cityFromFee } from "@/lib/cities";
 import type { PageSeo } from "@/lib/seo";
 
-/** City pages (and the Hindi/Bengali guides) last changed — the shared fee table gained Intermediate. */
-const CITY_UPDATED = "2026-12-17";
-
-function cityAliases(city: (typeof CITIES)[number]): string[] {
-  const slug = city.slug;
-  if (slug === "bengaluru") return ["bangalore"];
-  if (slug === "mumbai") return ["thane", "navi mumbai"];
-  return [];
-}
+/** City pages last changed: rebuilt around one local problem per city. */
+const CITY_UPDATED = "2026-12-26";
 
 export function cityPage(city: (typeof CITIES)[number]): PageSeo {
   const name = city.name.toLowerCase();
-  const aliases = cityAliases(city);
+  const aliases = city.aliases ?? [];
   return {
     path: city.path,
     title: city.title,
     description: city.description,
     // Link preview (under 80 characters): the person, the city, live online.
-    ogDescription: `Live online classes for students and working adults in ${city.name}.`,
+    ogDescription: `Live online spoken English for ${city.name}, about 6 in a batch.`,
     shortTitle: city.name,
     keywords: [
       `spoken english classes ${name}`,
@@ -37,7 +30,7 @@ export function cityPage(city: (typeof CITIES)[number]): PageSeo {
       { name: "Guides", path: "/guides" },
       { name: city.name, path: city.path },
     ],
-    summary: `Live online spoken English for students and working adults in ${city.name}, ${city.state}: interviews, meetings and presentations. About 6 learners, the same teacher, 2 or 3 classes a week, from ₹1,199/month inclusive of taxes. Our office is in Kolkata; all classes are live online.`,
+    summary: `${city.short} Live online from Kolkata, about 6 learners and the same teacher, from ${cityFromFee(city)}, for learners in ${city.name}, ${city.state}.`,
     faqs: cityFaqs(city),
   };
 }

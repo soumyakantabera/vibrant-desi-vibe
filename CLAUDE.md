@@ -25,6 +25,15 @@ words live in `src/lib/monthly-exam.ts`. Marks, a pass mark and the minutes per 
 not decided, so do not state them. GDPI is one month long and has its week 4 full mock
 round instead.
 
+## City pages
+
+`src/content/cities/` holds one record per city, drawn by `CityGuide`. Classes are live online, so
+never imply a centre in the city. Each page is about one local speaking problem, with sentences
+from that city's own work; a line that would fit another city does not belong there. In South
+India only Interactive Speaking and Intermediate are offered (`courses: "english"` and
+`ENGLISH_ONLY_CITY_PATHS`). `python3 -I scripts/check-city-pages.py dist` fails when two pages
+share over 25% of their own wording.
+
 ## Shared style rules
 
 One look on every page. The values live in `src/styles.css` under "Shared style rules";
