@@ -343,7 +343,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     faqs: [
       {
         q: "How can I speak English fluently?",
-        a: "Speak every day in short turns, get the same errors corrected, and keep a map so you are not guessing. From zero, everyday conversation usually takes about 6 months of live practice, not 30 days. A batch of around 6 gives 8–10 minutes per hour; a room of 30 often gives 1–2.",
+        a: "Speak every day in short turns, get the same errors corrected, and keep a map so you are not guessing. From your first sentences, everyday conversation usually takes about 6 months of live practice, not 30 days. A batch of around 6 gives 8–10 minutes per hour; a room of 30 often gives 1–2.",
       },
       {
         q: "Can I become fluent in English without a class?",

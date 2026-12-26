@@ -4,15 +4,26 @@ import { RATING } from "@/lib/rating";
 
 /**
  * The page head tiles that more than one page uses. Each tile answers something
- * people search for (fees, course length, batch size, Hindi or Bengali help,
- * interviews, office English), and makes sense read alone. Never a count of our
+ * people search for (batch size, teacher, fees, course length, interviews,
+ * office English), and makes sense read alone. Never a count of our
  * own courses, guides or articles: it tells a visitor nothing.
  */
 const months = Object.values(LINEUP).flatMap((c) => c.months ?? []);
 
-export const SMALL_BATCH_FACT: HeroStat = {
-  value: "Small batches",
-  label: "about 6 learners, the same teacher",
+/* What sets us apart comes first: the room, not the price (STRATEGY-JAN-MAR-2027.md). */
+export const ROOM_FACT: HeroStat = {
+  value: "Small batch",
+  label: "about 6 people who answer you back",
+};
+
+export const TEACHER_FACT: HeroStat = {
+  value: "Same teacher",
+  label: "live online, from first class to last",
+};
+
+export const SPEAK_FACT: HeroStat = {
+  value: "You speak",
+  label: "in every class, not just listen",
 };
 
 export const FEE_FACT: HeroStat = {

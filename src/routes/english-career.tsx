@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
-import { FEE_FACT, LENGTH_FACT, SMALL_BATCH_FACT } from "@/lib/hero-facts";
+import { FEE_FACT, ROOM_FACT, TEACHER_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
@@ -97,12 +97,12 @@ function Page() {
               ]}
             />
             <HeroStats
-              label="English courses: fee, classes, length and batch"
+              label="English courses: batch, teacher, classes and fee"
               items={[
-                FEE_FACT,
+                ROOM_FACT,
+                TEACHER_FACT,
                 { value: "2 or 3 a week", label: "live online classes of 60 or 90 minutes" },
-                LENGTH_FACT,
-                SMALL_BATCH_FACT,
+                FEE_FACT,
               ]}
             />
             <div className="mt-6 max-w-2xl" data-cta-location="hero">

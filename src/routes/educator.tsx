@@ -1,6 +1,6 @@
 import { LINEUP, SELL_ORDER } from "@/lib/fees";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
-import { RATING_FACT, SMALL_BATCH_FACT } from "@/lib/hero-facts";
+import { RATING_FACT, ROOM_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { BrochureBand } from "@/components/Brochure";
 import { Link, createFileRoute } from "@tanstack/react-router";
@@ -183,7 +183,7 @@ function Page() {
               items={[
                 { value: "7+ years", label: "of teaching English live online" },
                 { value: "Hindi, Bengali", label: "used to explain Basic English" },
-                SMALL_BATCH_FACT,
+                ROOM_FACT,
                 RATING_FACT,
               ]}
             />

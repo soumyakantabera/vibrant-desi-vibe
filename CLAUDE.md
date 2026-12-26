@@ -46,8 +46,9 @@ use the names below, and do not add a new value beside them.
   cream or beige section backgrounds.
 - Page heads: one short paragraph, then one card: `HeroPoints` (two to four benefits, each an icon,
   two to four bold words and one line of at most 45 characters) joined to `HeroStats` (four facts).
-  Each `HeroStats` tile is a fact people search for, in their words: fee, course length, batch size,
-  Hindi or Bengali help, interviews, office English. At most 14 characters in bold and a line of at
+  Each `HeroStats` tile is a fact people search for, in their words. Lead with what sets us apart:
+  about 6 people who answer back, the same teacher, speaking in every class. Then fee, course length,
+  interviews, office English. Never "from zero": we do not sell that. At most 14 characters in bold and a line of at
   most 40. Never a count of our own courses, guides or articles. Shared tiles: `src/lib/hero-facts.ts`.
   On phones the four facts are separate tiles, 8px apart, above the buttons. Every block in the
   column (tiles, buttons, level test, WhatsApp and rating) is full width, so the edges line up.

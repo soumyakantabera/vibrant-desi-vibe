@@ -30,7 +30,7 @@ The usual checks pass: SEO audit 0 errors, content 138 of 138, links 0 broken, 7
 
 ## Fixed with this audit
 
-1. **Page head tiles.** They counted our own things ("5 courses", "35 articles", "3 tabs"). They now say what people look for: job interviews, office English, Hindi or Bengali help, fee, course length, batch size. The Markdown copies carry the same words.
+1. **Page head tiles.** They counted our own things ("5 courses", "35 articles", "3 tabs"). They now lead with what sets us apart (small batch that answers back, same teacher, speaking in every class), then fee, course length, interviews and office English. The Markdown copies carry the same words.
 2. **Two different lowest fees on the fees page.** The heading said "From ₹1,399"; the title and AI files said ₹1,199. An FAQ called the ₹1,399 course "Spoken English". Both corrected, and the page's date updated.
 
 ## Not built, or only partly

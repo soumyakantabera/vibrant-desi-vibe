@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
-import { FEE_FACT, LEARNERS_FACT, RATING_FACT, SMALL_BATCH_FACT } from "@/lib/hero-facts";
+import { LEARNERS_FACT, RATING_FACT, ROOM_FACT, SPEAK_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { WHY_US_FAQS } from "@/content/faqs/why-us";
 import { RATING } from "@/lib/rating";
@@ -138,7 +138,7 @@ function Page() {
             />
             <HeroStats
               label="Learn With Smile at a glance"
-              items={[LEARNERS_FACT, RATING_FACT, SMALL_BATCH_FACT, FEE_FACT]}
+              items={[ROOM_FACT, SPEAK_FACT, RATING_FACT, LEARNERS_FACT]}
             />
             <div className="mt-6 max-w-2xl" data-cta-location="hero">
               <ConsultCta tone="dark" message={wa} facts={false} levelTest />

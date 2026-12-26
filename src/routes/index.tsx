@@ -27,7 +27,7 @@ import {
   type CourseSlug,
 } from "@/lib/fees";
 import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
-import { OFFICE_FACT, SMALL_BATCH_FACT } from "@/lib/hero-facts";
+import { ROOM_FACT, SPEAK_FACT, TEACHER_FACT } from "@/lib/hero-facts";
 import { COURSE_ICON } from "@/lib/course-icon";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 
@@ -109,16 +109,16 @@ function Home() {
 
 /* 1 ─ Hero ─────────────────────────────────────────────────────────────── */
 
-/** What people come for, in the words they search. No fee here: the hero sells the consultation. */
+/** What sets our classes apart, then what they are for. No fee here: the hero sells the consultation. */
 const HERO_STATS = [
-  { value: "Job interviews", label: "HR rounds and group discussions" },
-  OFFICE_FACT,
-  { value: "Hindi, Bengali", label: "help to speak English from zero" },
-  SMALL_BATCH_FACT,
+  ROOM_FACT,
+  TEACHER_FACT,
+  SPEAK_FACT,
+  { value: "Real practice", label: "for interviews, meetings and calls" },
 ];
 
 const HERO_POINTS = [
-  { icon: "mic", lead: "Speak in every class", rest: "with a teacher review every week" },
+  { icon: "review", lead: "Weekly review", rest: "of your speaking, by your teacher" },
   { icon: "play", lead: "Practise any time", rest: "in the Bolo app, included in the fee" },
   { icon: "rupee", lead: "Pay month by month", rest: "for monthly courses, with no auto-debit" },
 ] as const;
