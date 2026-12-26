@@ -17,7 +17,7 @@ import { COVERAGE_CITIES, COVERAGE_STATES } from "@/lib/site-facts";
 import { FEATURED_GUIDES } from "@/lib/guides";
 import {
   CITY_PATHS,
-  CITY_STATE_PATHS,
+  EXTRA_CITY_CHIPS,
   EXTRA_STATE_CHIPS,
   STATE_PAGE_PATHS,
 } from "@/lib/city-paths";
@@ -246,8 +246,8 @@ export function CoverageStrip({ invert = false }: { invert?: boolean }) {
           Cities
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
-          {COVERAGE_CITIES.map((city, i) => {
-            const page = CITY_PATHS[city] ?? CITY_STATE_PATHS[city];
+          {[...COVERAGE_CITIES, ...EXTRA_CITY_CHIPS].map((city, i) => {
+            const page = CITY_PATHS[city];
             const href = page && !isNoindex(page) ? page : undefined;
             const cls = `inline-flex min-h-11 items-center rounded-xl border px-3 py-1.5 font-display text-xs font-bold md:text-sm ${CITY_TONES[(i + 1) % CITY_TONES.length]}`;
             return href ? (

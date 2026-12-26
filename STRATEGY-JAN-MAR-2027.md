@@ -54,7 +54,7 @@ The research ranked 15. Doing all of them badly is worse than doing five well.
 | 4. LinkedIn, Sunanda Dey | Interactive, Intermediate | 1 post, 10 useful comments | 3 attended consultations |
 | 5. Website | All | Section below | Consultations do not fall |
 
-**On hold until 24 January:** Shorts, Quora and Reddit, WhatsApp Channel, small companies, Superprof. **Small jobs, once only:** the 10 college emails and the 5 list emails. **No:** UrbanPro coins, Justdial packages, paid ads, new city pages.
+**On hold until 24 January:** Shorts, Quora and Reddit, WhatsApp Channel, small companies, Superprof. **Small jobs, once only:** the 10 college emails and the 5 list emails. **No:** UrbanPro coins, Justdial packages, paid ads. (City pages were on this list until 26 December 2026, when the owner asked for them: 21 pages, each on one local problem, in `src/content/cities`.)
 
 This is narrower than the channel list in the leads plan, on purpose.
 

@@ -4,8 +4,8 @@ import { FROM_FEE, LINEUP } from "@/lib/fees";
 /**
  * "Your city" section of /best-online-spoken-english-classes-india.
  *
- * One page names every place we teach online, in place of near-copy city pages
- * (src/lib/noindex.ts). Each row must say something particular to that city's
+ * One page names every place we teach online. Cities with a page of their own
+ * (src/content/cities) are linked from their row. Each row must say something particular to that city's
  * work or languages: a row that would fit any city does not belong here.
  *
  * Which courses we offer where was set by the owner on 26 December 2026:
@@ -89,7 +89,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Voice-process and IT hiring tests spoken English in the first round, often together with Hindi",
       ],
       [
-        "Lucknow",
+        "[Lucknow](/spoken-english-classes-lucknow)",
         "Polished, polite Hindi and Urdu, but English feels like a performance and not a conversation",
       ],
       [
@@ -101,7 +101,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Students prepare for written exams for years, then face an interview panel with little speaking practice",
       ],
       [
-        "Jaipur, Udaipur and Jodhpur",
+        "[Jaipur](/spoken-english-classes-jaipur), Udaipur and Jodhpur",
         "Hotels, handicrafts and guides use learnt lines, and get stuck when a guest asks something new",
       ],
       [
@@ -109,7 +109,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Study is about marks, so introductions and admission interviews are left until the last week",
       ],
       [
-        "Chandigarh, Mohali and Panchkula",
+        "[Chandigarh](/spoken-english-classes-chandigarh), Mohali and Panchkula",
         "IT and service interviews want clear, steady answers in English, after a day in Punjabi and Hindi",
       ],
       [
@@ -133,7 +133,7 @@ export const INDIA_REGIONS: ArticleBody = [
     head: HEAD,
     rows: [
       [
-        "Patna and Gaya",
+        "[Patna](/spoken-english-classes-patna) and Gaya",
         "Strong written preparation for bank and government exams, then silence when the interviewer asks a follow-up",
       ],
       [
@@ -141,7 +141,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Few people nearby to practise with, and Maithili, Bhojpuri or Hindi all day outside class",
       ],
       [
-        "Ranchi and Hazaribagh",
+        "[Ranchi](/spoken-english-classes-ranchi) and Hazaribagh",
         "College and campus rounds ask for a spoken introduction that was never practised aloud",
       ],
       [
@@ -149,7 +149,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Steel and mining engineers know the work, but reports and reviews with head office are in English",
       ],
       [
-        "Bhubaneswar and Cuttack",
+        "[Bhubaneswar](/spoken-english-classes-bhubaneswar) and Cuttack",
         "IT and college placements test speaking, while most practice so far was written",
       ],
     ],
@@ -164,9 +164,12 @@ export const INDIA_REGIONS: ArticleBody = [
     t: "table",
     head: HEAD,
     rows: [
-      ["Indore", "IT and business jobs want client-ready English, but the day runs in Hindi"],
       [
-        "Bhopal and Ujjain",
+        "[Indore](/spoken-english-classes-indore)",
+        "IT and business jobs want client-ready English, but the day runs in Hindi",
+      ],
+      [
+        "[Bhopal](/spoken-english-classes-bhopal) and Ujjain",
         "State-exam and college students know grammar terms, and hesitate in an interview",
       ],
       [
@@ -190,7 +193,7 @@ export const INDIA_REGIONS: ArticleBody = [
     head: HEAD,
     rows: [
       [
-        "Guwahati",
+        "[Guwahati](/spoken-english-classes-guwahati)",
         "Bank, government and support-centre interviews in English, after a day in Assamese or Hindi",
       ],
       [
@@ -198,7 +201,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Tea, oil and university towns with little live speaking practice close to home",
       ],
       [
-        "Silchar and Agartala",
+        "Silchar and [Agartala](/spoken-english-classes-agartala)",
         "Bengali speakers who translate word by word, and can have it explained in Bengali",
       ],
       [
@@ -225,19 +228,19 @@ export const INDIA_REGIONS: ArticleBody = [
     head: HEAD,
     rows: [
       [
-        "Bengaluru",
+        "[Bengaluru](/spoken-english-classes-bengaluru)",
         "Engineers read and write English all day, then go quiet in standups, demos and client calls",
       ],
       [
-        "Hyderabad and Secunderabad",
+        "[Hyderabad](/spoken-english-classes-hyderabad) and Secunderabad",
         "Technology and pharma teams must explain a problem clearly to reviewers and clients abroad",
       ],
       [
-        "Chennai",
+        "[Chennai](/spoken-english-classes-chennai)",
         "Good written English from college, but fast calls on the OMR corridor leave no time to compose a reply",
       ],
       [
-        "Coimbatore, Salem and Hosur",
+        "[Coimbatore](/spoken-english-classes-coimbatore), Salem and Hosur",
         "Engineering and textile firms deal with outside buyers, and technical people have to do the talking",
       ],
       [
@@ -245,7 +248,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Engineering students clear the written test and lose confidence in the group discussion",
       ],
       [
-        "Kochi, Thiruvananthapuram and Kozhikode",
+        "[Kochi](/spoken-english-classes-kochi), Thiruvananthapuram and Kozhikode",
         "IT, health care and jobs abroad need natural follow-up questions, not prepared answers",
       ],
       [
@@ -253,7 +256,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Graduates moving to Bengaluru meet English as the office language in week one",
       ],
       [
-        "Visakhapatnam, Vijayawada, Warangal and Karimnagar",
+        "[Visakhapatnam](/spoken-english-classes-visakhapatnam), Vijayawada, Warangal and Karimnagar",
         "Strong technical marks, and few chances to speak English aloud before the campus drive",
       ],
     ],
@@ -277,7 +280,7 @@ export const INDIA_REGIONS: ArticleBody = [
         "Marathi-medium graduates know the answer in an IT interview and freeze while saying it",
       ],
       [
-        "Nagpur, Nashik and Chh. Sambhajinagar",
+        "[Nagpur](/spoken-english-classes-nagpur), Nashik and Chh. Sambhajinagar",
         "Plant and office jobs are done in Marathi and Hindi until an audit or a head-office call",
       ],
       [
@@ -285,11 +288,11 @@ export const INDIA_REGIONS: ArticleBody = [
         "Students leave for Pune or Mumbai and meet spoken English for the first time at placement",
       ],
       [
-        "Ahmedabad and Gandhinagar",
+        "[Ahmedabad](/spoken-english-classes-ahmedabad) and Gandhinagar",
         "GIFT City and finance roles expect English, while business is done in Gujarati and Hindi",
       ],
       [
-        "Surat, Vadodara and Rajkot",
+        "[Surat](/spoken-english-classes-surat), Vadodara and Rajkot",
         "Textile, diamond and engineering sellers know the product but hand the English call to someone else",
       ],
       [

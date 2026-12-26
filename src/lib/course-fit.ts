@@ -17,6 +17,7 @@
  *
  * Kept free of Vite-only imports: llms.ts and the prerender read it.
  */
+import { ENGLISH_ONLY_CITY_PATHS } from "@/lib/city-paths";
 import { LINEUP } from "@/lib/fees";
 
 export const FIT_COURSE_SLUGS = [
@@ -100,6 +101,9 @@ export const FIT_WA_MESSAGE = "Hi, I'd like to know which course and batch suit 
  */
 export function fitSlugsForPath(path: string): FitCourseSlug[] {
   const p = path.toLowerCase();
+  if (ENGLISH_ONLY_CITY_PATHS.has(p.replace(/\/+$/, ""))) {
+    return ["interactive-speaking", "intermediate-english"];
+  }
   if (/interview|placement|bank-po|government-job/.test(p)) {
     return ["interactive-speaking", "communication-fundamentals"];
   }
