@@ -14,9 +14,6 @@ export type CityRecord = {
   path: string;
   name: string;
   state: string;
-  geoRegion: string;
-  lat: string;
-  lng: string;
   /** Other names people type ("bangalore"). */
   aliases?: string[];
   /** Areas of the city, as people search them. */
