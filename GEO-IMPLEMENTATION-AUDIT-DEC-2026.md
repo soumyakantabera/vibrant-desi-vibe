@@ -45,7 +45,7 @@ The usual checks pass: SEO audit 0 errors, content 138 of 138, links 0 broken, 7
 | 6 | **32 of 35 posts name no source in their structured data** | Fine for advice, weak for prices and speaking minutes | Claude, only where a real source exists |
 | 7 | **Weak internal links.** 12 pages have only one link from another page's main text, among them the Pune page, Bank PO and the Class 12 guides | Harder to find and rank | Claude |
 | 8 | **Three titles are 61 or 62 characters** (Home, Mumbai, Fundamentals) | May be cut slightly | Low priority |
-| 9 | **The 1,000-search test is out of date.** It passes 167 of 1,000, because it still expects a ₹999 fee and the state pages we removed from search | It cannot be used as a score | Claude rewrites it, or delete it |
+| 9 | **Fixed 26 December: the 1,000-search test was out of date**, with old fees and state pages we hid. It now passes 1,000 of 1,000, and it found that `llms-anchors.txt` and `anchors.json` still listed the hidden pages | 790 of the 1,000 searches name a place whose page is hidden, so they land on the all-India page, which names no city | Owner decides whether that page should name the cities served online |
 
 **The cost of removing state pages:** a search such as "spoken English classes in Bihar" now has no page of ours in search. That was a deliberate choice, because the pages were near copies. Bring one back only with real local material.
 
