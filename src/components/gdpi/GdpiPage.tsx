@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { MonthlyExam } from "@/components/course/MonthlyExam";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Layout } from "@/components/Layout";
+import { CourseSessions } from "@/components/TotalSessions";
 import { Icon, type IconName } from "@/components/Icon";
 import { WaButton } from "@/components/ui-bits";
 import { COURSE_LINES } from "@/lib/course-lines";
@@ -2256,6 +2257,7 @@ export function GdpiPage() {
         <Hero />
         <JumpNav />
         <div className="course-bands">
+          <CourseSessions slug="gdpi-preparation" />
           <CourseAnswer slug="gdpi-preparation" />
           <Facts />
           <Fit />

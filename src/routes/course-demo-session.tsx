@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
+import { AllSessions } from "@/components/TotalSessions";
 import { Icon } from "@/components/Icon";
 import { AdmitOne } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
@@ -119,6 +120,8 @@ function DemoSessionPage() {
           <AdmitOne />
         </div>
       </section>
+
+      <AllSessions />
 
       <section className="section">
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">

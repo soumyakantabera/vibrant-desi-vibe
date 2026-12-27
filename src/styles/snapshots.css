@@ -67,38 +67,44 @@
   }
 }
 
-/* Total sessions and class length: the same bar under every snapshot ----- */
+/* Total sessions and minutes: two solid tiles with a very large number ---- */
 .tilt-totals {
   position: relative;
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  margin-top: 0.6rem;
-  border-radius: 12px;
-  background: var(--ink);
-  padding: 0.7rem 0.4rem;
-  color: #fff;
+  grid-template-columns: auto auto;
+  gap: 0.5rem;
+  margin-block: 0.6rem 0.5rem;
 }
 .tilt-totals li {
-  padding-inline: 0.8rem;
+  border-radius: 12px;
+  background: var(--tile-violet);
+  padding: 0.65rem 0.8rem 0.7rem;
   color: #fff;
 }
 .tilt-totals li + li {
-  border-left: 2px solid rgba(255, 255, 255, 0.25);
+  background: var(--tile-saffron);
 }
 .tilt-totals b {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 3.2rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 0.95;
   white-space: nowrap;
-  color: var(--sunshine-light);
 }
 .tilt-totals span {
   display: block;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
+  margin-top: 0.2rem;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+/* Under a card the tiles sit on its coloured back, so they get a white edge. */
+.tilt-stage > .tilt-totals li {
+  box-shadow: 0 0 0 3px #fff;
+}
+.letter .tilt-totals {
+  margin-inline: 0.8rem;
 }
 
 /* Course card: object panel, line, facts, month ending in an exam -------- */
@@ -129,41 +135,21 @@
   font-size: 13px;
   line-height: 1.3;
 }
-.tilt-facts li > span {
-  display: grid;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  flex-shrink: 0;
-  border-radius: 9px;
-  color: #fff;
-}
 .tilt-facts b {
   display: block;
+  font-size: 1rem;
 }
 .f-green {
   background: #d8f3e6;
 }
-.f-green > span {
-  background: var(--tile-green);
-}
 .f-blue {
   background: #dce6ff;
-}
-.f-blue > span {
-  background: var(--tile-blue);
 }
 .f-sun {
   background: #ffebb8;
 }
-.f-sun > span {
-  background: var(--tile-saffron);
-}
 .f-violet {
   background: #e6deff;
-}
-.f-violet > span {
-  background: var(--tile-violet);
 }
 .tilt-exam {
   display: flex;
@@ -209,13 +195,14 @@
   background: rgba(255, 255, 255, 0.7);
 }
 .tilt-exam .tilt-flag {
-  width: 2.3rem;
+  width: 2.9rem;
   height: 2.3rem;
+  border-radius: 8px;
   background: var(--sunshine);
   color: var(--ink);
 }
 .tilt-exam .tilt-flag::before {
-  margin-left: -2.85rem;
+  margin-left: -3.45rem;
 }
 
 /* Copybook ------------------------------------------------------------- */
@@ -1689,7 +1676,7 @@
 @media (max-width: 639px) {
   .tilt-stage {
     max-width: 20.5rem;
-    padding: 0.75rem 0.5rem 1rem;
+    padding: 0.6rem 0.5rem 0.75rem;
   }
   .tilt-card {
     border-radius: 18px;
@@ -1703,17 +1690,22 @@
     padding: 0.65rem;
   }
   .tilt-totals {
-    margin-top: 0.5rem;
-    padding: 0.45rem 0.2rem;
+    gap: 0.4rem;
+    margin-block: 0.25rem 0;
   }
   .tilt-totals li {
-    padding-inline: 0.65rem;
+    padding: 0.35rem 0.5rem 0.4rem;
   }
   .tilt-totals b {
-    font-size: 1.2rem;
+    font-size: 2.2rem;
   }
   .tilt-totals span {
-    font-size: 12px;
+    margin-top: 0.1rem;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .letter .tilt-totals {
+    margin-bottom: 0.5rem;
   }
   .tilt-facts,
   .tilt-exam,
@@ -2091,6 +2083,12 @@
   }
   .metro li a {
     padding-block: 0.3rem;
+  }
+  .road {
+    padding: 0.65rem 0.8rem;
+  }
+  .road-exit {
+    margin-top: 0.2rem;
   }
   .omr tbody th {
     padding-block: 0.25rem;

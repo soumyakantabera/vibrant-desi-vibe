@@ -1,4 +1,4 @@
-import { TiltStage, courseTotal } from "@/components/snapshots/TiltStage";
+import { SnapTotals, TiltStage, courseTotal } from "@/components/snapshots/TiltStage";
 import { CLASS_KIND, GDPI, GDPI_WEEKS, type ClassKind } from "@/lib/gdpi";
 
 /** GDPI hero: an interview call letter with 13 classes to punch before the date. */
@@ -8,6 +8,7 @@ export function CallLetter() {
       back="sun"
       card="letter"
       total={courseTotal("gdpi-preparation")}
+      totalInside
       label="Course at a glance, as an interview call letter"
     >
       <div className="letter-top">
@@ -67,6 +68,7 @@ export function CallLetter() {
           ))}
         </ul>
       </div>
+      <SnapTotals total={courseTotal("gdpi-preparation")} />
       <p className="letter-foot">No admission fee · No registration fee · One payment</p>
     </TiltStage>
   );

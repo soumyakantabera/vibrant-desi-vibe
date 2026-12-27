@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
+import { AllSessions } from "@/components/TotalSessions";
 import { Deferred } from "@/components/Deferred";
 import { FaqSection } from "@/components/FaqSection";
 import { GoogleG } from "@/components/BrandIcon";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
-import { ALL_COURSES_TOTAL, SnapTotals } from "@/components/snapshots/TiltStage";
+import { ALL_COURSES_TOTAL, SnapTotals, totalText } from "@/components/snapshots/TiltStage";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { ProofVideo } from "@/components/ProofVideo";
@@ -78,6 +79,7 @@ function Home() {
   return (
     <Layout waMessage={DEMO_MSG} footerImage={IMG.graduation}>
       <Hero />
+      <AllSessions />
       <WhoFor />
       <Deferred id="home-courses">
         <Courses />
@@ -180,17 +182,15 @@ function Hero() {
    sit on the first screen. A white "class window" tilted with its left side
    up, floating over a brand-green card. People are SVG illustrations, not
    photos of real learners. No fee here: the hero sells the consultation. */
-const SNAP_FACTS: { icon: IconName; top: string; sub: string; tone: string }[] = [
-  { icon: "teacher", top: "Same teacher", sub: "3 live classes a week", tone: "snap-green" },
+const SNAP_FACTS: { top: string; sub: string; tone: string }[] = [
+  { top: "Same teacher", sub: "3 live classes a week", tone: "snap-green" },
   {
-    icon: "messages",
     top: "1-minute rounds",
     sub: "Record, replay, fix a sentence",
     tone: "snap-blue",
   },
-  { icon: "mic", top: "Voice-note review", sub: "In writing within 24 hours", tone: "snap-sun" },
+  { top: "Voice-note review", sub: "In writing within 24 hours", tone: "snap-sun" },
   {
-    icon: "rocket",
     top: "Bolo app practice",
     sub: "Weekly review by a teacher",
     tone: "snap-violet",
@@ -268,7 +268,11 @@ function HeroSnapshot() {
   const lead = EDUCATORS[EDUCATOR_ORDER[0]];
   const team = EDUCATOR_ORDER.map((id) => EDUCATORS[id]);
   return (
-    <div className="snap-stage relative hidden lg:block" aria-label="Inside a live class">
+    <div
+      className="snap-stage relative hidden lg:block"
+      role="group"
+      aria-label={`A live online class: a teacher and five learners on screen. ${totalText(ALL_COURSES_TOTAL)}`}
+    >
       <div className="snap-back" aria-hidden="true" />
       <aside className="hero-snapshot relative rounded-2xl bg-white p-4">
         <div className="snap-window rounded-2xl p-2.5">
@@ -313,12 +317,10 @@ function HeroSnapshot() {
         <p className="mt-3 px-1 font-display text-[17px] font-extrabold leading-snug">
           Small batch, so <span className="snap-mark">you speak in every class.</span>
         </p>
-        <ul className="mt-3 grid grid-cols-2 gap-2">
+        <SnapTotals total={ALL_COURSES_TOTAL} />
+        <ul className="mt-2 grid grid-cols-2 gap-2">
           {SNAP_FACTS.map((f) => (
             <li key={f.top} className={`snap-chip ${f.tone}`}>
-              <span className="snap-ico" aria-hidden="true">
-                <Icon name={f.icon} size={16} />
-              </span>
               <span className="min-w-0">
                 <strong className="block text-[13px] font-extrabold leading-tight">{f.top}</strong>
                 <span className="snap-sub block text-[12px] leading-snug">{f.sub}</span>
@@ -379,7 +381,6 @@ function HeroSnapshot() {
           </a>
         </div>
       </aside>
-      <SnapTotals total={ALL_COURSES_TOTAL} />
     </div>
   );
 }

@@ -62,6 +62,7 @@ export const Route = createFileRoute("/course-business-english")({
 function Page() {
   return (
     <GuidePage
+      sessions
       eyebrow="Business English · live online · for working adults"
       breadcrumb="Business English"
       h1={

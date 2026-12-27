@@ -56,6 +56,7 @@ export const Route = createFileRoute("/english-class-fees-india")({
 function Page() {
   return (
     <GuidePage
+      sessions
       packageBand={false}
       faqOnPaper
       eyebrow="Fees Guide"

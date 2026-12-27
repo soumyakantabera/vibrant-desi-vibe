@@ -24,7 +24,10 @@ and the **total sessions of the course**: Basic, Fundamentals and Interactive ar
 3 months (42 live hours), Intermediate is 48 in 4 months (56 hours). Never "12 a month". Basic and
 Intermediate classes are 20 minutes of grammar, then 50 of speaking. GDPI keeps its own plan: 13
 classes in 4 weeks. The numbers live in `src/lib/fees.ts` (`sessions`, `stayShort`, `liveHours`).
-Every hero snapshot ends in the same dark bar, `SnapTotals`: total sessions and minutes per class.
+Under the page head, `src/components/TotalSessions.tsx` shows the total in very large type:
+`CourseSessions` on a course page, `AllSessions` on pages about several courses.
+Every hero snapshot has the same two coloured tiles, `SnapTotals`: a very large number for total
+sessions and one for minutes per class, no icons. `TiltStage` adds both to the alt text.
 
 ## Monthly exam
 

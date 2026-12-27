@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { Layout } from "@/components/Layout";
+import { AllSessions } from "@/components/TotalSessions";
 import { WhyDifferent } from "@/components/WhyDifferent";
 import { ArticleBody, ArticleToc, ShortAnswer, articleEnd } from "@/components/ArticleBody";
 import { FaqSection } from "@/components/FaqSection";
@@ -66,6 +67,7 @@ export function GuidePage({
   heroCta,
   heroFacts,
   snapshot,
+  sessions = false,
   children,
 }: {
   eyebrow: string;
@@ -98,6 +100,8 @@ export function GuidePage({
   heroFacts?: ReactNode;
   /** Tilted picture beside the hero text (src/components/snapshots). */
   snapshot?: ReactNode;
+  /** Total sessions of every course, right under the hero. On by default on the pages people choose from. */
+  sessions?: boolean;
   /** The "take the free level test" card after the article. Off on the test pages. */
   /** Kept for old call sites; the end box replaced the level-test promo. */
   levelTestPromo?: boolean;
@@ -183,6 +187,8 @@ export function GuidePage({
           {snapshot}
         </div>
       </section>
+
+      {(sessions || choosing) && <AllSessions />}
 
       <article className="section" lang={lang}>
         <div className="container-x max-w-3xl">

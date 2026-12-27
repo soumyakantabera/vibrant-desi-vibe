@@ -19,8 +19,8 @@ function Copybook() {
       line="Think it in your language."
       mark="Say it in English."
       facts={[
-        { icon: "grammar", tone: "sun", top: "20 min: one pattern", sub: "In Hindi or Bengali" },
-        { icon: "speak", tone: "green", top: "50 min: you speak", sub: "Corrected as you go" },
+        { tone: "sun", top: "20 min: one pattern", sub: "In Hindi or Bengali" },
+        { tone: "green", top: "50 min: you speak", sub: "Corrected as you go" },
       ]}
       exam
     >
@@ -87,8 +87,8 @@ export function RoadSign({ lang }: { lang: keyof typeof ROAD }) {
       }
       mark="Arrive in English."
       facts={[
-        { icon: "teacher", tone: "sun", top: "Your own batch", sub: "Taught in your language" },
-        { icon: "speak", tone: "violet", top: "You answer", sub: "In English, every class" },
+        { tone: "sun", top: "Your own batch", sub: "Taught in your language" },
+        { tone: "violet", top: "You answer", sub: "In English, every class" },
       ]}
       exam
     >
@@ -129,17 +129,16 @@ function OutLoud() {
       total={courseTotal("communication-fundamentals")}
       back="sun"
       panel="aloud"
-      label="Asked about family, a learner has loose words in mind: my brother, office, Pune. Out loud they become: This is my brother. His office is in Pune."
+      label="A teacher asks about family. The learner answers out loud: This is my brother. His office is in Pune"
       line="The words are in your head."
       mark="Now say them out loud."
       facts={[
         {
-          icon: "read",
           tone: "blue",
           top: "First, the basics again",
           sub: "I am, you are · a, an, the",
         },
-        { icon: "mic", tone: "violet", top: "Then, your turn", sub: "Yourself, family, a call" },
+        { tone: "violet", top: "Then, your turn", sub: "Yourself, family, a call" },
       ]}
       exam
     >
@@ -190,8 +189,8 @@ function MarkedEmail() {
       line="Four small slips."
       mark="Fixed before you hit send."
       facts={[
-        { icon: "pen", tone: "sun", top: "20 min of grammar", sub: "In your own sentences" },
-        { icon: "messages", tone: "blue", top: "50 min of use", sub: "Discuss, listen, write" },
+        { tone: "sun", top: "20 min of grammar", sub: "In your own sentences" },
+        { tone: "blue", top: "50 min of use", sub: "Discuss, listen, write" },
       ]}
       exam
     >
@@ -240,8 +239,8 @@ function Stopwatch() {
       line="Sixty seconds."
       mark="No time to freeze."
       facts={[
-        { icon: "bolt", tone: "sun", top: "No grammar lesson", sub: "70 minutes of speaking" },
-        { icon: "wave", tone: "violet", top: "Pauses, tracked", sub: "Fillers too, week by week" },
+        { tone: "sun", top: "No grammar lesson", sub: "70 minutes of speaking" },
+        { tone: "violet", top: "Pauses, tracked", sub: "Fillers too, week by week" },
       ]}
       exam
     >
@@ -320,8 +319,8 @@ export function DeskPlanner() {
       line="One workday."
       mark="Four lines ready."
       facts={[
-        { icon: "headset", tone: "green", top: "Meetings and calls", sub: "Interactive Speaking" },
-        { icon: "mail", tone: "blue", top: "Emails and tone", sub: "Intermediate English" },
+        { tone: "green", top: "Meetings and calls", sub: "Interactive Speaking" },
+        { tone: "blue", top: "Emails and tone", sub: "Intermediate English" },
       ]}
     >
       <div className="planner-rings" aria-hidden="true">

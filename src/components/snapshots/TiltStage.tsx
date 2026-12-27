@@ -1,37 +1,42 @@
 import type { ReactNode } from "react";
-import { Icon, type IconName } from "@/components/Icon";
 import { LINEUP, type CourseSlug } from "@/lib/fees";
 
 /** Colour of the card peeking out behind: theme hues, lit from the top left. */
 export type TiltBack = "green" | "blue" | "saffron" | "violet" | "teal" | "red" | "sun";
 
-/** The two numbers under a snapshot: big text, one small line each. */
-export type SnapTotal = readonly [{ big: string; small: string }, { big: string; small: string }];
+/** The two colourful number tiles of a snapshot: a very large number, then what it counts. */
+export type SnapTotal = readonly [SnapNumber, SnapNumber];
+/** `more` is for the alt text only: the tile keeps to a number and two words. */
+type SnapNumber = { big: string; small: string; more: string };
 
 /** Pages about more than one course. */
 export const ALL_COURSES_TOTAL: SnapTotal = [
   {
-    big: `${LINEUP["spoken-english"].sessions} or ${LINEUP["intermediate-english"].sessions} sessions`,
-    small: "live, in 3 or 4 months",
+    big: `${LINEUP["spoken-english"].sessions} or ${LINEUP["intermediate-english"].sessions}`,
+    small: "live sessions",
+    more: "in 3 or 4 months",
   },
-  { big: `${LINEUP["spoken-english"].classMinutes} min`, small: "in every class" },
+  { big: `${LINEUP["spoken-english"].classMinutes}`, small: "minutes a class", more: "" },
 ];
 
-/** One course: "36 sessions, live, in 3 months" and "70 min, in every class". */
+/** One course: "36 live sessions in 3 months" and "70 minutes in every class". */
 export function courseTotal(slug: CourseSlug): SnapTotal {
   const c = LINEUP[slug];
   return [
-    { big: `${c.sessions} sessions`, small: `live, in ${c.stayShort}` },
-    { big: c.classMinutes ? `${c.classMinutes} min` : "60 or 90 min", small: "in every class" },
+    { big: `${c.sessions}`, small: "live sessions", more: `in ${c.stayShort}` },
+    { big: c.classMinutes ? `${c.classMinutes}` : "60 or 90", small: "minutes a class", more: "" },
   ];
 }
 
-/** The same bar under every snapshot, so the numbers always look and sit the same. */
+/** The numbers in words, for the picture's alt text. */
+export const totalText = (total: SnapTotal) =>
+  `${total.map((t) => `${t.big} ${t.small} ${t.more}`.trim()).join(", ")}.`;
+
 export function SnapTotals({ total }: { total: SnapTotal }) {
   return (
     <ul className="tilt-totals">
       {total.map((t) => (
-        <li key={t.big}>
+        <li key={t.small}>
           <b>{t.big}</b> <span>{t.small}</span>
         </li>
       ))}
@@ -51,6 +56,7 @@ export function TiltStage({
   lean = "right",
   card = "",
   total = ALL_COURSES_TOTAL,
+  totalInside = false,
   children,
 }: {
   back: TiltBack;
@@ -59,17 +65,19 @@ export function TiltStage({
   lean?: "right" | "left";
   /** Class of the object itself: paper, blackboard, ticket. */
   card?: string;
-  /** Total sessions and class length, in the bar under the card. */
+  /** Total sessions and class length: tiles under the card, and words in its alt text. */
   total?: SnapTotal;
+  /** The card draws the tiles itself. */
+  totalInside?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className={`tilt-stage ${lean === "left" ? "tilt-left" : ""}`} lang="en-IN">
       <div className="tilt-back" style={{ background: BACK[back] }} aria-hidden="true" />
-      <aside className={`tilt-card ${card}`} aria-label={label}>
+      <aside className={`tilt-card ${card}`} aria-label={`${label}. ${totalText(total)}`}>
         {children}
       </aside>
-      <SnapTotals total={total} />
+      {!totalInside && <SnapTotals total={total} />}
     </div>
   );
 }
@@ -85,7 +93,6 @@ const BACK: Record<TiltBack, string> = {
 };
 
 export type SnapFact = {
-  icon: IconName;
   tone: "green" | "blue" | "sun" | "violet";
   top: string;
   sub: string;
@@ -104,7 +111,7 @@ export function CourseCard({
   mark,
   facts,
   exam = false,
-  total,
+  total = ALL_COURSES_TOTAL,
   children,
 }: {
   back: TiltBack;
@@ -121,17 +128,15 @@ export function CourseCard({
   children: ReactNode;
 }) {
   return (
-    <TiltStage back={back} lean={lean} label={label} card="tilt-course" total={total}>
+    <TiltStage back={back} lean={lean} label={label} card="tilt-course" total={total} totalInside>
       <div className={`tilt-panel ${panel}`}>{children}</div>
       <p className="tilt-line">
         {line} <span className="snap-mark">{mark}</span>
       </p>
+      <SnapTotals total={total} />
       <ul className="tilt-facts">
         {facts.map((f) => (
           <li key={f.top} className={`f-${f.tone}`}>
-            <span aria-hidden="true">
-              <Icon name={f.icon} size={17} />
-            </span>
             <p>
               <b>{f.top}</b>
               {f.sub}
@@ -149,10 +154,7 @@ export function CourseCard({
             {[1, 2, 3, 4].map((w) => (
               <li key={w}>{w}</li>
             ))}
-            <li className="tilt-flag">
-              <Icon name="trophy" size={18} />
-              <span className="sr-only">Exam</span>
-            </li>
+            <li className="tilt-flag">Exam</li>
           </ol>
         </div>
       )}

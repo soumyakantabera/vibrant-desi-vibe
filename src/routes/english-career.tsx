@@ -4,6 +4,7 @@ import { FEE_FACT, ROOM_FACT, TEACHER_FACT } from "@/lib/hero-facts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
+import { AllSessions } from "@/components/TotalSessions";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
@@ -118,6 +119,8 @@ function Page() {
           </div>
         </div>
       </section>
+
+      <AllSessions />
 
       <section className="section">
         <div className="container-x">

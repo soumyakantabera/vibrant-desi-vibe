@@ -3,6 +3,7 @@ import { CourseExamples, CourseFacts } from "@/components/course/CourseFacts";
 import { BrochureBand } from "@/components/Brochure";
 import { Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
+import { CourseSessions } from "@/components/TotalSessions";
 import { SectionHeader } from "@/components/ui-bits";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
@@ -597,6 +598,7 @@ export function CoursePage({
       >
         <div className="container-x flex gap-2 overflow-x-auto py-2.5 text-sm font-display font-bold no-scrollbar">
           {[
+            facts && { href: "#sessions", label: `${facts.sessions} sessions` },
             data.native && {
               href: "#learn-from",
               label: language ? `From ${language.name}` : "हिंदी · বাংলা",
@@ -631,6 +633,8 @@ export function CoursePage({
           for you / not for you, inside a class, honest timeline, teacher,
           stories, fee box, FAQ, check your level. */}
       <div className="course-bands">
+        {facts && <CourseSessions slug={feeKey as CourseSlug} name={headName} />}
+
         {story && <CourseAnswer slug={feeKey as CourseSlug} story={story} />}
 
         {data.native && <LanguageBridge native={data.native} />}

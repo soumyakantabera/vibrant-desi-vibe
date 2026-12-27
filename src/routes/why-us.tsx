@@ -8,6 +8,7 @@ import { pageHead } from "@/lib/seo";
 import { RATING_DISPLAY } from "@/lib/site-facts";
 import { BrochureBand } from "@/components/Brochure";
 import { Layout } from "@/components/Layout";
+import { AllSessions } from "@/components/TotalSessions";
 import { FaqSection } from "@/components/FaqSection";
 import { SectionHeader, FeatureCard, GuidesStrip, CoverageStrip } from "@/components/ui-bits";
 import { Icon } from "@/components/Icon";
@@ -152,6 +153,8 @@ function Page() {
           </div>
         </div>
       </section>
+
+      <AllSessions />
 
       <CoverageStrip />
 

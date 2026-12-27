@@ -717,9 +717,10 @@ export function htmlToMarkdown(html: string): string {
   // Drawn visuals go into the Markdown as their label; their markup is dropped.
   s = s.replace(RE.picture, (match, tag: string, attrs: string) => {
     const label = RE.label.exec(attrs)?.[1];
-    if (!label || !/role="img"|tilt-card|exam-stage/.test(attrs)) return match;
+    if (!label || !/role="img"|tilt-card|snap-stage|exam-stage/.test(attrs)) return match;
     const text = `<p>Picture: ${label}</p>`;
-    return tag === "svg" ? text + match : match + text;
+    // Before the tag for a drawing, and for the home snapshot, which phones hide.
+    return tag === "svg" || attrs.includes("snap-stage") ? text + match : match + text;
   });
   s = s.replace(RE.dropped, " ");
   s = dropHiddenElements(s);

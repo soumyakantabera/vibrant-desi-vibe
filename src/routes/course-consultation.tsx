@@ -5,6 +5,7 @@ import { BrochureBand } from "@/components/Brochure";
 import { FaqSection } from "@/components/FaqSection";
 import { Icon, type IconName } from "@/components/Icon";
 import { Layout } from "@/components/Layout";
+import { AllSessions } from "@/components/TotalSessions";
 import { LevelTest } from "@/components/LevelTest";
 import { PrescriptionPad } from "@/components/snapshots/PageSnapshots";
 import { SmartImage } from "@/components/SmartImage";
@@ -101,6 +102,8 @@ function Page() {
           <PrescriptionPad />
         </div>
       </section>
+
+      <AllSessions />
 
       <section className="section bg-white">
         <div className="container-x">

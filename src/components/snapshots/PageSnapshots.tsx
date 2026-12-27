@@ -326,8 +326,8 @@ export function PrescriptionPad() {
 /* --------------------------------------------- Demo Class: admit one */
 
 const DEMO_TOTAL = [
-  { big: "1 class", small: "live, before you join" },
-  { big: "70 min", small: "start to end" },
+  { big: "1", small: "live class", more: "before you join" },
+  { big: "70", small: "minutes", more: "start to end" },
 ] as const;
 
 export function AdmitOne() {
