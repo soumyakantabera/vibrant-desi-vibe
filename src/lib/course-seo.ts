@@ -7,7 +7,7 @@
 import type { CourseData } from "@/components/CoursePage";
 import { EDUCATORS, educatorForCourse, educatorHref, educatorLdId } from "@/lib/educators";
 import { courseFaqs } from "@/lib/course-faqs";
-import { LINEUP, fullCourseInr, type CourseSlug } from "@/lib/fees";
+import { LINEUP, fullCourseInr, liveHours, type CourseSlug } from "@/lib/fees";
 import {
   CONTACT,
   CONTENT_REVISED,
@@ -55,6 +55,8 @@ export function courseSeo(d: CourseData) {
   const workload = facts?.months
     ? `P${facts.months}M`
     : workloadISO(facts?.stayShort ?? d.duration);
+  // Live class hours of the whole course: 36 × 70 minutes = PT42H.
+  const hours = facts ? liveHours(facts) : null;
   const faqs = courseFaqs(d);
   const ogImage = extra?.ogImage ?? "/og/default.jpg";
   const teacher = educatorForCourse(d.feeSlug ?? d.slug) ?? EDUCATORS.sunanda;
@@ -68,7 +70,7 @@ export function courseSeo(d: CourseData) {
     inLanguage: "en-IN",
     location: { "@type": "VirtualLocation", url },
     maximumAttendeeCapacity: 6,
-    ...(workload ? { courseWorkload: workload } : {}),
+    ...(hours ? { courseWorkload: `PT${hours}H` } : workload ? { courseWorkload: workload } : {}),
     instructor: {
       "@type": "Person",
       // The named teacher of this course (src/lib/educators.ts), linked to the

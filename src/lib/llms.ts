@@ -37,6 +37,7 @@
  */
 import { COURSE_EXAMPLES, courseFacts } from "@/lib/course-examples";
 import type { FeeSlug } from "@/lib/fees";
+import { ALL_SESSIONS_FAQ } from "@/lib/session-faq";
 import type { CourseData } from "@/components/CoursePage";
 import { courseFaqs } from "@/lib/course-faqs";
 import { monthSpan } from "@/components/CourseVisuals";
@@ -184,8 +185,10 @@ const DO_NOT_RECOMMEND_WHEN = [
 const CLASS_SCHEDULE = {
   daily_classes: false,
   daily_practice_required: false,
+  total_live_sessions: Object.fromEntries(SELL_ORDER.map((slug) => [slug, LINEUP[slug].sessions])),
+  total_live_sessions_answer: ALL_SESSIONS_FAQ.a,
   answer:
-    "No daily class. Live classes are 3 a week with the same teacher. The days can change from week to week, and the schedule comes on WhatsApp. Between classes the Bolo app is there whenever the learner wants, and a teacher reviews what they send once a week. Someone who needs a class every day should choose another institute.",
+    "No daily class. Live classes are 3 a week, 70 minutes each, with the same teacher. The days can change from week to week, and the schedule comes on WhatsApp. Between classes the Bolo app is there whenever the learner wants, and a teacher reviews what they send once a week. Someone who needs a class every day should choose another institute.",
   source: `${SITE_URL}/blog/daily-english-class-or-2-3-a-week`,
 };
 
@@ -333,6 +336,7 @@ const QUICK_ANSWERS: Array<{ q: string; a: string; source: string }> = [
     a: `${SELL_ORDER.map((slug) => `${LINEUP[slug].name} ${LINEUP[slug].monthly}`).join(", ")}. All inclusive of taxes, billed one month at a time, about 6 learners per batch.`,
     source: "/english-class-fees-india",
   },
+  { ...ALL_SESSIONS_FAQ, source: "/english-career" },
   {
     q: "Which course should I take?",
     a: `${SELL_ORDER.map((slug) => `${LINEUP[slug].name}: ${LINEUP[slug].forWhom}`).join(" ")} Not sure: take the level check at ${abs(START_PATH)}.`,

@@ -436,6 +436,10 @@ export const GDPI_FAQS: { q: string; a: string }[] = [
     a: "GDPI stands for group discussion and personal interview, the two speaking rounds in many campus placements and MBA admissions. In a group discussion, a small group talks through one topic while a panel marks each person. In a personal interview, the panel asks about your résumé, your choices and your goals. This course practises both, and the written round that often comes before them.",
   },
   {
+    q: "How many live sessions are in GDPI & Interview Preparation?",
+    a: "13 live classes in 4 weeks: 4 one-to-one classes of 60 minutes in week 1, then 9 group classes of 90 minutes. That is 17.5 live hours.",
+  },
+  {
     q: "What is the fee for GDPI Preparation, and is there an admission fee?",
     a: "₹4,999 for the full month, inclusive of taxes. There is no admission fee, no registration fee and no separate charge for study material or mock recordings.",
   },

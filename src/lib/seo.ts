@@ -767,7 +767,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/english-career",
     title: "Live English Courses in India: 5 Courses and Fees",
     description:
-      "Five live courses from ₹1,199/month, tax included, billed one month at a time. Not sure which? Take the 1-minute level check, then book a course consultation.",
+      "Monthly courses of 36 or 48 live sessions, 70 minutes each, from ₹1,199/month with tax, and a 4-week GDPI course. Take the 1-minute level check to choose.",
     shortTitle: "English & Career Courses",
     keywords: [
       "online english course list india",
@@ -816,7 +816,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/why-us",
     title: "Why Us | Built for Indian Learners",
     description:
-      "500+ learners. 7 years. About 6 in a batch. A teacher who knows your name. From ₹1,199/month, inclusive of taxes. Live from Kolkata, across India.",
+      "500+ learners. 7 years. About 6 in a batch. 36 or 48 live sessions of 70 minutes with the same teacher. From ₹1,199/month, inclusive of taxes.",
     shortTitle: "Why Learn With Smile",
     keywords: [
       "small batch english classes online india",
@@ -1102,7 +1102,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/english-class-fees-india",
     title: "English Class Fees India 2026 | From ₹1,199",
     description:
-      "What online English classes actually cost in India in 2026. Group, 1:1 and app-based pricing compared honestly, with what changes at each price point.",
+      "What online English classes cost in India in 2026: group, 1:1 and app prices compared. Ours: 36 or 48 live sessions of 70 minutes, from ₹1,199/month.",
     shortTitle: "Online English Class Fees in India",
     keywords: [
       "english class fees per month in india",
@@ -1332,7 +1332,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     path: "/course-business-english",
     title: "Business English Course Online for Working Adults in India",
     description:
-      "Live Business English for meetings, client calls, stand-ups and emails: 3 classes a week, about 6 per batch, the same teacher. From ₹1,599/month.",
+      "Live Business English for meetings, client calls, stand-ups and emails: 36 or 48 live sessions of 70 minutes, about 6 per batch. From ₹1,599/month.",
     ogDescription: "English for meetings, client calls and emails, live in small batches.",
     shortTitle: "Business English",
     // Commercial intent for "business english course". The Interactive

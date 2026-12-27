@@ -1,3 +1,4 @@
+import { ALL_SESSIONS_FAQ } from "@/lib/session-faq";
 import type { Faq } from "@/lib/site-facts";
 
 /** Questions on /english-class-fees-india, shown on the page and in its FAQPage data (src/lib/seo.ts). */
@@ -6,6 +7,7 @@ export const FEES_FAQS: Faq[] = [
     q: "How much do online English classes cost in India per month?",
     a: "Group online English classes in India generally run ₹800–₹3,000 per month. One-to-one tutoring runs ₹100–₹2,000 per session depending on where the tutor is based, and app-based conversation practice runs ₹300–₹800 per month. Learn With Smile starts at ₹1,199/month for Basic Spoken English and ₹1,399/month for Communication Fundamentals, in a batch of about 6 learners, inclusive of taxes. Anything under about ₹500 a month is almost always either recorded video or a batch large enough that you will not speak.",
   },
+  ALL_SESSIONS_FAQ,
   {
     q: "What is the cheapest way to learn English in India?",
     a: "Free, and this is worth saying plainly: a language exchange partner, a daily podcast, and speaking to one person in English every day costs nothing and works, if you are disciplined. Paid classes buy you three things free options do not: a fixed syllabus so you are not guessing what to study next, someone who corrects the same mistake until it goes away, and a schedule you are accountable to. If you are already disciplined and just need practice, spend nothing.",

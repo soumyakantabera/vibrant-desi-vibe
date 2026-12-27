@@ -1,3 +1,4 @@
+import { sessionFaq } from "@/lib/session-faq";
 import { examFaq } from "@/lib/monthly-exam";
 import type { PageSeo } from "@/lib/seo";
 
@@ -41,6 +42,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     summary:
       "Basic Spoken English for Hindi speakers in India, 16+: a separate Hindi batch of about 6 learners, where the teacher explains in Hindi and the learner speaks in English. 3 live online classes a week of 70 minutes, ₹1,199/month inclusive of taxes, a 3-month course of 36 live sessions paid monthly. Covers what trips Hindi speakers: word order, “mujhe … hai”, kal, v and w. The teacher takes an exam at the end of every month. Same course and fee as /course-spoken-english.",
     faqs: [
+      sessionFaq("spoken-english", "Basic Spoken English: Hindi to English"),
       {
         q: "Is the whole class in Hindi?",
         a: "No. The teacher explains new grammar and difficult words in Hindi, and you speak in English. About 50 of the 70 minutes are for speaking. The amount of Hindi goes down as the months pass.",
@@ -72,7 +74,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     path: BASIC_BENGALI_PATH,
     title: "Basic Spoken English: Bengali to English Live Course",
     description:
-      "A separate batch for Bengali speakers starting to speak English. Ask in Bengali, answer in English. Live online three times a week, ₹1,199 a month.",
+      "A separate batch for Bengali speakers starting to speak English. Ask in Bengali, answer in English. 36 live sessions in 3 months, ₹1,199 a month.",
     ogDescription: "Ask in Bengali. Answer in English.",
     shortTitle: "Basic Spoken English: Bengali to English",
     keywords: [
@@ -95,6 +97,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     summary:
       "Basic Spoken English for Bengali speakers in India, 16+: a separate Bengali batch of about 6 learners, with grammar and new words explained in Bengali and all speaking in English. Live online three times a week for 70 minutes, ₹1,199/month inclusive of taxes, 36 live sessions in 3 months, paid monthly. Covers what trips Bengali speakers: the missing am/is/are, he and she, eat and drink, plurals, v and z. The teacher takes an exam at the end of every month. Same course and fee as /course-spoken-english.",
     faqs: [
+      sessionFaq("spoken-english", "Basic Spoken English: Bengali to English"),
       {
         q: "Will the teacher speak Bengali in class?",
         a: "Yes, to explain. When a rule or a word is not clear, the teacher explains it in Bengali and you then say the sentence in English. You hear more English as the course goes on.",

@@ -92,9 +92,11 @@ export function AllSessions() {
                   <span className="block min-w-0 md:flex md:flex-1 md:flex-col">
                     <span className="block font-display text-lg font-extrabold leading-tight text-white lg:text-xl">
                       sessions <span className="whitespace-nowrap">in {c.stayShort}</span>
+                      <span className="sr-only">,</span>
                     </span>{" "}
                     <span className="block text-base font-bold leading-snug text-white md:mt-1 lg:text-lg">
                       {c.classMinutes ? `${c.classMinutes} min each` : "60 or 90 min each"}
+                      <span className="sr-only">:</span>
                     </span>{" "}
                     <span className="block text-sm font-semibold leading-snug text-white md:mt-auto md:pt-4">
                       {c.name}

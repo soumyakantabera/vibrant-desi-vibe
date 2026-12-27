@@ -2,6 +2,7 @@ import { FAIR_BILLING } from "@/lib/fair-fees";
 import { LINEUP, type CourseSlug } from "@/lib/fees";
 import { LEVELS, levelForCourse } from "@/lib/bolo-levels";
 import { examFaq } from "@/lib/monthly-exam";
+import { sessionFaq } from "@/lib/session-faq";
 import type { Faq } from "@/lib/site-facts";
 
 /** Written for each course page, after the course's own questions (src/lib/course-faqs.ts). */
@@ -54,6 +55,7 @@ export const COURSE_EXTRA_FAQS: Record<string, Faq[]> = Object.fromEntries(
     return [
       slug,
       [
+        sessionFaq(slug as CourseSlug),
         ...faqs,
         examFaq(name),
         {
