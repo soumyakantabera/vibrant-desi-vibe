@@ -41,7 +41,7 @@ const G = LINEUP["gdpi-preparation"];
 export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
   "spoken-english": {
     searchLine: "Learn spoken English from Hindi or Bengali, from the first sentence",
-    answer: `${B.name} is for learners in India who cannot make simple English sentences yet: the teacher explains in Hindi or Bengali, and you say it in English. It runs live online, 2 live classes a week of 90 minutes, in a batch of about 6 with the same teacher, at ${B.monthly} for a ${B.months}-month course.`,
+    answer: `${B.name} is for learners in India who cannot make simple English sentences yet: the teacher explains in Hindi or Bengali, and you say it in English. It runs live online, ${B.sessions} live sessions, 3 a week of 70 minutes, in a batch of about 6 with the same teacher, at ${B.monthly} for a ${B.months}-month course.`,
     person:
       "Someone who thinks in Hindi or Bengali and knows English words, but not how to join them.",
     moment: "They know what they want to say. The English sentence does not come.",
@@ -49,7 +49,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
       "You cannot make simple English sentences yet",
       "You want explanations in Hindi or Bengali",
       "You learn better in a small batch than from an app",
-      "You can come to 2 live classes a week",
+      "You can come to 3 live classes a week",
     ],
     notForYou: [
       `You already speak in simple sentences: take ${F.name}`,
@@ -59,11 +59,11 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     ],
     inClass: [
       {
-        title: "30 minutes: one pattern",
+        title: "20 minutes: one pattern",
         body: "The teacher explains one grammar point in Hindi or Bengali, with sentences you will use this week.",
       },
       {
-        title: "60 minutes: you speak",
+        title: "50 minutes: you speak",
         body: "Questions, short turns and role-plays in English. About 6 in the batch, so your turn keeps coming back.",
       },
       {
@@ -102,7 +102,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
       },
       {
         title: "Everyone speaks, several times",
-        body: "About 6 in the batch, so you get turn after turn in the hour, not one at the end.",
+        body: "About 6 in the batch, so you get turn after turn in the class, not one at the end.",
       },
       {
         title: "Corrected as you speak",
@@ -125,7 +125,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
       "You talk about familiar topics, with errors",
       "Your emails and reports need a second read before you send them",
       "You want grammar fixed and used, not only explained",
-      "You can come to 2 live classes a week",
+      "You can come to 3 live classes a week",
     ],
     notForYou: [
       `You are still building simple sentences: start with ${F.name}`,
@@ -135,11 +135,11 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     ],
     inClass: [
       {
-        title: "30 minutes of grammar",
+        title: "20 minutes of grammar",
         body: "One structure, taught live and put straight into your own sentences.",
       },
       {
-        title: "An hour of use",
+        title: "50 minutes of use",
         body: "Timed turns, debates, listening to real clips, 2–3 minute presentations, short writing and reading, all built on that structure.",
       },
       {
@@ -163,7 +163,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
       "Your grammar is mostly fine",
       "You freeze, ramble or go quiet in interviews, calls or group discussions",
       "You want to speak more in an hour than you do in a week",
-      "You can come to 2 live classes a week",
+      "You can come to 3 live classes a week",
     ],
     notForYou: [
       `You are still building sentences: start with ${F.name}`,
@@ -174,7 +174,7 @@ export const COURSE_STORY: Record<CourseSlug, CourseStory> = {
     inClass: [
       {
         title: "No grammar lesson",
-        body: "The full 90 minutes is speaking: timed turns, debates, stories, role-plays, mock meetings, status updates, client calls, interview rounds, presentations.",
+        body: "The full 70 minutes is speaking: timed turns, debates, stories, role-plays, mock meetings, status updates, client calls, interview rounds, presentations.",
       },
       {
         title: "Many turns each",

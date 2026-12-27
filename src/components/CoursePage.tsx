@@ -548,7 +548,10 @@ export function CoursePage({
                       label: `live online classes, ${facts.classMinutes} minutes each`,
                     },
                     ROOM_FACT,
-                    { value: facts.stayShort, label: "course length, extend if you need" },
+                    {
+                      value: `${facts.sessions} sessions`,
+                      label: `in ${facts.stayShort}, extend if you need`,
+                    },
                   ]}
                 />
               </>
@@ -689,7 +692,7 @@ export function CoursePage({
                 title={`What you can do after ${headName}`}
                 subtitle={
                   facts
-                    ? `What you can do by the end of the ${facts.stayShort}. Extend month by month if you need more time.`
+                    ? `What you can do by the end of the ${facts.sessions} sessions, in ${facts.stayShort}. Extend month by month if you need more time.`
                     : undefined
                 }
               />

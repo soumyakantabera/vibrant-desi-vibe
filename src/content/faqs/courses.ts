@@ -9,37 +9,37 @@ const WRITTEN: Record<string, Faq[]> = {
   "spoken-english": [
     {
       q: "What does Basic Spoken English cost?",
-      a: `₹1,199 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 6-month course comes to ₹7,194. ${FAIR_BILLING}`,
+      a: `₹1,199 a month, inclusive of taxes, for learners in India. That covers 3 live classes a week of 70 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 3-month course, 36 live sessions, comes to ₹3,597. ${FAIR_BILLING}`,
     },
   ],
   "communication-fundamentals": [
     {
       q: "What does Communication Fundamentals cost?",
-      a: `₹1,399 a month, inclusive of taxes, for learners in India. That covers 12 live classes a month, 3 a week of 60 minutes, in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 3-month course comes to ₹4,197. ${FAIR_BILLING}`,
+      a: `₹1,399 a month, inclusive of taxes, for learners in India. That covers 3 live classes a week of 70 minutes, in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 3-month course, 36 live sessions, comes to ₹4,197. ${FAIR_BILLING}`,
     },
   ],
   "intermediate-english": [
     {
       q: "What does Intermediate English Communication cost?",
-      a: `₹1,999 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 4-month course comes to ₹7,996. ${FAIR_BILLING}`,
+      a: `₹1,999 a month, inclusive of taxes, for learners in India. That covers 3 live classes a week of 70 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 4-month course, 48 live sessions, comes to ₹7,996. ${FAIR_BILLING}`,
     },
   ],
   "interactive-speaking": [
     {
       q: "How do I stop freezing when I speak English under pressure?",
-      a: "By speaking often, under mild pressure, where being wrong costs nothing: freezing is a speed and nerve problem, not a grammar problem. Interactive Speaking is built around that: timed turns, group discussions, mock meetings and interview rounds, twice a week in a batch of about 6, with the teacher tracking your pauses week by week.",
+      a: "By speaking often, under mild pressure, where being wrong costs nothing: freezing is a speed and nerve problem, not a grammar problem. Interactive Speaking is built around that: timed turns, group discussions, mock meetings and interview rounds, three times a week in a batch of about 6, with the teacher tracking your pauses week by week.",
     },
     {
       q: "Is this course useful if my grammar is already good?",
-      a: "Yes, that is who it is for. Many learners read and write English well but freeze in conversation because they translate before speaking. Interactive Speaking has no grammar lesson: the full 90 minutes is speaking.",
+      a: "Yes, that is who it is for. Many learners read and write English well but freeze in conversation because they translate before speaking. Interactive Speaking has no grammar lesson: the full 70 minutes is speaking.",
     },
     {
       q: "Should I take Interactive Speaking or Intermediate English Communication?",
-      a: "Choose by what goes wrong. If the sentence is ready in your head but does not come out when people are listening, take Interactive Speaking (₹1,599/month, 3 months). If you speak easily but the same grammar mistakes keep coming out, take Intermediate English Communication (₹1,999/month, 4 months). A teacher hears you before you pay and tells you which one fits.",
+      a: "Choose by what goes wrong. If the sentence is ready in your head but does not come out when people are listening, take Interactive Speaking (₹1,599/month, 36 sessions in 3 months). If you speak easily but the same grammar mistakes keep coming out, take Intermediate English Communication (₹1,999/month, 48 sessions in 4 months). A teacher hears you before you pay and tells you which one fits.",
     },
     {
       q: "What does Interactive Speaking cost?",
-      a: `₹1,599 a month, inclusive of taxes, for learners in India. That covers 2 live classes a week of 90 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 3-month course comes to ₹4,797. ${FAIR_BILLING}`,
+      a: `₹1,599 a month, inclusive of taxes, for learners in India. That covers 3 live classes a week of 70 minutes in a batch of about 6, the same teacher, practice materials and a weekly teacher review. The whole 3-month course, 36 live sessions, comes to ₹4,797. ${FAIR_BILLING}`,
     },
   ],
 };

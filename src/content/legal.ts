@@ -218,7 +218,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
     h1: "Terms of Use",
     standfirst:
       "These terms govern use of this website, the live course consultation (no charge), and enrolment in Learn With Smile live online classes. Please read them before you pay a fee. A complaint about the site, a consultation, a fee or a class goes to the Grievance Officer named on this page.",
-    updated: BILLING_UPDATED,
+    updated: "2026-12-27",
     sections: [
       {
         heading: "Agreement",
@@ -263,7 +263,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
         id: "demo-session",
         heading: "Demo Class",
         paragraphs: [
-          "The Demo Class is one paid seat in a live class of the course a teacher placed you in, after your level check. It lasts as long as one class of that course: 60 minutes in Communication Fundamentals, 90 minutes in the other courses. The fee is ₹199, inclusive of taxes, for learners in India. It is one class, not a trial week, not the course consultation and not a free class.",
+          "The Demo Class is one paid seat in a live class of the course a teacher placed you in, after your level check. It lasts as long as one class of that course: 70 minutes. The fee is ₹199, inclusive of taxes, for learners in India. It is one class, not a trial week, not the course consultation and not a free class.",
           "Message us on WhatsApp first (+91 96744 79949). We send a slot and the payment link. The class has to be scheduled within 72 hours after payment. If you do not contact us, we cannot place you in a batch, and the fee is not held as a credit for a later week.",
           "The Demo Class fee is not refunded in cash. Within 48 hours after the class, if you take admission in the course you attended, or in any other course we currently offer, that fee is adjusted against the course fee.",
           "By paying and asking us to schedule within 72 hours, you ask us to hold the class promptly. Missing it, joining late, or changing your mind after it was held does not create a cash refund.",
@@ -283,7 +283,7 @@ export const LEGAL: Record<LegalDoc["path"], LegalDoc> = {
       {
         heading: "Classes",
         paragraphs: [
-          "English group classes are live, with a typical batch of approximately six learners and the same teacher. Communication Fundamentals has 3 live classes a week of 60 minutes; Intermediate English Communication and Interactive Speaking have 2 live classes a week of 90 minutes; GDPI & Interview Preparation has 13 classes in 4 weeks. Classes are not daily.",
+          "English group classes are live, with a typical batch of approximately six learners and the same teacher. Basic Spoken English, Communication Fundamentals, Intermediate English Communication and Interactive Speaking each have 3 live classes a week of 70 minutes (36 sessions in the 3-month courses and 48 in the 4-month Intermediate course); GDPI & Interview Preparation has 13 classes in 4 weeks. Classes are not daily.",
           "Every live class is the primary lesson. Recordings, where provided, are for revision. A recording is not a substitute for attending.",
         ],
       },

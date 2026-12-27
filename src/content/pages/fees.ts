@@ -181,7 +181,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "And no fee changes the timeline. If you understand English but cannot yet speak in full sentences, Communication Fundamentals is a 3-month course of consistent live classes; around B1 towards upper intermediate is a 4-month course. Paying three times more does not compress that. Anyone promising fluency in 30 days is selling you something, at any price.",
+    text: "And no fee changes the timeline. If you understand English but cannot yet speak in full sentences, Communication Fundamentals is a 3-month course of 36 consistent live classes; around B1 towards upper intermediate is a 4-month course of 48 live sessions. Paying three times more does not compress that. Anyone promising fluency in 30 days is selling you something, at any price.",
   },
 
   { t: "h2", text: "Where free actually wins" },
@@ -202,25 +202,25 @@ export const body: ArticleBody = [
     rows: [
       [
         "Basic Spoken English",
-        "2 × 90 min a week; 6 months",
+        "36 sessions: 3 × 70 min a week for 3 months, extendable",
         "Live batch, about 6 learners, explained in Hindi or Bengali",
         "₹1,199/month",
       ],
       [
         "Communication Fundamentals",
-        "3 × 60 min a week, 12 sessions a month; 3 months, extendable",
+        "36 sessions: 3 × 70 min a week for 3 months, extendable",
         "Live batch, about 6 learners",
         "₹1,399/month",
       ],
       [
         "Interactive Speaking",
-        "2 × 90 min a week; 3 months, extendable",
+        "36 sessions: 3 × 70 min a week for 3 months, extendable",
         "Live batch, about 6 learners",
         "₹1,599/month",
       ],
       [
         "Intermediate English Communication",
-        "2 × 90 min a week; 4 months, extendable",
+        "48 sessions: 3 × 70 min a week for 4 months, extendable",
         "Live batch, about 6 learners",
         "₹1,999/month",
       ],
@@ -244,7 +244,7 @@ export const body: ArticleBody = [
         display: fullCourseText(c),
         color: COURSE_COLOR[slug],
         note: c.months
-          ? `${c.months} × ${c.monthly}, paid one month at a time`
+          ? `${c.sessions} sessions · ${c.months} × ${c.monthly}, paid one month at a time`
           : `Once, ${c.formatShort}`,
       };
     }),

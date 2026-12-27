@@ -101,7 +101,7 @@ function Page() {
               items={[
                 ROOM_FACT,
                 TEACHER_FACT,
-                { value: "2 or 3 a week", label: "live online classes of 60 or 90 minutes" },
+                { value: "3 a week", label: "live online classes of 70 minutes each" },
                 FEE_FACT,
               ]}
             />

@@ -5,7 +5,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "আগে সত্যিটা: কত সময় লাগে?" },
   {
     t: "p",
-    text: "এখন যদি একটা পুরো বাক্যও বলতে না পারেন, তাহলে নিজের পরিচয়, দোকান, ফোন কল আর চেনা টপিকে এক মিনিট বলা পর্যন্ত পৌঁছনোর জন্য আমাদের [Basic Spoken English](/course-spoken-english-bengali) কোর্স **6 মাসের**: সপ্তাহে 2টো লাইভ ক্লাস, প্রতিটা 90 মিনিট। ইংরেজি বোঝেন কিন্তু বলতে পারেন না? [Communication Fundamentals](/course-communication-fundamentals) **3 মাসের** কোর্স। “30 দিনে ফ্লুয়েন্ট” বিজ্ঞাপন, প্ল্যান নয়। [পুরো হিসেব এখানে](/how-long-to-learn-spoken-english)।",
+    text: "এখন যদি একটা পুরো বাক্যও বলতে না পারেন, তাহলে নিজের পরিচয়, দোকান, ফোন কল আর চেনা টপিকে এক মিনিট বলা পর্যন্ত পৌঁছনোর জন্য আমাদের [Basic Spoken English](/course-spoken-english-bengali) কোর্স **3 মাসের**: মোট 36টা লাইভ ক্লাস, সপ্তাহে 3টে, প্রতিটা 70 মিনিট। ইংরেজি বোঝেন কিন্তু বলতে পারেন না? [Communication Fundamentals](/course-communication-fundamentals) **3 মাসের** কোর্স। “30 দিনে ফ্লুয়েন্ট” বিজ্ঞাপন, প্ল্যান নয়। [পুরো হিসেব এখানে](/how-long-to-learn-spoken-english)।",
   },
 
   { t: "h2", text: "বাংলা বাক্য কীভাবে ইংরেজি হয়" },
@@ -127,22 +127,22 @@ export const body: ArticleBody = [
       [
         "একটা পুরো বাক্যও কঠিন; বাংলায় বুঝতে চান",
         "[Basic Spoken English](/course-spoken-english-bengali)",
-        "সপ্তাহে 2 × 90 মিনিট · ₹1,199/মাস",
+        "36টা ক্লাস · সপ্তাহে 3 × 70 মিনিট · ₹1,199/মাস",
       ],
       [
         "ইংরেজি বোঝেন, কিন্তু বলতে পারেন না",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "সপ্তাহে 3 × 60 মিনিট, মাসে 12টা ক্লাস · ₹1,399/মাস",
+        "36টা ক্লাস · সপ্তাহে 3 × 70 মিনিট · ₹1,399/মাস",
       ],
       [
         "ছোট বাক্য হয়, কিন্তু tense আর flow ভেঙে যায়",
         "[Intermediate English Communication](/course-intermediate-english)",
-        "সপ্তাহে 2 × 90 মিনিট · ₹1,999/মাস",
+        "48টা ক্লাস · সপ্তাহে 3 × 70 মিনিট · ₹1,999/মাস",
       ],
       [
         "শব্দ জানেন, কিন্তু বলতে গেলে জমে যান",
         "[Interactive Speaking](/course-interactive-speaking)",
-        "সপ্তাহে 2 × 90 মিনিট · ₹1,599/মাস",
+        "36টা ক্লাস · সপ্তাহে 3 × 70 মিনিট · ₹1,599/মাস",
       ],
     ],
   },

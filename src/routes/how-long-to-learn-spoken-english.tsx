@@ -7,7 +7,7 @@ import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/how-long";
 
 const PATH = "/how-long-to-learn-spoken-english";
-const UPDATED = "2026-12-17";
+const UPDATED = "2026-12-27";
 
 export const Route = createFileRoute("/how-long-to-learn-spoken-english")({
   component: Page,
@@ -51,7 +51,7 @@ function Page() {
           <span className="text-sunshine">Months, Not 30 Days</span>
         </>
       }
-      standfirst="Full sentences about your work: a 3-month course if you understand English. Less freezing: a 3-month course if your grammar is fine. Speaking minutes, not brochure months."
+      standfirst="Full sentences about your work: a 3-month course of 36 live sessions if you understand English. Less freezing: a 3-month course of 36 live sessions if your grammar is fine. Speaking minutes, not brochure months."
       heroImage={IMG.spokenEnglish}
       heroAlt="Indian adult practising spoken English in a live online class"
       lastUpdated={UPDATED}

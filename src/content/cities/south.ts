@@ -59,7 +59,7 @@ export const SOUTH: CityRecord[] = [
     faqs: [
       {
         q: "I can write English but freeze in standups. Which course?",
-        a: "Interactive Speaking: 2 live classes a week of 90 minutes, ₹1,599 a month, about 6 learners. There is no grammar lesson. You speak, get interrupted and answer.",
+        a: "Interactive Speaking: 36 live sessions, 3 a week of 70 minutes, ₹1,599 a month, about 6 learners. There is no grammar lesson. You speak, get interrupted and answer.",
       },
       {
         q: "I don't speak Hindi. Can I join from Bengaluru?",
@@ -187,7 +187,7 @@ export const SOUTH: CityRecord[] = [
     faqs: [
       {
         q: "Which course suits a Chennai IT employee who freezes on calls?",
-        a: "Interactive Speaking: 2 live classes a week of 90 minutes for 3 months, ₹1,599 a month. It practises meetings, client calls and presentations under time pressure.",
+        a: "Interactive Speaking: 36 live sessions in 3 months, 3 a week of 70 minutes, ₹1,599 a month. It practises meetings, client calls and presentations under time pressure.",
       },
       {
         q: "My English is correct but slow. Is Intermediate too easy for me?",
@@ -331,7 +331,7 @@ export const SOUTH: CityRecord[] = [
       "Live online English speaking practice for Vizag: port and plant staff, pharma units, IT offices and engineering students. Runs in English, about 6 learners.",
     hero: "For port, steel and pharma staff, Madhurawada offices and engineering students before the campus drive.",
     short:
-      "Vizag has strong engineers and few reasons to speak English aloud between one interview and the next. A small live batch gives you that reason twice a week.",
+      "Vizag has strong engineers and few reasons to speak English aloud between one interview and the next. A small live batch gives you that reason three times a week.",
     problemTitle: "The Vizag problem: good marks, and nobody to talk to",
     problem: [
       "College is taught from English books and discussed in Telugu. The written test goes well. In the group discussion, someone from another city starts first and the chance passes.",
@@ -369,7 +369,7 @@ export const SOUTH: CityRecord[] = [
     faqs: [
       {
         q: "I am in my final year in Vizag. When should I start?",
-        a: "About three months before the campus drive, because Interactive Speaking is a 3-month course (₹1,599 a month). With under six weeks left, ask about GDPI & Interview Preparation.",
+        a: "About three months before the campus drive, because Interactive Speaking is a 3-month course of 36 live sessions (₹1,599 a month). With under six weeks left, ask about GDPI & Interview Preparation.",
       },
       {
         q: "Do you teach in Telugu?",

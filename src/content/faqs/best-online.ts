@@ -20,7 +20,7 @@ export const BEST_ONLINE_FAQS: Faq[] = [
   },
   {
     q: "Which online English class is best for a complete beginner?",
-    a: "A structured live course with a small batch, not an app and not a 1:1 conversation platform. A complete beginner cannot practise conversation yet, because there is nothing to practise with: they need grammar, vocabulary and pronunciation built in order, in a room where being wrong costs nothing. Conversation platforms suit people who can already speak but freeze. Choosing the wrong one of those two is the most common expensive mistake we see. With us that is Basic Spoken English: explained in Hindi or Bengali, 2 live classes a week, about 6 learners, ₹1,199/month.",
+    a: "A structured live course with a small batch, not an app and not a 1:1 conversation platform. A complete beginner cannot practise conversation yet, because there is nothing to practise with: they need grammar, vocabulary and pronunciation built in order, in a room where being wrong costs nothing. Conversation platforms suit people who can already speak but freeze. Choosing the wrong one of those two is the most common expensive mistake we see. With us that is Basic Spoken English: explained in Hindi or Bengali, 36 sessions, 3 live classes a week, about 6 learners, ₹1,199/month.",
   },
   {
     q: "Which online English classes are best for children in India?",
@@ -36,6 +36,6 @@ export const BEST_ONLINE_FAQS: Faq[] = [
   },
   {
     q: "Is there a spoken English class explained in Bengali?",
-    a: "Yes. Basic Spoken English has a separate Bengali batch: the teacher explains in Bengali and you speak in English. It is ₹1,199 a month for 2 live online classes a week of 90 minutes, and it suits learners in Kolkata, the rest of West Bengal, Tripura and the Barak Valley.",
+    a: "Yes. Basic Spoken English has a separate Bengali batch: the teacher explains in Bengali and you speak in English. It is ₹1,199 a month for 3 live online classes a week of 70 minutes, and it suits learners in Kolkata, the rest of West Bengal, Tripura and the Barak Valley.",
   },
 ];

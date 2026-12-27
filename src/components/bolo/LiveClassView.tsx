@@ -65,7 +65,7 @@ export function LiveClassView({
           <span className="viz-live h-2 w-2 rounded-full bg-[#EA4335]" aria-hidden="true" />
           Live class · {course}
         </span>
-        <span className="hidden sm:inline">90 min · about 6 learners</span>
+        <span className="hidden sm:inline">70 min · about 6 learners</span>
       </div>
 
       {/* grid */}

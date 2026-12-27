@@ -84,22 +84,22 @@ export const body: ArticleBody = [
       [
         "Building sentences, with Hindi or Bengali explanations",
         "[Basic Spoken English](/course-spoken-english)",
-        "2 × 90 min a week · ₹1,199/month",
+        "36 sessions · 3 × 70 min a week · ₹1,199/month",
       ],
       [
         "Recall: you understand, but cannot say it",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "3 × 60 min a week, 12 sessions a month · ₹1,399/month",
+        "36 sessions · 3 × 70 min a week · ₹1,399/month",
       ],
       [
         "Accuracy: tenses, flow and fillers",
         "[Intermediate English Communication](/course-intermediate-english)",
-        "2 × 90 min a week · ₹1,999/month",
+        "48 sessions · 3 × 70 min a week · ₹1,999/month",
       ],
       [
         "Pressure: you freeze in meetings or interviews",
         "[Interactive Speaking](/course-interactive-speaking)",
-        "2 × 90 min a week · ₹1,599/month",
+        "36 sessions · 3 × 70 min a week · ₹1,599/month",
       ],
     ],
   },
@@ -132,7 +132,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "When you should not join a class" },
   {
     t: "p",
-    text: "If you cannot attend 2 or 3 scheduled classes a week, wait until you can. If you want a daily class, a certificate or a promise of fluency in a month, we are the wrong place.",
+    text: "If you cannot attend 3 scheduled classes a week, wait until you can. If you want a daily class, a certificate or a promise of fluency in a month, we are the wrong place.",
   },
   { t: "cta", course: "/course-communication-fundamentals" },
 ];

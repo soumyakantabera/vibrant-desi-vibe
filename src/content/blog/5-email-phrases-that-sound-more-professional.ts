@@ -214,7 +214,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "**Your emails have repeated grammar mistakes, or the tone comes out wrong:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month. Grammar and an hour of using it in every class, with workplace email and tone.",
+      "**Your emails have repeated grammar mistakes, or the tone comes out wrong:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month. Every class is 20 minutes of grammar, then 50 minutes of using it, with workplace email and tone.",
       "**You write well but go quiet on calls:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month.",
       "**You only need better phrases:** keep the tables above and rewrite one old email. No course needed.",
     ],

@@ -158,21 +158,21 @@ export const CONSULTATION_BOTTLENECKS: {
     icon: "mic",
     ifThis: "You know some English, or learnt it and lost it, and freeze when you speak",
     weName: "Speaking in full sentences is the gap",
-    weRecommend: `${F.name}: ${F.monthly}, 3 live classes a week, 12 sessions a month`,
+    weRecommend: `${F.name}: ${F.monthly}, 36 sessions in 3 months, 3 live classes a week`,
     href: F.path,
   },
   {
     icon: "trend",
     ifThis: "You talk about familiar topics, but tenses slip and long answers lose their shape",
     weName: "Accuracy and range are the gap",
-    weRecommend: `${M.name}: ${M.monthly}, 2 live classes a week`,
+    weRecommend: `${M.name}: ${M.monthly}, 48 sessions in 4 months, 3 live classes a week`,
     href: M.path,
   },
   {
     icon: "record_voice_over",
     ifThis: "Your grammar is fine. You freeze in meetings, calls or group discussions.",
     weName: "Speaking under pressure is the gap",
-    weRecommend: `${S.name}: ${S.monthly}, 2 live classes a week`,
+    weRecommend: `${S.name}: ${S.monthly}, 36 sessions in 3 months, 3 live classes a week`,
     href: S.path,
   },
   {
@@ -305,7 +305,7 @@ export const CONSULTATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do you decide which course I should take?",
-    a: `From how you speak, not from a brochure. Starting with first sentences → ${B.name} (${B.monthly}, 2 a week, explained in Hindi or Bengali). Know some English but need the basics again, or freeze when you speak → ${F.name} (${F.monthly}, 3 live classes a week). Talk about familiar topics with errors → ${M.name} (${M.monthly}, 2 a week). Grammar fine, freeze under pressure → ${S.name} (${S.monthly}, 2 a week). Interview or admission round within weeks → ${G.name} (${G.display}, 13 classes in 4 weeks).`,
+    a: `From how you speak, not from a brochure. Starting with first sentences → ${B.name} (${B.monthly}, 36 sessions, explained in Hindi or Bengali). Know some English but need the basics again, or freeze when you speak → ${F.name} (${F.monthly}, 36 sessions). Talk about familiar topics with errors → ${M.name} (${M.monthly}, 48 sessions). Grammar fine, freeze under pressure → ${S.name} (${S.monthly}, 36 sessions). Interview or admission round within weeks → ${G.name} (${G.display}, 13 classes in 4 weeks).`,
   },
   {
     q: "Is the consultation a class or a demo?",

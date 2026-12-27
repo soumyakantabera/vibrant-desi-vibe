@@ -1,7 +1,7 @@
 import type { Faq } from "@/lib/site-facts";
 
 /** When the level check page last changed (its dateModified and the date it shows). */
-export const LEVEL_TEST_UPDATED = "2026-12-17";
+export const LEVEL_TEST_UPDATED = "2026-12-27";
 
 /** Questions on /english-speaking-level-test, shown on the page and in its FAQPage data (src/lib/seo.ts). */
 export const LEVEL_TEST_FAQS: Faq[] = [

@@ -5,7 +5,7 @@
  *
  * Five courses, India only, fees in rupees inclusive of taxes, billed one
  * month at a time. Basic Spoken English, taught through Hindi or Bengali,
- * reopened on 23 December 2026 at ₹1,199 (2 x 90 min a week).
+ * reopened on 23 December 2026 at ₹1,199 (3 x 70 min a week since 27 December 2026).
  *
  * Fees are stated calmly and once per screen, always next to what they
  * include. Never "only ₹…", never a strike-through, never a price per class.
@@ -32,8 +32,8 @@ export type CourseFacts = {
   monthly: string;
   /** Class format, as every page states it. */
   format: string;
-  /** Classes a week: 2 or 3. GDPI runs 13 classes in 4 weeks. */
-  perWeek: 2 | 3 | null;
+  /** Classes a week: 3 for every monthly course. GDPI runs 13 classes in 4 weeks. */
+  perWeek: 3 | null;
   /** Course length, as the December 2026 programme deck states it. Extendable. */
   stay: string;
   /** Honest timeline sentence for the course page and FAQs. */
@@ -48,11 +48,13 @@ export type CourseFacts = {
   months: number | null;
   /** Minutes in one live class (GDPI mixes 60-minute 1:1 and 90-minute group classes). */
   classMinutes: number | null;
-  /** Live classes in a four-week month, where the course promises a number. */
+  /** Live sessions in the whole course: 12 a month × 3 or 4 months. The site states this total, and the fee by the month. */
+  sessions: number;
+  /** Live classes in a four-week month, for the hours arithmetic. */
   perMonth?: number;
   /** Badge on course cards when there is no CEFR minimum. */
   startLabel?: string;
-  /** Format in a few words, for blocks ("3 × 60 min a week"). */
+  /** Format in a few words, for blocks ("3 × 70 min a week"). */
   formatShort: string;
   /** One short line under the course title (the page's preview line). */
   heroLine: string;
@@ -70,19 +72,21 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     inr: 1199,
     display: "₹1,199",
     monthly: "₹1,199/month",
-    format: "2 live classes a week, 90 minutes each, explained in Hindi or Bengali",
-    perWeek: 2,
-    stay: "6 months, extendable if you need more time",
+    format:
+      "3 live classes a week, 70 minutes each, 36 sessions in all, explained in Hindi or Bengali",
+    perWeek: 3,
+    stay: "36 sessions in 3 months, extendable if you need more time",
     timeline:
-      "The course runs 6 months: 2 live classes a week of 90 minutes. If you need more time, you extend it month by month.",
+      "The course is 36 live sessions in 3 months: 3 classes a week of 70 minutes. If you need more time, you extend it month by month.",
     entry: "no spoken English needed: the course starts from the first sentence",
     minLevel: null,
-    stayShort: "6 months",
-    months: 6,
-    classMinutes: 90,
-    perMonth: 8,
+    stayShort: "3 months",
+    months: 3,
+    classMinutes: 70,
+    sessions: 36,
+    perMonth: 12,
     startLabel: "Hindi · Bengali",
-    formatShort: "2 × 90 min a week",
+    formatShort: "36 sessions, 3 × 70 min a week",
     heroLine: "Learn from Hindi or Bengali. Speak in English.",
     forWhom:
       "Learners who cannot make simple English sentences yet and want the teacher to explain in Hindi or Bengali.",
@@ -96,20 +100,21 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     inr: 1399,
     display: "₹1,399",
     monthly: "₹1,399/month",
-    format: "3 live classes a week, 60 minutes each: 12 sessions a month",
+    format: "3 live classes a week, 70 minutes each, 36 sessions in all",
     perWeek: 3,
-    stay: "3 months, extendable if you need more time",
+    stay: "36 sessions in 3 months, extendable if you need more time",
     timeline:
-      "The course runs 3 months: 3 live classes a week of 60 minutes, 12 classes a month. If you need more time, you extend it month by month.",
+      "The course is 36 live sessions in 3 months: 3 classes a week of 70 minutes. If you need more time, you extend it month by month.",
     entry:
       "any level, from a little English: the course starts with a complete brush-up of the basics",
     minLevel: null,
     stayShort: "3 months",
     months: 3,
-    classMinutes: 60,
+    classMinutes: 70,
+    sessions: 36,
     perMonth: 12,
     startLabel: "Basics brush-up",
-    formatShort: "3 × 60 min a week, 12 sessions a month",
+    formatShort: "36 sessions, 3 × 70 min a week",
     heroLine: "Brush up the basics. Then speak in every class.",
     forWhom:
       "Learners who know some English, or learnt it at school and lost it, and want to speak it with confidence.",
@@ -123,18 +128,20 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     inr: 1999,
     display: "₹1,999",
     monthly: "₹1,999/month",
-    format: "2 live classes a week, 90 minutes each: 30 minutes of grammar, then an hour of use",
-    perWeek: 2,
-    stay: "4 months, extendable if you need more time",
+    format:
+      "3 live classes a week, 70 minutes each, 48 sessions in all: 20 minutes of grammar, then 50 minutes of use",
+    perWeek: 3,
+    stay: "48 sessions in 4 months, extendable if you need more time",
     timeline:
-      "The course runs 4 months: 2 live classes a week of 90 minutes. If you need more time, you extend it month by month.",
+      "The course is 48 live sessions in 4 months: 3 classes a week of 70 minutes. If you need more time, you extend it month by month.",
     entry: "around B1: you talk about familiar topics, with errors",
     minLevel: "B1",
     stayShort: "4 months",
     months: 4,
-    classMinutes: 90,
-    perMonth: 8,
-    formatShort: "2 × 90 min a week",
+    classMinutes: 70,
+    sessions: 48,
+    perMonth: 12,
+    formatShort: "48 sessions, 3 × 70 min a week",
     heroLine: "English that sounds finished at work.",
     forWhom:
       "Working adults and postgraduates who get by in English but make errors that hold them back in emails, meetings and interviews.",
@@ -147,18 +154,19 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     inr: 1599,
     display: "₹1,599",
     monthly: "₹1,599/month",
-    format: "2 live classes a week, 90 minutes each, no grammar lesson",
-    perWeek: 2,
-    stay: "3 months, extendable if you need more time",
+    format: "3 live classes a week, 70 minutes each, 36 sessions in all, no grammar lesson",
+    perWeek: 3,
+    stay: "36 sessions in 3 months, extendable if you need more time",
     timeline:
-      "The course runs 3 months: 2 live classes a week of 90 minutes, one theme a month. If you need more time, you extend it month by month.",
+      "The course is 36 live sessions in 3 months: 3 classes a week of 70 minutes, one theme a month. If you need more time, you extend it month by month.",
     entry: "around B1+ to B2: your grammar is mostly fine, but you freeze in real time",
     minLevel: "B1",
     stayShort: "3 months",
     months: 3,
-    classMinutes: 90,
-    perMonth: 8,
-    formatShort: "2 × 90 min a week",
+    classMinutes: 70,
+    sessions: 36,
+    perMonth: 12,
+    formatShort: "36 sessions, 3 × 70 min a week",
     heroLine: "Your English is fine. Make it work under pressure.",
     forWhom:
       "Job seekers, professionals on client calls and founders whose grammar is fine but who freeze, ramble or go silent under pressure.",
@@ -182,6 +190,7 @@ export const LINEUP: Record<CourseSlug, CourseFacts> = {
     stayShort: "4 weeks",
     months: null,
     classMinutes: null,
+    sessions: 13,
     formatShort: "13 classes in 4 weeks",
     heroLine: "Walk into the panel having already done it.",
     forWhom:
@@ -289,13 +298,13 @@ export function publishedFeeLock(): string {
   const l = LINEUP;
   return (
     "One published price list. Fees in Indian rupees, inclusive of taxes, for learners in India: " +
-    `${l["spoken-english"].name} ${l["spoken-english"].monthly} (2 live classes a week, explained in Hindi or Bengali); ` +
-    `${l["communication-fundamentals"].name} ${l["communication-fundamentals"].monthly} (3 live classes a week, 12 a month); ` +
-    `${l["interactive-speaking"].name} ${l["interactive-speaking"].monthly} (2 live classes a week); ` +
-    `${l["intermediate-english"].name} ${l["intermediate-english"].monthly} (2 live classes a week); ` +
+    `${l["spoken-english"].name} ${l["spoken-english"].monthly} (36 live sessions in 3 months, explained in Hindi or Bengali); ` +
+    `${l["communication-fundamentals"].name} ${l["communication-fundamentals"].monthly} (36 live sessions in 3 months); ` +
+    `${l["interactive-speaking"].name} ${l["interactive-speaking"].monthly} (36 live sessions in 3 months); ` +
+    `${l["intermediate-english"].name} ${l["intermediate-english"].monthly} (48 live sessions in 4 months); ` +
     `${l["gdpi-preparation"].name} ${l["gdpi-preparation"].display} for the 4-week course; ` +
     `Demo Class ${DEMO_FEE.display} (one live class, adjusted in the fee if you join within 48 hours). ` +
-    "Billed one month at a time. Courses are offered in India only."
+    "The monthly courses have 3 live classes a week of 70 minutes. Billed one month at a time. Courses are offered in India only."
   );
 }
 
@@ -307,10 +316,15 @@ export function fullCourseInr(c: CourseFacts): number {
   return c.months ? c.inr * c.months : c.inr;
 }
 
-/** Rupees for one live class hour, rounded: "About ₹133". Null without a set class count. */
+/** Rupees for one live class hour, rounded: "About ₹100". Null without a set class count. */
 export function perHourText(c: CourseFacts): string | null {
   if (!c.perMonth || !c.classMinutes) return null;
   return `About ₹${Math.round(c.inr / ((c.perMonth * c.classMinutes) / 60))}`;
+}
+
+/** Live hours in the whole course: 36 × 70 minutes = 42. Null for GDPI. */
+export function liveHours(c: CourseFacts): number | null {
+  return c.classMinutes ? (c.sessions * c.classMinutes) / 60 : null;
 }
 
 export function fullCourseText(c: CourseFacts): string {

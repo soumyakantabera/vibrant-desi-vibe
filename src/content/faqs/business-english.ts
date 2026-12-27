@@ -18,11 +18,11 @@ export const BUSINESS_ENGLISH_FAQS: Faq[] = [
   },
   {
     q: "Are the classes daily?",
-    a: "No. Both courses have 2 live classes a week, 90 minutes each, on a schedule sent on WhatsApp. Between classes, practice materials and the Bolo app are there whenever you want, with a weekly teacher review.",
+    a: "No. Both courses have 3 live classes a week, 70 minutes each, on a schedule sent on WhatsApp: 36 sessions in Interactive Speaking and 48 in Intermediate. Between classes, practice materials and the Bolo app are there whenever you want, with a weekly teacher review.",
   },
   {
     q: "Is Business English good for working adults with a full-time job?",
-    a: "Yes, if you can attend 2 or 3 scheduled classes a week. Batches run in the afternoon, evening and night IST. If your shifts rotate, a self-paced course or a 1:1 tutor fits better.",
+    a: "Yes, if you can attend 3 scheduled classes a week. Batches run in the afternoon, evening and night IST. If your shifts rotate, a self-paced course or a 1:1 tutor fits better.",
   },
   {
     q: "How long does it take?",

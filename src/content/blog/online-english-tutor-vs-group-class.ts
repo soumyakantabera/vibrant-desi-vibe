@@ -59,7 +59,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Ask for the headcount" },
   {
     t: "p",
-    text: "“Group class” can mean 6 people or 40. In a room of 40 you may not speak at all. Ask any provider for the usual number. Ours is about 6, so everyone speaks in every 90-minute class. The arithmetic is in [how many minutes you speak in a class](/blog/speaking-minutes-in-a-60-minute-class).",
+    text: "“Group class” can mean 6 people or 40. In a room of 40 you may not speak at all. Ask any provider for the usual number. Ours is about 6, so everyone speaks in every 70-minute class. The arithmetic is in [how many minutes you speak in a class](/blog/speaking-minutes-in-a-60-minute-class).",
   },
 
   { t: "h2", text: "Our group courses" },
@@ -71,17 +71,17 @@ export const body: ArticleBody = [
       [
         "cannot hold a basic conversation yet",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "₹1,399/month · 3-month course, extendable",
+        "₹1,399/month · 3-month course of 36 live sessions, extendable",
       ],
       [
         "speak with errors and fillers",
         "[Intermediate English Communication](/course-intermediate-english)",
-        "₹1,999/month · 4 months",
+        "₹1,999/month · 48 sessions in 4 months",
       ],
       [
         "freeze in meetings, calls or debates",
         "[Interactive Speaking](/course-interactive-speaking)",
-        "₹1,599/month · 3 months",
+        "₹1,599/month · 36 sessions in 3 months",
       ],
       [
         "can talk but lose HR rounds",

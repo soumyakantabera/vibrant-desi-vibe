@@ -4,7 +4,7 @@ import type { Faq } from "@/lib/site-facts";
 export const COMPARISON_FAQS: Faq[] = [
   {
     q: "One-to-one or a small group for a working professional?",
-    a: "One-to-one gives you more speaking time: Speaking Fever and Spoken Mentor both list ₹3,999 for 20 classes of 35 to 40 minutes (24 December 2026). A small group gives you other people who interrupt and disagree, as in a real meeting. Learn With Smile's Interactive Speaking is ₹1,599/month for 2 live classes a week of 90 minutes, about 6 learners. If you want only private classes, choose a one-to-one provider.",
+    a: "One-to-one gives you more speaking time: Speaking Fever and Spoken Mentor both list ₹3,999 for 20 classes of 35 to 40 minutes (24 December 2026). A small group gives you other people who interrupt and disagree, as in a real meeting. Learn With Smile's Interactive Speaking is ₹1,599/month for 3 live classes a week of 70 minutes, about 6 learners. If you want only private classes, choose a one-to-one provider.",
   },
   {
     q: "Which spoken English institute is best in India in 2026?",

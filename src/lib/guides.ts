@@ -325,7 +325,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/how-long-to-learn-spoken-english",
     title: "How long it takes",
-    sub: "3 months to speak in full sentences. 3 months at work. Not 30 days.",
+    sub: "36 sessions in 3 months to speak in full sentences. Not 30 days.",
     icon: "clock",
     color: "indigo",
     group: "money",
@@ -429,7 +429,7 @@ const ALL_GUIDE_CARDS: GuideCard[] = [
   {
     to: "/what-happens-in-a-live-english-class",
     title: "What happens in one class",
-    sub: "60 or 90 minutes, about 6 learners, you speak in every class. Bolo practice between classes.",
+    sub: "70 minutes, about 6 learners, you speak in every class. Bolo practice between classes.",
     icon: "school",
     color: "brand",
     group: "choose",

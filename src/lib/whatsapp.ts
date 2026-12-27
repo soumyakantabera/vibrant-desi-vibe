@@ -35,7 +35,7 @@ export const CHAT_CTA = "Ask on WhatsApp";
  * classes a week" for them. The page tag says where the chat came from.
  */
 export const DEMO_MSG =
-  "Hi, I'd like to join a course consultation. My goal: ___. My deadline: ___. I can attend 2 or 3 fixed live classes a week: yes / no.";
+  "Hi, I'd like to join a course consultation. My goal: ___. My deadline: ___. I can attend 3 fixed live classes a week: yes / no.";
 /** The chat button: a plain question. The page tag says where it came from. */
 export const CHAT_MSG = "Hi, I'd like to know about your spoken English courses.";
 
@@ -66,8 +66,8 @@ export const SHARE_LEVEL_HREF = `https://wa.me/?text=${encodeURIComponent(SHARE_
 
 /** Claims a learner should make in their own words, never in a prefill. */
 const CLAIMS = [
-  /\s*I'm serious about (?:my [^.]*?|this)(?: and can do two live classes a week)?\./gi,
-  /\s*I can do two live classes a week\./gi,
+  /\s*I'm serious about (?:my [^.]*?|this)(?: and can do (?:two|three) live classes a week)?\./gi,
+  /\s*I can do (?:two|three) live classes a week\./gi,
   /\s*I've read what the course takes and I'm in\./gi,
 ];
 
@@ -87,7 +87,7 @@ export function neutral(message: string): string {
 /** Page-specific consultation request, e.g. waConsult("Interactive Speaking"). */
 export function waConsult(forWhat?: string): string {
   if (!forWhat?.trim()) return DEMO_MSG;
-  return `Hi, I'd like to join a course consultation for ${forWhat.trim()}. My goal: ___. My deadline: ___. I can attend 2 or 3 fixed live classes a week: yes / no.`;
+  return `Hi, I'd like to join a course consultation for ${forWhat.trim()}. My goal: ___. My deadline: ___. I can attend 3 fixed live classes a week: yes / no.`;
 }
 
 /**

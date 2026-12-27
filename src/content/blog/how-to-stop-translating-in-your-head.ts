@@ -113,7 +113,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Where your own language still helps" },
   {
     t: "p",
-    text: "A rule is often quicker to understand in Hindi or Bengali. After that, say it in English several times. That is how [Basic Spoken English](/course-spoken-english) runs: 30 minutes on one pattern, 60 minutes of you using it. If you already build simple sentences and only need to say them faster, [Communication Fundamentals](/course-communication-fundamentals) or [Interactive Speaking](/course-interactive-speaking) fits better.",
+    text: "A rule is often quicker to understand in Hindi or Bengali. After that, say it in English several times. That is how [Basic Spoken English](/course-spoken-english) runs: 20 minutes on one pattern, 50 minutes of you using it. If you already build simple sentences and only need to say them faster, [Communication Fundamentals](/course-communication-fundamentals) or [Interactive Speaking](/course-interactive-speaking) fits better.",
   },
   {
     t: "p",

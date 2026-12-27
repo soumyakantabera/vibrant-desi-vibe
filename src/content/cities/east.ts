@@ -115,7 +115,7 @@ export const EAST: CityRecord[] = [
     faqs: [
       {
         q: "Is there a spoken English class in Ranchi explained in Hindi?",
-        a: "Yes, live online: Basic Spoken English in the Hindi batch, ₹1,199 a month, 2 classes a week of 90 minutes. There is no centre in Lalpur or Kanke Road to visit.",
+        a: "Yes, live online: Basic Spoken English in the Hindi batch, ₹1,199 a month, 36 sessions, 3 a week of 70 minutes. There is no centre in Lalpur or Kanke Road to visit.",
       },
       {
         q: "I am shy in groups. Will I manage in a batch?",
@@ -296,7 +296,7 @@ export const EAST: CityRecord[] = [
       {
         t: "p",
         lang: "bn-IN",
-        text: "বাংলায় কথাটা ঠিকই জানেন, কিন্তু ইংরেজিতে বলতে গেলে শব্দের ক্রম উল্টে যায়। আমাদের বাংলা ব্যাচে টিচার বাংলায় বোঝান, আর আপনি ইংরেজিতে বলেন। ক্লাস লাইভ অনলাইন, সপ্তাহে 2টো, প্রতিটা 90 মিনিট; ব্যাচে প্রায় 6 জন। ফি মাসে ₹1,199, ট্যাক্স সহ।",
+        text: "বাংলায় কথাটা ঠিকই জানেন, কিন্তু ইংরেজিতে বলতে গেলে শব্দের ক্রম উল্টে যায়। আমাদের বাংলা ব্যাচে টিচার বাংলায় বোঝান, আর আপনি ইংরেজিতে বলেন। ক্লাস লাইভ অনলাইন, সপ্তাহে 3টে, প্রতিটা 70 মিনিট; ব্যাচে প্রায় 6 জন। ফি মাসে ₹1,199, ট্যাক্স সহ।",
       },
       {
         t: "table",
@@ -344,7 +344,7 @@ export const EAST: CityRecord[] = [
     faqs: [
       {
         q: "Is there a spoken English class for Agartala explained in Bengali?",
-        a: "Yes. Basic Spoken English has a separate Bengali batch, live online: 2 classes a week of 90 minutes, ₹1,199 a month. The teacher explains in Bengali and you speak in English.",
+        a: "Yes. Basic Spoken English has a separate Bengali batch, live online: 36 sessions, 3 a week of 70 minutes, ₹1,199 a month. The teacher explains in Bengali and you speak in English.",
       },
       {
         q: "Is Kolkata Bengali different from ours? Will I follow?",

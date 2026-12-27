@@ -145,7 +145,7 @@ export const WEST: CityRecord[] = [
     problemTitle: "The Nagpur problem: English comes once a week, without warning",
     problem: [
       "Daily work in a warehouse, a plant at Butibori or Hingna, or a shop in Sitabuldi runs well in Hindi and Marathi. English turns up suddenly: a review with Mumbai, a transporter in Chennai, an audit, an interview at MIHAN.",
-      "It is hard to be good at something you do once a week. Two or three live classes a week, and practice in between, change that number.",
+      "It is hard to be good at something you do once a week. Three live classes a week, and practice in between, change that number.",
     ],
     linesTitle: "Three Nagpur moments, and what to say",
     lines: [

@@ -87,32 +87,32 @@ export const WEEK: {
     day: "Wed",
     kind: "Bolo",
     tab: "Practice",
-    title: "Reading practice",
+    title: "Reading and speaking practice",
     detail:
-      "Read a short passage aloud and find the grammar inside the text. Optional, at your own pace.",
-  },
-  {
-    day: "Thu",
-    kind: "Bolo",
-    tab: "Practice",
-    title: "Speaking practice",
-    detail: "A whole conversation from start to finish, recorded for your teacher's weekly review.",
+      "Read a short passage aloud, or record a whole conversation for your teacher's weekly review. Optional, at your own pace.",
     video: true,
   },
   {
-    day: "Fri",
+    day: "Thu",
     kind: "Live class",
-    title: "Role-plays + real talk",
+    title: "Use it in conversation",
     detail:
-      "Your next live class: conversations, role-plays and course-specific practice for interviews, meetings and presentations.",
+      "Your second live class: the same teacher and batch, questions and short turns, with correction as you speak.",
   },
   {
-    day: "Sat",
+    day: "Fri",
     kind: "Bolo",
     tab: "Review",
     title: "Teacher reviews your week",
     detail:
       "Your teacher reviews the reading and speaking you submitted this week and sends notes on what to fix next.",
+  },
+  {
+    day: "Sat",
+    kind: "Live class",
+    title: "Role-plays + real talk",
+    detail:
+      "Your third live class: conversations, role-plays and course-specific practice for interviews, meetings and presentations.",
   },
   {
     day: "Sun",
@@ -192,8 +192,8 @@ export const VIDEO_TOPICS: { cat: string; title: string; blurb: string; tags: Vi
 export const BEFORE_NOW: { row: string; before: string; now: string }[] = [
   {
     row: "Live classes",
-    before: "Up to 2 a week, about 6 learners",
-    now: "2 or 3 a week depending on the course, about 6 learners",
+    before: "2 or 3 a week depending on the course, about 6 learners",
+    now: "3 a week in every course, 70 minutes each, about 6 learners",
   },
   {
     row: "Between classes",
@@ -240,7 +240,7 @@ export const COURSE_PACKAGE: Record<
   }
 > = {
   "spoken-english": {
-    live: "Two 90-minute classes a week: 30 minutes on one pattern, explained in Hindi or Bengali, then an hour of speaking it in English with correction.",
+    live: "Three 70-minute classes a week: 20 minutes on one pattern, explained in Hindi or Bengali, then 50 minutes of speaking it in English with correction.",
     portal:
       "Everyday words, short sentence patterns, reading aloud and your first recorded answers.",
     videos:
@@ -251,7 +251,7 @@ export const COURSE_PACKAGE: Record<
     videoTag: "Fundamentals",
   },
   "communication-fundamentals": {
-    live: "Three 60-minute classes a week, 12 a month. Each class sets one speaking job (introduce yourself, describe your work, give an opinion, a short phone call) and everyone speaks several times with correction.",
+    live: "Three 70-minute classes a week, 36 in the course. Each class sets one speaking job (introduce yourself, describe your work, give an opinion, a short phone call) and everyone speaks several times with correction.",
     portal:
       "Sentence patterns and words for the week's speaking job, reading aloud and short recorded answers.",
     videos:
@@ -262,7 +262,7 @@ export const COURSE_PACKAGE: Record<
     videoTag: "Fundamentals",
   },
   "intermediate-english": {
-    live: "30 minutes of grammar, then an hour of talk: timed turns, debates, listening to real clips and 2–3 minute presentations.",
+    live: "20 minutes of grammar, then 50 minutes of talk: timed turns, debates, listening to real clips and 2–3 minute presentations.",
     portal:
       "Grammar you just learnt inside real sentences, connector and modal brush-ups, reading aloud for rhythm and recorded 60–90 second turns.",
     videos:

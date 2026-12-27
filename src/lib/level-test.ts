@@ -4,7 +4,7 @@
  *
  * A self-assessment, not an exam. Seven taps: four can-do statements, one per
  * level, scored 2 / 1 / 0 (out of 8), then the learner's goal, deadline and
- * whether they can attend 2 or 3 fixed live classes a week. The result names a
+ * whether they can attend 3 fixed live classes a week. The result names a
  * rough band and one course, then opens WhatsApp with every answer written in,
  * so the consultation starts with what a teacher needs to hear.
  *
@@ -55,13 +55,13 @@ export const LEVEL_DEADLINES: { id: LevelDeadline; label: string; say: string }[
   { id: "none", label: "No fixed date", say: "no fixed date" },
 ];
 
-export const FIXED_CLASSES_QUESTION = "Can you attend 2 or 3 fixed live classes a week?";
+export const FIXED_CLASSES_QUESTION = "Can you attend 3 fixed live classes a week?";
 export const FIXED_CLASSES_OPTIONS = [
   { id: true, label: "Yes" },
   { id: false, label: "Not right now" },
 ] as const;
 export const NOT_NOW_LINE =
-  "Live batches need 2 or 3 fixed classes a week. Come back when you can attend.";
+  "Live batches need 3 fixed classes a week. Come back when you can attend.";
 
 export const LEVEL_SMALL_PRINT =
   "Your band is a rough level, not a certificate. There is no charge for the consultation or the voice-note review.";
@@ -135,21 +135,25 @@ const room = (id: LevelRoomId, slug: keyof typeof LINEUP, fee: string): LevelRoo
 });
 
 export const LEVEL_ROOMS: Record<LevelRoomId, LevelRoom> = {
-  basic: room("basic", "spoken-english", `2 × 90 min a week · ${LINEUP["spoken-english"].monthly}`),
+  basic: room(
+    "basic",
+    "spoken-english",
+    `36 sessions · 3 × 70 min a week · ${LINEUP["spoken-english"].monthly}`,
+  ),
   fundamentals: room(
     "fundamentals",
     "communication-fundamentals",
-    `3 × 60 min a week, 12 sessions a month · ${LINEUP["communication-fundamentals"].monthly}`,
+    `36 sessions · 3 × 70 min a week · ${LINEUP["communication-fundamentals"].monthly}`,
   ),
   intermediate: room(
     "intermediate",
     "intermediate-english",
-    `2 × 90 min a week · ${LINEUP["intermediate-english"].monthly}`,
+    `48 sessions · 3 × 70 min a week · ${LINEUP["intermediate-english"].monthly}`,
   ),
   interactive: room(
     "interactive",
     "interactive-speaking",
-    `2 × 90 min a week · ${LINEUP["interactive-speaking"].monthly}`,
+    `36 sessions · 3 × 70 min a week · ${LINEUP["interactive-speaking"].monthly}`,
   ),
   gdpi: room(
     "gdpi",

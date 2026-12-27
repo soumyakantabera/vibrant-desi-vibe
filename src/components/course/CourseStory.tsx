@@ -240,7 +240,7 @@ export function CourseTimeline({ slug }: { slug: CourseSlug }) {
           {c.stayShort}
         </p>
         <p className="mt-1.5 text-sm font-semibold text-white/85">
-          extendable if you need more time
+          {`${c.sessions} live sessions${c.months ? ", extendable" : ""}`}
         </p>
       </div>
       <div className="flex flex-col justify-center gap-3 rounded-2xl bg-paper p-5">

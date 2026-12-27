@@ -32,7 +32,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "A spoken English course runs two or three classes a week for several months. If you live in Behala or Dum Dum and a centre is in Gariahat or Sector V, a trip can take 45 to 90 minutes each way: three times a week for five months, that is well over 100 hours on the road, more time than you will spend in class.",
+    text: "A spoken English course runs three classes a week for several months. If you live in Behala or Dum Dum and a centre is in Gariahat or Sector V, a trip can take 45 to 90 minutes each way: three times a week for five months, that is well over 100 hours on the road, more time than you will spend in class.",
   },
   {
     t: "p",
@@ -48,7 +48,7 @@ export const body: ArticleBody = [
     rows: [
       ["Students per batch", "25–40", "About 6"],
       ["Your speaking time in a 60-min class", "1–2 minutes", "8–10 minutes"],
-      ["Commute, 2 or 3 times a week", "45–90 min each way", "None"],
+      ["Commute, 3 times a week", "45–90 min each way", "None"],
       ["Class recordings", "Rarely", "Every class"],
       ["Fee", "₹1,500–₹6,000 for 3 months", "From ₹1,199/month, inclusive of taxes"],
     ],
@@ -123,22 +123,22 @@ export const body: ArticleBody = [
     rows: [
       [
         "[Basic Spoken English](/course-spoken-english)",
-        "2 × 90 min a week · 6 months · explained in Bengali or Hindi",
+        "36 sessions · 3 × 70 min a week · 3 months, extendable · explained in Bengali or Hindi",
         "₹1,199/month",
       ],
       [
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "3 × 60 min a week, 12 sessions a month · 3 months, extendable · Bengali help when stuck",
+        "36 sessions · 3 × 70 min a week · 3 months, extendable · Bengali help when stuck",
         "₹1,399/month",
       ],
       [
         "[Intermediate English Communication](/course-intermediate-english)",
-        "2 × 90 min a week · 4 months, extendable",
+        "48 sessions · 3 × 70 min a week · 4 months, extendable",
         "₹1,999/month",
       ],
       [
         "[Interactive Speaking](/course-interactive-speaking)",
-        "2 × 90 min a week · 3 months, extendable",
+        "36 sessions · 3 × 70 min a week · 3 months, extendable",
         "₹1,599/month",
       ],
       [

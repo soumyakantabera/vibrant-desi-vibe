@@ -6,6 +6,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { GoogleG } from "@/components/BrandIcon";
 import { Icon, type IconName } from "@/components/Icon";
 import { SmartImage } from "@/components/SmartImage";
+import { ALL_COURSES_TOTAL, SnapTotals } from "@/components/snapshots/TiltStage";
 import { HeroPoints, HeroStats } from "@/components/HeroFacts";
 import { ConsultCta } from "@/components/ConsultCta";
 import { ProofVideo } from "@/components/ProofVideo";
@@ -27,7 +28,7 @@ import {
   type CourseSlug,
 } from "@/lib/fees";
 import { EDUCATORS, EDUCATOR_ORDER, educatorHref } from "@/lib/educators";
-import { ROOM_FACT, SPEAK_FACT, TEACHER_FACT } from "@/lib/hero-facts";
+import { LENGTH_FACT, ROOM_FACT, SPEAK_FACT, TEACHER_FACT } from "@/lib/hero-facts";
 import { COURSE_ICON } from "@/lib/course-icon";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 
@@ -110,12 +111,7 @@ function Home() {
 /* 1 ─ Hero ─────────────────────────────────────────────────────────────── */
 
 /** What sets our classes apart, then what they are for. No fee here: the hero sells the consultation. */
-const HERO_STATS = [
-  ROOM_FACT,
-  TEACHER_FACT,
-  SPEAK_FACT,
-  { value: "Real practice", label: "for interviews, meetings and calls" },
-];
+const HERO_STATS = [ROOM_FACT, TEACHER_FACT, SPEAK_FACT, LENGTH_FACT];
 
 const HERO_POINTS = [
   { icon: "review", lead: "Weekly review", rest: "of your speaking, by your teacher" },
@@ -185,7 +181,7 @@ function Hero() {
    up, floating over a brand-green card. People are SVG illustrations, not
    photos of real learners. No fee here: the hero sells the consultation. */
 const SNAP_FACTS: { icon: IconName; top: string; sub: string; tone: string }[] = [
-  { icon: "teacher", top: "Same teacher", sub: "2 or 3 live classes a week", tone: "snap-green" },
+  { icon: "teacher", top: "Same teacher", sub: "3 live classes a week", tone: "snap-green" },
   {
     icon: "messages",
     top: "1-minute rounds",
@@ -383,6 +379,7 @@ function HeroSnapshot() {
           </a>
         </div>
       </aside>
+      <SnapTotals total={ALL_COURSES_TOTAL} />
     </div>
   );
 }
@@ -702,7 +699,7 @@ const VALUES: { title: string; means: string; proof: string; to: string }[] = [
   {
     title: "Respect for your time",
     means:
-      "Built for students' and working adults' evenings: 2 or 3 classes a week, online, and topics that come back so nothing is wasted.",
+      "Built for students' and working adults' evenings: 3 classes a week, online, and topics that come back so nothing is wasted.",
     proof: "Class formats",
     to: "#all-courses",
   },
@@ -880,7 +877,7 @@ function Teachers() {
 /* 9 ─ What's included ────────────────────────────────────────────────── */
 
 const INCLUDED: { icon: IconName; top: string; sub: string; to?: string }[] = [
-  { icon: "mic", top: "Live classes", sub: "2 or 3 a week, with the same teacher" },
+  { icon: "mic", top: "Live classes", sub: "3 a week, with the same teacher" },
   { icon: "review", top: "Weekly teacher review", sub: "of your reading and speaking" },
   {
     icon: "book",

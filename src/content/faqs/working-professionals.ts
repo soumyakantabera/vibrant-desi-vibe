@@ -4,7 +4,7 @@ import type { Faq } from "@/lib/site-facts";
 export const WORKING_PROFESSIONALS_FAQS: Faq[] = [
   {
     q: "Which English speaking course is right for working professionals?",
-    a: "Choose by the problem. If you know the point but freeze in meetings and calls, Interactive Speaking: ₹1,599/month, 3 months. If you speak easily but repeat the same grammar mistakes, Intermediate English Communication: ₹1,999/month, 4 months. Both have 2 live classes a week of 90 minutes, about 6 learners. A teacher hears you before you pay.",
+    a: "Choose by the problem. If you know the point but freeze in meetings and calls, Interactive Speaking: ₹1,599/month, 36 sessions in 3 months. If you speak easily but repeat the same grammar mistakes, Intermediate English Communication: ₹1,999/month, 48 sessions in 4 months. Both have 3 classes a week of 70 minutes, about 6 learners. A teacher hears you before you pay.",
   },
   {
     q: "Can I learn English while working a full-time job in India?",
@@ -20,6 +20,6 @@ export const WORKING_PROFESSIONALS_FAQS: Faq[] = [
   },
   {
     q: "Can I improve my English while working full time?",
-    a: "Yes, if the plan fits a working week: 2 or 3 live classes a week, with practice in between whenever you have time. Learn With Smile runs afternoon, evening and night batches for this reason. Recordings help when a shift overruns, but speaking practice only happens live.",
+    a: "Yes, if the plan fits a working week: 3 live classes a week, with practice in between whenever you have time. Learn With Smile runs afternoon, evening and night batches for this reason. Recordings help when a shift overruns, but speaking practice only happens live.",
   },
 ];

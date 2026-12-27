@@ -19,7 +19,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Cambridge English estimates about 180–200 guided learning hours to reach A2 on the CEFR scale, 350–400 for B1 and 500–600 for B2, counted from zero. Our courses run 2 or 3 live classes a week: about 12 live hours a month. The practice you do between classes, whenever you have 15 minutes, matters as much as the classes. Treat any promise of fluency in a month as an advert.",
+    text: "Cambridge English estimates about 180–200 guided learning hours to reach A2 on the CEFR scale, 350–400 for B1 and 500–600 for B2, counted from zero. Our courses run 3 live classes a week: about 14 live hours a month. The practice you do between classes, whenever you have 15 minutes, matters as much as the classes. Treat any promise of fluency in a month as an advert.",
   },
 
   { t: "h2", text: "Find your level in a minute" },
@@ -50,26 +50,26 @@ export const body: ArticleBody = [
   { t: "h2", text: "Which course for which gap" },
   {
     t: "table",
-    caption: "Fees inclusive of taxes. Live online, about 6 per batch, 2 or 3 classes a week.",
+    caption: "Fees inclusive of taxes. Live online, about 6 per batch, 3 classes a week.",
     head: ["Your gap", "Course", "Format and fee", "Course length"],
     rows: [
       [
         "Building sentences",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "3 × 60 min a week, 12 sessions a month · ₹1,399/month",
-        "3 months, extendable",
+        "36 sessions · 3 × 70 min a week · ₹1,399/month",
+        "36 sessions in 3 months, extendable",
       ],
       [
         "Accuracy and flow",
         "[Intermediate English Communication](/course-intermediate-english)",
-        "2 × 90 min a week · ₹1,999/month",
-        "4 months, extendable",
+        "48 sessions · 3 × 70 min a week · ₹1,999/month",
+        "48 sessions in 4 months, extendable",
       ],
       [
         "Speaking under pressure",
         "[Interactive Speaking](/course-interactive-speaking)",
-        "2 × 90 min a week · ₹1,599/month",
-        "3 months, extendable",
+        "36 sessions · 3 × 70 min a week · ₹1,599/month",
+        "36 sessions in 3 months, extendable",
       ],
       [
         "Answers under judgement",
@@ -98,7 +98,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Who this is not for" },
   {
     t: "p",
-    text: "Anyone under 16, anyone who needs an exam score or certificate, anyone who wants 1:1 lessons or a daily class, anyone outside India, and anyone who cannot keep 2 or 3 fixed live classes a week for at least two months.",
+    text: "Anyone under 16, anyone who needs an exam score or certificate, anyone who wants 1:1 lessons or a daily class, anyone outside India, and anyone who cannot keep 3 fixed live classes a week for at least two months.",
   },
   {
     t: "cta",

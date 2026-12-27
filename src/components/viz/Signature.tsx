@@ -251,10 +251,10 @@ export function EditorialStat({
 export const PACKAGE_WEEK: WeekSeg[] = [
   { day: "M", color: "var(--bolo-teal)", what: "Bolo: grammar and vocabulary" },
   { day: "T", color: "var(--tile-green)", what: "Live class" },
-  { day: "W", color: "var(--bolo-teal)", what: "Bolo: reading practice" },
-  { day: "T", color: "var(--bolo-teal)", what: "Bolo: speaking practice" },
-  { day: "F", color: "var(--tile-green)", what: "Live class" },
-  { day: "S", color: "var(--tile-violet)", what: "Bolo: teacher review" },
+  { day: "W", color: "var(--bolo-teal)", what: "Bolo: reading and speaking practice" },
+  { day: "T", color: "var(--tile-green)", what: "Live class" },
+  { day: "F", color: "var(--tile-violet)", what: "Bolo: teacher review" },
+  { day: "S", color: "var(--tile-green)", what: "Live class" },
   { day: "S", color: "var(--tile-saffron)", what: "Bolo: video lessons" },
 ];
 

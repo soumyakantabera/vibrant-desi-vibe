@@ -35,7 +35,7 @@ function Eyebrow({ children, tone }: { children: ReactNode; tone: Deep }) {
 /* ------------------------------------------------------- hero visual */
 
 const HERO_TILES: { tone: Deep; icon: IconName; big: string; label: string }[] = [
-  { tone: "green", icon: "users", big: "2×", label: "live classes a week" },
+  { tone: "green", icon: "users", big: "3×", label: "live classes a week" },
   { tone: "blue", icon: "pen", big: "7", label: "days of Bolo practice" },
   { tone: "saffron", icon: "video", big: "▶", label: "Bolo video lessons + tips" },
   { tone: "violet", icon: "review", big: "1×", label: "teacher review a week" },
@@ -44,9 +44,9 @@ const HERO_WEEK: { d: string; tone: Deep; what: string }[] = [
   { d: "M", tone: "blue", what: "Bolo practice" },
   { d: "T", tone: "green", what: "Live class" },
   { d: "W", tone: "blue", what: "Reading" },
-  { d: "T", tone: "blue", what: "Speaking" },
-  { d: "F", tone: "green", what: "Live class" },
-  { d: "S", tone: "violet", what: "Review" },
+  { d: "T", tone: "green", what: "Live class" },
+  { d: "F", tone: "violet", what: "Review" },
+  { d: "S", tone: "green", what: "Live class" },
   { d: "S", tone: "saffron", what: "Videos" },
 ];
 
@@ -60,7 +60,7 @@ export function HeroPackageViz() {
     <div className="mt-4 w-full">
       <WeekArc
         title="English between classes, not just in them"
-        sub="2 or 3 live classes · the Bolo app whenever you want · a weekly teacher review"
+        sub="3 live classes · the Bolo app whenever you want · a weekly teacher review"
         days={[
           { day: "M", color: ex, what: "Bolo: grammar and vocabulary" },
           { day: "T", color: live, what: "Live class" },
@@ -702,17 +702,17 @@ export function MarketGap() {
           <div className="rounded-2xl border border-border bg-paper p-6 md:p-7">
             <h3 className="text-xl font-extrabold">Hours you actually speak, over 4 months</h3>
             <p className="mb-4 mt-1 text-ink/70">
-              2 or 3 classes a week. The Bolo app comes on top of this, whenever you want.
+              3 classes a week. The Bolo app comes on top of this, whenever you want.
             </p>
             <LineDuo
-              title="Cumulative speaking hours over four months of about 3 live hours a week: about 7.5 in a batch of about 6, about 1.25 in a 30-learner room."
+              title="Cumulative speaking hours over four months of about 3.5 live hours a week: about 9 in a batch of about 6, about 1.5 in a 30-learner room."
               labels={["M1", "M2", "M3", "M4"]}
               a={[0.25, 0.5, 0.75, 1]}
               b={[0.04, 0.08, 0.13, 0.17]}
               aLabel="Batch of about 6"
               bLabel="30-learner room"
-              aEnd="≈ 7–8 hours"
-              bEnd="≈ 1–1.5 hours"
+              aEnd="≈ 8–10 hours"
+              bEnd="≈ 1–2 hours"
             />
           </div>
         </div>

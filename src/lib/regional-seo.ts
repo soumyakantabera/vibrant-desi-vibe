@@ -9,6 +9,8 @@ import { STATES, type StateInfo } from "@/lib/states";
 import { ALL_IN_ONE, WHY_WE_WIN_FAQ } from "@/lib/positioning";
 
 const UPDATED = "2026-11-03";
+/** Every state page answers "class timings", which changed to 3 × 70 min on this day. */
+const STATE_UPDATED = "2026-12-27";
 
 export const MEDIUM_COURSE: Record<
   StateInfo["medium"],
@@ -45,11 +47,11 @@ export function stateLocalFaqs(st: StateInfo): { q: string; a: string }[] {
     },
     {
       q: `How much do spoken English classes cost in ${st.name}?`,
-      a: `Public listings in ${st.name} (November 2026): ${st.prices.map((x) => `${x.what}: ${x.range}`).join("; ")}. Learn With Smile's ${mc.label} is ₹1,399/month inclusive of taxes, with 3 live classes a week, practice materials and a weekly teacher review in the same fee.`,
+      a: `Public listings in ${st.name} (November 2026): ${st.prices.map((x) => `${x.what}: ${x.range}`).join("; ")}. Learn With Smile's ${mc.label} is ₹1,399/month inclusive of taxes, with 36 sessions in 3 months (3 live classes a week), practice materials and a weekly teacher review in the same fee.`,
     },
     {
       q: `What are the class timings for learners in ${st.name}?`,
-      a: `Batches run in afternoon, evening and night slots (IST), so you can join after college or work from ${others.join(", ")} or anywhere else in ${st.name}. Communication Fundamentals is 3 live classes a week of 60 minutes; Basic Spoken English, Intermediate English Communication and Interactive Speaking are 2 a week of 90 minutes. Not daily.`,
+      a: `Batches run in afternoon, evening and night slots (IST), so you can join after college or work from ${others.join(", ")} or anywhere else in ${st.name}. Every monthly course is 3 live classes a week of 70 minutes: 36 sessions in the 3-month courses and 48 in the 4-month Intermediate course. Not daily.`,
     },
     {
       q: `Which language does the teacher explain in, for ${st.name}?`,
@@ -84,12 +86,12 @@ function stateSeo(st: StateInfo): PageSeo {
     ogImage: "/og/default.jpg",
     priority: 0.7,
     changefreq: "monthly",
-    dateModified: st.updated ?? UPDATED,
+    dateModified: STATE_UPDATED,
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: `Spoken English in ${st.name}`, path: st.path },
     ],
-    summary: `Spoken English for ${st.name} (${st.cities.slice(0, 4).join(", ")}): live online, about 6 learners per batch, ${mc.label} at ₹1,399/month inclusive of taxes (3 live classes a week), Bolo practice app and weekly teacher review included. Local needs: ${st.hubs.map((h) => NEEDS[h.need].label).join(", ")}. Local options seen Nov 2026: ${st.prices.map((p) => `${p.what} ${p.range}`).join("; ")}. Learners join online from ${st.localities.map((l) => `${l.city} (${l.areas.join(", ")})`).join("; ")} Our office is in Kolkata; all classes are live online. ${ALL_IN_ONE}`,
+    summary: `Spoken English for ${st.name} (${st.cities.slice(0, 4).join(", ")}): live online, about 6 learners per batch, ${mc.label} at ₹1,399/month inclusive of taxes (36 sessions, 3 live classes a week), Bolo practice app and weekly teacher review included. Local needs: ${st.hubs.map((h) => NEEDS[h.need].label).join(", ")}. Local options seen Nov 2026: ${st.prices.map((p) => `${p.what} ${p.range}`).join("; ")}. Learners join online from ${st.localities.map((l) => `${l.city} (${l.areas.join(", ")})`).join("; ")} Our office is in Kolkata; all classes are live online. ${ALL_IN_ONE}`,
     faqs: [...st.faqs, ...stateLocalFaqs(st), WHY_WE_WIN_FAQ[0], WHY_WE_WIN_FAQ[2]],
   };
 }

@@ -1,4 +1,4 @@
-import { CourseCard } from "@/components/snapshots/TiltStage";
+import { CourseCard, courseTotal } from "@/components/snapshots/TiltStage";
 import type { FeeSlug } from "@/lib/fees";
 import { MONTH_PLAN } from "@/lib/month-plan";
 
@@ -12,14 +12,15 @@ import { MONTH_PLAN } from "@/lib/month-plan";
 function Copybook() {
   return (
     <CourseCard
+      total={courseTotal("spoken-english")}
       back="red"
       panel="copybook"
       label="A copybook page: one sentence, three languages"
       line="Think it in your language."
       mark="Say it in English."
       facts={[
-        { icon: "grammar", tone: "sun", top: "30 min: one pattern", sub: "In Hindi or Bengali" },
-        { icon: "speak", tone: "green", top: "60 min: you speak", sub: "Corrected as you go" },
+        { icon: "grammar", tone: "sun", top: "20 min: one pattern", sub: "In Hindi or Bengali" },
+        { icon: "speak", tone: "green", top: "50 min: you speak", sub: "Corrected as you go" },
       ]}
       exam
     >
@@ -74,6 +75,7 @@ export function RoadSign({ lang }: { lang: keyof typeof ROAD }) {
   const weeks = MONTH_PLAN["spoken-english"]?.weeks ?? [];
   return (
     <CourseCard
+      total={courseTotal("spoken-english")}
       back={lang === "hi" ? "saffron" : "red"}
       lean={lang === "hi" ? "right" : "left"}
       panel="road"
@@ -124,6 +126,7 @@ export function RoadSign({ lang }: { lang: keyof typeof ROAD }) {
 function OutLoud() {
   return (
     <CourseCard
+      total={courseTotal("communication-fundamentals")}
       back="sun"
       panel="aloud"
       label="Asked about family, a learner has loose words in mind: my brother, office, Pune. Out loud they become: This is my brother. His office is in Pune."
@@ -179,6 +182,7 @@ function Fix({ was, now }: { was: string; now: string }) {
 function MarkedEmail() {
   return (
     <CourseCard
+      total={courseTotal("intermediate-english")}
       back="violet"
       lean="left"
       panel="mail"
@@ -186,8 +190,8 @@ function MarkedEmail() {
       line="Four small slips."
       mark="Fixed before you hit send."
       facts={[
-        { icon: "pen", tone: "sun", top: "30 min of grammar", sub: "In your own sentences" },
-        { icon: "messages", tone: "blue", top: "An hour of use", sub: "Discuss, listen, write" },
+        { icon: "pen", tone: "sun", top: "20 min of grammar", sub: "In your own sentences" },
+        { icon: "messages", tone: "blue", top: "50 min of use", sub: "Discuss, listen, write" },
       ]}
       exam
     >
@@ -229,13 +233,14 @@ function Stopwatch() {
   const ticks = Array.from({ length: 60 }, (_, i) => i);
   return (
     <CourseCard
+      total={courseTotal("interactive-speaking")}
       back="blue"
       panel="watch"
       label="A one-minute speaking round, with a surprise question"
       line="Sixty seconds."
       mark="No time to freeze."
       facts={[
-        { icon: "bolt", tone: "sun", top: "No grammar lesson", sub: "90 minutes of speaking" },
+        { icon: "bolt", tone: "sun", top: "No grammar lesson", sub: "70 minutes of speaking" },
         { icon: "wave", tone: "violet", top: "Pauses, tracked", sub: "Fillers too, week by week" },
       ]}
       exam

@@ -16,11 +16,11 @@ export const KOLKATA_FAQS: Faq[] = [
   },
   {
     q: "Are the classes daily?",
-    a: "No. Communication Fundamentals has 3 live classes a week of 60 minutes. Basic Spoken English, Intermediate English Communication and Interactive Speaking have 2 a week of 90 minutes. GDPI & Interview Preparation is 13 classes in 4 weeks. You practise in the Bolo app between classes, whenever it suits you.",
+    a: "No. Every monthly course has 3 live classes a week of 70 minutes: 36 sessions in the 3-month courses and 48 in the 4-month Intermediate course. GDPI & Interview Preparation is 13 classes in 4 weeks. You practise in the Bolo app between classes, whenever it suits you.",
   },
   {
     q: "Do you take beginners?",
-    a: "Yes, learners 16+. Basic Spoken English starts with first sentences and is explained in Bengali or Hindi: 2 live classes a week, ₹1,199/month. If you already understand English but cannot speak it comfortably, Communication Fundamentals starts with a complete brush-up of the basics, then builds full sentences.",
+    a: "Yes, learners 16+. Basic Spoken English starts with first sentences and is explained in Bengali or Hindi: 36 sessions, 3 live classes a week, ₹1,199/month. If you already understand English but cannot speak it comfortably, Communication Fundamentals starts with a complete brush-up of the basics, then builds full sentences.",
   },
   {
     q: "Is the fee the same in Kolkata as in other cities?",

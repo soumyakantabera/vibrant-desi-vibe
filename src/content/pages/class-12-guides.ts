@@ -58,7 +58,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
     faqs: [
       {
         q: "Do I need to know a lot of English before I join?",
-        a: "You need to read simple English and understand it when you hear it. If you cannot yet, start with Basic Spoken English, which is explained in Hindi or Bengali: 2 live classes a week, ₹1,199/month.",
+        a: "You need to read simple English and understand it when you hear it. If you cannot yet, start with Basic Spoken English, which is explained in Hindi or Bengali: 36 sessions, 3 live classes a week, ₹1,199/month.",
       },
       {
         q: "I studied in a Hindi or Bengali school. Is that a problem?",
@@ -168,7 +168,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.7,
     changefreq: "monthly",
-    dateModified,
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "First job interview after 12th", path: "/first-job-interview-after-12th" },
@@ -191,7 +191,7 @@ export const CLASS_12_SEO: Record<string, PageSeo> = {
       },
       {
         q: "How often are the classes?",
-        a: "Two live classes a week of 90 minutes, not daily, in a batch of about 6 learners.",
+        a: "Three live classes a week of 70 minutes, not daily, in a batch of about 6 learners.",
       },
       ...UNDER_AGE_FAQS,
     ],

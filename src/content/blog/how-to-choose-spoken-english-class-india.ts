@@ -18,7 +18,7 @@ export const body: ArticleBody = [
       "**What the session before you pay actually is.** A class you speak in, a counsellor pitch, or a teacher who hears you and names your gap. If they only pitch, leave. Ours is a live course consultation with an English teacher, in a small group: [what you get](/course-consultation).",
       "**Google reviews as patterns, not stars.** Read the 3-star comments. They name batch size, fees, and “I never spoke”. 5-star walls with no specifics are ads.",
       "**Certificate vs speaking.** Visa/university → British Council or similar. Job interview in India → they will judge you in 60 seconds, not your PDF. We do not issue a certificate; we say so.",
-      "**Price per live hour.** Divide the monthly fee by the live hours you get. Ours comes to about ₹100–₹167 an hour (₹1,199 for 12 live hours a month in Basic Spoken English, ₹1,399 for 12 in Communication Fundamentals, ₹1,999 for 12 in Intermediate English Communication). British Council’s India rates work out to roughly ₹400–₹690 a live hour (its cheapest, myEnglish online, is ₹4,750 for 12 live hours plus 38 hours of guided self-study), and Cambly’s India plans about ₹1,300. Then ask how much of that time you actually speak.",
+      "**Price per live hour.** Divide the monthly fee by the live hours you get. Ours comes to about ₹86–₹143 an hour (₹1,199 for 14 live hours a month in Basic Spoken English, ₹1,399 for 14 in Communication Fundamentals, ₹1,999 for 14 in Intermediate English Communication). British Council’s India rates work out to roughly ₹400–₹690 a live hour (its cheapest, myEnglish online, is ₹4,750 for 12 live hours plus 38 hours of guided self-study), and Cambly’s India plans about ₹1,300. Then ask how much of that time you actually speak.",
       "**Months paid today.** One month, not a year. If the discount needs 6–12 months upfront, the discount is the trap. We bill one month at a time.",
       "**Loans, EMIs and auto-debit.** No EMI form, no saved card, no UPI mandate. A subscription you did not switch on keeps charging after you stop. We have none of these.",
       "**Refund rule in writing.** Ask for it on WhatsApp before you pay. Ours: a month cancelled before its first class is refunded in full, started within 2 working days. More in [Before you pay](/before-you-pay-spoken-english-course).",
@@ -32,9 +32,9 @@ export const body: ArticleBody = [
     rows: [
       {
         label: "Learn With Smile (monthly courses)",
-        low: 100,
-        value: 167,
-        display: "₹100–₹167",
+        low: 86,
+        value: 143,
+        display: "₹86–₹143",
         ours: true,
       },
       { label: "British Council India", low: 400, value: 690, display: "₹400–₹690" },
@@ -62,7 +62,7 @@ export const body: ArticleBody = [
       ],
       ["Parent app, games, children", "PlanetSpark-style 1:1. Never our batch (16+)."],
       [
-        "From ₹1,199/month, about 6 learners, 2 or 3 live classes a week, inclusive of taxes",
+        "From ₹1,199/month, about 6 learners, 3 live classes a week, inclusive of taxes",
         "Us. 7 years, 500+ learners.",
       ],
     ],
@@ -113,7 +113,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "**“Is ₹1,399 a month too little to be real?”** Inclusive of taxes, a batch of around 6, 3 live classes a week of 60 minutes in Communication Fundamentals. You are paying for a seat and a named teacher, not a mall and a certificate wall.",
+      "**“Is ₹1,399 a month too little to be real?”** Inclusive of taxes, a batch of around 6, 3 live classes a week of 70 minutes in Communication Fundamentals. You are paying for a seat and a named teacher, not a mall and a certificate wall.",
       "**“Can I start next week?”** Usually yes, if a batch fits your timing. Take the 1-minute level check and book a consultation first: a teacher hears you before we seat you, and you get the next batch in writing.",
       "**“Do you issue a certificate?”** No. Indian interviews hear you. Visas read an exam-board score: sit IELTS with the test board; we do not sell that paper. More in [spoken English or IELTS](/blog/spoken-english-or-ielts).",
     ],

@@ -9,7 +9,7 @@ const F = LINEUP["communication-fundamentals"];
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** Choose the course by what goes wrong at work. If you freeze in meetings and calls, take [Interactive Speaking](/course-interactive-speaking), ₹1,599/month. If you speak but repeat the same grammar mistakes, take [Intermediate English Communication](/course-intermediate-english), ₹1,999/month. Both are live online, 2 classes a week of 90 minutes, about 6 learners, in **afternoon, evening and night** batches on IST. Fees are inclusive of taxes.",
+    text: "**Short answer.** Choose the course by what goes wrong at work. If you freeze in meetings and calls, take [Interactive Speaking](/course-interactive-speaking), ₹1,599/month. If you speak but repeat the same grammar mistakes, take [Intermediate English Communication](/course-intermediate-english), ₹1,999/month. Both are live online, 3 classes a week of 70 minutes, about 6 learners, in **afternoon, evening and night** batches on IST. Fees are inclusive of taxes.",
   },
   {
     t: "p",
@@ -26,19 +26,19 @@ export const body: ArticleBody = [
         "You know the point, but in the meeting the sentence does not come",
         S.name,
         S.monthly,
-        `${S.stayShort}, ${fullCourseText(S)}`,
+        `${S.sessions} sessions in ${S.stayShort}, ${fullCourseText(S)}`,
       ],
       [
         "You speak easily, but the same grammar mistakes come out",
         M.name,
         M.monthly,
-        `${M.stayShort}, ${fullCourseText(M)}`,
+        `${M.sessions} sessions in ${M.stayShort}, ${fullCourseText(M)}`,
       ],
       [
         "You stop after a sentence or two",
         F.name,
         F.monthly,
-        `${F.stayShort}, ${fullCourseText(F)}`,
+        `${F.sessions} sessions in ${F.stayShort}, ${fullCourseText(F)}`,
       ],
     ],
   },
@@ -92,7 +92,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What a working week can look like" },
   {
     t: "p",
-    text: "Two live classes of 90 minutes (three of 60 in Communication Fundamentals). Classes are not daily. Between them, practise whenever you have time: one voice note, one status update said out loud, one sentence reused from class. [How long fluency takes](/how-long-to-learn-spoken-english) if you want the month-by-month map.",
+    text: "Three live classes of 70 minutes. Classes are not daily. Between them, practise whenever you have time: one voice note, one status update said out loud, one sentence reused from class. [How long fluency takes](/how-long-to-learn-spoken-english) if you want the month-by-month map.",
   },
   {
     t: "p",
@@ -144,10 +144,10 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "Your shift changes every week, so you cannot keep 2 fixed classes. A one-to-one tutor is easier to move.",
+      "Your shift changes every week, so you cannot keep 3 fixed classes. A one-to-one tutor is easier to move.",
       "You want only private classes. See [how one-to-one options compare](/english-institute-comparison-india).",
       "Your company needs a certificate. We do not give one.",
-      "You want a class every day. Ours are 2 or 3 a week.",
+      "You want a class every day. Ours are 3 a week.",
     ],
   },
 

@@ -4,7 +4,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** To stop hesitating when you speak English, start the sentence before it is perfect, keep one stall phrase ready, and practise short unprepared turns with real people. Hesitation is usually the habit of checking every sentence first. If you know the words and still go silent, more grammar notes will not fix it. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 2 live classes a week; a 3-month course, extendable.",
+    text: "**Short answer.** To stop hesitating when you speak English, start the sentence before it is perfect, keep one stall phrase ready, and practise short unprepared turns with real people. Hesitation is usually the habit of checking every sentence first. If you know the words and still go silent, more grammar notes will not fix it. [Interactive Speaking](/course-interactive-speaking) is ₹1,599/mo, inclusive of taxes, about 6 learners, 3 live classes a week; a 3-month course of 36 live sessions, extendable.",
   },
   {
     t: "p",
@@ -81,21 +81,21 @@ export const body: ArticleBody = [
     ],
   },
 
-  { t: "h2", text: "What a 90-minute class looks like" },
+  { t: "h2", text: "What a 70-minute class looks like" },
   {
     t: "table",
-    caption: "A typical 90-minute Interactive class. You are on the mic every block.",
+    caption: "A typical 70-minute Interactive class. You are on the mic every block.",
     head: ["Block", "Minutes", "What you do"],
     rows: [
-      ["Warm-up", "10–12", "Word games, associations: mouth moving before the topic lands"],
-      ["Prompt", "15–18", "One-minute talks. Same clock every week so the freeze has less room"],
+      ["Warm-up", "8–10", "Word games, associations: mouth moving before the topic lands"],
+      ["Prompt", "12–14", "One-minute talks. Same clock every week so the freeze has less room"],
       [
         "Story or role-play",
-        "25–28",
+        "19–22",
         "A scene from work or daily life. Teacher catches the repeating error",
       ],
-      ["Debate / discussion", "20–22", "Agree, disagree, ask back. This is the standup muscle"],
-      ["Close", "8–10", "One sentence you will reuse tomorrow"],
+      ["Debate / discussion", "15–17", "Agree, disagree, ask back. This is the standup muscle"],
+      ["Close", "6–7", "One sentence you will reuse tomorrow"],
     ],
   },
 
@@ -114,7 +114,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Numbers, clearly" },
   {
     t: "p",
-    text: "3 months. ₹1,599/month inclusive of taxes. About 6 learners. Up to 2 live classes a week. Recording is for revision if you miss a slot: the class itself is live. Habits that help between classes: [5 speaking habits](/blog/5-speaking-habits-that-killed-my-hesitation).",
+    text: "36 sessions in 3 months. ₹1,599/month inclusive of taxes. About 6 learners. 3 live classes a week of 70 minutes. Recording is for revision if you miss a slot: the class itself is live. Habits that help between classes: [5 speaking habits](/blog/5-speaking-habits-that-killed-my-hesitation).",
   },
   {
     t: "p",

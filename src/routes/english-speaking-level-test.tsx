@@ -54,7 +54,7 @@ function Page() {
           />
         </>
       }
-      shortAnswer="Score each of 4 can-do questions 2, 1 or 0 (out of 8). 0–2 (around A1): Basic Spoken English, ₹1,199/month, 2 × 90 min a week. 3–4 (around A2): Communication Fundamentals, ₹1,399/month, 3 × 60 min a week, 12 sessions a month. 5–6 (around B1): Intermediate English Communication, ₹1,999/month. 7–8 (around B1+ to B2): Interactive Speaking, ₹1,599/month, or GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) for an interview within 3 months. Then a teacher hears you in a live course consultation, or reviews a 2-minute voice note within 24 hours."
+      shortAnswer="Score each of 4 can-do questions 2, 1 or 0 (out of 8). 0–2 (around A1): Basic Spoken English, ₹1,199/month, 3 × 70 min a week. 3–4 (around A2): Communication Fundamentals, ₹1,399/month, 3 × 70 min a week. 5–6 (around B1): Intermediate English Communication, ₹1,999/month. 7–8 (around B1+ to B2): Interactive Speaking, ₹1,599/month, or GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks) for an interview within 3 months. Then a teacher hears you in a live course consultation, or reviews a 2-minute voice note within 24 hours."
       snapshot={<OmrSheet />}
       heroImage={IMG.studentLaptop2}
       heroAlt="Adult learner checking their English speaking level on a laptop"
@@ -65,7 +65,7 @@ function Page() {
       beforeBody={<LevelTest />}
       faqs={LEVEL_TEST_FAQS}
       faqTitle="English speaking level test — questions"
-      waMessage="Hi, I'd like to join a course consultation to confirm my spoken English level. My goal: ___. My deadline: ___. I can attend 2 or 3 fixed live classes a week: yes / no."
+      waMessage="Hi, I'd like to join a course consultation to confirm my spoken English level. My goal: ___. My deadline: ___. I can attend 3 fixed live classes a week: yes / no."
       ctaTitle="Not sure about your answers?"
       ctaBody="A teacher hears you speak for about a minute in the live course consultation and tells you your level in plain words. Or send a 2-minute voice note on WhatsApp."
     />

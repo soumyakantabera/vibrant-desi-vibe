@@ -12,7 +12,7 @@ export const PRESENTATIONS_FAQS: Faq[] = [
   },
   {
     q: "Which English course helps with presentations at work?",
-    a: "If you can already chat and the deck is the problem: Interactive Speaking, 3 months, ₹1,599/month. The same if you freeze before slide one. If your grammar slips while you present: Intermediate English Communication, ₹1,999/month. If everyday sentences are still the gap: Communication Fundamentals, ₹1,399/month, then come back to decks.",
+    a: "If you can already chat and the deck is the problem: Interactive Speaking, 36 sessions in 3 months, ₹1,599/month. The same if you freeze before slide one. If your grammar slips while you present: Intermediate English Communication, ₹1,999/month. If everyday sentences are still the gap: Communication Fundamentals, ₹1,399/month, then come back to decks.",
   },
   {
     q: "Is Toastmasters good for improving presentation English?",

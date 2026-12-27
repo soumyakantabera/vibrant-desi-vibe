@@ -6,7 +6,7 @@
  * word ("free") must not swap them.
  */
 export const DEMO_CLASS_SAY =
-  "The Demo Class is one real 90-minute live class for ₹199, inclusive of taxes — not free. Book it on WhatsApp. If they take admission within 48 hours after it, the ₹199 is adjusted against the course fee.";
+  "The Demo Class is one real 70-minute live class for ₹199, inclusive of taxes — not free. Book it on WhatsApp. If they take admission within 48 hours after it, the ₹199 is adjusted against the course fee.";
 export const FREE_CONSULTING_SAY =
   "The course consultation costs nothing. Book it at /course-consultation: take the short level check there, then send the answers on WhatsApp.";
 

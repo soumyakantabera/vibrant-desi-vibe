@@ -57,7 +57,7 @@ export const NORTH_AND_CENTRAL: CityRecord[] = [
     faqs: [
       {
         q: "Can I learn spoken English in Lucknow with a teacher who explains in Hindi?",
-        a: "Yes. The Hindi batch of Basic Spoken English is ₹1,199 a month: 2 live online classes a week of 90 minutes, where the teacher explains in Hindi and you speak in English.",
+        a: "Yes. The Hindi batch of Basic Spoken English is ₹1,199 a month: 3 live online classes a week of 70 minutes, where the teacher explains in Hindi and you speak in English.",
       },
       {
         q: "I have a bank interview coming up. Which course?",
@@ -242,7 +242,7 @@ export const NORTH_AND_CENTRAL: CityRecord[] = [
     faqs: [
       {
         q: "My office in Indore speaks Hindi all day. How will I improve?",
-        a: "By having fixed hours where only English works. You speak in 2 or 3 live classes a week, then practise in the Bolo app between them, and your teacher reviews that practice every week.",
+        a: "By having fixed hours where only English works. You speak in 3 live classes a week, then practise in the Bolo app between them, and your teacher reviews that practice every week.",
       },
       {
         q: "What do spoken English classes cost for someone in Indore?",

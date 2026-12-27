@@ -45,7 +45,7 @@ export const MARKET_COMPARE: readonly MarketRow[] = [
     us: true,
     fee: `From ${FROM_FEE.monthly}, tax incl.`,
     extra: "Named teacher. No material fee.",
-    batch: "≈6 live · 2 or 3 a week · learners 16+",
+    batch: "≈6 live · 3 a week · learners 16+",
     session: "Live course consultation, no charge. Not a class.",
     tone: "us",
   },

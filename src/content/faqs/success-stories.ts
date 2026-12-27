@@ -8,7 +8,7 @@ export const SUCCESS_STORIES_FAQS: Faq[] = [
   },
   {
     q: "How soon can I expect to see real improvement in my spoken English?",
-    a: "Most learners notice a genuine difference in confidence and sentence fluency within 6–8 weeks of regular live classes, roughly 12–16 sessions in. Communication Fundamentals is a 3-month course (3 live classes a week), extendable if you need more time to speak in full sentences about your work, with practice in Bolo between classes.",
+    a: "Most learners notice a genuine difference in confidence and sentence fluency within 6–8 weeks of regular live classes, roughly 18–24 sessions in. Communication Fundamentals is a 3-month course of 36 live sessions (3 live classes a week), extendable if you need more time to speak in full sentences about your work, with practice in Bolo between classes.",
   },
   {
     q: "I studied in a Hindi or Bengali school, not an English one. Can I still get results like these?",

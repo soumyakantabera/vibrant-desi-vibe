@@ -117,11 +117,11 @@ export const body: ArticleBody = [
       ],
       [
         "You have two or three months and freeze under pressure",
-        "[Interactive Speaking](/course-interactive-speaking): 2 × 90 min a week, ₹1,599/month",
+        "[Interactive Speaking](/course-interactive-speaking): 36 sessions, 3 × 70 min a week, ₹1,599/month",
       ],
       [
         "Tenses and fillers break your longer answers",
-        "[Intermediate English Communication](/course-intermediate-english): 2 × 90 min a week, ₹1,999/month",
+        "[Intermediate English Communication](/course-intermediate-english): 48 sessions, 3 × 70 min a week, ₹1,999/month",
       ],
     ],
   },

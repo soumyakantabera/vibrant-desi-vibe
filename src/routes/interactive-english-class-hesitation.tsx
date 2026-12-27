@@ -8,7 +8,7 @@ import { body } from "@/content/pages/interactive-freeze";
 
 const PATH = "/interactive-english-class-hesitation";
 const PUBLISHED = "2026-09-02";
-const UPDATED = "2026-12-24";
+const UPDATED = "2026-12-27";
 
 export const Route = createFileRoute("/interactive-english-class-hesitation")({
   component: Page,
@@ -52,7 +52,7 @@ function Page() {
           <span className="text-sunshine">Practise with real people.</span>
         </>
       }
-      standfirst="You know the words, then you freeze. Games, debates and 1-minute prompts: you talk every class. A 3-month course, extendable. ₹1,599/mo, inclusive of taxes, about 6 learners."
+      standfirst="You know the words, then you freeze. Games, debates and 1-minute prompts: you talk every class. A 3-month course of 36 live sessions, extendable. ₹1,599/mo, inclusive of taxes, about 6 learners."
       heroImage={IMG.interactiveSpeaking}
       heroAlt="Small live interactive English class where every learner speaks"
       lastUpdated={UPDATED}

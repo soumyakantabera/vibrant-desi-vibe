@@ -114,9 +114,9 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "Spoken English for beginners in India",
     h1Accent: "where to start and what it takes",
     standfirst:
-      "If a full English sentence is still hard, start with Basic Spoken English: 2 live classes a week, explained in Hindi or Bengali, about 6 learners, ₹1,199/month.",
+      "If a full English sentence is still hard, start with Basic Spoken English: 3 live classes a week, explained in Hindi or Bengali, about 6 learners, ₹1,199/month.",
     shortAnswer:
-      "Start with sentences about yourself, not grammar rules. Basic Spoken English begins there: 2 live classes a week of 90 minutes, explained in Hindi or Bengali, about 6 learners, ₹1,199/month inclusive of taxes. It is a 6-month course and can be extended. If you already understand simple English and only cannot say it, Communication Fundamentals (₹1,399/month) is the better start.",
+      "Start with sentences about yourself, not grammar rules. Basic Spoken English begins there: 3 live classes a week of 70 minutes, explained in Hindi or Bengali, about 6 learners, ₹1,199/month inclusive of taxes. It is a 3-month course of 36 live sessions and can be extended. If you already understand simple English and only cannot say it, Communication Fundamentals (₹1,399/month) is the better start.",
     image: IMG.spokenEnglish,
     alt: "Adult learner practising spoken English in a small live online class",
     waMessage:
@@ -157,22 +157,22 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         t: "timeline",
         items: [
           {
-            when: "Months 1–2",
+            when: "Month 1",
             title: "Sentences about yourself",
             text: "am, is, are. Your name, city, family and work. English word order, which differs from Hindi and Bengali.",
           },
           {
-            when: "Months 3–4",
+            when: "Month 2",
             title: "Your day",
             text: "Present simple, asking the price, asking for directions, always and never.",
           },
           {
-            when: "Months 5–6",
+            when: "Month 3",
             title: "Yesterday and tomorrow",
             text: "Past and future, a phone call, and 60 seconds on something you know well.",
           },
         ],
-        say: "This is the plan for a typical batch. If you need longer, you add a month.",
+        say: "This is the plan for a typical batch, 36 sessions in all. If you need longer, you add a month.",
       },
       { t: "h2", text: "Your first ten sentences" },
       {
@@ -194,7 +194,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "Hindi or Bengali in the class" },
       {
         t: "p",
-        text: "In Basic Spoken English the teacher explains in Hindi or Bengali and you speak in English. Each 90-minute class has about 30 minutes on one grammar point and 60 minutes of speaking. As the months go on, the class uses less of your language. To see how sentences change from one language to the other, read the guide [in Hindi](/spoken-english-in-hindi) or [in Bengali](/spoken-english-in-bengali).",
+        text: "In Basic Spoken English the teacher explains in Hindi or Bengali and you speak in English. Each 70-minute class has about 20 minutes on one grammar point and 50 minutes of speaking. As the months go on, the class uses less of your language. To see how sentences change from one language to the other, read the guide [in Hindi](/spoken-english-in-hindi) or [in Bengali](/spoken-english-in-bengali).",
       },
       { t: "h2", text: "Starting alone, without a class" },
       {
@@ -211,7 +211,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         t: "ul",
         items: [
           "We teach learners aged 16 and above, in India. There are no classes for children.",
-          "There are 2 classes a week, on a schedule sent on WhatsApp. If you want a class every day, look elsewhere.",
+          "There are 3 classes a week, on a schedule sent on WhatsApp. If you want a class every day, look elsewhere.",
           "We give no certificate, no job promise and no date for fluency.",
         ],
       },
@@ -227,7 +227,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     standfirst:
       "घर पर क्या करें, कौन-सी गलतियाँ छोड़ें, और क्लास की ज़रूरत कब है। फ़ीस और समय भी साफ़ लिखे हैं।",
     shortAnswer:
-      "पहले छोटे वाक्य ज़ोर से बोलिए: कौन, काम, फिर बाकी बात (I work in a bank)। अपनी आवाज़ रिकॉर्ड कीजिए और किसी से गलतियाँ ठीक करवाइए। अगर एक पूरा वाक्य भी मुश्किल है, तो Basic Spoken English हिंदी में समझाकर सिखाया जाता है: 6 महीने का कोर्स, हफ़्ते में 2 लाइव क्लास, ₹1,199/माह, टैक्स सहित।",
+      "पहले छोटे वाक्य ज़ोर से बोलिए: कौन, काम, फिर बाकी बात (I work in a bank)। अपनी आवाज़ रिकॉर्ड कीजिए और किसी से गलतियाँ ठीक करवाइए। अगर एक पूरा वाक्य भी मुश्किल है, तो Basic Spoken English हिंदी में समझाकर सिखाया जाता है: 3 महीने में 36 लाइव क्लास, हफ़्ते में 3, ₹1,199/माह, टैक्स सहित।",
     image: IMG.speaking,
     alt: "Adult learner practising spoken English in a live online class",
     waMessage:
@@ -246,7 +246,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     standfirst:
       "বাড়িতে কী করবেন, কোন ভুলগুলো ছাড়বেন, আর কখন ক্লাস দরকার। ফি আর সময়ও পরিষ্কার লেখা আছে।",
     shortAnswer:
-      "আগে ছোট বাক্য জোরে বলুন: কে, কাজ, তারপর বাকি কথা (I work in a bank)। নিজের গলা রেকর্ড করুন আর কাউকে দিয়ে ভুল ঠিক করিয়ে নিন। একটা পুরো বাক্যও কঠিন হলে Basic Spoken English বাংলায় বুঝিয়ে শেখানো হয়: 6 মাসের কোর্স, সপ্তাহে 2টো লাইভ ক্লাস, ₹1,199/মাস, ট্যাক্স সহ।",
+      "আগে ছোট বাক্য জোরে বলুন: কে, কাজ, তারপর বাকি কথা (I work in a bank)। নিজের গলা রেকর্ড করুন আর কাউকে দিয়ে ভুল ঠিক করিয়ে নিন। একটা পুরো বাক্যও কঠিন হলে Basic Spoken English বাংলায় বুঝিয়ে শেখানো হয়: 3 মাসে 36টা লাইভ ক্লাস, সপ্তাহে 3টে, ₹1,199/মাস, ট্যাক্স সহ।",
     image: IMG.speaking,
     alt: "Adult learner practising spoken English in a live online class",
     waMessage:
@@ -265,7 +265,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     standfirst:
       "You can say the sentence. It just comes out with the wrong tense, three ums and no link to the next idea. That is intermediate, and it is a different problem from not having the sentences yet.",
     shortAnswer:
-      "If you can talk but tenses slip, fillers creep in and ideas do not connect, you need an intermediate course, even if an institute calls it advanced. If your grammar holds and you freeze in front of people, you need speaking practice under pressure. We have no course named Advanced: the first person fits Intermediate English Communication (₹1,999/month, 4 months), the second Interactive Speaking (₹1,599/month, 3 months).",
+      "If you can talk but tenses slip, fillers creep in and ideas do not connect, you need an intermediate course, even if an institute calls it advanced. If your grammar holds and you freeze in front of people, you need speaking practice under pressure. We have no course named Advanced: the first person fits Intermediate English Communication (₹1,999/month, 48 sessions in 4 months), the second Interactive Speaking (₹1,599/month, 36 sessions in 3 months).",
     image: IMG.speaking,
     alt: "Adult learner with headphones in a live intermediate spoken English class",
     waMessage: "Hi, I'd like a course consultation for Intermediate English Communication.",
@@ -328,29 +328,29 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "You could not finish 60 seconds, or stopped to translate every sentence",
             "Beginner",
-            "[Communication Fundamentals](/course-communication-fundamentals): 3 × 60 min a week, 12 sessions a month, ₹1,399/month",
+            "[Communication Fundamentals](/course-communication-fundamentals): 36 sessions, 3 × 70 min a week, ₹1,399/month",
           ],
           [
             "You finished, but with 8+ fillers, tense slips and almost no connectors",
             "Intermediate",
-            "[Intermediate English Communication](/course-intermediate-english): 2 × 90 min a week, ₹1,999/month",
+            "[Intermediate English Communication](/course-intermediate-english): 48 sessions, 3 × 70 min a week, ₹1,999/month",
           ],
           [
             "Clean grammar on the recording, but you freeze in front of people",
             "Freeze, not grammar",
-            "[Interactive Speaking](/course-interactive-speaking): 2 × 90 min a week, ₹1,599/month",
+            "[Interactive Speaking](/course-interactive-speaking): 36 sessions, 3 × 70 min a week, ₹1,599/month",
           ],
           [
             "Fine in chat, lost in meetings and client calls",
             "Workplace",
-            "[Interactive Speaking](/course-interactive-speaking): 2 × 90 min a week, ₹1,599/month",
+            "[Interactive Speaking](/course-interactive-speaking): 36 sessions, 3 × 70 min a week, ₹1,599/month",
           ],
         ],
       },
       { t: "h2", text: "What the intermediate course covers" },
       {
         t: "p",
-        text: "Every 90-minute class has the same rhythm: **30 minutes of grammar, then one hour of communication**. Speaking, writing, active listening and reading. The grammar from the first half goes straight into a timed turn, a role-play or a discussion in the second.",
+        text: "Every 70-minute class has the same rhythm: **20 minutes of grammar, then 50 minutes of communication**. Speaking, writing, active listening and reading. The grammar goes straight into a timed turn, a role-play or a discussion.",
       },
       {
         t: "table",
@@ -416,7 +416,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "Not native-level English in a few months. Connected, more accurate speech in a 4-month course, extended if you need it: yes.",
+          "Not native-level English in a few months. Connected, more accurate speech in a 4-month course of 48 live sessions, extended if you need it: yes.",
           "No certificate or band score. Exam English is a separate paper; we do not sell IELTS.",
           "No job outcome. Clearer English removes one barrier; it is not a placement.",
         ],
@@ -434,7 +434,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     h1: "How to speak English fluently",
     h1Accent: "Minutes, not 30-day ads",
     standfirst:
-      "Fluency is the minutes you spoke, corrected, and spoke again. If you understand English but cannot speak yet, Communication Fundamentals is a 3-month course of live classes, extendable: ₹1,399/month, around 6 learners, inclusive of taxes.",
+      "Fluency is the minutes you spoke, corrected, and spoke again. If you understand English but cannot speak yet, Communication Fundamentals is a 3-month course of 36 live classes, extendable: ₹1,399/month, around 6 learners, inclusive of taxes.",
     shortAnswer:
       "Speak in short turns, get the same errors corrected, and follow a map. Full sentences take months, not 30 days. A batch of around 6 beats a room of 30. Drills you can do on your own are below; pay only if you need a seat.",
     image: IMG.speaking,
@@ -473,9 +473,9 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "Understand English but cannot finish a sentence → [Communication Fundamentals](/course-communication-fundamentals), 3-month course, extendable.",
-          "Simple sentences work, flow does not → [Intermediate English Communication](/course-intermediate-english), 4-month course, ₹1,999/month.",
-          "Have the words, freeze anyway → [Interactive Speaking](/interactive-english-class-hesitation), 3-month course, ₹1,599/month.",
+          "Understand English but cannot finish a sentence → [Communication Fundamentals](/course-communication-fundamentals), 3-month course of 36 live sessions, extendable.",
+          "Simple sentences work, flow does not → [Intermediate English Communication](/course-intermediate-english), 4-month course of 48 live sessions, ₹1,999/month.",
+          "Have the words, freeze anyway → [Interactive Speaking](/interactive-english-class-hesitation), 3-month course of 36 live sessions, ₹1,599/month.",
           "Meetings and calls → [Interactive Speaking](/course-interactive-speaking), ₹1,599/month. Work emails → [Intermediate](/course-intermediate-english).",
         ],
       },
@@ -512,7 +512,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           [
             "Small live batch (Learn With Smile)",
             "Correction, a map, and people to talk to",
-            "Weekly schedule, 3 classes a week; ₹1,399/month, 3-month course, extendable",
+            "Weekly schedule, 3 classes a week; ₹1,399/month, 3-month course of 36 live sessions, extendable",
           ],
         ],
       },
@@ -566,7 +566,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
         rows: [
           [
             "You cannot finish a sentence on a phone call",
-            "Communication Fundamentals, 3 × 60 min a week, 12 sessions a month, ~6 learners",
+            "Communication Fundamentals, 36 sessions, 3 × 70 min a week, ~6 learners",
             "₹1,399/month",
           ],
           [
@@ -759,7 +759,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "Afternoon, evening or night IST slots. Communication Fundamentals: 3 live classes a week, 60 minutes each. Intermediate and Interactive Speaking: 2 a week, 90 minutes each.",
+          "Afternoon, evening or night IST slots. Every monthly course has 3 live classes a week, 70 minutes each: 36 sessions in the 3-month courses and 48 in the 4-month Intermediate course.",
           "About 6 learners in a batch, the same teacher for the whole course.",
           "Every class is recorded for revision.",
         ],
@@ -785,7 +785,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     standfirst:
       "The same teacher, about 6 learners, everyone on the mic. Here is how the time is split in each course, and what you do between classes.",
     shortAnswer:
-      "Every class is live, with about 6 learners and the same teacher every time. Communication Fundamentals: 3 classes a week of 60 minutes, a short grammar brush-up then speaking that uses it. Intermediate English Communication: 2 classes a week of 90 minutes, 30 minutes of grammar then an hour of use. Interactive Speaking: 2 classes a week, all 90 minutes speaking. Between classes you practise in the Bolo app when it suits you, and your teacher reviews your reading and speaking every week.",
+      "Every class is live, with about 6 learners and the same teacher every time. Communication Fundamentals: 3 classes a week of 70 minutes, a short grammar brush-up then speaking that uses it. Intermediate English Communication: 3 classes a week of 70 minutes, 20 minutes of grammar then 50 minutes of use. Interactive Speaking: 3 classes a week, all 70 minutes speaking. Between classes you practise in the Bolo app when it suits you, and your teacher reviews your reading and speaking every week.",
     image: IMG.groupClass,
     alt: "Small live online English batch with a teacher",
     waMessage: "Hi, I want to know which class format fits me. I'd like a course consultation.",
@@ -793,7 +793,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
     ctaBody: "Take the level check: a teacher recommends one course and sends the fee in writing.",
     faqTitle: "The class: questions",
     body: [
-      { t: "h2", text: "Communication Fundamentals: 3 × 60 minutes a week" },
+      { t: "h2", text: "Communication Fundamentals: 36 sessions, 3 × 70 minutes a week" },
       {
         t: "table",
         head: ["Block", "Minutes", "What happens"],
@@ -805,40 +805,40 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
           ],
           [
             "Speaking",
-            "40–45",
+            "50–55",
             "Reading, speaking and listening. You use the structure out loud, and the teacher corrects the same error until it goes.",
           ],
         ],
       },
       {
         t: "p",
-        text: "₹1,399/month inclusive of taxes; it is a 3-month course, extendable. The teacher can explain in Hindi or Bengali when a concept stalls. [Course page](/course-communication-fundamentals).",
+        text: "₹1,399/month inclusive of taxes; it is a 3-month course of 36 live sessions, extendable. The teacher can explain in Hindi or Bengali when a concept stalls. [Course page](/course-communication-fundamentals).",
       },
-      { t: "h2", text: "Intermediate English Communication: 2 × 90 minutes a week" },
+      { t: "h2", text: "Intermediate English Communication: 48 sessions, 3 × 70 minutes a week" },
       {
         t: "table",
         head: ["Block", "Minutes", "What happens"],
         rows: [
           [
             "Grammar",
-            "30",
+            "20",
             "Parts of speech, tenses, agreement, connectors, modals, conditionals: one structure per class, used in a sentence before the block ends.",
           ],
           [
             "Communication",
-            "60",
+            "50",
             "Speaking, writing, active listening and reading. The grammar goes straight into a timed turn, a role-play, a discussion or a workplace email.",
           ],
         ],
       },
       {
         t: "p",
-        text: "₹1,999/month inclusive of taxes; a 4-month course, extendable. [Course page](/course-intermediate-english).",
+        text: "₹1,999/month inclusive of taxes; a 4-month course of 48 live sessions, extendable. [Course page](/course-intermediate-english).",
       },
-      { t: "h2", text: "Interactive Speaking: 2 × 90 minutes of speaking" },
+      { t: "h2", text: "Interactive Speaking: 36 sessions, 3 × 70 minutes a week" },
       {
         t: "p",
-        text: "No grammar lecture. Debates, stories, role-plays, team meetings, status updates, client calls, presentations and interview rounds: with you on the mic in every block. ₹1,599/month inclusive of taxes; a 3-month course, extendable. [Course page](/course-interactive-speaking).",
+        text: "No grammar lecture. Debates, stories, role-plays, team meetings, status updates, client calls, presentations and interview rounds: with you on the mic in every block. ₹1,599/month inclusive of taxes; a 3-month course of 36 live sessions, extendable. [Course page](/course-interactive-speaking).",
       },
       { t: "h2", text: "Between classes" },
       {
@@ -900,7 +900,7 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       {
         t: "ul",
         items: [
-          "You will not open a laptop twice a week unless someone is waiting in a building.",
+          "You will not open a laptop three times a week unless someone is waiting in a building.",
           "You want neighbours in the same batch more than you want minutes.",
           "A parent is paying for a place they can visit. Our classes are online.",
         ],
@@ -913,12 +913,12 @@ export const NEW_GUIDE_VIEWS: Record<string, GuideView> = {
       { t: "h2", text: "The commute arithmetic" },
       {
         t: "example",
-        label: "Two classes a week for three months",
+        label: "36 sessions: three classes a week for three months",
         lines: [
-          "Offline: a 60-minute class plus 45 minutes each way = 2.5 hours per class.",
-          "26 classes × 2.5 hours = 65 hours, of which 26 are class.",
-          "Online: 26 classes × 1 hour = 26 hours.",
-          "Difference: about 39 hours. Roughly a full working week.",
+          "Offline: a 70-minute class plus 45 minutes each way = 2 hours 40 minutes per class.",
+          "36 classes × 2 hours 40 minutes = 96 hours, of which 42 are class.",
+          "Online: 36 classes × 70 minutes = 42 hours.",
+          "Difference: about 54 hours. More than a full working week.",
         ],
       },
       { t: "h2", text: "Questions to ask any centre, online or offline" },

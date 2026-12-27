@@ -46,7 +46,7 @@ function CityFacts({ name, from, english }: { name: string; from: string; englis
     ["rupee", `From ${from}, taxes included`],
     ["users", "About 6 learners, same teacher"],
     ["globe", "Live online; office in Kolkata"],
-    ["clock", english ? "2 classes a week, 90 minutes" : "2 or 3 classes a week"],
+    ["clock", english ? "36 or 48 sessions, 70 minutes each" : "36 or 48 sessions, 3 a week"],
   ];
   return (
     <div className="mb-8">

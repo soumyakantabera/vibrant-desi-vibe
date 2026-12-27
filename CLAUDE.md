@@ -17,6 +17,15 @@ Search engines and AI assistants read pictures as text, so every picture needs w
 and the pull request check fails without it. The Markdown copies of the pages for AI
 assistants carry the same labels as `Picture:` lines (`htmlToMarkdown` in `src/lib/llms.ts`).
 
+## Class schedule
+
+Every monthly course has 3 live classes a week of 70 minutes. State the **fee by the month**
+and the **total sessions of the course**: Basic, Fundamentals and Interactive are 36 sessions in
+3 months (42 live hours), Intermediate is 48 in 4 months (56 hours). Never "12 a month". Basic and
+Intermediate classes are 20 minutes of grammar, then 50 of speaking. GDPI keeps its own plan: 13
+classes in 4 weeks. The numbers live in `src/lib/fees.ts` (`sessions`, `stayShort`, `liveHours`).
+Every hero snapshot ends in the same dark bar, `SnapTotals`: total sessions and minutes per class.
+
 ## Monthly exam
 
 Every course page shows `MonthlyExam`: the teacher takes an exam at the end of each

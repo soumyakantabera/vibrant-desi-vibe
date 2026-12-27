@@ -106,7 +106,7 @@ const DECISION_POSTS: BlogPost[] = [
     title: "Is a Spoken English Course Worth It? 7 Checks Before You Pay",
     seoTitle: "Is a Spoken English Course Worth It? 7-Point Check",
     description:
-      "Seven checks before you pay for a spoken English course: one goal, 2 or 3 fixed classes a week, practice between them, the months and the fee. Who should wait.",
+      "Seven checks before you pay for a spoken English course: one goal, 3 fixed classes a week, practice between them, the months and the fee. Who should wait.",
     excerpt:
       "Whether a course pays off depends on the hours you can give it. Seven checks to run before paying anyone, with each course's monthly fee.",
     tag: "Guides",
@@ -114,7 +114,7 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Adult learner planning a weekly study schedule on a laptop",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     readingTime: 3,
     wordCount: 576,
     relatedCourses: [
@@ -131,20 +131,20 @@ const DECISION_POSTS: BlogPost[] = [
       "how many hours to learn english speaking",
     ],
     shortAnswer:
-      "It is worth it if you have one clear goal, can attend 2 or 3 fixed live classes a week for months, practise 15–20 minutes between classes, and can pay month by month (from ₹1,199/month here, inclusive of taxes). If three of the seven checks fail, wait.",
+      "It is worth it if you have one clear goal, can attend 3 fixed live classes a week for months, practise 15–20 minutes between classes, and can pay month by month (from ₹1,199/month here, inclusive of taxes). If three of the seven checks fail, wait.",
     sources: [SRC.niti, SRC.ets, SRC.cambridgeHours],
     faqs: [
       {
         q: "Is a spoken English course worth the money?",
-        a: "Yes, if you have one clear goal, can attend 2 or 3 fixed live classes a week for months, and practise in between. Cambridge English estimates about 180–200 guided hours to reach A2 and 350–400 for B1, so the hours you put in matter more than the brand.",
+        a: "Yes, if you have one clear goal, can attend 3 fixed live classes a week for months, and practise in between. Cambridge English estimates about 180–200 guided hours to reach A2 and 350–400 for B1, so the hours you put in matter more than the brand.",
       },
       {
         q: "How much does a full course cost at Learn With Smile?",
-        a: "Inclusive of taxes and paid monthly: Basic Spoken English ₹1,199/month (6-month course), Communication Fundamentals ₹1,399/month (3-month course, extendable), Intermediate English Communication ₹1,999/month (4-month course), Interactive Speaking ₹1,599/month (3-month course), and GDPI & Interview Preparation ₹4,999 once for 13 classes in 4 weeks. No EMI or auto-debit.",
+        a: "Inclusive of taxes and paid monthly: Basic Spoken English ₹1,199/month (3-month course of 36 live sessions), Communication Fundamentals ₹1,399/month (3-month course of 36 live sessions, extendable), Intermediate English Communication ₹1,999/month (4-month course of 48 live sessions), Interactive Speaking ₹1,599/month (3-month course of 36 live sessions), and GDPI & Interview Preparation ₹4,999 once for 13 classes in 4 weeks. No EMI or auto-debit.",
       },
       {
         q: "Who should not join a spoken English course yet?",
-        a: "Anyone who cannot attend 2 or 3 fixed live classes a week, anyone expecting fluency in a month, and anyone who has never practised on their own. Record yourself for 2 minutes, three times a week, for 3–4 weeks first; if you keep it up, you are ready.",
+        a: "Anyone who cannot attend 3 fixed live classes a week, anyone expecting fluency in a month, and anyone who has never practised on their own. Record yourself for 2 minutes, three times a week, for 3–4 weeks first; if you keep it up, you are ready.",
       },
     ],
   },
@@ -161,9 +161,9 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Adult learner speaking during a live online English class",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     readingTime: 3,
-    wordCount: 560,
+    wordCount: 592,
     relatedCourses: [
       "/course-communication-fundamentals",
       "/course-intermediate-english",
@@ -177,7 +177,7 @@ const DECISION_POSTS: BlogPost[] = [
       "which english course should i take",
     ],
     shortAnswer:
-      "First sentences, from Hindi or Bengali: Basic Spoken English (₹1,199/month, 2 × 90 min a week). Understand but can't build sentences yet: Communication Fundamentals (₹1,399/month, 3 × 60 min a week, 12 sessions a month, starting with a brush-up). Errors and fillers: Intermediate English Communication (₹1,999/month, 2 × 90 min a week). Know it but freeze: Interactive Speaking (₹1,599/month, 2 × 90 min a week). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks).",
+      "First sentences, from Hindi or Bengali: Basic Spoken English (₹1,199/month, 36 sessions, 3 × 70 min a week). Understand but can't build sentences yet: Communication Fundamentals (₹1,399/month, 36 sessions, 3 × 70 min a week, starting with a brush-up). Errors and fillers: Intermediate English Communication (₹1,999/month, 48 sessions, 3 × 70 min a week). Know it but freeze: Interactive Speaking (₹1,599/month, 36 sessions, 3 × 70 min a week). Only interviews go wrong: GDPI & Interview Preparation (₹4,999, 13 classes in 4 weeks).",
     sources: [SRC.cambridgeHours],
     faqs: [
       {
@@ -207,7 +207,7 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Small group of adults in a live online English class",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     readingTime: 2,
     wordCount: 382,
     relatedCourses: ["/course-interactive-speaking", "/course-communication-fundamentals"],
@@ -244,7 +244,7 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Learner comparing an online English course with a live class",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     readingTime: 3,
     wordCount: 547,
     relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
@@ -282,7 +282,7 @@ const DECISION_POSTS: BlogPost[] = [
     imgAlt: "Professional presenting to colleagues in a meeting",
     author: "Sunanda Dey",
     datePublished: "2026-11-26",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 2,
     wordCount: 477,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
@@ -298,7 +298,7 @@ const DECISION_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "I freeze only when people ask questions. Which course is that?",
-        a: "Usually spoken English, because questions cannot be memorised. Interactive Speaking practises presentations with questions from the batch: 2 live classes a week, ₹1,599/month, 3 months.",
+        a: "Usually spoken English, because questions cannot be memorised. Interactive Speaking practises presentations with questions from the batch: 36 sessions, 3 live classes a week, ₹1,599/month, 36 sessions in 3 months.",
       },
       {
         q: "Do I need a public speaking course or a spoken English course?",
@@ -306,7 +306,7 @@ const DECISION_POSTS: BlogPost[] = [
       },
       {
         q: "Does Learn With Smile teach public speaking?",
-        a: "Not as a separate course. Presentations with Q&A are part of Interactive Speaking (3 months, ₹1,599/month, inclusive of taxes), and Intermediate English Communication ends with a 2–3 minute presentation.",
+        a: "Not as a separate course. Presentations with Q&A are part of Interactive Speaking (36 sessions in 3 months, ₹1,599/month, inclusive of taxes), and Intermediate English Communication ends with a 2–3 minute presentation.",
       },
     ],
   },
@@ -330,7 +330,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Adult learner speaking during a live online English class",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 3,
     wordCount: 688,
     relatedCourses: [
@@ -357,11 +357,11 @@ const LEAD_POSTS: BlogPost[] = [
       },
       {
         q: "Main English samajh leta hoon par bol nahi pata. Kaunsa course sahi hai?",
-        a: "Agar aap simple English samajh lete hain, to Communication Fundamentals: hafte mein 3 live class, 60 minute each, ₹1,399/month, tax included. Agar ek poora sentence bhi mushkil hai aur Hindi ya Bengali mein samajhna hai, to Basic Spoken English: hafte mein 2 class, 90 minute each, ₹1,199/month.",
+        a: "Agar aap simple English samajh lete hain, to Communication Fundamentals: hafte mein 3 live class, 70 minute each, ₹1,399/month, tax included. Agar ek poora sentence bhi mushkil hai aur Hindi ya Bengali mein samajhna hai, to Basic Spoken English: hafte mein 3 class, 70 minute each, ₹1,199/month.",
       },
       {
         q: "How long does it take to start speaking?",
-        a: "Communication Fundamentals is a 3-month course and Basic Spoken English a 6-month course; both can be extended. How fast you change depends on how many minutes you speak and get corrected. Nobody can promise a date.",
+        a: "Communication Fundamentals is a 3-month course of 36 live sessions and Basic Spoken English a 3-month course of 36 live sessions; both can be extended. How fast you change depends on how many minutes you speak and get corrected. Nobody can promise a date.",
       },
     ],
   },
@@ -378,7 +378,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Adult learner practising English sentences aloud",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 2,
     wordCount: 454,
     relatedCourses: [
@@ -414,15 +414,15 @@ const LEAD_POSTS: BlogPost[] = [
     title: "Basic Spoken English or Communication Fundamentals: Which Should You Start With?",
     seoTitle: "Basic Spoken English or Fundamentals: Which First?",
     description:
-      "Two starting courses, one decision. Compare class language, hours, fee and length, then answer three questions to see which one fits you, or neither.",
+      "Two starting courses, one decision. Compare class language, fee and sessions, then answer three questions to see which one fits you, or neither.",
     excerpt:
-      "Both have 12 live hours a month. The difference is the language of the explanation and what you can already do.",
+      "Both are 36 live sessions in 3 months. The difference is the language of the explanation and what you can already do.",
     tag: "Guides",
     img: "groupClass",
     imgAlt: "Small group of adult learners in a spoken English class",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 2,
     wordCount: 415,
     relatedCourses: ["/course-spoken-english", "/course-communication-fundamentals"],
@@ -433,7 +433,7 @@ const LEAD_POSTS: BlogPost[] = [
       "which spoken english course should i join first",
     ],
     shortAnswer:
-      "Start with Basic Spoken English (₹1,199/month, 2 × 90 minutes a week) if you cannot make simple sentences yet and want explanations in Hindi or Bengali. Start with Communication Fundamentals (₹1,399/month, 3 × 60 minutes a week) if you read and understand simple English but cannot say it. Both have 12 live hours in a planned month, about 6 learners and the same teacher.",
+      "Start with Basic Spoken English (₹1,199/month, 36 sessions, 3 × 70 minutes a week) if you cannot make simple sentences yet and want explanations in Hindi or Bengali. Start with Communication Fundamentals (₹1,399/month, 36 sessions, 3 × 70 minutes a week) if you read and understand simple English but cannot say it. Both take 42 live hours in 3 months, with about 6 learners and the same teacher.",
     faqs: [
       {
         q: "Is Basic Spoken English easier than Communication Fundamentals?",
@@ -441,11 +441,11 @@ const LEAD_POSTS: BlogPost[] = [
       },
       {
         q: "Can I move from Basic to Fundamentals?",
-        a: "Yes, that is the usual next step after the 6-month Basic course. Fees are paid one month at a time, so there is nothing to transfer or cancel.",
+        a: "Yes, that is the usual next step after the 3-month Basic course. Fees are paid one month at a time, so there is nothing to transfer or cancel.",
       },
       {
         q: "Which one has more class time?",
-        a: "The same. Basic has 8 classes of 90 minutes in a planned month and Fundamentals has 12 classes of 60 minutes. Both come to 12 live hours.",
+        a: "The same. Both are 36 live sessions of 70 minutes in 3 months, which is 42 live hours.",
       },
       {
         q: "What if I choose the wrong one?",
@@ -466,7 +466,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Working professional preparing for a job interview in English",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 3,
     wordCount: 601,
     relatedCourses: [
@@ -608,7 +608,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Adult learner preparing English sentences before a school meeting",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 2,
     wordCount: 414,
     relatedCourses: ["/course-spoken-english", "/course-communication-fundamentals"],
@@ -631,7 +631,7 @@ const LEAD_POSTS: BlogPost[] = [
       },
       {
         q: "Which course helps parents who want to speak English at school meetings?",
-        a: "If simple sentences are hard, Basic Spoken English: 2 live classes a week of 90 minutes, explained in Hindi or Bengali, ₹1,199/month. If you understand English and cannot say it, Communication Fundamentals: 3 classes a week of 60 minutes, ₹1,399/month. Classes are for learners aged 16 and above, so this is for parents and not for young children.",
+        a: "If simple sentences are hard, Basic Spoken English: 36 sessions, 3 live classes a week of 70 minutes, explained in Hindi or Bengali, ₹1,199/month. If you understand English and cannot say it, Communication Fundamentals: 36 sessions, 3 classes a week of 70 minutes, ₹1,399/month. Classes are for learners aged 16 and above, so this is for parents and not for young children.",
       },
     ],
   },
@@ -648,7 +648,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Small business conversation between two people",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 2,
     wordCount: 391,
     relatedCourses: [
@@ -676,7 +676,7 @@ const LEAD_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a course for people who run a shop or business?",
-        a: "We have no separate course for shops. Basic Spoken English (₹1,199/month, 2 classes a week of 90 minutes) covers shopping, prices, requests and phone calls, explained in Hindi or Bengali. If you already speak and need client calls and meetings, Interactive Speaking is ₹1,599/month.",
+        a: "We have no separate course for shops. Basic Spoken English (₹1,199/month, 36 sessions, 3 classes a week of 70 minutes) covers shopping, prices, requests and phone calls, explained in Hindi or Bengali. If you already speak and need client calls and meetings, Interactive Speaking is ₹1,599/month.",
       },
     ],
   },
@@ -781,7 +781,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Employee giving a short update to senior managers in a meeting",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 3,
     wordCount: 628,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
@@ -808,7 +808,7 @@ const LEAD_POSTS: BlogPost[] = [
       },
       {
         q: "Which course helps with speaking to senior people?",
-        a: "Interactive Speaking: status updates, client calls, interruptions and presentations, 2 live classes a week of 90 minutes, ₹1,599/month for a 3-month course. If grammar still slips in long answers, start with Intermediate English Communication, ₹1,999/month.",
+        a: "Interactive Speaking: status updates, client calls, interruptions and presentations, 36 sessions, 3 live classes a week of 70 minutes, ₹1,599/month for 3 months. If grammar still slips in long answers, start with Intermediate English Communication, ₹1,999/month.",
       },
     ],
   },
@@ -825,7 +825,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "New team lead talking to a team member across a desk",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 3,
     wordCount: 596,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
@@ -853,7 +853,7 @@ const LEAD_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a course for new managers?",
-        a: "We have no separate management course. Interactive Speaking (₹1,599/month, 2 live classes a week, 3 months) practises meetings, disagreement and role-plays where the other person pushes back. It trains your speaking and does not teach management.",
+        a: "We have no separate management course. Interactive Speaking (₹1,599/month, 36 sessions, 3 live classes a week, 3 months) practises meetings, disagreement and role-plays where the other person pushes back. It trains your speaking and does not teach management.",
       },
     ],
   },
@@ -870,7 +870,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Professional reviewing an email at an office desk",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 4,
     wordCount: 729,
     relatedCourses: ["/course-intermediate-english", "/course-interactive-speaking"],
@@ -907,7 +907,7 @@ const LEAD_POSTS: BlogPost[] = [
       },
       {
         q: "Which course fixes grammar for working professionals?",
-        a: "Intermediate English Communication: grammar and an hour of using it in every class, workplace email and tone, 2 live classes a week of 90 minutes, ₹1,999/month for a 4-month course. A teacher hears you before you pay.",
+        a: "Intermediate English Communication: 20 minutes of grammar and 50 minutes of using it in every class, workplace email and tone, 48 sessions, 3 live classes a week of 70 minutes, ₹1,999/month for 4 months. A teacher hears you before you pay.",
       },
     ],
   },
@@ -924,7 +924,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Employee preparing notes for an appraisal discussion",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 3,
     wordCount: 598,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
@@ -951,7 +951,7 @@ const LEAD_POSTS: BlogPost[] = [
       },
       {
         q: "Can a course help before my appraisal?",
-        a: "It can help you say your results clearly and handle the reply. Interactive Speaking is a 3-month course, ₹1,599/month, 2 live classes a week, so start early. No course can promise a raise.",
+        a: "It can help you say your results clearly and handle the reply. Interactive Speaking is a 3-month course of 36 live sessions, ₹1,599/month, 36 sessions, 3 live classes a week, so start early. No course can promise a raise.",
       },
     ],
   },
@@ -1026,17 +1026,17 @@ const LEAD_POSTS: BlogPost[] = [
   },
   {
     slug: "daily-english-class-or-2-3-a-week",
-    title: "Daily English Class or 2–3 Classes a Week: Which Suits You?",
-    seoTitle: "Daily English Class or 2–3 Classes a Week?",
+    title: "Daily English Class or 3 Classes a Week: Which Suits You?",
+    seoTitle: "Daily English Class or 3 Classes a Week?",
     description:
-      "We do not run daily classes. How our week of 2 or 3 live classes works, what Bolo is for in between, and when a daily class elsewhere suits you more.",
+      "We do not run daily classes. How our week of 3 live classes works, what Bolo is for in between, and when a daily class elsewhere suits you more.",
     excerpt: "A straight answer on daily classes, including when you should choose someone else.",
     tag: "Guides",
     img: "liveClass",
     imgAlt: "Live online English class with a small group",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 2,
     wordCount: 413,
     relatedCourses: [
@@ -1047,15 +1047,15 @@ const LEAD_POSTS: BlogPost[] = [
     keywords: [
       "daily english speaking class online",
       "how many english classes per week",
-      "english class 2 days a week",
+      "english class 3 days a week",
       "spoken english class timing for working people",
     ],
     shortAnswer:
-      "Learn With Smile does not have daily classes. You get 2 or 3 live classes a week, and Bolo, our practice app, is there in between whenever you want. This suits people with a job or college who can attend every week. If you want a teacher every single day, choose another institute.",
+      "Learn With Smile does not have daily classes. You get 3 live classes a week, and Bolo, our practice app, is there in between whenever you want. This suits people with a job or college who can attend every week. If you want a teacher every single day, choose another institute.",
     faqs: [
       {
         q: "Are your classes daily?",
-        a: "No. Communication Fundamentals has 3 live classes a week. Basic Spoken English, Interactive Speaking and Intermediate have 2. GDPI & Interview Preparation has 13 classes in 4 weeks.",
+        a: "No. Every monthly course has 3 live classes a week of 70 minutes. GDPI & Interview Preparation has 13 classes in 4 weeks.",
       },
       {
         q: "What do I do on the days without a class?",
@@ -1066,7 +1066,7 @@ const LEAD_POSTS: BlogPost[] = [
         a: "No, we do not offer it. If you need a daily class, another institute will suit you better.",
       },
       {
-        q: "Will I improve with only 2 classes a week?",
+        q: "Will I improve with only 3 classes a week?",
         a: "It depends on how much you speak in class, whether you attend, and what you do between classes. We do not promise fluency by a date. A teacher tells you your level in the consultation, before you pay.",
       },
     ],
@@ -1084,7 +1084,7 @@ const LEAD_POSTS: BlogPost[] = [
     imgAlt: "Small group of adult learners in an English class",
     author: "Sunanda Dey",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 3,
     wordCount: 534,
     relatedCourses: [
@@ -1099,7 +1099,7 @@ const LEAD_POSTS: BlogPost[] = [
       "english course for senior employees",
     ],
     shortAnswer:
-      "A live class suits you if you have a clear reason, can attend 2 or 3 fixed classes a week and are ready to speak in a small group. Talk to a teacher first if your shift changes, your interview is next week or you quit a course before. Choose something else if you want a daily class, a certificate or a promise of a job.",
+      "A live class suits you if you have a clear reason, can attend 3 fixed classes a week and are ready to speak in a small group. Talk to a teacher first if your shift changes, your interview is next week or you quit a course before. Choose something else if you want a daily class, a certificate or a promise of a job.",
     faqs: [
       {
         q: "I am shy. Will the teacher force me to speak?",
@@ -1137,7 +1137,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Professional speaking confidently in a small team meeting",
     author: "Sunanda Dey",
     datePublished: "2026-11-16",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 4,
     wordCount: 846,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
@@ -1166,7 +1166,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a course to improve communication skills in English?",
-        a: "Learn With Smile’s Interactive Speaking (2 live classes a week, ₹1,599/month inclusive of taxes, about 6 learners) practises meetings, calls, presentations and polite disagreement. If grammar and emails are the problem, Intermediate English Communication is ₹1,999/month. If full sentences are still hard, Communication Fundamentals (₹1,399/month) comes first.",
+        a: "Learn With Smile’s Interactive Speaking (36 sessions, 3 live classes a week, ₹1,599/month inclusive of taxes, about 6 learners) practises meetings, calls, presentations and polite disagreement. If grammar and emails are the problem, Intermediate English Communication is ₹1,999/month. If full sentences are still hard, Communication Fundamentals (₹1,399/month) comes first.",
       },
     ],
     howTo: {
@@ -1267,7 +1267,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Is there a spoken English course taught in Hindi?",
-        a: "The class is in English, with support in Hindi. In Learn With Smile’s Communication Fundamentals the teacher can explain in Hindi when a concept stalls, then moves you back to English. 3 live classes a week, ₹1,399/month inclusive of taxes, in a batch of about 6 learners.",
+        a: "The class is in English, with support in Hindi. In Learn With Smile’s Communication Fundamentals the teacher can explain in Hindi when a concept stalls, then moves you back to English. 36 sessions, 3 live classes a week, ₹1,399/month inclusive of taxes, in a batch of about 6 learners.",
       },
     ],
     howTo: {
@@ -1380,7 +1380,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Why do I freeze in English conversations even when I know the words?",
-        a: "Usually because you have practised recognising English, not producing it under time pressure while someone waits. Role-plays where you must react, repeated until they feel ordinary, are the fix. Learn With Smile’s Interactive Speaking (3 months, ₹1,599/month, about 6 learners) is built around this.",
+        a: "Usually because you have practised recognising English, not producing it under time pressure while someone waits. Role-plays where you must react, repeated until they feel ordinary, are the fix. Learn With Smile’s Interactive Speaking (36 sessions in 3 months, ₹1,599/month, about 6 learners) is built around this.",
       },
     ],
   },
@@ -1397,7 +1397,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Adult learner comparing online English class options on a laptop",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     readingTime: 6,
     wordCount: 1218,
     relatedCourses: ["/course-communication-fundamentals"],
@@ -1467,7 +1467,7 @@ const RAW_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Should I take Spoken English or IELTS first?",
-        a: "If you cannot finish a sentence on a phone call, start with Communication Fundamentals (3 live classes a week, ₹1,399/month, about 6 learners). If a university, visa or HR form asks for a band, sit IELTS with the test board — we do not sell that paper. Most Indian job interviews hear you speak; they do not ask for an IELTS PDF.",
+        a: "If you cannot finish a sentence on a phone call, start with Communication Fundamentals (36 sessions, 3 live classes a week, ₹1,399/month, about 6 learners). If a university, visa or HR form asks for a band, sit IELTS with the test board — we do not sell that paper. Most Indian job interviews hear you speak; they do not ask for an IELTS PDF.",
       },
       {
         q: "Is IELTS useful for a job in India?",
@@ -1487,9 +1487,9 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Small live English class where every learner gets a turn to speak",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     readingTime: 6,
-    wordCount: 724,
+    wordCount: 766,
     relatedCourses: ["/course-communication-fundamentals", "/course-interactive-speaking"],
     keywords: [
       "speaking minutes in english class",
@@ -1501,7 +1501,7 @@ const RAW_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "How many minutes will I speak in a 60-minute English class?",
-        a: "After teacher talk, about 40–45 minutes are left. Divide by the people who get a turn. Learn With Smile batches of around 6 give roughly 8–10 minutes. A 25–40 student classroom often gives 1–2 minutes.",
+        a: "After teacher talk, about 40–45 minutes are left. Divide by the people who get a turn. Learn With Smile batches of around 6 give roughly 8–10 minutes an hour, so about 9–12 in our 70-minute class. A 25–40 student classroom often gives 1–2 minutes.",
       },
       {
         q: "Are 1:1 apps better for speaking minutes?",
@@ -1522,7 +1522,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Indian professional speaking during an online office meeting",
     author: "Sunanda Dey",
     datePublished: "2026-09-02",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 6,
     wordCount: 1151,
     relatedCourses: ["/course-interactive-speaking", "/course-intermediate-english"],
@@ -1554,7 +1554,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Which course helps me speak confidently in meetings?",
-        a: "Interactive Speaking, if you know the point but freeze: 2 live classes a week of 90 minutes, about 6 learners, ₹1,599/month for a 3-month course. If you speak but repeat the same grammar mistakes, Intermediate English Communication, ₹1,999/month. A teacher hears you before you pay.",
+        a: "Interactive Speaking, if you know the point but freeze: 36 sessions, 3 live classes a week of 70 minutes, about 6 learners, ₹1,599/month for 3 months. If you speak but repeat the same grammar mistakes, Intermediate English Communication, ₹1,999/month. A teacher hears you before you pay.",
       },
       {
         q: "How do I speak up in an office meeting in English?",
@@ -1626,7 +1626,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Indian student practising English speaking aloud at a desk",
     author: "Sunanda Dey",
     datePublished: "2026-08-18",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 8,
     wordCount: 1642,
     keywords: [
@@ -1652,7 +1652,7 @@ const RAW_POSTS: BlogPost[] = [
       },
       {
         q: "Which course helps with hesitation?",
-        a: "Interactive Speaking, if you know the words but freeze: 2 live classes a week of 90 minutes, about 6 learners, ₹1,599/month for a 3-month course. If you stop because you do not have the sentence, Communication Fundamentals, ₹1,399/month.",
+        a: "Interactive Speaking, if you know the words but freeze: 36 sessions, 3 live classes a week of 70 minutes, about 6 learners, ₹1,599/month for 3 months. If you stop because you do not have the sentence, Communication Fundamentals, ₹1,399/month.",
       },
     ],
   },
@@ -1700,7 +1700,7 @@ const RAW_POSTS: BlogPost[] = [
     imgAlt: "Professional writing a work email on a laptop in an office",
     author: "Sunanda Dey",
     datePublished: "2026-08-22",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     readingTime: 8,
     wordCount: 1516,
     keywords: [
@@ -1726,7 +1726,7 @@ const RAW_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Which course helps with professional emails?",
-        a: "Intermediate English Communication: grammar and an hour of using it in every class, with workplace email and tone. 2 live classes a week of 90 minutes, about 6 learners, ₹1,999/month for a 4-month course.",
+        a: "Intermediate English Communication: 20 minutes of grammar and 50 minutes of using it in every class, with workplace email and tone. 48 sessions, 3 live classes a week of 70 minutes, about 6 learners, ₹1,999/month for 4 months.",
       },
       {
         q: "What can I write instead of “Please do the needful”?",

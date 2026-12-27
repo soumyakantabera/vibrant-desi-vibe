@@ -18,7 +18,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     path: BASIC_HINDI_PATH,
     title: "Basic Spoken English: Hindi to English Live Course",
     description:
-      "Learn to speak English from Hindi, in a separate Hindi batch of about 6. The teacher explains in Hindi. 2 live classes a week, ₹1,199 a month.",
+      "Learn to speak English from Hindi, in a separate Hindi batch of about 6. The teacher explains in Hindi. 36 live sessions in 3 months, ₹1,199 a month.",
     ogDescription: "Explained in Hindi. Spoken in English.",
     shortTitle: "Basic Spoken English: Hindi to English",
     keywords: [
@@ -32,18 +32,18 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.9,
     changefreq: "monthly",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "English & Career Courses", path: "/english-career" },
       { name: "Basic Spoken English", path: "/course-spoken-english" },
       { name: "Hindi to English", path: BASIC_HINDI_PATH },
     ],
     summary:
-      "Basic Spoken English for Hindi speakers in India, 16+: a separate Hindi batch of about 6 learners, where the teacher explains in Hindi and the learner speaks in English. 2 live online classes a week of 90 minutes, ₹1,199/month inclusive of taxes, a 6-month course paid monthly. Covers what trips Hindi speakers: word order, “mujhe … hai”, kal, v and w. The teacher takes an exam at the end of every month. Same course and fee as /course-spoken-english.",
+      "Basic Spoken English for Hindi speakers in India, 16+: a separate Hindi batch of about 6 learners, where the teacher explains in Hindi and the learner speaks in English. 3 live online classes a week of 70 minutes, ₹1,199/month inclusive of taxes, a 3-month course of 36 live sessions paid monthly. Covers what trips Hindi speakers: word order, “mujhe … hai”, kal, v and w. The teacher takes an exam at the end of every month. Same course and fee as /course-spoken-english.",
     faqs: [
       {
         q: "Is the whole class in Hindi?",
-        a: "No. The teacher explains new grammar and difficult words in Hindi, and you speak in English. About 60 of the 90 minutes are for speaking. The amount of Hindi goes down as the months pass.",
+        a: "No. The teacher explains new grammar and difficult words in Hindi, and you speak in English. About 50 of the 70 minutes are for speaking. The amount of Hindi goes down as the months pass.",
       },
       examFaq("Basic Spoken English: Hindi to English"),
       {
@@ -52,7 +52,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
       },
       {
         q: "What does the Hindi to English course cost?",
-        a: "₹1,199 a month, inclusive of taxes, for 2 live classes a week of 90 minutes. You pay one month at a time. The fee is the same whether the teacher explains in Hindi or Bengali.",
+        a: "₹1,199 a month, inclusive of taxes, for 3 live classes a week of 70 minutes, 36 sessions in the 3-month course. You pay one month at a time. The fee is the same whether the teacher explains in Hindi or Bengali.",
       },
       {
         q: "I studied in a Hindi school. Will I be able to follow?",
@@ -72,7 +72,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     path: BASIC_BENGALI_PATH,
     title: "Basic Spoken English: Bengali to English Live Course",
     description:
-      "A separate batch for Bengali speakers starting to speak English. Ask in Bengali, answer in English. Live online twice a week, ₹1,199 a month.",
+      "A separate batch for Bengali speakers starting to speak English. Ask in Bengali, answer in English. Live online three times a week, ₹1,199 a month.",
     ogDescription: "Ask in Bengali. Answer in English.",
     shortTitle: "Basic Spoken English: Bengali to English",
     keywords: [
@@ -86,14 +86,14 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.9,
     changefreq: "monthly",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "English & Career Courses", path: "/english-career" },
       { name: "Basic Spoken English", path: "/course-spoken-english" },
       { name: "Bengali to English", path: BASIC_BENGALI_PATH },
     ],
     summary:
-      "Basic Spoken English for Bengali speakers in India, 16+: a separate Bengali batch of about 6 learners, with grammar and new words explained in Bengali and all speaking in English. Live online twice a week for 90 minutes, ₹1,199/month inclusive of taxes, 6 months, paid monthly. Covers what trips Bengali speakers: the missing am/is/are, he and she, eat and drink, plurals, v and z. The teacher takes an exam at the end of every month. Same course and fee as /course-spoken-english.",
+      "Basic Spoken English for Bengali speakers in India, 16+: a separate Bengali batch of about 6 learners, with grammar and new words explained in Bengali and all speaking in English. Live online three times a week for 70 minutes, ₹1,199/month inclusive of taxes, 36 live sessions in 3 months, paid monthly. Covers what trips Bengali speakers: the missing am/is/are, he and she, eat and drink, plurals, v and z. The teacher takes an exam at the end of every month. Same course and fee as /course-spoken-english.",
     faqs: [
       {
         q: "Will the teacher speak Bengali in class?",
@@ -106,7 +106,7 @@ export const BASIC_LANGUAGE_SEO: Record<string, PageSeo> = {
       },
       {
         q: "How much is the Bengali to English course?",
-        a: "₹1,199 a month with taxes included. That covers 2 live classes a week of 90 minutes, practice materials, the Bolo app and a weekly teacher review. There is no auto-debit.",
+        a: "₹1,199 a month with taxes included. That covers 3 live classes a week of 70 minutes (36 sessions in the 3-month course), practice materials, the Bolo app and a weekly teacher review. There is no auto-debit.",
       },
       {
         q: "Can I attend in person in Kolkata?",

@@ -16,7 +16,7 @@ export const WORKPLACE_FAQS: Faq[] = [
   },
   {
     q: "How much does Business English cost at Learn With Smile?",
-    a: "Business English is taught inside two courses. Meetings, client calls and presentations: Interactive Speaking, ₹1,599 per month inclusive of taxes, a 3-month course, 2 live classes a week of 90 minutes, about 6 learners. Workplace emails and tone: Intermediate English Communication, ₹1,999 per month, a 4-month course. There is no material fee. Chat on WhatsApp.",
+    a: "Business English is taught inside two courses. Meetings, client calls and presentations: Interactive Speaking, ₹1,599 per month inclusive of taxes, a 3-month course of 36 live sessions, 3 live classes a week of 70 minutes, about 6 learners. Workplace emails and tone: Intermediate English Communication, ₹1,999 per month, a 4-month course of 48 live sessions. There is no material fee. Chat on WhatsApp.",
   },
   {
     q: "Does the course include scheduled 1:1 feedback?",

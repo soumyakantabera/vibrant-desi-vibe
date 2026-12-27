@@ -104,7 +104,7 @@ export const STATES: StateInfo[] = [
     faqs: [
       {
         q: "Is there a spoken English class in Maharashtra if I understand English but cannot speak it?",
-        a: "Yes. Learn With Smile's Communication Fundamentals is taught live online in a batch of about 6 and starts with a brush-up of the basics. 3 live classes a week, ₹1,399/month inclusive of taxes, with practice in the Bolo app whenever you want. Attend from Pune, Mumbai, Nagpur, Nashik or anywhere. Message us on WhatsApp.",
+        a: "Yes. Learn With Smile's Communication Fundamentals is taught live online in a batch of about 6 and starts with a brush-up of the basics. 36 sessions, 3 live classes a week, ₹1,399/month inclusive of taxes, with practice in the Bolo app whenever you want. Attend from Pune, Mumbai, Nagpur, Nashik or anywhere. Message us on WhatsApp.",
       },
       {
         q: "What do spoken English classes cost in Pune or Mumbai?",
@@ -164,7 +164,7 @@ export const STATES: StateInfo[] = [
     faqs: [
       {
         q: "Is there a live spoken English class in Hindi for UP learners?",
-        a: "Yes. Communication Fundamentals (with Hindi help) is taught live online by a Hindi-speaking teacher, about 6 learners per batch, 3 classes a week, ₹1,399/month inclusive of taxes, with practice in the Bolo app whenever you want. Learners join from Lucknow, Noida, Kanpur, Varanasi, Prayagraj and across UP. Message us on WhatsApp.",
+        a: "Yes. Communication Fundamentals (with Hindi help) is taught live online by a Hindi-speaking teacher, about 6 learners per batch, 36 sessions, 3 classes a week, ₹1,399/month inclusive of taxes, with practice in the Bolo app whenever you want. Learners join from Lucknow, Noida, Kanpur, Varanasi, Prayagraj and across UP. Message us on WhatsApp.",
       },
       {
         q: "Which English course helps for Noida BPO jobs?",
@@ -216,7 +216,7 @@ export const STATES: StateInfo[] = [
     faqs: [
       {
         q: "Is there a spoken English class in Hindi for Bihar students?",
-        a: "Yes. Communication Fundamentals (with Hindi help) is taught live online by a Hindi-speaking teacher: about 6 learners, 3 classes a week, ₹1,399/month inclusive of taxes, with Bolo practice and a weekly teacher review. Join from Patna, Gaya, Muzaffarpur or wherever you work. Message us on WhatsApp.",
+        a: "Yes. Communication Fundamentals (with Hindi help) is taught live online by a Hindi-speaking teacher: about 6 learners, 36 sessions, 3 classes a week, ₹1,399/month inclusive of taxes, with Bolo practice and a weekly teacher review. Join from Patna, Gaya, Muzaffarpur or wherever you work. Message us on WhatsApp.",
       },
       {
         q: "I'm moving from Bihar to Delhi or Bengaluru for work. Which course?",
@@ -285,7 +285,7 @@ export const STATES: StateInfo[] = [
       },
       {
         q: "Can the teacher explain in Hindi in Delhi?",
-        a: "Yes, in Communication Fundamentals, when you are stuck; the class stays in English. 3 live classes a week, ₹1,399/month inclusive of taxes. You attend from anywhere in NCR; no commute.",
+        a: "Yes, in Communication Fundamentals, when you are stuck; the class stays in English. 36 sessions, 3 live classes a week, ₹1,399/month inclusive of taxes. You attend from anywhere in NCR; no commute.",
       },
     ],
     title: "Spoken English for Interviews and Work in Delhi NCR",
@@ -340,7 +340,7 @@ export const STATES: StateInfo[] = [
       },
       {
         q: "I know grammar from exam prep but can't speak. Which course?",
-        a: "If basic sentences work, Intermediate English Communication (₹1,999/month, 2 classes a week: 30 min grammar + 1 hr speaking). If you freeze, Interactive Speaking (₹1,599/month). If full sentences are hard, Communication Fundamentals (with Hindi help).",
+        a: "If basic sentences work, Intermediate English Communication (₹1,999/month, 48 sessions, 3 classes a week: 20 min grammar + 50 min speaking). If you freeze, Interactive Speaking (₹1,599/month). If full sentences are hard, Communication Fundamentals (with Hindi help).",
       },
     ],
     title: "Spoken English Classes in Madhya Pradesh | Live Online",

@@ -4,7 +4,7 @@ import type { Faq } from "@/lib/site-facts";
 export const INTERACTIVE_FREEZE_FAQS: Faq[] = [
   {
     q: "I know English but freeze when I speak. Which class should I take?",
-    a: "Interactive Speaking. You already have the words; the checking step between thinking and speaking is the freeze. The class is games, debates, role-plays and 1-minute prompts in a batch of around 6, ₹1,599/month inclusive of taxes; a 3-month course. Ananya’s standup story is this problem. If you cannot yet form a sentence, start with Spoken English instead.",
+    a: "Interactive Speaking. You already have the words; the checking step between thinking and speaking is the freeze. The class is games, debates, role-plays and 1-minute prompts in a batch of around 6, ₹1,599/month inclusive of taxes; a 3-month course of 36 live sessions. Ananya’s standup story is this problem. If you cannot yet form a sentence, start with Spoken English instead.",
   },
   {
     q: "Is an interactive English class just games, or will I actually speak?",
@@ -16,7 +16,7 @@ export const INTERACTIVE_FREEZE_FAQS: Faq[] = [
   },
   {
     q: "How do I remove hesitation in speaking English?",
-    a: "Hesitation is usually the habit of checking every sentence before you say it. It fades when you speak in short, unprepared turns often, in a group where mistakes are expected, and keep a few stall phrases ready (“let me think for a second”) instead of going silent. Interactive Speaking is built on exactly that: 2 live classes a week, 90 minutes each, about 6 learners, ₹1,599/month inclusive of taxes.",
+    a: "Hesitation is usually the habit of checking every sentence before you say it. It fades when you speak in short, unprepared turns often, in a group where mistakes are expected, and keep a few stall phrases ready (“let me think for a second”) instead of going silent. Interactive Speaking is built on exactly that: 3 live classes a week, 70 minutes each, about 6 learners, ₹1,599/month inclusive of taxes.",
   },
   {
     q: "Is my problem hesitation or grammar?",

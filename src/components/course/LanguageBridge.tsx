@@ -110,7 +110,7 @@ function Fade({ lang }: { lang: NativeSection["lang"] }) {
         preserveAspectRatio="none"
         className="mt-3 h-24 w-full rounded-xl"
         role="img"
-        aria-label={`${NAME[lang]} explanations shrink and English grows from month 1 to month 6`}
+        aria-label={`${NAME[lang]} explanations shrink and English grows from month 1 to month 3`}
       >
         <rect width="300" height="90" fill="var(--tile-green)" />
         <path
@@ -121,7 +121,7 @@ function Fade({ lang }: { lang: NativeSection["lang"] }) {
         />
       </svg>
       <div className="mt-1 flex justify-between text-xs text-ink/75">
-        <span>Month 1</span> <span>Month 6</span>
+        <span>Month 1</span> <span>Month 3</span>
       </div>
       <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink/85">
         <li className="inline-flex items-center gap-2">

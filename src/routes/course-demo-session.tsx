@@ -92,9 +92,7 @@ function DemoSessionPage() {
                 <p className="mt-1 font-display text-3xl font-extrabold leading-none text-white sm:text-4xl">
                   {fee("₹199")}
                 </p>
-                <p className="mt-1 text-xs font-semibold text-white/90">
-                  60 or 90 min · tax included
-                </p>
+                <p className="mt-1 text-xs font-semibold text-white/90">70 min · tax included</p>
               </div>
               <div className="border-t-2 border-ink/10 bg-paper px-4 py-3 text-ink min-[420px]:border-t-0 min-[420px]:border-l-2">
                 <p className="text-[12px] font-display font-bold uppercase leading-tight tracking-[0.12em]">

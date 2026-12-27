@@ -1,6 +1,13 @@
 import { ConsultCta } from "./ConsultCta";
 import { Icon } from "./Icon";
-import { ADMISSION, LINEUP, fullCourseText, perHourText, type FeeSlug } from "@/lib/fees";
+import {
+  ADMISSION,
+  LINEUP,
+  fullCourseText,
+  liveHours,
+  perHourText,
+  type FeeSlug,
+} from "@/lib/fees";
 import { waConsult } from "@/lib/whatsapp";
 
 /**
@@ -11,13 +18,8 @@ import { waConsult } from "@/lib/whatsapp";
  */
 export function FeeBox({ slug }: { slug: FeeSlug }) {
   const c = LINEUP[slug];
-  const perWeek = c.perWeek ?? 2;
-  const minutes = c.classMinutes ?? 90;
-  // A course with a set number of classes a month states it; the others get
-  // weekly minutes × 52 weeks ÷ 12 months, in hours.
-  const live = c.perMonth
-    ? `${c.perMonth} live sessions a month, ${(c.perMonth * minutes) / 60} hours with the same teacher`
-    : `About ${Math.round((perWeek * minutes * 52) / 12 / 60)} live hours a month with the same teacher`;
+  const perWeek = c.perWeek ?? 3;
+  const live = `${c.sessions} live sessions in ${c.stayShort}: ${liveHours(c)} hours, ${perWeek} classes a week, with the same teacher`;
   const perHour = perHourText(c);
   const items = [
     live,
@@ -54,7 +56,7 @@ export function FeeBox({ slug }: { slug: FeeSlug }) {
         </p>
         {/* The whole cost, so nobody has to ask: total and price per live hour. */}
         <p className="mt-2 text-sm leading-relaxed text-ink/85">
-          {`${c.stayShort}: ${fullCourseText(c)} in class fees, paid one month at a time, plus a one-time ${ADMISSION.display} admission.`}
+          {`${c.sessions} sessions in ${c.stayShort}: ${fullCourseText(c)} in class fees, paid one month at a time, plus a one-time ${ADMISSION.display} admission.`}
           {perHour && ` ${perHour} for each live class hour.`}
         </p>
         <ConsultCta

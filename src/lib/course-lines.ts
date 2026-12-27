@@ -23,12 +23,12 @@ export const COURSE_LINES: Record<CourseSlug, readonly HeroPoint[]> = {
       lead: "Same mistakes?",
       rest: "You speak at work, but the slips return",
     },
-    { icon: "pen", lead: "Grammar, then use", rest: "30 minutes to learn it, an hour to use it" },
+    { icon: "pen", lead: "Grammar, then use", rest: "20 minutes to learn it, 50 to use it" },
     { icon: "review", lead: "Weekly review", rest: "by your teacher, with the Bolo app" },
   ],
   "interactive-speaking": [
     { icon: "messages", lead: "Freeze in meetings?", rest: "Or in client calls and interviews" },
-    { icon: "mic", lead: "No grammar lesson", rest: "You speak in every 90-minute class" },
+    { icon: "mic", lead: "No grammar lesson", rest: "You speak in every 70-minute class" },
     { icon: "review", lead: "Weekly review", rest: "by your teacher, with the Bolo app" },
   ],
   "gdpi-preparation": [

@@ -12,7 +12,7 @@ import { body } from "@/content/pages/contact";
  * flagged it missing).
  */
 const PATH = "/contact";
-const UPDATED = "2026-11-29";
+const UPDATED = "2026-12-27";
 
 export const Route = createFileRoute("/contact")({
   component: Page,

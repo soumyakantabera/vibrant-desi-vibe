@@ -8,7 +8,7 @@ export const COURSES: Record<string, CourseData> = {
     slug: "communication-fundamentals",
     title: "Communication Fundamentals",
     tagline:
-      "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 60 minutes each: 12 live sessions a month. About 6 learners, the same teacher. ₹1,399/month, inclusive of taxes.",
+      "Brush up the basics, then speak in every class: a complete brush-up of grammar and everyday English, with speaking turns from the first class. 3 live classes a week, 70 minutes each: 36 live sessions in 3 months. About 6 learners, the same teacher. ₹1,399/month, inclusive of taxes.",
     entry:
       "For learners who understand English but cannot speak it yet. You need to read simple English. If you cannot yet, start with Basic Spoken English.",
     category: "Speak Confidently",
@@ -17,13 +17,13 @@ export const COURSES: Record<string, CourseData> = {
     heroImage: IMG.spokenEnglish,
     midImage: IMG.womanLaptop,
     footerImage: IMG.studentLaptop2,
-    duration: "3 classes a week · 60 min each · 12 sessions a month",
+    duration: "36 sessions · 3 a week · 70 min each",
     durationQualifier:
-      "A 3-month course: 3 live classes a week of 60 minutes, 12 classes a month. Extendable if you need more time.",
+      "A 3-month course of 36 live sessions: 3 live classes a week of 70 minutes. Extendable if you need more time.",
     format: "Live batch · about 6 learners",
     price: "₹1,399/month",
     liveNote:
-      "✓ Live online · ✓ Classes in English · ✓ 12 sessions a month, 3 a week · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
+      "✓ Live online · ✓ Classes in English · ✓ 36 sessions, 3 a week · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     outcomes: [
       "Introduce yourself and talk about your studies or work in full sentences",
       "Describe your day, your work and your plans without losing the sentence halfway",
@@ -89,7 +89,7 @@ export const COURSES: Record<string, CourseData> = {
     faqs: [
       {
         q: "How often are the classes?",
-        a: "3 live classes a week of 60 minutes, 12 classes a month, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
+        a: "3 live classes a week of 70 minutes, 36 sessions in the 3-month course, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
       },
       {
         q: "Who is Communication Fundamentals for?",
@@ -97,11 +97,11 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "I only know a little English. Can I join?",
-        a: "If you read simple English and understand it when you hear it, yes. If you cannot make simple sentences yet, start with Basic Spoken English: ₹1,199/month, 2 classes a week of 90 minutes, explained in Hindi or Bengali.",
+        a: "If you read simple English and understand it when you hear it, yes. If you cannot make simple sentences yet, start with Basic Spoken English: ₹1,199/month, 3 classes a week of 70 minutes, explained in Hindi or Bengali.",
       },
       {
         q: "I understand English but cannot speak it. Which course should I take?",
-        a: "If you stop after a sentence or two, or translate in your head first, take Communication Fundamentals (₹1,399/month, 3 months). If you can talk for a minute but repeat grammar mistakes, take Intermediate English Communication (₹1,999/month). If your grammar is fine and you only freeze in interviews or meetings, take Interactive Speaking (₹1,599/month). A teacher hears you before you pay and tells you which one fits.",
+        a: "If you stop after a sentence or two, or translate in your head first, take Communication Fundamentals (₹1,399/month, 36 sessions in 3 months). If you can talk for a minute but repeat grammar mistakes, take Intermediate English Communication (₹1,999/month). If your grammar is fine and you only freeze in interviews or meetings, take Interactive Speaking (₹1,599/month). A teacher hears you before you pay and tells you which one fits.",
       },
       {
         q: "Can the teacher explain in Hindi or Bengali?",
@@ -109,7 +109,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "How long will it take me?",
-        a: "Communication Fundamentals is a 3-month course: Build the Base, Daily Life English, then Real Conversations. If you need more time, you extend it month by month. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
+        a: "Communication Fundamentals is a 3-month course of 36 live sessions: Build the Base, Daily Life English, then Real Conversations. If you need more time, you extend it month by month. The next step is Intermediate English Communication, or Interactive Speaking if your grammar is already good.",
       },
       {
         q: "I used an English speaking app. Can I still join?",
@@ -132,7 +132,7 @@ export const COURSES: Record<string, CourseData> = {
       classBlocks: [
         {
           label: "Basics brush-up + speaking",
-          minutes: 60,
+          minutes: 70,
           detail:
             "Every class starts with a basics brush-up, then speaking: reading, speaking and listening. Everyone speaks several times, with correction.",
           tone: "indigo",
@@ -144,7 +144,12 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Listening", icon: "headset" },
       ],
       medium: ["In English", "Hindi or Bengali help when stuck"],
-      facts: ["3 months, extendable", "12 sessions a month", "About 6 learners", "Same teacher"],
+      facts: [
+        "36 sessions in 3 months, extendable",
+        "3 classes a week",
+        "About 6 learners",
+        "Same teacher",
+      ],
       roadmap: [
         {
           from: 1,
@@ -209,29 +214,29 @@ export const COURSES: Record<string, CourseData> = {
         },
       ],
       roadmapNote:
-        "A 3-month course, one module and 12 classes a month. Every class is a basics brush-up, then speaking. The course is extendable: if you need more time, you extend month by month.",
+        "A 3-month course of 36 live sessions, one module a month. Every class is a basics brush-up, then speaking. The course is extendable: if you need more time, you extend month by month.",
     },
     metaDescription:
-      "Brush up the basics, then speak in every class. 12 live online sessions a month, 3 a week, about 6 learners.",
+      "Brush up the basics, then speak in every class. 36 live online sessions in 3 months, 3 a week, about 6 learners.",
   },
   "intermediate-english": {
     slug: "intermediate-english",
     title: "Intermediate English Communication",
     tagline:
-      "Speaking, listening, reading, writing and grammar, towards upper intermediate. 2 live classes a week, 90 minutes each: 30 minutes of grammar, then an hour of using it. About 6 learners, ₹1,999/month, inclusive of taxes. For learners at around B1 whose English works but is not yet accurate.",
+      "Speaking, listening, reading, writing and grammar, towards upper intermediate. 3 live classes a week, 70 minutes each, 48 sessions in 4 months: 20 minutes of grammar, then 50 minutes of using it. About 6 learners, ₹1,999/month, inclusive of taxes. For learners at around B1 whose English works but is not yet accurate.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "trend",
     heroImage: IMG.speaking,
     midImage: IMG.girlReading,
     footerImage: IMG.teacherWoman,
-    duration: "2 classes a week · 90 min each",
+    duration: "48 sessions · 3 a week · 70 min each",
     durationQualifier:
-      "A 4-month course: 2 live classes a week of 90 minutes. Extendable if you need more time.",
+      "A 4-month course of 48 live sessions: 3 live classes a week of 70 minutes. Extendable if you need more time.",
     format: "Live batch · about 6 learners",
     price: "₹1,999/month",
     liveNote:
-      "✓ Live online · ✓ In English · ✓ 30 min grammar + 1 hr communication · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
+      "✓ Live online · ✓ In English · ✓ 20 min grammar + 50 min communication · ✓ Evening batches · ✓ About 6 in a batch · ✓ India only, fees in rupees",
     prerequisites:
       "You already talk about familiar topics in English, with errors (around CEFR B1). If you cannot yet talk about familiar topics, start with Communication Fundamentals.",
     outcomes: [
@@ -322,16 +327,16 @@ export const COURSES: Record<string, CourseData> = {
       classBlocks: [
         {
           label: "Grammar",
-          minutes: 30,
+          minutes: 20,
           detail:
             "Parts of speech, tenses, agreement, connectors, modals, conditionals: one structure per class, used in a sentence before the block ends.",
           tone: "coral",
         },
         {
           label: "Communication",
-          minutes: 60,
+          minutes: 50,
           detail:
-            "Speaking, writing, active listening and reading. The grammar from the first half goes straight into a timed turn, a role-play or a discussion.",
+            "Speaking, writing, active listening and reading. The grammar from the first block goes straight into a timed turn, a role-play or a discussion.",
           tone: "indigo",
         },
       ],
@@ -342,7 +347,12 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Reading", icon: "book" },
       ],
       medium: ["In English"],
-      facts: ["4 months, extendable", "2 classes a week", "About 6 learners", "Evening batches"],
+      facts: [
+        "48 sessions in 4 months, extendable",
+        "3 classes a week",
+        "About 6 learners",
+        "Evening batches",
+      ],
       roadmap: [
         {
           from: 1,
@@ -441,11 +451,11 @@ export const COURSES: Record<string, CourseData> = {
     faqs: [
       {
         q: "How often are the classes?",
-        a: "2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
+        a: "3 live classes a week of 70 minutes, 48 sessions in the 4-month course, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
       },
       {
         q: "Does Intermediate cover business emails and workplace English?",
-        a: "Yes. Intermediate English Communication (₹1,999/month, inclusive of taxes, 2 live classes a week) covers workplace emails, updates and follow-ups, professional tone, polite disagreement and saying no: with the grammar that makes them sound right. For meetings, client calls, stand-ups and presentations under pressure, take Interactive Speaking (₹1,599/month, 2 live classes a week).",
+        a: "Yes. Intermediate English Communication (₹1,999/month, inclusive of taxes, 3 live classes a week) covers workplace emails, updates and follow-ups, professional tone, polite disagreement and saying no: with the grammar that makes them sound right. For meetings, client calls, stand-ups and presentations under pressure, take Interactive Speaking (₹1,599/month, 3 live classes a week).",
       },
       {
         q: "Should I take Intermediate or Communication Fundamentals?",
@@ -453,7 +463,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "How is Intermediate different from Interactive Speaking?",
-        a: "Intermediate keeps a 30-minute grammar block in every class and covers all four skills: speaking, writing, active listening and reading. Interactive Speaking (₹1,599/month) has no grammar block: it is 90 minutes of speaking reps for people whose grammar is fine and who freeze anyway.",
+        a: "Intermediate keeps a 20-minute grammar block in every class and covers all four skills: speaking, writing, active listening and reading. Interactive Speaking (₹1,599/month) has no grammar block: it is 70 minutes of speaking reps for people whose grammar is fine and who freeze anyway.",
       },
       {
         q: "Is this an advanced spoken English course?",
@@ -461,34 +471,34 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "How do I stop making the same grammar mistakes when I speak?",
-        a: "Find the few mistakes you repeat, learn the correct pattern, and use it while talking about your own work, with someone who hears the slip. That is how each class here is built: 30 minutes on one grammar point, then an hour of using it in speech and writing. The same point comes back in later classes.",
+        a: "Find the few mistakes you repeat, learn the correct pattern, and use it while talking about your own work, with someone who hears the slip. That is how each class here is built: 20 minutes on one grammar point, then 50 minutes of using it in speech and writing. The same point comes back in later classes.",
       },
       {
         q: "How long will it take me?",
-        a: "Intermediate English Communication is a 4-month course: Foundation, Expanding & Connecting, then Fluency & Confidence. It is billed one month at a time, and if you need more time, you extend it month by month.",
+        a: "Intermediate English Communication is a 4-month course of 48 live sessions: Foundation, Expanding & Connecting, then Fluency & Confidence. It is billed one month at a time, and if you need more time, you extend it month by month.",
       },
       {
         q: "I work full time. How much time does this course need?",
-        a: "3 live hours a week: 2 classes of 90 minutes. Practice in the Bolo app between classes is up to you. Tell us your shift and free evenings on WhatsApp before you pay, and a teacher checks which batch fits.",
+        a: "3.5 live hours a week: 3 classes of 70 minutes. Practice in the Bolo app between classes is up to you. Tell us your shift and free evenings on WhatsApp before you pay, and a teacher checks which batch fits.",
       },
     ],
     metaDescription:
-      "Speaking, listening, reading, writing and grammar for learners at around B1. Live online, 2 classes a week, small batches.",
+      "Speaking, listening, reading, writing and grammar for learners at around B1. Live online, 3 classes a week, small batches.",
   },
   "interactive-speaking": {
     slug: "interactive-speaking",
     title: "Interactive Speaking",
     tagline:
-      "Live speaking under pressure: group discussions, interviews, meetings, client calls and presentations. 2 live classes a week, 90 minutes each, about 6 learners, ₹1,599/month, inclusive of taxes. For learners whose grammar is fine but who freeze in real time.",
+      "Live speaking under pressure: group discussions, interviews, meetings, client calls and presentations. 3 live classes a week, 70 minutes each, 36 sessions in 3 months, about 6 learners, ₹1,599/month, inclusive of taxes. For learners whose grammar is fine but who freeze in real time.",
     category: "Speak Confidently",
     categoryColor: "brand",
     icon: "headset",
     heroImage: IMG.interactiveSpeaking,
     midImage: IMG.girlReading,
     footerImage: IMG.groupClass,
-    duration: "2 classes a week · 90 min each",
+    duration: "36 sessions · 3 a week · 70 min each",
     durationQualifier:
-      "A 3-month course: 2 live classes a week of 90 minutes. Extendable if you need more time.",
+      "A 3-month course of 36 live sessions: 3 live classes a week of 70 minutes. Extendable if you need more time.",
     format: "Live batch · about 6 learners",
     price: "₹1,599/month",
     liveNote:
@@ -599,11 +609,11 @@ export const COURSES: Record<string, CourseData> = {
     faqs: [
       {
         q: "How often are the classes?",
-        a: "2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
+        a: "3 live classes a week of 70 minutes, 36 sessions in the 3-month course, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
       },
       {
         q: "Is this a Business English course?",
-        a: "It covers the speaking side of Business English. Interactive Speaking (₹1,599/month, inclusive of taxes, 2 live classes a week, about 6 learners) includes team meetings, status updates, client calls, clarifying requirements and presentations with Q&A, as live role-plays. Workplace emails and professional tone are in Intermediate English Communication (₹1,999/month).",
+        a: "It covers the speaking side of Business English. Interactive Speaking (₹1,599/month, inclusive of taxes, 3 live classes a week, about 6 learners) includes team meetings, status updates, client calls, clarifying requirements and presentations with Q&A, as live role-plays. Workplace emails and professional tone are in Intermediate English Communication (₹1,999/month).",
       },
       {
         q: "Do you cover job interviews?",
@@ -615,7 +625,7 @@ export const COURSES: Record<string, CourseData> = {
       },
       {
         q: "How long is the course?",
-        a: "Interactive Speaking is a 3-month course, one theme a month: Confident Conversations, Expanding Expression, then Spontaneous Speaking, ending with a final presentation. If you need more time, you extend it month by month. Progress depends on coming to both classes and speaking between them, so we do not promise a date.",
+        a: "Interactive Speaking is a 3-month course of 36 live sessions, one theme a month: Confident Conversations, Expanding Expression, then Spontaneous Speaking, ending with a final presentation. If you need more time, you extend it month by month. Progress depends on coming to all three classes and speaking between them, so we do not promise a date.",
       },
       {
         q: "How is this different from practising with an AI speaking app?",
@@ -626,7 +636,7 @@ export const COURSES: Record<string, CourseData> = {
       classBlocks: [
         {
           label: "Communication",
-          minutes: 90,
+          minutes: 70,
           detail:
             "The whole class is speaking reps: no grammar lecture. Reading, public speaking and listening, with you on the mic every block.",
           tone: "indigo",
@@ -638,7 +648,12 @@ export const COURSES: Record<string, CourseData> = {
         { label: "Listening", icon: "headset" },
       ],
       medium: ["In English"],
-      facts: ["3 months, extendable", "2 classes a week", "About 6 learners", "Evening batches"],
+      facts: [
+        "36 sessions in 3 months, extendable",
+        "3 classes a week",
+        "About 6 learners",
+        "Evening batches",
+      ],
       roadmap: [
         {
           from: 1,
@@ -703,6 +718,6 @@ export const COURSES: Record<string, CourseData> = {
       ],
     },
     metaDescription:
-      "For learners whose grammar is fine but who freeze under pressure: group discussions, interviews, meetings. Live online, 2 classes a week.",
+      "For learners whose grammar is fine but who freeze under pressure: group discussions, interviews, meetings. Live online, 3 classes a week.",
   },
 };

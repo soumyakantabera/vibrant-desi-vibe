@@ -22,7 +22,7 @@ const M = LINEUP["intermediate-english"];
  */
 const PATH = "/course-business-english";
 const PUBLISHED = "2026-11-29";
-const UPDATED = "2026-12-24";
+const UPDATED = "2026-12-27";
 
 export const Route = createFileRoute("/course-business-english")({
   component: Page,
@@ -69,7 +69,7 @@ function Page() {
           Business English for work. <span className="text-sunshine">Meetings, calls, emails.</span>
         </>
       }
-      standfirst={`Taught live in ${S.name} (${S.monthly}) and ${M.name} (${M.monthly}). 2 classes a week, about 6 in a batch.`}
+      standfirst={`Taught live in ${S.name} (${S.monthly}) and ${M.name} (${M.monthly}). 3 classes a week, about 6 in a batch.`}
       snapshot={<DeskPlanner />}
       heroImage={IMG.businessEnglish}
       heroAlt="Indian professional speaking in a live online Business English class"

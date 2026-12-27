@@ -12,10 +12,10 @@ export const body: ArticleBody = [
     caption: "Live classes in each course. Fees include taxes.",
     head: ["Course", "Live classes a week", "Fee"],
     rows: [
-      ["Basic Spoken English", "2 of 90 minutes", "₹1,199/month"],
-      ["Communication Fundamentals", "3 of 60 minutes", "₹1,399/month"],
-      ["Interactive Speaking", "2 of 90 minutes", "₹1,599/month"],
-      ["Intermediate English Communication", "2 of 90 minutes", "₹1,999/month"],
+      ["Basic Spoken English", "3 of 70 minutes", "₹1,199/month"],
+      ["Communication Fundamentals", "3 of 70 minutes", "₹1,399/month"],
+      ["Interactive Speaking", "3 of 70 minutes", "₹1,599/month"],
+      ["Intermediate English Communication", "3 of 70 minutes", "₹1,999/month"],
       ["GDPI & Interview Preparation", "13 classes in 4 weeks", "₹4,999 in all"],
     ],
   },
@@ -40,7 +40,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "The last one decides most cases. Look at your past two weeks and count the evenings you were actually free. If it was two or three, a daily batch means missed classes you have paid for.",
+    text: "The last one decides most cases. Look at your past two weeks and count the evenings you were actually free. If it was three or four, a daily batch means missed classes you have paid for.",
   },
   { t: "h2", text: "Which one suits you?" },
   {
@@ -53,7 +53,7 @@ export const body: ArticleBody = [
         exit: "Choose a daily class somewhere else. We do not have one.",
       },
       {
-        q: "Can you attend 2 or 3 fixed classes a week?",
+        q: "Can you attend 3 fixed classes a week?",
         exitOn: "no",
         exit: "Wait until you can. Paying now will not help you.",
       },

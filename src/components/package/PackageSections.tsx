@@ -203,7 +203,7 @@ export function PackageStrip({ bare = false }: { bare?: boolean }) {
     {
       key: "live",
       title: "Live classes",
-      body: "2 or 3 a week · about 6 learners · same teacher.",
+      body: "3 a week · about 6 learners · same teacher.",
     },
     {
       key: "portal",
@@ -345,7 +345,7 @@ export function WeekStrip() {
           eyebrow="A week with Learn With Smile"
           title={
             <>
-              Not “just 2 classes”. <span className="text-brand">English every day.</span>
+              Not “just 3 classes”. <span className="text-brand">English every day.</span>
             </>
           }
           sub="The live classes build the habit. Between them, practise in Bolo whenever you want, and every week your teacher reviews your reading and speaking, so nothing fades between classes."
@@ -975,17 +975,17 @@ export function MarketCompare() {
               </h3>
             </div>
             <p className="mb-4 mt-2 text-sm text-ink/70">
-              Up to 2 classes a week. Daily exercises come on top of this.
+              3 classes a week. Daily exercises come on top of this.
             </p>
             <LineDuo
-              title="Cumulative speaking hours over four months of about 3 live hours a week: about 7.5 in a batch of about 6, about 1.25 in a 30-learner room."
+              title="Cumulative speaking hours over four months of about 3.5 live hours a week: about 9 in a batch of about 6, about 1.5 in a 30-learner room."
               labels={["M1", "M2", "M3", "M4"]}
               a={[0.25, 0.5, 0.75, 1]}
               b={[0.04, 0.08, 0.13, 0.17]}
               aLabel="Batch of about 6"
               bLabel="30-learner room"
-              aEnd="≈ 7–8 hours"
-              bEnd="≈ 1–1.5 hours"
+              aEnd="≈ 8–10 hours"
+              bEnd="≈ 1–2 hours"
             />
           </div>
         </div>
@@ -1085,7 +1085,7 @@ const PLAN_COPY: Record<FeeSlug, PlanCopy> = {
     for: "You cannot make simple English sentences yet and want help in Hindi or Bengali.",
     highlights: [
       "Explained in Hindi or Bengali, spoken in English",
-      "30 minutes of grammar, then an hour of speaking",
+      "20 minutes of grammar, then 50 minutes of speaking",
       "Introduce yourself, talk about your day, make a call",
     ],
     path: "/course-spoken-english",
@@ -1123,7 +1123,7 @@ const PLAN_COPY: Record<FeeSlug, PlanCopy> = {
     image: IMG.interactiveSpeaking,
     for: "You know the words but freeze: in a chat, a meeting or a client call.",
     highlights: [
-      "90 minutes of speaking: no grammar lecture",
+      "70 minutes of speaking: no grammar lecture",
       "Team meetings, status updates, client calls",
       "Interview rounds: 90-second pitch, HR, STAR",
     ],

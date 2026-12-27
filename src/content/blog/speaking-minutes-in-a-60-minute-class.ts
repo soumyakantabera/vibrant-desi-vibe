@@ -9,7 +9,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "The formula" },
   {
     t: "p",
-    text: "Teacher talk + instructions + one example ≈ 15–20 minutes of a 60-minute hour. The remaining **40–45 minutes** is the speaking pool. Divide by the number of learners who actually get a turn.",
+    text: "Teacher talk + instructions + one example ≈ 15–20 minutes of a 60-minute hour. The remaining **40–45 minutes** is the speaking pool. Divide by the number of learners who actually get a turn. We use 60 minutes so you can compare any two classes. Our own classes are 70 minutes, which is about 9–12 minutes for you.",
   },
   {
     t: "table",
@@ -55,39 +55,39 @@ export const body: ArticleBody = [
 
   {
     t: "p",
-    text: "Over **4 months at about 3 live hours a week** (3 classes of 60 minutes, or 2 of 90) that is roughly **50 hours of class**. Your spoken minutes:",
+    text: "Over **4 months at 3.5 live hours a week** (3 classes of 70 minutes) that is roughly **60 hours of class**. Your spoken minutes:",
   },
   {
     t: "ul",
     items: [
-      "About 6 learners → about **7–8 hours of you speaking** in 4 months.",
-      "30-student room → about **1–1.5 hours of you speaking** in 4 months.",
+      "About 6 learners → about **8–10 hours of you speaking** in 4 months.",
+      "30-student room → about **1–2 hours of you speaking** in 4 months.",
       "1:1 every day at 25 min → you can hit 5 hours in **two weeks**. Different product: no classmates, no course plan.",
     ],
   },
   {
     t: "bars",
-    title: "Hours you speak in 4 months of class (about 50 class hours)",
+    title: "Hours you speak in 4 months of class (about 60 class hours)",
     unit: "hours",
     rows: [
       {
         label: "Batch of about 6 learners",
-        low: 7,
-        value: 8,
-        display: "about 7–8 hours",
+        low: 8,
+        value: 10,
+        display: "about 8–10 hours",
         ours: true,
       },
-      { label: "30-student room", low: 1, value: 1.5, display: "about 1–1.5 hours" },
+      { label: "30-student room", low: 1, value: 2, display: "about 1–2 hours" },
     ],
-    max: 8,
-    say: "Same 50 hours of class. Several times more of it is you speaking.",
-    source: "The per-class estimates above, over about 3 live hours a week for 4 months.",
+    max: 10,
+    say: "Same 60 hours of class. Several times more of it is you speaking.",
+    source: "The per-class estimates above, over 3.5 live hours a week for 4 months.",
   },
 
   { t: "h2", text: "What the institutes are actually selling" },
   {
     t: "p",
-    text: "Franchise classrooms in Kolkata, Pune, Chennai (Veta-style 2–4 months, ₹3,500–₹10,000) sell **presence**. Exam shops (EEC-style spoken English around ₹7,500) sell **a visa stack**. Native apps sell **minutes**. We sell **minutes + a course plan**, 2 or 3 live classes a week, from ₹1,199/month inclusive of taxes, with about 6 learners per batch.",
+    text: "Franchise classrooms in Kolkata, Pune, Chennai (Veta-style 2–4 months, ₹3,500–₹10,000) sell **presence**. Exam shops (EEC-style spoken English around ₹7,500) sell **a visa stack**. Native apps sell **minutes**. We sell **minutes + a course plan**, 3 live classes a week, from ₹1,199/month inclusive of taxes, with about 6 learners per batch.",
   },
   {
     t: "p",
@@ -107,7 +107,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Cost per speaking minute, roughly" },
   {
     t: "p",
-    text: "A ₹1,399/month batch of around 6, twelve 60-minute classes a month, is about 8–10 minutes of you per hour: 96–120 minutes of you a month. That is roughly ₹12–₹15 a speaking minute, inclusive of taxes, plus hearing five classmates and a teacher correcting the same mistake every week. A 30-student ₹2,000/month room can be more expensive per minute you actually spoke. 1:1 at ₹108/15 min is ~₹7 a minute and has no course plan. Pick the unit you are buying.",
+    text: "A ₹1,399/month batch of around 6, twelve 70-minute classes a month, is about 8–10 minutes of you per hour: 112–140 minutes of you a month. That is roughly ₹10–₹12 a speaking minute, inclusive of taxes, plus hearing five classmates and a teacher correcting the same mistake every week. A 30-student ₹2,000/month room can be more expensive per minute you actually spoke. 1:1 at ₹108/15 min is ~₹7 a minute and has no course plan. Pick the unit you are buying.",
   },
   { t: "h2", text: "Online vs a city classroom" },
   {

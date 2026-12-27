@@ -135,7 +135,7 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "What a class adds is the two things a friend usually cannot: someone who corrects the same error every week until it disappears, and a group where speaking is compulsory rather than optional. Our batches usually have around six learners, so everyone speaks in every class. In a thirty-student batch you would speak once a week and listen for the rest, which is not very different from listening to a recording. If you want that structure, [Interactive Speaking](/course-interactive-speaking) is 2 classes a week of nothing but this, and [Communication Fundamentals](/course-communication-fundamentals) builds the sentences underneath it first.",
+    text: "What a class adds is the two things a friend usually cannot: someone who corrects the same error every week until it disappears, and a group where speaking is compulsory rather than optional. Our batches usually have around six learners, so everyone speaks in every class. In a thirty-student batch you would speak once a week and listen for the rest, which is not very different from listening to a recording. If you want that structure, [Interactive Speaking](/course-interactive-speaking) is 3 classes a week of nothing but this, and [Communication Fundamentals](/course-communication-fundamentals) builds the sentences underneath it first.",
   },
   {
     t: "p",

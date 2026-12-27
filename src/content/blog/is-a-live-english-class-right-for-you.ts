@@ -52,7 +52,7 @@ export const body: ArticleBody = [
     rows: [
       [
         "A class every day",
-        "We have 2 or 3 live classes a week. Between them you can use Bolo whenever you like.",
+        "We have 3 live classes a week. Between them you can use Bolo whenever you like.",
       ],
       [
         "Someone to make you practise daily",

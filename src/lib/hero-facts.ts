@@ -8,12 +8,10 @@ import { RATING } from "@/lib/rating";
  * office English), and makes sense read alone. Never a count of our
  * own courses, guides or articles: it tells a visitor nothing.
  */
-const months = Object.values(LINEUP).flatMap((c) => c.months ?? []);
-
 /* What sets us apart comes first: the room, not the price (STRATEGY-JAN-MAR-2027.md). */
 export const ROOM_FACT: HeroStat = {
-  value: "Small batch",
-  label: "about 6 people who answer you back",
+  value: "About 6 people",
+  label: "in your batch, who answer you back",
 };
 
 export const TEACHER_FACT: HeroStat = {
@@ -22,8 +20,8 @@ export const TEACHER_FACT: HeroStat = {
 };
 
 export const SPEAK_FACT: HeroStat = {
-  value: "You speak",
-  label: "in every class, not just listen",
+  value: "8–10 minutes",
+  label: "you speak per class hour, our estimate",
 };
 
 export const FEE_FACT: HeroStat = {
@@ -32,8 +30,8 @@ export const FEE_FACT: HeroStat = {
 };
 
 export const LENGTH_FACT: HeroStat = {
-  value: `${Math.min(...months)} to ${Math.max(...months)} months`,
-  label: "to finish a spoken English course",
+  value: `${LINEUP["spoken-english"].sessions} sessions`,
+  label: `of 70 min in 3 months, or ${LINEUP["intermediate-english"].sessions} in 4`,
 };
 
 export const RATING_FACT: HeroStat = {

@@ -59,7 +59,7 @@ export function courseSeo(d: CourseData) {
   const ogImage = extra?.ogImage ?? "/og/default.jpg";
   const teacher = educatorForCourse(d.feeSlug ?? d.slug) ?? EDUCATORS.sunanda;
 
-  // Batch days and total sessions vary. Do not turn the visible maximum of two
+  // Batch days vary. Do not turn the visible three
   // classes per week into an exact repeatCount or invent a future batch date.
   // Course list markup does not require a made-up recurring schedule.
   const courseInstance: Record<string, unknown> = {

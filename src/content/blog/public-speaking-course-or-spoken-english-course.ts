@@ -82,7 +82,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Where presentations fit in our courses" },
   {
     t: "p",
-    text: "[Interactive Speaking](/course-interactive-speaking) (3 months, ₹1,599/month, inclusive of taxes) includes presenting your work and taking questions in a batch of about 6, after meetings, calls and debates. [Intermediate English Communication](/course-intermediate-english) (4 months, ₹1,999/month) ends with a 2–3 minute presentation. For structuring a work presentation, see [English for presentations](/english-for-presentations-india).",
+    text: "[Interactive Speaking](/course-interactive-speaking) (36 sessions in 3 months, ₹1,599/month, inclusive of taxes) includes presenting your work and taking questions in a batch of about 6, after meetings, calls and debates. [Intermediate English Communication](/course-intermediate-english) (48 sessions in 4 months, ₹1,999/month) ends with a 2–3 minute presentation. For structuring a work presentation, see [English for presentations](/english-for-presentations-india).",
   },
   {
     t: "table",
@@ -108,7 +108,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "What it takes" },
   {
     t: "p",
-    text: "Up to two 90-minute live classes a week, presenting in front of the batch, and practice between classes whenever you have time. How fast you improve depends on how much you speak, so we do not promise a date.",
+    text: "Three 70-minute live classes a week, presenting in front of the batch, and practice between classes whenever you have time. How fast you improve depends on how much you speak, so we do not promise a date.",
   },
   {
     t: "cta",

@@ -15,8 +15,8 @@ export const DEMO_SESSION = {
   slug: "demo-session" as const,
   path: "/course-demo-session" as const,
   title: "Demo Class",
-  /** One class of the placed course: 60 min (Fundamentals) or 90 min (the others). */
-  minutes: { "communication-fundamentals": 60, other: 90 },
+  /** One class of the placed course. Every monthly course has 70-minute classes. */
+  minutes: 70,
   inr: 199,
   price: "₹199",
   scheduleWithinHours: 72,
@@ -31,7 +31,7 @@ export const DEMO_SESSION = {
 export const DEMO_FAQS: { q: string; a: string }[] = [
   {
     q: "What do I actually sit in?",
-    a: "One real live class of the course a teacher placed you in, with a batch of about 6. It is the class enrolled learners attend, not a counselling call and not a recording: 60 minutes in Communication Fundamentals, 90 minutes in the other courses.",
+    a: "One real live class of the course a teacher placed you in, with a batch of about 6. It is the class enrolled learners attend, not a counselling call and not a recording. It is 70 minutes long.",
   },
   {
     q: "How much is the Demo Class?",

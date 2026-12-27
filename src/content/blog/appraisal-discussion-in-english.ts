@@ -102,7 +102,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "**You know your results but go silent after the first reply:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month, a 3-month course, so start well before the review.",
+      "**You know your results but go silent after the first reply:** [Interactive Speaking](/course-interactive-speaking), ₹1,599/month, a 3-month course of 36 live sessions, so start well before the review.",
       "**Your self-appraisal form and emails have repeated grammar mistakes:** [Intermediate English Communication](/course-intermediate-english), ₹1,999/month.",
       "**Your review is this week:** no course will change it in time. Prepare the three results and practise once with a friend.",
     ],

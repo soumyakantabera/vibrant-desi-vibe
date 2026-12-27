@@ -64,7 +64,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       },
     ],
     headline:
-      "Takes learners at around B1 to accurate, professional English: a 4-month course, extendable if you need more time.",
+      "Takes learners at around B1 to accurate, professional English: a 4-month course of 48 live sessions, extendable if you need more time.",
     sharedLine: {
       "gdpi-preparation":
         "Works on the English inside your answers, so they come out accurate and complete, not just fast.",
@@ -223,7 +223,7 @@ export const EDUCATORS: Record<EducatorId, Educator> = {
       "gdpi-preparation":
         "Runs group discussions, HR rounds and mock panels, so your first real panel is not your first one.",
     },
-    bio: 'Sneha C. teaches Basic Spoken English at Learn With Smile, for learners who are starting from their first sentences. She explains in Hindi or Bengali and you speak in English, in 2 live classes a week with about 6 learners. She corrects the slips Hindi and Bengali speakers often make, such as mixing up he and she, "I am having" for "I have", and word-for-word translation. She also teaches GDPI & Interview Preparation with Aryakanya H. and lead educator Sunanda Dey, in batches of 6–8, where the rounds and the feedback are in English.',
+    bio: 'Sneha C. teaches Basic Spoken English at Learn With Smile, for learners who are starting from their first sentences. She explains in Hindi or Bengali and you speak in English, in 3 live classes a week with about 6 learners. She corrects the slips Hindi and Bengali speakers often make, such as mixing up he and she, "I am having" for "I have", and word-for-word translation. She also teaches GDPI & Interview Preparation with Aryakanya H. and lead educator Sunanda Dey, in batches of 6–8, where the rounds and the feedback are in English.',
     background: [
       "Trained in the Learn With Smile live-class method",
       "Fluent in English, Hindi and Bengali",

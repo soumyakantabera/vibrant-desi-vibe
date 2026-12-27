@@ -59,7 +59,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Which class" },
   {
     t: "p",
-    text: "If you can already chat and the deck is the problem → Interactive Speaking, 3 months, ₹1,599/mo. If you freeze before slide one → Interactive, 3 months, ₹1,599/mo. If you present with the same grammar mistakes → [Intermediate English Communication](/course-intermediate-english), 4 months, ₹1,999/mo. If everyday sentences are still the gap → Communication Fundamentals, 3 months, ₹1,399/mo, then come back to decks. [Which class do I need?](/spoken-business-or-interactive-english).",
+    text: "If you can already chat and the deck is the problem → Interactive Speaking, 36 sessions in 3 months, ₹1,599/mo. If you freeze before slide one → Interactive, 36 sessions in 3 months, ₹1,599/mo. If you present with the same grammar mistakes → [Intermediate English Communication](/course-intermediate-english), 48 sessions in 4 months, ₹1,999/mo. If everyday sentences are still the gap → Communication Fundamentals, 36 sessions in 3 months, ₹1,399/mo, then come back to decks. [Which class do I need?](/spoken-business-or-interactive-english).",
   },
   {
     t: "p",

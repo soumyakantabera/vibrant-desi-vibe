@@ -7,7 +7,7 @@ import { PAGES, abs, pageHead } from "@/lib/seo";
 import { body } from "@/content/pages/workplace";
 
 const PATH = "/workplace-english-course-online-india";
-const UPDATED = "2026-12-24";
+const UPDATED = "2026-12-27";
 
 export const Route = createFileRoute("/workplace-english-course-online-india")({
   component: Page,

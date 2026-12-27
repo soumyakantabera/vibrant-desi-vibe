@@ -524,7 +524,7 @@ export function CourseLadder({ highlight }: { highlight?: string }) {
                       </span>
                       {" · "}
                       {facts
-                        ? `${facts.perWeek} classes a week · ${facts.stayShort}`
+                        ? `${facts.sessions} sessions · ${facts.stayShort}`
                         : r.course.duration}
                     </div>
                     <div className="hidden text-xs text-ink/75 md:block">{r.who}</div>

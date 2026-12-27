@@ -113,7 +113,7 @@ export function FeeStrip({ waMessage }: { waMessage?: string }) {
       <p className="mt-1 text-sm leading-relaxed text-ink/85">
         {fee.work
           ? `Live online classes, ${fee.batch}, the same teacher. ${fee.sentence} ${VOICE_NOTE_LINE}`
-          : `Live online classes 2 or 3 times a week, about 6 per batch, the same teacher. ${fee.sentence} ${VOICE_NOTE_LINE}`}
+          : `Live online classes 3 times a week, about 6 per batch, the same teacher. ${fee.sentence} ${VOICE_NOTE_LINE}`}
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <WaButton

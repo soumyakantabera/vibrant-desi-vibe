@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/Icon";
-import { TiltStage } from "@/components/snapshots/TiltStage";
+import { TiltStage, courseTotal } from "@/components/snapshots/TiltStage";
 import { COURSE_COLOR, FROM_FEE, LINEUP, LINEUP_ORDER } from "@/lib/fees";
 import { LEVEL_MAX, LEVEL_OPTIONS, bandFor } from "@/lib/level-test";
 
@@ -22,9 +22,7 @@ export function MetroMap() {
             <li key={slug} style={{ "--line": `var(--tile-${COURSE_COLOR[slug]})` } as never}>
               <Link to={c.path}>
                 <b>{c.name}</b>
-                <span>
-                  {c.perWeek ? `${c.perWeek} classes a week · ${c.stayShort}` : c.formatShort}
-                </span>
+                <span>{c.perWeek ? `${c.sessions} sessions · ${c.stayShort}` : c.formatShort}</span>
               </Link>
             </li>
           );
@@ -103,7 +101,7 @@ export function OmrSheet() {
 export function HonestBill() {
   const c = LINEUP["spoken-english"];
   const rows: [string, string][] = [
-    [`${c.perMonth} live classes, ${c.classMinutes} min`, "included"],
+    [`${c.perWeek} live classes a week, ${c.classMinutes} min`, "included"],
     ["Same teacher, about 6 in a batch", "included"],
     ["Bolo practice app", "included"],
     ["Weekly review by your teacher", "included"],
@@ -111,7 +109,12 @@ export function HonestBill() {
     ["Taxes", "included"],
   ];
   return (
-    <TiltStage back="sun" card="bill" label="What one month's fee includes, as a bill">
+    <TiltStage
+      back="sun"
+      card="bill"
+      total={courseTotal("spoken-english")}
+      label="What one month's fee includes, as a bill"
+    >
       <div className="bill-paper">
         <p className="bill-head">
           <b>Learn With Smile</b>
@@ -277,7 +280,13 @@ export function FrontPage({
 export function PrescriptionPad() {
   const c = LINEUP["communication-fundamentals"];
   return (
-    <TiltStage back="red" lean="left" card="pad" label="An example of what the teacher tells you">
+    <TiltStage
+      back="red"
+      lean="left"
+      card="pad"
+      total={courseTotal("communication-fundamentals")}
+      label="An example of what the teacher tells you"
+    >
       <p className="pad-head">
         <b>Your English, checked</b>
         <span>Example</span>
@@ -316,9 +325,19 @@ export function PrescriptionPad() {
 
 /* --------------------------------------------- Demo Class: admit one */
 
+const DEMO_TOTAL = [
+  { big: "1 class", small: "live, before you join" },
+  { big: "70 min", small: "start to end" },
+] as const;
+
 export function AdmitOne() {
   return (
-    <TiltStage back="red" card="admit" label="A ticket for one seat in a live class">
+    <TiltStage
+      back="red"
+      card="admit"
+      total={DEMO_TOTAL}
+      label="A ticket for one seat in a live class"
+    >
       <div className="admit-main">
         <p className="admit-kicker">Live class · one seat</p>
         <p className="admit-big">
@@ -337,7 +356,7 @@ export function AdmitOne() {
           </div>
           <div>
             <dt>Runs</dt>
-            <dd>60 or 90 min</dd>
+            <dd>70 min</dd>
           </div>
         </dl>
       </div>

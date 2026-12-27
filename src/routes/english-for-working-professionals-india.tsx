@@ -8,7 +8,7 @@ import { body } from "@/content/pages/working-professionals";
 
 const PATH = "/english-for-working-professionals-india";
 const PUBLISHED = "2026-09-02";
-const UPDATED = "2026-12-24";
+const UPDATED = "2026-12-27";
 
 export const Route = createFileRoute("/english-for-working-professionals-india")({
   component: Page,
@@ -52,7 +52,7 @@ function Page() {
           <span className="text-sunshine">Live, after office.</span>
         </>
       }
-      standfirst="Freeze in meetings? Interactive Speaking, ₹1,599/month. Same grammar mistakes? Intermediate, ₹1,999/month. Afternoon, evening and night batches, 2 classes a week."
+      standfirst="Freeze in meetings? Interactive Speaking, ₹1,599/month. Same grammar mistakes? Intermediate, ₹1,999/month. Afternoon, evening and night batches, 3 classes a week."
       heroImage={IMG.studentLaptop}
       heroAlt="Working professional in an evening live English class"
       lastUpdated={UPDATED}

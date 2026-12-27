@@ -14,19 +14,19 @@ export const body: ArticleBody = [
       [
         "You cannot finish a sentence / freeze in shops and calls",
         "Communication Fundamentals",
-        "₹1,399/mo, 3 classes a week, about 6 learners",
-        "3-month course, extendable",
+        "₹1,399/mo, 36 sessions, 3 classes a week, about 6 learners",
+        "3-month course of 36 live sessions, extendable",
       ],
       [
         "You can chat, but meetings and client calls go silent",
         "Interactive Speaking (meetings, client calls)",
-        "₹1,599/mo, 3 months, about 6 learners",
+        "₹1,599/mo, 36 sessions in 3 months, about 6 learners",
         "Work talk in ~3 months",
       ],
       [
         "You freeze only when speaking, grammar is fine",
         "Interactive Speaking",
-        "₹1,599/mo, 3 months, about 6 learners",
+        "₹1,599/mo, 36 sessions in 3 months, about 6 learners",
         "Hesitation, not knowledge",
       ],
       [

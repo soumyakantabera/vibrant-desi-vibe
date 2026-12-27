@@ -70,7 +70,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "Can I prepare for a BPO job if I studied in a Hindi or Bengali school?",
-        a: "Yes, if you understand English when you read or hear it. Communication Fundamentals is taught in English, and the teacher can explain a hard point in Hindi or Bengali when needed. ₹1,399/month, 3 live classes a week, about 6 learners, practice in the Bolo app between classes. Take the 1-minute level check, then book a course consultation.",
+        a: "Yes, if you understand English when you read or hear it. Communication Fundamentals is taught in English, and the teacher can explain a hard point in Hindi or Bengali when needed. ₹1,399/month, 36 sessions, 3 live classes a week, about 6 learners, practice in the Bolo app between classes. Take the 1-minute level check, then book a course consultation.",
       },
       {
         q: "Do you guarantee a BPO job?",
@@ -92,7 +92,7 @@ export const NEEDS: Record<NeedKey, Need> = {
     standfirst:
       "Your code works. Now explain the delay, the design or the bug to someone who did not write it. For working engineers, and for freshers facing the communication round.",
     shortAnswer:
-      "To speak clearly as an engineer, say the result first, then the reason, then the next step, and leave the technical detail for questions. If you freeze in standups, demos and client calls, take Interactive Speaking (₹1,599/month, 3 months). If the same grammar mistakes repeat, Intermediate English Communication (₹1,999/month, 4 months). For an interview within weeks, GDPI & Interview Preparation (₹4,999, 1 month).",
+      "To speak clearly as an engineer, say the result first, then the reason, then the next step, and leave the technical detail for questions. If you freeze in standups, demos and client calls, take Interactive Speaking (₹1,599/month, 36 sessions in 3 months). If the same grammar mistakes repeat, Intermediate English Communication (₹1,999/month, 48 sessions in 4 months). For an interview within weeks, GDPI & Interview Preparation (₹4,999, 1 month).",
     course: { path: "/course-interactive-speaking", name: "Interactive Speaking" },
     keywords: [
       "english for software engineers india",
@@ -103,7 +103,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       "english for it professionals online class",
     ],
     summary:
-      "Guide: English for software engineers and IT/GCC freshers in India. Communication assessments appear early in campus and lateral drives (some employers add Versant after aptitude), HR rounds ask you to explain your project in English, and the job runs on standups and client calls. Learn With Smile: Interactive Speaking ₹1,599/month (3 months), GDPI & Interview Preparation ₹4,999 (1 month), about 6 per batch.",
+      "Guide: English for software engineers and IT/GCC freshers in India. Communication assessments appear early in campus and lateral drives (some employers add Versant after aptitude), HR rounds ask you to explain your project in English, and the job runs on standups and client calls. Learn With Smile: Interactive Speaking ₹1,599/month (36 sessions in 3 months), GDPI & Interview Preparation ₹4,999 (1 month), about 6 per batch.",
     waMessage:
       "Hi, I am a software engineer / IT fresher. I want to speak better English in interviews and standups.",
     faqs: [
@@ -117,7 +117,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "Which Learn With Smile course is best for software engineers?",
-        a: "Interactive Speaking (3 months, ₹1,599/month, about 6 learners) for standups, demos and client calls; Intermediate English Communication (4 months, ₹1,999/month) if you speak easily but the same grammar mistakes repeat; GDPI & Interview Preparation (1 month, ₹4,999) if the interview is the only gap. Every course includes the Bolo practice app and a weekly teacher review.",
+        a: "Interactive Speaking (36 sessions in 3 months, ₹1,599/month, about 6 learners) for standups, demos and client calls; Intermediate English Communication (48 sessions in 4 months, ₹1,999/month) if you speak easily but the same grammar mistakes repeat; GDPI & Interview Preparation (1 month, ₹4,999) if the interview is the only gap. Every course includes the Bolo practice app and a weekly teacher review.",
       },
       {
         q: "Will this guarantee a placement?",
@@ -139,7 +139,7 @@ export const NEEDS: Record<NeedKey, Need> = {
     standfirst:
       "For data and business analysts. Your SQL can be perfect, but if the meeting does not understand the number, it moves on without you.",
     shortAnswer:
-      "Say four things in order: what changed, why, so what, and the next step. Start with the meaning, not the chart. If you know the insight but freeze when people ask questions, take Interactive Speaking (₹1,599/month, 3 months, about 6 learners). If your grammar slips while you explain, Intermediate English Communication (₹1,999/month, 4 months).",
+      "Say four things in order: what changed, why, so what, and the next step. Start with the meaning, not the chart. If you know the insight but freeze when people ask questions, take Interactive Speaking (₹1,599/month, 36 sessions in 3 months, about 6 learners). If your grammar slips while you explain, Intermediate English Communication (₹1,999/month, 48 sessions in 4 months).",
     course: { path: "/course-interactive-speaking", name: "Interactive Speaking" },
     keywords: [
       "english for data analysts",
@@ -149,13 +149,13 @@ export const NEEDS: Record<NeedKey, Need> = {
       "present dashboard to stakeholders english",
     ],
     summary:
-      "Guide: English for data and business analysts in India. Explain an insight in one sentence (what changed, why, so what, next step) to non-technical stakeholders, in interviews, reviews and client calls. Learn With Smile Interactive Speaking: 3 months, ₹1,599/month, about 6 per batch, Bolo practice app included.",
+      "Guide: English for data and business analysts in India. Explain an insight in one sentence (what changed, why, so what, next step) to non-technical stakeholders, in interviews, reviews and client calls. Learn With Smile Interactive Speaking: 36 sessions in 3 months, ₹1,599/month, about 6 per batch, Bolo practice app included.",
     waMessage:
       "Hi, I work (or want to work) as an analyst. I want to explain my work better in English.",
     faqs: [
       {
         q: "How can a data analyst improve English communication?",
-        a: "Practise turning one chart into one sentence for a non-technical listener: what changed, why, so what, and the next step. Say it out loud, record it, and get feedback. Learn With Smile's Interactive Speaking (3 months, ₹1,599/month) does this live in a batch of about 6, with weekly teacher review in the Bolo app.",
+        a: "Practise turning one chart into one sentence for a non-technical listener: what changed, why, so what, and the next step. Say it out loud, record it, and get feedback. Learn With Smile's Interactive Speaking (36 sessions in 3 months, ₹1,599/month) does this live in a batch of about 6, with weekly teacher review in the Bolo app.",
       },
       {
         q: "Is workplace English practice useful for analyst interviews?",
@@ -268,7 +268,7 @@ export const NEEDS: Record<NeedKey, Need> = {
       },
       {
         q: "I studied in a Hindi or Bengali school. Am I behind for placements?",
-        a: "You are behind on practice, not on ability. Communication Fundamentals (₹1,399/month, 3 live classes a week) brushes up the basics and gets you speaking in full sentences; the teacher can explain in Hindi or Bengali when needed.",
+        a: "You are behind on practice, not on ability. Communication Fundamentals (₹1,399/month, 36 sessions, 3 live classes a week) brushes up the basics and gets you speaking in full sentences; the teacher can explain in Hindi or Bengali when needed.",
       },
     ],
   },

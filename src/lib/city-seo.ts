@@ -2,7 +2,7 @@ import { CITIES, cityFaqs, cityFromFee } from "@/lib/cities";
 import type { PageSeo } from "@/lib/seo";
 
 /** City pages last changed: rebuilt around one local problem per city. */
-const CITY_UPDATED = "2026-12-26";
+const CITY_UPDATED = "2026-12-27";
 
 export function cityPage(city: (typeof CITIES)[number]): PageSeo {
   const name = city.name.toLowerCase();

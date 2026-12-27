@@ -80,14 +80,14 @@ export const HINDI_COURSE = course("hi", {
   heroImage: IMG.spokenEnglish,
   midImage: IMG.womanLaptop,
   waDemo:
-    "Namaste, mujhe Basic Spoken English (Hindi se English) join karna hai. Mera goal: ___. Mera sheher: ___. Hafte mein 2 live class: haan / nahi.",
+    "Namaste, mujhe Basic Spoken English (Hindi se English) join karna hai. Mera goal: ___. Mera sheher: ___. Hafte mein 3 live class: haan / nahi.",
 });
 
 export const BENGALI_COURSE = course("bn", {
   heroImage: IMG.womanLaptop,
   midImage: IMG.spokenEnglish,
   waDemo:
-    "Nomoskar, ami Basic Spoken English (Bangla theke English) join korte chai. Amar goal: ___. Amar shohor: ___. Shoptahe 2to live class: hyan / na.",
+    "Nomoskar, ami Basic Spoken English (Bangla theke English) join korte chai. Amar goal: ___. Amar shohor: ___. Shoptahe 3te live class: hyan / na.",
 });
 
 export const LANGUAGE_COURSES: Record<string, LanguageCourse> = {

@@ -45,7 +45,7 @@ export const body: ArticleBody = [
     t: "ul",
     items: [
       "**A real situation from your week.** Bring the stand-up, the client call or the review meeting you have coming up. The class practises that.",
-      `**Speaking for most of the class.** In ${S.name}, the full 90 minutes is role-plays, short presentations and discussions in a batch of about 6, so everyone speaks many times.`,
+      `**Speaking for most of the class.** In ${S.name}, the full 70 minutes is role-plays, short presentations and discussions in a batch of about 6, so everyone speaks many times.`,
       "**One fix at a time.** The teacher picks the one habit that costs you most, such as long openings, numbers said once, or no clear next step, and you drill it.",
       "**Practice between classes, when you want.** Practice materials and the Bolo app, with a weekly teacher review of what you record.",
     ],
@@ -80,7 +80,7 @@ export const body: ArticleBody = [
   {
     t: "ul",
     items: [
-      "Anyone who cannot attend a scheduled live class twice a week, for example on rotating shifts. A self-paced course or a 1:1 tutor fits better.",
+      "Anyone who cannot attend a scheduled live class three times a week, for example on rotating shifts. A self-paced course or a 1:1 tutor fits better.",
       "Anyone who wants a daily class, a certificate, an IELTS or PTE score, or a promised job or salary. We do not sell those.",
       "Anyone who wants only private classes. See [how one-to-one options compare](/english-institute-comparison-india).",
       "Company-wide training with its own syllabus and reports. Message us first; we will tell you honestly whether a batch fits.",

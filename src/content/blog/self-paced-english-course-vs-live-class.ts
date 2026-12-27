@@ -74,23 +74,23 @@ export const body: ArticleBody = [
   { t: "h2", text: "Our live courses" },
   {
     t: "table",
-    caption: "Inclusive of taxes. About 6 per batch, 90-minute classes, up to 2 a week.",
+    caption: "Inclusive of taxes. About 6 per batch, 70-minute classes, 3 a week.",
     head: ["After the book or videos, you still…", "Course", "Fee"],
     rows: [
       [
         "cannot say a full sentence without stopping",
         "[Communication Fundamentals](/course-communication-fundamentals)",
-        "₹1,399/month · 3-month course, extendable",
+        "₹1,399/month · 3-month course of 36 live sessions, extendable",
       ],
       [
         "speak with tense errors and fillers",
         "[Intermediate English Communication](/course-intermediate-english)",
-        "₹1,999/month · 4 months",
+        "₹1,999/month · 48 sessions in 4 months",
       ],
       [
         "freeze in meetings or calls",
         "[Interactive Speaking](/course-interactive-speaking)",
-        "₹1,599/month · 3 months",
+        "₹1,599/month · 36 sessions in 3 months",
       ],
       [
         "freeze only in interviews",

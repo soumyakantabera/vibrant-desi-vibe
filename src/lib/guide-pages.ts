@@ -39,7 +39,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
       { name: "Level check", path: LEVEL_TEST_PATH },
     ],
     summary:
-      "The 1-minute spoken English self-check: 4 can-do questions scored 2/1/0 (out of 8), then goal, deadline and whether you can attend 2 or 3 fixed live classes a week. Seven taps. 0–2 around A1 → Basic Spoken English ₹1,199/month; 3–4 around A2 → Communication Fundamentals ₹1,399/month; 5–6 around B1 → Intermediate English Communication ₹1,999/month; 7–8 around B1+ to B2 → Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) for an interview within 3 months. The result opens WhatsApp with every answer written in: book a live course consultation or send a 2-minute voice note for a teacher's review within 24 hours. A rough level, not a certificate. English only.",
+      "The 1-minute spoken English self-check: 4 can-do questions scored 2/1/0 (out of 8), then goal, deadline and whether you can attend 3 fixed live classes a week. Seven taps. 0–2 around A1 → Basic Spoken English ₹1,199/month; 3–4 around A2 → Communication Fundamentals ₹1,399/month; 5–6 around B1 → Intermediate English Communication ₹1,999/month; 7–8 around B1+ to B2 → Interactive Speaking ₹1,599/month, or GDPI & Interview Preparation ₹4,999 (13 classes in 4 weeks) for an interview within 3 months. The result opens WhatsApp with every answer written in: book a live course consultation or send a 2-minute voice note for a teacher's review within 24 hours. A rough level, not a certificate. English only.",
     faqs: LEVEL_TEST_FAQS,
   },
   [BEFORE_YOU_PAY_PATH]: {
@@ -74,7 +74,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     lang: "hi-IN",
     title: "Spoken English in Hindi | English Bolna Kaise Sikhe",
     description:
-      "English बोलना कैसे सीखें: वाक्य का सही क्रम, हिंदी बोलने वालों की आम गलतियाँ, घर का अभ्यास और 6 महीने का कोर्स। हिंदी में समझाने वाली लाइव क्लास, ₹1,199/माह।",
+      "English बोलना कैसे सीखें: वाक्य का सही क्रम, हिंदी बोलने वालों की आम गलतियाँ, घर का अभ्यास और 3 महीने का कोर्स। हिंदी में समझाने वाली 36 लाइव क्लास, ₹1,199/माह।",
     shortTitle: "Spoken English in Hindi",
     keywords: [
       "spoken english in hindi",
@@ -86,17 +86,17 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.85,
     changefreq: "monthly",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Spoken English in Hindi", path: "/spoken-english-in-hindi" },
     ],
     summary:
-      "Hindi-language guide to speaking English: how a Hindi sentence changes order in English, common mistakes Hindi speakers make, a 15-minute home routine, and when a live class helps. Basic Spoken English is explained in Hindi: 2 × 90-minute live classes a week, 6-month course, ₹1,199/month inclusive of taxes.",
+      "Hindi-language guide to speaking English: how a Hindi sentence changes order in English, common mistakes Hindi speakers make, a 15-minute home routine, and when a live class helps. Basic Spoken English is explained in Hindi: 3 × 70-minute live classes a week, 3-month course of 36 live sessions, ₹1,199/month inclusive of taxes.",
     faqs: [
       {
         q: "English बोलना सीखने में कितना समय लगता है?",
-        a: "शुरुआत कहाँ से है, इस पर निर्भर है। Basic Spoken English 6 महीने का कोर्स है और Communication Fundamentals 3 महीने का; दोनों बढ़ाए जा सकते हैं। 30 दिन में फ़्लुएंसी का दावा विज्ञापन है।",
+        a: "शुरुआत कहाँ से है, इस पर निर्भर है। Basic Spoken English और Communication Fundamentals, दोनों 3 महीने में 36 क्लास के कोर्स हैं; दोनों बढ़ाए जा सकते हैं। 30 दिन में फ़्लुएंसी का दावा विज्ञापन है।",
       },
       {
         q: "English speaking course kitne ka hai?",
@@ -112,7 +112,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
       },
       {
         q: "कौन जॉइन कर सकता है?",
-        a: "भारत में रहने वाले 16 साल या उससे ऊपर के लोग। क्लास लाइव ऑनलाइन है, हफ़्ते में 2 दिन, हर क्लास 90 मिनट। यह रोज़ की क्लास नहीं है।",
+        a: "भारत में रहने वाले 16 साल या उससे ऊपर के लोग। क्लास लाइव ऑनलाइन है, हफ़्ते में 3 दिन, हर क्लास 70 मिनट। यह रोज़ की क्लास नहीं है।",
       },
     ],
   },
@@ -121,7 +121,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     lang: "bn-IN",
     title: "Spoken English in Bengali | English Bolte Shikhun",
     description:
-      "ইংরেজি বলতে শিখুন: বাক্যের সঠিক ক্রম, বাঙালিদের সাধারণ ভুল, বাড়ির অভ্যাস আর 6 মাসের কোর্স। বাংলায় বুঝিয়ে দেওয়া লাইভ অনলাইন ক্লাস, ₹1,199/মাস, ট্যাক্স সহ।",
+      "ইংরেজি বলতে শিখুন: বাক্যের সঠিক ক্রম, বাঙালিদের সাধারণ ভুল, বাড়ির অভ্যাস আর 3 মাসের কোর্স। বাংলায় বুঝিয়ে দেওয়া লাইভ অনলাইন ক্লাস, ₹1,199/মাস, ট্যাক্স সহ।",
     shortTitle: "Spoken English in Bengali",
     keywords: [
       "spoken english in bengali",
@@ -133,17 +133,17 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.85,
     changefreq: "monthly",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Spoken English in Bengali", path: "/spoken-english-in-bengali" },
     ],
     summary:
-      "Bengali-language guide to speaking English: how a Bengali sentence changes order in English, common mistakes Bengali speakers make (he/she, v/bh, s/sh), a 15-minute home routine, and when a live class helps. Basic Spoken English is explained in Bengali: 2 × 90-minute live classes a week, 6-month course, ₹1,199/month inclusive of taxes.",
+      "Bengali-language guide to speaking English: how a Bengali sentence changes order in English, common mistakes Bengali speakers make (he/she, v/bh, s/sh), a 15-minute home routine, and when a live class helps. Basic Spoken English is explained in Bengali: 3 × 70-minute live classes a week, 3-month course of 36 live sessions, ₹1,199/month inclusive of taxes.",
     faqs: [
       {
         q: "ইংরেজি বলতে শিখতে কত সময় লাগে?",
-        a: "কোথা থেকে শুরু করছেন তার ওপর নির্ভর করে। Basic Spoken English 6 মাসের কোর্স আর Communication Fundamentals 3 মাসের; দুটোই বাড়ানো যায়। 30 দিনে ফ্লুয়েন্সির দাবিটা বিজ্ঞাপন।",
+        a: "কোথা থেকে শুরু করছেন তার ওপর নির্ভর করে। Basic Spoken English আর Communication Fundamentals, দুটোই 3 মাসে 36টা ক্লাসের কোর্স; দুটোই বাড়ানো যায়। 30 দিনে ফ্লুয়েন্সির দাবিটা বিজ্ঞাপন।",
       },
       {
         q: "Spoken English course-er fees koto?",
@@ -159,7 +159,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
       },
       {
         q: "কে জয়েন করতে পারেন?",
-        a: "ভারতে থাকা 16 বছর বা তার বেশি বয়সী যে কেউ। ক্লাস সপ্তাহে 2 দিন, প্রতিটা 90 মিনিট। এটা রোজকার ক্লাস নয়।",
+        a: "ভারতে থাকা 16 বছর বা তার বেশি বয়সী যে কেউ। ক্লাস সপ্তাহে 3 দিন, প্রতিটা 70 মিনিট। এটা রোজকার ক্লাস নয়।",
       },
     ],
   },
@@ -242,25 +242,25 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.85,
     changefreq: "monthly",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Beginners", path: "/spoken-english-for-beginners-india" },
     ],
     summary:
-      "Two starting places. Basic Spoken English for first sentences: 2 × 90-minute live classes a week, explained in Hindi or Bengali, ₹1,199/month. For learners who understand English but cannot speak it yet: Communication Fundamentals, 3 × 60-minute live classes a week, about 6 learners, ₹1,399/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. A 3-month course, extendable. Hindi and Bengali support inside the course.",
+      "Two starting places. Basic Spoken English for first sentences: 3 × 70-minute live classes a week, explained in Hindi or Bengali, ₹1,199/month. For learners who understand English but cannot speak it yet: Communication Fundamentals, 3 × 70-minute live classes a week, about 6 learners, ₹1,399/month inclusive of taxes. A brush-up of the basics, then full sentences about work or studies. A 3-month course of 36 live sessions, extendable. Hindi and Bengali support inside the course.",
     faqs: [
       {
         q: "Can a complete beginner learn spoken English online in India?",
-        a: "Yes. Basic Spoken English starts with first sentences: 2 live classes a week of 90 minutes, about 6 learners, explained in Hindi or Bengali, ₹1,199/month inclusive of taxes, a 6-month course. If you already understand English but cannot speak it, Communication Fundamentals is 3 live classes a week of 60 minutes, ₹1,399/month inclusive of taxes, about 6 learners; it is a 3-month course, extendable. 30-day fluency is marketing.",
+        a: "Yes. Basic Spoken English starts with first sentences: 36 sessions, 3 live classes a week of 70 minutes, about 6 learners, explained in Hindi or Bengali, ₹1,199/month inclusive of taxes, a 3-month course of 36 live sessions. If you already understand English but cannot speak it, Communication Fundamentals is 36 sessions, 3 live classes a week of 70 minutes, ₹1,399/month inclusive of taxes, about 6 learners; it is a 3-month course, extendable. 30-day fluency is marketing.",
       },
       {
         q: "I studied in a Hindi or Bengali school. Can I still join?",
         a: "Yes. The class is English; when a concept stalls the teacher explains in Hindi or Bengali, then you go back to English. That support is part of Communication Fundamentals. If you want the whole class explained in your language, choose Basic Spoken English.",
       },
       {
-        q: "What will I be able to do after 6 months?",
-        a: "Everyday conversation: introduce yourself, shops, a phone call, two minutes on a topic. Workplace meetings are a later room, not this one. Exam bands are a different paper. Results vary with how often you actually speak.",
+        q: "What will I be able to do after the 3-month Basic course?",
+        a: "Everyday conversation: introduce yourself, shops, a phone call, a minute on a familiar topic. Workplace meetings are a later room, not this one. Exam bands are a different paper. Results vary with how often you actually speak.",
       },
       {
         q: "Should I start with an app or a live class?",
@@ -287,13 +287,13 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/intermediate-english.jpg",
     priority: 0.85,
     changefreq: "monthly",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Intermediate spoken English", path: "/intermediate-spoken-english-course-india" },
     ],
     summary:
-      "Guide to choosing between an intermediate and an advanced spoken English course: who is intermediate (simple sentences work, accuracy and flow do not), a self-test, what 4 months cover month by month, free drills (shadowing, 60-second turns, filler counting), and when a class helps. Course: ₹1,999/month, 4 months, about 6 learners, 30 min grammar + 1 hr communication.",
+      "Guide to choosing between an intermediate and an advanced spoken English course: who is intermediate (simple sentences work, accuracy and flow do not), a self-test, what 4 months cover month by month, free drills (shadowing, 60-second turns, filler counting), and when a class helps. Course: ₹1,999/month, 48 sessions in 4 months, about 6 learners, 20 min grammar + 50 min communication.",
     faqs: [
       {
         q: "Should I take an intermediate or an advanced spoken English course?",
@@ -309,7 +309,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
       },
       {
         q: "What is the fee for the intermediate course at Learn With Smile?",
-        a: "Intermediate English Communication is ₹1,999 per month, inclusive of taxes, for a 4-month course: 2 live classes a week of 90 minutes, about 6 learners. Each class is 30 minutes of grammar and 1 hour of communication. The course is extendable.",
+        a: "Intermediate English Communication is ₹1,999 per month, inclusive of taxes, for a 4-month course of 48 live sessions: 3 live classes a week of 70 minutes, about 6 learners. Each class is 20 minutes of grammar and 50 minutes of communication. The course is extendable.",
       },
       {
         q: "Is an intermediate course the same as an advanced spoken English course?",
@@ -355,7 +355,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
       },
       {
         q: "Can I learn to speak English fluently in 30 days?",
-        a: "No. In 30 days of regular speaking practice a hesitant learner who already knows the words can freeze less and use fewer fillers. Rebuilding the basics needs sounds, sentence patterns and around 1,000 everyday words, which is why Communication Fundamentals is a 3-month course of live classes. Treat “fluent in 30 days” as an advert, not a plan.",
+        a: "No. In 30 days of regular speaking practice a hesitant learner who already knows the words can freeze less and use fewer fillers. Rebuilding the basics needs sounds, sentence patterns and around 1,000 everyday words, which is why Communication Fundamentals is a 3-month course of 36 live classes. Treat “fluent in 30 days” as an advert, not a plan.",
       },
       {
         q: "How can I speak English fluently and confidently?",
@@ -385,7 +385,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/interview-prep.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Freshers", path: "/spoken-english-for-freshers-india" },
@@ -395,7 +395,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     faqs: [
       {
         q: "Which English course should a fresher take in India?",
-        a: "If you cannot hold a two-minute conversation, take Communication Fundamentals (₹1,399/month, 3 classes a week). If you can talk and still bomb HR screens, take GDPI & Interview Preparation (13 classes in 4 weeks, ₹4,999): 60-second intro, STAR, recorded mocks. Both are live, about 6 learners, inclusive of taxes. We do not promise a job.",
+        a: "If you cannot hold a two-minute conversation, take Communication Fundamentals (₹1,399/month, 36 sessions, 3 classes a week). If you can talk and still bomb HR screens, take GDPI & Interview Preparation (13 classes in 4 weeks, ₹4,999): 60-second intro, STAR, recorded mocks. Both are live, about 6 learners, inclusive of taxes. We do not promise a job.",
       },
       {
         q: "Do I need IELTS for campus placements in India?",
@@ -497,7 +497,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/default.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "How to join", path: "/how-to-join-learn-with-smile" },
@@ -511,7 +511,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
       },
       {
         q: "What do I need for the online class?",
-        a: "A phone or laptop with a working microphone, a stable internet connection and a quiet place for 90 minutes. Classes run live online on IST. Learners must be 16 or older; for a learner under 18, a parent or guardian completes admission.",
+        a: "A phone or laptop with a working microphone, a stable internet connection and a quiet place for 70 minutes. Classes run live online on IST. Learners must be 16 or older; for a learner under 18, a parent or guardian completes admission.",
       },
       {
         q: "How do I pay the fee?",
@@ -525,7 +525,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
   },
   "/what-happens-in-a-live-english-class": {
     path: "/what-happens-in-a-live-english-class",
-    title: "What Happens in One Live English Class (90 Minutes)",
+    title: "What Happens in One Live English Class (70 Minutes)",
     description:
       "One live class: about 6 learners, the same teacher, a grammar brush-up then speaking (or all speaking in Interactive), then Bolo practice. From ₹1,199/mo.",
     shortTitle: "Inside one class",
@@ -534,22 +534,22 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
       "spoken english class structure",
       "how online english class works india",
       "learn with smile class format",
-      "90 minute spoken english class",
+      "70 minute spoken english class",
     ],
     ogImage: "/og/default.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Inside one class", path: "/what-happens-in-a-live-english-class" },
     ],
     summary:
-      "Every Learn With Smile class is live, about 6 learners, the same teacher every time. Communication Fundamentals: 3 classes a week of 60 minutes, a grammar brush-up then speaking. Intermediate English Communication: 2 classes a week of 90 minutes, 30 minutes of grammar then an hour of use. Interactive Speaking: 2 classes a week of 90 minutes, all speaking. Between classes: practice in the Bolo app when it suits you and a weekly teacher review of your reading and speaking.",
+      "Every Learn With Smile class is live, about 6 learners, the same teacher every time. Communication Fundamentals: 3 classes a week of 70 minutes, a grammar brush-up then speaking. Intermediate English Communication: 3 classes a week of 70 minutes, 20 minutes of grammar then 50 minutes of use. Interactive Speaking: 3 classes a week of 70 minutes, all speaking. Between classes: practice in the Bolo app when it suits you and a weekly teacher review of your reading and speaking.",
     faqs: [
       {
         q: "How long is one Learn With Smile class?",
-        a: "Communication Fundamentals classes are 60 minutes, 3 a week. Intermediate English Communication and Interactive Speaking classes are 90 minutes, 2 a week: Intermediate splits it into 30 minutes of grammar and an hour of use; Interactive Speaking is 90 minutes of speaking.",
+        a: "70 minutes, 3 classes a week, in every monthly course: 36 sessions in the 3-month courses and 48 in the 4-month Intermediate course. Basic Spoken English and Intermediate English Communication split it into 20 minutes of grammar and 50 minutes of use; Communication Fundamentals starts with a basics brush-up, then speaking; Interactive Speaking is 70 minutes of speaking.",
       },
       {
         q: "How many students are in one class?",
@@ -579,7 +579,7 @@ export const GUIDE_SEO: Record<string, PageSeo> = {
     ogImage: "/og/spoken-english.jpg",
     priority: 0.8,
     changefreq: "monthly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
     breadcrumb: [
       { name: "Guides", path: "/guides" },
       { name: "Online vs offline", path: "/online-vs-offline-spoken-english-classes" },

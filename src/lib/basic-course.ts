@@ -1,7 +1,7 @@
 /**
  * Basic Spoken English (reopened 23 December 2026).
  *
- * ₹1,199/month, 2 live classes a week of 90 minutes, taught through Hindi or
+ * ₹1,199/month, 36 sessions in 3 months: 3 live classes a week of 70 minutes, taught through Hindi or
  * Bengali: the teacher explains in the learner's language, the speaking is in
  * English. /course-spoken-english-hindi and -bengali are the
  * pages for one language each (src/lib/basic-language-courses.ts).
@@ -21,9 +21,9 @@ const HINDI: NativeSection = {
   linkLabel: "In Hindi (हिंदी में)",
   label: "हिंदी में पढ़ें",
   heading: "हिंदी से इंग्लिश: बेसिक स्पोकन इंग्लिश",
-  intro: `जो बात समझ न आए, टीचर उसे हिंदी में समझाते हैं। फिर आप वही बात इंग्लिश में बोलते हैं। सिर्फ़ हिंदी बोलने वालों का, करीब 6 लोगों का लाइव बैच, हफ़्ते में 2 दिन, हर क्लास 90 मिनट। फीस ${B.display} प्रति माह, टैक्स सहित।`,
+  intro: `जो बात समझ न आए, टीचर उसे हिंदी में समझाते हैं। फिर आप वही बात इंग्लिश में बोलते हैं। सिर्फ़ हिंदी बोलने वालों का, करीब 6 लोगों का लाइव बैच, 3 महीने में 36 क्लास: हफ़्ते में 3 दिन, हर क्लास 70 मिनट। फीस ${B.display} प्रति माह, टैक्स सहित।`,
   points: [
-    "हफ़्ते में 2 लाइव क्लास, हर क्लास 90 मिनट",
+    "3 महीने में 36 लाइव क्लास: हफ़्ते में 3, हर क्लास 70 मिनट",
     "करीब 6 लोगों का छोटा बैच: हर क्लास में आप बोलते हैं",
     "हर हफ़्ते टीचर आपकी रिकॉर्डिंग सुनकर सुधार बताते हैं",
     `${B.display} प्रति माह, टैक्स और Bolo ऐप सहित`,
@@ -49,9 +49,9 @@ const BENGALI: NativeSection = {
   linkLabel: "In Bengali (বাংলায়)",
   label: "বাংলায় পড়ুন",
   heading: "বাংলা থেকে ইংরেজি: বেসিক স্পোকেন ইংলিশ",
-  intro: `যেটা বুঝতে অসুবিধা হয়, টিচার সেটা বাংলায় বুঝিয়ে দেন। তারপর আপনি সেই কথাটাই ইংরেজিতে বলেন। শুধু বাংলাভাষীদের, প্রায় 6 জনের লাইভ ব্যাচ, সপ্তাহে 2 দিন, প্রতিটা ক্লাস 90 মিনিট। ফি ${B.display} প্রতি মাসে, ট্যাক্স সহ।`,
+  intro: `যেটা বুঝতে অসুবিধা হয়, টিচার সেটা বাংলায় বুঝিয়ে দেন। তারপর আপনি সেই কথাটাই ইংরেজিতে বলেন। শুধু বাংলাভাষীদের, প্রায় 6 জনের লাইভ ব্যাচ, 3 মাসে 36টা ক্লাস: সপ্তাহে 3 দিন, প্রতিটা 70 মিনিট। ফি ${B.display} প্রতি মাসে, ট্যাক্স সহ।`,
   points: [
-    "সপ্তাহে 2টো লাইভ ক্লাস, প্রতিটা 90 মিনিট",
+    "3 মাসে 36টা লাইভ ক্লাস: সপ্তাহে 3টে, প্রতিটা 70 মিনিট",
     "প্রায় 6 জনের ছোট ব্যাচ: প্রতিটা ক্লাসে আপনি কথা বলেন",
     "প্রতি সপ্তাহে টিচার আপনার রেকর্ডিং শুনে ভুলগুলো বলে দেন",
     `${B.display} প্রতি মাসে, ট্যাক্স আর Bolo অ্যাপ সহ`,
@@ -74,20 +74,20 @@ const BENGALI: NativeSection = {
 export const BASIC_COURSE: CourseData = {
   slug: "spoken-english",
   title: "Basic Spoken English",
-  tagline: `Learn English from Hindi or Bengali, from the first sentence. The teacher explains in your language and you speak in English. 2 live classes a week, 90 minutes each, about 6 learners. ${B.monthly}, inclusive of taxes.`,
+  tagline: `Learn English from Hindi or Bengali, from the first sentence. The teacher explains in your language and you speak in English. 36 live sessions in 3 months: 3 a week, 70 minutes each, about 6 learners. ${B.monthly}, inclusive of taxes.`,
   category: "Speak Confidently",
   categoryColor: "brand",
   icon: "translate",
   heroImage: IMG.spokenEnglish,
   midImage: IMG.womanLaptop,
   footerImage: IMG.studentLaptop2,
-  duration: "2 classes a week · 90 min each",
+  duration: "36 sessions · 3 a week · 70 min each",
   durationQualifier:
-    "A 6-month course: 2 live classes a week of 90 minutes. Extendable if you need more time.",
+    "A 3-month course of 36 live sessions: 3 live classes a week of 70 minutes. Extendable if you need more time.",
   format: "Live batch · about 6 learners",
   price: B.monthly,
   liveNote:
-    "✓ Live online · ✓ Explained in Hindi or Bengali · ✓ 2 classes a week · ✓ About 6 in a batch · ✓ India only, fees in rupees",
+    "✓ Live online · ✓ Explained in Hindi or Bengali · ✓ 36 sessions, 3 a week · ✓ About 6 in a batch · ✓ India only, fees in rupees",
   prerequisites:
     "No spoken English needed. For learners 16+ in India who are comfortable in Hindi or Bengali.",
   outcomes: [
@@ -158,15 +158,15 @@ export const BASIC_COURSE: CourseData = {
     },
     {
       q: "How often are the classes?",
-      a: "2 live classes a week of 90 minutes, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
+      a: "3 live classes a week of 70 minutes, 36 sessions in the 3-month course, not daily, in a batch of about 6 learners with the same teacher. The days can change from week to week, and the week's schedule comes on WhatsApp. Between classes you practise with the Bolo app whenever you like.",
     },
     {
       q: "Should I take Basic Spoken English or Communication Fundamentals?",
-      a: `Take Basic Spoken English (${B.monthly}, 2 classes a week of 90 minutes) if you cannot make simple sentences yet and want explanations in Hindi or Bengali. Take Communication Fundamentals (${LINEUP["communication-fundamentals"].monthly}, 3 classes a week of 60 minutes) if you read and understand simple English and want a class taught in English.`,
+      a: `Take Basic Spoken English (${B.monthly}, 36 sessions in 3 months) if you cannot make simple sentences yet and want explanations in Hindi or Bengali. Take Communication Fundamentals (${LINEUP["communication-fundamentals"].monthly}, 36 sessions in 3 months) if you read and understand simple English and want a class taught in English.`,
     },
     {
       q: "How long is the course?",
-      a: "Basic Spoken English is a 6-month course, paid one month at a time. If you need more time, you extend it month by month. Most learners then move to Communication Fundamentals.",
+      a: "Basic Spoken English is a 3-month course of 36 live sessions, paid one month at a time. If you need more time, you extend it month by month. Most learners then move to Communication Fundamentals.",
     },
     {
       q: "A big online batch costs less. Why join a batch of about 6?",
@@ -178,13 +178,13 @@ export const BASIC_COURSE: CourseData = {
     classBlocks: [
       {
         label: "Grammar",
-        minutes: 30,
+        minutes: 20,
         detail: "One pattern, explained in Hindi or Bengali, then used in your own sentences.",
         tone: "coral",
       },
       {
         label: "Speaking",
-        minutes: 60,
+        minutes: 50,
         detail:
           "You say the sentences in English: questions, short turns and role-plays, corrected as you speak.",
         tone: "indigo",
@@ -197,15 +197,15 @@ export const BASIC_COURSE: CourseData = {
     ],
     medium: ["Hindi to English", "Bengali to English"],
     facts: [
-      "6 months, extendable",
-      "2 classes a week",
+      "36 sessions in 3 months, extendable",
+      "3 classes a week",
       "About 6 learners",
       "Separate Hindi and Bengali batches",
     ],
     roadmap: [
       {
         from: 1,
-        to: 2,
+        to: 1,
         title: "Build the Base",
         goal: "From single words to full sentences about yourself.",
         tone: "coral",
@@ -226,8 +226,8 @@ export const BASIC_COURSE: CourseData = {
         ],
       },
       {
-        from: 3,
-        to: 4,
+        from: 2,
+        to: 2,
         title: "Daily Life English",
         goal: "Talk about your day, your routine and your home.",
         tone: "indigo",
@@ -248,8 +248,8 @@ export const BASIC_COURSE: CourseData = {
         ],
       },
       {
-        from: 5,
-        to: 6,
+        from: 3,
+        to: 3,
         title: "Real Conversations",
         goal: "Say what happened, what you will do and what you think.",
         tone: "brand",
@@ -266,8 +266,8 @@ export const BASIC_COURSE: CourseData = {
       },
     ],
     roadmapNote:
-      "Month spans are the plan for a typical batch. If you need more time, you extend month by month.",
+      "Months are the plan for a typical batch. If you need more time, you extend month by month.",
   },
   metaDescription:
-    "Learn spoken English from Hindi or Bengali, from the first sentence. Live online, 2 classes a week of 90 minutes, about 6 learners, the same teacher.",
+    "Learn spoken English from Hindi or Bengali, from the first sentence. Live online, 36 sessions in 3 months, 70 minutes each, about 6 learners, the same teacher.",
 };

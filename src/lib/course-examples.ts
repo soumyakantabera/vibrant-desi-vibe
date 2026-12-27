@@ -44,11 +44,11 @@ export function courseFacts(slug: FeeSlug): CourseFact[] {
     { label: "Level to start", value: LEVEL[slug] },
     {
       label: "Live classes",
-      value: `${c.perWeek} a week, ${c.classMinutes} minutes each. ${month} classes, ${hours} hours a month. Not daily`,
+      value: `${c.perWeek} a week, ${c.classMinutes} minutes each. ${c.sessions} sessions in all. Not daily`,
     },
     {
       label: "Course length",
-      value: `${c.stayShort}: ${month * (c.months ?? 0)} classes, ${hours * (c.months ?? 0)} live hours. You can extend month by month`,
+      value: `${c.sessions} sessions in ${c.stayShort}, ${hours * (c.months ?? 0)} live hours. You can extend month by month`,
     },
     { label: "Monthly fee", value: `${c.display}, taxes included` },
     {
@@ -160,7 +160,7 @@ export const COURSE_EXAMPLES: Record<
   "intermediate-english": {
     title: "Work mistakes you learn to catch",
     intro:
-      "People understand you, but these slips keep returning. You fix one structure, then use it for an hour.",
+      "People understand you, but these slips keep returning. You fix one structure, then use it for 50 minutes.",
     fromLabel: "Often written or said",
     toLabel: "Better",
     items: [

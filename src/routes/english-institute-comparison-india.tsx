@@ -19,7 +19,7 @@ import { ConsultCta } from "@/components/ConsultCta";
 
 const PATH = "/english-institute-comparison-india";
 /** The page last changed: working-adult options added. The older table keeps its own date. */
-const UPDATED = "2026-12-24";
+const UPDATED = "2026-12-27";
 
 const ROWS = [
   {

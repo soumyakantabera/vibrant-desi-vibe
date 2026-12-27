@@ -37,7 +37,7 @@ const STACK: {
     tone: "bg-brand",
     icon: "users",
     title: "Live classes",
-    body: "2 or 3 a week · about 6 learners · same teacher",
+    body: "3 a week · about 6 learners · same teacher",
   },
   {
     tone: "bg-bolo-teal",

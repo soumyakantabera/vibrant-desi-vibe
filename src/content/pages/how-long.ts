@@ -10,7 +10,7 @@ import { COURSE_COLOR, LINEUP, fullCourseText } from "@/lib/fees";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** If you are starting with first sentences, [Basic Spoken English](/course-spoken-english) is a **6-month** course, explained in Hindi or Bengali (2 classes a week). If you understand English but cannot yet speak in full sentences, start with Communication Fundamentals: a **3-month** course of live classes (3 a week). Moving from around B1 to upper intermediate is Intermediate English Communication, a **4-month** course. If your grammar is fine and you freeze under pressure, Interactive Speaking is a **3-month** course. Every monthly course is extendable if you need more time. Anyone selling fluency in 30 days is selling a course, not a result.",
+    text: "**Short answer.** If you are starting with first sentences, [Basic Spoken English](/course-spoken-english) is a **3-month** course of 36 live sessions, explained in Hindi or Bengali (3 a week). If you understand English but cannot yet speak in full sentences, start with Communication Fundamentals: a **3-month** course of 36 live classes (3 a week). Moving from around B1 to upper intermediate is Intermediate English Communication, a **4-month** course of 48 live sessions. If your grammar is fine and you freeze under pressure, Interactive Speaking is a **3-month** course of 36 live sessions. Every monthly course is extendable if you need more time. Anyone selling fluency in 30 days is selling a course, not a result.",
   },
   {
     t: "p",
@@ -21,28 +21,28 @@ export const body: ArticleBody = [
     t: "stats",
     items: [
       {
-        value: "6 months",
+        value: "3 months",
         label: "Basic Spoken English",
         color: COURSE_COLOR["spoken-english"],
-        note: `First sentences · 2 × 90 min a week · ${fullCourseText(LINEUP["spoken-english"])} in class fees`,
+        note: `First sentences · 36 sessions, 3 × 70 min a week · ${fullCourseText(LINEUP["spoken-english"])} in class fees`,
       },
       {
         value: "3 months",
         label: "Communication Fundamentals",
         color: COURSE_COLOR["communication-fundamentals"],
-        note: `Full sentences · 3 × 60 min a week, 12 sessions a month · ${fullCourseText(LINEUP["communication-fundamentals"])} in class fees`,
+        note: `Full sentences · 36 sessions, 3 × 70 min a week · ${fullCourseText(LINEUP["communication-fundamentals"])} in class fees`,
       },
       {
         value: "3 months",
         label: "Interactive Speaking",
         color: COURSE_COLOR["interactive-speaking"],
-        note: `Less freezing · 2 × 90 min a week · ${fullCourseText(LINEUP["interactive-speaking"])} in class fees`,
+        note: `Less freezing · 36 sessions, 3 × 70 min a week · ${fullCourseText(LINEUP["interactive-speaking"])} in class fees`,
       },
       {
         value: "4 months",
         label: "Intermediate English Communication",
         color: COURSE_COLOR["intermediate-english"],
-        note: `B1 towards upper intermediate · 2 × 90 min a week · ${fullCourseText(LINEUP["intermediate-english"])} in class fees`,
+        note: `B1 towards upper intermediate · 48 sessions, 3 × 70 min a week · ${fullCourseText(LINEUP["intermediate-english"])} in class fees`,
       },
       {
         value: "4 weeks",
@@ -51,7 +51,7 @@ export const body: ArticleBody = [
         note: `Before an interview · 13 classes · ${fullCourseText(LINEUP["gdpi-preparation"])} once`,
       },
     ],
-    say: "Three to six months, not 30 days. Need longer? Extend a month at a time.",
+    say: "Three or four months, not 30 days. Need longer? Extend a month at a time.",
     source:
       "Learn With Smile programmes, December 2026. Monthly courses are extendable. Fees inclusive of taxes.",
   },
@@ -66,25 +66,25 @@ export const body: ArticleBody = [
       [
         "First sentences (Basic Spoken English)",
         "Starting out; you want Hindi or Bengali explanations",
-        "6 months, paid monthly",
+        "36 sessions in 3 months, paid monthly",
         "Introduce yourself and handle everyday talk in simple sentences",
       ],
       [
         "Speaking in full sentences (Communication Fundamentals)",
         "Understand English, cannot form a full spoken sentence",
-        "3 months, extendable",
+        "36 sessions in 3 months, extendable",
         "Introduce yourself, explain your work or studies, 2 minutes on a topic",
       ],
       [
         "Correct, complete English (Intermediate English Communication)",
         "Around B1: you talk, with errors and fillers",
-        "4 months, extendable",
+        "48 sessions in 4 months, extendable",
         "Connected speech, fewer errors, 2–3 minute presentation with Q&A",
       ],
       [
         "Workplace speaking (Interactive Speaking)",
         "Can chat, freeze in meetings",
-        "3 months, extendable",
+        "36 sessions in 3 months, extendable",
         "Updates, client calls, emails, a 5-minute presentation",
       ],
       [
@@ -97,22 +97,22 @@ export const body: ArticleBody = [
   },
   {
     t: "p",
-    text: "Learn With Smile prices those clocks as: Basic Spoken English **₹1,199/month** (2 × 90 min a week), Communication Fundamentals **₹1,399/month** (3 × 60 min a week, 12 sessions a month), Intermediate English Communication **₹1,999/month** (2 × 90 min a week), Interactive Speaking **₹1,599/month** (2 × 90 min a week), GDPI & Interview Preparation **₹4,999** for 13 classes in 4 weeks. Inclusive of taxes, paid one month at a time. Batch of around 6. 2 or 3 live classes a week.",
+    text: "Learn With Smile prices those clocks as: Basic Spoken English **₹1,199/month** (36 sessions, 3 × 70 min a week), Communication Fundamentals **₹1,399/month** (36 sessions, 3 × 70 min a week), Intermediate English Communication **₹1,999/month** (48 sessions, 3 × 70 min a week), Interactive Speaking **₹1,599/month** (36 sessions, 3 × 70 min a week), GDPI & Interview Preparation **₹4,999** for 13 classes in 4 weeks. Inclusive of taxes, paid one month at a time. Batch of around 6. 3 live classes a week.",
   },
 
   { t: "h2", text: "Why “30 days fluent” is a marketing unit, not a learning unit" },
   {
     t: "p",
-    text: "Rebuilding the basics needs sounds, 1,000+ words, tense patterns, and the habit of opening their mouth. That is not a 30-day stack. What *can* move in 30 days is hesitation: if you already have the language and you are just afraid to use it. That is a different problem, and it is the one [Interactive Speaking](/course-interactive-speaking) is for (₹1,599/month; a 3-month course).",
+    text: "Rebuilding the basics needs sounds, 1,000+ words, tense patterns, and the habit of opening their mouth. That is not a 30-day stack. What *can* move in 30 days is hesitation: if you already have the language and you are just afraid to use it. That is a different problem, and it is the one [Interactive Speaking](/course-interactive-speaking) is for (₹1,599/month; a 3-month course of 36 live sessions).",
   },
   {
     t: "ul",
     items: [
       "**30 days:** confidence and a few set phrases, if you already understand English.",
-      "**3 months (Interactive Speaking):** speaking under pressure at work, if you can already hold a five-minute chat.",
-      "**3 months (Communication Fundamentals):** full sentences about your work or studies, if you understand English but do not yet speak it, with live correction 3 times a week. Extend if you need more time.",
-      "**6 months (Basic Spoken English):** everyday talk in simple sentences, starting from Hindi or Bengali.",
-      "**4 months (Intermediate English Communication):** from around B1 towards upper intermediate: fewer errors, longer answers.",
+      "**3 months, 36 sessions (Interactive Speaking):** speaking under pressure at work, if you can already hold a five-minute chat.",
+      "**3 months, 36 sessions (Communication Fundamentals):** full sentences about your work or studies, if you understand English but do not yet speak it, with live correction 3 times a week. Extend if you need more time.",
+      "**3 months, 36 sessions (Basic Spoken English):** everyday talk in simple sentences, starting from Hindi or Bengali.",
+      "**4 months, 48 sessions (Intermediate English Communication):** from around B1 towards upper intermediate: fewer errors, longer answers.",
     ],
   },
 
@@ -120,7 +120,7 @@ export const body: ArticleBody = [
   {
     t: "ol",
     items: [
-      "**Speaking minutes per week.** A 60-minute class with around 6 learners can provide roughly 8–10 minutes each. With 30 learners that falls below 2 minutes. Six months of the second is not six months of the first.",
+      "**Speaking minutes per week.** A 60-minute class with around 6 learners can provide roughly 8–10 minutes each. With 30 learners that falls below 2 minutes. Three months of the second is not three months of the first.",
       "**First language.** Bengali and Hindi speakers make a predictable set of English errors (v/w, articles, “I am having”). A teacher who grew up with the same first language shortens the clock. A native-only tutor often lengthens it early on.",
       "**Attendance.** Missing every other class doubles the calendar. Notes help revision; they do not replace the mic.",
       "**10–15 minutes between classes.** Whenever it suits you, not an app habit tracker. One voice note, one paragraph spoken aloud, one correction applied before the next class. In our courses, Bolo practice sets give this a shape, with a weekly teacher review.",
@@ -170,7 +170,7 @@ export const body: ArticleBody = [
     t: "ul",
     items: [
       "Need a **recognised exam score** for a visa or university: that is IELTS (or similar). Sit it with IDP, the IELTS provider in India, when the form asks. We do not sell IELTS as a course.",
-      "Need **1:1 reps every day** and already speak. EngVarta-style sessions, not a batch that meets 2 or 3 times a week.",
+      "Need **1:1 reps every day** and already speak. EngVarta-style sessions, not a batch that meets 3 times a week.",
       "The learner is **under 16**: PlanetSpark or a similar kids and teens platform. Our batches are for learners 16+.",
       "Need **Band 7 writing** more than speaking: use a dedicated exam coach, not a spoken English course.",
     ],

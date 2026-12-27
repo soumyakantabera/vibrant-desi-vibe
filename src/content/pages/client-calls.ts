@@ -4,7 +4,7 @@ import type { ArticleBody } from "@/content/blog/blocks";
 export const body: ArticleBody = [
   {
     t: "p",
-    text: "**Short answer.** To speak on a client call without freezing, have four lines ready before you join: where we are, what changed, what I will do next, and what I need from you. Say names and numbers twice. If you do not know, give a time for the answer. You need **clarity**, not a new accent. [Interactive Speaking](/course-interactive-speaking) practises these calls live: 3 months, ₹1,599/month, inclusive of taxes, about 6 learners. Neha now takes the Mumbai client call herself. [Her story](/success-stories).",
+    text: "**Short answer.** To speak on a client call without freezing, have four lines ready before you join: where we are, what changed, what I will do next, and what I need from you. Say names and numbers twice. If you do not know, give a time for the answer. You need **clarity**, not a new accent. [Interactive Speaking](/course-interactive-speaking) practises these calls live: 36 sessions in 3 months, ₹1,599/month, inclusive of taxes, about 6 learners. Neha now takes the Mumbai client call herself. [Her story](/success-stories).",
   },
   {
     t: "p",
@@ -65,7 +65,7 @@ export const body: ArticleBody = [
   { t: "h2", text: "Who this is not" },
   {
     t: "p",
-    text: "If you cannot yet hold a simple conversation, start with [Communication Fundamentals](/course-communication-fundamentals), a 3-month course. Client-call drills on a sentence you cannot build yet will only deepen the freeze. The picker: [which class](/spoken-business-or-interactive-english).",
+    text: "If you cannot yet hold a simple conversation, start with [Communication Fundamentals](/course-communication-fundamentals), a 3-month course of 36 live sessions. Client-call drills on a sentence you cannot build yet will only deepen the freeze. The picker: [which class](/spoken-business-or-interactive-english).",
   },
 
   { t: "h2", text: "A full call, scripted" },
@@ -104,7 +104,7 @@ export const body: ArticleBody = [
       [
         "Interactive Speaking class",
         "Weekly role-plays with a teacher and peers",
-        "Group format; ₹1,599/month for 3 months",
+        "Group format; ₹1,599/month, 36 sessions in 3 months",
       ],
     ],
   },

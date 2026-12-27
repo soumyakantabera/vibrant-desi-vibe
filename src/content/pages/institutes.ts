@@ -145,18 +145,26 @@ export const body: ArticleBody = [
     caption: admissionCaption(),
     head: ["Course", "Duration", "Fee"],
     rows: [
-      ["Basic Spoken English", "2 × 90 min a week; 6 months", "₹1,199/month"],
+      [
+        "Basic Spoken English",
+        "36 sessions: 3 × 70 min a week for 3 months, extendable",
+        "₹1,199/month",
+      ],
       [
         "Communication Fundamentals",
-        "3 × 60 min a week, 12 sessions a month; 3 months, extendable",
+        "36 sessions: 3 × 70 min a week for 3 months, extendable",
         "₹1,399/month",
       ],
       [
         "Intermediate English Communication",
-        "2 × 90 min a week; 4 months, extendable",
+        "48 sessions: 3 × 70 min a week for 4 months, extendable",
         "₹1,999/month",
       ],
-      ["Interactive Speaking", "2 × 90 min a week; 3 months, extendable", "₹1,599/month"],
+      [
+        "Interactive Speaking",
+        "36 sessions: 3 × 70 min a week for 3 months, extendable",
+        "₹1,599/month",
+      ],
       ["GDPI & Interview Preparation", "13 classes in 4 weeks", "₹4,999 (one fee)"],
     ],
   },

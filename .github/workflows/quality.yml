@@ -132,7 +132,7 @@ jobs:
           grep -q 'id="hindi"' dist/course-spoken-english.html
           grep -q 'id="bengali"' dist/course-spoken-english.html
           grep -q 'id="month-plan"' dist/course-communication-fundamentals.html
-          grep -q '12 classes a month' dist/course-communication-fundamentals.html
+          grep -q '36 live sessions in 3 months' dist/course-communication-fundamentals.html
           # Hindi and Bengali are course pages again (24 December 2026).
           for lang in Hindi Bengali; do
             page="course-spoken-english-$(echo "$lang" | tr '[:upper:]' '[:lower:]')"
