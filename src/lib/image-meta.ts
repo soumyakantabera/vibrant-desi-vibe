@@ -60,9 +60,9 @@ export const IMAGE_META: Record<string, ImageMeta> = {
     h: 1024,
   },
   "founder.jpg": {
-    blur: "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBQCdASoWABoAPzmCvFcvJ6WjsBgIAeAnCWgAyywOjR/Lr1lbvU/SYU6FU5SHCEJyEAD5tKPZmRWQM45lUA3RTPZgJFvaqVxgA6+fQ7P0SFfuhIur7MSciDxGaWMozmkznF8SgzRS1x0Zp8OQqsN1hH9JO24AAAA=",
-    w: 676,
-    h: 800,
+    blur: "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoUABkAPu1sqlEppaOiqAqpMB2JQBfnAhp57XdfbwGXkUuHKGGek99wY3pxAAD+8WKR1Wwnygc792cL78KXAaiInYheo5F1Y9ripWnNpnjYwfoxpjQ+6xSk8bohQyCS+ih2WhbQvgqVzyEUH/L7+OcRnjOiO3mw4x1yeryyDQsjGM6jc5SYqi3g+qi3VP/ULi5DzpMK9hMzC7ubYel24EFp+Ihw4rZJeFoAAAAA",
+    w: 800,
+    h: 1000,
   },
   "graduation.jpg": {
     blur: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoWAAwAPzmIuVQvKSWjMAgB4CcJYgCxDMgDMT9bxtN7V9rjwAD+BYjnx8Igg9paXxLoSJWEQ2VBojF4Pw3lyPya/2nbl2vxYjkWyJwA",
