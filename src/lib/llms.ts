@@ -565,6 +565,7 @@ const RE = {
   comment: /<!--[\s\S]*?-->/g,
   picture: new RegExp(`<(svg|aside|figure|div)(${ATTRS})>`, "gi"),
   label: /aria-label="([^"]*)"/i,
+  video: new RegExp(`<video(${ATTRS})>([\\s\\S]*?)</video>`, "gi"),
   dropped: new RegExp(`<(script|style|svg|noscript|template)${ATTRS}>[\\s\\S]*?</\\1>`, "gi"),
   span: new RegExp(`<span(${ATTRS})>([^<]*)</span>`, "gi"),
   anchor: new RegExp(`<a(${ATTRS})>([\\s\\S]*?)</a>`, "gi"),
@@ -717,6 +718,12 @@ export function htmlToMarkdown(html: string): string {
     if (!label || !/role="img"|tilt-card|exam-stage/.test(attrs)) return match;
     const text = `<p>Picture: ${label}</p>`;
     return tag === "svg" ? text + match : match + text;
+  });
+  // A video becomes its label and its file, so an assistant knows it is there.
+  s = s.replace(RE.video, (_match, attrs: string, inner: string) => {
+    const label = RE.label.exec(attrs)?.[1];
+    const src = /<source[^>]*src="([^"]+)"(?![^>]*media=)/i.exec(inner)?.[1];
+    return label ? `<p>Video: ${label}${src ? ` ${normalizeHref(src)}` : ""}</p>` : " ";
   });
   s = s.replace(RE.dropped, " ");
   s = dropHiddenElements(s);

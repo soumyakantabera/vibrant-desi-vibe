@@ -74,6 +74,8 @@ import { cityPage } from "@/lib/city-seo";
 import { GUIDE_SEO } from "@/lib/guide-pages";
 import { joinKindForPage, withJoinFaq } from "@/lib/join-faq";
 import { isNoindex } from "@/lib/noindex";
+import { PROOF_MEDIA, type ProofVideo } from "@/lib/proof-media";
+import { videoLd } from "@/lib/video-ld";
 import { REGIONAL_PAGES } from "@/lib/regional-seo";
 import {
   CONSULTATION,
@@ -757,7 +759,7 @@ const RAW_PAGES: Record<string, PageSeo> = {
     ogImage: "/og/default.jpg",
     priority: 1.0,
     changefreq: "weekly",
-    dateModified: "2026-12-25",
+    dateModified: "2027-01-01",
     summary:
       "Homepage. Live online spoken English for placement students, job seekers, working professionals and self-employed people in India who want to speak English, not just read it: five courses in ladder order (Basic Spoken English, Communication Fundamentals, Intermediate English Communication, Interactive Speaking, GDPI & Interview Preparation), 2 or 3 live classes a week with the same teacher, about 6 per batch, from ₹1,199 a month all-inclusive. Not daily, not outside India; Basic Spoken English is explained in Hindi or Bengali; Communication Fundamentals starts with a complete brush-up of the basics. Start with the 1-minute self-check, then a live course consultation or a voice note.",
     faqs: HOME_FAQS,
@@ -2155,6 +2157,11 @@ export function siteHead(): HeadResult {
 }
 
 /** Head payload for one of the static (non-course) pages in `PAGES`. */
+/** The video at the top of a page in PAGES, for its schema, link preview and sitemap row. */
+function pageVideo(path: string): ProofVideo | null {
+  return path === "/" ? PROOF_MEDIA.teacherVideo : null;
+}
+
 export function pageHead(path: string): HeadResult {
   const page = PAGES[path];
   if (!page) {
@@ -2179,6 +2186,15 @@ export function pageHead(path: string): HeadResult {
   if (path === CONSULTATION_PATH) jsonLd.push(consultationServiceLd());
   if (path === DEMO_SESSION.path) jsonLd.push(demoServiceLd());
   if (path === BOLO.path) jsonLd.push(boloAppLd());
+  const video = pageVideo(path);
+  if (video) {
+    jsonLd.push(
+      videoLd(video, path, {
+        description: page.description,
+        uploadDate: page.dateModified ?? CONTENT_REVISED,
+      }),
+    );
+  }
   if (path === GDPI.path) jsonLd.push(gdpiCourseLd(abs, `${SITE_URL}/#organization`));
 
   const head = buildHead({
@@ -2191,6 +2207,15 @@ export function pageHead(path: string): HeadResult {
     lang: page.lang,
     ogDescription: page.ogDescription,
   });
+  if (video) {
+    head.meta.push(
+      { property: "og:video", content: abs(video.src) },
+      { property: "og:video:secure_url", content: abs(video.src) },
+      { property: "og:video:type", content: "video/mp4" },
+      { property: "og:video:width", content: "1280" },
+      { property: "og:video:height", content: "720" },
+    );
+  }
   if (page.dateModified ?? CONTENT_REVISED) {
     head.meta.push(
       { name: "revised", content: page.dateModified ?? CONTENT_REVISED },
@@ -2319,6 +2344,14 @@ export type SitemapUrl = {
   priority: number;
   image: { loc: string; title: string };
   lang?: PageLang;
+  video?: {
+    thumbnail: string;
+    title: string;
+    description: string;
+    content: string;
+    seconds: number;
+    published?: string;
+  };
 };
 
 /**
@@ -2334,6 +2367,7 @@ export function sitemapUrls(): SitemapUrl[] {
     const loc = path === "/" ? `${SITE_URL}/` : abs(path);
     const page = PAGES[path];
     if (page) {
+      const video = pageVideo(path);
       return {
         loc,
         lastmod: page.dateModified ?? CONTENT_REVISED,
@@ -2341,6 +2375,18 @@ export function sitemapUrls(): SitemapUrl[] {
         priority: page.priority,
         image: { loc: abs(page.ogImage), title: page.shortTitle },
         lang: page.lang,
+        ...(video
+          ? {
+              video: {
+                thumbnail: abs(video.poster),
+                title: video.title,
+                description: video.description ?? page.description,
+                content: abs(video.src),
+                seconds: video.seconds,
+                published: video.uploadDate,
+              },
+            }
+          : {}),
       };
     }
     if (path.startsWith("/blog/")) {

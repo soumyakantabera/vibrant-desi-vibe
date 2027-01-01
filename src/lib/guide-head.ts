@@ -6,6 +6,7 @@
 import { getCity } from "@/lib/cities";
 import { PROOF_MEDIA } from "@/lib/proof-media";
 import { PAGES, SITE_URL, abs, pageHead } from "@/lib/seo";
+import { videoLd } from "@/lib/video-ld";
 
 export function cityHead(slug: string) {
   const city = getCity(slug);
@@ -74,17 +75,12 @@ export function guideHead(path: string) {
   if (video) {
     head.scripts.push({
       type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "VideoObject",
-        name: video.title,
-        description: page.description,
-        thumbnailUrl: abs(video.poster),
-        contentUrl: abs(video.src),
-        uploadDate: page.dateModified ?? "2026-12-17",
-        duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
-        inLanguage: "en-IN",
-      }),
+      children: JSON.stringify(
+        videoLd(video, path, {
+          description: page.description,
+          uploadDate: page.dateModified ?? "2026-12-17",
+        }),
+      ),
     });
   }
   if (page.dateModified) {
