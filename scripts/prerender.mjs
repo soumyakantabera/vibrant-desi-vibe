@@ -454,7 +454,7 @@ function xml(value) {
     .replace(/"/g, "\u0026quot;");
 }
 
-function sitemapEntry({ loc, lastmod, changefreq, priority, image, lang }) {
+function sitemapEntry({ loc, lastmod, changefreq, priority, image, lang, video }) {
   return [
     "  <url>",
     `    <loc>${xml(loc)}</loc>`,
@@ -467,6 +467,21 @@ function sitemapEntry({ loc, lastmod, changefreq, priority, image, lang }) {
     `      <image:loc>${xml(image.loc)}</image:loc>`,
     `      <image:title>${xml(image.title)}</image:title>`,
     "    </image:image>",
+    ...(video
+      ? [
+          "    <video:video>",
+          `      <video:thumbnail_loc>${xml(video.thumbnail)}</video:thumbnail_loc>`,
+          `      <video:title>${xml(video.title)}</video:title>`,
+          `      <video:description>${xml(video.description)}</video:description>`,
+          `      <video:content_loc>${xml(video.content)}</video:content_loc>`,
+          `      <video:duration>${video.seconds}</video:duration>`,
+          ...(video.published
+            ? [`      <video:publication_date>${video.published}</video:publication_date>`]
+            : []),
+          "      <video:family_friendly>yes</video:family_friendly>",
+          "    </video:video>",
+        ]
+      : []),
     "  </url>",
   ].join("\n");
 }
@@ -484,7 +499,8 @@ writeFile(
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n` +
     `        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n` +
-    `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+    `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"\n` +
+    `        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n` +
     `${sitemapBody}\n</urlset>\n`,
 );
 

@@ -9,10 +9,8 @@
 1 | src/components/CompareDiff.tsx | text size | text-[1.75rem]
 1 | src/components/CompareDiff.tsx | text size | text-[12px]
 1 | src/components/ConsultCta.tsx | colour | #053b1e
-1 | src/components/ConsultCta.tsx | colour | #0b6e3a
-1 | src/components/ConsultCta.tsx | colour | #ffffff
 3 | src/components/ConsultCta.tsx | text size | text-[13px]
-2 | src/components/ConsultCta.tsx | text size | text-[15px]
+1 | src/components/ConsultCta.tsx | text size | text-[15px]
 1 | src/components/CourseEducator.tsx | text size | text-[15px]
 1 | src/components/CourseFitCheck.tsx | text size | text-[12px]
 1 | src/components/CoursePage.tsx | text size | text-[2.35rem]
@@ -23,7 +21,6 @@
 1 | src/components/Footer.tsx | colour | #053b1e
 1 | src/components/LevelStarter.tsx | corner | rounded-t-md
 4 | src/components/LevelStarter.tsx | text size | text-[12px]
-1 | src/components/LevelStarter.tsx | text size | text-[13px]
 2 | src/components/LevelTest.tsx | colour | #0b6e3a
 1 | src/components/LevelTest.tsx | text size | text-[15px]
 2 | src/components/Nav.tsx | colour | #053b1e
@@ -114,27 +111,9 @@
 1 | src/routes/course-consultation.tsx | text size | text-[13px]
 1 | src/routes/course-consultation.tsx | text size | text-[2rem]
 2 | src/routes/course-demo-session.tsx | text size | text-[12px]
-1 | src/routes/index.tsx | colour | #0b7f73
-1 | src/routes/index.tsx | colour | #14110f
-1 | src/routes/index.tsx | colour | #1a1310
-1 | src/routes/index.tsx | colour | #1c1410
-1 | src/routes/index.tsx | colour | #1f3d8f
-1 | src/routes/index.tsx | colour | #24170f
-1 | src/routes/index.tsx | colour | #2b1a12
-1 | src/routes/index.tsx | colour | #2f5bea
-1 | src/routes/index.tsx | colour | #7a5af0
-1 | src/routes/index.tsx | colour | #9c6644
-1 | src/routes/index.tsx | colour | #a8704b
-1 | src/routes/index.tsx | colour | #b97a52
-1 | src/routes/index.tsx | colour | #c84b00
-1 | src/routes/index.tsx | colour | #c98b62
-1 | src/routes/index.tsx | colour | #cc3a55
-1 | src/routes/index.tsx | colour | #d9a27c
-1 | src/routes/index.tsx | colour | #f2a40f
-5 | src/routes/index.tsx | text size | text-[12px]
-5 | src/routes/index.tsx | text size | text-[13px]
-6 | src/routes/index.tsx | text size | text-[15px]
-1 | src/routes/index.tsx | text size | text-[17px]
+4 | src/routes/index.tsx | text size | text-[12px]
+4 | src/routes/index.tsx | text size | text-[13px]
+4 | src/routes/index.tsx | text size | text-[15px]
 1 | src/styles.css | colour | #034a38
 3 | src/styles.css | colour | #035e43
 1 | src/styles.css | colour | #036a4b
@@ -165,7 +144,7 @@
 4 | src/styles.css | colour | #f2a40f
 3 | src/styles.css | colour | #f4faf6
 1 | src/styles.css | colour | #ffb51f
-3 | src/styles.css | colour | #ffd36b
+2 | src/styles.css | colour | #ffd36b
 1 | src/styles.css | colour | #ffd479
 40 | src/styles.css | colour | #fff
 26 | src/styles.css | colour | #ffffff
@@ -186,10 +165,9 @@
 2 | src/styles.css | colour | rgba(20, 33, 61, 0.55)
 1 | src/styles.css | colour | rgba(20, 33, 61, 0.6)
 1 | src/styles.css | colour | rgba(20, 33, 61, 0.68)
-4 | src/styles.css | colour | rgba(20, 33, 61, 0.72)
+3 | src/styles.css | colour | rgba(20, 33, 61, 0.72)
 1 | src/styles.css | colour | rgba(20, 33, 61, 0.8)
 1 | src/styles.css | colour | rgba(242, 164, 15, 0.14)
-1 | src/styles.css | colour | rgba(242, 164, 15, 0.18)
 1 | src/styles.css | colour | rgba(242, 164, 15, 0.55)
 1 | src/styles.css | colour | rgba(255, 255, 255, 0.1)
 1 | src/styles.css | colour | rgba(255, 255, 255, 0.12)
@@ -203,7 +181,7 @@
 1 | src/styles.css | colour | rgba(255, 255, 255, 0.5)
 1 | src/styles.css | colour | rgba(255, 255, 255, 0.6)
 1 | src/styles.css | colour | rgba(255, 255, 255, 0.85)
-3 | src/styles.css | colour | rgba(255, 255, 255, 0.9)
+2 | src/styles.css | colour | rgba(255, 255, 255, 0.9)
 1 | src/styles.css | colour | rgba(255, 255, 255, 0.92)
 1 | src/styles.css | colour | rgba(4, 129, 91, 0.15)
 1 | src/styles.css | colour | rgba(4, 129, 91, 0.18)
@@ -215,9 +193,6 @@
 1 | src/styles.css | corner | 0.55rem
 2 | src/styles.css | corner | 0.5rem
 1 | src/styles.css | corner | 0.6rem
-1 | src/styles.css | corner | 10px
-1 | src/styles.css | corner | 2px
-1 | src/styles.css | corner | 6px
 1 | src/styles.css | corner | 9px
 1 | src/styles.css | gradient | linear-gradient( 100deg, rgba(2, 52, 40, 0.9) 0%, rgba(3, 70, 53, 0.86) 46%, rgba(3, 84, 62, 0.78) 62%, rgba(3, 94, 67, 0.46) 76%, rgba(10, 124, 115, 0.28) 88%, rgba(10, 124, 115, 0.2) 100% )
 1 | src/styles.css | gradient | linear-gradient( 100deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75% )
@@ -253,5 +228,4 @@
 1 | src/styles.css | shadow | inset 0 0 0 1px rgba(255, 255, 255, 0.12)
 1 | src/styles.css | shadow | inset 0 0 0 1px rgba(255, 255, 255, 0.4)
 1 | src/styles.css | shadow | inset 0 0 0 1px var(--border)
-1 | src/styles.css | shadow | inset 0 0 0 3px var(--brand)
 1 | src/styles.css | shadow | inset 4px 0 0 var(--g-accent)

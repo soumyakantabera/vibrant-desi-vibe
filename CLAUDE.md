@@ -34,6 +34,15 @@ India only Interactive Speaking and Intermediate are offered (`courses: "english
 `ENGLISH_ONLY_CITY_PATHS`). `python3 -I scripts/check-city-pages.py dist` fails when two pages
 share over 25% of their own wording.
 
+## Videos
+
+Videos live in `public/media/` and are listed in `src/lib/proof-media.ts`; a slot with a video shows
+it, an empty slot shows nothing. Each one needs a cover picture, a smaller copy for phones, a `.vtt`
+caption file, a description and a word-for-word transcript shown on the page. Schema (`videoLd`), the
+sitemap row and the link preview are made from that record. The homepage one is `HeroVideo`: it starts
+muted, and the popup under it turns the sound on. Keep `transcript` and the `.vtt` the same, and do not
+state anything in the description that the video does not say.
+
 ## Shared style rules
 
 One look on every page. The values live in `src/styles.css` under "Shared style rules";

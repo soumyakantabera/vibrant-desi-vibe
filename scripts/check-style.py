@@ -27,7 +27,6 @@ SKIP = (
     "src/components/ui/",
     "src/components/mascots/",
     "src/components/snapshots/",
-    "src/components/ClassAvatar.tsx",
     "src/components/BrandIcon.tsx",
     "src/components/Logo.tsx",
     "src/lib/error-page.ts",

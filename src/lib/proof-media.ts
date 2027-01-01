@@ -2,7 +2,9 @@
  * Real media for the homepage and course pages: teacher video, class clip,
  * learner stories, the founder's photo.
  *
- * Every slot starts empty, and a block whose slot is empty is not rendered at
+ * The first video, on the homepage, went in on 1 January 2027.
+ *
+ * Every other slot is empty, and a block whose slot is empty is not rendered at
  * all: no placeholder, no stock photo, no invented story. Fill a slot only
  * with a real recording or a real learner who gave written permission, and the
  * block appears on the next build.
@@ -24,6 +26,18 @@ export type ProofVideo = {
   seconds: number;
   /** "/media/teacher-45s.vtt" */
   captions?: string;
+  /** A smaller copy for phones, to save mobile data. */
+  srcSmall?: string;
+  /** The captions are drawn into the picture, so the track is offered but not switched on. */
+  captionsInPicture?: boolean;
+  /** Who speaks, as shown under the video. */
+  speaker?: string;
+  /** One or two sentences for search engines and AI assistants. */
+  description?: string;
+  /** When it first went on the site, with the time zone. */
+  uploadDate?: string;
+  /** Word for word, one entry per paragraph. Shown on the page. Keep it the same as the .vtt file. */
+  transcript?: string[];
 };
 
 export type LearnerStory = {
@@ -67,7 +81,7 @@ export type OfficeVisit = {
 };
 
 export const PROOF_MEDIA: {
-  /** Snapshot 1: a 45-second teacher video beside the hero. */
+  /** The teacher video at the top of the homepage snapshot (src/components/HeroVideo.tsx). */
   teacherVideo: ProofVideo | null;
   /** Snapshot 5: a 60-second clip from a real class. */
   classClip: ProofVideo | null;
@@ -89,7 +103,24 @@ export const PROOF_MEDIA: {
   /** Kolkata page: 2–3 stories from Kolkata learners (area in the role line). */
   kolkataStories: LearnerStory[];
 } = {
-  teacherVideo: null,
+  teacherVideo: {
+    src: "/media/what-is-communication-sunanda-dey.mp4",
+    srcSmall: "/media/what-is-communication-sunanda-dey-540p.mp4",
+    poster: "/media/what-is-communication-sunanda-dey.jpg",
+    captions: "/media/what-is-communication-sunanda-dey.en.vtt",
+    captionsInPicture: true,
+    title: "What is communication? Sunanda Dey, Lead Educator, explains",
+    speaker: "Sunanda Dey, Lead Educator",
+    seconds: 58,
+    uploadDate: "2027-01-01T12:00:00+05:30",
+    description:
+      "Sunanda Dey, Lead Educator at Learn With Smile, says what communication is: you say what you mean, the other person understands you, and you listen to them. It is not perfect grammar, difficult words or a foreign accent. Many students know the answer and stay silent because they are afraid of making mistakes.",
+    transcript: [
+      "What is communication? Is it perfect grammar? Difficult words? A foreign accent? We don't think so. Communication is when you say what you mean. The other person understands you, and you listen to them.",
+      "Hello, welcome to Learn With Smile. I am Sunanda, Lead Educator at Learn With Smile. Over the years, we see many students who know the answer and remain silent. They are afraid of making mistakes.",
+      "Here, we provide a friendly environment where you speak and nobody judges. Every mistake is a step forward. If you want to know more about our courses, book our consultation session and learn more about it. See you soon. Bye.",
+    ],
+  },
   classClip: null,
   courseVideos: {},
   guideVideos: {},

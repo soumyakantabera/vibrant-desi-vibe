@@ -18,6 +18,8 @@ export const ICON_COMPONENTS = {
   user: "UserIcon",
   pause: "PauseCircleIcon",
   play: "PlayCircleIcon",
+  sound: "SpeakerHighIcon",
+  muted: "SpeakerSlashIcon",
   check: "CheckCircleIcon",
   "arrow-right": "ArrowRightIcon",
   "caret-left": "CaretLeftIcon",
