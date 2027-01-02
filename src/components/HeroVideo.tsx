@@ -145,10 +145,7 @@ export function HeroVideo({ video }: { video: ProofVideo }) {
       <figcaption className="mt-1 px-1 text-xs leading-snug">
         <details className="hero-video-words">
           <summary className="flex min-h-9 cursor-pointer items-center justify-between gap-3">
-            <span className="font-semibold">
-              {video.speaker}
-              <span className="max-sm:sr-only"> · {video.seconds} sec</span>
-            </span>
+            <span className="font-semibold">{video.speaker}</span>
             <span className="shrink-0 font-bold text-brand-deep underline underline-offset-4">
               Transcript
             </span>
